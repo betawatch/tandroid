@@ -1,10 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class o0e extends ll7 implements ulb {
-    @Override // l08
-    public final eb4[] a() {
-        return new eb4[]{m08.c};
+public abstract class o0e {
+    public static final int a(qt qtVar, Object obj, int i) {
+        int i2 = qtVar.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        try {
+            int a = at3.a(i2, i, qtVar.a);
+            if (a < 0 || hx5.a(obj, qtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && qtVar.a[i3] == i) {
+                if (hx5.a(obj, qtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && qtVar.a[i4] == i; i4--) {
+                if (hx5.a(obj, qtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            vg.b();
+            return 0;
+        }
     }
 }

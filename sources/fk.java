@@ -1,6 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface fk {
+public final class fk extends gm9 {
+    public final float c;
+
+    public fk(float f, float f2, float f3) {
+        super(f, f2);
+        this.c = f3;
+    }
 }

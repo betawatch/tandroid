@@ -1,40 +1,29 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z47 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z47 implements h57 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ VideoTrack c;
+    public final /* synthetic */ h57 b;
 
-    public /* synthetic */ z47(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+    public /* synthetic */ z47(h57 h57Var, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+        this.b = h57Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
+    @Override // h57
+    public final Object n(q37 q37Var, p27 p27Var, int i) {
         byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
+        h57 h57Var = this.b;
         switch (b) {
             case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
+                if (q37Var != null) {
+                    throw new ClassCastException();
+                }
+                k57.e(null, p27Var, i, h57Var, new qh((Object) p27Var, i, (byte) 14));
+                throw null;
             default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
+                return k57.e(q37Var, p27Var, i, h57Var, new wf(q37Var, p27Var, i, (byte) 9));
         }
     }
 }

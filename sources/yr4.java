@@ -1,160 +1,148 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class yr4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public xr4 e;
-    public xr4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class yr4 extends Drawable {
+    public static tob j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final tob a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public yr4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
     }
 
-    public final void a() {
-        xr4 xr4Var = this.f;
-        View view = this.d;
-        if (xr4Var != null) {
-            view.removeCallbacks(xr4Var);
+    public yr4(int i) {
+        tob tobVar = j;
+        if (tobVar == null) {
+            tobVar = uob.g(R.raw.topic_bubble, -1);
+            j = tobVar;
         }
-        xr4 xr4Var2 = this.e;
-        if (xr4Var2 != null) {
-            view.removeCallbacks(xr4Var2);
-        }
+        tob clone = tobVar.clone();
+        SparseArray sparseArray = clone.r;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(bm.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
     }
 
-    public abstract yra b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        yra b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
+    public static int a(int i, int i2) {
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        cu3 d;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            yra b = b();
-            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                d.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = d.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
-                }
-            }
-            if (d()) {
-                z = false;
-            }
-            z = true;
-        } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f = this.a;
-                                float f2 = -f;
-                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    xr4 xr4Var = this.e;
-                    if (xr4Var == null) {
-                        xr4Var = new xr4(this, (byte) 0);
-                        this.e = xr4Var;
-                    }
-                    view2.postDelayed(xr4Var, this.b);
-                    xr4 xr4Var2 = this.f;
-                    if (xr4Var2 == null) {
-                        xr4Var2 = new xr4(this, (byte) 1);
-                        this.f = xr4Var2;
-                    }
-                    view2.postDelayed(xr4Var2, this.c);
-                }
-            }
-            z = false;
-            if (z) {
+    public final void b(int i) {
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr = k;
+        int a = a(iArr[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
             }
         }
-        this.h = z;
-        return z || z2;
+        int[] iArr2 = (int[]) l.get(iArr[this.e]);
+        int[] iArr3 = nwb.I.o() ? new int[]{vo2.f(0.2f, iArr2[0], -1), vo2.f(0.2f, iArr2[1], -1)} : iArr2;
+        this.h = iArr3;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.r.put(0, paint);
+        this.g.setColor(vo2.f(0.1f, iArr3[1], -1));
+        this.f.setColor(vo2.f(0.1f, iArr3[0], -16777216));
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        xr4 xr4Var = this.e;
-        if (xr4Var != null) {
-            this.d.removeCallbacks(xr4Var);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        tob tobVar = this.a;
+        tobVar.setBounds(bounds);
+        tobVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((View) arrayList.get(i)).invalidate();
+            i++;
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

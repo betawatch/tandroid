@@ -1,34 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aia implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bia b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class aia {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final c93 e;
+    public final String f;
+    public final String g;
 
-    public /* synthetic */ aia(bia biaVar, byte b) {
-        this.a = b;
-        this.b = biaVar;
+    public aia(String str, String str2, int i, long j, c93 c93Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = c93Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        bia biaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = biaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = fg6.M0(2131751063, null) + "\n" + biaVar.b.text;
-                } else {
-                    str = fg6.M0(2131754704, null);
-                }
-                xj.r0(biaVar.c, fg6.M0(2131753879, null), str, null);
-                break;
-            default:
-                xj.r0(biaVar.c, fg6.M0(2131753879, null), fg6.M0(2131751063, null), null);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof aia)) {
+            return false;
+        }
+        aia aiaVar = (aia) obj;
+        return hx5.a(this.a, aiaVar.a) && hx5.a(this.b, aiaVar.b) && this.c == aiaVar.c && this.d == aiaVar.d && this.e.equals(aiaVar.e) && this.f.equals(aiaVar.f) && hx5.a(this.g, aiaVar.g);
+    }
+
+    public final int hashCode() {
+        int i = (lu2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return this.g.hashCode() + lu2.i((this.e.hashCode() + ((i + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    }
+
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

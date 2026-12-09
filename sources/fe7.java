@@ -1,60 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fe7 implements RequestDelegate {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fe7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ xi7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ fe7(Object obj, int i, int i2, Object obj2, byte b) {
+    public /* synthetic */ fe7(xi7 xi7Var, long j, int i, int i2, boolean z, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
-        this.e = obj2;
+        this.b = xi7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        int i;
+        switch (this.a) {
             case 0:
-                qh7 qh7Var = (qh7) obj2;
-                uc7 uc7Var = (uc7) obj;
-                if (tL_error == null) {
-                    TLRPC.messages_Dialogs messages_dialogs = (TLRPC.messages_Dialogs) tLObject;
-                    qh7Var.U3(messages_dialogs, null, null, this.b, 0, this.c, 0, false, false, false);
-                    if (uc7Var != null && messages_dialogs.dialogs.isEmpty()) {
-                        ul.e3(uc7Var);
-                        break;
-                    }
-                }
+                bm.f3(new fe7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                kpa kpaVar = (kpa) obj2;
-                String str = (String) obj;
-                ArrayList arrayList = new ArrayList();
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i = 0; i < messages_messages.messages.size(); i++) {
-                        TLRPC.Message message = messages_messages.messages.get(i);
-                        int i2 = this.b;
-                        if (i2 == 0 || message.id <= i2) {
-                            arrayList.add(new k97(kpaVar.w.y1.getCurrentAccount(), message, false, true));
+                xi7 xi7Var = this.b;
+                wn6 wn6Var = xi7Var.T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) wn6Var.f(j2);
+                int i2 = this.e;
+                if (dialog != null) {
+                    int i3 = dialog.unread_count;
+                    int i4 = this.d;
+                    if (i4 == 0 || i2 >= dialog.top_message) {
+                        dialog.unread_count = 0;
+                    } else {
+                        int max = Math.max(i3 - i4, 0);
+                        dialog.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
+                            dialog.unread_count = i;
                         }
                     }
+                    boolean z = dialog.unread_mark;
+                    if (z) {
+                        dialog.unread_mark = false;
+                        xi7Var.getMessagesStorage().I1(dialog.id, false);
+                    }
+                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
+                        j = j2;
+                        xi7Var.p2(j, 0L, null);
+                        if (xi7Var.l0()) {
+                            xi7Var.i5(null);
+                            xi7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    xi7Var.getNotificationCenter().k(2, 256);
+                } else {
+                    j = j2;
                 }
-                ul.e3(new xla(kpaVar, this.c, arrayList, str, (byte) 4));
+                long j3 = j;
+                if (!this.f) {
+                    xi7Var.getNotificationsController().L(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    xi7Var.getNotificationsController().J(longSparseIntArray);
+                    break;
+                } else {
+                    xi7Var.getNotificationsController().L(null, j3, 0, i2, true);
+                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                    longSparseIntArray2.put(j3, -1);
+                    xi7Var.getNotificationsController().J(longSparseIntArray2);
+                    break;
+                }
                 break;
         }
     }

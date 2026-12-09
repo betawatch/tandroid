@@ -1,31 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ysf extends atf {
-    @Override // atf
-    public final void a(long j, Object obj) {
-        nqf nqfVar = (nqf) ((fsf) iuf.g(obj, j));
-        if (nqfVar.a) {
-            nqfVar.a = false;
-        }
-    }
+import java.util.List;
+import java.util.RandomAccess;
 
-    @Override // atf
-    public final void b(long j, Object obj, Object obj2) {
-        fsf fsfVar = (fsf) iuf.g(obj, j);
-        fsf fsfVar2 = (fsf) iuf.g(obj2, j);
-        int size = fsfVar.size();
-        int size2 = fsfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((nqf) fsfVar).a) {
-                fsfVar = fsfVar.zzg(size2 + size);
-            }
-            fsfVar.addAll(fsfVar2);
-        }
-        if (size > 0) {
-            fsfVar2 = fsfVar;
-        }
-        iuf.i(obj, j, fsfVar2);
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public interface ysf extends List, RandomAccess {
+    ysf zzg(int i);
 }

@@ -1,31 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.content.res.TypedArray;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
-import org.telegram.messenger.beta.R;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hq extends RatingBar {
-    public final fj2 a;
+public final class hq {
+    public final TextView a;
+    public final xu9 b;
 
-    public hq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.ratingBarStyle);
-        wyb.a(getContext(), this);
-        fj2 fj2Var = new fj2((Object) this, (byte) 1);
-        this.a = fj2Var;
-        fj2Var.B(attributeSet, R.attr.ratingBarStyle);
+    public hq(TextView textView) {
+        this.a = textView;
+        this.b = new xu9(textView);
     }
 
-    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public final void a(AttributeSet attributeSet, int i) {
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, da9.i, i, 0);
+        try {
+            boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
+            obtainStyledAttributes.recycle();
+            c(z);
+        } catch (Throwable th) {
+            obtainStyledAttributes.recycle();
+            throw th;
         }
+    }
+
+    public final void b(boolean z) {
+        ((kte) this.b.b).b(z);
+    }
+
+    public final void c(boolean z) {
+        ((kte) this.b.b).c(z);
     }
 }

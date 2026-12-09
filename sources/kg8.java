@@ -1,111 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class kg8 extends m64 {
-    public final Paint n;
-    private Path r;
+public final class kg8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    public kg8(lg8 lg8Var, Context context) {
-        super(lg8Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-    }
-
-    @Override // m64
-    public final int a(float f, float f2) {
-        float M = ul.M(1.0f);
-        float M2 = ul.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float measuredHeight = getMeasuredHeight() - f4;
-        float f5 = (measuredHeight / 2.0f) + f3;
-        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
-            return 1;
+    public kg8(qa4 qa4Var, Bitmap bitmap, cva cvaVar, boolean z) {
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (t46 t46Var : qa4Var.b) {
+            PointF pointF5 = t46Var.a;
+            int i = t46Var.b;
+            if (i == 4) {
+                pointF = b(pointF5, bitmap, cvaVar, z);
+            } else if (i == 5) {
+                pointF3 = b(pointF5, bitmap, cvaVar, z);
+            } else if (i == 10) {
+                pointF2 = b(pointF5, bitmap, cvaVar, z);
+            } else if (i == 11) {
+                pointF4 = b(pointF5, bitmap, cvaVar, z);
+            }
         }
-        float f6 = f3 + measuredWidth;
-        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
-            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            double radians = (float) Math.toRadians(r0 - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
         }
-        return 2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+        if (pointF3 == null || pointF4 == null) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        if (pointF3.x < pointF4.x) {
+            PointF pointF8 = pointF4;
+            pointF4 = pointF3;
+            pointF3 = pointF8;
         }
-        float M = ul.M(2.0f);
-        float O = ul.O(5.66f);
-        float M2 = M + O + ul.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = ul.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = ul.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (ul.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + ul.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+        this.f = pointF9;
+        float f2 = this.e * 0.7f;
+        double radians2 = (float) Math.toRadians(this.b + 90.0f);
+        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
+    }
+
+    public static PointF b(PointF pointF, Bitmap bitmap, cva cvaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
+        }
+        return new PointF((cvaVar.a * pointF.x) / width, (cvaVar.b * pointF.y) / height);
+    }
+
+    public final PointF a(int i) {
+        if (i == 0) {
+            return this.c;
+        }
+        if (i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.f;
+        }
+        if (i != 3) {
+            return null;
+        }
+        return this.g;
     }
 }

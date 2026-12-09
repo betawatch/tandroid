@@ -1,61 +1,46 @@
 // default package
 
-import android.text.style.CharacterStyle;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jr1 extends p11 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ qd2 f;
-    public final /* synthetic */ gw1 g;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class jr1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kr1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ nc9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ bd9 n;
 
-    public /* synthetic */ jr1(gw1 gw1Var, int i, Object obj, qd2 qd2Var, byte b) {
-        this.d = b;
-        this.g = gw1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = qd2Var;
+    public /* synthetic */ jr1(kr1 kr1Var, int i, boolean z, nc9 nc9Var, float f, float f2, bd9 bd9Var, byte b) {
+        this.a = b;
+        this.b = kr1Var;
+        this.c = i;
+        this.d = z;
+        this.e = nc9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = bd9Var;
     }
 
-    @Override // p11
-    public final void c(boolean z) {
-        switch (this.d) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
             case 0:
-                if (!z) {
-                    ul.f3(new ne((Object) this, this.e, (byte) 14), 240L);
-                    break;
-                }
+                bm.g3(new jr1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 break;
             default:
-                if (!z) {
-                    ul.f3(new ne((Object) this, this.e, (byte) 17), 240L);
+                kw1 kw1Var = this.b.s;
+                rg0 L6 = kw1Var.L6(this.c, true);
+                if (this.d) {
+                    i = ((e) kw1Var).currentAccount;
+                    xc9.d(kw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
+                    xc9.f();
                     break;
                 }
-                break;
-        }
-    }
-
-    @Override // p11
-    public final void d() {
-        byte b = this.d;
-        qd2 qd2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        gw1 gw1Var = this.g;
-        switch (b) {
-            case 0:
-                gw1Var.uc = i;
-                gw1Var.vc = 1;
-                gw1Var.wc = (CharacterStyle) obj;
-                qd2Var.invalidate();
-                break;
-            default:
-                gw1Var.uc = i;
-                gw1Var.vc = 3;
-                gw1Var.xc = (String) obj;
-                qd2Var.invalidate();
                 break;
         }
     }

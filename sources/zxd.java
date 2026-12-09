@@ -1,14 +1,19 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zxd extends IOException {
-    public static zxd a() {
-        return new zxd("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+public final class zxd implements sy7 {
+    public static final zxd a = new zxd();
+
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)));
     }
 
-    public static zxd b() {
-        return new zxd("Failed to parse the message.");
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

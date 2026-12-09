@@ -1,24 +1,47 @@
 // default package
 
-import android.webkit.WebView;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class ow0 implements WebView.FindListener {
-    public final /* synthetic */ qw0 a;
+public final /* synthetic */ class ow0 implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public ow0(qw0 qw0Var) {
-        this.a = qw0Var;
+    public /* synthetic */ ow0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    @Override // android.webkit.WebView.FindListener
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        qw0 qw0Var = this.a;
-        qw0Var.H = i;
-        qw0Var.I = i2;
-        Runnable runnable = qw0Var.J;
-        if (runnable != null) {
-            runnable.run();
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,32 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v57 implements vw6, wy2 {
-    public final /* synthetic */ g67 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v57 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x57 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ eg6 d;
+    public final /* synthetic */ cz6 e;
 
-    public /* synthetic */ v57(g67 g67Var) {
-        this.a = g67Var;
+    public /* synthetic */ v57(x57 x57Var, Pair pair, eg6 eg6Var, cz6 cz6Var, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = pair;
+        this.d = eg6Var;
+        this.e = cz6Var;
     }
 
-    @Override // vw6
-    public final void b(String str, ArrayList arrayList) {
-        g67 g67Var = this.a;
-        g67Var.O = arrayList;
-        g67Var.J = null;
-        g67Var.B0 = null;
-        g67Var.y = null;
-        g67Var.E = null;
-        g67Var.K = null;
-        g67Var.R = null;
-        g67Var.N = null;
-        g67Var.L = null;
-        g67Var.Q = null;
-        g67Var.f();
-        l67 l67Var = g67Var.W;
-        ArrayList arrayList2 = g67Var.O;
-        l67Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cz6 cz6Var = this.e;
+        eg6 eg6Var = this.d;
+        Pair pair = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                x57Var.b.i.s(((Integer) pair.first).intValue(), (n57) pair.second, eg6Var, cz6Var);
+                break;
+            default:
+                x57Var.b.i.u(((Integer) pair.first).intValue(), (n57) pair.second, eg6Var, cz6Var);
+                break;
+        }
     }
 }

@@ -1,19 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ure implements nx7 {
-    public static final ure a = new ure();
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.Build;
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class ure {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+    public static Boolean e;
+    public static Boolean f;
+    public static Boolean g;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
+            f = bool;
+        }
+        return bool.booleanValue();
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(Resources resources) {
+        boolean z = false;
+        if (resources == null) {
+            return false;
         }
-        throw null;
+        Boolean bool = d;
+        if (bool == null) {
+            Configuration configuration = resources.getConfiguration();
+            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
+                z = true;
+            }
+            bool = Boolean.valueOf(z);
+            d = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean c(Context context) {
+        Resources resources = context.getResources();
+        if (resources == null) {
+            return false;
+        }
+        Boolean bool = b;
+        if (bool == null) {
+            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
+            b = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean d(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = g;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
+            g = bool;
+        }
+        return bool.booleanValue();
     }
 }

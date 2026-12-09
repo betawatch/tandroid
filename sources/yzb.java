@@ -1,47 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public interface yzb {
-    void A0(float f, int i);
+import android.os.Bundle;
+import j$.util.Objects;
 
-    void C(long j, boolean z);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class yzb extends za9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    void D1(float f);
+    static {
+        String str = wkc.a;
+        d = "1";
+        e = "2";
+    }
 
-    void G0(float f);
+    public yzb() {
+        this.b = false;
+        this.c = false;
+    }
 
-    void N1(float f, int i);
+    @Override // za9
+    public final boolean b() {
+        return this.b;
+    }
 
-    void O1(float f);
+    @Override // za9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(za9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
 
-    void R1();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof yzb)) {
+            return false;
+        }
+        yzb yzbVar = (yzb) obj;
+        return this.c == yzbVar.c && this.b == yzbVar.b;
+    }
 
-    void U();
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
 
-    void W(boolean z, float f);
-
-    void Y0(long j);
-
-    void Y1(float f);
-
-    void a2(int i, long j);
-
-    void b1(boolean z);
-
-    void e(int i);
-
-    void f2(long j);
-
-    void h1(float f, int i);
-
-    void k1(float f);
-
-    void l0(float f);
-
-    void s(float f);
-
-    void u0(boolean z);
-
-    void y(float f);
+    public yzb(boolean z) {
+        this.b = true;
+        this.c = z;
+    }
 }

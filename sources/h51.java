@@ -1,112 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import android.widget.ToggleButton;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class h51 extends ImageView {
-    public final /* synthetic */ byte a;
+public final class h51 {
+    public static volatile h51[] g = new h51[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h51(tw3 tw3Var, Context context) {
-        super(context);
-        this.a = (byte) 1;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.onDraw(canvas);
-                invalidate();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    public h51(int i) {
+        this.a = i;
+    }
+
+    public static h51 a(int i) {
+        h51 h51Var;
+        h51 h51Var2 = g[i];
+        if (h51Var2 != null) {
+            return h51Var2;
+        }
+        synchronized (h[i]) {
+            h51Var = g[i];
+            if (h51Var == null) {
+                h51[] h51VarArr = g;
+                h51 h51Var3 = new h51(i);
+                h51VarArr[i] = h51Var3;
+                h51Var = h51Var3;
+            }
+        }
+        return h51Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(glc glcVar) {
+        boolean z;
+        if (glcVar != null) {
+            this.d.add(glcVar);
+        }
+        if (this.e) {
+            return;
+        }
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new tf(this, (byte) 8));
+        } else if (z) {
+            d();
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 5:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-                accessibilityNodeInfo.setCheckable(true);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
-                    break;
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                dv7.f(this.a).k(dv7.d4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((glc) arrayList.get(i)).a(this.c);
                 }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
+                i++;
+            }
         }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                Matrix imageMatrix = getImageMatrix();
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-                int intrinsicWidth = getDrawable().getIntrinsicWidth();
-                int intrinsicHeight = getDrawable().getIntrinsicHeight();
-                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
-                    f = measuredHeight;
-                    f2 = intrinsicHeight;
-                } else {
-                    f = measuredWidth;
-                    f2 = intrinsicWidth;
-                }
-                float f3 = f / f2;
-                imageMatrix.setScale(f3, f3);
-                setImageMatrix(imageMatrix);
-                break;
-            case 1:
-            case 3:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            case 4:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h51(Context context, byte b) {
-        super(context);
-        this.a = b;
     }
 }

@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, BuilderType extends zzpv<MessageType, BuilderType>> implements zztr {
     public static void zzd(Iterable iterable, List list) {
@@ -19,12 +19,12 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
             int size = list.size();
             for (Object obj : zza) {
                 if (obj == null) {
-                    String n = xg4.n(zzteVar.size() - size, "Element at index ", " is null.");
+                    String n = bh4.n(zzteVar.size() - size, "Element at index ", " is null.");
                     int size2 = zzteVar.size();
                     while (true) {
                         size2--;
                         if (size2 < size) {
-                            i8d.i(n);
+                            c9d.i(n);
                             return;
                         }
                         zzteVar.remove(size2);
@@ -75,7 +75,7 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
     }
 
     private static void zze(List list, int i) {
-        String n = xg4.n(list.size() - i, "Element at index ", " is null.");
+        String n = bh4.n(list.size() - i, "Element at index ", " is null.");
         int size = list.size();
         while (true) {
             size--;
@@ -96,7 +96,7 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
         if (zzm().getClass().isInstance(zztsVar)) {
             return zzb((zzpw) zztsVar);
         }
-        eg6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        jh6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
         return null;
     }
 }

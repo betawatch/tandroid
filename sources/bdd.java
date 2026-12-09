@@ -1,31 +1,41 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class bdd {
-    public static final /* synthetic */ int a = 0;
+public final class bdd extends oed {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ tga n;
 
-    static {
-        bdd.class.getClassLoader();
+    public bdd(tga tgaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = tgaVar;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override // oed
+    public final void b() {
+        ddd dddVar = (ddd) this.n.b;
+        dddVar.n = (IInterface) dddVar.i.a(this.h);
+        med medVar = dddVar.b;
+        int i = 0;
+        medVar.b("linkToDeath", new Object[0]);
+        try {
+            dddVar.n.asBinder().linkToDeath(dddVar.k, 0);
+        } catch (RemoteException e) {
+            medVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(to9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        dddVar.g = false;
+        ArrayList arrayList = dddVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
+        dddVar.d.clear();
     }
 }

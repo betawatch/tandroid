@@ -1,29 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dzc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-    public /* synthetic */ zyc(dzc dzcVar, byte b) {
-        this.a = b;
-        this.b = dzcVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zyc extends em3 {
+    public final ShapeDrawable H;
+    public final /* synthetic */ ozc I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zyc(ozc ozcVar, Context context) {
+        super(context);
+        this.I = ozcVar;
+        this.H = nwb.b0(bm.M(22.0f), ozcVar.getThemedColor(nwb.d6));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dzc dzcVar = this.b;
-        switch (b) {
-            case 0:
-                dzcVar.performClick();
-                break;
-            default:
-                dzcVar.h.invalidate();
-                dzcVar.n.invalidate();
-                dzcVar.e.invalidate();
-                break;
+    @Override // em3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(nwb.d6));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
+        super.dispatchDraw(canvas);
     }
 }

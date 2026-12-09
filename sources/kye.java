@@ -1,67 +1,29 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class kye {
-    public static int a(int i, int i2) {
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == ((long) i3)) {
-            return i3;
-        }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
+public enum kye implements ukd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(5);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    kye(int i) {
+        this.a = i;
     }
 
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
-        }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (pv5.a[roundingMode.ordinal()]) {
-            case 1:
-                q1f.b(i4 == 0);
-                return i3;
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                ka5.h();
-                return 0;
-        }
-        return i3 + i5;
+    @Override // ukd
+    public final int zza() {
+        return this.a;
     }
 }

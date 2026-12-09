@@ -1,96 +1,23 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hy8 implements nvb {
-    public final /* synthetic */ ProfileActivity a;
+public final class hy8 extends nma {
+    public final /* synthetic */ iy8 Q2;
 
-    public hy8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hy8(iy8 iy8Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = iy8Var;
     }
 
-    @Override // nvb
-    public final boolean b() {
-        nvb nvbVar = this.a.A0;
-        return nvbVar != null ? nvbVar.b() : svb.I.o();
-    }
-
-    @Override // nvb
-    public final void c(float f, float f2, int i, int i2) {
-        nvb nvbVar = this.a.A0;
-        if (nvbVar != null) {
-            nvbVar.c(f, f2, i, i2);
-        } else {
-            svb.q(f, f2, i, i2);
+    @Override // nma
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            bm.g3(new kk8(this, wn6Var, i, (byte) 28), 250L);
         }
-    }
-
-    @Override // nvb
-    public final ColorFilter d() {
-        nvb nvbVar = this.a.A0;
-        return nvbVar != null ? nvbVar.d() : svb.v3;
-    }
-
-    @Override // nvb
-    public final Paint e(String str) {
-        ProfileActivity profileActivity = this.a;
-        Paint paint = profileActivity.N5;
-        if (profileActivity.K5 <= 0.0f || !"paintDivider".equals(str)) {
-            nvb nvbVar = profileActivity.A0;
-            return nvbVar != null ? nvbVar.e(str) : svb.U0(str);
-        }
-        paint.setColor(profileActivity.i2(svb.d7));
-        return paint;
-    }
-
-    @Override // nvb
-    public final boolean f() {
-        return fma.C0;
-    }
-
-    @Override // nvb
-    public final int g(int i) {
-        return j(i);
-    }
-
-    @Override // nvb
-    public final Drawable getDrawable(String str) {
-        nvb nvbVar = this.a.A0;
-        if (nvbVar != null) {
-            return nvbVar.getDrawable(str);
-        }
-        return null;
-    }
-
-    @Override // nvb
-    public final boolean h() {
-        nvb nvbVar = this.a.A0;
-        return nvbVar != null && nvbVar.h();
-    }
-
-    @Override // nvb
-    public final nvb i() {
-        return this.a.A0;
-    }
-
-    @Override // nvb
-    public final int j(int i) {
-        RectF rectF = ProfileActivity.s7;
-        return this.a.i2(i);
-    }
-
-    @Override // nvb
-    public final int l(int i) {
-        return j(i);
-    }
-
-    @Override // nvb
-    public final void k(int i, int i2) {
     }
 }

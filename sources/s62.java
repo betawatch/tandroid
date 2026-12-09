@@ -1,76 +1,65 @@
 // default package
 
-import java.util.HashMap;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s62 implements mkc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
+public final /* synthetic */ class s62 implements vv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ g72 e;
 
-    public /* synthetic */ s62(y62 y62Var, boolean z, boolean z2, int i) {
-        this.e = y62Var;
-        this.b = z;
-        this.c = z2;
-        this.d = i;
+    public /* synthetic */ s62(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.b = obj;
+        this.c = z;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
+    @Override // vv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        g72 g72Var = this.e;
+        boolean z = false;
+        boolean z2 = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                b32 b32Var = ((a72) g72Var).b.d;
-                if (b32Var != null) {
-                    b32Var.M2 = true;
+                ArrayList arrayList = (ArrayList) obj2;
+                View view = (View) obj;
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                if (view instanceof xf8) {
+                    xf8 xf8Var = (xf8) view;
+                    hu6 photoEntry = xf8Var.getPhotoEntry();
+                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
+                        z = true;
+                    }
+                    xf8Var.setHasSpoiler(z);
+                    break;
                 }
-                b32Var.d3.C0(7, true, this.b, this.d, 0, 0L, b32Var.w0(), this.c, l.longValue());
-                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
-                hashMap.clear();
-                ChatAttachAlertPhotoLayout.K1.clear();
-                ChatAttachAlertPhotoLayout.M1.clear();
-                hashMap.clear();
-                PhotoViewer.r0();
-                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
-                PhotoViewer.r0().v2 = true;
+                break;
+            case 1:
+                ArrayList arrayList2 = (ArrayList) obj2;
+                View view2 = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                if (view2 instanceof xf8) {
+                    xf8 xf8Var2 = (xf8) view2;
+                    hu6 photoEntry2 = xf8Var2.getPhotoEntry();
+                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
+                        z = true;
+                    }
+                    xf8Var2.setHighQuality(z);
+                    break;
+                }
                 break;
             default:
-                Long l2 = (Long) obj;
-                PhotoViewer.r0();
-                PhotoViewer.r0().P = false;
-                PhotoViewer.r0().v2 = false;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y62) g72Var).c;
-                b32 b32Var2 = chatAttachAlertPhotoLayout.d;
-                b32Var2.u4 = true;
-                b32Var2.M2 = true;
-                chatAttachAlertPhotoLayout.p0(false);
-                v22 v22Var = b32Var2.d3;
-                boolean z = this.b;
-                v22Var.C0(z ? 4 : 8, true, this.c, this.d, 0, 0L, b32Var2.w0(), z, l2.longValue());
-                ChatAttachAlertPhotoLayout.K1.clear();
-                ChatAttachAlertPhotoLayout.M1.clear();
-                ChatAttachAlertPhotoLayout.L1.clear();
-                chatAttachAlertPhotoLayout.S.f();
-                chatAttachAlertPhotoLayout.M.f();
-                b32Var2.W(true);
-                PhotoViewer.r0();
-                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
-                PhotoViewer.r0().v2 = true;
+                Float f = (Float) obj;
+                a31 a31Var = ((v21) obj2).b.q;
+                if (a31Var != null && !z2) {
+                    a31Var.b(r4.e.getHeight() - f.floatValue());
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ s62(a72 a72Var, boolean z, int i, boolean z2) {
-        this.e = a72Var;
-        this.b = z;
-        this.d = i;
-        this.c = z2;
     }
 }

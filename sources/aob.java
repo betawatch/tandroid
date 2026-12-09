@@ -1,27 +1,44 @@
 // default package
 
-import org.telegram.messenger.a;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aob implements sw7, uw7 {
-    public final /* synthetic */ cob a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class aob implements znb, Serializable {
+    public final transient Object a = new Object();
+    public final znb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    @Override // sw7
-    public final String d(int i) {
-        return this.a.n[i];
+    public aob(znb znbVar) {
+        this.b = znbVar;
     }
 
-    @Override // uw7
-    public final void h(ww7 ww7Var, int i) {
-        cob cobVar = this.a;
-        cobVar.b();
-        fma.m1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", fma.m1).apply();
-        cobVar.invalidate();
-        try {
-            ww7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    @Override // znb
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
         }
+        return this.d;
+    }
+
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

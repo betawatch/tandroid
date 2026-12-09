@@ -1,26 +1,29 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class k1d extends c4 {
-    public static final Parcelable.Creator<k1d> CREATOR = new fdf((byte) 9);
-    public String a;
-    public String b;
-    public jzb c;
-    public nic d;
-    public nic e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h1d b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.k(parcel, 4, this.c, i);
-        u6f.k(parcel, 5, this.d, i);
-        u6f.k(parcel, 6, this.e, i);
-        u6f.s(parcel, r);
+    public /* synthetic */ k1d(h1d h1dVar, byte b) {
+        this.a = b;
+        this.b = h1dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h1d h1dVar = this.b;
+        switch (b) {
+            case 0:
+                h1dVar.animate().rotation(0.0f).setDuration(120L).start();
+                break;
+            default:
+                h1dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                break;
+        }
     }
 }

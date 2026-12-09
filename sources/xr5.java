@@ -1,14 +1,19 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface xr5 {
-    void D(int i, Drawable drawable);
+public final class xr5 extends rm7 implements wr5 {
+    public final ib4 f;
 
-    void t(ImageReceiver imageReceiver);
+    public xr5(no6 no6Var, Executor executor, ib4 ib4Var) {
+        super(no6Var, executor);
+        this.f = ib4Var;
+    }
 
-    void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+    @Override // q18
+    public final ib4[] a() {
+        return new ib4[]{this.f};
+    }
 }

@@ -1,38 +1,38 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class pha {
-    public static final String b;
-    public static final String c;
-    public final qha a;
+public final class pha implements sga {
+    public final zha a;
 
-    static {
-        ux6.a("media3.session");
-        String str = dkc.a;
-        b = "0";
-        c = "1";
+    public pha(zha zhaVar) {
+        zhaVar.getClass();
+        this.a = zhaVar;
     }
 
-    public pha(int i, String str, g47 g47Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new qha(i, str, g47Var, bundle, token);
+    @Override // sga
+    public final Object d() {
+        return new oha(this.a.a(null), null, null);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof pha) {
-            return this.a.equals(((pha) obj).a);
+    @Override // sga
+    public final void n(Object obj, fhc fhcVar) {
+        byte[] bytes = g26.d.b(oha.Companion.serializer(), (oha) obj).getBytes(wl1.a);
+        bytes.getClass();
+        fhcVar.a.write(bytes);
+    }
+
+    @Override // sga
+    public final Object p(FileInputStream fileInputStream) {
+        try {
+            g26 g26Var = g26.d;
+            String str = new String(h4e.b(fileInputStream), wl1.a);
+            xsf xsfVar = g26Var.b;
+            return (oha) g26Var.a(oha.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new g03("Cannot parse session data", e);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

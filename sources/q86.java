@@ -1,24 +1,40 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class q86 {
+    public static final /* synthetic */ int[] a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class q86 implements View.OnClickListener {
-    public final /* synthetic */ r86 a;
-
-    public q86(r86 r86Var) {
-        this.a = r86Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        mb mbVar = (mb) view.getParent();
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(mbVar.getCurrentChannel());
-        z86 z86Var = this.a.c;
-        int i = z86.N2;
-        z86Var.j1(arrayList);
+    static {
+        int[] iArr = new int[r86.values().length];
+        try {
+            iArr[r86.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[r86.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[r86.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[r86.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[r86.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[r86.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[r86.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

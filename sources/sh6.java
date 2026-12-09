@@ -1,43 +1,35 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sh6 implements pv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zh6 b;
+public final class sh6 {
+    public final Uri a;
+    public final String b;
 
-    public /* synthetic */ sh6(zh6 zh6Var, byte b) {
-        this.a = b;
-        this.b = zh6Var;
+    public sh6(Uri uri) {
+        this(uri, uri.toString());
     }
 
-    @Override // pv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        zh6 zh6Var = this.b;
-        switch (b) {
-            case 0:
-                zh6Var.m((Location) obj);
-                break;
-            default:
-                Integer num = (Integer) obj;
-                zh6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new tic((byte) 25, zh6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new th6(zh6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new qh6(zh6Var, (byte) 3));
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof sh6)) {
+            return false;
+        }
+        sh6 sh6Var = (sh6) obj;
+        return Objects.equals(this.a, sh6Var.a) && Objects.equals(this.b, sh6Var.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
+    }
+
+    public sh6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

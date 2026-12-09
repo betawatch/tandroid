@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class gq4 implements rp4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ of9 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ gq4(of9 of9Var, byte b) {
-        this.a = b;
-        this.b = of9Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class gq4 extends hz2 {
+    public hq4 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ hq4 c;
+    public int d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gq4(hq4 hq4Var, gz2 gz2Var) {
+        super(gz2Var);
+        this.c = hq4Var;
     }
 
-    @Override // rp4
-    public final Object c(Object obj, bz2 bz2Var) {
-        byte b = this.a;
-        of9 of9Var = this.b;
-        switch (b) {
-            case 0:
-                of9Var.a = obj;
-                throw new j1(this);
-            default:
-                of9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

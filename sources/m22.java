@@ -1,65 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class m22 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b32 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ m22(b32 b32Var, byte b) {
-        this.a = b;
-        this.b = b32Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class m22 implements j42 {
+    public final /* synthetic */ f32 a;
+
+    public m22(f32 f32Var) {
+        this.a = f32Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        p22 p22Var;
-        byte b = this.a;
-        b32 b32Var = this.b;
-        switch (b) {
-            case 0:
-                p22 p22Var2 = b32Var.H1;
-                if (i != -1) {
-                    p22Var2.I(i);
-                    break;
-                } else if (!p22Var2.s()) {
-                    b32Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                ata ataVar = b32Var.h2;
-                if (i != -100) {
-                    if (i != -101) {
-                        if (i != -102) {
-                            if (i != -103) {
-                                if (i != -1 && (p22Var = b32Var.j4) != null) {
-                                    p22Var.I(i);
-                                    break;
-                                } else {
-                                    b32Var.g2.getActionBarMenuOnItemClick().b(i);
-                                    break;
-                                }
-                            } else {
-                                ataVar.T(b32Var.o2, b32Var.w2);
-                                break;
-                            }
-                        } else {
-                            t7 t7Var = b32Var.u2;
-                            if (t7Var != null) {
-                                t7Var.callOnClick();
-                                break;
-                            }
-                        }
-                    } else {
-                        b32Var.s2.callOnClick();
-                        break;
-                    }
-                } else {
-                    ataVar.T(b32Var.l2, b32Var.q2);
-                    break;
-                }
-                break;
+    @Override // j42
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((kw1) this.a.k1).Bb(arrayList, str, z, i, j, z2);
+    }
+
+    @Override // j42
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        kw1 kw1Var = (kw1) this.a.k1;
+        if (kw1Var.r5()) {
+            ofa g = ofa.g(tL_userContact_old2, kw1Var.l6, kw1Var.F5, kw1Var.m4, null, null, z, i, 0);
+            g.K = kw1Var.X6();
+            g.O = 0L;
+            g.L = false;
+            g.Q = j;
+            g.R = kw1Var.j7();
+            g.T = kw1Var.y5;
+            kw1Var.getSendMessagesHelper().q0(g);
+            kw1Var.E4();
         }
     }
 }

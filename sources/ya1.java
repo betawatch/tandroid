@@ -1,118 +1,46 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class ya1 implements o16, Serializable {
-    public static final Object NO_RECEIVER = xa1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient o16 reflected;
-    private final String signature;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ya1 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public ya1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    public /* synthetic */ ya1(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // o16
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override // o16
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public o16 compute() {
-        o16 o16Var = this.reflected;
-        if (o16Var != null) {
-            return o16Var;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        switch (this.a) {
+            case 0:
+                boolean z = SystemClock.elapsedRealtime() - ((za1) this.b).r > 1000;
+                ((za1) this.b).r = SystemClock.elapsedRealtime();
+                ((za1) this.b).s = videoFrame.getRotatedWidth();
+                ((za1) this.b).w = videoFrame.getRotatedHeight();
+                ((za1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((za1) this.b).x) {
+                    ((za1) this.b).x = true;
+                    bm.f3(((za1) this.b).y);
+                    break;
+                }
+                break;
+            default:
+                ((og5) this.b).s = SystemClock.elapsedRealtime();
+                ((og5) this.b).w = videoFrame.getRotatedWidth();
+                ((og5) this.b).x = videoFrame.getRotatedHeight();
+                yuc yucVar = ((og5) this.b).c;
+                if (yucVar != null) {
+                    yucVar.d.onFrame(videoFrame);
+                    break;
+                }
+                break;
         }
-        o16 computeReflected = computeReflected();
-        this.reflected = computeReflected;
-        return computeReflected;
-    }
-
-    public o16 computeReflected() {
-        rf9.a.getClass();
-        return this;
-    }
-
-    @Override // n16
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public p16 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (!this.isTopLevel) {
-            return rf9.a(cls);
-        }
-        rf9.a.getClass();
-        return new b18(cls);
-    }
-
-    @Override // o16
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract o16 getReflected();
-
-    @Override // o16
-    public t16 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override // o16
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override // o16
-    public u16 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override // o16
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override // o16
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override // o16
-    public boolean isOpen() {
-        return getReflected().isOpen();
     }
 }

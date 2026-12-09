@@ -1,38 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class gr7 extends View implements qy5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ rr7 d;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 gr7, still in use, count: 1, list:
+  (r0v0 gr7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 gr7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class gr7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gr7(rr7 rr7Var, Context context) {
-        super(context);
-        this.d = rr7Var;
-        this.a = new Paint();
+    public static final SparseArray a;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(svb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, f10.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{qo2.o(themedColor, (alpha * yt7.H3) / yt7.H4), qo2.o(themedColor, (alpha * yt7.F2) / yt7.H4), qo2.o(themedColor, (alpha * 96) / yt7.H4), qo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    public gr7(int i) {
+    }
+
+    public static gr7 valueOf(String str) {
+        return (gr7) Enum.valueOf(gr7.class, str);
+    }
+
+    public static gr7[] values() {
+        return (gr7[]) b.clone();
     }
 }

@@ -1,44 +1,64 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zcc {
-    public final wb0 a;
-    public final String b;
-    public final v54 c;
-    public final qac d;
-    public final adc e;
+public final /* synthetic */ class zcc implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndc b;
+    public final /* synthetic */ dlc c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
 
-    public zcc(wb0 wb0Var, String str, v54 v54Var, qac qacVar, adc adcVar) {
-        this.a = wb0Var;
-        this.b = str;
-        this.c = v54Var;
-        this.d = qacVar;
-        this.e = adcVar;
+    public /* synthetic */ zcc(ndc ndcVar, dlc dlcVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = ndcVar;
+        this.c = dlcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    public final void a(sa0 sa0Var, bdc bdcVar) {
-        qac qacVar = this.d;
-        if (qacVar == null) {
-            i8d.i("Null transformer");
-            return;
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        dlc dlcVar = this.c;
+        ndc ndcVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    ndcVar.L(j, false);
+                    dv7.e().k(dv7.U4, 1, kh6.M0(bool.booleanValue() ? 2131743535 : 2131743534, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    dlcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
+                    break;
+                }
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    ndcVar.L(j, false);
+                    dv7.e().k(dv7.U4, 1, kh6.M0(bool2.booleanValue() ? 2131743535 : 2131743534, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    dlcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
+                    break;
+                }
         }
-        adc adcVar = this.e;
-        we3 we3Var = adcVar.c;
-        wb0 b = this.a.b(sa0Var.c);
-        ta0 ta0Var = new ta0();
-        ta0Var.h = new HashMap();
-        ta0Var.f = Long.valueOf(adcVar.a.d());
-        ta0Var.g = Long.valueOf(adcVar.b.d());
-        ta0Var.a = this.b;
-        ta0Var.e = new r54(this.c, (byte[]) qacVar.apply(sa0Var.b));
-        ta0Var.c = sa0Var.a;
-        mb0 mb0Var = sa0Var.d;
-        if (mb0Var != null) {
-            ta0Var.d = mb0Var.a;
-        }
-        we3Var.b.execute(new jp1(we3Var, b, bdcVar, ta0Var.b(), (byte) 12));
     }
 }

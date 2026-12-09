@@ -1,63 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bk8 extends ce9 {
-    public final Drawable g3;
-    public final Paint h3;
-    public final RectF i3;
+public final class bk8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public bk8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.h3 = paint;
-        this.i3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-ul.M(10.0f));
-        ak8 ak8Var = new ak8(this);
-        setItemAnimator(ak8Var);
-        ak8Var.C = false;
-        ak8Var.m = false;
-        setPadding(ul.M(12.0f), ul.M(12.0f), ul.M(12.0f), ul.M(6.0f));
-        paint.setColor(2130706432);
-        this.g3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
+    public /* synthetic */ bk8(PhotoViewer photoViewer, boolean z, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = z;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - ul.M(87.0f);
-            Drawable drawable = this.g3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, ul.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
-                return;
-            }
-            float M = i2 - ul.M(6.0f);
-            float M2 = ul.M(6.0f);
-            float M3 = ul.M(6.0f) + i;
-            float M4 = ul.M(103.0f);
-            RectF rectF = this.i3;
-            rectF.set(M, M2, M3, M4);
-            canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), this.h3);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    photoViewer.x = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    photoViewer.M = null;
+                    break;
+                }
+                break;
+            case 3:
+                photoViewer.b8 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    photoViewer.i3.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    if (!z) {
+                        photoViewer.Y0.setVisibility(4);
+                    }
+                    photoViewer.x = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    if (!z) {
+                        photoViewer.G.setVisibility(4);
+                        if (photoViewer.j0.getTag() != null) {
+                            photoViewer.j0.setVisibility(4);
+                        }
+                        if (photoViewer.R1.getTag() != null) {
+                            photoViewer.R1.setVisibility(4);
+                        }
+                    }
+                    photoViewer.M = null;
+                    break;
+                }
+                break;
+            default:
+                if (animator.equals(photoViewer.b8)) {
+                    photoViewer.b8 = new AnimatorSet();
+                    if (z) {
+                        photoViewer.V7.setVisibility(0);
+                        photoViewer.W7.setVisibility(0);
+                        AnimatorSet animatorSet = photoViewer.b8;
+                        fl8 fl8Var = photoViewer.V7;
+                        Property property = View.TRANSLATION_Y;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(fl8Var, (Property<fl8, Float>) property, 0.0f), ObjectAnimator.ofFloat(photoViewer.W7, (Property<oc2, Float>) property, 0.0f));
+                    } else {
+                        if (photoViewer.R4) {
+                            photoViewer.k0.setVisibility(8);
+                            photoViewer.k0.setAlpha(0.0f);
+                            photoViewer.k0.setBackgroundColor(photoViewer.d2 == 11 ? -16777216 : 2130706432);
+                        }
+                        photoViewer.V7.setVisibility(4);
+                        photoViewer.W7.setVisibility(4);
+                        AnimatorSet animatorSet2 = photoViewer.b8;
+                        rp0 rp0Var = photoViewer.Q0;
+                        Property property2 = View.TRANSLATION_Y;
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(rp0Var, (Property<rp0, Float>) property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, (Property<rp0, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, (Property<lk3, Float>) property2, 0.0f));
+                    }
+                    photoViewer.b8.addListener(new v48(this, (byte) 18));
+                    photoViewer.b8.setDuration(200L);
+                    photoViewer.b8.setInterpolator(bm.F);
+                    photoViewer.b8.start();
+                    break;
+                }
+                break;
         }
     }
 }

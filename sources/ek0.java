@@ -1,53 +1,12 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.app.KeyguardManager;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ek0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final WeakReference b;
-
-    public ek0(qk0 qk0Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new WeakReference(qk0Var);
-                break;
-            default:
-                this.b = new WeakReference(qk0Var);
-                break;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        WeakReference weakReference = this.b;
-        switch (b) {
-            case 0:
-                if (weakReference.get() != null) {
-                    ((fk0) weakReference.get()).Y();
-                    break;
-                }
-                break;
-            case 1:
-                if (weakReference.get() != null) {
-                    ((qk0) weakReference.get()).n = false;
-                    break;
-                }
-                break;
-            default:
-                if (weakReference.get() != null) {
-                    ((qk0) weakReference.get()).o = false;
-                    break;
-                }
-                break;
-        }
-    }
-
-    public ek0(fk0 fk0Var) {
-        this.a = (byte) 0;
-        this.b = new WeakReference(fk0Var);
+public abstract class ek0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

@@ -1,62 +1,241 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class y18 extends TextView {
-    public boolean a;
-    public Drawable b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class y18 extends au2 {
+    public final /* synthetic */ byte d;
 
-    public y18(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+    public y18(ra6 ra6Var, byte b) {
+        this.d = b;
+        this.a = TLObject.FLAG_31;
+        this.c = new Rect();
+        this.b = ra6Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, ul.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int E = er8.E(16.0f, getHeight(), 2);
-            boolean z = fg6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(ul.M(7.0f), E, ul.M(23.0f), ul.M(16.0f) + E);
-            } else {
-                drawable.setBounds(getWidth() - ul.M(23.0f), E, getWidth() - ul.M(7.0f), ul.M(16.0f) + E);
-            }
-            this.b.draw(canvas);
+    @Override // au2
+    public final int a(View view) {
+        int x;
+        int i;
+        switch (this.d) {
+            case 0:
+                uf9 uf9Var = (uf9) view.getLayoutParams();
+                x = tf9.x(view);
+                i = ((ViewGroup.MarginLayoutParams) uf9Var).rightMargin;
+                break;
+            default:
+                uf9 uf9Var2 = (uf9) view.getLayoutParams();
+                x = tf9.v(view);
+                i = ((ViewGroup.MarginLayoutParams) uf9Var2).bottomMargin;
+                break;
+        }
+        return x + i;
+    }
+
+    @Override // au2
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                uf9 uf9Var = (uf9) view.getLayoutParams();
+                Rect rect = ((uf9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) uf9Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) uf9Var).rightMargin;
+                break;
+            default:
+                uf9 uf9Var2 = (uf9) view.getLayoutParams();
+                Rect rect2 = ((uf9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) uf9Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) uf9Var2).bottomMargin;
+                break;
+        }
+        return measuredWidth + i;
+    }
+
+    @Override // au2
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                uf9 uf9Var = (uf9) view.getLayoutParams();
+                Rect rect = ((uf9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) uf9Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) uf9Var).bottomMargin;
+                break;
+            default:
+                uf9 uf9Var2 = (uf9) view.getLayoutParams();
+                Rect rect2 = ((uf9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) uf9Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) uf9Var2).rightMargin;
+                break;
+        }
+        return measuredHeight + i;
+    }
+
+    @Override // au2
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                uf9 uf9Var = (uf9) view.getLayoutParams();
+                w = tf9.w(view);
+                i = ((ViewGroup.MarginLayoutParams) uf9Var).leftMargin;
+                break;
+            default:
+                uf9 uf9Var2 = (uf9) view.getLayoutParams();
+                w = tf9.y(view);
+                i = ((ViewGroup.MarginLayoutParams) uf9Var2).topMargin;
+                break;
+        }
+        return w - i;
+    }
+
+    @Override // au2
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((ra6) this.b).m;
+            default:
+                return ((ra6) this.b).n;
         }
     }
 
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(ul.M(fg6.a0 ? 27.0f : 12.0f), ul.M(6.0f), ul.M(fg6.a0 ? 12.0f : 27.0f), ul.M(6.0f));
-            setBackground(jvb.d(0, jvb.b(1090519039), ul.M(32.0f)));
-        } else {
-            setPadding(ul.M(24.0f), ul.M(14.0f), ul.M(24.0f), ul.M(14.0f));
-            setBackground(jvb.d(0, jvb.b(-14145495), 0.0f));
+    @Override // au2
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                ra6 ra6Var = (ra6) this.b;
+                i = ra6Var.m;
+                D = ra6Var.D();
+                break;
+            default:
+                ra6 ra6Var2 = (ra6) this.b;
+                i = ra6Var2.n;
+                D = ra6Var2.B();
+                break;
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        return i - D;
+    }
+
+    @Override // au2
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((ra6) this.b).D();
+            default:
+                return ((ra6) this.b).B();
         }
-        invalidate();
+    }
+
+    @Override // au2
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((ra6) this.b).k;
+            default:
+                return ((ra6) this.b).l;
+        }
+    }
+
+    @Override // au2
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((ra6) this.b).l;
+            default:
+                return ((ra6) this.b).k;
+        }
+    }
+
+    @Override // au2
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((ra6) this.b).C();
+            default:
+                return ((ra6) this.b).I();
+        }
+    }
+
+    @Override // au2
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                ra6 ra6Var = (ra6) this.b;
+                return (ra6Var.m - ra6Var.C()) - ra6Var.D();
+            default:
+                return ((ra6) this.b).J();
+        }
+    }
+
+    @Override // au2
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                ra6 ra6Var = (ra6) this.b;
+                Rect rect = (Rect) this.c;
+                ra6Var.K(view, rect);
+                return rect.right;
+            default:
+                ra6 ra6Var2 = (ra6) this.b;
+                Rect rect2 = (Rect) this.c;
+                ra6Var2.K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override // au2
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                ra6 ra6Var = (ra6) this.b;
+                Rect rect = (Rect) this.c;
+                ra6Var.K(view, rect);
+                return rect.left;
+            default:
+                ra6 ra6Var2 = (ra6) this.b;
+                Rect rect2 = (Rect) this.c;
+                ra6Var2.K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override // au2
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((ra6) this.b).b;
+                if (recyclerView != null) {
+                    int O = recyclerView.e.O();
+                    while (i2 < O) {
+                        recyclerView.e.N(i2).offsetLeftAndRight(i);
+                        i2++;
+                    }
+                    break;
+                }
+                break;
+            default:
+                RecyclerView recyclerView2 = ((ra6) this.b).b;
+                if (recyclerView2 != null) {
+                    int O2 = recyclerView2.e.O();
+                    while (i2 < O2) {
+                        recyclerView2.e.N(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

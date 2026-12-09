@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class o0f implements nx7 {
-    public static final o0f a = new o0f();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class o0f extends zcd {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o0f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // zcd
+    public final void P(Status status, dv5 dv5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                i9f.a(status, dv5Var, this.c);
+                break;
         }
-        throw null;
+    }
+
+    @Override // zcd
+    public final void f(Status status, w74 w74Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                i9f.a(status, w74Var, this.c);
+                break;
+        }
+    }
+
+    private final void T(Status status, w74 w74Var) {
+    }
+
+    private final void U(Status status, dv5 dv5Var) {
     }
 }

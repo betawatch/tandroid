@@ -1,54 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class wd5 extends mre {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ zd5 c;
+public final class wd5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xe5 b;
 
-    public wd5(zd5 zd5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = zd5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public /* synthetic */ wd5(xe5 xe5Var, byte b) {
+        this.a = b;
+        this.b = xe5Var;
     }
 
-    @Override // mre
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // mre
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        zd5 zd5Var = this.c;
-        if (i < size && i2 < zd5Var.e.size()) {
-            return ((re2) arrayList.get(i)).equals(zd5Var.e.get(i2));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xe5 xe5Var = this.b;
+        switch (b) {
+            case 0:
+                xe5Var.K1.setVisibility(4);
+                xe5Var.L1.setVisibility(4);
+                xe5Var.J1.setVisibility(4);
+                break;
+            default:
+                xe5Var.W1 = null;
+                break;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = zd5Var.e;
-        ArrayList arrayList3 = zd5Var.e;
-        ArrayList arrayList4 = zd5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return k97.C1((i < arrayList.size() ? ((re2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == k97.C1((i2 < arrayList3.size() ? ((re2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
-        }
-        return k97.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == k97.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
-    }
-
-    @Override // mre
-    public final int c() {
-        zd5 zd5Var = this.c;
-        return zd5Var.f.size() + zd5Var.e.size();
-    }
-
-    @Override // mre
-    public final int d() {
-        return this.b.size() + this.a.size();
     }
 }

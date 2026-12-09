@@ -1,26 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class u0f {
-    public static final void a(lpc lpcVar, gp gpVar, m76 m76Var) {
-        AutoCloseable autoCloseable;
-        gpVar.getClass();
-        m76Var.getClass();
-        mpc mpcVar = lpcVar.a;
-        synchronized (mpcVar.a) {
-            autoCloseable = (AutoCloseable) mpcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
-        }
-        r0a r0aVar = (r0a) autoCloseable;
-        if (r0aVar == null || r0aVar.c) {
-            return;
-        }
-        r0aVar.a(gpVar, m76Var);
-        l76 l76Var = ((w76) m76Var).b;
-        if (l76Var == l76.b || l76Var.compareTo(l76.d) >= 0) {
-            gpVar.g();
-        } else {
-            m76Var.a(new ge3(m76Var, gpVar, (byte) 1));
-        }
+public final class u0f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ u0f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void a(int i) {
     }
 }

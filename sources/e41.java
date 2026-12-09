@@ -1,184 +1,267 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e41 extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public class e41 {
+    public static e41 x;
+    public int a;
+    public int b;
+    public r21 c;
+    public fya d;
+    public final i31 e;
+    public final u21 f;
+    public final e g;
+    public final FrameLayout h;
+    public final Runnable i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public a31 q;
+    public h31 r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public Runnable w;
 
-    public /* synthetic */ e41(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e41(e eVar, FrameLayout frameLayout, i31 i31Var, int i) {
+        this.i = new t21(this, (byte) 2);
+        this.s = true;
+        this.v = true;
+        this.e = i31Var;
+        this.o = !(i31Var instanceof j31);
+        this.f = new u21(this, i31Var, frameLayout);
+        this.g = eVar;
+        this.h = frameLayout;
+        this.j = i;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        k97 k97Var;
-        GroupCallMessage groupCallMessage;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((h41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
+    public static void a(FrameLayout frameLayout, a31 a31Var) {
+        if (frameLayout != null) {
+            frameLayout.setTag(R.id.bulletin_delegate_tag, a31Var);
+        }
+    }
+
+    public static void d(FrameLayout frameLayout) {
+        e41 e41Var;
+        int childCount = frameLayout.getChildCount();
+        int i = 0;
+        while (true) {
+            if (i >= childCount) {
+                e41Var = null;
                 break;
-            case 1:
-                ag1 ag1Var = (ag1) obj;
-                q11.u(ag1Var.getContext(), "https://fragment.com/username/" + ((bg1) ag1Var.N).e.r);
+            }
+            View childAt = frameLayout.getChildAt(i);
+            if (childAt instanceof i31) {
+                e41Var = ((i31) childAt).bulletin;
                 break;
-            case 2:
-                ((dh1) obj).finishFragment();
-                break;
-            case 3:
-                ((xv0) obj).run();
-                break;
-            case 4:
-                u52 u52Var = (u52) obj;
-                wyc.O0(u52Var.J, u52Var.c, u52Var.getContext());
-                break;
-            case 5:
-                mc4 mc4Var = (mc4) obj;
-                ic4 ic4Var = mc4Var.P;
-                if (ic4Var != null && (k97Var = mc4Var.Q) != null) {
-                    mr7 mr7Var = (mr7) ic4Var;
-                    if (mr7Var.o3 == 0) {
-                        at7 at7Var = mr7Var.F3.o0;
-                        TLRPC.Message message = k97Var.k;
-                        at7Var.getClass();
-                        String g = at7.g(message);
-                        HashSet hashSet = at7Var.h;
-                        if (!hashSet.remove(g)) {
-                            hashSet.add(g);
+            }
+            i++;
+        }
+        if (e41Var != null) {
+            e41Var.c(0L, xi7.e1().getBoolean("view_animations", true));
+        }
+    }
+
+    public static void e() {
+        e41 e41Var = x;
+        if (e41Var != null) {
+            e41Var.b();
+        }
+    }
+
+    public static e41 f(FrameLayout frameLayout, i31 i31Var, int i) {
+        return frameLayout == null ? new b31() : new e41(null, frameLayout, i31Var, i);
+    }
+
+    public static e41 g(e eVar, i31 i31Var, int i) {
+        if (eVar == null) {
+            return new b31();
+        }
+        if (eVar instanceof kw1) {
+            do4 do4Var = i31.IN_OUT_OFFSET_Y;
+            i31Var.e(-2, 1);
+        } else if (eVar instanceof bm3) {
+            do4 do4Var2 = i31.IN_OUT_OFFSET_Y;
+            i31Var.e(-1, 0);
+        }
+        return new e41(eVar, eVar.getBulletinLayoutContainer(), i31Var, i);
+    }
+
+    public static void h(FrameLayout frameLayout) {
+        if (frameLayout != null) {
+            frameLayout.setTag(R.id.bulletin_delegate_tag, null);
+        }
+    }
+
+    public final void b() {
+        c(0L, xi7.e1().getBoolean("view_animations", true));
+    }
+
+    public final void c(long j, boolean z) {
+        i31 i31Var = this.e;
+        if (i31Var == null || !this.m) {
+            return;
+        }
+        byte b = 0;
+        this.m = false;
+        if (x == this) {
+            x = null;
+        }
+        WeakHashMap weakHashMap = aqc.a;
+        byte b2 = 1;
+        if (i31Var.isLaidOut() || this.u) {
+            i31Var.removeCallbacks(this.i);
+            if (z) {
+                i31Var.transitionRunningExit = true;
+                i31Var.delegate = this.q;
+                i31Var.invalidate();
+                if (j >= 0 && !this.l) {
+                    e31 e31Var = new e31();
+                    e31Var.a = j;
+                    this.r = e31Var;
+                } else if (i31Var != null && this.r == null) {
+                    this.r = i31Var.createTransition();
+                }
+                h31 h31Var = this.r;
+                Objects.requireNonNull(i31Var);
+                h31Var.C(i31Var, new s21(i31Var, b), new t21(this, b), new dx(this, (byte) 2));
+                return;
+            }
+        }
+        a31 a31Var = this.q;
+        if (a31Var != null && !i31Var.top) {
+            a31Var.b(0.0f);
+            this.q.c(this);
+        }
+        i31Var.onExitTransitionStart();
+        i31Var.onExitTransitionEnd();
+        i31Var.onHide();
+        if (this.h != null) {
+            bm.f3(new t21(this, b2));
+        }
+        i31Var.onDetach();
+        Runnable runnable = this.w;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void i(boolean z) {
+        i31 i31Var;
+        boolean z2 = z && this.o;
+        if (this.n == z2 || (i31Var = this.e) == null) {
+            return;
+        }
+        this.n = z2;
+        Runnable runnable = this.i;
+        if (!z2) {
+            i31Var.removeCallbacks(runnable);
+            return;
+        }
+        int i = this.j;
+        if (i >= 0) {
+            i31Var.postDelayed(runnable, i);
+        }
+    }
+
+    public e41 j() {
+        k(false);
+        return this;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View$OnLayoutChangeListener, r21] */
+    public final void k(final boolean z) {
+        FrameLayout frameLayout;
+        if (this.m || (frameLayout = this.h) == 0) {
+            return;
+        }
+        this.m = true;
+        i31 i31Var = this.e;
+        i31Var.setTop(z);
+        CharSequence accessibilityText = i31Var.getAccessibilityText();
+        if (accessibilityText != null) {
+            bm.j2(accessibilityText);
+        }
+        ViewParent parent = i31Var.getParent();
+        u21 u21Var = this.f;
+        if (parent != u21Var) {
+            bqb.d("Layout has incorrect parent");
+            return;
+        }
+        e41 e41Var = x;
+        if (e41Var != null) {
+            e41Var.b();
+        }
+        x = this;
+        i31Var.onAttach(this);
+        ?? r2 = new View.OnLayoutChangeListener() { // from class: r21
+            @Override // android.view.View.OnLayoutChangeListener
+            public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+                e41 e41Var2 = e41.this;
+                a31 a31Var = e41Var2.q;
+                if ((a31Var == null || a31Var.a()) && !z) {
+                    a31 a31Var2 = e41Var2.q;
+                    int e = a31Var2 != null ? a31Var2.e(e41Var2.a) : 0;
+                    int i9 = e41Var2.p;
+                    if (i9 != e) {
+                        fya fyaVar = e41Var2.d;
+                        if (fyaVar == null || !fyaVar.f) {
+                            fya fyaVar2 = new fya(new fo4(i9));
+                            gya gyaVar = new gya();
+                            gyaVar.i = e;
+                            gyaVar.b(900.0f);
+                            gyaVar.a(1.0f);
+                            fyaVar2.m = gyaVar;
+                            e41Var2.d = fyaVar2;
+                            byte b = 1;
+                            fyaVar2.b(new q20(e41Var2, b));
+                            e41Var2.d.a(new qx0(e41Var2, b));
+                        } else {
+                            fyaVar.m.i = e;
                         }
-                        at7Var.b.a(message);
-                        break;
+                        e41Var2.d.h();
                     }
                 }
-                break;
-            case 6:
-                fe5 fe5Var = (fe5) obj;
-                ce5 ce5Var = fe5Var.J;
-                if (ce5Var != null && (groupCallMessage = fe5Var.I) != null) {
-                    ((wb5) ce5Var).a(groupCallMessage);
-                    break;
-                }
-                break;
-            case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
-                break;
-            case 8:
-                z86 z86Var = ((r86) obj).c;
-                go0.y0(z86Var.n1, z86Var.H0, z86Var.R1, null);
-                break;
-            case 9:
-                ((uk6) obj).p(false);
-                break;
-            case 10:
-                break;
-            case 11:
-                ((ajb) obj).S1.T();
-                break;
-            case 12:
-                e2d e2dVar = (e2d) obj;
-                Activity parentActivity = e2dVar.getParentActivity();
-                i = ((e) e2dVar).currentAccount;
-                wyc.O0(i, e2dVar.getResourceProvider(), parentActivity);
-                break;
-            default:
-                u2d u2dVar = (u2d) obj;
-                Activity parentActivity2 = u2dVar.getParentActivity();
-                i2 = ((e) u2dVar).currentAccount;
-                wyc.O0(i2, u2dVar.getResourceProvider(), parentActivity2);
-                break;
+            }
+        };
+        this.c = r2;
+        frameLayout.addOnLayoutChangeListener(r2);
+        i31Var.addOnLayoutChangeListener(new v21(this, z));
+        if (!this.u) {
+            i31Var.addOnAttachStateChangeListener(new id(this, (byte) 4));
+        }
+        frameLayout.addView(u21Var);
+    }
+
+    public final void l() {
+        i31 i31Var = this.e;
+        if (i31Var != null) {
+            i31Var.updatePosition();
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setColor(svb.w0(svb.Di, ((u52) obj).c));
-                textPaint.setUnderlineText(false);
-                break;
-            case 5:
-                textPaint.setColor(svb.w0(svb.J6, ((mc4) obj).b));
-                textPaint.setUnderlineText(false);
-                break;
-            case 6:
-                break;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = svb.Xc;
-                z86 z86Var = ((r86) obj).c;
-                int i2 = z86.N2;
-                textPaint.setColor(svb.w0(i, z86Var.H0));
-                break;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 10:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((gs8) obj).l2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
-                    break;
-                }
-                break;
-            case 11:
-                textPaint.setUnderlineText(false);
-                break;
-            case 12:
-                textPaint.setColor(((e2d) obj).getThemedColor(svb.Di));
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setColor(((u2d) obj).getThemedColor(svb.Di));
-                textPaint.setUnderlineText(false);
-                break;
-        }
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(TextPaint textPaint) {
+    public e41() {
+        this.i = new t21(this, (byte) 2);
+        this.o = true;
+        this.s = true;
+        this.v = true;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
     }
 }

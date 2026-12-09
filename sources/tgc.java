@@ -1,127 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tgc extends FrameLayout implements kvb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final sgc d;
-    public final sgc e;
-    public int f;
-    public int h;
+public final class tgc extends wgc {
+    public static boolean h = true;
+    public final int e;
+    public final fvb f;
 
-    public tgc(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ul.o());
-        textView.setText(fg6.M0(2131743488, null));
-        linearLayout.addView(textView, n0f.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(ul.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, n0f.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), n0f.p(-2, 1, 17.0f, 1));
-        sgc sgcVar = new sgc(activity);
-        this.d = sgcVar;
-        sgcVar.setPadding(ul.M(10.0f), ul.M(5.0f), ul.M(10.0f), ul.M(7.0f));
-        sgcVar.setTypeface(ul.o());
-        sgcVar.setTextSize(1, 14.22f);
-        sgcVar.setText(fg6.M0(2131743507, null));
-        linearLayout2.addView(sgcVar, n0f.o(-2, 30));
-        linearLayout2.addView(new Space(activity), n0f.p(-2, 1, 17.0f, 1));
-        sgc sgcVar2 = new sgc(activity);
-        this.e = sgcVar2;
-        sgcVar2.setPadding(ul.M(10.0f), ul.M(5.0f), ul.M(10.0f), ul.M(7.0f));
-        sgcVar2.setTypeface(ul.o());
-        sgcVar2.setTextSize(1, 14.22f);
-        sgcVar2.setText(fg6.M0(2131743497, null));
-        linearLayout2.addView(sgcVar2, n0f.o(-2, 30));
-        linearLayout2.addView(new Space(activity), n0f.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, n0f.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, n0f.e(-1, -1, yt7.D1));
-        updateColors();
+    public tgc(String str, int i, fvb fvbVar) {
+        super(str, (fvb) null);
+        this.e = i;
+        this.f = fvbVar;
     }
 
-    public static String a(qgc qgcVar) {
-        if (qgcVar == null) {
-            return "";
+    @Override // wgc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(nwb.x0(null, z ? nwb.Yc : nwb.Wc, false));
+            } else {
+                textPaint.setColor(nwb.x0(null, z ? nwb.Xc : nwb.Vc, false));
+            }
         }
-        String str = qgcVar.f;
-        String valueOf = String.valueOf(qgcVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
+        fvb fvbVar = this.f;
+        if (fvbVar != null) {
+            fvbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
-        return f10.i(valueOf, str);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = ul.q.x;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(ul.q.y, TLObject.FLAG_31);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        TextView textView;
-        sgc sgcVar;
-        sgc sgcVar2;
-        TextView textView2 = this.b;
-        if (textView2 == null || (textView = this.c) == null || (sgcVar = this.d) == null || (sgcVar2 = this.e) == null) {
-            return;
-        }
-        textView2.setTextColor(svb.x0(null, svb.G6, false));
-        textView.setTextColor(svb.x0(null, svb.y6, false));
-        int i = svb.I6;
-        sgcVar.setTextColor(svb.x0(null, i, false));
-        int r1 = svb.r1(svb.I.o() ? 0.3f : 0.15f, svb.x0(null, i, false));
-        if (sgcVar.getBackground() == null) {
-            sgcVar.setBackground(svb.f0(r1, 7, ul.M(8.0f)));
-        } else if (r1 != this.f) {
-            svb.H1(sgcVar.getBackground(), r1, true);
-        }
-        int i2 = svb.q7;
-        sgcVar2.setTextColor(svb.x0(null, i2, false));
-        int r12 = svb.r1(svb.I.o() ? 0.3f : 0.15f, svb.x0(null, i2, false));
-        if (sgcVar2.getBackground() == null) {
-            sgcVar2.setBackground(svb.f0(r12, 7, ul.M(8.0f)));
-        } else if (r12 != this.h) {
-            svb.H1(sgcVar2.getBackground(), r12, true);
-        }
-        this.f = r1;
-        this.h = r12;
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

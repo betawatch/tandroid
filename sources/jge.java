@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jge implements nx7 {
+public final class jge implements sy7 {
     public static final jge a = new jge();
-    public static final yd4 b = new yd4("errorCode", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("isColdCall", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("imageInfo", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("subjectSegmenterOptions", f10.n(pvb.p(kvd.class, new ftd(4))));
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        l5e l5eVar = (l5e) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, l5eVar.a);
-        ox7Var.a(c, l5eVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, l5eVar.c);
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

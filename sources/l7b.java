@@ -1,70 +1,135 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.SpannableString;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class l7b extends AnimatorListenerAdapter {
-    public final /* synthetic */ ub9 a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ yd6[] c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ RectF e;
-    public final /* synthetic */ t4b f;
-    public final /* synthetic */ t7b h;
+public final class l7b extends LinearLayout implements zu7 {
+    public long a;
+    public final int b;
+    public final pi2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    public l7b(t7b t7bVar, ub9 ub9Var, View view, yd6[] yd6VarArr, boolean[] zArr, RectF rectF, t4b t4bVar) {
-        this.h = t7bVar;
-        this.a = ub9Var;
-        this.b = view;
-        this.c = yd6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = t4bVar;
+    public l7b(int i, iwb iwbVar, Context context) {
+        super(context);
+        this.e = -1L;
+        this.b = i;
+        this.a = njc.h(i).e();
+        setOrientation(1);
+        setGravity(21);
+        TextView textView = new TextView(context);
+        int i2 = nwb.G6;
+        lxb.X(textView, i2, iwbVar);
+        lu2.q(13.0f, 1, 2131744745, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(bm.o());
+        addView(textView, k1f.r(-2, -2, 5));
+        pi2 pi2Var = new pi2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
+        this.c = pi2Var;
+        pi2Var.n = true;
+        pi2Var.getDrawable().r(false, true);
+        pi2Var.setTypeface(bm.o());
+        lxb.U(pi2Var, i2, iwbVar);
+        pi2Var.setTextSize(bm.M(13.0f));
+        pi2Var.setGravity(5);
+        pi2Var.setPadding(bm.M(19.0f), 0, 0, 0);
+        addView(pi2Var, k1f.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        k66 k66Var;
-        t7b t7bVar = this.h;
-        mb4 mb4Var = t7bVar.A1;
-        mb4Var.setVisibility(4);
-        mb4Var.setPaused(true);
-        ub9 ub9Var = this.a;
-        if (ub9Var != null) {
-            ub9Var.k = true;
+    public final void a(boolean z) {
+        long j;
+        boolean z2;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        s5b v = s5b.v(i, false);
+        pi2 pi2Var = this.c;
+        pi2Var.a();
+        if (this.a == njc.h(i).e()) {
+            z2 = !v.e;
+            j = v.m().amount;
+        } else {
+            TLRPC.TL_payments_starsRevenueStats h = tu0.g(i).h(this.a, false);
+            boolean z3 = h == null || h.status == null;
+            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
+            z2 = z3;
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        yd6 yd6Var = this.c[0];
-        if (yd6Var != null) {
-            yd6Var.setDrawStar(true);
-        }
-        super/*qy0*/.E();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                t7bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            t4b t4bVar = this.f;
-            if (t4bVar != null) {
-                t4bVar.run();
-            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new y8a(this, (byte) 19));
+            this.f.addListener(new h39(this, (byte) 27));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
         }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null || (k66Var = launchActivity.w0) == null) {
+        if (!z2) {
+            pi2Var.setText(kh6.E(j, ' '));
+            this.e = j;
             return;
         }
-        k66Var.c(true);
+        if (this.d == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.d = spannableString;
+            spannableString.setSpan(new tg6(bm.M(48.0f), pi2Var), 0, this.d.length(), 33);
+        }
+        pi2Var.c(this.d, z, true);
+        this.e = -1L;
+    }
+
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.B3) {
+            a(true);
+        } else if (i == dv7.F3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        dv7.f(i).b(this, dv7.B3);
+        dv7.f(i).b(this, dv7.F3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        dv7.f(i).n(this, dv7.B3);
+        dv7.f(i).n(this, dv7.F3);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
+        }
     }
 }

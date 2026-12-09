@@ -1,50 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Collection;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class w4e extends q4e {
-    public static final w4e e = new w4e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public abstract class w4e extends AbstractCollection implements Serializable {
+    public static final Object[] a = new Object[0];
 
-    public w4e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        sef.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // q4e, d4e
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // d4e
-    public final int i() {
-        return this.d;
+    public abstract int h(Object[] objArr);
+
+    public abstract int i();
+
+    public int j() {
+        return 0;
     }
 
-    @Override // d4e
-    public final boolean k() {
-        return false;
+    public boolean k() {
+        return true;
     }
 
-    @Override // d4e
-    public final Object[] l() {
-        return this.c;
+    public abstract Object[] l();
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        int length = objArr.length;
+        if (length < size) {
+            Object[] l = l();
+            if (l != null) {
+                return Arrays.copyOfRange(l, j(), i(), objArr.getClass());
+            }
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
+        } else if (length > size) {
+            objArr[size] = null;
+        }
+        h(objArr);
+        return objArr;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(a);
     }
 }

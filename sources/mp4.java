@@ -1,27 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class mp4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final /* synthetic */ np4 e;
+public final class mp4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ tp4 e;
 
-    public mp4(np4 np4Var, Context context, int i) {
-        this.e = np4Var;
-        this.d = context;
-        this.b = i;
-        int M = ul.M(18.0f);
-        this.c = M;
-        pp4 pp4Var = np4Var.Q;
-        bp4 bp4Var = pp4.p;
-        LinearLayout b = pp4Var.b(context, null, true, false, false);
-        b.setPadding(M, 0, M, 0);
+    public /* synthetic */ mp4(tp4 tp4Var, float f, float f2, int i, byte b) {
         this.a = b;
+        this.e = tp4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+    }
+
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        tp4 tp4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float A = bh4.A(f2, f3, f, f3);
+                tp4Var.getClass();
+                tp4Var.i.setX(A + (tp4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                tp4Var.l.setAlpha(f4);
+                tp4Var.j.setAlpha(f4);
+                break;
+            default:
+                float A2 = bh4.A(f2, f3, f, f3);
+                tp4Var.getClass();
+                tp4Var.i.setX(A2 + (tp4Var.f.getWidth() - i));
+                tp4Var.l.setAlpha(f);
+                tp4Var.j.setAlpha(f);
+                break;
+        }
     }
 }

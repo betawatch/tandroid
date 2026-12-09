@@ -1,16 +1,48 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class sx7 {
-    public final byte a;
-    public final ByteBuffer b;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sx7(int i, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = byteBuffer;
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
+        }
+        TLRPC.Document document = this.e;
+        if (document == null) {
+            return null;
+        }
+        String str = document.file_name_fixed;
+        String B = hf4.B(document);
+        if (B == null) {
+            return null;
+        }
+        String lowerCase = B.toLowerCase();
+        if (!str.endsWith(lowerCase)) {
+            str = bh4.y(str, ".", lowerCase);
+        }
+        File file = new File(bm.E0(), str);
+        if (!file.exists()) {
+            try {
+                hf4.H(i);
+                bm.E(hf4.K(this.e), file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return Uri.fromFile(file);
     }
 }

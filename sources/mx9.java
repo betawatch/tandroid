@@ -1,35 +1,13 @@
 // default package
 
-import android.view.Surface;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class mx9 implements ty9 {
-    public final nx9 a;
-    public final ty9 b;
+public interface mx9 {
+    void k(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
 
-    public mx9(nx9 nx9Var, ty9 ty9Var) {
-        this.a = nx9Var;
-        this.b = ty9Var;
-    }
-
-    @Override // ty9
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            ul.e3(new lx9(this, (byte) 0));
-        }
-        this.b.a(i, i2);
-    }
-
-    @Override // ty9
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // ty9
-    public final Surface getSurface() {
-        return this.b.getSurface();
-    }
+    void o(MediaFormat mediaFormat);
 }

@@ -1,54 +1,7 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zu7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
-
-    public zu7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(ip5 ip5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        gp5 gp5Var = (gp5) ip5Var;
-        gp5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(ip5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            gp5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return f10.k(sb, this.c, "]");
-    }
+public interface zu7 {
+    void didReceivedNotification(int i, int i2, Object... objArr);
 }

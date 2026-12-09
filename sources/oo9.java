@@ -1,112 +1,131 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class oo9 implements ts9, cn9 {
-    public final /* synthetic */ op9 a;
+public final class oo9 extends ImageView implements fwb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final iwb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public /* synthetic */ oo9(op9 op9Var) {
-        this.a = op9Var;
+    public oo9(int i, iwb iwbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = nwb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = iwbVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        w7f.a(this);
+        updateColors();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(en9 en9Var, cq9 cq9Var, boolean z) {
-        int spanEnd;
-        int i;
-        char c;
-        Editable text;
-        op9 op9Var = this.a;
-        mp9 mp9Var = op9Var.q3;
-        Editable text2 = en9Var.getText();
-        if (text2 == null) {
-            i = -1;
-            spanEnd = -1;
+    public final void a() {
+        e(this.a);
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.Di));
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (this.s) {
+            this.s = false;
+            updateColors();
+        }
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        qo9 qo9Var = new qo9(getContext(), this.b);
+        qo9Var.d = this.f;
+        qo9Var.a(this.d);
+        setImageDrawable(qo9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (!this.c) {
+            bm.O3(this, i);
+            return;
+        }
+        qo9 qo9Var = new qo9(getContext(), i);
+        qo9Var.d = this.f;
+        qo9Var.a(this.d);
+        bm.P3(this, qo9Var);
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(t63.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof qo9) {
+            ((qo9) getDrawable()).a(z);
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        boolean z = this.r;
+        iwb iwbVar = this.h;
+        if (!z) {
+            setBackground(nwb.Z(nwb.w0(this.f, iwbVar), nwb.w0(nwb.i6, iwbVar), bm.M(this.e), bm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(nwb.w0(nwb.G6, iwbVar), PorterDuff.Mode.SRC_IN));
         } else {
-            int spanStart = text2.getSpanStart(cq9Var);
-            spanEnd = text2.getSpanEnd(cq9Var);
-            i = spanStart;
-        }
-        if (i < 0 || spanEnd <= i) {
-            return;
-        }
-        if (z) {
-            op9Var.r3(false);
-            mp9Var.C(new np9(op9Var, en9Var, i, spanEnd, cq9Var), en9Var);
-            return;
-        }
-        TL_iv.textButton textbutton = cq9Var.a;
-        if (textbutton != null) {
-            co9 co9Var = op9Var.S3;
-            if (co9Var != null) {
-                co9Var.d();
-            }
-            TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
-            if (richButtonStyle != null) {
-                if (richButtonStyle.bg_primary) {
-                    c = 2;
-                } else if (richButtonStyle.bg_danger) {
-                    c = 3;
-                } else if (richButtonStyle.bg_success) {
-                    c = 0;
-                }
-                if (richButtonStyle == null) {
-                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                }
-                richButtonStyle.flags = 0;
-                richButtonStyle.bg_primary = c != 1;
-                richButtonStyle.bg_danger = c != 2;
-                richButtonStyle.bg_success = c != 3;
-                richButtonStyle.link = false;
-                textbutton.style = richButtonStyle;
-                text = en9Var.getText();
-                if (text != null || text.getSpanStart(cq9Var) < 0) {
-                }
-                fr9 fr9Var = cq9Var.b;
-                if (fr9Var != null && cq9Var.c == en9Var) {
-                    fr9Var.h = null;
-                    fr9Var.a.a.h(en9Var);
-                    cq9Var.c = null;
-                }
-                text.removeSpan(cq9Var);
-                cq9 cq9Var2 = new cq9(textbutton);
-                cq9Var2.a(op9Var.o3, op9Var.p3, en9Var);
-                text.setSpan(cq9Var2, i, spanEnd, 33);
-                dw3 dw3Var = en9Var.U1;
-                if (dw3Var != null) {
-                    dw3Var.n();
-                }
-                en9Var.w2 = true;
-                en9Var.invalidate();
-                en9Var.requestLayout();
-                en9Var.f();
-                mp9Var.onContentChanged();
-                return;
-            }
-            c = 1;
-            if (richButtonStyle == null) {
-            }
-            richButtonStyle.flags = 0;
-            richButtonStyle.bg_primary = c != 1;
-            richButtonStyle.bg_danger = c != 2;
-            richButtonStyle.bg_success = c != 3;
-            richButtonStyle.link = false;
-            textbutton.style = richButtonStyle;
-            text = en9Var.getText();
-            if (text != null) {
-            }
+            int x0 = nwb.x0(null, this.s ? nwb.Di : nwb.G6, false);
+            setBackground(nwb.Z(nwb.v(nwb.w0(this.f, iwbVar), nwb.r1(0.1f, x0)), nwb.r1(0.1f, x0), bm.M(this.e), bm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
         }
     }
 }

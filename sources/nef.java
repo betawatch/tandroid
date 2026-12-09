@@ -1,74 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum nef {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(15),
-    I(16),
-    J(17),
-    K(18),
-    L(19),
-    M(20),
-    N(21),
-    O(22),
-    P(23),
-    Q(24),
-    R(25),
-    S(26),
-    T(27),
-    U(28),
-    V(29),
-    W(30),
-    X(31),
-    Y(32),
-    Z(33),
-    a0(34),
-    b0(35),
-    c0(36),
-    d0(37),
-    e0(38),
-    f0(39),
-    g0(40),
-    h0(41),
-    i0(42),
-    j0(43),
-    k0(44),
-    l0(45),
-    m0(46),
-    n0(47),
-    o0(48),
-    p0(49),
-    q0(50),
-    r0(51),
-    s0(52),
-    t0(53),
-    u0(54),
-    v0(55);
+public abstract class nef {
+    public static final xef a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    nef(int i) {
-        this.a = i;
+    static {
+        a = (fef.e && fef.d && !ese.a()) ? new xef((byte) 1) : new xef((byte) 0);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) < 65536) {
+                                throw new vef(i2, length2);
+                            }
+                            i2++;
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int b(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
+        }
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                pb5.i();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

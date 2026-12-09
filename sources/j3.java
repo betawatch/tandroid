@@ -4,16 +4,16 @@ import java.util.Comparator;
 import java.util.SortedMap;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class j3 extends e3 implements SortedMap {
     public SortedSet f;
-    public final /* synthetic */ yn7 h;
+    public final /* synthetic */ fp7 h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j3(yn7 yn7Var, SortedMap sortedMap) {
-        super(yn7Var, sortedMap, (byte) 0);
-        this.h = yn7Var;
+    public j3(fp7 fp7Var, SortedMap sortedMap) {
+        super(fp7Var, sortedMap, (byte) 0);
+        this.h = fp7Var;
     }
 
     public SortedSet c() {

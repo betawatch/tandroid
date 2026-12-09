@@ -1,12 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pv1 extends k97 {
-    @Override // k97
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+public final class pv1 implements mi7 {
+    public final /* synthetic */ pr1 a;
+    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ uv1 c;
+
+    public pv1(uv1 uv1Var, pr1 pr1Var, kw1 kw1Var) {
+        this.c = uv1Var;
+        this.a = pr1Var;
+        this.b = kw1Var;
+    }
+
+    @Override // mi7
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
+    }
+
+    @Override // mi7
+    public final void m(boolean z) {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }

@@ -1,104 +1,220 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import android.webkit.WebChromeClient;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import org.telegram.ui.j;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jv extends WebChromeClient {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class jv extends FrameLayout implements oub {
+    public final cv a;
+    public final gv b;
+    public yw c;
+    public yw d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public TL_iv.pageBlockCollage s;
+    public final iv w;
+    public final ay x;
+    public final /* synthetic */ o y;
 
-    public /* synthetic */ jv(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jv(o oVar, Activity activity, ay ayVar) {
+        super(activity);
+        this.y = oVar;
+        this.w = new iv(this);
+        this.x = ayVar;
+        cv cvVar = new cv((byte) 0, (Context) activity, (Object) this);
+        this.a = cvVar;
+        cvVar.i(new dv(this));
+        ev evVar = new ev(this);
+        evVar.O = new fv(this);
+        cvVar.setLayoutManager(evVar);
+        gv gvVar = new gv(this);
+        this.b = gvVar;
+        cvVar.setAdapter(gvVar);
+        addView(cvVar, k1f.c(-2.0f, -1));
+        setWillNotDraw(false);
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onHideCustomView() {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                super.onHideCustomView();
-                o oVar = ((j) callback).y;
-                if (oVar.P != null) {
-                    oVar.Q.setVisibility(4);
-                    oVar.Q.removeView(oVar.P);
-                    WebChromeClient.CustomViewCallback customViewCallback = oVar.T;
-                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
-                        oVar.T.onCustomViewHidden();
-                    }
-                    oVar.P = null;
-                    break;
-                }
-                break;
-            default:
-                super.onHideCustomView();
-                rx3 rx3Var = (rx3) callback;
-                FrameLayout frameLayout = rx3Var.k1;
-                if (rx3Var.j1 != null) {
-                    rx3Var.b.setVisibility(0);
-                    frameLayout.setVisibility(4);
-                    frameLayout.removeView(rx3Var.j1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = rx3Var.l1;
-                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        rx3Var.l1.onCustomViewHidden();
-                    }
-                    rx3Var.j1 = null;
-                    break;
-                }
-                break;
+    @Override // oub
+    public final void j(ArrayList arrayList) {
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
+        }
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            arrayList.add(ywVar2);
         }
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                o oVar = ((j) callback).y;
-                if (oVar.P == null) {
-                    oVar.P = view;
-                    oVar.T = customViewCallback;
-                    ul.f3(new c1(this, (byte) 21), 100L);
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
-                }
-            default:
-                rx3 rx3Var = (rx3) callback;
-                FrameLayout frameLayout = rx3Var.k1;
-                if (rx3Var.j1 == null && !rx3Var.C0()) {
-                    rx3Var.A0();
-                    rx3Var.j1 = view;
-                    rx3Var.b.setVisibility(4);
-                    frameLayout.setVisibility(0);
-                    frameLayout.addView(view, n0f.c(-1.0f, -1));
-                    rx3Var.l1 = customViewCallback;
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
+        }
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.k(this);
         }
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
-        switch (this.a) {
-            case 0:
-                onShowCustomView(view, customViewCallback);
-                break;
-            default:
-                onShowCustomView(view, customViewCallback);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
         }
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.s != null) {
+            yw ywVar = this.c;
+            o oVar = this.y;
+            int i = 0;
+            if (ywVar != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h);
+                o.s(oVar, canvas, this, 0);
+                this.c.d(canvas, this);
+                canvas.restore();
+                i = 1;
+            }
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h + this.n);
+                o.s(oVar, canvas, this, i);
+                this.d.d(canvas, this);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder(kh6.M0(2131754891, null));
+        if (this.c != null) {
+            sb.append(", ");
+            sb.append(this.c.d.getText());
+        }
+        if (this.d != null) {
+            sb.append(", ");
+            sb.append(this.d.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.e;
+        int M = bm.M(8.0f);
+        int i6 = this.e;
+        cv cvVar = this.a;
+        cvVar.layout(i5, M, cvVar.getMeasuredWidth() + i6, bm.M(8.0f) + cvVar.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        jv jvVar;
+        int M;
+        int i3;
+        int i4 = 1;
+        this.r = true;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockCollage pageblockcollage = this.s;
+        if (pageblockcollage != null) {
+            if (pageblockcollage.level > 0) {
+                int M2 = bm.M(18.0f) + bm.M(r15 * 14);
+                this.e = M2;
+                this.f = M2;
+                i3 = js8.D(18.0f, M2, size);
+                M = i3;
+            } else {
+                this.e = 0;
+                this.f = bm.M(18.0f);
+                M = size - bm.M(36.0f);
+                i3 = size;
+            }
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+            cv cvVar = this.a;
+            cvVar.measure(makeMeasureSpec, 0);
+            int measuredHeight = cvVar.getMeasuredHeight();
+            int M3 = bm.M(8.0f) + measuredHeight;
+            this.h = M3;
+            TL_iv.pageBlockCollage pageblockcollage2 = this.s;
+            TL_iv.RichText richText = pageblockcollage2.caption.text;
+            HashSet hashSet = o.d1;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            o oVar = this.y;
+            jvVar = this;
+            yw n = o.n(oVar, jvVar, null, richText, M, M3, pageblockcollage2, alignment, 0, this.x);
+            jvVar.c = n;
+            if (n != null) {
+                int height = jvVar.c.d.getHeight() + bm.M(4.0f);
+                jvVar.n = height;
+                measuredHeight = op9.w(4.0f, height, measuredHeight);
+                yw ywVar = jvVar.c;
+                ywVar.s = jvVar.f;
+                ywVar.w = jvVar.h;
+            } else {
+                jvVar.n = 0;
+            }
+            TL_iv.pageBlockCollage pageblockcollage3 = jvVar.s;
+            TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
+            if (jvVar.x.H) {
+                alignment = z8b.a();
+            }
+            yw n2 = o.n(oVar, jvVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, jvVar.x);
+            jvVar.d = n2;
+            if (n2 != null) {
+                measuredHeight += jvVar.d.d.getHeight() + bm.M(4.0f);
+                yw ywVar2 = jvVar.d;
+                ywVar2.s = jvVar.f;
+                ywVar2.w = jvVar.h + jvVar.n;
+            }
+            int M4 = bm.M(16.0f) + measuredHeight;
+            TL_iv.pageBlockCollage pageblockcollage4 = jvVar.s;
+            i4 = (pageblockcollage4.level <= 0 || pageblockcollage4.bottom) ? M4 : bm.M(8.0f) + M4;
+        } else {
+            jvVar = this;
+        }
+        jvVar.setMeasuredDimension(size, i4);
+        jvVar.r = false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        yw ywVar = this.c;
+        int i = this.f;
+        int i2 = this.h;
+        o oVar = this.y;
+        if (o.i(oVar, this.x, motionEvent, this, ywVar, i, i2)) {
+            return true;
+        }
+        return o.i(oVar, this.x, motionEvent, this, this.d, this.f, this.h + this.n) || super.onTouchEvent(motionEvent);
     }
 }

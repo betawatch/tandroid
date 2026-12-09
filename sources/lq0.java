@@ -1,68 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class lq0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    private final Path d;
-    public boolean e;
-    public int f;
-    public final zm g;
-    public final zm h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class lq0 extends gf9 {
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public lq0(int i) {
-        Path path = new Path();
-        this.d = path;
-        k00 k00Var = new k00(this, (byte) 20);
-        n63 n63Var = n63.h;
-        this.g = new zm(k00Var, 320L, n63Var, 0);
-        this.h = new zm(new k00(this, (byte) 20), 320L, n63Var, 0);
-        this.c = i;
-        path.moveTo(-ul.M(6.5f), 0.0f);
-        path.lineTo(ul.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -ul.M(6.16f));
-        path.close();
+    @Override // gf9
+    public final boolean D(ig9 ig9Var) {
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(ul.M(8.0f), ul.M(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float d = this.g.d(this.e);
-        float M = (rectF.right + ul.M(8.0f)) - this.h.e(false, this.f);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(M, xg4.A(1.0f, d, ul.M(6.16f), ul.M(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
+    public final void E(wn6 wn6Var) {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList3.clear();
+        for (int i = 0; i < wn6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) wn6Var.n(i);
+            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
+                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
+                if (botCommand != null && botCommand.command != null) {
+                    arrayList.add("/" + botCommand.command);
+                    arrayList2.add(botCommand.description);
+                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
+                }
+            }
         }
+        f();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // mf9
+    public final int b() {
+        return this.c.size();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // mf9
+    public final void t(ig9 ig9Var, int i) {
+        kq0 kq0Var = (kq0) ig9Var.a;
+        String str = (String) this.c.get(i);
+        if (((Boolean) this.e.get(i)).booleanValue()) {
+            wo2 wo2Var = new wo2(R.drawable.mini_ephemeral_hidden_14, 0);
+            wo2Var.a(nwb.A6);
+            wo2Var.n = 1;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            spannableStringBuilder.append((CharSequence) " *");
+            spannableStringBuilder.setSpan(wo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            kq0Var.a.setText(spannableStringBuilder);
+        } else {
+            kq0Var.a.setText(str);
+        }
+        kq0Var.b.setText((CharSequence) this.d.get(i));
+        kq0Var.c = str;
     }
 }

@@ -1,62 +1,60 @@
 // default package
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.util.Base64;
-import j$.util.Objects;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o50 implements dnb {
+public final /* synthetic */ class o50 implements ud6, uv2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ o50(byte b) {
+    public /* synthetic */ o50(byte b, long j) {
         this.a = b;
+        this.b = j;
     }
 
-    @Override // dnb
-    public final Object get() {
+    @Override // uv2
+    public final void accept(Object obj) {
+        ((po8) obj).f(this.b);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeMediaStreamTrack$12;
+        Boolean lambda$removeTrack$8;
+        Boolean lambda$removeTrack$6;
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
         switch (this.a) {
-            case 0:
-                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(dkc.J("persist.audio.compressed_offload_implicit_aac"), "false"));
-            case 1:
-                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof wl7) {
-                    return (wl7) newSingleThreadExecutor;
-                }
-                return newSingleThreadExecutor instanceof ScheduledExecutorService ? new zl7((ScheduledExecutorService) newSingleThreadExecutor) : new wl7(newSingleThreadExecutor);
             case 2:
-                byte[] bArr = new byte[12];
-                se3.i.nextBytes(bArr);
-                return Base64.encodeToString(bArr, 10);
+                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
+                return lambda$removeMediaStreamTrack$12;
             case 3:
-                return new je3(new fg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ng9.h);
+                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
+                return lambda$removeTrack$8;
             case 4:
-                String J = dkc.J("ro.vendor.api_level");
-                if (J == null) {
-                    J = "";
-                }
-                return oye.f(J);
+                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
+                return lambda$removeTrack$6;
             case 5:
-                Resources system = Resources.getSystem();
-                int i = system.getDisplayMetrics().widthPixels;
-                try {
-                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
-                } catch (Resources.NotFoundException unused) {
-                }
-                return Integer.valueOf(i);
-            case 6:
-                try {
-                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
-                } catch (Exception e) {
-                    dma.k(e);
-                    return null;
-                }
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
             default:
-                throw new IllegalStateException();
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
         }
+    }
+
+    @Override // ud6
+    public final void invoke(Object obj) {
+        c50 c50Var;
+        qc3 qc3Var = (qc3) obj;
+        sc3 sc3Var = qc3Var.a;
+        if (qc3Var != sc3Var.j || (c50Var = sc3Var.n) == null) {
+            return;
+        }
+        c50Var.m(this.b);
     }
 }

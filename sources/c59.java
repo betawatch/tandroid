@@ -1,49 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class c59 implements Parcelable {
+public final class c59 implements y54 {
+    public final HashMap a;
+    public final HashMap b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    c59 EF5;
-    public static final /* synthetic */ c59[] a = {new c59("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<c59> CREATOR = new pmd((byte) 1);
+    public c59() {
+        this.a = new HashMap();
+        this.b = new HashMap();
+    }
 
-    public static c59 a(String str) {
-        for (c59 c59Var : values()) {
-            c59Var.getClass();
-            if (str.equals("public-key")) {
-                return c59Var;
-            }
+    @Override // y54
+    public final /* bridge */ /* synthetic */ y54 a(Class cls, sy7 sy7Var) {
+        this.a.put(cls, sy7Var);
+        this.b.remove(cls);
+        return this;
+    }
+
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.b;
+        HashMap hashMap2 = this.a;
+        b59 b59Var = new b59(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
         }
-        throw new b59(xg4.y("PublicKeyCredentialType ", str, " not supported"));
+        sy7 sy7Var = (sy7) hashMap2.get(obj.getClass());
+        if (sy7Var != null) {
+            sy7Var.a(obj, b59Var);
+            return;
+        }
+        throw new a64("No encoder for " + obj.getClass());
     }
 
-    public static c59 valueOf(String str) {
-        return (c59) Enum.valueOf(c59.class, str);
-    }
-
-    public static c59[] values() {
-        return (c59[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    public c59(HashMap hashMap, HashMap hashMap2) {
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 }

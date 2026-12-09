@@ -1,46 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class v31 extends u21 {
-    public final gf0 a;
-    public final TextView b;
-    public final TextView c;
+public final class v31 extends z21 {
+    public float a;
+    public u31 b;
+    public lf0 c;
+    public io d;
+    public boolean e;
 
-    public v31(Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        int i = svb.wj;
-        getThemedColor(i);
-        gf0 gf0Var = new gf0(context);
-        this.a = gf0Var;
-        addView(gf0Var, n0f.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, n0f.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        xg4.w(textView, i, nvbVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        qwb.X(textView2, i, nvbVar);
-        qwb.G(textView2, svb.vj, nvbVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
+    @Override // i31
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
     }
 
-    @Override // d31
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public void setProgress(float f) {
+        if (this.e != (f < 1.0f)) {
+            this.e = f < 1.0f;
+            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(t63.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

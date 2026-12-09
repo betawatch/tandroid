@@ -1,57 +1,48 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import androidx.appcompat.widget.SearchView;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class cz1 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class cz1 extends iq0 {
+    public boolean s;
+    public final /* synthetic */ ChatActivityEnterView w;
 
-    public /* synthetic */ cz1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cz1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new t89((byte) 3);
+        cv cvVar = new cv((byte) 1, context, (Object) this);
+        this.c = cvVar;
+        cvVar.setOverScrollMode(2);
+        cvVar.setClipToPadding(false);
+        cvVar.setClipToOutline(true);
+        cvVar.j(new y(this, (byte) 7));
+        addView(cvVar);
+        paint.setColor(nwb.x0(null, nwb.xj, false));
+        qm0 qm0Var = this.r;
+        if (qm0Var != null) {
+            qm0Var.updateColors();
+        }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (i == 4) {
-                    chatActivityEnterView.D1();
-                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
-                    if (chatActivityEnterView.q3) {
-                        if (keyEvent.isCtrlPressed()) {
-                        }
-                    } else if (!keyEvent.isCtrlPressed()) {
-                    }
-                    if (keyEvent.getAction() == 0 && chatActivityEnterView.O2 == null) {
-                        chatActivityEnterView.D1();
-                    }
-                }
-                break;
-            case 1:
-                if (i == 6) {
-                    ((hf3) obj).run();
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 6) {
-                    ((Runnable) obj).run();
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).p();
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.s) {
+            return;
         }
-        return true;
+        this.s = true;
+        this.w.s2();
     }
 }

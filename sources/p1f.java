@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class p1f {
-    public static int a(wk0 wk0Var, boolean z) {
-        int i = wk0Var.b;
-        int i2 = wk0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
+    public static final void a(fqc fqcVar, np npVar, t86 t86Var) {
+        AutoCloseable autoCloseable;
+        npVar.getClass();
+        t86Var.getClass();
+        gqc gqcVar = fqcVar.a;
+        synchronized (gqcVar.a) {
+            autoCloseable = (AutoCloseable) gqcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        byte[][] bArr = (byte[][]) wk0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
-                if (b2 == b) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b = b2;
-                }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+        m1a m1aVar = (m1a) autoCloseable;
+        if (m1aVar == null || m1aVar.c) {
+            return;
         }
-        return i3;
+        m1aVar.a(npVar, t86Var);
+        s86 s86Var = ((d96) t86Var).b;
+        if (s86Var == s86.b || s86Var.compareTo(s86.d) >= 0) {
+            npVar.g();
+        } else {
+            t86Var.a(new le3(t86Var, npVar, (byte) 1));
+        }
     }
 }

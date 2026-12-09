@@ -1,29 +1,42 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class c74 implements xlb, e59 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public class c74 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public c74(Executor executor) {
-        this.c = executor;
+    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
-    public final void a(ql4 ql4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(v83.class)) {
-                this.a.put(v83.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(v83.class)).put(ql4Var, executor);
+    @Override // android.app.DialogFragment
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog != null) {
+            return alertDialog;
         }
+        setShowsDialog(false);
+        AlertDialog alertDialog2 = this.c;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Activity activity = getActivity();
+        o5f.h(activity);
+        AlertDialog create = new AlertDialog.Builder(activity).create();
+        this.c = create;
+        return create;
     }
 }

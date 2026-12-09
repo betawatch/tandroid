@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class zzap extends pnb implements ov4 {
+final class zzap extends lob implements tv4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ zzxp zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzap(zzar zzarVar, zzxp zzxpVar, bz2 bz2Var) {
-        super(2, bz2Var);
+    public zzap(zzar zzarVar, zzxp zzxpVar, gz2 gz2Var) {
+        super(2, gz2Var);
         this.zzb = zzarVar;
         this.zzc = zzxpVar;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        zzap zzapVar = new zzap(this.zzb, this.zzc, bz2Var);
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        zzap zzapVar = new zzap(this.zzb, this.zzc, gz2Var);
         zzapVar.zzd = obj;
         return zzapVar;
     }
 
-    @Override // ov4
+    @Override // tv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzap) create((zzgr) obj, (bz2) obj2)).invokeSuspend(chc.a);
+        return ((zzap) create((zzgr) obj, (gz2) obj2)).invokeSuspend(whc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x003b, code lost:
@@ -39,16 +39,16 @@ final class zzap extends pnb implements ov4 {
     
         if (r5 != r2) goto L9;
      */
-    @Override // tg0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zza;
-        xz2 xz2Var = xz2.a;
+        c03 c03Var = c03.a;
         if (i == 0) {
-            i6f.b(obj);
+            f7f.b(obj);
             zzgrVar = (zzgr) this.zzd;
             zzar zzarVar = this.zzb;
             zzxp zzxpVar = this.zzc;
@@ -57,11 +57,11 @@ final class zzap extends pnb implements ov4 {
             obj = zzarVar.zzf(zzxpVar, this);
         } else {
             if (i != 1) {
-                i6f.b(obj);
-                return chc.a;
+                f7f.b(obj);
+                return whc.a;
             }
             zzgrVar = (zzgr) this.zzd;
-            i6f.b(obj);
+            f7f.b(obj);
         }
         this.zzd = null;
         this.zza = 2;

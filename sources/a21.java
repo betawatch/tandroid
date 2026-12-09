@@ -1,53 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class a21 {
-    private int flags;
-
-    public final void addFlag(int i) {
-        this.flags |= i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class a21 extends e21 {
+    @Override // e21
+    public final float a() {
+        return 1.0f;
     }
 
-    public void clear() {
-        this.flags = 0;
+    @Override // e21
+    public final float c() {
+        return 1.0f;
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    @Override // e21
+    public final int d() {
+        return R.raw.photo_eraser;
     }
 
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
+    @Override // e21
+    public final float f() {
+        return 0.35f;
     }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    @Override // e21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
+        }
+        if (i == 1) {
+            return "compositeWithMaskEraser";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

@@ -1,49 +1,94 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Point;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class wi extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ ww7 b;
-    public final /* synthetic */ ww7 c;
-    public final /* synthetic */ ww7 d;
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final View c;
+    public final View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wi(Context context, ww7 ww7Var, ww7 ww7Var2, ww7 ww7Var3) {
+    public wi(Context context, iwb iwbVar) {
         super(context);
-        this.b = ww7Var;
-        this.c = ww7Var2;
-        this.d = ww7Var3;
-        this.a = false;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        View imageView = new ImageView(context);
+        this.d = imageView;
+        setOrientation(1);
+        setGravity(17);
+        addView(imageView, k1f.o(-2, -2));
+        lxb.X(textView, nwb.z6, iwbVar);
+        textView.setGravity(17);
+        textView.setTextSize(1, 17.0f);
+        textView.setPadding(bm.M(40.0f), 0, bm.M(40.0f), bm.M(128.0f));
+        addView(textView, k1f.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        this.a = true;
-        Point point = ul.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        ww7 ww7Var = this.b;
-        ww7Var.setItemCount(i3);
-        ww7 ww7Var2 = this.c;
-        ww7Var2.setItemCount(i3);
-        ww7 ww7Var3 = this.d;
-        ww7Var3.setItemCount(i3);
-        ww7Var.getLayoutParams().height = ul.M(42.0f) * i3;
-        ww7Var2.getLayoutParams().height = ul.M(42.0f) * i3;
-        ww7Var3.getLayoutParams().height = ul.M(42.0f) * i3;
-        this.a = false;
-        super.onMeasure(i, i2);
+        switch (this.a) {
+            case 0:
+                vi viVar = (vi) this.d;
+                ti tiVar = (ti) this.c;
+                this.b = true;
+                Point point = bm.q;
+                int i3 = point.x <= point.y ? 5 : 3;
+                tiVar.setItemCount(i3);
+                viVar.setItemCount(i3);
+                tiVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                viVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                int rotation = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                this.b = true;
+                if (bm.R1()) {
+                    ((TextView) this.c).setPadding(bm.M(40.0f), 0, bm.M(40.0f), bm.M(128.0f));
+                } else if (rotation == 3 || rotation == 1) {
+                    ((TextView) this.c).setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
+                } else {
+                    ((TextView) this.c).setPadding(bm.M(40.0f), 0, bm.M(40.0f), bm.M(128.0f));
+                }
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
     @Override // android.view.View, android.view.ViewParent
     public final void requestLayout() {
-        if (this.a) {
-            return;
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
         }
-        super.requestLayout();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wi(Activity activity, ti tiVar, vi viVar) {
+        super(activity);
+        this.c = tiVar;
+        this.d = viVar;
+        this.b = false;
     }
 }

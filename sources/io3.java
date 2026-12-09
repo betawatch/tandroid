@@ -1,126 +1,25 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ float[] b;
-    public final /* synthetic */ uo3 c;
-    public final /* synthetic */ kac d;
-    public final /* synthetic */ boolean[] e;
+public final class io3 {
+    public final String a;
+    public final long b;
+    public final TL_aicompose.AiComposeTone c;
+    public final boolean d;
+    public String e;
+    public int f;
 
-    public /* synthetic */ io3(float[] fArr, uo3 uo3Var, kac kacVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = uo3Var;
-        this.d = kacVar;
-        this.e = zArr;
+    public io3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
+        this.a = str;
+        this.b = j;
+        this.c = aiComposeTone;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                final boolean[] zArr = this.e;
-                final uo3 uo3Var = this.c;
-                final kac kacVar = this.d;
-                final float[] fArr = this.b;
-                so3[] so3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (uo3Var != null) {
-                        so3 so3Var = (so3) uo3Var.b;
-                        final Runnable[] runnableArr = {null};
-                        if (!DictationAsr.F(so3Var) && !DictationAsr.B(so3Var) && !DictationAsr.Y(so3Var)) {
-                            ge7 ge7Var = new ge7(runnableArr, zArr, uo3Var, kacVar, ip3.t(uo3Var.t()), new long[2]);
-                            runnableArr[0] = ge7Var;
-                            DictationAsr.j(ge7Var);
-                        }
-                        DictationAsr.x0(so3Var, false, new to3() { // from class: lo3
-                            @Override // to3
-                            public final void a(boolean z) {
-                                Runnable[] runnableArr2 = runnableArr;
-                                kac kacVar2 = kacVar;
-                                boolean[] zArr2 = zArr;
-                                uo3 uo3Var2 = uo3Var;
-                                float[] fArr2 = fArr;
-                                so3[] so3VarArr2 = DictationAsr.a;
-                                Runnable runnable = runnableArr2[0];
-                                if (runnable != null) {
-                                    DictationAsr.e0(runnable);
-                                    runnableArr2[0] = null;
-                                    kacVar2.b(false, null, 0L, 0L);
-                                }
-                                if (zArr2[0]) {
-                                    return;
-                                }
-                                if (z) {
-                                    new Thread(new io3(fArr2, uo3Var2, kacVar2, zArr2), "DictationAsrFile").start();
-                                    return;
-                                }
-                                if (!DictationAsr.Y((so3) uo3Var2.b)) {
-                                    kacVar2.a(null, null, true);
-                                    return;
-                                }
-                                String t = uo3Var2.t();
-                                HashMap hashMap = mac.U;
-                                Integer num = kacVar2.a;
-                                hashMap.remove(num);
-                                mac.T.remove(num);
-                                mac.s(kacVar2.b, t);
-                            }
-                        });
-                        break;
-                    } else {
-                        k97 k97Var = kacVar.b;
-                        Integer valueOf = Integer.valueOf(mac.v(k97Var));
-                        int i = k97Var.K1;
-                        mac.q(valueOf);
-                        mac.T.remove(valueOf);
-                        mac.U.remove(valueOf);
-                        HashMap hashMap = mac.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (j21.a) {
-                            if4.b("local transcription of msg_id=" + k97Var.f1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = k97Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        mac.u(k97Var);
-                        yt7 f = yt7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(yt7.C1, k97Var, null, null, bool, bool);
-                        break;
-                    }
-                }
-                break;
-            default:
-                float[] fArr2 = this.b;
-                uo3 uo3Var2 = this.c;
-                kac kacVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.r0(fArr2, uo3Var2, kacVar2, zArr2, true);
-                    break;
-                } catch (Throwable th) {
-                    if4.e("Dictation: tinyasr: transcription failed", th);
-                    ul.e3(new ho3(zArr2, kacVar2, (byte) 1));
-                }
-        }
-    }
-
-    public /* synthetic */ io3(boolean[] zArr, uo3 uo3Var, kac kacVar, float[] fArr) {
-        this.e = zArr;
-        this.c = uo3Var;
-        this.d = kacVar;
-        this.b = fArr;
+    public final String a() {
+        return this.d ? kh6.M0(2131744915, null) : this.a;
     }
 }

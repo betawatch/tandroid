@@ -1,71 +1,83 @@
 // default package
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class k31 extends g31 implements ut7 {
-    public final h31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public z31 n;
+public final class k31 extends ic6 {
+    public final /* synthetic */ byte M;
 
-    public k31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(n0f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(n0f.h(56.0f, 48.0f, 8388659));
-        h31 h31Var = new h31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = h31Var;
-        h31Var.setPadding(ul.M(4.0f), ul.M(24.0f), ul.M(4.0f), ul.M(0.0f));
-        this.d.setDelegate(new j31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-ul.M(80.0f));
-        this.d.setHint(fg6.M0(2131745548, null));
-        addView(this.d, n0f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k31(Context context, iwb iwbVar, byte b) {
+        super(context, iwbVar);
+        this.M = b;
     }
 
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.n3) {
-            this.e = (SparseLongArray) objArr[0];
+    @Override // ic6
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
         }
     }
 
-    @Override // d31
-    public int getMeasuredBackgroundHeight() {
-        return ul.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yt7.f(uic.t0).b(this, yt7.n3);
+    @Override // ic6, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yt7.f(uic.t0).n(this, yt7.n3);
-    }
-
-    public void setBulletin(z31 z31Var) {
-        this.n = z31Var;
+    @Override // ic6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(dy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

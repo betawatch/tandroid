@@ -1,181 +1,115 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.RLottieNative;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class c99 extends d99 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
+public final class c99 extends FrameLayout implements fwb {
+    public final zc0 a;
+    public final ImageReceiver b;
+    public final TextView c;
+    public final TextView d;
+    public final mi2 e;
+    private final Path f;
+    public final Paint h;
+    public final iwb n;
+    public final int[] r;
+    public boolean s;
 
-    public c99(String str, int i, int i2) {
-        super(i, i2);
-        String x2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            x2 = ul.x2(null, R.raw.diceloop);
-            this.a1 = 60;
-        } else {
-            x2 = "🎯".equals(str) ? ul.x2(null, R.raw.dartloop) : null;
-        }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(x2)) {
-            return;
-        }
-        this.n0 = RLottieNative.b(x2, this.e, null, null);
+    public c99(Context context, iwb iwbVar) {
+        super(context);
+        this.a = new zc0((iwb) null);
+        this.b = new ImageReceiver(this);
+        this.f = new Path();
+        this.h = new Paint(1);
+        this.r = new int[1];
+        this.n = iwbVar;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        lxb.X(textView, nwb.G6, iwbVar);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 16.0f);
+        boolean z = kh6.a0;
+        addView(textView, k1f.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setLines(2);
+        textView2.setEllipsize(truncateAt);
+        lxb.X(textView2, nwb.z6, iwbVar);
+        textView2.setTextSize(1, 15.0f);
+        boolean z2 = kh6.a0;
+        addView(textView2, k1f.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
+        mi2 mi2Var = new mi2(21, iwbVar, getContext());
+        this.e = mi2Var;
+        mi2Var.b(-1, nwb.d6, nwb.k7);
+        mi2Var.setDrawUnchecked(false);
+        mi2Var.setDrawBackgroundAsArc(3);
+        addView(mi2Var, k1f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
-    @Override // d99
-    public void d() {
-        byte b = this.K;
-        if (b != 1) {
-            if (b == 2) {
-                int i = this.b0 + 1;
-                if (i < this.b1) {
-                    this.b0 = i;
-                    return;
-                } else {
-                    this.O = true;
-                    this.N++;
-                    return;
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = kh6.a0 ? getMeasuredWidth() - bm.M(65.0f) : bm.M(9.0f);
+        float M = bm.M(11.33f);
+        float M2 = bm.M(56.0f);
+        float M3 = bm.M(56.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(measuredWidth, M, M2, M3);
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        canvas.drawPath(this.f, this.h);
+        if (this.s) {
+            Paint V0 = nwb.V0("paintDivider", this.n);
+            if (V0 == null) {
+                V0 = nwb.j0;
             }
-            return;
-        }
-        int i2 = this.b0 + 1;
-        int i3 = this.a1;
-        if (i3 == -1) {
-            i3 = this.e[0];
-        }
-        if (i2 < i3) {
-            this.b0 = i2;
-            return;
-        }
-        this.b0 = 0;
-        this.O = false;
-        if (this.V0 != null) {
-            this.K = (byte) 2;
-        }
-        if (this.E) {
-            this.y = null;
-            this.E = false;
+            canvas.drawRect(bm.M(kh6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - bm.M(kh6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), V0);
         }
     }
 
-    @Override // d99
-    public int e() {
-        if (this.m0) {
-            return 3;
-        }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.h;
+        paint.setStyle(style);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.O(1.66f));
+        paint.setColor(nwb.r1(0.85f, nwb.w0(nwb.z6, this.n)));
+        this.f.rewind();
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = kh6.a0 ? bm.O(29.66f) : getMeasuredWidth() - bm.O(24.33f);
+        this.f.moveTo(O, measuredHeight - bm.O(5.66f));
+        this.f.lineTo((bm.O(5.33f) * (kh6.a0 ? -1 : 1)) + O, measuredHeight);
+        this.f.lineTo(O, bm.O(5.66f) + measuredHeight);
     }
 
-    @Override // d99
-    public void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                z(true);
-            }
-        }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        if (this.l0) {
-            E();
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            this.h.setColor(nwb.r1(0.85f, nwb.w0(nwb.z6, this.n)));
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
     }
 
-    @Override // d99
-    public final boolean s() {
-        return this.Z0;
-    }
-
-    @Override // d99
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // d99
-    public int x(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
-    }
-
-    @Override // d99
-    public void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-            return;
-        }
-        if (this.Q != null || this.y0) {
-            this.W = true;
-            return;
-        }
-        z(z);
-        il0 il0Var = this.C0;
-        if (il0Var != null) {
-            RandomAccessFile randomAccessFile = il0Var.s;
-            if (randomAccessFile != null) {
-                try {
-                    randomAccessFile.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                il0Var.s = null;
-            }
-            il0Var.r = true;
-            this.C0 = null;
-        }
-        A();
-    }
-
-    @Override // d99
-    public final void z(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
-        }
-        zy8 zy8Var = new zy8(rLottieNative, rLottieNative2, (byte) 21);
-        if (z) {
-            cr3.a(zy8Var);
-        } else {
-            Utilities.e.b(zy8Var);
-        }
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

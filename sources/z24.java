@@ -1,25 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class z24 extends y5f {
-    public final /* synthetic */ w44 a;
-
-    public z24(w44 w44Var) {
-        this.a = w44Var;
-    }
-
-    @Override // y5f
-    public final void a() {
-        w44 w44Var = this.a;
-        w44Var.g0 = false;
-        w44Var.Q.I1();
-    }
-
-    @Override // y5f
-    public final void b() {
-        w44 w44Var = this.a;
-        w44Var.Q.I1();
-        w44Var.g0 = true;
+public final class z24 extends kw1 {
+    @Override // kw1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ys1 ys1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (ys1Var = this.a0) == null) {
+            return;
+        }
+        ys1Var.g2();
+        this.a0.postDelayed(new ux3(this, (byte) 8), 100L);
     }
 }

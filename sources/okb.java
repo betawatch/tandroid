@@ -1,49 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class okb implements ug3 {
-    @Override // ug3
-    public final void a(isb isbVar, isb isbVar2, int i) {
-        nkb nkbVar = new nkb();
-        pn6 pn6Var = (pn6) isbVar.f;
-        while (pn6Var != null && pn6Var != isbVar2) {
-            pn6 pn6Var2 = (pn6) pn6Var.f;
-            nkbVar.b(pn6Var);
-            pn6Var = pn6Var2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class okb extends fo5 {
+    public final /* synthetic */ zkb d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public okb(zkb zkbVar, Context context) {
+        super(context);
+        this.d = zkbVar;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        zkb zkbVar = this.d;
+        ie8 currentPeerView = zkbVar.o0.getCurrentPeerView();
+        eca ecaVar = zkbVar.x;
+        if (ecaVar != null && currentPeerView != null) {
+            od8 od8Var = currentPeerView.C0;
+            ecaVar.setOffset(zkbVar.f0);
+            float f = zkbVar.x.f;
+            pkb pkbVar = zkbVar.o0;
+            if (f == 1.0f) {
+                pkbVar.setVisibility(4);
+            } else {
+                pkbVar.setVisibility(0);
+            }
+            zkbVar.o0.B();
+            float top = od8Var.getTop() + currentPeerView.getTop();
+            float f2 = zkbVar.x.f;
+            getMeasuredHeight();
+            getMeasuredHeight();
+            if (od8Var.getMeasuredHeight() > 0) {
+                zkbVar.q1 = od8Var.getMeasuredHeight();
+            }
+            float U1 = bm.U1(1.0f, zkbVar.x.n / zkbVar.q1, f2);
+            zkbVar.o0.setPivotY(top);
+            zkbVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
+            zkbVar.o0.setScaleX(U1);
+            zkbVar.o0.setScaleY(U1);
+            currentPeerView.v2 = true;
+            if (zkbVar.f0 == 0.0f) {
+                currentPeerView.M0(0.0f, 0.0f, null);
+            } else {
+                currentPeerView.M0(f2, U1, zkbVar.x.getCrossfadeToImage());
+            }
+            currentPeerView.invalidate();
+            currentPeerView.Y0.b = (int) bm.U1(10.0f, 6.0f / r6, zkbVar.x.f);
+            od8Var.invalidateOutline();
+            zkbVar.o0.setTranslationY((zkbVar.x.b - top) * f2);
         }
-        nkbVar.g();
-        pn6 pn6Var3 = (pn6) isbVar.f;
-        nkbVar.f = pn6Var3;
-        if (pn6Var3 != null) {
-            pn6Var3.e = nkbVar;
+        if (currentPeerView != null) {
+            zkbVar.d1.setTranslationY(((currentPeerView.C0.getY() + currentPeerView.getY()) - zkbVar.d1.getTop()) - bm.M(4.0f));
         }
-        nkbVar.e = isbVar;
-        isbVar.f = nkbVar;
-        pn6 pn6Var4 = (pn6) isbVar.b;
-        nkbVar.b = pn6Var4;
-        if (((pn6) nkbVar.f) == null) {
-            pn6Var4.d = nkbVar;
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        zkb zkbVar = this.d;
+        if (!zkbVar.b || zkbVar.c) {
+            View rootView = getRootView();
+            Rect rect = bm.Q;
+            getWindowVisibleDisplayFrame(rect);
+            int i3 = 0;
+            if (rect.bottom != 0 || rect.top != 0) {
+                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.r1(rootView)) - (rect.bottom - rect.top));
+            }
+            zkbVar.g(i3);
+            size += zkbVar.q0;
         }
-    }
-
-    @Override // ug3
-    public final char b() {
-        return '~';
-    }
-
-    @Override // ug3
-    public final int c() {
-        return 2;
-    }
-
-    @Override // ug3
-    public final int d(tg3 tg3Var, tg3 tg3Var2) {
-        return (tg3Var.g < 2 || tg3Var2.g < 2) ? 0 : 2;
-    }
-
-    @Override // ug3
-    public final char e() {
-        return '~';
+        int size2 = View.MeasureSpec.getSize(i);
+        int i4 = (int) ((size2 * 16.0f) / 9.0f);
+        pkb pkbVar = zkbVar.o0;
+        if (size > i4) {
+            pkbVar.getLayoutParams().width = -1;
+            size = i4;
+        } else {
+            int i5 = (int) ((size / 16.0f) * 9.0f);
+            pkbVar.getLayoutParams().width = i5;
+            size2 = i5;
+        }
+        zkbVar.z0.getLayoutParams().height = size + 1;
+        zkbVar.z0.getLayoutParams().width = size2;
+        ((FrameLayout.LayoutParams) zkbVar.z0.getLayoutParams()).topMargin = bm.m;
+        super.onMeasure(i, i2);
     }
 }

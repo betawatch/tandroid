@@ -1,40 +1,40 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eid implements os2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+public abstract class eid {
+    public static final ui0 a = new ui0("GoogleSignInCommon", new String[0]);
 
-    public /* synthetic */ eid(oe1 oe1Var) {
-        this.a = (byte) 3;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // os2
-    public final Object d0(vn2 vn2Var) {
-        switch (this.a) {
-            case 0:
-                return new ol7((byte) 0);
-            default:
-                return new yg9(vn2Var.G(xg9.class));
+    public static void b(Context context) {
+        fid.H(context).I();
+        Set set = p55.a;
+        synchronized (set) {
         }
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        rcf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public /* synthetic */ eid(byte b) {
-        this.a = b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((p55) it.next()).b();
+        }
+        q55.a();
     }
 }

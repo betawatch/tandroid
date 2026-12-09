@@ -1,38 +1,27 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class li implements TextWatcher {
-    public final /* synthetic */ short a;
-    public final /* synthetic */ NumberTextView b;
+public final class li extends lf0 {
+    final Path H;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public li(int i, NumberTextView numberTextView) {
-        this.a = i;
-        this.b = numberTextView;
+    public li(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
-        NumberTextView numberTextView = this.b;
-        if (codePointCount >= 30) {
-            ul.T3(numberTextView, false);
-        } else {
-            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
-            ul.T3(numberTextView, true);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // lf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(bm.M(54.0f), bm.M(53.0f), bm.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

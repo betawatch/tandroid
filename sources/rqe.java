@@ -1,21 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rqe implements nx7 {
+public final class rqe implements sy7 {
     public static final rqe a = new rqe();
-    public static final yd4 b = new yd4("imageFormat", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("originalImageSize", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("compressedImageSize", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("isOdmlImage", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final ce4 b = new ce4("detectorOptions", k10.n(kwb.q(hyd.class, new zwd(1))));
+    public static final ce4 c = new ce4("errorCodes", k10.n(kwb.q(hyd.class, new zwd(2))));
+    public static final ce4 d = new ce4("totalInitializationMs", k10.n(kwb.q(hyd.class, new zwd(3))));
+    public static final ce4 e = new ce4("loggingInitializationMs", k10.n(kwb.q(hyd.class, new zwd(4))));
+    public static final ce4 f = new ce4("otherErrors", k10.n(kwb.q(hyd.class, new zwd(5))));
 
-    @Override // t54
+    @Override // x54
     public final void a(Object obj, Object obj2) {
-        tgf tgfVar = (tgf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, tgfVar.a);
-        ox7Var.a(c, tgfVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, null);
+        xaf xafVar = (xaf) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, xafVar.a);
+        ty7Var.a(c, xafVar.b);
+        ty7Var.a(d, null);
+        ty7Var.a(e, null);
+        ty7Var.a(f, null);
     }
 }

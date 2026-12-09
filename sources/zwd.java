@@ -1,130 +1,49 @@
 // default package
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class zwd extends qvd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient zwd w;
+public final class zwd implements hyd {
+    public final byte a;
 
-    public zwd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zwd(int i) {
+        this.a = i;
     }
 
-    public static bzd E(Comparator comparator) {
-        if (gyd.b == comparator) {
-            return bzd.y;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return hyd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        htd htdVar = bvd.n;
-        return new bzd(syd.w, comparator);
-    }
-
-    @Override // java.util.NavigableSet
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final zwd descendingSet() {
-        zwd zwdVar = this.w;
-        if (zwdVar == null) {
-            bzd bzdVar = (bzd) this;
-            Comparator reverseOrder = Collections.reverseOrder(bzdVar.s);
-            zwdVar = bzdVar.isEmpty() ? E(reverseOrder) : new bzd(bzdVar.x.y(), reverseOrder);
-            this.w = zwdVar;
-            zwdVar.w = this;
+        if (!(obj instanceof hyd)) {
+            return false;
         }
-        return zwdVar;
+        hyd hydVar = (hyd) obj;
+        return this.a == hydVar.zza() && byd.a.equals(hydVar.zzb());
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: D, reason: merged with bridge method [inline-methods] */
-    public final bzd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) > 0) {
-            hb8.i();
-            return null;
-        }
-        bzd bzdVar = (bzd) this;
-        bzd H = bzdVar.H(bzdVar.G(obj, z), bzdVar.x.size());
-        return H.H(0, H.F(obj2, z2));
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (byd.a.hashCode() ^ 2041407134);
     }
 
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + byd.a + ')';
     }
 
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // hyd
+    public final int zza() {
+        return this.a;
     }
 
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        bzd bzdVar = (bzd) this;
-        return bzdVar.H(0, bzdVar.F(obj, false));
-    }
-
-    public abstract Object last();
-
-    @Override // java.util.NavigableSet
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        bzd bzdVar = (bzd) this;
-        return bzdVar.H(bzdVar.G(obj, true), bzdVar.x.size());
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        bzd bzdVar = (bzd) this;
-        return bzdVar.H(0, bzdVar.F(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        bzd bzdVar = (bzd) this;
-        return bzdVar.H(bzdVar.G(obj, z), bzdVar.x.size());
+    @Override // hyd
+    public final byd zzb() {
+        return byd.a;
     }
 }

@@ -1,136 +1,148 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
+import android.content.ServiceConnection;
 import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kcd {
-    public static final HashMap o = new HashMap();
+public final class kcd implements ServiceConnection {
     public final Context a;
-    public final tdd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final bed i;
-    public yfa m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final xdd k = new IBinder.DeathRecipient() { // from class: xdd
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            kcd kcdVar = kcd.this;
-            int i = 0;
-            kcdVar.b.b("reportBinderDeath", new Object[0]);
-            if (kcdVar.j.get() != null) {
-                lec.d();
-                return;
-            }
-            kcdVar.b.b("%s : Binder has died.", kcdVar.c);
-            ArrayList arrayList = kcdVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((vdd) obj).a(new RemoteException(String.valueOf(kcdVar.c).concat(" : Binder has died.")));
-            }
-            kcdVar.d.clear();
-            synchronized (kcdVar.f) {
-                kcdVar.e();
-            }
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public icd e;
+    public boolean f;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [xdd] */
-    public kcd(Context context, tdd tddVar, String str, Intent intent, bed bedVar) {
-        this.a = context;
-        this.b = tddVar;
-        this.c = str;
-        this.h = intent;
-        this.i = bedVar;
+    public kcd(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new ey7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    public static void b(kcd kcdVar, vdd vddVar) {
-        IInterface iInterface = kcdVar.n;
-        tdd tddVar = kcdVar.b;
-        ArrayList arrayList = kcdVar.d;
-        int i = 0;
-        if (iInterface != null || kcdVar.g) {
-            if (!kcdVar.g) {
-                vddVar.run();
-                return;
-            } else {
-                tddVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(vddVar);
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
+        }
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
+            }
+            icd icdVar = this.e;
+            if (icdVar == null || !icdVar.isBinderAlive()) {
+                c();
                 return;
             }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+            }
+            this.e.a((jcd) this.d.poll());
         }
-        tddVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(vddVar);
-        yfa yfaVar = new yfa(kcdVar, (byte) 1);
-        kcdVar.m = yfaVar;
-        kcdVar.g = true;
-        if (kcdVar.a.bindService(kcdVar.h, yfaVar, 1)) {
+    }
+
+    public final synchronized Task b(Intent intent) {
+        jcd jcdVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        jcdVar = new jcd(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        jcdVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new j1c(scheduledThreadPoolExecutor.schedule(new e2d(jcdVar, (byte) 14), 20L, TimeUnit.SECONDS), (byte) 27));
+        this.d.add(jcdVar);
+        a();
+        return jcdVar.b.getTask();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        kcd kcdVar;
+        ArrayDeque arrayDeque;
+        ev2 a;
+        Context context;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
+            sb.append(!this.f);
+            Log.d("FirebaseMessaging", sb.toString());
+        }
+        if (this.f) {
             return;
         }
-        tddVar.b("Failed to bind to the service.", new Object[0]);
-        kcdVar.g = false;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vdd) obj).a(new lcd("Failed to bind to the service."));
-        }
-        arrayList.clear();
-    }
-
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+        this.f = true;
+        try {
+            a = ev2.a();
+            context = this.a;
+            kcdVar = this;
+            try {
+            } catch (SecurityException e) {
+                e = e;
+                Log.e("FirebaseMessaging", "Exception while binding the service", e);
+                kcdVar.f = false;
+                while (true) {
+                    arrayDeque = kcdVar.d;
+                    if (!arrayDeque.isEmpty()) {
+                    }
+                    ((jcd) arrayDeque.poll()).b.trySetResult(null);
+                }
             }
-            handler = (Handler) hashMap.get(this.c);
+        } catch (SecurityException e2) {
+            e = e2;
+            kcdVar = this;
         }
-        return handler;
+        if (a.c(context, context.getClass().getName(), this.b, kcdVar, 65)) {
+            return;
+        }
+        Log.e("FirebaseMessaging", "binding to the service failed");
+        kcdVar.f = false;
+        while (true) {
+            arrayDeque = kcdVar.d;
+            if (!arrayDeque.isEmpty()) {
+                return;
+            } else {
+                ((jcd) arrayDeque.poll()).b.trySetResult(null);
+            }
+        }
     }
 
-    public final void c(vdd vddVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new zdd(this, vddVar.c(), taskCompletionSource, vddVar));
+    @Override // android.content.ServiceConnection
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        }
+        this.f = false;
+        if (iBinder instanceof icd) {
+            this.e = (icd) iBinder;
+            a();
+            return;
+        }
+        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+        ArrayDeque arrayDeque = this.d;
+        while (!arrayDeque.isEmpty()) {
+            ((jcd) arrayDeque.poll()).b.trySetResult(null);
+        }
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
         }
-        a().post(new jcd(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+        a();
     }
 }

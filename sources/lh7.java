@@ -1,124 +1,122 @@
 // default package
 
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lh7 {
-    public final int a;
-    public final long b;
-    public final ArrayList c = new ArrayList();
-    public int d;
-    public boolean e;
-    public boolean f;
+public final /* synthetic */ class lh7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public lh7(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ lh7(xi7 xi7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, so1 so1Var) {
+        this.h = xi7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = so1Var;
     }
 
-    public final TLRPC.Document a() {
-        k97 k97Var;
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty() || (k97Var = (k97) arrayList.get(0)) == null) {
-            return null;
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                final xi7 xi7Var = (xi7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
+                final so1 so1Var = (so1) obj;
+                ml7 messagesStorage = xi7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
+                    break;
+                }
+                sQLiteCursor.dispose();
+                xi7Var.getMessagesStorage().Q0(j, arrayList, false, true, 0, 0);
+                xi7Var.getMessagesStorage().U1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                bm.f3(new Runnable() { // from class: ph7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        xi7 xi7Var2 = xi7.this;
+                        dv7 notificationCenter = xi7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(dv7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = tL_messages_affectedHistory.offset;
+                        so1 so1Var2 = so1Var;
+                        if (i3 > 0) {
+                            xi7Var2.b0(j, j3, i, i2, z, so1Var2);
+                        } else {
+                            so1Var2.run();
+                        }
+                    }
+                });
+                return;
+            default:
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
         }
-        return k97Var.F0();
     }
 
-    public final void b() {
-        if (this.f || this.e) {
-            return;
-        }
-        this.f = true;
-        TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
-        int i = this.a;
-        tL_getSavedMusic.id = qh7.s1(i).o1(this.b);
-        tL_getSavedMusic.offset = this.c.size();
-        tL_getSavedMusic.limit = 30;
-        ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new v55(this, (byte) 15));
-    }
-
-    public final void c(int i, int i2) {
-        TLRPC.Document a = a();
-        ArrayList arrayList = this.c;
-        k97 k97Var = (k97) arrayList.get(i2);
-        k97 k97Var2 = (k97) arrayList.get(i);
-        arrayList.set(i, k97Var);
-        arrayList.set(i2, k97Var2);
-        if (a() != a) {
-            e();
-        }
-        k97 k97Var3 = i2 == 0 ? null : (k97) arrayList.get(i2 - 1);
-        TLRPC.Document F0 = k97Var2.F0();
-        TLRPC.Document F02 = k97Var3 == null ? null : k97Var3.F0();
-        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-        if (F0 == null) {
-            return;
-        }
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-        tL_account_saveMusic.id = tL_inputDocument;
-        tL_inputDocument.id = F0.id;
-        tL_inputDocument.access_hash = F0.access_hash;
-        byte[] bArr = F0.file_reference;
-        tL_inputDocument.file_reference = bArr;
-        if (bArr == null) {
-            tL_inputDocument.file_reference = new byte[0];
-        }
-        if (F02 != null) {
-            tL_account_saveMusic.flags |= 2;
-            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
-            tL_account_saveMusic.after_id = tL_inputDocument2;
-            tL_inputDocument2.id = F02.id;
-            tL_inputDocument2.access_hash = F02.access_hash;
-            byte[] bArr2 = F02.file_reference;
-            tL_inputDocument2.file_reference = bArr2;
-            if (bArr2 == null) {
-                tL_inputDocument2.file_reference = new byte[0];
-            }
-        }
-        tL_account_saveMusic.unsave = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
-    }
-
-    public final k97 d(TLRPC.Document document) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = fma.p();
-        int i = this.a;
-        qh7 s1 = qh7.s1(i);
-        long j = this.b;
-        tL_message.peer_id = s1.y1(j);
-        tL_message.from_id = qh7.s1(i).y1(j);
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-        tL_message.media = tL_messageMediaDocument;
-        tL_messageMediaDocument.document = document;
-        k97 k97Var = new k97(i, tL_message, false, false);
-        k97Var.K(true);
-        return k97Var;
-    }
-
-    public final void e() {
-        TLRPC.Document a = a();
-        int i = this.a;
-        qh7 s1 = qh7.s1(i);
-        long j = this.b;
-        TLRPC.UserFull Y1 = s1.Y1(j);
-        if (Y1 == null) {
-            return;
-        }
-        int i2 = Y1.flags2;
-        if (a == null) {
-            Y1.flags2 = i2 & (-2097153);
-            Y1.saved_music = null;
-        } else {
-            Y1.flags2 = i2 | TLObject.FLAG_21;
-            Y1.saved_music = a;
-        }
-        gk7.a0(i).m2(Y1, false);
-        uic.h(i).u(true);
-        yt7.f(i).k(yt7.Z3, Long.valueOf(j));
+    public /* synthetic */ lh7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

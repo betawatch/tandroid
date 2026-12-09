@@ -1,168 +1,92 @@
 // default package
 
-import android.location.Location;
+import android.content.Context;
+import android.content.Intent;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class whd extends gcd {
-    public final /* synthetic */ byte b = 0;
-    public final Object c;
+public final class whd extends h55 {
+    public final GoogleSignInOptions F;
 
-    public whd(kt4 kt4Var) {
-        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
-        this.c = kt4Var;
-    }
-
-    @Override // gcd
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        byte b = this.b;
-        nid nidVar = null;
-        dje djeVar = null;
-        int i2 = 2;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    IBinder readStrongBinder = parcel.readStrongBinder();
-                    if (readStrongBinder != null) {
-                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                        nidVar = queryLocalInterface instanceof nid ? (nid) queryLocalInterface : new uuf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
-                    }
-                    wtd.a(parcel);
-                    tp6 tp6Var = new tp6(nidVar);
-                    HashMap hashMap = ((w45) ((d45) obj).b).b;
-                    if (((v45) hashMap.get(tp6Var)) == null) {
-                        hashMap.put(tp6Var, new v45(tp6Var));
-                    }
-                    parcel2.writeNoException();
-                    parcel2.writeInt(1);
-                    break;
-                }
-                break;
-            case 1:
-                kt4 kt4Var = (kt4) obj;
-                if (i == 1) {
-                    ((fj2) kt4Var.b).v();
-                } else if (i == 2) {
-                    ((fj2) kt4Var.b).v();
-                }
-                parcel2.writeNoException();
-                break;
-            case 2:
-                if (i == 1) {
-                    IBinder readStrongBinder2 = parcel.readStrongBinder();
-                    if (readStrongBinder2 != null) {
-                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
-                        djeVar = queryLocalInterface2 instanceof dje ? (dje) queryLocalInterface2 : new dje(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
-                    }
-                    wtd.a(parcel);
-                    y45 y45Var = (y45) obj;
-                    et4 et4Var = new et4(djeVar);
-                    vn2 vn2Var = y45Var.a;
-                    pv2 pv2Var = y45Var.b;
-                    w45 w45Var = new w45();
-                    w45Var.b = new HashMap();
-                    w45Var.c = new HashMap();
-                    w45Var.a = et4Var;
-                    pv2Var.accept(w45Var);
-                    vn2Var.m((ku) vn2Var.b);
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 1) {
-                    jp5 T = px7.T(parcel.readStrongBinder());
-                    wtd.a(parcel);
-                    ((b62) ((d45) obj).b).accept((Location) px7.U(T));
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 4:
-                if (i == 1) {
-                    ((w52) ((d45) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 5:
-                if (i == 1) {
-                    int readInt = parcel.readInt();
-                    wtd.a(parcel);
-                    ko5 ko5Var = (ko5) ((d45) obj).b;
-                    if (readInt != 2) {
-                        i2 = 3;
-                        if (readInt != 3) {
-                            i2 = 1;
-                        }
-                    }
-                    ko5Var.c(i2);
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 6:
-                if (i == 1) {
-                    ((ug6) ((d45) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    ((w52) ((d45) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
+    public whd(Context context, Looper looper, rg4 rg4Var, GoogleSignInOptions googleSignInOptions, n55 n55Var, o55 o55Var) {
+        super(91, rg4Var, n55Var, o55Var, context, looper);
+        g65 g65Var;
+        Set<Scope> set = (Set) rg4Var.c;
+        if (googleSignInOptions != null) {
+            g65Var = new g65();
+            g65Var.a = new HashSet();
+            g65Var.h = new HashMap();
+            g65Var.a = new HashSet(googleSignInOptions.b);
+            g65Var.b = googleSignInOptions.e;
+            g65Var.c = googleSignInOptions.f;
+            g65Var.d = googleSignInOptions.d;
+            g65Var.e = googleSignInOptions.h;
+            g65Var.f = googleSignInOptions.c;
+            g65Var.g = googleSignInOptions.n;
+            g65Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
+            g65Var.i = googleSignInOptions.s;
+        } else {
+            g65Var = new g65();
+            g65Var.a = new HashSet();
+            g65Var.h = new HashMap();
         }
-        return true;
+        g65Var.i = phd.a();
+        if (!set.isEmpty()) {
+            for (Scope scope : set) {
+                HashSet hashSet = g65Var.a;
+                hashSet.add(scope);
+                hashSet.addAll(Arrays.asList(new Scope[0]));
+            }
+        }
+        HashSet hashSet2 = g65Var.a;
+        if (hashSet2.contains(GoogleSignInOptions.F)) {
+            Scope scope2 = GoogleSignInOptions.E;
+            if (hashSet2.contains(scope2)) {
+                hashSet2.remove(scope2);
+            }
+        }
+        if (g65Var.d && (g65Var.f == null || !hashSet2.isEmpty())) {
+            hashSet2.add(GoogleSignInOptions.y);
+        }
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), g65Var.f, g65Var.d, g65Var.b, g65Var.c, g65Var.e, g65Var.g, g65Var.h, g65Var.i);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var) {
-        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
-        this.c = d45Var;
+    @Override // qh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
+        return queryLocalInterface instanceof gid ? (gid) queryLocalInterface : new gid(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var, byte b) {
-        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
-        this.c = d45Var;
+    @Override // qh0
+    public final int i() {
+        return 12451000;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var, byte b, boolean z) {
-        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
-        this.c = d45Var;
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var, char c) {
-        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
-        this.c = d45Var;
+    @Override // qh0
+    public final Intent m() {
+        return eid.a(this.h, this.F);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var, int i) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
-        this.c = d45Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(d45 d45Var, short s) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
-        this.c = d45Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(y45 y45Var) {
-        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
-        this.c = y45Var;
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

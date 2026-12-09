@@ -1,90 +1,48 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class t68 implements TextWatcher {
+public final class t68 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ r78 d;
+    public final /* synthetic */ u68 b;
 
-    public /* synthetic */ t68(r78 r78Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+    public /* synthetic */ t68(u68 u68Var, byte b) {
         this.a = b;
-        this.d = r78Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+        this.b = u68Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        r78 r78Var = this.d;
+        u68 u68Var = this.b;
         switch (b) {
             case 0:
-                r78Var.P0(editTextBoldCursor, str, editable, false);
-                break;
-            case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && !((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !r78Var.v0) {
-                    editTextBoldCursor.setErrorText(fg6.M0(2131747124, null));
-                    break;
-                } else {
-                    r78Var.u0[intValue] = z;
-                    r78Var.P0(editTextBoldCursor, str, editable, false);
+                b78 b78Var = u68Var.d;
+                if (!b78Var.Q) {
+                    b78Var.b0 = 1.0f;
+                    b78Var.h(1.0f);
                     break;
                 }
                 break;
             default:
-                r78Var.P0(editTextBoldCursor, str, editable, false);
+                b78 b78Var2 = u68Var.d;
+                if (!b78Var2.Q) {
+                    ui5 ui5Var = u68Var.c;
+                    if (ui5Var != null) {
+                        ui5Var.run();
+                    }
+                    if (bna.q == 1 && b78Var2.y.getVisibility() != 0 && (editTextBoldCursor = b78Var2.r) != null) {
+                        editTextBoldCursor.requestFocus();
+                        bm.H3(b78Var2.r);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

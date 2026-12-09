@@ -1,18 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class xyb {
-    public static final ThreadLocal a = new ThreadLocal();
-
-    public static e74 a() {
-        ThreadLocal threadLocal = a;
-        e74 e74Var = (e74) threadLocal.get();
-        if (e74Var != null) {
-            return e74Var;
-        }
-        ul0 ul0Var = new ul0(Thread.currentThread());
-        threadLocal.set(ul0Var);
-        return ul0Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class xyb extends pa7 {
+    @Override // pa7
+    public final boolean l5() {
+        return false;
     }
 }

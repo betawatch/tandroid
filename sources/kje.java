@@ -1,38 +1,33 @@
 // default package
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kje extends iff implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
+public final class kje extends qhe {
+    public final /* synthetic */ qje r;
 
-    public kje() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            s37.b(e);
-            throw null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kje(qje qjeVar) {
+        super((byte) 5);
+        this.r = qjeVar;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        qje qjeVar = this.r;
+        tff.a(i, qjeVar.x);
+        Object[] objArr = qjeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.x;
     }
 }

@@ -1,46 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class l73 extends ImageView {
-    public final /* synthetic */ byte a = 1;
-    public Object b;
-    public final /* synthetic */ ViewGroup c;
+public final class l73 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n73 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l73(n73 n73Var, Context context, ad3 ad3Var) {
-        super(context);
-        this.c = n73Var;
-        this.b = ad3Var;
+    public /* synthetic */ l73(n73 n73Var, byte b) {
+        this.a = b;
+        this.b = n73Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n73 n73Var = this.b;
+        switch (b) {
             case 0:
-                n73 n73Var = (n73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (n73Var.n || n73Var.f)) {
-                    n73Var.n = false;
-                    n73Var.f = false;
-                    removeCallbacks(n73Var.r);
-                    removeCallbacks(n73Var.h);
-                }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((ad3) this.b).b).onTouchEvent(motionEvent);
+                n73Var.f();
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                n73Var.a(false);
+                n73Var.j = 0.0f;
+                nc9 nc9Var = n73Var.n;
+                nc9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                nc9Var.setSkipDraw(false);
+                n73Var.c.setVisibility(8);
+                n73Var.f();
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l73(ib9 ib9Var, Context context) {
-        super(context);
-        this.c = ib9Var;
     }
 }

@@ -1,62 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lk6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nk6 b;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ lk6(nk6 nk6Var, byte b) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lk6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nn6 b;
+    public final /* synthetic */ TLRPC.auth_SentCode c;
+    public final /* synthetic */ Bundle d;
+    public final /* synthetic */ boolean e;
+
+    public /* synthetic */ lk6(byte b, nn6 nn6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
         this.a = b;
-        this.b = nk6Var;
+        this.b = nn6Var;
+        this.c = auth_sentcode;
+        this.d = bundle;
+        this.e = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        nk6 nk6Var = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                g99 g99Var = nk6Var.e;
-                g99Var.getAnimatedDrawable().J(0, false, false);
-                g99Var.d();
-                tj6 tj6Var = nk6Var.a;
-                if (tj6Var != null) {
-                    tj6Var.f[0].requestFocus();
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                final nn6 nn6Var = this.b;
+                final TLRPC.auth_SentCode auth_sentcode = this.c;
+                final Bundle bundle = this.d;
+                if (!z) {
+                    nn6Var.getClass();
+                    mf4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    nn6Var.I1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    nn6Var.y1(false, true);
+                    nn6Var.t0 = false;
+                    auth_sentcode.type.verifiedFirebase = true;
+                    final byte b = 0;
+                    final boolean z2 = this.e;
+                    bm.f3(new Runnable() { // from class: mk6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b) {
+                                case 0:
+                                    nn6Var.q1(bundle, auth_sentcode, z2);
+                                    break;
+                                default:
+                                    nn6Var.q1(bundle, auth_sentcode, z2);
+                                    break;
+                            }
+                        }
+                    });
                     break;
                 }
-                break;
-            case 1:
-                nk6Var.x = false;
-                while (true) {
-                    jm2[] jm2VarArr = nk6Var.a.f;
-                    if (i >= jm2VarArr.length) {
-                        break;
-                    } else {
-                        jm2VarArr[i].B(0.0f);
-                        i++;
-                    }
-                }
-            case 2:
-                nk6Var.postDelayed(new lk6(nk6Var, (byte) 3), 150L);
-                lk6 lk6Var = nk6Var.y;
-                nk6Var.removeCallbacks(lk6Var);
-                nk6Var.postDelayed(lk6Var, 3000L);
-                nk6Var.x = true;
-                break;
             default:
-                tj6 tj6Var2 = nk6Var.a;
-                tj6Var2.e = false;
-                tj6Var2.f[0].requestFocus();
-                while (true) {
-                    jm2[] jm2VarArr2 = tj6Var2.f;
-                    if (i >= jm2VarArr2.length) {
-                        break;
-                    } else {
-                        jm2VarArr2[i].B(0.0f);
-                        i++;
-                    }
+                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
+                final nn6 nn6Var2 = this.b;
+                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
+                final Bundle bundle2 = this.d;
+                if (!z3) {
+                    nn6Var2.getClass();
+                    mf4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    nn6Var2.I1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    nn6Var2.y1(false, true);
+                    nn6Var2.t0 = false;
+                    auth_sentcode2.type.verifiedFirebase = true;
+                    final byte b2 = 1;
+                    final boolean z4 = this.e;
+                    bm.f3(new Runnable() { // from class: mk6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b2) {
+                                case 0:
+                                    nn6Var2.q1(bundle2, auth_sentcode2, z4);
+                                    break;
+                                default:
+                                    nn6Var2.q1(bundle2, auth_sentcode2, z4);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
                 }
         }
     }

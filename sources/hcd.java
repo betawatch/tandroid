@@ -1,284 +1,49 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class hcd implements IInterface {
-    public final /* synthetic */ byte a;
-    public final IBinder b;
-    public final String c;
+public final class hcd {
+    public static final hcd a;
+    public static final hcd b;
+    public static final hcd c;
+    public static final hcd d;
+    public static final hcd e;
+    public static final hcd f;
+    public static final hcd h;
+    public static final hcd n;
+    public static final hcd r;
+    public static final /* synthetic */ hcd[] s;
 
-    public /* synthetic */ hcd(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
+    static {
+        hcd hcdVar = new hcd("INT", 0);
+        a = hcdVar;
+        hcd hcdVar2 = new hcd("LONG", 1);
+        b = hcdVar2;
+        hcd hcdVar3 = new hcd("FLOAT", 2);
+        c = hcdVar3;
+        hcd hcdVar4 = new hcd("DOUBLE", 3);
+        d = hcdVar4;
+        hcd hcdVar5 = new hcd("BOOLEAN", 4);
+        e = hcdVar5;
+        hcd hcdVar6 = new hcd("STRING", 5);
+        f = hcdVar6;
+        w61 w61Var = w61.c;
+        hcd hcdVar7 = new hcd("BYTE_STRING", 6);
+        h = hcdVar7;
+        hcd hcdVar8 = new hcd("ENUM", 7);
+        n = hcdVar8;
+        hcd hcdVar9 = new hcd("MESSAGE", 8);
+        r = hcdVar9;
+        s = new hcd[]{hcdVar, hcdVar2, hcdVar3, hcdVar4, hcdVar5, hcdVar6, hcdVar7, hcdVar8, hcdVar9};
     }
 
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
+    public static hcd valueOf(String str) {
+        return (hcd) Enum.valueOf(hcd.class, str);
     }
 
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
-    }
-
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    public static hcd[] values() {
+        return (hcd[]) s.clone();
     }
 }

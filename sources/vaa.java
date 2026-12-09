@@ -1,30 +1,39 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class vaa {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class vaa extends FrameLayout {
+    public final iwb a;
+    public final TextView b;
 
-    public vaa(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public vaa(Context context, iwb iwbVar) {
+        super(context);
+        this.a = iwbVar;
+        lxb.h(nwb.e7, iwbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        lu2.s(textView, 1, 14.0f);
+        lxb.X(textView, nwb.f7, iwbVar);
+        textView.setGravity((kh6.a0 ? 5 : 3) | 16);
+        addView(textView, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vaa(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
     }
 
-    public vaa(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        lxb.X(this.b, i, this.a);
     }
 }

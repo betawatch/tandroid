@@ -2,54 +2,63 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class rc9 extends FrameLayout {
-    public final od0 a;
-    public final TextView b;
-    public mc9 c;
+    public final om a;
+    public final /* synthetic */ sc9 b;
 
-    public rc9(int i, nvb nvbVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rc9(sc9 sc9Var, Context context) {
         super(context);
-        this.a = new od0(i, this, ul.M(24.0f), ul.M(10.0f), ul.O(1.0f));
+        this.b = sc9Var;
         TextView textView = new TextView(context);
-        this.b = textView;
-        qwb.X(textView, svb.E8, nvbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 16.0f);
-        setPadding(ul.M(16.0f), 0, ul.M(68.0f), 0);
-        addView(textView, n0f.g());
+        lxb.X(textView, nwb.G6, sc9Var.getResourceProvider());
+        textView.setText(kh6.M0(2131751308, null));
+        addView(textView, k1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new om(bm.M(24.0f), this);
     }
 
-    public final mhc a(e eVar, long j, int i, byte[] bArr, int i2, mkc mkcVar) {
-        mc9 mc9Var = this.c;
-        if (mc9Var != null) {
-            return mc9Var;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        sc9 sc9Var = this.b;
+        i = ((e) sc9Var).currentAccount;
+        String S = dy6.d0(i).S();
+        om omVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                omVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        qc9 qc9Var = new qc9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new u79(this, (byte) 5), mkcVar);
-        ul.f3(new u79(qc9Var, (byte) 6), 1000L);
-        mc9 mc9Var2 = new mc9(eVar, new lc9(qc9Var, (byte) 0), i2);
-        this.c = mc9Var2;
-        mc9Var2.h3.r = false;
-        mc9Var2.j(new ik1(this, qc9Var, (byte) 10));
-        return this.c;
+        i2 = ((e) sc9Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(i2).r.get(S);
+        if (tL_availableReaction != null) {
+            omVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        om omVar = this.a;
+        omVar.setBounds((width - omVar.s) - bm.M(21.0f), (getHeight() - omVar.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + omVar.s) / 2);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        int width = getWidth() - ul.M(11.0f);
-        od0 od0Var = this.a;
-        od0Var.setBounds(width - ((int) od0Var.c.d.f.a), ul.M(12.0f), getWidth() - ul.M(11.0f), ul.M(24.0f) + ul.M(12.0f));
-        od0Var.c(canvas);
+        b();
+        this.a.draw(canvas);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -64,7 +73,8 @@ public final class rc9 extends FrameLayout {
         this.a.b();
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
     }
 }

@@ -1,122 +1,84 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.voip.VoIPGroupNotification;
+import android.text.style.CharacterStyle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class fg7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ zu7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ fg7(qh7 qh7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, no1 no1Var) {
-        this.h = qh7Var;
-        this.c = j;
-        this.b = i;
-        this.e = i2;
-        this.d = j2;
-        this.n = tL_messages_affectedHistory;
-        this.f = z;
-        this.r = no1Var;
+    public /* synthetic */ fg7(zu7 zu7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
+        this.a = b;
+        this.d = zu7Var;
+        this.e = obj;
+        this.f = obj2;
+        this.h = obj3;
+        this.n = obj4;
+        this.b = z;
+        this.c = z2;
+        this.r = obj5;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
-    
-        if (0 == 0) goto L20;
-     */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
         byte b = this.a;
         Object obj = this.r;
+        boolean z = this.c;
+        boolean z2 = this.b;
         Object obj2 = this.n;
         Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        zu7 zu7Var = this.d;
         switch (b) {
             case 0:
-                final qh7 qh7Var = (qh7) obj3;
-                final long j = this.c;
-                final int i = this.b;
-                final int i2 = this.e;
-                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
-                final no1 no1Var = (no1) obj;
-                gk7 messagesStorage = qh7Var.getMessagesStorage();
-                messagesStorage.getClass();
-                final ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
-                        while (sQLiteCursor.next()) {
-                            try {
-                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
-                            } catch (Exception e) {
-                                messagesStorage.p(e, true);
-                            }
-                        }
-                        sQLiteCursor.dispose();
-                    } catch (Throwable th) {
-                        if (0 != 0) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    messagesStorage.p(e2, true);
+                xi7 xi7Var = (xi7) zu7Var;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                e eVar = (e) obj3;
+                TLObject tLObject = (TLObject) obj2;
+                TLRPC.InputUser inputUser = (TLRPC.InputUser) obj;
+                if (((ji7) obj5) == null) {
+                    dk.c0(xi7Var.currentAccount, tL_error, eVar, tLObject, Boolean.valueOf(z2 && !z));
+                }
+                if (z2 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
+                    xi7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
                     break;
                 }
-                sQLiteCursor.dispose();
-                qh7Var.getMessagesStorage().Q0(j, arrayList, false, true, 0, 0);
-                qh7Var.getMessagesStorage().U1(j, 0L, arrayList, null);
-                final long j2 = this.d;
-                final boolean z = this.f;
-                ul.e3(new Runnable() { // from class: jg7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        qh7 qh7Var2 = qh7.this;
-                        yt7 notificationCenter = qh7Var2.getNotificationCenter();
-                        long j3 = j2;
-                        notificationCenter.k(yt7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
-                        int i3 = tL_messages_affectedHistory.offset;
-                        no1 no1Var2 = no1Var;
-                        if (i3 > 0) {
-                            qh7Var2.b0(j, j3, i, i2, z, no1Var2);
-                        } else {
-                            no1Var2.run();
-                        }
-                    }
-                });
-                return;
+                break;
             default:
-                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
-                return;
+                kw1 kw1Var = (kw1) zu7Var;
+                String str = (String) obj5;
+                CharacterStyle characterStyle = (CharacterStyle) obj4;
+                pa7 pa7Var = (pa7) obj3;
+                vd2 vd2Var = (vd2) obj2;
+                cw0 cw0Var = (cw0) obj;
+                if (!str.startsWith("video?")) {
+                    if (z2 && !z) {
+                        cw0Var.run();
+                        kw1Var.getParentActivity();
+                        v11.p(str);
+                        break;
+                    } else {
+                        kw1Var.Y9(pa7Var, false, false);
+                        cw0Var.run();
+                        kw1Var.oa(characterStyle, str, false, vd2Var, pa7Var);
+                        break;
+                    }
+                } else {
+                    kw1Var.m6(characterStyle, false, pa7Var, vd2Var);
+                    break;
+                }
         }
-    }
-
-    public /* synthetic */ fg7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        this.h = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = z;
-        this.n = context;
-        this.r = str;
     }
 }

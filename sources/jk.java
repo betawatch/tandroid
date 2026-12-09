@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public interface jk {
-    void a(xx6 xx6Var);
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class jk {
+    public static final jk a;
+    public static final jk b;
+    public static final /* synthetic */ jk[] c;
 
-    void j(tb3 tb3Var);
+    static {
+        jk jkVar = new jk("STARS", 0);
+        a = jkVar;
+        jk jkVar2 = new jk("TON", 1);
+        b = jkVar2;
+        c = new jk[]{jkVar, jkVar2};
+    }
 
-    void k(x84 x84Var, e27 e27Var);
+    public static jk valueOf(String str) {
+        return (jk) Enum.valueOf(jk.class, str);
+    }
 
-    void n(ik ikVar, int i, long j);
-
-    void onRenderedFirstFrame(ik ikVar);
-
-    void onSeekStarted(ik ikVar);
-
-    void s(foc focVar);
-
-    void u(j84 j84Var);
-
-    void w(ik ikVar, xx6 xx6Var);
-
-    void y(ik ikVar, int i);
+    public static jk[] values() {
+        return (jk[]) c.clone();
+    }
 }

@@ -1,26 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class lnd {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public static String a(int i, byte[] bArr) {
-        int length = bArr.length;
-        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
-        int i2 = 0;
-        for (int i3 = 0; i3 < length; i3++) {
-            if (i > 0 && i3 % i == 0 && i2 > 0) {
-                cArr[i2] = '-';
-                i2++;
-            }
-            int i4 = i2 + 1;
-            byte b = bArr[i3];
-            char[] cArr2 = a;
-            cArr[i2] = cArr2[(b & 240) >>> 4];
-            i2 += 2;
-            cArr[i4] = cArr2[b & 15];
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class lnd extends c4 {
+    public static final Parcelable.Creator<lnd> CREATOR = new ind((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
+
+    public lnd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return new String(cArr);
+        if (!(obj instanceof lnd)) {
+            return false;
+        }
+        lnd lndVar = (lnd) obj;
+        return this.a == lndVar.a && this.b == lndVar.b && this.c == lndVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        r7f.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        r7f.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        r7f.s(parcel, r);
     }
 }

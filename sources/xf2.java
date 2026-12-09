@@ -1,35 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class xf2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ nyb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ jg2 e;
+public final /* synthetic */ class xf2 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ng2 b;
 
-    public xf2(jg2 jg2Var, nyb nybVar, float f, boolean z) {
-        this.e = jg2Var;
-        this.b = nybVar;
-        this.c = f;
-        this.d = z;
+    public /* synthetic */ xf2(ng2 ng2Var, byte b) {
+        this.a = b;
+        this.b = ng2Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        jg2 jg2Var = this.e;
-        jg2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ng2 ng2Var = this.b;
+        switch (b) {
+            case 0:
+                ng2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                ng2Var.T1 = true;
+                ng2Var.P0(true);
+                ng2Var.S1 = false;
+                break;
+            default:
+                hi1 hi1Var = (hi1) obj;
+                if (ng2Var.getContext() != null) {
+                    kw1 kw1Var = ng2Var.q1;
+                    fa6 fa6Var = new fa6(22, ng2Var.a, ng2Var.H0, ng2Var.getContext(), kw1Var);
+                    fa6Var.m1(hi1Var);
+                    fa6Var.l1(ng2Var.U1, true);
+                    fa6Var.n1(ng2Var.q1.a());
+                    fa6Var.H2 = new wf2(ng2Var, (byte) 2);
+                    fa6Var.show();
+                    break;
+                }
+                break;
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || jg2Var.H1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
     }
 }

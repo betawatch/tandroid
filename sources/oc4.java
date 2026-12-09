@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tc4 b;
+public final class oc4 {
+    public final ws5 a;
+    public final TLRPC.PhotoSize b;
 
-    public /* synthetic */ oc4(tc4 tc4Var, byte b) {
-        this.a = b;
-        this.b = tc4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        tc4 tc4Var = this.b;
-        switch (b) {
-            case 0:
-                tc4Var.U = false;
-                tc4Var.T = true;
-                tc4Var.g();
-                break;
-            default:
-                tc4Var.post(new oc4(tc4Var, b2));
-                break;
-        }
+    public oc4(ws5 ws5Var, TLRPC.PhotoSize photoSize) {
+        this.a = ws5Var;
+        this.b = photoSize;
     }
 }

@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class goc extends g43 {
-    public final r48 b;
-    public final r48 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-    public goc(p9c p9cVar) {
-        super(p9cVar);
-        this.b = new r48(fod.a);
-        this.c = new r48(4);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class goc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
+
+    public /* synthetic */ goc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                break;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                break;
+        }
     }
 }

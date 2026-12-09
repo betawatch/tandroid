@@ -1,32 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class z26 {
+    public static final /* synthetic */ z26[] a = {new z26("PUBLIC", 0), new z26("PROTECTED", 1), new z26("INTERNAL", 2), new z26("PRIVATE", 3)};
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class z26 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i36 b;
+    /* JADX INFO: Fake field, exist only in values array */
+    z26 EF5;
 
-    public /* synthetic */ z26(i36 i36Var, byte b) {
-        this.a = b;
-        this.b = i36Var;
+    public static z26 valueOf(String str) {
+        return (z26) Enum.valueOf(z26.class, str);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        i36 i36Var = this.b;
-        switch (b) {
-            case 0:
-                i36Var.J1.setTranslationY(0.0f);
-                break;
-            default:
-                i36Var.M1 = false;
-                i36Var.J1.setTranslationY(0.0f);
-                i36Var.d0();
-                break;
-        }
+    public static z26[] values() {
+        return (z26[]) a.clone();
     }
 }

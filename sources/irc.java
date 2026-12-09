@@ -1,158 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class irc {
-    public final wp a;
-    public final wp b;
-    public wp c;
-    public wp d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public irc() {
-        wp wpVar = new wp(80, 80);
-        this.a = wpVar;
-        wp wpVar2 = new wp(80, 80);
-        this.b = wpVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        wpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        wpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(yt7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) wpVar2.a).setAlpha(yt7.J2);
-    }
-
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
-        }
-    }
-
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.j(f4, f5, this.f - f, this.g - f2);
-    }
-
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: hrc
-                public final /* synthetic */ irc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    irc ircVar = this.b;
-                    ircVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            ircVar.l.setAlpha(i);
-                            ircVar.k.setAlpha((int) (floatValue * 102.0f));
-                            ircVar.j.setAlpha(i);
-                            ircVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) ircVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) ircVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            ircVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new tcb(this, (byte) 23));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: hrc
-                public final /* synthetic */ irc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    irc ircVar = this.b;
-                    ircVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            ircVar.l.setAlpha(i);
-                            ircVar.k.setAlpha((int) (floatValue * 102.0f));
-                            ircVar.j.setAlpha(i);
-                            ircVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) ircVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) ircVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            ircVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        }
-        c();
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(yl5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

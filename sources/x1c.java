@@ -1,63 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public enum x1c extends m4c {
-    public x1c() {
-        super("TagName", 9);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class x1c extends vd2 {
+    private final Path Nd;
+    public final Paint Od;
+    public final /* synthetic */ int Pd;
+    public final /* synthetic */ int Qd;
+    public final /* synthetic */ int Rd;
+    public final /* synthetic */ z1c Sd;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x1c(z1c z1cVar, Context context, int i, iwb iwbVar, int i2, int i3, int i4) {
+        super(context, i, false, null, iwbVar);
+        this.Sd = z1cVar;
+        this.Pd = i2;
+        this.Qd = i3;
+        this.Rd = i4;
+        this.Nd = new Path();
+        this.Od = new Paint(1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
-    
-        r0 = pl1.c(r2, r14.h, r0, r3 - r0);
-     */
-    @Override // m4c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char c;
-        pl1Var.b();
-        int i = pl1Var.e;
-        int i2 = pl1Var.c;
-        char[] cArr = pl1Var.a;
-        while (true) {
-            int i3 = pl1Var.e;
-            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
-                break;
-            } else {
-                pl1Var.e = i3 + 1;
-            }
-        }
-        String str = "";
-        w1cVar.i.y(str);
-        char d = pl1Var.d();
-        if (d == 0) {
-            w1cVar.i.y(m4c.J0);
-            return;
-        }
-        if (d != ' ') {
-            if (d == '/') {
-                w1cVar.c = m4c.f0;
-                return;
-            }
-            h2c h2cVar = m4c.a;
-            if (d == '>') {
-                w1cVar.k();
-                w1cVar.c = h2cVar;
-                return;
-            }
-            if (d == 65535) {
-                w1cVar.l(this);
-                w1cVar.c = h2cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                r1c r1cVar = w1cVar.i;
-                r1cVar.getClass();
-                r1cVar.y(String.valueOf(d));
-                return;
-            }
-        }
-        w1cVar.c = m4c.X;
+    @Override // vd2
+    public final void i1(Canvas canvas) {
+        this.U4 = 0;
+        this.V4 = this.S4.size() - 1;
+        super.i1(canvas);
+    }
+
+    @Override // vd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int d2 = d2(this.Pd);
+        float W1 = W1(d2);
+        float V1 = V1(d2);
+        RectF rectF = bm.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        this.Nd.rewind();
+        this.Nd.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Od;
+        paint.setColor(0);
+        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), nwb.r1(this.Sd.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.clipPath(this.Nd);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override // vd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Qd, this.Rd);
+    }
+
+    @Override // vd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

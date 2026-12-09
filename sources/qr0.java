@@ -1,13 +1,26 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qr0 extends LinearLayout implements ah3 {
-    @Override // ah3
-    public final void a() {
-        ((ViewGroup) getParent()).removeView(this);
+public final class qr0 extends or0 {
+    public final byte a;
+    public final int b;
+    public final int c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public qr0(int i, int i2, int i3) {
+        this.a = i;
+        this.c = i2;
+        this.b = i3;
+    }
+
+    @Override // or0
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // or0
+    public final String d() {
+        return kh6.M0(this.c, null);
     }
 }

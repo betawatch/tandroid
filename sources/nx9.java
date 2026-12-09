@@ -1,183 +1,185 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class nx9 extends ne6 {
-    public static final ArrayList Z = new ArrayList();
-    public static final ArrayList a0 = new ArrayList();
-    public uy9 O;
-    public boolean P;
-    public hx9 Q;
-    public long R;
-    public long S;
-    public long T;
-    public ty9 U;
-    public mx9 V;
-    public volatile int W;
-    public volatile int X;
-    public pe6 Y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class nx9 extends r64 {
+    public float A0;
+    private final Path B0;
+    public boolean C0;
+    public boolean D0;
+    public final gn E0;
+    public final int s0;
+    public boolean t0;
+    public final gn u0;
+    public final cva v0;
+    public final TextureView w0;
+    public final Bitmap x0;
+    public final Rect y0;
+    public final Rect z0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void I(ty9 ty9Var, Runnable runnable) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        Object[] objArr = 0;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList3 = Z;
-            if (i >= arrayList3.size()) {
-                break;
+    public nx9(Context context, PointF pointF, cva cvaVar, String str) {
+        super(context, pointF);
+        this.s0 = -1;
+        this.t0 = false;
+        Rect rect = new Rect();
+        this.y0 = rect;
+        this.z0 = new Rect();
+        this.A0 = 1.0f;
+        this.B0 = new Path();
+        this.C0 = true;
+        this.D0 = true;
+        t63 t63Var = t63.h;
+        this.E0 = new gn(this, 0L, 350L, t63Var);
+        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.v0 = cvaVar;
+        Bitmap decodeFile = BitmapFactory.decodeFile(str);
+        this.x0 = decodeFile;
+        if (decodeFile != null) {
+            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
+            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+        }
+        TextureView textureView = new TextureView(context);
+        this.w0 = textureView;
+        addView(textureView, k1f.c(-1.0f, -1));
+        this.u0 = new gn(this, 0L, 500L, t63Var);
+        k();
+        setWillNotDraw(false);
+    }
+
+    @Override // r64
+    public final q64 a() {
+        return new yb9(this, getContext());
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
+        Bitmap bitmap;
+        if (!this.C0) {
+            return false;
+        }
+        if (view != this.w0) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float d = this.u0.d(this.t0);
+        canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+        canvas.skew(0.0f, bh4.z(1.0f, d, 4.0f * d, 0.25f));
+        float d2 = this.E0.d(this.D0);
+        float width = (view.getWidth() / 2.0f) + view.getX();
+        float height = (view.getHeight() / 2.0f) + view.getY();
+        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
+        Rect rect2 = this.y0;
+        Rect rect3 = this.z0;
+        Bitmap bitmap2 = this.x0;
+        if (d2 < 1.0f) {
+            bitmap = bitmap2;
+            rect = rect3;
+            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
+            this.B0.rewind();
+            this.B0.addCircle(width, height, min, Path.Direction.CW);
+            canvas.clipPath(this.B0);
+            if (bitmap != null) {
+                rect.set(0, 0, view.getWidth(), view.getHeight());
+                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
             }
-            nx9 nx9Var = (nx9) arrayList3.get(i);
-            if (nx9Var.U == ty9Var) {
-                nx9Var.V = new mx9(nx9Var, ty9Var);
-            }
-            uy9 uy9Var = nx9Var.O;
-            if (uy9Var != null) {
-                arrayList.add(uy9Var);
-                arrayList2.add(nx9Var.V);
-            }
-            i++;
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+        } else {
+            rect = rect3;
+            bitmap = bitmap2;
         }
-        ArrayList arrayList4 = new ArrayList(a0);
-        int size = arrayList4.size() + arrayList.size();
-        if (size == 0) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
+        canvas.save();
+        this.B0.rewind();
+        this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
+        canvas.clipPath(this.B0);
+        if (bitmap != null) {
+            rect.set(0, 0, view.getWidth(), view.getHeight());
+            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
         }
-        ix9 ix9Var = new ix9(new int[]{size}, runnable, objArr == true ? 1 : 0);
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((uy9) arrayList.get(i2)).l((ty9) arrayList2.get(i2), ix9Var);
+        boolean drawChild = ((getParent() instanceof k64) && ((k64) getParent()).a) ? true : super.drawChild(canvas, view, j);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
+    }
+
+    public int getAnchor() {
+        return this.s0;
+    }
+
+    public cva getBaseSize() {
+        return this.v0;
+    }
+
+    @Override // r64
+    public ee9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ee9();
         }
-        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-            uy9 uy9Var2 = (uy9) arrayList4.get(i3);
-            uy9Var2.getClass();
-            if (!uy9Var2.b.post(new ny9(uy9Var2, ix9Var, (byte) 1))) {
-                ix9Var.run();
-            }
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = op9.e(M, 2.0f, getPositionX(), scaleX);
+        return new ee9(e, op9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // r64
+    public final void k() {
+        cva cvaVar = this.v0;
+        float f = cvaVar.a / 2.0f;
+        float f2 = cvaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextureView textureView = this.w0;
+        if (textureView != null) {
+            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
+            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
+            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
         }
     }
 
-    public final void J() {
-        if (this.w) {
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        cva cvaVar = this.v0;
+        int i3 = (int) cvaVar.a;
+        int i4 = (int) cvaVar.b;
+        TextureView textureView = this.w0;
+        if (textureView != null) {
+            float f = this.A0;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
+            float f2 = this.A0;
+            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.R;
-        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
-        this.R = min;
-        this.S = min + elapsedRealtime;
-        this.T = elapsedRealtime;
-        n();
+        setMeasuredDimension(i3, i4);
     }
 
-    public final void K() {
-        if (this.w) {
-            return;
-        }
-        this.P = true;
-        if (this.Q != null || this.F) {
-            return;
-        }
-        long elapsedRealtime = this.S - SystemClock.elapsedRealtime();
-        if (elapsedRealtime <= 0) {
-            J();
-            return;
-        }
-        if4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
-        hx9 hx9Var = new hx9(this, (byte) 0);
-        this.Q = hx9Var;
-        ul.f3(hx9Var, elapsedRealtime);
-    }
-
-    public final void L(ty9 ty9Var) {
-        if (this.U != ty9Var) {
-            this.U = ty9Var;
-            mx9 mx9Var = ty9Var != null ? new mx9(this, ty9Var) : null;
-            this.V = mx9Var;
-            uy9 uy9Var = this.O;
-            if (uy9Var != null) {
-                uy9Var.l(mx9Var, null);
-            }
-        }
-    }
-
-    @Override // ne6
-    public final void a() {
-        uy9 uy9Var = this.O;
-        if (uy9Var != null) {
-            uy9Var.b.post(new au(uy9Var, this.H, (byte) 5));
-        }
-    }
-
-    @Override // ne6
-    public final void d() {
-        L(null);
-    }
-
-    @Override // ne6
-    public final boolean q() {
-        return true;
-    }
-
-    @Override // ne6
-    public final void t() {
-        hx9 hx9Var = this.Q;
-        if (hx9Var != null) {
-            ul.r(hx9Var);
-            this.Q = null;
-        }
-        byte b = 0;
-        this.P = false;
-        uy9 uy9Var = this.O;
-        if (uy9Var != null) {
-            this.O = null;
-            this.V = null;
-            a0.add(uy9Var);
-            jx9 jx9Var = new jx9(uy9Var, b);
-            if (!uy9Var.b.post(new ny9(uy9Var, jx9Var, (byte) 1))) {
-                jx9Var.run();
-            }
-        }
-        Z.remove(this);
-    }
-
-    @Override // ne6
-    public final void v() {
-        if (this.R == 0 || SystemClock.elapsedRealtime() - this.T < 60000) {
-            return;
-        }
-        this.R = 0L;
-        this.S = 0L;
-    }
-
-    @Override // ne6
-    public final void w(TLRPC.TL_error tL_error) {
-        ul.e3(new si9(this, tL_error, (byte) 24));
-    }
-
-    @Override // ne6
-    public final void x() {
-        K();
-    }
-
-    @Override // ne6
-    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
-        ul.e3(new hx9(this, (byte) 1));
-    }
-
-    @Override // ne6
-    public final void z(boolean z) {
-        uy9 uy9Var = this.O;
-        if (uy9Var != null) {
-            uy9Var.k(z);
+    public void setDraw(boolean z) {
+        if (this.C0 != z) {
+            this.C0 = z;
+            invalidate();
         }
     }
 }

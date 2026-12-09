@@ -1,165 +1,134 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class uve implements Serializable, Iterable {
-    public static final uve c = new uve(i1f.b);
-    public static final que d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        d = lre.a() ? new kjd((byte) 3) : new jjd();
-    }
-
-    public uve(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static uve j(int i, int i2, byte[] bArr) {
-        l(i, i + i2, bArr.length);
-        return new uve(d.a(i, i2, bArr));
-    }
-
-    public static int l(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(32);
-            sb.append("Beginning index: ");
-            sb.append(i);
-            sb.append(" < 0");
-            throw new IndexOutOfBoundsException(sb.toString());
-        }
-        if (i2 < i) {
-            StringBuilder sb2 = new StringBuilder(66);
-            sb2.append("Beginning index larger than ending index: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new IndexOutOfBoundsException(sb2.toString());
-        }
-        StringBuilder sb3 = new StringBuilder(37);
-        sb3.append("End index: ");
-        sb3.append(i2);
-        sb3.append(" >= ");
-        sb3.append(i3);
-        throw new IndexOutOfBoundsException(sb3.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof uve) || i() != ((uve) obj).i()) {
-            return false;
-        }
-        if (i() == 0) {
-            return true;
-        }
-        if (!(obj instanceof uve)) {
-            return obj.equals(this);
-        }
-        uve uveVar = (uve) obj;
-        int i = this.a;
-        int i2 = uveVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int i3 = i();
-        if (i3 > uveVar.i()) {
-            int i4 = i();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(i3);
-            sb.append(i4);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (i3 > uveVar.i()) {
-            int i5 = uveVar.i();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(i3);
-            sb2.append(", ");
-            sb2.append(i5);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = uveVar.b;
-        int m = m() + i3;
-        int m2 = m();
-        int m3 = uveVar.m();
-        while (m2 < m) {
-            if (this.b[m2] != bArr[m3]) {
-                return false;
+public abstract class uve {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x008b, code lost:
+    
+        if (r1.c(r11, r0) == r5) goto L34;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0071 A[Catch: all -> 0x00ab, TryCatch #0 {all -> 0x00ab, blocks: (B:12:0x002f, B:14:0x0056, B:17:0x0069, B:19:0x0071, B:21:0x0077, B:23:0x007d, B:25:0x0092, B:26:0x009a, B:28:0x009b, B:29:0x00a2, B:38:0x0041, B:41:0x004c), top: B:7:0x0021 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:24:0x008b -> B:13:0x008e). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(xp4 xp4Var, tw8 tw8Var, boolean z, hz2 hz2Var) {
+        yp4 yp4Var;
+        int i;
+        h21 h21Var;
+        h21 h21Var2;
+        xp4 xp4Var2;
+        try {
+            if (hz2Var instanceof yp4) {
+                yp4Var = (yp4) hz2Var;
+                int i2 = yp4Var.f;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    yp4Var.f = i2 - TLObject.FLAG_31;
+                    Object obj = yp4Var.e;
+                    i = yp4Var.f;
+                    c03 c03Var = c03.a;
+                    if (i != 0) {
+                        f7f.b(obj);
+                        if (xp4Var instanceof wzb) {
+                            throw ((wzb) xp4Var).a;
+                        }
+                        i21 i21Var = tw8Var.e;
+                        i21Var.getClass();
+                        h21Var = new h21(i21Var);
+                        yp4Var.a = xp4Var;
+                        yp4Var.b = tw8Var;
+                        yp4Var.c = h21Var;
+                        yp4Var.d = z;
+                        yp4Var.f = 1;
+                        obj = h21Var.b(yp4Var);
+                        if (obj != c03Var) {
+                        }
+                        return c03Var;
+                    }
+                    if (i != 1) {
+                        if (i != 2) {
+                            bqb.d("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        z = yp4Var.d;
+                        h21Var2 = yp4Var.c;
+                        tw8Var = yp4Var.b;
+                        xp4Var2 = yp4Var.a;
+                        f7f.b(obj);
+                        xp4 xp4Var3 = xp4Var2;
+                        h21Var = h21Var2;
+                        xp4Var = xp4Var3;
+                        yp4Var.a = xp4Var;
+                        yp4Var.b = tw8Var;
+                        yp4Var.c = h21Var;
+                        yp4Var.d = z;
+                        yp4Var.f = 1;
+                        obj = h21Var.b(yp4Var);
+                        if (obj != c03Var) {
+                            h21 h21Var3 = h21Var;
+                            xp4Var2 = xp4Var;
+                            h21Var2 = h21Var3;
+                            if (!((Boolean) obj).booleanValue()) {
+                                if (z) {
+                                    tw8Var.cancel(null);
+                                }
+                                return whc.a;
+                            }
+                            Object obj2 = h21Var2.a;
+                            sv2 sv2Var = k21.p;
+                            if (obj2 == sv2Var) {
+                                throw new IllegalStateException("`hasNext()` has not been invoked");
+                            }
+                            h21Var2.a = sv2Var;
+                            if (obj2 == k21.l) {
+                                Throwable l = h21Var2.c.l();
+                                int i3 = vya.a;
+                                throw l;
+                            }
+                            yp4Var.a = xp4Var2;
+                            yp4Var.b = tw8Var;
+                            yp4Var.c = h21Var2;
+                            yp4Var.d = z;
+                            yp4Var.f = 2;
+                        }
+                        return c03Var;
+                    }
+                    z = yp4Var.d;
+                    h21Var2 = yp4Var.c;
+                    tw8Var = yp4Var.b;
+                    xp4Var2 = yp4Var.a;
+                    f7f.b(obj);
+                    if (!((Boolean) obj).booleanValue()) {
+                    }
+                }
             }
-            m2++;
-            m3++;
+            if (i != 0) {
+            }
+        } catch (Throwable th) {
+            try {
+                throw th;
+            } catch (Throwable th2) {
+                if (z) {
+                    CancellationException cancellationException = th instanceof CancellationException ? th : null;
+                    if (cancellationException == null) {
+                        cancellationException = new CancellationException("Channel was consumed, consumer had failed");
+                        cancellationException.initCause(th);
+                    }
+                    tw8Var.cancel(cancellationException);
+                }
+                throw th2;
+            }
         }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int i2 = i();
-        int m = m();
-        int i3 = i2;
-        for (int i4 = m; i4 < m + i2; i4++) {
-            i3 = (i3 * 31) + this.b[i4];
-        }
-        if (i3 == 0) {
-            i3 = 1;
-        }
-        this.a = i3;
-        return i3;
-    }
-
-    public int i() {
-        return this.b.length;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new o61(this);
-    }
-
-    public byte k(int i) {
-        return this.b[i];
-    }
-
-    public int m() {
-        return 0;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int i = i();
-        if (i() <= 50) {
-            concat = ygf.a(this);
-        } else {
-            int l = l(0, 47, i());
-            concat = ygf.a(l == 0 ? c : new bue(this.b, m(), l)).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(i);
-        sb.append(" contents=\"");
-        return f10.k(sb, concat, "\">");
+        yp4Var = new yp4(hz2Var);
+        Object obj3 = yp4Var.e;
+        i = yp4Var.f;
+        c03 c03Var2 = c03.a;
     }
 }

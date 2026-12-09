@@ -1,32 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zuf extends c4 {
-    public static final Parcelable.Creator<zuf> CREATOR = new yhd((byte) 7);
-    public final boolean a;
+public final class zuf extends AbstractList implements RandomAccess, ntf {
+    public final ltf a;
 
-    public zuf(boolean z) {
-        this.a = z;
+    public zuf(ltf ltfVar) {
+        this.a = ltfVar;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof zuf) && this.a == ((zuf) obj).a;
+    @Override // ntf
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        return this.a.get(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return new cqd(this);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new bde(this, i);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override // ntf
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // ntf
+    public final ntf zzd() {
+        return this;
     }
 }

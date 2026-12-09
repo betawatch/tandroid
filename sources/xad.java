@@ -1,35 +1,51 @@
 // default package
 
-import android.view.WindowInsets;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class xad {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                }
-                i2 |= statusBars;
+public final class xad implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ dbd a;
+    public final /* synthetic */ sbd b;
+    public final /* synthetic */ sbd c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ View e;
+
+    public xad(dbd dbdVar, sbd sbdVar, sbd sbdVar2, int i, View view) {
+        this.a = dbdVar;
+        this.b = sbdVar;
+        this.c = sbdVar2;
+        this.d = i;
+        this.e = view;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float animatedFraction = valueAnimator.getAnimatedFraction();
+        dbd dbdVar = this.a;
+        cbd cbdVar = dbdVar.a;
+        cbdVar.d(animatedFraction);
+        float b = cbdVar.b();
+        PathInterpolator pathInterpolator = zad.e;
+        int i = Build.VERSION.SDK_INT;
+        sbd sbdVar = this.b;
+        ibd hbdVar = i >= 34 ? new hbd(sbdVar) : i >= 30 ? new gbd(sbdVar) : i >= 29 ? new fbd(sbdVar) : new ebd(sbdVar);
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            int i3 = this.d & i2;
+            pbd pbdVar = sbdVar.a;
+            if (i3 == 0) {
+                hbdVar.c(i2, pbdVar.f(i2));
+            } else {
+                yv5 f = pbdVar.f(i2);
+                yv5 f2 = this.c.a.f(i2);
+                float f3 = 1.0f - b;
+                hbdVar.c(i2, sbd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
             }
         }
-        return i2;
+        zad.g(this.e, hbdVar.b(), Collections.singletonList(dbdVar));
     }
 }

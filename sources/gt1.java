@@ -1,15 +1,39 @@
 // default package
 
-import android.app.Activity;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gt1 extends xbc {
-    public final /* synthetic */ gw1 E;
+public final class gt1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kw1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gt1(gw1 gw1Var, Activity activity, gw1 gw1Var2, nvb nvbVar) {
-        super(gw1Var2, nvbVar, activity);
-        this.E = gw1Var;
+    public /* synthetic */ gt1(kw1 kw1Var, byte b) {
+        this.a = b;
+        this.b = kw1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        g12 g12Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        kw1 kw1Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = kw1Var.ua;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    kw1Var.ua.start();
+                    break;
+                }
+                break;
+            default:
+                if (kw1Var.d3 == this && (g12Var = kw1Var.b1) != null && (frameLayout = kw1Var.c3) != null) {
+                    g12Var.j(frameLayout, false, true);
+                    break;
+                }
+                break;
+        }
     }
 }

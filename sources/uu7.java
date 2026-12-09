@@ -1,32 +1,32 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class uu7 {
-    public lu7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
+public final /* synthetic */ class uu7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dv7 b;
 
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public /* synthetic */ uu7(dv7 dv7Var, byte b) {
+        this.a = b;
+        this.b = dv7Var;
     }
 
-    public abstract void b(u41 u41Var);
-
-    public String c() {
-        return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dv7 dv7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                dv7Var.c();
+                break;
+            case 1:
+                dv7Var.getClass();
+                dv7Var.i = new uu7(dv7Var, (byte) 2);
+                break;
+            default:
+                dv7Var.o();
+                break;
+        }
     }
 }

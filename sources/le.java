@@ -1,73 +1,41 @@
 // default package
 
-import j$.time.YearMonth;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le implements Runnable {
-    public final /* synthetic */ ww7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ww7 c;
-    public final /* synthetic */ ww7 d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
+public final /* synthetic */ class le implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ri2 b;
 
-    public /* synthetic */ le(ww7 ww7Var, int i, ww7 ww7Var2, ww7 ww7Var3, int i2, int i3, int i4) {
-        this.a = ww7Var;
-        this.b = i;
-        this.c = ww7Var2;
-        this.d = ww7Var3;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
+    public /* synthetic */ le(ri2 ri2Var, byte b) {
+        this.a = b;
+        this.b = ri2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ww7 ww7Var = this.a;
-        int value = ww7Var.getValue();
-        int i = this.b;
-        ww7 ww7Var2 = this.c;
-        ww7 ww7Var3 = this.d;
-        if (value == i) {
-            ww7Var2.setMinValue(1);
-            try {
-                ww7Var2.setMaxValue(YearMonth.of(2024, ww7Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e) {
-                if4.g(e, true);
-                ww7Var2.setMaxValue(31);
-            }
-            ww7Var3.setMinValue(0);
-            ww7Var3.setMaxValue(11);
-            return;
-        }
-        if (ww7Var.getValue() != this.e) {
-            ww7Var2.setMinValue(1);
-            try {
-                ww7Var2.setMaxValue(YearMonth.of(ww7Var.getValue(), ww7Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e2) {
-                if4.g(e2, true);
-                ww7Var2.setMaxValue(31);
-            }
-            ww7Var3.setMinValue(0);
-            ww7Var3.setMaxValue(11);
-            return;
-        }
-        ww7Var3.setMinValue(0);
-        int i2 = this.f;
-        ww7Var3.setMaxValue(i2);
-        if (ww7Var3.getValue() == i2) {
-            ww7Var2.setMinValue(1);
-            ww7Var2.setMaxValue(this.h);
-            return;
-        }
-        ww7Var2.setMinValue(1);
-        try {
-            ww7Var2.setMaxValue(YearMonth.of(ww7Var.getValue(), ww7Var3.getValue() + 1).lengthOfMonth());
-        } catch (Exception e3) {
-            if4.g(e3, true);
-            ww7Var2.setMaxValue(31);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ri2 ri2Var = this.b;
+        switch (b) {
+            case 0:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
+            case 1:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
+            case 2:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
+            case 3:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
+            case 4:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
+            default:
+                ri2Var.c(!ri2Var.b(), true);
+                break;
         }
     }
 }

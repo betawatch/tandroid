@@ -1,169 +1,320 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.Color;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.StateSet;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.lang.reflect.Array;
+import org.telegram.messenger.beta.R;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class uo2 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public final Drawable b;
-    public final int c;
-    public final int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public boolean r;
-    public int s;
-    public int w;
-    public boolean x;
-    public float y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class uo2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public uo2(Drawable drawable, Drawable drawable2, int i, int i2) {
-        this.a = drawable;
-        this.b = drawable2;
-        this.c = i;
-        this.d = i2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(this.y, 0.0f);
-        if (this.r) {
-            Rect bounds = getBounds();
-            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
-        }
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.draw(canvas);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 != null) {
-            boolean z = this.x;
-            int i = this.d;
-            int i2 = this.c;
-            if (z) {
-                Rect bounds2 = getBounds();
-                if (i2 != 0) {
-                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
-                } else {
-                    drawable2.setBounds(bounds2);
-                }
-            } else if (this.e != 0) {
-                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
-                int centerY = getBounds().centerY();
-                int i3 = this.f;
-                int i4 = (centerY - (i3 / 2)) + i + this.w;
-                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
-            } else {
-                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
-                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
-                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
+        int next;
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                return b(resources, xmlResourceParser, asAttributeSet, theme);
             }
-            drawable2.draw(canvas);
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:155:0x02a9  */
+    /* JADX WARN: Removed duplicated region for block: B:158:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x02bb  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x012a  */
+    /* JADX WARN: Type inference failed for: r0v0 */
+    /* JADX WARN: Type inference failed for: r0v2, types: [android.content.res.Resources] */
+    /* JADX WARN: Type inference failed for: r0v4 */
+    /* JADX WARN: Type inference failed for: r0v48 */
+    /* JADX WARN: Type inference failed for: r0v5 */
+    /* JADX WARN: Type inference failed for: r1v38, types: [java.lang.Object, java.lang.Object[]] */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    /* JADX WARN: Type inference failed for: r4v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v5 */
+    /* JADX WARN: Type inference failed for: r4v9 */
+    /* JADX WARN: Type inference failed for: r9v19 */
+    /* JADX WARN: Type inference failed for: r9v20 */
+    /* JADX WARN: Type inference failed for: r9v5, types: [android.content.res.TypedArray] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ColorStateList b(Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        int depth;
+        int color;
+        float f;
+        int attributeCount;
+        int i;
+        char c;
+        int[] iArr;
+        int i2;
+        int a2;
+        float f2;
+        int i3;
+        TypedValue typedValue;
+        ?? r0 = resources;
+        AttributeSet attributeSet2 = attributeSet;
+        Resources.Theme theme2 = theme;
+        String name = xmlResourceParser.getName();
+        if (!name.equals("selector")) {
+            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid color state list tag " + name);
         }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        return this.b.getConstantState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        int i = this.n;
-        return i != 0 ? i : this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        int i = this.h;
-        return i != 0 ? i : this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        int i = this.n;
-        return i != 0 ? i : this.a.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        int i = this.h;
-        return i != 0 ? i : this.a.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        return this.b.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.b.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.b.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        return true;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        this.b.setState(iArr);
-        return true;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    public uo2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
+        boolean z = 1;
+        int depth2 = xmlResourceParser.getDepth() + 1;
+        int[][] iArr2 = new int[20][];
+        int[] iArr3 = new int[20];
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next == z || ((depth = xmlResourceParser.getDepth()) < depth2 && next == 3)) {
+                break;
+            }
+            if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
+                int[] iArr4 = aa9.a;
+                ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
+                int resourceId = obtainAttributes.getResourceId(i4, -1);
+                if (resourceId != -1) {
+                    ThreadLocal threadLocal = a;
+                    TypedValue typedValue2 = (TypedValue) threadLocal.get();
+                    if (typedValue2 == null) {
+                        typedValue = new TypedValue();
+                        threadLocal.set(typedValue);
+                    } else {
+                        typedValue = typedValue2;
+                    }
+                    r0.getValue(resourceId, typedValue, z);
+                    int i6 = typedValue.type;
+                    if (i6 < 28 || i6 > 31) {
+                        try {
+                            color = a(r0, r0.getXml(resourceId), theme2).getDefaultColor();
+                        } catch (Exception unused) {
+                            color = obtainAttributes.getColor(i4, -65281);
+                        }
+                        f = !obtainAttributes.hasValue(z) ? obtainAttributes.getFloat(z, 1.0f) : obtainAttributes.hasValue(3) ? obtainAttributes.getFloat(3, 1.0f) : 1.0f;
+                        char c2 = z;
+                        float f3 = (Build.VERSION.SDK_INT >= 31 || !obtainAttributes.hasValue(2)) ? obtainAttributes.getFloat(4, -1.0f) : obtainAttributes.getFloat(2, -1.0f);
+                        obtainAttributes.recycle();
+                        attributeCount = attributeSet2.getAttributeCount();
+                        int[] iArr5 = new int[attributeCount];
+                        i = i4;
+                        int i7 = i;
+                        while (i < attributeCount) {
+                            int attributeNameResource = attributeSet2.getAttributeNameResource(i);
+                            if (attributeNameResource != 16843173 && attributeNameResource != 16843551 && attributeNameResource != R.attr.alpha && attributeNameResource != R.attr.lStar) {
+                                int i8 = i7 + 1;
+                                if (!attributeSet2.getAttributeBooleanValue(i, false)) {
+                                    attributeNameResource = -attributeNameResource;
+                                }
+                                iArr5[i7] = attributeNameResource;
+                                i7 = i8;
+                            }
+                            i++;
+                        }
+                        int[] trimStateSet = StateSet.trimStateSet(iArr5, i7);
+                        float f4 = 0.0f;
+                        float f5 = 100.0f;
+                        c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
+                        if (f == 1.0f || c != 0) {
+                            int b = r2f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, dv7.d4);
+                            if (c == 0) {
+                                ib1 a3 = ib1.a(color);
+                                float f6 = a3.a;
+                                float f7 = a3.b;
+                                xrc xrcVar = xrc.k;
+                                if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
+                                    iArr = trimStateSet;
+                                    i2 = depth2;
+                                    a2 = o13.a(f3);
+                                } else {
+                                    float min = f6 < 0.0f ? 0.0f : Math.min(360.0f, f6);
+                                    float f8 = f7;
+                                    char c3 = c2;
+                                    ib1 ib1Var = null;
+                                    while (true) {
+                                        if (Math.abs(f4 - f7) >= 0.4f) {
+                                            float f9 = 1000.0f;
+                                            iArr = trimStateSet;
+                                            float f10 = f5;
+                                            float f11 = 0.0f;
+                                            float f12 = 1000.0f;
+                                            ib1 ib1Var2 = null;
+                                            while (true) {
+                                                if (Math.abs(f11 - f10) <= 0.01f) {
+                                                    i2 = depth2;
+                                                    break;
+                                                }
+                                                float y = nq1.y(f10, f11, 2.0f, f11);
+                                                float f13 = f10;
+                                                int c4 = ib1.b(y, f8, min).c(xrc.k);
+                                                float b2 = o13.b(Color.red(c4));
+                                                float b3 = o13.b(Color.green(c4));
+                                                float b4 = o13.b(Color.blue(c4));
+                                                float[] fArr = o13.d[c2];
+                                                float f14 = (b3 * fArr[c2]) + (b2 * fArr[0]);
+                                                float f15 = fArr[2];
+                                                i2 = depth2;
+                                                float z2 = k10.z(b4, f15, f14, 100.0f);
+                                                float cbrt = z2 <= 0.008856452f ? z2 * 903.2963f : (((float) Math.cbrt(z2)) * 116.0f) - 16.0f;
+                                                float abs = Math.abs(f3 - cbrt);
+                                                if (abs < 0.2f) {
+                                                    ib1 a4 = ib1.a(c4);
+                                                    f2 = cbrt;
+                                                    ib1 b5 = ib1.b(a4.c, a4.b, min);
+                                                    float f16 = a4.d - b5.d;
+                                                    float f17 = a4.e - b5.e;
+                                                    float f18 = a4.f - b5.f;
+                                                    float pow = (float) (Math.pow(Math.sqrt((f18 * f18) + (f17 * f17) + (f16 * f16)), 0.63d) * 1.41d);
+                                                    if (pow <= 1.0f) {
+                                                        f12 = pow;
+                                                        f9 = abs;
+                                                        ib1Var2 = a4;
+                                                    }
+                                                } else {
+                                                    f2 = cbrt;
+                                                }
+                                                if (f9 == 0.0f && f12 == 0.0f) {
+                                                    break;
+                                                }
+                                                if (f2 < f3) {
+                                                    f10 = f13;
+                                                    f11 = y;
+                                                } else {
+                                                    f10 = y;
+                                                }
+                                                depth2 = i2;
+                                            }
+                                            ib1 ib1Var3 = ib1Var2;
+                                            if (c3 == 0) {
+                                                if (ib1Var3 == null) {
+                                                    f7 = f8;
+                                                } else {
+                                                    ib1Var = ib1Var3;
+                                                    f4 = f8;
+                                                }
+                                                f8 = nq1.y(f7, f4, 2.0f, f4);
+                                                trimStateSet = iArr;
+                                                depth2 = i2;
+                                                f5 = 100.0f;
+                                            } else {
+                                                if (ib1Var3 != null) {
+                                                    a2 = ib1Var3.c(xrcVar);
+                                                    break;
+                                                }
+                                                f8 = nq1.y(f7, f4, 2.0f, f4);
+                                                trimStateSet = iArr;
+                                                depth2 = i2;
+                                                f5 = 100.0f;
+                                                c3 = 0;
+                                            }
+                                        } else {
+                                            iArr = trimStateSet;
+                                            i2 = depth2;
+                                            a2 = ib1Var == null ? o13.a(f3) : ib1Var.c(xrcVar);
+                                        }
+                                    }
+                                }
+                                color = a2;
+                            } else {
+                                iArr = trimStateSet;
+                                i2 = depth2;
+                            }
+                            color = (color & 16777215) | (b << 24);
+                        } else {
+                            iArr = trimStateSet;
+                            i2 = depth2;
+                        }
+                        i3 = i5 + 1;
+                        if (i3 > iArr3.length) {
+                            int[] iArr6 = new int[i5 <= 4 ? 8 : i5 << 1];
+                            System.arraycopy(iArr3, 0, iArr6, 0, i5);
+                            iArr3 = iArr6;
+                        }
+                        iArr3[i5] = color;
+                        if (i3 > iArr2.length) {
+                            ?? r1 = (Object[]) Array.newInstance(iArr2.getClass().getComponentType(), i5 > 4 ? i5 << 1 : 8);
+                            System.arraycopy(iArr2, 0, r1, 0, i5);
+                            iArr2 = r1;
+                        }
+                        iArr2[i5] = iArr;
+                        iArr2 = iArr2;
+                        attributeSet2 = attributeSet;
+                        theme2 = theme;
+                        i5 = i3;
+                        z = c2;
+                        depth2 = i2;
+                        i4 = 0;
+                        r0 = resources;
+                    }
+                }
+                color = obtainAttributes.getColor(i4, -65281);
+                if (!obtainAttributes.hasValue(z)) {
+                }
+                char c22 = z;
+                if (Build.VERSION.SDK_INT >= 31) {
+                }
+                obtainAttributes.recycle();
+                attributeCount = attributeSet2.getAttributeCount();
+                int[] iArr52 = new int[attributeCount];
+                i = i4;
+                int i72 = i;
+                while (i < attributeCount) {
+                }
+                int[] trimStateSet2 = StateSet.trimStateSet(iArr52, i72);
+                float f42 = 0.0f;
+                float f52 = 100.0f;
+                if (f3 >= 0.0f) {
+                }
+                if (f == 1.0f) {
+                }
+                int b6 = r2f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, dv7.d4);
+                if (c == 0) {
+                }
+                color = (color & 16777215) | (b6 << 24);
+                i3 = i5 + 1;
+                if (i3 > iArr3.length) {
+                }
+                iArr3[i5] = color;
+                if (i3 > iArr2.length) {
+                }
+                iArr2[i5] = iArr;
+                iArr2 = iArr2;
+                attributeSet2 = attributeSet;
+                theme2 = theme;
+                i5 = i3;
+                z = c22;
+                depth2 = i2;
+                i4 = 0;
+                r0 = resources;
+            } else {
+                r0 = resources;
+                attributeSet2 = attributeSet;
+                theme2 = theme;
+                z = z;
+                depth2 = depth2;
+                i4 = 0;
+            }
         }
+        int[] iArr7 = new int[i5];
+        int[][] iArr8 = new int[i5][];
+        System.arraycopy(iArr3, 0, iArr7, 0, i5);
+        System.arraycopy(iArr2, 0, iArr8, 0, i5);
+        return new ColorStateList(iArr8, iArr7);
     }
 }

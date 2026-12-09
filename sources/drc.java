@@ -1,34 +1,34 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class drc {
-    public static final Method a;
-    public static final boolean b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class drc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ mrc d;
 
-    static {
-        b = Build.VERSION.SDK_INT >= 27;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    public drc(mrc mrcVar, View view, float f) {
+        this.d = mrcVar;
+        this.b = view;
+        this.c = f;
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = gpc.a;
-        return view.getLayoutDirection() == 1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
+        }
+        this.d.F(this.b, this.c);
     }
 }

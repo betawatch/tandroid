@@ -1,60 +1,118 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.util.Log;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ra4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ qa4 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ k97 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ wd[] e;
-    public final /* synthetic */ View f;
-    public final /* synthetic */ ua4 g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class ra4 {
+    public static ra4 e;
+    public boolean a = false;
+    public boolean b = true;
+    public boolean c = false;
+    public Object d;
 
-    public ra4(ua4 ua4Var, qa4 qa4Var, int i, k97 k97Var, boolean z, wd[] wdVarArr, View view) {
-        this.g = ua4Var;
-        this.a = qa4Var;
-        this.b = i;
-        this.c = k97Var;
-        this.d = z;
-        this.e = wdVarArr;
-        this.f = view;
+    public ra4(Context context) {
+        this.d = context;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public static ra4 c() {
+        ra4 ra4Var = e;
+        if (ra4Var != null) {
+            return ra4Var;
         }
-        qa4 qa4Var = this.a;
-        if (qa4Var.getText().toString().length() > this.b) {
-            ul.B3(qa4Var);
-            return true;
+        ra4 ra4Var2 = new ra4();
+        e = ra4Var2;
+        return ra4Var2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final sa4 a() {
+        boolean z;
+        oce oceVar = new oce();
+        boolean z2 = this.c;
+        oceVar.a = z2 ? 1 : 0;
+        boolean z3 = this.a;
+        oceVar.b = z3 ? 1 : 0;
+        boolean z4 = false;
+        oceVar.c = 0;
+        oceVar.d = false;
+        oceVar.e = this.b;
+        oceVar.f = -1.0f;
+        if (z2 == 2 || z3 != 2) {
+            z = true;
+        } else {
+            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
+            z = false;
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {qa4Var.getText()};
-        ua4 ua4Var = this.g;
-        tL_textWithEntities.entities = yw6.d0(ua4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        ua4Var.a(this.c, tL_textWithEntities, this.d);
-        wd[] wdVarArr = this.e;
-        wd wdVar = wdVarArr[0];
-        if (wdVar != null) {
-            wdVar.dismiss();
+        if (oceVar.b == 2 && oceVar.c == 1) {
+            Log.e("FaceDetector", "Classification is not supported with contour.");
+        } else {
+            z4 = z;
         }
-        if (wdVarArr[0] == ua4.i) {
-            ua4.i = null;
+        if (z4) {
+            return new sa4(new ipd((Context) this.d, oceVar));
         }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
+        jh6.j("Invalid build options");
+        return null;
+    }
+
+    public final e7d b(String str) {
+        d();
+        e7d e7dVar = (e7d) ((HashMap) this.d).get(str);
+        if (e7dVar == null) {
+            return null;
         }
-        return true;
+        e7dVar.a = Math.max(e7dVar.a, System.currentTimeMillis());
+        e();
+        return e7dVar;
+    }
+
+    public final void d() {
+        if (this.a || this.b) {
+            return;
+        }
+        this.b = true;
+        if (((HashMap) this.d) == null) {
+            this.d = new HashMap();
+        }
+        Utilities.e.b(new b7d(this, (byte) 1));
+    }
+
+    public final void e() {
+        byte b = 0;
+        bm.r(new b7d(this, b));
+        if (this.c) {
+            return;
+        }
+        b7d b7dVar = new b7d(this, b);
+        boolean z = o21.a;
+        bm.g3(b7dVar, 1000L);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void f(int i) {
+        if (i == 0 || i == 1 || i == 2) {
+            this.a = i;
+            return;
+        }
+        StringBuilder sb = new StringBuilder(34);
+        sb.append("Invalid landmark type: ");
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void g(int i) {
+        if (i == 0 || i == 1 || i == 2) {
+            this.c = i;
+            return;
+        }
+        StringBuilder sb = new StringBuilder(25);
+        sb.append("Invalid mode: ");
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
     }
 }

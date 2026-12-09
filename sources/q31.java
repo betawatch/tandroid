@@ -1,29 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class q31 extends u21 {
-    public float a;
-    public p31 b;
-    public gf0 c;
-    public ao d;
-    public boolean e;
+public class q31 extends z21 {
+    public final lf0 a;
+    public final TextView b;
 
-    @Override // d31
+    public q31(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        lf0 lf0Var = new lf0(getContext());
+        this.a = lf0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(lf0Var, k1f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        lxb.X(textView, nwb.wj, iwbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, k1f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    }
+
+    @Override // i31
     public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
-
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(n63.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+        return this.b.getText();
     }
 }

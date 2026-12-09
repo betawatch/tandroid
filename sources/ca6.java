@@ -1,32 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ca6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ja6 b;
+import android.content.Context;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-    public /* synthetic */ ca6(ja6 ja6Var, byte b) {
-        this.a = b;
-        this.b = ja6Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ca6 extends LimitPreviewView {
+    public final /* synthetic */ da6 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ca6(da6 da6Var, Context context, int i, int i2, int i3, float f, iwb iwbVar) {
+        super(context, i, i2, i3, f, iwbVar);
+        this.q0 = da6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ja6 ja6Var = this.b;
-        switch (b) {
-            case 0:
-                q11.u(ja6Var.getParentActivity(), fg6.M0(2131745829, null));
-                break;
-            case 1:
-                ja6Var.r.d.requestFocus();
-                ul.G3(ja6Var.r.d);
-                break;
-            default:
-                ja6Var.r.d.clearFocus();
-                ul.v1(ja6Var.r.d);
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.q0.e.W1) {
+            return;
         }
+        super.invalidate();
     }
 }

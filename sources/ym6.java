@@ -1,36 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ym6 extends c4 {
-    public static final Parcelable.Creator<ym6> CREATOR = new tue((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ym6 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ bn6 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        int i2 = this.a;
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        u6f.l(parcel, 3, this.b);
-        double d = this.c;
-        u6f.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        u6f.l(parcel, 5, this.d);
-        long j = this.e;
-        u6f.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        u6f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        u6f.s(parcel, r);
+    public /* synthetic */ ym6(bn6 bn6Var) {
+        this.b = bn6Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        bn6 bn6Var = this.b;
+        switch (b) {
+            case 0:
+                bn6Var.a();
+                break;
+            default:
+                bn6Var.a();
+                break;
+        }
+    }
+
+    public /* synthetic */ ym6(bn6 bn6Var, tm4 tm4Var) {
+        this.b = bn6Var;
     }
 }

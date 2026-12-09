@@ -1,42 +1,98 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class f7a extends ba5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ r8a R;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class f7a extends k7a {
+    public final long d;
+    public final long e;
+    public final ArrayList f;
+    public final long g;
+    public final long h;
+    public final long i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f7a(r8a r8aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = r8aVar;
+    public f7a(ua9 ua9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
+        super(ua9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+        this.f = arrayList;
+        this.i = j5;
+        this.g = j6;
+        this.h = j7;
     }
 
-    @Override // pe9
-    public final void u0(RecyclerView recyclerView, bf9 bf9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    ky3 ky3Var = new ky3((byte) 3, recyclerView.getContext(), this);
-                    ky3Var.a = i;
-                    v0(ky3Var);
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                }
-            default:
-                try {
-                    ky3 ky3Var2 = new ky3((byte) 5, recyclerView.getContext(), this);
-                    ky3Var2.a = i;
-                    v0(ky3Var2);
-                    break;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
+    public final long c(long j, long j2) {
+        long e = e(j);
+        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
+    }
+
+    public final long d(long j, long j2) {
+        long e = e(j);
+        long j3 = this.d;
+        if (e == -1) {
+            long j4 = this.g;
+            if (j4 != -9223372036854775807L) {
+                return Math.max(j3, g((j2 - this.h) - j4, j));
+            }
         }
+        return j3;
+    }
+
+    public abstract long e(long j);
+
+    public final long f(long j, long j2) {
+        long j3 = this.b;
+        long j4 = this.d;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return (((i7a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
+        }
+        long e = e(j2);
+        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
+    }
+
+    public final long g(long j, long j2) {
+        long e = e(j2);
+        long j3 = this.d;
+        if (e != 0) {
+            if (this.f != null) {
+                long j4 = (e + j3) - 1;
+                long j5 = j3;
+                while (j5 <= j4) {
+                    long j6 = ((j4 - j5) / 2) + j5;
+                    long h = h(j6);
+                    if (h < j) {
+                        j5 = j6 + 1;
+                    } else {
+                        if (h <= j) {
+                            return j6;
+                        }
+                        j4 = j6 - 1;
+                    }
+                }
+                return j5 == j3 ? j5 : j4;
+            }
+            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
+            if (j7 >= j3) {
+                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
+            }
+        }
+        return j3;
+    }
+
+    public final long h(long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((i7a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
+        String str = wkc.a;
+        return wkc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
+    }
+
+    public abstract ua9 i(yj9 yj9Var, long j);
+
+    public boolean j() {
+        return this.f != null;
     }
 }

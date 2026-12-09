@@ -1,84 +1,80 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fvb extends j87 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ Object V;
+public final class fvb {
+    public int a;
+    public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fvb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public fvb(fvb fvbVar) {
+        this.a = fvbVar.a;
+        this.b = fvbVar.b;
+        this.c = fvbVar.c;
+        this.d = fvbVar.d;
+        this.e = fvbVar.e;
     }
 
-    @Override // j87
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : svb.fm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
+        }
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = nwb.x0(null, nwb.R9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            textPaint.setColor(nwb.x0(null, nwb.q7, false));
+        } else if ((i2 & TLObject.FLAG_12) != 0) {
+            textPaint.setColor(nwb.x0(null, nwb.Di, false));
         }
     }
 
-    @Override // j87
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            return (i & 2) != 0 ? bm.q1("fonts/mw_bolditalic.ttf") : bm.q1("fonts/mw_bold.ttf");
         }
+        if ((i & 4) != 0 || (i & 2048) != 0) {
+            return Typeface.MONOSPACE;
+        }
+        int i2 = i & 1;
+        int i3 = i & 2;
+        if (i2 != 0) {
+            return i3 != 0 ? bm.q1("fonts/rmediumitalic.ttf") : bm.o();
+        }
+        if (i3 != 0) {
+            return bm.q1("fonts/ritalic.ttf");
+        }
+        return null;
     }
 
-    @Override // j87
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((jyb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    break;
-                }
-                break;
-            default:
-                super.o(i, i2, i3);
-                break;
+    public final void c(fvb fvbVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= fvbVar.a;
+        if (this.d != null || (messageEntity = fvbVar.d) == null) {
+            return;
         }
-    }
-
-    @Override // j87
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((jyb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    break;
-                }
-                break;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fvb(jyb jybVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = jybVar;
+        this.d = messageEntity;
     }
 }

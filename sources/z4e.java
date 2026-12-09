@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class z4e {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
+    public static final Object a(tz2 tz2Var, Object obj, Object obj2, tv4 tv4Var, gz2 gz2Var) {
+        Object c = jrd.c(tz2Var, obj2);
+        try {
+            rya ryaVar = new rya(gz2Var, tz2Var);
+            hgc.a(2, tv4Var);
+            Object invoke = tv4Var.invoke(obj, ryaVar);
+            jrd.a(tz2Var, c);
+            if (invoke == c03.a) {
+                gz2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            jrd.a(tz2Var, c);
+            throw th;
         }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
-    }
-
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

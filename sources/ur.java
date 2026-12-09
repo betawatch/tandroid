@@ -1,41 +1,27 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.util.AttributeSet;
-import android.view.View;
-import java.lang.reflect.Constructor;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.Log;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ur {
-    public static final Class[] b = {Context.class, AttributeSet.class};
-    public static final int[] c = {R.attr.onClick};
-    public static final int[] d = {R.attr.accessibilityHeading};
-    public static final int[] e = {R.attr.accessibilityPaneTitle};
-    public static final int[] f = {R.attr.screenReaderFocusable};
-    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final kta h = new kta(0);
-    public final Object[] a = new Object[2];
-
-    public final View a(Context context, String str, String str2) {
-        String concat;
-        kta ktaVar = h;
-        Constructor constructor = (Constructor) ktaVar.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    concat = str2.concat(str);
-                } catch (Exception unused) {
-                    return null;
-                }
-            } else {
-                concat = str;
-            }
-            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            ktaVar.put(str, constructor);
+public abstract class ur {
+    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, int i2, TextView textView, TextPaint textPaint, xr xrVar) {
+        StaticLayout.Builder obtain = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i);
+        StaticLayout.Builder hyphenationFrequency = obtain.setAlignment(alignment).setLineSpacing(textView.getLineSpacingExtra(), textView.getLineSpacingMultiplier()).setIncludePad(textView.getIncludeFontPadding()).setBreakStrategy(textView.getBreakStrategy()).setHyphenationFrequency(textView.getHyphenationFrequency());
+        if (i2 == -1) {
+            i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        constructor.setAccessible(true);
-        return (View) constructor.newInstance(this.a);
+        hyphenationFrequency.setMaxLines(i2);
+        try {
+            xrVar.a(obtain, textView);
+        } catch (ClassCastException unused) {
+            Log.w("ACTVAutoSizeHelper", "Failed to obtain TextDirectionHeuristic, auto size may be incorrect");
+        }
+        return obtain.build();
     }
 }

@@ -1,40 +1,44 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fgb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jgb b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class fgb extends rgc {
+    public static final /* synthetic */ int c = 0;
+    public xs2 b;
 
-    public /* synthetic */ fgb(jgb jgbVar, byte b) {
-        this.a = b;
-        this.b = jgbVar;
+    static {
+        rgc.h(new fgb());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jgb jgbVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = jgbVar.P1.d.getText().toString();
-                jgbVar.Z1 = ConnectionsManager.getInstance(jgbVar.a).sendRequest(getwebpagepreview, new yt9(jgbVar, (byte) 14));
-                break;
-            case 1:
-                jgbVar.X0();
-                break;
-            default:
-                hw3 hw3Var = jgbVar.P1;
-                if (jgbVar.isShowing()) {
-                    hw3Var.d.requestFocus();
-                    ul.G3(hw3Var.d);
-                    break;
-                }
-                break;
+    @Override // rgc
+    public final void a(hf9 hf9Var, View view, sgc sgcVar) {
+        ((ora) view).l(sgcVar != null && sgcVar.h, false);
+    }
+
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ora oraVar = (ora) view;
+        oraVar.k(sgcVar.w, (pa7) sgcVar.H, false);
+        oraVar.i(sgcVar.e, false);
+        oraVar.l(sgcVar.h, false);
+    }
+
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        if (this.b == null) {
+            this.b = new xs2(context, iwbVar);
         }
+        ora oraVar = new ora(context, this.b, i);
+        oraVar.x0 = true;
+        oraVar.e0 = true;
+        return oraVar;
+    }
+
+    @Override // rgc
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        return sgcVar.r == sgcVar2.r && sgcVar.e == sgcVar2.e && sgcVar.C == sgcVar2.C;
     }
 }

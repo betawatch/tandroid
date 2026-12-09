@@ -1,24 +1,10 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ig2 {
-    public final m14 a;
-    public Drawable b;
-    public int c;
-    public boolean d;
-
-    public ig2(m14 m14Var) {
-        this.a = m14Var;
-    }
-
-    public final String a() {
-        m14 m14Var = this.a;
-        if (m14Var == null || m14Var.a) {
-            return null;
-        }
-        return m14Var.e;
+public final class ig2 extends sa6 {
+    @Override // sa6
+    public final int n(int i) {
+        return super.n(i) * 6;
     }
 }

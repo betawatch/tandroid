@@ -1,103 +1,147 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.profileinstaller.ProfileInstallerInitializer;
+import java.util.Random;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ih1 implements mkc {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ih1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ nvb f;
+    public final /* synthetic */ Context b;
 
-    public /* synthetic */ ih1(Object obj, Context context, int i, long j, nvb nvbVar, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = context;
-        this.d = i;
-        this.e = j;
-        this.f = nvbVar;
+    public /* synthetic */ ih1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
+        this.a = (byte) 6;
+        this.b = context;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        byte b2 = 1;
+        Context context = this.b;
         switch (b) {
             case 0:
-                final qy0 qy0Var = (qy0) obj2;
-                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                final byte b2 = 0;
-                final Context context = this.c;
-                final int i = this.d;
-                final long j = this.e;
-                final nvb nvbVar = this.f;
-                ul.e3(new Runnable() { // from class: jh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        qy0 qy0Var2 = qy0Var;
-                        TLRPC.UserFull userFull2 = userFull;
-                        switch (b3) {
-                            case 0:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    qy0Var2.dismiss();
-                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    qy0Var2.dismiss();
-                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                v11.u(context, kh6.M0(2131752474, null));
                 break;
             case 1:
-                final qy0 qy0Var2 = (qy0) obj2;
-                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
-                final byte b3 = 1;
-                final Context context2 = this.c;
-                final int i2 = this.d;
-                final long j2 = this.e;
-                final nvb nvbVar2 = this.f;
-                ul.e3(new Runnable() { // from class: jh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        qy0 qy0Var22 = qy0Var2;
-                        TLRPC.UserFull userFull22 = userFull2;
-                        switch (b32) {
-                            case 0:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    qy0Var22.dismiss();
-                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    qy0Var22.dismiss();
-                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                nwb.J(context, false);
+                break;
+            case 2:
+                new kj5(context).show();
+                break;
+            case 3:
+                fg5.k(context);
+                break;
+            case 4:
+                v11.u(context, kh6.M0(2131744556, null));
+                break;
+            case 5:
+                Activity X = bm.X(context);
+                if (X == null) {
+                    X = LaunchActivity.H1;
+                }
+                if (X != null && !X.isFinishing()) {
+                    X.moveTaskToBack(true);
+                    break;
+                }
+                break;
+            case 6:
+                (Build.VERSION.SDK_INT >= 28 ? y29.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new ih1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                break;
+            case 7:
+                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new ih1(context, (byte) 8));
+                break;
+            case 8:
+                hqd.b(context, new tc(b2), hqd.a, false);
+                break;
+            case 9:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 10:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 11:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 12:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 13:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 14:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                break;
+            case 15:
+                new kj5(context).show();
+                break;
+            case 16:
+                v11.u(context, kh6.M0(2131744556, null));
+                break;
+            case 17:
+                v11.u(context, kh6.M0(2131744556, null));
+                break;
+            case 18:
+                v11.u(context, kh6.M0(2131747400, null));
+                break;
+            case 19:
+                v11.u(context, kh6.M0(2131744609, null));
+                break;
+            case 20:
+                v11.u(context, kh6.M0(2131744556, null));
+                break;
+            case 21:
+                v11.u(context, kh6.M0(2131744634, null));
+                break;
+            case 22:
+                Activity X2 = bm.X(context);
+                if (X2 instanceof LaunchActivity) {
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, fa6.g1(10)));
+                    break;
+                }
+                break;
+            case 23:
+                Activity X3 = bm.X(context);
+                if (X3 instanceof LaunchActivity) {
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, fa6.g1(9)));
+                    break;
+                }
+                break;
+            case 24:
+                new kj5(context).show();
+                break;
+            case 25:
+                v11.w(context, kh6.M0(2131743782, null), false);
+                break;
+            case 26:
+                v11.w(context, kh6.M0(2131743782, null), false);
+                break;
+            case 27:
+                new qzc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new vc((byte) 10));
+                break;
+            case 28:
+                v11.u(context, kh6.M0(2131742434, null));
                 break;
             default:
-                ((qy0[]) obj2)[0].dismiss();
-                uh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
+                z.d(context);
                 break;
         }
+    }
+
+    public /* synthetic */ ih1(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 }

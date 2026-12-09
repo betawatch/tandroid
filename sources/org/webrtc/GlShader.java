@@ -4,7 +4,7 @@ import android.opengl.GLES20;
 import java.nio.Buffer;
 import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
 public class GlShader {
     private static final String TAG = "GlShader";
@@ -29,7 +29,7 @@ public class GlShader {
             GlUtil.checkNoGLES2Error("Creating GlShader");
         } else {
             Logging.e(TAG, "Could not link program: " + GLES20.glGetProgramInfoLog(this.program));
-            ql4.i(GLES20.glGetProgramInfoLog(this.program));
+            ul4.j(GLES20.glGetProgramInfoLog(this.program));
             throw null;
         }
     }
@@ -48,35 +48,35 @@ public class GlShader {
             return glCreateShader;
         }
         Logging.e(TAG, "Compile error " + GLES20.glGetShaderInfoLog(glCreateShader) + " in shader:\n" + str);
-        ql4.i(GLES20.glGetShaderInfoLog(glCreateShader));
+        ul4.j(GLES20.glGetShaderInfoLog(glCreateShader));
         return 0;
     }
 
     public int getAttribLocation(String str) {
         int i = this.program;
         if (i == -1) {
-            ql4.i("The program has been released");
+            ul4.j("The program has been released");
             return 0;
         }
         int glGetAttribLocation = GLES20.glGetAttribLocation(i, str);
         if (glGetAttribLocation >= 0) {
             return glGetAttribLocation;
         }
-        ql4.i(xg4.y("Could not locate '", str, "' in program"));
+        ul4.j(bh4.y("Could not locate '", str, "' in program"));
         return 0;
     }
 
     public int getUniformLocation(String str) {
         int i = this.program;
         if (i == -1) {
-            ql4.i("The program has been released");
+            ul4.j("The program has been released");
             return 0;
         }
         int glGetUniformLocation = GLES20.glGetUniformLocation(i, str);
         if (glGetUniformLocation >= 0) {
             return glGetUniformLocation;
         }
-        ql4.i(xg4.y("Could not locate uniform '", str, "' in program"));
+        ul4.j(bh4.y("Could not locate uniform '", str, "' in program"));
         return 0;
     }
 
@@ -91,7 +91,7 @@ public class GlShader {
 
     public void setVertexAttribArray(String str, int i, int i2, FloatBuffer floatBuffer) {
         if (this.program == -1) {
-            ql4.i("The program has been released");
+            ul4.j("The program has been released");
             return;
         }
         int attribLocation = getAttribLocation(str);
@@ -102,7 +102,7 @@ public class GlShader {
 
     public void useProgram() {
         if (this.program == -1) {
-            ql4.i("The program has been released");
+            ul4.j("The program has been released");
             return;
         }
         synchronized (EglBase.lock) {

@@ -1,122 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bse extends yhc {
-    public final /* synthetic */ byte b;
+public final class bse implements sy7 {
+    public static final bse a = new bse();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bse(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // yhc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // yhc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // yhc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!pse.g) {
-                    pse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    pse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!pse.g) {
-                    pse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    pse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // yhc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!pse.g) {
-                    pse.d(obj, j, b);
-                    break;
-                } else {
-                    pse.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!pse.g) {
-                    pse.d(obj, j, b);
-                    break;
-                } else {
-                    pse.c(obj, j, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // yhc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // yhc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // yhc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!pse.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!pse.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return pse.k(obj, j);
+        throw null;
     }
 }

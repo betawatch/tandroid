@@ -1,10 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class si extends ww7 {
-    @Override // ww7
-    public final CharSequence d(int i) {
-        return fg6.G(i, "Minutes", new Object[0]);
+public final class si extends wgc {
+    public final /* synthetic */ AlertDialog$Builder e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public si(String str, AlertDialog$Builder alertDialog$Builder) {
+        super(str, (fvb) null);
+        this.e = alertDialog$Builder;
+    }
+
+    @Override // wgc, android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.e.a.J0.run();
+        super.onClick(view);
     }
 }

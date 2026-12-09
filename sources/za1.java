@@ -1,38 +1,147 @@
 // default package
 
-import java.io.Serializable;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class za1 {
-    public Serializable a;
-    public bb1 b;
-    public uk9 c;
-    public boolean d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class za1 extends ViewGroup {
+    public final ya1 E;
+    public final FrameLayout a;
+    public final yuc b;
+    public final int c;
+    public final int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public volatile long r;
+    public volatile int s;
+    public volatile int w;
+    public volatile boolean x;
+    public final xa1 y;
 
-    public final void a() {
-        this.d = true;
-        bb1 bb1Var = this.b;
-        if (bb1Var == null || !bb1Var.b.k(null)) {
-            return;
+    public za1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = bm.M(6.0f);
+        this.d = bm.M(6.0f);
+        this.h = true;
+        this.y = new xa1(this, (byte) 0);
+        this.E = new ya1(this, (byte) 0);
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        frameLayout.setBackgroundColor(-14999773);
+        frameLayout.setOutlineProvider(new km0(this, (byte) 2));
+        frameLayout.setClipToOutline(true);
+        frameLayout.setElevation(bm.M(2.0f));
+        yuc yucVar = new yuc(launchActivity, false, true, false, false);
+        this.b = yucVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        xuc xucVar = yucVar.d;
+        xucVar.setScalingType(scalingType);
+        xucVar.setEnableHardwareScaler(true);
+        xucVar.setMirror(true);
+        yucVar.b0 = (byte) 0;
+        View view = yucVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
-        this.a = null;
-        this.b = null;
-        this.c = null;
+        frameLayout.addView(yucVar);
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setScaleX(0.6f);
+        frameLayout.setScaleY(0.6f);
+        frameLayout.setVisibility(4);
+        addView(frameLayout);
     }
 
-    public final void finalize() {
-        uk9 uk9Var;
-        bb1 bb1Var = this.b;
-        if (bb1Var != null) {
-            ab1 ab1Var = bb1Var.b;
-            if (!ab1Var.isDone()) {
-                ab1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
-        }
-        if (this.d || (uk9Var = this.c) == null) {
+    public final void a() {
+        if (this.e) {
             return;
         }
-        uk9Var.k(null);
+        this.e = true;
+        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.addExtraLocalSink(this.E);
+        }
+        c();
+    }
+
+    public final void b() {
+        if (this.e) {
+            this.e = false;
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                sharedInstance.removeExtraLocalSink(this.E);
+            }
+            bm.r(this.y);
+            this.x = false;
+            this.b.d.e();
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            boolean z = (sharedInstance == null || sharedInstance.getVideoState(false) != 2 || sharedInstance.isScreencast()) ? false : true;
+            boolean z2 = SystemClock.elapsedRealtime() - this.r < 1000;
+            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
+                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+                this.h = isFrontFaceCamera;
+                this.b.d.setMirror(isFrontFaceCamera);
+            }
+            int i = this.s;
+            int i2 = this.w;
+            float f = (i <= 0 || i2 <= 0) ? 0.0f : i / i2;
+            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
+                this.n = f;
+                requestLayout();
+            }
+            boolean z3 = z && z2;
+            FrameLayout frameLayout = this.a;
+            if (this.f == z3) {
+                return;
+            }
+            this.f = z3;
+            frameLayout.animate().cancel();
+            if (!z3) {
+                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(t63.g).withEndAction(new xa1(this, (byte) 1)).start();
+            } else {
+                frameLayout.setVisibility(0);
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(t63.h).withEndAction(null).start();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        int i6 = (i3 - i) - i5;
+        FrameLayout frameLayout = this.a;
+        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
+        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
+        frameLayout.setPivotY(0.0f);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f = this.n;
+        if (f <= 0.0f) {
+            f = 0.75f;
+        }
+        float sqrt = (float) Math.sqrt(((0.1f * r6) * r7) / f);
+        float f2 = f * sqrt;
+        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f2), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f2 * min)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), TLObject.FLAG_30));
     }
 }

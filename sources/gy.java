@@ -1,57 +1,146 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.Iterator;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class gy implements Runnable {
-    public static Handler f;
-    public final /* synthetic */ zgd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final ql7 a = new ql7(this, new pl7(this, 0));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class gy extends FrameLayout {
+    public final fy a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
 
-    public gy(zgd zgdVar) {
-        this.e = zgdVar;
+    public gy(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new fy(this, (byte) 0);
     }
 
-    public final void a() {
-        zgd zgdVar = this.e;
-        Iterator it = zgdVar.j.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (((l45) it.next()).a(zgdVar)) {
-                i++;
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
+        }
+    }
+
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
+    
+        if (r4 > 0.0f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
+    
+        r1 = r1 / r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
+    
+        r2 = r2 * r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
+    
+        if (r4 <= 0.0f) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
+    
+        if (r4 > 0.0f) goto L30;
+     */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onMeasure(int i, int i2) {
+        float f;
+        super.onMeasure(i, i2);
+        if (this.b > 0.0f) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            float f2 = measuredWidth;
+            float f3 = measuredHeight;
+            float f4 = (this.b / (f2 / f3)) - 1.0f;
+            float abs = Math.abs(f4);
+            fy fyVar = this.a;
+            if (abs <= 0.01f) {
+                if (fyVar.b) {
+                    return;
+                }
+                fyVar.b = true;
+                ((gy) fyVar.c).post(fyVar);
+                return;
+            }
+            int i3 = this.c;
+            if (i3 == 0) {
+                f = this.b;
+            } else if (i3 == 1) {
+                float f5 = f2 / this.b;
+                measuredHeight = (int) f5;
+            } else if (i3 == 2) {
+                float f6 = f3 * this.b;
+                measuredWidth = (int) f6;
+            } else if (i3 == 3) {
+                f = this.b;
+            } else if (i3 == 4) {
+                f = this.b;
+            }
+            if (!fyVar.b) {
+                fyVar.b = true;
+                ((gy) fyVar.c).post(fyVar);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
+            int childCount = getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = getChildAt(i4);
+                if (childAt instanceof TextureView) {
+                    Matrix matrix = this.f;
+                    matrix.reset();
+                    float width = getWidth() / 2;
+                    float height = getHeight() / 2;
+                    matrix.postRotate(this.e, width, height);
+                    int i5 = this.e;
+                    if (i5 == 90 || i5 == 270) {
+                        float height2 = getHeight() / getWidth();
+                        matrix.postScale(1.0f / height2, height2, width, height);
+                    }
+                    ((TextureView) childAt).setTransform(matrix);
+                    return;
+                }
             }
         }
-        try {
-            zgdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
         }
     }
 
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (gy.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new xyd((Object) this, obj, false, (byte) 7));
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.e.a();
+    public void setAspectRatioListener(ey eyVar) {
     }
 }

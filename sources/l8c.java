@@ -1,63 +1,117 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l8c implements wa4, kkc, lkc {
-    public final /* synthetic */ d9c a;
+public final class l8c extends e {
+    public j8c a;
+    public hf9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public /* synthetic */ l8c(d9c d9cVar) {
-        this.a = d9cVar;
+    public final void Z(int i) {
+        qx7 qx7Var = getNotificationsController().h0;
+        qx7Var.getClass();
+        String p = cx7.p(this.c, i, true);
+        qx7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
+        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
+        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        updatenotifysettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(updatenotifysettings, new wg2((byte) 0));
     }
 
-    @Override // lkc
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        d9c d9cVar = this.a;
-        boolean z = false;
-        if (!d9cVar.K.l3 && !d9cVar.y.l3) {
-            Object obj = yfcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = d9cVar.l((TLRPC.TL_forumTopic) obj, view, false);
+    public final void a0() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (this.isPaused || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
+        }
+        arrayList2.clear();
+        arrayList2.add(new k8c(1, null));
+        ArrayList l = getMessagesController().j4.l(-this.c);
+        int i = 0;
+        if (l != null) {
+            int i2 = 0;
+            while (i < l.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
+                    arrayList2.add(new k8c(2, (TLRPC.TL_forumTopic) l.get(i)));
+                    i2 = 1;
+                }
+                i++;
             }
+            i = i2;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        yfc yfcVar = (yfc) obj;
-        d9c d9cVar = this.a;
-        if (d9cVar.n) {
-            fkc fkcVar = d9cVar.j0;
-            if (fkcVar != null) {
-                fkcVar.a(Long.valueOf(yfcVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
+        if (i != 0) {
+            arrayList2.add(new k8c(3, null));
+            arrayList2.add(new k8c(4, null));
         }
-        if (yfcVar.C == -2) {
-            Runnable runnable = d9cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        fkc fkcVar2 = d9cVar.h0;
-        if (fkcVar2 != null) {
-            fkcVar2.a(Integer.valueOf(yfcVar.d), Boolean.FALSE);
+        arrayList2.add(new k8c(3, null));
+        j8c j8cVar = this.a;
+        if (j8cVar != null) {
+            j8cVar.E(arrayList, arrayList2);
         }
     }
 
-    @Override // wa4
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        this.a.e();
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new oe0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new vv8(this, (byte) 22));
+        this.simpleActionBar.setTitle(kh6.M0(2131747578, null));
+        hf9 hf9Var = new hf9(context, null);
+        this.b = hf9Var;
+        hf9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        je3 je3Var = new je3();
+        je3Var.C = false;
+        je3Var.m = false;
+        this.b.setItemAnimator(je3Var);
+        this.b.setLayoutManager(new ra6());
+        hf9 hf9Var2 = this.b;
+        j8c j8cVar = new j8c(this);
+        this.a = j8cVar;
+        hf9Var2.setAdapter(j8cVar);
+        this.b.setOnItemClickListener(new i8c(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
     }
 
-    @Override // wa4
-    public final void J(float f, int i) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final hf9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        a0();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

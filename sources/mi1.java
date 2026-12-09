@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class mi1 extends h8a {
-    public final /* synthetic */ dj1 e;
+import org.telegram.messenger.beta.R;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi1(dj1 dj1Var, li1 li1Var) {
-        super(li1Var);
-        this.e = dj1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mi1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hj1 b;
+
+    public /* synthetic */ mi1(hj1 hj1Var, byte b) {
+        this.a = b;
+        this.b = hj1Var;
     }
 
-    @Override // h8a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.R = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hj1 hj1Var = this.b;
+        switch (b) {
+            case 0:
+                hj1Var.getClass();
+                lu2.u(null, 2131752218, m41.b0(hj1Var), R.raw.done, 36);
+                break;
+            default:
+                hj1Var.Y0();
+                break;
+        }
     }
 }

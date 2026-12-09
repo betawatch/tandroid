@@ -1,24 +1,21 @@
 // default package
 
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class krc implements EglBase14.Context {
-    public final EGLContext a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface krc {
+    void N(ArrayList arrayList);
 
-    public krc(EGLContext eGLContext) {
-        this.a = eGLContext;
-    }
+    void W();
 
-    @Override // org.webrtc.EglBase.Context
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
+    void a(float f);
 
-    @Override // org.webrtc.EglBase14.Context
-    public final EGLContext getRawContext() {
-        return this.a;
-    }
+    boolean b();
+
+    void c(int i, boolean z);
+
+    void i();
+
+    boolean z(int i);
 }

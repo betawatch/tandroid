@@ -1,142 +1,98 @@
 // default package
 
-import android.os.Looper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class fm {
-    public HashMap a;
-    public HashMap b;
-    public HashSet c;
-    public c1 d;
-    public final int e;
+    public final View a;
+    public final Runnable b;
+    public int c;
+    public int d;
+    public boolean e;
+    public final short f;
+    public final t63 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    public fm(int i) {
-        this.e = i;
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public fm(View view, long j, t63 t63Var) {
+        this.f = (short) 200;
+        t63 t63Var2 = t63.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t63Var;
+        this.e = true;
     }
 
-    public static boolean a() {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            return true;
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z || j <= 0 || this.e) {
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
+        } else if (this.d != i) {
+            this.h = true;
+            this.d = i;
+            this.j = this.c;
+            this.i = elapsedRealtime;
         }
-        boolean z = j21.a;
-        if4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
-        return false;
-    }
-
-    public final void b(long j, gm gmVar) {
-        TLRPC.Document document;
-        if (j != 0) {
-            synchronized (this) {
-                HashMap hashMap = this.a;
-                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
-                    if (gmVar != null) {
-                        gmVar.a(document);
-                    }
-                    return;
-                }
-                if (a()) {
-                    HashMap hashMap2 = this.b;
-                    if (hashMap2 == null) {
-                        hashMap2 = new HashMap();
-                        this.b = hashMap2;
-                    }
-                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
-                    if (arrayList != null) {
-                        arrayList.add(gmVar);
-                        return;
-                    }
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(gmVar);
-                    this.b.put(Long.valueOf(j), arrayList2);
-                    HashSet hashSet = this.c;
-                    if (hashSet == null) {
-                        hashSet = new HashSet();
-                        this.c = hashSet;
-                    }
-                    hashSet.add(Long.valueOf(j));
-                    if (this.d != null) {
-                        return;
-                    }
-                    c1 c1Var = new c1(this, (byte) 14);
-                    this.d = c1Var;
-                    ul.e3(c1Var);
+        if (this.h) {
+            float a = r2f.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                t63 t63Var = this.g;
+                if (t63Var == null) {
+                    this.c = vo2.f(a, i2, i3);
+                } else {
+                    this.c = vo2.f(t63Var.getInterpolation(a), i2, i3);
                 }
             }
-        }
-    }
-
-    public final TLRPC.InputStickerSet c(long j) {
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                return null;
-            }
-            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
-            if (document == null) {
-                return null;
-            }
-            return k97.j1(document);
-        }
-    }
-
-    public final void d(ArrayList arrayList) {
-        ArrayList arrayList2;
-        if (a()) {
-            jm.w();
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) instanceof TLRPC.Document) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
-                    e(document);
-                    HashMap hashMap = this.b;
-                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            gm gmVar = (gm) arrayList2.get(i2);
-                            if (gmVar != null) {
-                                gmVar.a(document);
-                            }
-                        }
-                        arrayList2.clear();
-                    }
+            if (a >= 1.0f) {
+                this.h = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
                 }
             }
         }
+        return this.c;
     }
 
-    public final void e(TLRPC.Document document) {
-        if (document == null) {
-            return;
-        }
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.a = hashMap;
-            }
-            hashMap.put(Long.valueOf(document.id), document);
-        }
+    public fm(View view) {
+        this.f = (short) 200;
+        this.g = t63.f;
+        this.a = view;
+        this.e = true;
     }
 
-    public final void f(ArrayList arrayList) {
-        if (arrayList == null) {
-            return;
-        }
-        synchronized (this) {
-            if (this.a == null) {
-                this.a = new HashMap();
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                this.a.put(Long.valueOf(document.id), document);
-            }
-        }
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public fm(View view, long j, t63 t63Var, int i) {
+        this.f = (short) 200;
+        t63 t63Var2 = t63.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t63Var;
+        this.e = true;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public fm(Runnable runnable, long j, t63 t63Var) {
+        this.f = (short) 200;
+        t63 t63Var2 = t63.f;
+        this.b = runnable;
+        this.f = (int) j;
+        this.g = t63Var;
+        this.e = true;
     }
 }

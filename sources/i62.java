@@ -1,47 +1,56 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i62 implements pv2 {
-    public final /* synthetic */ byte a;
+public final class i62 extends si6 {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ zu7 F;
 
-    public /* synthetic */ i62(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i62(qi6 qi6Var, Context context, iwb iwbVar, boolean z) {
+        super(iwbVar, context, false, z);
+        this.F = qi6Var;
     }
 
-    @Override // pv2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    @Override // mf9
+    public final void f() {
+        byte b = this.E;
+        zu7 zu7Var = this.F;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                boolean z = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof se8) {
-                    se8 se8Var = (se8) view;
-                    se8Var.d(se8Var.getPhotoEntry() != null && se8Var.getPhotoEntry().M, Float.valueOf(250.0f));
-                    se8Var.setHighQuality(se8Var.getPhotoEntry() != null && se8Var.getPhotoEntry().c());
-                    se8Var.g(se8Var.getPhotoEntry() != null ? se8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.L1.size() > 1);
-                    break;
+                l62 l62Var = (l62) zu7Var;
+                i62 i62Var = l62Var.i0;
+                eua euaVar = l62Var.N;
+                if (euaVar != null) {
+                    euaVar.setShowSearchProgress(i62Var.w);
                 }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof q3a) {
-                    ((q3a) view2).a(false, true);
-                    break;
+                TextView textView = l62Var.M;
+                if (textView != null) {
+                    textView.setText(kh6.a0(null, null, 2131747835, i62Var.h));
                 }
+                super.f();
                 break;
             default:
-                View view3 = (View) obj;
-                if (view3 instanceof q3a) {
-                    ((q3a) view3).a(false, true);
-                    break;
+                qi6 qi6Var = (qi6) zu7Var;
+                eua euaVar2 = qi6Var.r;
+                if (euaVar2 != null) {
+                    euaVar2.setShowSearchProgress(qi6Var.T.w);
                 }
+                TextView textView2 = qi6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(kh6.a0(null, null, 2131747835, qi6Var.T.h));
+                }
+                super.f();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i62(l62 l62Var, Context context, iwb iwbVar, boolean z) {
+        super(iwbVar, context, z, false);
+        this.F = l62Var;
     }
 }

@@ -1,57 +1,224 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.Gravity;
 import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class o7c implements qd9 {
-    public final /* synthetic */ r7c a;
+public final class o7c extends hva {
+    public boolean T;
+    public final Paint U;
+    public final /* synthetic */ f8c V;
 
-    public o7c(r7c r7cVar) {
-        this.a = r7cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o7c(f8c f8cVar, Context context) {
+        super(context, null);
+        this.V = f8cVar;
+        setWillNotDraw(false);
+        this.U = new Paint();
     }
 
-    @Override // qd9
-    public final void d(int i, View view) {
-        r7c r7cVar = this.a;
-        ArrayList arrayList = r7cVar.d;
-        if (((q7c) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -r7cVar.c);
-            bundle.putBoolean("for_select", true);
-            l7c l7cVar = new l7c(bundle);
-            l7cVar.B0 = r7cVar.e;
-            l7cVar.w = new m7c(this);
-            r7cVar.presentFragment(l7cVar);
-        }
-        if (((q7c) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((q7c) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", r7cVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            a29 a29Var = new a29(bundle2, null);
-            a29Var.s = new n7c(this, tL_forumTopic);
-            r7cVar.presentFragment(a29Var);
-        }
-        if (((q7c) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(r7cVar.getParentActivity());
-            String M0 = fg6.M0(2131747588, null);
-            wd wdVar = alertDialog$Builder.a;
-            wdVar.S = M0;
-            wdVar.U = fg6.M0(2131747589, null);
-            alertDialog$Builder.j(fg6.M0(2131751556, null), new m7c(this));
-            alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-            r7cVar.showDialog(wdVar);
-            TextView textView = (TextView) wdVar.f(-1);
-            if (textView != null) {
-                qwb.X(textView, svb.q7, null);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        f8c f8cVar = this.V;
+        v45 v45Var = f8cVar.k1;
+        v45 v45Var2 = f8cVar.j1;
+        et3 et3Var = f8cVar.i1;
+        if (Build.VERSION.SDK_INT >= 31 && et3Var != null) {
+            f8cVar.y0();
+            bm3 bm3Var = f8cVar.N0;
+            int measuredWidth = bm3Var != null ? bm3Var.fragmentView.getMeasuredWidth() : getMeasuredWidth();
+            bm3 bm3Var2 = f8cVar.N0;
+            int measuredHeight = bm3Var2 != null ? bm3Var2.fragmentView.getMeasuredHeight() : getMeasuredHeight();
+            if (v45Var2 != null && !v45Var2.r && v45Var2.j(measuredWidth, measuredHeight)) {
+                et3Var.b(v45Var2.h(measuredWidth, measuredHeight), -3);
+                v45Var2.i();
+            }
+            if (v45Var != null && !v45Var.r && v45Var.j(measuredWidth, measuredHeight)) {
+                et3Var.b(v45Var.h(measuredWidth, measuredHeight), -2);
+                v45Var.i();
             }
         }
+        super.dispatchDraw(canvas);
+        if (f8cVar.isInPreviewMode()) {
+            int themedColor = f8cVar.getThemedColor(nwb.d6);
+            Paint paint = this.U;
+            paint.setColor(themedColor);
+            paint.setAlpha((int) (f8cVar.X * 255.0f));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), bm.m, paint);
+            canvas2.drawLine(0.0f, 0.0f, 0.0f, getHeight(), nwb.j0);
+        } else {
+            canvas2 = canvas;
+        }
+        if (f8cVar.N0 == null) {
+            bm.P(canvas2, this, f8cVar.getThemedColor(nwb.d6), f8cVar.h1, 1.0f);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        f8c f8cVar = this.V;
+        aVar = ((e) f8cVar).actionBar;
+        if (view == aVar && !f8cVar.isInPreviewMode()) {
+            aVar2 = ((e) f8cVar).actionBar;
+            float y = aVar2.getY();
+            aVar3 = ((e) f8cVar).actionBar;
+            float height = aVar3.getHeight();
+            lrc lrcVar = f8cVar.b1;
+            int measuredHeight = (int) (y + ((int) ((((lrcVar == null || lrcVar.getVisibility() == 8) ? 0.0f : f8cVar.b1.getMeasuredHeight()) * f8cVar.X) + height)));
+            ((ActionBarLayout) f8cVar.getParentLayout()).n(canvas, (int) ((1.0f - f8cVar.X) * 255.0f), measuredHeight);
+            float f = f8cVar.X;
+            if (f > 0.0f) {
+                if (f < 1.0f) {
+                    int alpha = nwb.j0.getAlpha();
+                    nwb.j0.setAlpha((int) (alpha * f8cVar.X));
+                    float f2 = measuredHeight;
+                    canvas.drawLine(0.0f, f2, getMeasuredWidth(), f2, nwb.j0);
+                    nwb.j0.setAlpha(alpha);
+                } else {
+                    float f3 = measuredHeight;
+                    canvas.drawLine(0.0f, f3, getMeasuredWidth(), f3, nwb.j0);
+                }
+            }
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0095  */
+    @Override // hva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        a aVar;
+        a aVar2;
+        int childCount = getChildCount();
+        int paddingLeft = getPaddingLeft();
+        int paddingRight = (i3 - i) - getPaddingRight();
+        int paddingTop = getPaddingTop();
+        int paddingBottom = (i4 - i2) - getPaddingBottom();
+        for (int i11 = 0; i11 < childCount; i11++) {
+            View childAt = getChildAt(i11);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight = childAt.getMeasuredHeight();
+                int i12 = layoutParams.gravity;
+                if (i12 == -1) {
+                    i12 = 0;
+                }
+                int absoluteGravity = Gravity.getAbsoluteGravity(i12, getLayoutDirection());
+                int i13 = i12 & dv7.w1;
+                int i14 = absoluteGravity & 7;
+                if (i14 == 1) {
+                    i5 = (((paddingRight - paddingLeft) - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i14 != 5) {
+                    i7 = layoutParams.leftMargin + paddingLeft;
+                    if (i13 != 16) {
+                        i8 = (((paddingBottom - paddingTop) - measuredHeight) / 2) + paddingTop + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    } else if (i13 != 80) {
+                        i10 = layoutParams.topMargin + paddingTop;
+                        if (!(childAt instanceof a)) {
+                            f8c f8cVar = this.V;
+                            if (!f8cVar.isInPreviewMode()) {
+                                aVar = ((e) f8cVar).actionBar;
+                                int top = aVar.getTop();
+                                aVar2 = ((e) f8cVar).actionBar;
+                                i10 += aVar2.getMeasuredHeight() + top;
+                            }
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                    } else {
+                        i8 = paddingBottom - measuredHeight;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                } else {
+                    i5 = paddingRight - measuredWidth;
+                    i6 = layoutParams.rightMargin;
+                }
+                i7 = i5 - i6;
+                if (i13 != 16) {
+                }
+                i10 = i8 - i9;
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        f8c f8cVar = this.V;
+        mz8 mz8Var = f8cVar.p0;
+        if (mz8Var != null) {
+            this.T = true;
+            ViewGroup.LayoutParams layoutParams = mz8Var.getLayoutParams();
+            int M = bm.M(51.0f);
+            int i4 = f8cVar.h1;
+            layoutParams.height = M + i4;
+            f8cVar.p0.setPadding(0, 0, 0, i4);
+            this.T = false;
+        }
+        int i5 = 0;
+        for (int i6 = 0; i6 < getChildCount(); i6++) {
+            View childAt = getChildAt(i6);
+            if (childAt instanceof a) {
+                childAt.measure(i, 0);
+                i5 = childAt.getMeasuredHeight();
+            }
+        }
+        int i7 = 0;
+        while (i7 < getChildCount()) {
+            View childAt2 = getChildAt(i7);
+            if (!(childAt2 instanceof a)) {
+                if (childAt2.getFitsSystemWindows()) {
+                    measureChildWithMargins(childAt2, i, 0, i2, 0);
+                } else {
+                    i3 = i5;
+                    measureChildWithMargins(childAt2, i, 0, i2, i3);
+                    i7++;
+                    i5 = i3;
+                }
+            }
+            i3 = i5;
+            i7++;
+            i5 = i3;
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.T) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,129 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.graphics.Matrix;
 import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public final class vn4 extends View {
-    public int E;
-    public int F;
-    public RectF G;
-    public float H;
-    public ValueAnimator I;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public TextPaint e;
-    public Paint f;
-    public Paint h;
-    public Paint n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn4 b;
 
-    public final void a(boolean z, boolean z2) {
-        this.b = z;
-        if (!this.a || !z2) {
-            this.H = z ? 1.0f : 0.0f;
-            return;
-        }
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.I.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
-        this.I = ofFloat;
-        ofFloat.addUpdateListener(new dc4((Object) this, (byte) 9));
-        this.I.setDuration(300L);
-        this.I.start();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vn4(zn4 zn4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = zn4Var;
     }
 
     @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        float f;
-        Canvas canvas2;
-        int i = this.x;
-        RectF rectF = this.G;
-        Paint paint = this.h;
-        Paint paint2 = this.n;
-        Paint paint3 = this.f;
-        TextPaint textPaint = this.e;
-        super.draw(canvas);
-        float f2 = this.H;
-        if (f2 <= 0.5f) {
-            f = f2 / 0.5f;
-            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
-            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
-        } else {
-            textPaint.setColor(this.w);
-            paint3.setColor(this.s);
-            f = 1.0f;
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        zn4 zn4Var = this.b;
+        switch (b) {
+            case 0:
+                zn4Var.q.reset();
+                zn4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = zn4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + bm.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                zn4Var.b(canvas, false);
+                break;
         }
-        int measuredHeight = getMeasuredHeight() >> 1;
-        paint.setColor(this.s);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
-        String str = this.d;
-        if (str != null) {
-            canvas.drawText(str, (f * this.E) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
-        }
-        float f3 = 2.0f - (this.H / 0.5f);
-        canvas.save();
-        canvas.scale(0.9f, 0.9f, ul.O(7.0f), measuredHeight);
-        canvas.translate(ul.M(12.0f), measuredHeight - ul.M(9.0f));
-        if (this.H > 0.5f) {
-            paint2.setColor(this.w);
-            float f4 = 1.0f - f3;
-            canvas2 = canvas;
-            canvas2.drawLine(ul.O(7.0f), (int) ul.O(13.0f), (int) (ul.O(7.0f) - (ul.M(4.0f) * f4)), (int) (ul.O(13.0f) - (ul.M(4.0f) * f4)), paint2);
-            canvas2.drawLine((int) ul.O(7.0f), (int) ul.O(13.0f), (int) ((ul.M(8.0f) * f4) + ul.O(7.0f)), (int) (ul.O(13.0f) - (ul.M(8.0f) * f4)), paint2);
-        } else {
-            canvas2 = canvas;
-        }
-        canvas2.restore();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a = true;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a = false;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        Paint paint = this.h;
-        RectF rectF = this.G;
-        int i3 = this.F;
-        String str = this.d;
-        setMeasuredDimension((str == null ? 0 : (int) this.e.measureText(str)) + (this.y << 1) + (i3 << 1), ul.M(4.0f) + this.x);
-        if (getMeasuredWidth() != 0) {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-    }
-
-    public void setChecked(boolean z) {
-        a(z, true);
-    }
-
-    public void setText(String str) {
-        this.d = str;
-        requestLayout();
     }
 }

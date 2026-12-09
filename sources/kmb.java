@@ -1,162 +1,68 @@
 // default package
 
-import java.io.EOFException;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kmb implements p9c {
-    public final p9c a;
-    public final hmb b;
-    public jmb g;
-    public or4 h;
-    public boolean i;
-    public int d = 0;
-    public int e = 0;
-    public byte[] f = dkc.b;
-    public final r48 c = new r48();
+public final class kmb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final /* synthetic */ ya0 g;
 
-    public kmb(p9c p9cVar, hmb hmbVar) {
-        this.a = p9cVar;
-        this.b = hmbVar;
+    public kmb(ya0 ya0Var, int i) {
+        this.g = ya0Var;
+        this.a = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    @Override // p9c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
-        kmb kmbVar;
-        int i4;
-        int i5;
-        int i6;
-        jmb jmbVar;
-        byte[] bArr;
-        imb imbVar;
-        zf zfVar;
-        if (this.g == null) {
-            this.a.a(j, i, i2, i3, o9cVar);
-            return;
+    public final void a() {
+        long duration;
+        ya0 ya0Var = this.g;
+        l0c l0cVar = (l0c) ya0Var.e;
+        kpb kpbVar = (kpb) ya0Var.f;
+        b94 b94Var = (b94) ya0Var.a;
+        o0c y0 = b94Var.y0();
+        Object l = y0.p() ? null : y0.l(b94Var.A());
+        int k0 = b94Var.k0();
+        int L = b94Var.L();
+        long k = b94Var.k();
+        if (l == null || k0 != -1) {
+            duration = k0 != -1 ? b94Var.getDuration() : -9223372036854775807L;
+        } else {
+            y0.g(l, l0cVar);
+            k -= wkc.i0(l0cVar.e);
+            duration = wkc.i0(l0cVar.d);
         }
-        u4f.e("DRM on subtitles is not supported", o9cVar == null);
-        int i7 = (this.e - i3) - i2;
-        try {
-            jmbVar = this.g;
-            bArr = this.f;
-            imbVar = imb.c;
-            zfVar = new zf((Object) this, j, i, (byte) 7);
-            kmbVar = this;
-            i4 = i2;
-            i5 = i7;
-        } catch (RuntimeException e) {
-            e = e;
-            kmbVar = this;
-            i4 = i2;
-            i5 = i7;
-        }
-        try {
-            jmbVar.s(bArr, i5, i4, imbVar, zfVar);
-        } catch (RuntimeException e2) {
-            e = e2;
-            RuntimeException runtimeException = e;
-            if (!kmbVar.i) {
-                throw runtimeException;
+        boolean g = b94Var.g();
+        if (!g || duration == -9223372036854775807L || k < duration) {
+            kpbVar.g(3);
+            if (g && duration != -9223372036854775807L) {
+                kpbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / b94Var.j().a));
             }
-            vnd.g("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", runtimeException);
-            i6 = i5 + i4;
-            kmbVar.d = i6;
-            if (i6 != kmbVar.e) {
+            this.e = false;
+            return;
+        }
+        ((ipb) ya0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.e;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            if (elapsedRealtime - this.f >= i) {
+                ((w84) ya0Var.c).a.t1(new n84(2, new mmb(3, i), 1003));
+                return;
             }
-        }
-        i6 = i5 + i4;
-        kmbVar.d = i6;
-        if (i6 != kmbVar.e) {
-            kmbVar.d = 0;
-            kmbVar.e = 0;
-        }
-    }
-
-    @Override // p9c
-    public final void b(r48 r48Var, int i, int i2) {
-        if (this.g == null) {
-            this.a.b(r48Var, i, i2);
             return;
         }
-        h(i);
-        r48Var.k(this.e, i, this.f);
-        this.e += i;
-    }
-
-    @Override // p9c
-    public final int c(d93 d93Var, int i, boolean z) {
-        if (this.g == null) {
-            return this.a.c(d93Var, i, z);
-        }
-        h(i);
-        int read = d93Var.read(this.f, this.e, i);
-        if (read != -1) {
-            this.e += read;
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // p9c
-    public final /* synthetic */ void e(int i, r48 r48Var) {
-        pvb.b(this, r48Var, i);
-    }
-
-    @Override // p9c
-    public final int f(d93 d93Var, int i, boolean z) {
-        return c(d93Var, i, z);
-    }
-
-    @Override // p9c
-    public final void g(or4 or4Var) {
-        or4Var.t.getClass();
-        String str = or4Var.t;
-        u4f.f(al7.h(str) == 3);
-        boolean equals = or4Var.equals(this.h);
-        hmb hmbVar = this.b;
-        if (!equals) {
-            this.h = or4Var;
-            this.g = hmbVar.j(or4Var) ? hmbVar.v(or4Var) : null;
-        }
-        jmb jmbVar = this.g;
-        p9c p9cVar = this.a;
-        if (jmbVar == null) {
-            p9cVar.g(or4Var);
-            return;
-        }
-        nr4 a = or4Var.a();
-        a.s = al7.n("application/x-media3-cues");
-        a.k = str;
-        a.x = Long.MAX_VALUE;
-        a.T = hmbVar.y(or4Var);
-        pvb.v(a, p9cVar);
-    }
-
-    public final void h(int i) {
-        int length = this.f.length;
-        int i2 = this.e;
-        if (length - i2 >= i) {
-            return;
-        }
-        int i3 = i2 - this.d;
-        int max = Math.max(i3 << 1, i + i3);
-        byte[] bArr = this.f;
-        byte[] bArr2 = max <= bArr.length ? bArr : new byte[max];
-        System.arraycopy(bArr, this.d, bArr2, 0, i3);
-        this.d = 0;
-        this.e = i3;
-        this.f = bArr2;
-    }
-
-    @Override // p9c
-    public final void d(long j) {
+        this.e = true;
+        this.f = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        kpbVar.g(3);
+        kpbVar.a.sendEmptyMessageDelayed(3, i);
     }
 }

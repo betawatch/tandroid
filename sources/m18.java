@@ -1,68 +1,49 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class m18 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final d99 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final hsb g;
-    public boolean h;
-    public final zm i;
-    public final zm j;
+    public int a;
+    public int b;
 
-    public m18(n18 n18Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        bcd bcdVar = Utilities.c;
-        this.b = Utilities.l(bcdVar.nextFloat());
-        this.c = Utilities.l(bcdVar.nextFloat());
-        if (z) {
-            int[] iArr = n18Var.f;
-            d99 d99Var = new d99(iArr[bcdVar.nextInt(iArr.length)], ul.M(70.0f), ul.M(70.0f));
-            this.d = d99Var;
-            d99Var.N(view);
-            d99Var.F(true);
-            d99Var.G(0);
-            d99Var.start();
+    public m18(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        kh6 D0 = kh6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = kh6.c0;
+                    D0.c = kh6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                }
+            }
         }
-        TLObject b2 = qh7.s1(i).b2(j);
-        uc0 uc0Var = new uc0((nvb) null);
-        uc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(ul.M(2.0f), ul.M(2.0f), ul.M(14.0f), ul.M(14.0f));
-        imageReceiver.q0(ul.M(7.0f));
-        imageReceiver.U(b2, uc0Var, null);
-        view.addOnAttachStateChangeListener(new jd(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
-        }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        ro2 ro2Var = new ro2(R.drawable.star, 0);
-        ro2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(ro2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) fg6.E(i2, ','));
-        this.g = new hsb(spannableStringBuilder, 10.0f, ul.p1("fonts/num.otf"));
-        zm zmVar = new zm(2000L, view, new LinearInterpolator());
-        this.i = zmVar;
-        zmVar.e(true, 0.0f);
-        zmVar.e(false, 1.0f);
-        this.j = new zm(view, 350L, 240L, n63.h);
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? kh6.a0(null, null, 2131752722, format) : format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

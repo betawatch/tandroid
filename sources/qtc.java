@@ -1,40 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qtc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ Runnable d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qtc extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final bsc e;
+    public final RectF f;
 
-    public /* synthetic */ qtc(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = runnable;
+    public qtc(Context context, bsc bscVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = bscVar;
+        bscVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, k1f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, k1f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        ArrayList arrayList = this.c;
-        ArrayList arrayList2 = this.b;
-        ptc ptcVar = (ptc) runnable;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$52(arrayList2, arrayList, ptcVar, tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$44(arrayList2, arrayList, ptcVar, tLObject, tL_error);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        bsc bscVar = this.e;
+        bscVar.d(x, y);
+        Paint paint = bscVar.l;
+        int alpha = (this.d ? paint : bscVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : bscVar.b()).setAlpha(dv7.d4);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.d ? paint : bscVar.b());
+        if (!this.d) {
+            paint = bscVar.b();
         }
+        paint.setAlpha(alpha);
+        if (bscVar.e) {
+            int alpha2 = ((Paint) bscVar.d.a).getAlpha();
+            ((Paint) bscVar.d.a).setAlpha(dv7.d4);
+            canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), (Paint) bscVar.d.a);
+            ((Paint) bscVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,42 +1,115 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.Iterator;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class d0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ fkc c;
-    public final /* synthetic */ TL_wallet.sendTransfer d;
-    public final /* synthetic */ String e;
+public final class d0d implements SensorEventListener {
+    public static d0d H;
+    public float E;
+    public float F;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final c0d G = new c0d(this);
 
-    public /* synthetic */ d0d(WalletEngine2 walletEngine2, fkc fkcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = fkcVar;
-        this.d = sendtransfer;
-        this.e = str;
+    public d0d(Context context) {
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        fkc fkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(fkcVar, sendtransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(fkcVar, sendtransfer, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(fkcVar, sendtransfer, str);
-                break;
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
         }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.G);
+        this.F = 0.0f;
+        this.E = 0.0f;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = dv7.M1;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = dv7.N1;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
+            }
+        }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
+            return;
+        }
+        if (!this.s) {
+            this.w = fArr4[1];
+            this.x = fArr4[2];
+            this.s = true;
+        }
+        float w = j07.w((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float w2 = j07.w((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float f = this.E;
+        this.E = bh4.A(w, f, 0.12f, f);
+        float f2 = this.F;
+        this.F = bh4.A(w2, f2, 0.12f, f2);
+        Iterator it = this.e.keySet().iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

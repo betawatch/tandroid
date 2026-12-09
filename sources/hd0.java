@@ -1,24 +1,64 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public enum hd0 {
-    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
-    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
-    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
-    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
-    n(R.drawable.msg_mention, "MENTION", "Mention"),
-    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+public final class hd0 implements zu7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final String a;
-    public final int b;
-    public final int c;
+    public /* synthetic */ hd0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    hd0(int i, String str, String str2) {
-        this.a = str2;
-        this.b = r2;
-        this.c = i;
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                id0 id0Var = (id0) obj;
+                if (id0Var.g && i == id0Var.e) {
+                    id0Var.b(objArr);
+                    break;
+                }
+                break;
+            case 1:
+                al6 al6Var = (al6) obj;
+                int intValue = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent = (Intent) objArr[2];
+                dv7.e().n(this, dv7.h5);
+                if (intValue == 200) {
+                    try {
+                        al6Var.G = (GoogleSignInAccount) lxe.b(intent).getResult(ap.class);
+                        al6Var.h(null);
+                        break;
+                    } catch (ap e) {
+                        mf4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                dm6 dm6Var = (dm6) obj;
+                int intValue2 = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent2 = (Intent) objArr[2];
+                dv7.e().n(this, dv7.h5);
+                if (intValue2 == 200) {
+                    try {
+                        dm6Var.E = (GoogleSignInAccount) lxe.b(intent2).getResult(ap.class);
+                        dm6Var.h(null);
+                        break;
+                    } catch (ap e2) {
+                        mf4.g(e2, true);
+                    }
+                }
+                break;
+        }
     }
 }

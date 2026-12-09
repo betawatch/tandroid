@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rge extends xge {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ xge w;
+public final class rge implements sy7 {
+    public static final rge a = new rge();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rge(xge xgeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = xgeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // ncd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // ncd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // ncd
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override // xge, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final xge subList(int i, int i2) {
-        zef.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,16 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class a9a extends ee3 {
-    public final /* synthetic */ f9a F;
+import android.content.Context;
 
-    public a9a(f9a f9aVar) {
-        this.F = f9aVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class a9a extends ebb {
+    public final /* synthetic */ c8a I3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a9a(c8a c8aVar, Context context, int i, iwb iwbVar) {
+        super(i, iwbVar, context);
+        this.I3 = c8aVar;
     }
 
-    @Override // ee3
-    public final void P(ef9 ef9Var) {
-        this.F.V0();
+    @Override // ebb
+    public final boolean I1() {
+        return be6.e(16388) || this.I3.G.a0 == 4;
+    }
+
+    @Override // ebb
+    public final void O1(int i) {
+        super.O1(i);
+        this.I3.d(false);
     }
 }

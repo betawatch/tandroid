@@ -1,132 +1,128 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.text.Editable;
 import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.text.TextWatcher;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class p3d {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class p3d implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
-    
-        if (r1 == false) goto L36;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(File file, File file2) {
-        boolean z = false;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
-            try {
-                FileInputStream fileInputStream = new FileInputStream(file);
-                try {
-                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
-                    try {
-                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                        fileOutputStream.getFD().sync();
-                        fileOutputStream.close();
-                        fileInputStream.close();
-                        z = file3.renameTo(file2);
-                    } finally {
+    public /* synthetic */ p3d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                q3d q3dVar = (q3d) obj;
+                if (q3dVar.K && !TextUtils.equals(editable, q3dVar.L)) {
+                    q3dVar.K = false;
+                }
+                q3dVar.q0();
+                break;
+            case 1:
+                d4d d4dVar = (d4d) obj;
+                if (d4dVar.w && !editable.toString().trim().toLowerCase().matches(".*\\s+.*") && d4dVar.b()) {
+                    d4dVar.setError(false);
+                }
+                d4dVar.e();
+                d4dVar.d();
+                if (d4dVar.a.hasFocus()) {
+                    d4dVar.f(editable.toString().trim().toLowerCase());
+                }
+                Runnable runnable = d4dVar.f;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                tu tuVar = (tu) obj;
+                bm.S3(tuVar.K, editable.length() > 0 && tuVar.U, true);
+                String obj2 = editable.toString();
+                o oVar = tuVar.C0;
+                String lowerCase = obj2.toLowerCase();
+                cl7 cl7Var = oVar.X0;
+                if (cl7Var != null) {
+                    bm.r(cl7Var);
+                    oVar.X0 = null;
+                }
+                byte b2 = 7;
+                if (!TextUtils.isEmpty(lowerCase)) {
+                    int i = oVar.Y0 + 1;
+                    oVar.Y0 = i;
+                    if (!oVar.v0[0].e()) {
+                        cl7 cl7Var2 = new cl7((Object) oVar, (Object) lowerCase, i, (byte) 3);
+                        oVar.X0 = cl7Var2;
+                        bm.g3(cl7Var2, 400L);
+                        break;
+                    } else {
+                        oVar.b0(true);
+                        if (oVar.v0[0].getWebView() != null) {
+                            vw0 webView = oVar.v0[0].getWebView();
+                            webView.J = new wt(oVar, b2);
+                            webView.findAllAsync(lowerCase);
+                            oVar.f0();
+                            break;
+                        }
                     }
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
-            }
-        }
-        return z;
-    }
-
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
-        }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (file2.exists()) {
-            return file2;
-        }
-        synchronized (b) {
-            File file3 = new File(a.h(), str);
-            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
-    
-        if (r0 == false) goto L28;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        boolean z = false;
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                try {
-                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                        fileOutputStream.close();
-                        return false;
+                } else {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (!e) {
+                        mVarArr[0].b.m1();
+                        oVar.U(0);
+                    } else if (mVarArr[0].getWebView() != null) {
+                        vw0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new wt(oVar, b2);
+                        webView2.findAllAsync("");
+                        oVar.f0();
                     }
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    z = file2.renameTo(file);
-                } finally {
+                    oVar.Y0 = -1;
+                    break;
                 }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
-            }
+                break;
         }
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
-        }
-        return b(str2);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        return b(str);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

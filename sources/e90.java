@@ -1,46 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class e90 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public q90 j;
-    public l90 k;
-    public i90 l;
-    public byte m;
+public final class e90 extends wk {
+    public final Integer a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final String l;
 
-    public final f90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new f90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+    public e90(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
+        this.a = num;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = str8;
+        this.j = str9;
+        this.k = str10;
+        this.l = str11;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        if (!(obj instanceof wk)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
+        wk wkVar = (wk) obj;
+        if (!this.a.equals(((e90) wkVar).a)) {
+            return false;
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
+        if (!this.b.equals(((e90) wkVar).b)) {
+            return false;
         }
-        if (this.d == null) {
-            sb.append(" installationUuid");
+        if (!this.c.equals(((e90) wkVar).c)) {
+            return false;
         }
-        if (this.h == null) {
-            sb.append(" buildVersion");
+        if (!this.d.equals(((e90) wkVar).d)) {
+            return false;
         }
-        if (this.i == null) {
-            sb.append(" displayVersion");
+        if (!this.e.equals(((e90) wkVar).e)) {
+            return false;
         }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        if (!this.f.equals(((e90) wkVar).f)) {
+            return false;
+        }
+        if (!this.g.equals(((e90) wkVar).g)) {
+            return false;
+        }
+        if (!this.h.equals(((e90) wkVar).h)) {
+            return false;
+        }
+        if (!this.i.equals(((e90) wkVar).i)) {
+            return false;
+        }
+        if (!this.j.equals(((e90) wkVar).j)) {
+            return false;
+        }
+        if (this.k.equals(((e90) wkVar).k)) {
+            return this.l.equals(((e90) wkVar).l);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", hardware=");
+        sb.append(this.c);
+        sb.append(", device=");
+        sb.append(this.d);
+        sb.append(", product=");
+        sb.append(this.e);
+        sb.append(", osBuild=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(this.g);
+        sb.append(", fingerprint=");
+        sb.append(this.h);
+        sb.append(", locale=");
+        sb.append(this.i);
+        sb.append(", country=");
+        sb.append(this.j);
+        sb.append(", mccMnc=");
+        sb.append(this.k);
+        sb.append(", applicationBuild=");
+        return k10.k(sb, this.l, "}");
     }
 }

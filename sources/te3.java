@@ -1,339 +1,279 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
-import java.lang.reflect.Constructor;
-import java.util.ArrayList;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class te3 {
-    public final Context a;
-    public final ik0 b;
-    public boolean c = false;
+public final class te3 implements m57 {
+    public final ao2 a;
+    public final i37 b;
+    public zrf c;
 
-    public te3(Context context) {
-        this.a = context;
-        this.b = new ik0(context, (byte) 2);
+    public te3(Context context, nd3 nd3Var) {
+        i37 i37Var = new i37(context, (byte) 19);
+        zrf zrfVar = new zrf((byte) 17);
+        this.b = i37Var;
+        this.c = zrfVar;
+        ao2 ao2Var = new ao2(nd3Var, zrfVar);
+        this.a = ao2Var;
+        if (i37Var != ((i37) ao2Var.e)) {
+            ao2Var.e = i37Var;
+            ((HashMap) ao2Var.c).clear();
+            ((HashMap) ao2Var.d).clear();
+        }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:10|11)|12|13|14|(12:(2:15|16)|23|24|25|26|27|28|29|30|31|32|(3:34|35|37))|17|18|19|20|21) */
-    /* JADX WARN: Can't wrap try/catch for region: R(24:75|76|12|13|14|15|16|17|18|19|20|21|23|24|25|(2:26|27)|28|29|30|31|32|34|35|37) */
-    /* JADX WARN: Can't wrap try/catch for region: R(28:3|(1:5)|6|7|8|9|10|11|12|13|14|(2:15|16)|17|18|19|20|21|23|24|25|26|27|28|29|30|31|32|(3:34|35|37)) */
-    /* JADX WARN: Can't wrap try/catch for region: R(7:(2:10|11)|(12:(2:15|16)|23|24|25|26|27|28|29|30|31|32|(3:34|35|37))|17|18|19|20|21) */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x014a, code lost:
-    
-        r14 = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0154, code lost:
-    
-        r9 = r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00c7, code lost:
-    
-        r14 = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x00d1, code lost:
-    
-        r9 = r14;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void a(Context context, int i, a50 a50Var, Handler handler, s84 s84Var, ArrayList arrayList) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        arrayList.add(new br6(context, this.b, handler, s84Var, a50Var));
-        if (i == 0) {
-            return;
+    public static m57 e(Class cls, i37 i37Var) {
+        try {
+            return (m57) cls.getConstructor(o93.class).newInstance(i37Var);
+        } catch (Exception e) {
+            zma.k(e);
+            return null;
         }
-        int size = arrayList.size();
-        if (i == 2) {
-            size--;
+    }
+
+    @Override // m57
+    public final m57 a() {
+        ao2 ao2Var = this.a;
+        synchronized (((nd3) ao2Var.b)) {
+        }
+        Iterator it = ((HashMap) ao2Var.d).values().iterator();
+        while (it.hasNext()) {
+            ((m57) it.next()).a();
+        }
+        return this;
+    }
+
+    @Override // m57
+    public final m57 b() {
+        synchronized (((nd3) this.a.b)) {
+        }
+        return this;
+    }
+
+    @Override // m57
+    public final m57 c(zrf zrfVar) {
+        this.c = zrfVar;
+        ao2 ao2Var = this.a;
+        ao2Var.f = zrfVar;
+        nd3 nd3Var = (nd3) ao2Var.b;
+        synchronized (nd3Var) {
+            nd3Var.b = zrfVar;
+        }
+        Iterator it = ((HashMap) ao2Var.d).values().iterator();
+        while (it.hasNext()) {
+            ((m57) it.next()).c(zrfVar);
+        }
+        return this;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // m57
+    public final ai0 d(yy6 yy6Var) {
+        Uri uri;
+        boolean z;
+        int i;
+        long j;
+        Uri uri2;
+        String str;
+        ky6 ky6Var;
+        String str2;
+        py6 py6Var;
+        yy6 yy6Var2 = yy6Var;
+        yy6Var2.b.getClass();
+        String scheme = yy6Var2.b.a.getScheme();
+        if (scheme != null && scheme.equals("ssai")) {
+            throw null;
+        }
+        boolean equals = Objects.equals(yy6Var2.b.b, "application/x-image-uri");
+        ty6 ty6Var = yy6Var2.b;
+        if (equals) {
+            long j2 = ty6Var.h;
+            String str3 = wkc.a;
+            throw null;
+        }
+        int M = wkc.M(ty6Var.a, ty6Var.b);
+        if (yy6Var2.b.h != -9223372036854775807L) {
+            nd3 nd3Var = (nd3) this.a.b;
+            synchronized (nd3Var) {
+                nd3Var.c = true;
+            }
+            this.a.G();
         }
         try {
-            try {
-                i2 = size + 1;
-            } catch (ClassNotFoundException unused) {
+            ao2 ao2Var = this.a;
+            HashMap hashMap = (HashMap) ao2Var.d;
+            m57 m57Var = (m57) hashMap.get(Integer.valueOf(M));
+            if (m57Var == null) {
+                m57Var = (m57) ao2Var.s(M).get();
+                m57Var.c((zrf) ao2Var.f);
+                m57Var.a();
+                m57Var.b();
+                hashMap.put(Integer.valueOf(M), m57Var);
             }
-            try {
-                try {
-                    try {
-                        arrayList.add(size, (yh0) Class.forName("androidx.media3.decoder.midi.MidiRenderer").getConstructor(Context.class, Handler.class, r40.class, a50.class).newInstance(context, handler, s84Var, a50Var));
-                        vnd.e("DefaultRenderersFactory", "Loaded MidiRenderer.");
-                    } catch (ClassNotFoundException unused2) {
-                        size = i2;
-                        i2 = size;
-                        i3 = i2 + 1;
-                        arrayList.add(i2, (yh0) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                        vnd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
-                        i4 = i3 + 1;
-                        arrayList.add(i3, (yh0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                        vnd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
-                        try {
-                            i5 = i4 + 1;
-                        } catch (ClassNotFoundException unused3) {
-                        }
-                        try {
-                            try {
-                                arrayList.add(i4, (yh0) FfmpegAudioRenderer.class.getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                                vnd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
-                            } catch (ClassNotFoundException unused4) {
-                                i4 = i5;
-                                i5 = i4;
-                                Class<?> cls = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                                Object newInstance = cls.getConstructor(a50.class).newInstance(a50Var);
-                                cls.getMethod("setEventHandlerAndListener", Handler.class, r40.class).invoke(newInstance, handler, s84Var);
-                                yh0 yh0Var = (yh0) cls.getMethod("build", null).invoke(newInstance, null);
-                                yh0Var.getClass();
-                                int i6 = i5 + 1;
-                                arrayList.add(i5, yh0Var);
-                                vnd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
-                                arrayList.add(i6, (yh0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                                vnd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
-                                return;
-                            }
-                            Class<?> cls2 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                            Object newInstance2 = cls2.getConstructor(a50.class).newInstance(a50Var);
-                            cls2.getMethod("setEventHandlerAndListener", Handler.class, r40.class).invoke(newInstance2, handler, s84Var);
-                            yh0 yh0Var2 = (yh0) cls2.getMethod("build", null).invoke(newInstance2, null);
-                            yh0Var2.getClass();
-                            int i62 = i5 + 1;
-                            arrayList.add(i5, yh0Var2);
-                            vnd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
-                            arrayList.add(i62, (yh0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
-                            return;
-                        } catch (Exception e) {
-                            du3.e("Error instantiating IAMF extension", e);
-                            return;
-                        }
+            ry6 a = yy6Var2.c.a();
+            sy6 sy6Var = yy6Var2.c;
+            if (sy6Var.a == -9223372036854775807L) {
+                a.a = -9223372036854775807L;
+            }
+            if (sy6Var.d == -3.4028235E38f) {
+                a.d = -3.4028235E38f;
+            }
+            if (sy6Var.e == -3.4028235E38f) {
+                a.e = -3.4028235E38f;
+            }
+            if (sy6Var.b == -9223372036854775807L) {
+                a.b = -9223372036854775807L;
+            }
+            if (sy6Var.c == -9223372036854775807L) {
+                a.c = -9223372036854775807L;
+            }
+            sy6 sy6Var2 = new sy6(a);
+            if (sy6Var2.equals(yy6Var2.c)) {
+                uri = null;
+                z = true;
+                i = 0;
+            } else {
+                py6 py6Var2 = new py6();
+                List list = Collections.EMPTY_LIST;
+                au5 au5Var = cu5.b;
+                cu5 cu5Var = mh9.e;
+                uy6 uy6Var = uy6.d;
+                my6 a2 = yy6Var2.e.a();
+                String str4 = yy6Var2.a;
+                gz6 gz6Var = yy6Var2.d;
+                yy6Var2.c.a();
+                uy6 uy6Var2 = yy6Var2.f;
+                ty6 ty6Var2 = yy6Var2.b;
+                if (ty6Var2 != null) {
+                    String str5 = ty6Var2.f;
+                    String str6 = ty6Var2.b;
+                    Uri uri3 = ty6Var2.a;
+                    list = ty6Var2.e;
+                    cu5Var = ty6Var2.g;
+                    uri = null;
+                    qy6 qy6Var = ty6Var2.c;
+                    if (qy6Var != null) {
+                        i = 0;
+                        py6 py6Var3 = new py6();
+                        z = true;
+                        py6Var3.a = qy6Var.a;
+                        py6Var3.b = qy6Var.b;
+                        py6Var3.c = qy6Var.c;
+                        py6Var3.d = qy6Var.d;
+                        py6Var3.e = qy6Var.e;
+                        py6Var3.f = qy6Var.f;
+                        py6Var3.g = qy6Var.g;
+                        py6Var3.h = qy6Var.h;
+                        py6Var = py6Var3;
+                    } else {
+                        z = true;
+                        i = 0;
+                        py6Var = new py6();
                     }
-                    try {
-                        try {
-                            arrayList.add(i2, (yh0) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
-                        } catch (ClassNotFoundException unused5) {
-                            i2 = i3;
-                            i3 = i2;
-                            i4 = i3 + 1;
-                            arrayList.add(i3, (yh0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
-                            i5 = i4 + 1;
-                            arrayList.add(i4, (yh0) FfmpegAudioRenderer.class.getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
-                            Class<?> cls22 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                            Object newInstance22 = cls22.getConstructor(a50.class).newInstance(a50Var);
-                            cls22.getMethod("setEventHandlerAndListener", Handler.class, r40.class).invoke(newInstance22, handler, s84Var);
-                            yh0 yh0Var22 = (yh0) cls22.getMethod("build", null).invoke(newInstance22, null);
-                            yh0Var22.getClass();
-                            int i622 = i5 + 1;
-                            arrayList.add(i5, yh0Var22);
-                            vnd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
-                            arrayList.add(i622, (yh0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
-                            return;
-                        }
-                        i5 = i4 + 1;
-                        arrayList.add(i4, (yh0) FfmpegAudioRenderer.class.getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                        vnd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
-                        Class<?> cls222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                        Object newInstance222 = cls222.getConstructor(a50.class).newInstance(a50Var);
-                        cls222.getMethod("setEventHandlerAndListener", Handler.class, r40.class).invoke(newInstance222, handler, s84Var);
-                        yh0 yh0Var222 = (yh0) cls222.getMethod("build", null).invoke(newInstance222, null);
-                        yh0Var222.getClass();
-                        int i6222 = i5 + 1;
-                        arrayList.add(i5, yh0Var222);
-                        vnd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
-                        try {
-                            arrayList.add(i6222, (yh0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                            vnd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
-                            return;
-                        } catch (ClassNotFoundException unused6) {
-                            return;
-                        } catch (Exception e2) {
-                            du3.e("Error instantiating MPEG-H extension", e2);
-                            return;
-                        }
-                    } catch (Exception e3) {
-                        du3.e("Error instantiating FFmpeg extension", e3);
-                        return;
+                    ky6 ky6Var2 = ty6Var2.d;
+                    j = ty6Var2.h;
+                    py6Var2 = py6Var;
+                    ky6Var = ky6Var2;
+                    str = str6;
+                    uri2 = uri3;
+                    str2 = str5;
+                } else {
+                    uri = null;
+                    z = true;
+                    i = 0;
+                    j = -9223372036854775807L;
+                    uri2 = null;
+                    str = null;
+                    ky6Var = null;
+                    str2 = null;
+                }
+                List list2 = list;
+                cu5 cu5Var2 = cu5Var;
+                ry6 a3 = sy6Var2.a();
+                p5f.p((py6Var2.b == null || py6Var2.a != null) ? z : i);
+                ty6 ty6Var3 = uri2 != null ? new ty6(uri2, str, py6Var2.a != null ? new qy6(py6Var2) : uri, ky6Var, list2, str2, cu5Var2, j) : uri;
+                if (str4 == null) {
+                    str4 = "";
+                }
+                String str7 = str4;
+                oy6 oy6Var = new oy6(a2);
+                sy6 sy6Var3 = new sy6(a3);
+                if (gz6Var == null) {
+                    gz6Var = gz6.M;
+                }
+                yy6Var2 = new yy6(str7, oy6Var, ty6Var3, sy6Var3, gz6Var, uy6Var2);
+            }
+            ai0 d = m57Var.d(yy6Var2);
+            cu5 cu5Var3 = yy6Var2.b.g;
+            if (!cu5Var3.isEmpty()) {
+                ai0[] ai0VarArr = new ai0[cu5Var3.size() + 1];
+                ai0VarArr[i] = d;
+                for (int i2 = i; i2 < cu5Var3.size(); i2++) {
+                    tr4 tr4Var = new tr4();
+                    tr4Var.s = gm7.n(((xy6) cu5Var3.get(i2)).b);
+                    tr4Var.d = ((xy6) cu5Var3.get(i2)).c;
+                    tr4Var.e = ((xy6) cu5Var3.get(i2)).d;
+                    tr4Var.f = ((xy6) cu5Var3.get(i2)).e;
+                    tr4Var.b = ((xy6) cu5Var3.get(i2)).f;
+                    tr4Var.a = ((xy6) cu5Var3.get(i2)).g;
+                    ur4 ur4Var = new ur4(tr4Var);
+                    n92 n92Var = new n92((Object) this, (Object) ur4Var, (byte) 22);
+                    i37 i37Var = this.b;
+                    p68 p68Var = new p68(n92Var, (byte) 22);
+                    j37 j37Var = new j37();
+                    egf egfVar = new egf((byte) 17);
+                    if (this.c.j(ur4Var)) {
+                        tr4 a4 = ur4Var.a();
+                        a4.s = gm7.n("application/x-media3-cues");
+                        a4.k = ur4Var.t;
+                        a4.T = this.c.A(ur4Var);
+                        ur4Var = new ur4(a4);
                     }
-                    i4 = i3 + 1;
-                    arrayList.add(i3, (yh0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, r40.class, a50.class).newInstance(handler, s84Var, a50Var));
-                    vnd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
-                } catch (Exception e4) {
-                    du3.e("Error instantiating FLAC extension", e4);
-                    return;
+                    ur4 ur4Var2 = ur4Var;
+                    int i3 = i2 + 1;
+                    String uri4 = ((xy6) cu5Var3.get(i2)).a.toString();
+                    my6 my6Var = new my6();
+                    py6 py6Var4 = new py6();
+                    List list3 = Collections.EMPTY_LIST;
+                    au5 au5Var2 = cu5.b;
+                    mh9 mh9Var = mh9.e;
+                    ry6 ry6Var = new ry6();
+                    uy6 uy6Var3 = uy6.d;
+                    Uri parse = uri4 == null ? uri : Uri.parse(uri4);
+                    p5f.p((py6Var4.b == null || py6Var4.a != null) ? z : i);
+                    yy6 yy6Var3 = new yy6("", new oy6(my6Var), parse != null ? new ty6(parse, null, py6Var4.a != null ? new qy6(py6Var4) : uri, null, list3, null, mh9Var, -9223372036854775807L) : uri, new sy6(ry6Var), gz6.M, uy6Var3);
+                    yy6Var3.b.getClass();
+                    ai0VarArr[i3] = new p49(yy6Var3, i37Var, p68Var, j37Var.J(yy6Var3), egfVar, TLObject.FLAG_20, ur4Var2);
                 }
-                i3 = i2 + 1;
-            } catch (Exception e5) {
-                du3.e("Error instantiating Opus extension", e5);
+                d = new b97(ai0VarArr);
             }
-        } catch (Exception e6) {
-            du3.e("Error instantiating MIDI extension", e6);
-        }
-    }
-
-    public nc3 b(Context context) {
-        return new f40(context, (byte) 2).b();
-    }
-
-    /* JADX WARN: Unreachable blocks removed: 1, instructions: 2 */
-    public void c(Context context, int i, Handler handler, s84 s84Var, ArrayList arrayList) {
-        char c;
-        int i2;
-        Class<?> cls = Integer.TYPE;
-        Class<?> cls2 = Long.TYPE;
-        qr6 qr6Var = new qr6(context);
-        qr6Var.c = this.b;
-        qr6Var.d = (short) 5000;
-        qr6Var.e = handler;
-        qr6Var.f = s84Var;
-        qr6Var.g = (byte) 50;
-        u4f.p(!qr6Var.b);
-        Handler handler2 = qr6Var.e;
-        s84 s84Var2 = qr6Var.f;
-        u4f.p(handler2 != null ? s84Var2 != null : s84Var2 == null);
-        qr6Var.b = true;
-        arrayList.add(new sr6(qr6Var));
-        if (i != 0) {
-            int size = arrayList.size();
-            if (i == 2) {
-                size--;
+            oy6 oy6Var2 = yy6Var2.e;
+            if (oy6Var2.b != 0 || oy6Var2.d != Long.MIN_VALUE || oy6Var2.f) {
+                oy oyVar = new oy(d);
+                oy6 oy6Var3 = yy6Var2.e;
+                p5f.p(!oyVar.b);
+                oyVar.d = oy6Var3.a();
+                p5f.p(!oyVar.b);
+                oyVar.b = z;
+                d = new ml2(oyVar);
             }
-            try {
-                try {
-                    c = 2;
-                    try {
-                        i2 = size + 1;
-                        try {
-                            arrayList.add(size, (yh0) Class.forName("androidx.media3.decoder.vp9.LibvpxVideoRenderer").getConstructor(cls2, Handler.class, tnc.class, cls).newInstance(5000L, handler, s84Var, 50));
-                            vnd.e("DefaultRenderersFactory", "Loaded LibvpxVideoRenderer.");
-                        } catch (ClassNotFoundException unused) {
-                            size = i2;
-                            i2 = size;
-                            try {
-                                Class<?> cls3 = Class.forName("androidx.media3.decoder.av1.Libdav1dVideoRenderer");
-                                Class<?>[] clsArr = new Class[4];
-                                clsArr[0] = cls2;
-                                clsArr[1] = Handler.class;
-                                clsArr[c] = tnc.class;
-                                clsArr[3] = cls;
-                                Constructor<?> constructor = cls3.getConstructor(clsArr);
-                                Object[] objArr = new Object[4];
-                                objArr[0] = 5000L;
-                                objArr[1] = handler;
-                                objArr[c] = s84Var;
-                                objArr[3] = 50;
-                                yh0 yh0Var = (yh0) constructor.newInstance(objArr);
-                                int i3 = i2 + 1;
-                                try {
-                                    arrayList.add(i2, yh0Var);
-                                    vnd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
-                                } catch (ClassNotFoundException unused2) {
-                                    i2 = i3;
-                                    i3 = i2;
-                                    int i4 = ExperimentalFfmpegVideoRenderer.y0;
-                                    Class[] clsArr2 = new Class[4];
-                                    clsArr2[0] = cls2;
-                                    clsArr2[1] = Handler.class;
-                                    clsArr2[c] = tnc.class;
-                                    clsArr2[3] = cls;
-                                    Constructor constructor2 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr2);
-                                    Object[] objArr2 = new Object[4];
-                                    objArr2[0] = 5000L;
-                                    objArr2[1] = handler;
-                                    objArr2[c] = s84Var;
-                                    objArr2[3] = 50;
-                                    arrayList.add(i3, (yh0) constructor2.newInstance(objArr2));
-                                    vnd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
-                                }
-                                int i42 = ExperimentalFfmpegVideoRenderer.y0;
-                                Class[] clsArr22 = new Class[4];
-                                clsArr22[0] = cls2;
-                                clsArr22[1] = Handler.class;
-                                clsArr22[c] = tnc.class;
-                                clsArr22[3] = cls;
-                                Constructor constructor22 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr22);
-                                Object[] objArr22 = new Object[4];
-                                objArr22[0] = 5000L;
-                                objArr22[1] = handler;
-                                objArr22[c] = s84Var;
-                                objArr22[3] = 50;
-                                arrayList.add(i3, (yh0) constructor22.newInstance(objArr22));
-                                vnd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
-                            } catch (Exception e) {
-                                du3.e("Error instantiating AV1 extension", e);
-                                return;
-                            }
-                        }
-                    } catch (ClassNotFoundException unused3) {
-                    }
-                } catch (ClassNotFoundException unused4) {
-                    c = 2;
-                }
-                try {
-                    Class<?> cls32 = Class.forName("androidx.media3.decoder.av1.Libdav1dVideoRenderer");
-                    Class<?>[] clsArr3 = new Class[4];
-                    clsArr3[0] = cls2;
-                    clsArr3[1] = Handler.class;
-                    clsArr3[c] = tnc.class;
-                    clsArr3[3] = cls;
-                    Constructor<?> constructor3 = cls32.getConstructor(clsArr3);
-                    Object[] objArr3 = new Object[4];
-                    objArr3[0] = 5000L;
-                    objArr3[1] = handler;
-                    objArr3[c] = s84Var;
-                    objArr3[3] = 50;
-                    yh0 yh0Var2 = (yh0) constructor3.newInstance(objArr3);
-                    int i32 = i2 + 1;
-                    arrayList.add(i2, yh0Var2);
-                    vnd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
-                } catch (ClassNotFoundException unused5) {
-                }
-                try {
-                    int i422 = ExperimentalFfmpegVideoRenderer.y0;
-                    Class[] clsArr222 = new Class[4];
-                    clsArr222[0] = cls2;
-                    clsArr222[1] = Handler.class;
-                    clsArr222[c] = tnc.class;
-                    clsArr222[3] = cls;
-                    Constructor constructor222 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr222);
-                    Object[] objArr222 = new Object[4];
-                    objArr222[0] = 5000L;
-                    objArr222[1] = handler;
-                    objArr222[c] = s84Var;
-                    objArr222[3] = 50;
-                    arrayList.add(i32, (yh0) constructor222.newInstance(objArr222));
-                    vnd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
-                } catch (ClassNotFoundException unused6) {
-                } catch (Exception e2) {
-                    du3.e("Error instantiating FFmpeg extension", e2);
-                }
-            } catch (Exception e3) {
-                du3.e("Error instantiating VP9 extension", e3);
+            yy6Var2.b.getClass();
+            if (yy6Var2.b.d == null) {
+                return d;
             }
+            ood.f("DMediaSourceFactory", "Playing media without ads. Configure ad support by calling setAdsLoaderProvider and setAdViewProvider.");
+            return d;
+        } catch (ClassNotFoundException e) {
+            zma.k(e);
+            return null;
         }
-    }
-
-    public final yh0[] d(Handler handler, s84 s84Var, s84 s84Var2, s84 s84Var3, s84 s84Var4) {
-        ArrayList arrayList = new ArrayList();
-        c(this.a, this.c ? 1 : 0, handler, s84Var, arrayList);
-        Context context = this.a;
-        a(this.a, this.c ? 1 : 0, b(context), handler, s84Var2, arrayList);
-        arrayList.add(new otb(s84Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new wk7(s84Var4, looper));
-        }
-        arrayList.add(new ib1());
-        arrayList.add(new cs5(new al0(context, (byte) 0)));
-        return (yh0[]) arrayList.toArray(new yh0[0]);
     }
 }

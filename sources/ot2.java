@@ -1,81 +1,67 @@
 // default package
 
-import android.os.SystemClock;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ot2 {
-    public final mob a;
-    public boolean b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class ot2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public ot2() {
-        this(mob.a);
+    public static mt2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str == null || (c = c(str)) == null) {
+            return null;
+        }
+        if (num == null) {
+            num = (Integer) c.first;
+        }
+        nt2 nt2Var = new nt2(num.intValue(), 0);
+        if (num2 == null) {
+            num2 = (Integer) c.second;
+        }
+        nt2 nt2Var2 = new nt2(num2.intValue(), 1);
+        mt2 mt2Var = new mt2();
+        mt2Var.c = nt2Var;
+        mt2Var.d = nt2Var2;
+        return mt2Var;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    r3 = i >= 0 ? i : -1;
+                    split = str.split("\u200d");
+                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
+                        return null;
+                    }
+                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
+                        return null;
+                    }
+                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
+                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
+                    }
+                    return null;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
             }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
         }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public ot2(mob mobVar) {
-        this.a = mobVar;
+        i = -1;
+        split = str.split("\u200d");
+        return split.length == 2 ? null : null;
     }
 }

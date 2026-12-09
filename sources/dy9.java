@@ -1,31 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class dy9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class dy9 extends lm0 {
-    public final RectF l0;
-
-    public dy9(ey9 ey9Var) {
-        super(ey9Var, ey9Var, ey9Var);
-        this.l0 = new RectF();
-    }
-
-    @Override // lm0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.T.m;
-        if (rect.isEmpty() || this.c == 0) {
+    public final void a(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        this.h = true;
+        if (this.g) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.a = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.b = i;
+                return;
+            }
             return;
         }
-        RectF rectF = this.l0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        h69.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
+        if (i != Integer.MIN_VALUE) {
+            this.a = i;
+        }
+        if (i2 != Integer.MIN_VALUE) {
+            this.b = i2;
+        }
     }
 }

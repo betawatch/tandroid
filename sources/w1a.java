@@ -1,87 +1,41 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class w1a implements Runnable {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w1a implements glc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z1a b;
+    public final /* synthetic */ a2a b;
 
-    public /* synthetic */ w1a(z1a z1aVar, byte b) {
+    public /* synthetic */ w1a(a2a a2aVar, byte b) {
         this.a = b;
-        this.b = z1aVar;
+        this.b = a2aVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
-    
-        if (r8.r0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
-    
-        if (r8.r0 == false) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0023, code lost:
-    
-        if (r8.r0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0049, code lost:
-    
-        r2 = -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x004a, code lost:
-    
-        r8.scrollBy(r0 * r2, 0);
-        ul.e3(r8.t0);
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int tabSize;
-        int max;
+    @Override // glc
+    public final void a(Object obj) {
         byte b = this.a;
-        z1a z1aVar = this.b;
-        int i = 1;
+        a2a a2aVar = this.b;
         switch (b) {
             case 0:
-                gwb gwbVar = z1aVar.e;
-                z1aVar.c0 = false;
-                z1aVar.W = z1aVar.getScrollX() + z1aVar.a0;
-                tabSize = z1aVar.getTabSize();
-                int ceil = ((int) Math.ceil(r3 / tabSize)) - 1;
-                z1aVar.V = ceil;
-                z1aVar.U = ceil;
-                if (z1aVar.e(ceil) && ceil >= 0 && ceil < gwbVar.getChildCount()) {
-                    try {
-                        z1aVar.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    z1aVar.e0 = 0.0f;
-                    z1aVar.w = 0.0f;
-                    View childAt = gwbVar.getChildAt(ceil);
-                    z1aVar.s = childAt;
-                    z1aVar.d0 = childAt.getX() - z1aVar.getScrollX();
-                    z1aVar.s.invalidate();
-                    gwbVar.invalidate();
-                    z1aVar.j();
-                    z1aVar.invalidate();
+                z1a z1aVar = (z1a) obj;
+                a2aVar.I = null;
+                a2aVar.F = z1aVar;
+                a2aVar.E = z1aVar != null;
+                a2aVar.a();
+                a2aVar.invalidate();
+                pib pibVar = a2aVar.b;
+                if (pibVar != null) {
+                    pibVar.run();
                     break;
                 }
                 break;
             default:
-                long currentTimeMillis = System.currentTimeMillis() - z1aVar.s0;
-                if (currentTimeMillis >= 3000) {
-                    if (currentTimeMillis >= 5000) {
-                        max = Math.max(1, ul.M(4.0f));
-                        break;
-                    } else {
-                        max = Math.max(1, ul.M(2.0f));
-                        break;
-                    }
-                } else {
-                    max = Math.max(1, ul.M(1.0f));
+                e eVar = (e) obj;
+                z1a z1aVar2 = a2aVar.F;
+                if (z1aVar2 != null || eVar == null) {
+                    z1aVar2.c(eVar);
                     break;
                 }
         }

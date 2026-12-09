@@ -1,21 +1,23 @@
 // default package
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class z1f {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        s5e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(jze.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(to9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
-        }
+    public static AbstractList b(List list, pv4 pv4Var) {
+        return list instanceof RandomAccess ? new zd6(list, pv4Var) : new ae6(list, pv4Var);
     }
 }

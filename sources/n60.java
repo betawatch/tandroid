@@ -1,17 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class n60 implements nx7 {
-    public static final n60 a = new n60();
-    public static final yd4 b = yd4.c("clearBlob");
-    public static final yd4 c = yd4.c("encryptedBlob");
+import android.accounts.AbstractAccountAuthenticator;
+import android.accounts.Account;
+import android.accounts.AccountAuthenticatorResponse;
+import android.os.Bundle;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        k94 k94Var = (k94) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((wa0) k94Var).a);
-        ox7Var.a(c, ((wa0) k94Var).b);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class n60 extends AbstractAccountAuthenticator {
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final String getAuthTokenLabel(String str) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
+        return null;
+    }
+
+    @Override // android.accounts.AbstractAccountAuthenticator
+    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
     }
 }

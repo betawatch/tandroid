@@ -1,71 +1,14 @@
 // default package
 
-import java.util.Map;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class cva {
+    public float a;
+    public float b;
+    public boolean c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class cva implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final /* synthetic */ bva c;
-
-    public cva(bva bvaVar, Comparable comparable, Object obj) {
-        this.c = bvaVar;
-        this.a = comparable;
-        this.b = obj;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((cva) obj).a);
-    }
-
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null ? key == null : comparable.equals(key)) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null ? value == null : obj2.equals(value)) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        Comparable comparable = this.a;
-        int hashCode = comparable == null ? 0 : comparable.hashCode();
-        Object obj = this.b;
-        return hashCode ^ (obj != null ? obj.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public cva(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 }

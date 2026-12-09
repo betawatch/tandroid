@@ -1,111 +1,55 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import java.util.NoSuchElementException;
-import java.util.concurrent.ExecutorService;
-import org.telegram.ui.LaunchActivity;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ka5 implements sw7, dq5, ly4, nn4, td, ov2 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class ka5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final boolean f;
 
-    public /* synthetic */ ka5(byte b) {
-        this.a = b;
-    }
-
-    public static /* bridge */ /* synthetic */ BlendMode e(Object obj) {
-        return (BlendMode) obj;
-    }
-
-    public static /* synthetic */ void h() {
-        throw new AssertionError();
-    }
-
-    public static /* synthetic */ void i(Object obj, String str) {
-        throw new IllegalStateException((str + obj).toString());
-    }
-
-    public static /* synthetic */ void j(String str, int i, Object obj, int i2) {
-        throw new IndexOutOfBoundsException(str + i + obj + i2);
-    }
-
-    public static /* synthetic */ void n() {
-        throw new NoSuchElementException();
-    }
-
-    public static /* synthetic */ void o(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    @Override // dq5
-    public final boolean a(int i, int i2, int i3, int i4, int i5) {
-        switch (this.a) {
-            case 2:
-                return false;
-            default:
-                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+    public ka5(JSONObject jSONObject) {
+        String string = jSONObject.getString("address");
+        this.a = string;
+        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
+            jh6.j("Expected a friendly destination address");
+            throw null;
         }
-    }
-
-    @Override // ov2
-    public final void accept(Object obj) {
-        ((ExecutorService) obj).shutdown();
-    }
-
-    @Override // sw7
-    public final String d(int i) {
-        switch (this.a) {
+        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
+        Object obj = jSONObject.get("amount");
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (str.matches("[0-9]+")) {
+                long parseLong = Long.parseLong(str);
+                this.e = parseLong;
+                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
+                    jh6.j("Extra currencies are not supported");
+                    throw null;
+                }
+                if (parseLong < 0) {
+                    jh6.j("Transfer amount must not be negative");
+                    throw null;
+                }
+                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
+                this.b = string2;
+                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
+                this.c = string3;
+                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
+                    this.d = WalletEngine2.textCommentFromBody(string2);
+                    return;
+                } else {
+                    jh6.j("Invalid transaction cell");
+                    throw null;
+                }
+            }
         }
-        return String.format("%02d", Integer.valueOf(i));
-    }
-
-    @Override // ly4
-    public final Object l(Object obj) {
-        switch (this.a) {
-            case 13:
-                int M = ul.M(150.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(ul.M(200.0f), M, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.drawColor(svb.x0(null, svb.d6, false));
-                Paint paint = new Paint(1);
-                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
-                return createBitmap;
-            case 14:
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-14509328);
-                int M2 = ul.M(150.0f);
-                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
-                float f = M2 / 2.0f;
-                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
-                return createBitmap2;
-            default:
-                String str = LaunchActivity.C1;
-                return new wn6();
-        }
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        switch (this.a) {
-            case 20:
-                wdVar.dismiss();
-                break;
-            default:
-                wdVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // nn4
-    public final boolean run() {
-        String str = LaunchActivity.C1;
-        return fma.r.length() > 0 && !fma.z;
+        jh6.j("Invalid transfer amount");
+        throw null;
     }
 }

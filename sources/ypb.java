@@ -1,30 +1,84 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ypb {
-    public static final ypb a;
-    public static final ypb b;
-    public static final ypb c;
-    public static final /* synthetic */ ypb[] d;
+public final /* synthetic */ class ypb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    static {
-        ypb ypbVar = new ypb("LEFT", 0);
-        a = ypbVar;
-        ypb ypbVar2 = new ypb("CENTER", 1);
-        b = ypbVar2;
-        ypb ypbVar3 = new ypb("RIGHT", 2);
-        c = ypbVar3;
-        d = new ypb[]{ypbVar, ypbVar2, ypbVar3};
+    public /* synthetic */ ypb(byte b) {
+        this.a = b;
     }
 
-    public static ypb valueOf(String str) {
-        return (ypb) Enum.valueOf(ypb.class, str);
-    }
-
-    public static ypb[] values() {
-        return (ypb[]) d.clone();
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+        }
     }
 }

@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class hj0 {
-    public final sv8 a;
-    public final String b;
+import java.util.List;
 
-    public /* synthetic */ hj0(e27 e27Var) {
-        this.a = (sv8) e27Var.b;
-        this.b = (String) e27Var.c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hj0 implements kj0, r69 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lj0 b;
+
+    public /* synthetic */ hj0(lj0 lj0Var, byte b) {
+        this.a = b;
+        this.b = lj0Var;
+    }
+
+    @Override // r69
+    public final void a(pj0 pj0Var, List list) {
+        this.b.m(pj0Var, list, null);
+    }
+
+    @Override // kj0
+    public final void b(pj0 pj0Var, List list) {
+        byte b = this.a;
+        this.b.n(pj0Var, list);
     }
 }

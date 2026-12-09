@@ -1,39 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x43 b;
+    public final /* synthetic */ w43 b;
+    public final /* synthetic */ az4 c;
 
-    public /* synthetic */ v43(x43 x43Var, byte b) {
+    public /* synthetic */ v43(w43 w43Var, az4 az4Var, byte b) {
         this.a = b;
-        this.b = x43Var;
+        this.b = w43Var;
+        this.c = az4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        x43 x43Var = this.b;
+        az4 az4Var = this.c;
+        w43 w43Var = this.b;
         switch (b) {
             case 0:
-                j43 j43Var = x43Var.f;
-                if (j43Var != null) {
-                    j43Var.F(new w23("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    dw5.e("callback");
-                    throw null;
-                }
+                w43Var.e().F(az4Var);
+                break;
+            case 1:
+                w43Var.e().F(az4Var);
+                break;
             default:
-                j43 j43Var2 = x43Var.f;
-                if (j43Var2 != null) {
-                    j43Var2.F(new u33(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    dw5.e("callback");
-                    throw null;
-                }
+                w43Var.e().F(az4Var);
+                break;
         }
     }
 }

@@ -1,43 +1,10 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nl1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
-
-    public nl1(char c, char c2) {
-        this.a = c2;
-        boolean z = dw5.b(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                ka5.n();
-                return null;
-            }
-            this.b = false;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+public abstract class nl1 extends rl1 {
+    @Override // rl1
+    public rl1 c() {
+        return new ql1(this);
     }
 }

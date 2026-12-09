@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class p3f implements nx7 {
-    public static final p3f a = new p3f();
+public final class p3f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
-    }
-
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ p3f(d3f d3fVar) {
+        this.a = d3fVar.a;
+        this.b = d3fVar.b;
+        this.c = d3fVar.c;
+        this.d = d3fVar.d;
+        this.e = d3fVar.e;
+        this.f = d3fVar.f;
     }
 }

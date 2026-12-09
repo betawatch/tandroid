@@ -1,48 +1,44 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class hb0 {
-    public final long a;
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public hb0(long j) {
-        this.a = j;
-    }
-
-    public static hb0 a(BufferedReader bufferedReader) {
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    return jsonReader.peek() == JsonToken.STRING ? new hb0(Long.parseLong(jsonReader.nextString())) : new hb0(jsonReader.nextLong());
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+    public hb0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        return (obj instanceof hb0) && this.a == ((hb0) obj).a;
+        if (obj instanceof hb0) {
+            hb0 hb0Var = (hb0) obj;
+            if (this.a.equals(hb0Var.a) && this.b == hb0Var.b && this.c == hb0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return ez6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return j07.p(sb, this.c, "}");
     }
 }

@@ -1,59 +1,36 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class yx9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ hy9 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yx9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ cy9 a;
 
-    public yx9(hy9 hy9Var) {
-        this.a = hy9Var;
+    public /* synthetic */ yx9(cy9 cy9Var) {
+        this.a = cy9Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        hy9 hy9Var = this.a;
-        hy9Var.r0 = surface;
-        hy9Var.v();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        hy9 hy9Var = this.a;
-        Surface surface = hy9Var.r0;
-        hy9Var.r0 = null;
-        se6 se6Var = new se6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (!hy9Var.s0 || sharedInstance == null) {
-            hy9Var.s0 = false;
-            se6Var.run();
-        } else {
-            hy9Var.s0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, se6Var);
-        }
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        hy9 hy9Var = this.a;
-        if (hy9Var.u0) {
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        cy9 cy9Var = this.a;
+        if (cy9Var.P == null) {
             return;
         }
-        hy9Var.u0 = true;
-        ul.r(hy9Var.M0);
-        hy9Var.w.setVisibility(8);
-        hy9Var.x.setVisibility(8);
-        hy9Var.p();
-        hy9Var.j();
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = cy9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = bh4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(cy9Var.e).sendRequest(getgroupparticipants, new pe7((Object) cy9Var, (Object) iArr, j, (byte) 15));
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

@@ -1,28 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class nr0 {
-    public static void a(e eVar, int i, TLRPC.User user) {
-        if (eVar == null || user == null) {
-            return;
+public final class nr0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
+
+    public final void a() {
+        this.a.add(new or0[]{new qr0(4, 2131753051, 0)});
+    }
+
+    public final void b(qd qdVar) {
+        if (qdVar != null) {
+            or0[][] or0VarArr = (or0[][]) qdVar.c;
+            int length = or0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = or0VarArr[i].length;
+                or0[] or0VarArr2 = new or0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    or0VarArr2[i2] = or0VarArr[i][i2];
+                }
+                ArrayList arrayList = this.a;
+                arrayList.add(or0VarArr2);
+                if ((qdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
+                }
+            }
         }
-        String r = ijc.r(user);
-        if (!user.bot || !user.bot_can_edit) {
-            h41.b0(eVar).t(ul.U2(fg6.a0(null, null, 2131753038, r)), null).j();
-            return;
-        }
-        String M0 = fg6.M0(2131753037, null);
-        String M02 = fg6.M0(2131748921, null);
-        mr0 mr0Var = new mr0(i, user, (byte) 0);
-        z05 z05Var = z05.o2;
-        v05 v05Var = new v05();
-        v05Var.a = M0;
-        v05Var.b = M02;
-        v05Var.c = mr0Var;
-        z05.Z0(eVar, false, null, v05Var);
+    }
+
+    public final qd c() {
+        ArrayList arrayList = this.a;
+        return new qd((or0[][]) arrayList.toArray(new or0[arrayList.size()][]), this.b, (byte) 2);
     }
 }

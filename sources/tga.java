@@ -1,76 +1,112 @@
 // default package
 
-import java.util.Map;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import j$.util.Objects;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class tga {
-    public static final sga Companion = new sga();
-    public static final t66[] d = {null, null, q0f.a(new nn8())};
-    public final xga a;
-    public final izb b;
-    public final Map c;
+public final class tga implements ServiceConnection {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    public /* synthetic */ tga(int i, xga xgaVar, izb izbVar, Map map) {
-        if (1 != (i & 1)) {
-            p4f.a(i, 1, rga.a.d());
-            throw null;
-        }
-        this.a = xgaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = izbVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
+    public /* synthetic */ tga(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        jj2 jj2Var;
+        oo5 oo5Var = null;
+        ynd yndVar = null;
+        switch (this.a) {
+            case 0:
+                int i = no5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof oo5)) {
+                        mo5 mo5Var = new mo5();
+                        mo5Var.a = iBinder;
+                        oo5Var = mo5Var;
+                    } else {
+                        oo5Var = (oo5) queryLocalInterface;
+                    }
+                }
+                jj2 jj2Var2 = new jj2((Object) oo5Var, (Object) componentName, (byte) 18);
+                if (((t11) ((WeakReference) this.b).get()) != null) {
+                    v11.b = jj2Var2;
+                    if (xi7.s1(njc.t0).U2() && (jj2Var = v11.b) != null) {
+                        try {
+                            ((mo5) ((oo5) jj2Var.b)).b();
+                            break;
+                        } catch (RemoteException unused) {
+                            return;
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                            return;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                ddd dddVar = (ddd) this.b;
+                dddVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
+                dddVar.a().post(new bdd(this, iBinder));
+                break;
+            default:
+                tud.g("BillingClientTesting", "Billing Override Service connected.");
+                iwd iwdVar = (iwd) this.b;
+                int i2 = knd.b;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
+                    yndVar = queryLocalInterface2 instanceof ynd ? (ynd) queryLocalInterface2 : new cnd(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
+                }
+                iwdVar.E = yndVar;
+                iwdVar.D = (byte) 2;
+                int i3 = vwd.a;
+                awe c = vwd.c(26, yxe.b);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                vec vecVar = iwdVar.h;
+                vecVar.getClass();
+                try {
+                    vecVar.I(c, (hze) vecVar.b);
+                    break;
+                } catch (Throwable th) {
+                    tud.i("BillingLogger", "Unable to log.", th);
+                }
         }
     }
 
-    public static tga a(tga tgaVar, xga xgaVar, izb izbVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            xgaVar = tgaVar.a;
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                if (((t11) ((WeakReference) this.b).get()) != null) {
+                    v11.b = null;
+                    break;
+                }
+                break;
+            case 1:
+                ddd dddVar = (ddd) this.b;
+                dddVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
+                dddVar.a().post(new cdd(this, b));
+                break;
+            default:
+                tud.h("BillingClientTesting", "Billing Override Service disconnected.");
+                iwd iwdVar = (iwd) this.b;
+                iwdVar.E = null;
+                iwdVar.D = (byte) 0;
+                break;
         }
-        if ((i & 2) != 0) {
-            izbVar = tgaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = tgaVar.c;
-        }
-        tgaVar.getClass();
-        xgaVar.getClass();
-        return new tga(xgaVar, izbVar, map);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tga)) {
-            return false;
-        }
-        tga tgaVar = (tga) obj;
-        return dw5.a(this.a, tgaVar.a) && dw5.a(this.b, tgaVar.b) && dw5.a(this.c, tgaVar.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        izb izbVar = this.b;
-        int hashCode2 = (hashCode + (izbVar == null ? 0 : izbVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public tga(xga xgaVar, izb izbVar, Map map) {
-        xgaVar.getClass();
-        this.a = xgaVar;
-        this.b = izbVar;
-        this.c = map;
+    public /* synthetic */ tga() {
+        this.a = (byte) 0;
     }
 }

@@ -1,18 +1,22 @@
 // default package
 
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class ja7 {
-    public final byte a;
-    public final hsb b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ja7(int i, String str) {
-        this.a = i;
-        this.b = new hsb(str, 14.0f, ul.o());
-    }
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public vd2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

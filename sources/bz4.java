@@ -1,28 +1,9 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bz4 implements b8b {
-    public final TaskCompletionSource a;
-
-    public bz4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override // b8b
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // b8b
-    public final boolean b(lb0 lb0Var) {
-        int i = lb0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
-        }
-        this.a.trySetResult(lb0Var.a);
-        return true;
+public final class bz4 extends az4 {
+    public bz4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_INTERRUPTED");
     }
 }

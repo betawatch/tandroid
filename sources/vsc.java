@@ -1,39 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vsc extends p06 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ Activity o1;
-    public final /* synthetic */ e p1;
-    public final /* synthetic */ k5 q1;
+public final class vsc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ etc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vsc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = activity;
-        this.p1 = eVar;
-        this.q1 = k5Var;
+    public vsc(etc etcVar) {
+        this.a = etcVar;
     }
 
-    @Override // p06
-    public final void y0() {
-        xsc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        bm.f3(new inc(this, (byte) 10));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

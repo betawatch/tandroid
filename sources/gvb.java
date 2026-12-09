@@ -1,8 +1,58 @@
 // default package
 
-import android.graphics.drawable.StateListDrawable;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gvb extends StateListDrawable {
+public final class gvb extends MetricAffectingSpan {
+    public final int a;
+    public final fvb b;
+
+    public gvb(fvb fvbVar, int i) {
+        this.b = fvbVar;
+        if (i > 0) {
+            this.a = i;
+        }
+    }
+
+    public final void a(TextPaint textPaint) {
+        fvb fvbVar = this.b;
+        if (o2e.a(fvbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (o2e.a(fvbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (o2e.a(fvbVar.a, TLObject.FLAG_14)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
+        }
+    }
+
+    public final boolean b() {
+        return (this.b.a & 256) > 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
 }

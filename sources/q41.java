@@ -1,68 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class q41 implements p9c {
-    public final int a;
-    public final or4 b;
-    public final wq3 c = new wq3();
-    public or4 d;
-    public p9c e;
-    public long f;
+public final class q41 implements Parcelable {
+    public static final Parcelable.Creator<q41> CREATOR = new p41(0);
+    public final Bundle a;
 
-    public q41(int i, int i2, or4 or4Var) {
-        this.a = i2;
-        this.b = or4Var;
-    }
-
-    @Override // p9c
-    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    public q41(Object obj) {
+        ArrayMap arrayMap = e51.a;
+        String i = e51.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
         }
-        p9c p9cVar = this.e;
-        String str = dkc.a;
-        p9cVar.a(j, i, i2, i3, o9cVar);
+        this.a = e51.o(obj, i, new c51(null, "", new ArrayDeque()));
     }
 
-    @Override // p9c
-    public final void b(r48 r48Var, int i, int i2) {
-        p9c p9cVar = this.e;
-        String str = dkc.a;
-        p9cVar.e(i, r48Var);
-    }
-
-    @Override // p9c
-    public final int c(d93 d93Var, int i, boolean z) {
-        p9c p9cVar = this.e;
-        String str = dkc.a;
-        return p9cVar.f(d93Var, i, z);
-    }
-
-    @Override // p9c
-    public final /* synthetic */ void e(int i, r48 r48Var) {
-        pvb.b(this, r48Var, i);
-    }
-
-    @Override // p9c
-    public final int f(d93 d93Var, int i, boolean z) {
-        return c(d93Var, i, z);
-    }
-
-    @Override // p9c
-    public final void g(or4 or4Var) {
-        or4 or4Var2 = this.b;
-        if (or4Var2 != null) {
-            or4Var = or4Var.d(or4Var2);
+    public final Object a() {
+        ArrayMap arrayMap = e51.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) e51.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
+            }
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
         }
-        this.d = or4Var;
-        p9c p9cVar = this.e;
-        String str = dkc.a;
-        p9cVar.g(or4Var);
+        return e51.f(bundle, new c51(null, "", new ArrayDeque()));
     }
 
-    @Override // p9c
-    public final void d(long j) {
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public q41(Bundle bundle) {
+        this.a = bundle;
     }
 }

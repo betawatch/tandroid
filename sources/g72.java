@@ -1,119 +1,48 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class g72 extends qj8 {
-    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+public final class g72 extends t7 {
+    public final /* synthetic */ byte C0;
+    public final /* synthetic */ zu7 D0;
 
-    public g72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ g72(FrameLayout frameLayout, Context context, s6 s6Var, iwb iwbVar, byte b) {
+        super(context, s6Var, 0, 0, false, iwbVar);
+        this.C0 = b;
+        this.D0 = (zu7) frameLayout;
     }
 
-    @Override // qj8, wj8
-    public final int D(int i, lmc lmcVar) {
-        boolean z;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        x62 x62Var = chatAttachAlertPhotoLayout.K;
-        x62 x62Var2 = chatAttachAlertPhotoLayout.Q;
-        b32 b32Var = chatAttachAlertPhotoLayout.d;
-        if (b32Var.W2 < 0 || ChatAttachAlertPhotoLayout.L1.size() < b32Var.W2 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.J1;
-            ct6 t0 = chatAttachAlertPhotoLayout.t0(i);
-            if (t0 != null && !chatAttachAlertPhotoLayout.m0(t0)) {
-                if (ChatAttachAlertPhotoLayout.L1.size() + 1 <= chatAttachAlertPhotoLayout.y0()) {
-                    int e0 = chatAttachAlertPhotoLayout.e0(t0, -1);
-                    if (e0 == -1) {
-                        e0 = ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
-                        z = true;
-                    } else {
-                        t0.s = null;
-                        z = false;
-                    }
-                    t0.s = lmcVar;
-                    int childCount = x62Var2.getChildCount();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= childCount) {
-                            break;
-                        }
-                        View childAt = x62Var2.getChildAt(i2);
-                        if (!(childAt instanceof se8) || ((Integer) childAt.getTag()).intValue() != i) {
-                            i2++;
-                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
-                            ((se8) childAt).c(e0, z, false);
-                        } else {
-                            ((se8) childAt).c(-1, z, false);
-                        }
-                    }
-                    int childCount2 = x62Var.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = x62Var.getChildAt(i3);
-                        if (!(childAt2 instanceof se8) || ((Integer) childAt2.getTag()).intValue() != i) {
-                            i3++;
-                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
-                            ((se8) childAt2).c(e0, z, false);
-                        } else {
-                            ((se8) childAt2).c(-1, z, false);
-                        }
-                    }
-                    b32Var.m1(z ? 1 : 2);
-                    return e0;
-                }
-            }
+    @Override // t7, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        zu7 zu7Var = this.D0;
+        switch (b) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) zu7Var).O.getText());
+                break;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((mx4) zu7Var).E.getText());
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((dzb) zu7Var).h.getText());
+                break;
         }
-        return -1;
     }
 
-    @Override // qj8, wj8
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.L1.size();
-    }
-
-    @Override // qj8, wj8
-    public final boolean O() {
-        b32 b32Var = this.a.d;
-        return b32Var != null && b32Var.o1;
-    }
-
-    @Override // qj8, wj8
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ct6 t0 = this.a.t0(i);
-        if (t0 == null) {
-            return -1;
-        }
-        return ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(t0.C));
-    }
-
-    @Override // qj8, wj8
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.M1;
-    }
-
-    @Override // qj8, wj8
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        this.a.O0();
-    }
-
-    @Override // qj8, wj8
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.L1;
-    }
-
-    @Override // qj8, wj8
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        ct6 t0 = this.a.t0(i);
-        return t0 != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(t0.C));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g72(dzb dzbVar, Context context, s6 s6Var) {
+        super(context, s6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = dzbVar;
     }
 }

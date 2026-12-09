@@ -1,24 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public enum tn3 {
-    d(2131745428, 2131745427, "All"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF30(2131745419, 2131745418, "Private"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(2131745421, 2131745420, "Groups"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2131745426, 2131745425, "Channels");
+public final class tn3 extends yh3 {
+    public final /* synthetic */ byte a5;
 
-    public final byte a;
-    public final int b;
-    public final int c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tn3(bm3 bm3Var, Context context, boolean z, int i, iwb iwbVar) {
+        super(bm3Var, context, z, i, iwbVar);
+        this.a5 = (byte) 2;
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    tn3(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // yh3
+    public final boolean W() {
+        byte b = this.a5;
+        return false;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tn3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.a5 = b;
     }
 }

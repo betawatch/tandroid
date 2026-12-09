@@ -1,53 +1,8 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class uc4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ uc4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                bd4 bd4Var = (bd4) obj2;
-                bd4Var.H = i;
-                bd4Var.I = 0.0f;
-                ((dy3) obj).run();
-                for (int i2 = 0; i2 < bd4Var.getChildCount(); i2++) {
-                    bd4Var.getChildAt(i2).setAlpha(0.0f);
-                    bd4Var.getChildAt(i2).setTranslationY(ul.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                bd4Var.K = ofFloat;
-                ofFloat.addUpdateListener(new dc4((Object) this, (byte) 2));
-                ofFloat.addListener(new ji2(this, (byte) 24));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(n63.h);
-                ofFloat.start();
-                break;
-            default:
-                cq cqVar = (cq) obj2;
-                ((ce9) cqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                cqVar.c = null;
-                break;
-        }
-    }
+public final class uc4 {
+    public tc4 a;
+    public int b;
 }

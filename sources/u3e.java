@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class u3e implements nx7 {
-    public static final u3e a = new u3e();
-
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
-    }
-
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class u3e {
+    public static h3e a(Object obj, Object obj2) {
+        h3e h3eVar = (h3e) obj;
+        h3e h3eVar2 = (h3e) obj2;
+        if (!h3eVar2.isEmpty()) {
+            if (!h3eVar.a) {
+                if (h3eVar.isEmpty()) {
+                    h3eVar = new h3e();
+                } else {
+                    h3e h3eVar3 = new h3e(h3eVar);
+                    h3eVar3.a = true;
+                    h3eVar = h3eVar3;
+                }
+            }
+            h3eVar.b();
+            if (!h3eVar2.isEmpty()) {
+                h3eVar.putAll(h3eVar2);
+            }
         }
-        throw null;
+        return h3eVar;
     }
 }

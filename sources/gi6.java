@@ -1,31 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class gi6 extends c4 implements kl9 {
-    public static final Parcelable.Creator<gi6> CREATOR = new yhd((byte) 3);
-    public final Status a;
-    public final hi6 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class gi6 extends ri6 {
+    public boolean e0;
+    public final /* synthetic */ qi6 f0;
 
-    public gi6(Status status, hi6 hi6Var) {
-        this.a = status;
-        this.b = hi6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gi6(qi6 qi6Var, Context context, int i, long j, iwb iwbVar, boolean z, boolean z2) {
+        super(context, i, j, false, iwbVar, false, z, z2);
+        this.f0 = qi6Var;
+        this.e0 = true;
     }
 
-    @Override // kl9
-    public final Status a() {
-        return this.a;
+    @Override // ri6
+    public final void J() {
+        this.f0.B0(null);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.k(parcel, 2, this.b, i);
-        u6f.s(parcel, r);
+    @Override // ri6
+    public final void N(ArrayList arrayList) {
+        int i;
+        qi6 qi6Var = this.f0;
+        pa7 pa7Var = qi6Var.J0;
+        if (pa7Var != null && pa7Var.D3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    li6 li6Var = (li6) arrayList.get(i2);
+                    if (li6Var != null && !bkc.D(li6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                qi6Var.q0 = ((li6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            qi6Var.W.setVisibility(i != 1 ? 8 : 0);
+        }
+        super.N(arrayList);
     }
 }

@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class y24 extends qp {
-    public final /* synthetic */ w44 c;
+import android.content.Context;
 
-    public y24(w44 w44Var) {
-        this.c = w44Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class y24 extends sa6 {
+    public final /* synthetic */ int r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y24(Context context, int i) {
+        super(context);
+        this.r = i;
     }
 
-    @Override // qp
-    public final int i(int i) {
-        w44 w44Var = this.c;
-        g34 g34Var = w44Var.S;
-        x24 x24Var = w44Var.R;
-        ie9 adapter = w44Var.Q.getAdapter();
-        w34 w34Var = w44Var.T;
-        if (adapter == w34Var) {
-            int d = w34Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return x24Var.J;
-            }
-        } else if ((w44Var.e0 && i == 0) || i == g34Var.d || i == g34Var.c || i == g34Var.f || g34Var.r.indexOfKey(i) >= 0 || g34Var.w.indexOfKey(i) >= 0) {
-            return x24Var.J;
-        }
-        return 1;
+    @Override // sa6
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override // sa6
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override // sa6
+    public final int p() {
+        return -1;
     }
 }

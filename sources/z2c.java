@@ -1,59 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum z2c extends m4c {
+public enum z2c extends g5c {
     public z2c() {
-        super("AfterAttributeName", 35);
+        super("ScriptDataEndTagOpen", 17);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        y2c y2cVar = m4c.Y;
-        if (d == 0) {
-            w1cVar.m(this);
-            w1cVar.i.u((char) 65533);
-            w1cVar.c = y2cVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    w1cVar.c = m4c.f0;
-                    return;
-                }
-                h2c h2cVar = m4c.a;
-                if (d == 65535) {
-                    w1cVar.l(this);
-                    w1cVar.c = h2cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case yt7.w0 /* 60 */:
-                        break;
-                    case yt7.x0 /* 61 */:
-                        w1cVar.c = m4c.a0;
-                        break;
-                    case yt7.y0 /* 62 */:
-                        w1cVar.k();
-                        w1cVar.c = h2cVar;
-                        break;
-                    default:
-                        w1cVar.i.A();
-                        pl1Var.q();
-                        w1cVar.c = y2cVar;
-                        break;
-                }
-                return;
-            }
-            w1cVar.m(this);
-            w1cVar.i.A();
-            w1cVar.i.u(d);
-            w1cVar.c = y2cVar;
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            q2cVar.d(false);
+            q2cVar.c = g5c.I;
+        } else {
+            q2cVar.h("</");
+            q2cVar.c = g5c.f;
         }
     }
 }

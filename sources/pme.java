@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class pme {
-    public static final void a(oz2 oz2Var, Throwable th) {
-        Throwable runtimeException;
-        Iterator it = sz2.a.iterator();
-        while (it.hasNext()) {
-            try {
-                ((sk) it.next()).c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    bte.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class pme implements sy7 {
+    public static final pme a = new pme();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            bte.a(th, new eh3(oz2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw null;
     }
 }

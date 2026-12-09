@@ -1,11 +1,9 @@
 // default package
 
-import android.animation.ObjectAnimator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class nr2 {
-    public static void a(ObjectAnimator objectAnimator, boolean z) {
-        objectAnimator.setAutoCancel(z);
+public final class nr2 extends pr2 {
+    public static pr2 f(int i) {
+        return i < 0 ? pr2.b : i > 0 ? pr2.c : pr2.a;
     }
 }

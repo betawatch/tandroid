@@ -1,82 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jy0 extends AnimatorListenerAdapter {
+public final /* synthetic */ class jy0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qy0 b;
+    public final /* synthetic */ vy0 b;
 
-    public /* synthetic */ jy0(qy0 qy0Var, byte b) {
+    public /* synthetic */ jy0(vy0 vy0Var, byte b) {
         this.a = b;
-        this.b = qy0Var;
+        this.b = vy0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        qy0 qy0Var = this.b;
+        vy0 vy0Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = qy0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    qy0Var.y0 = null;
-                    qy0Var.z0 = (byte) 0;
+                vy0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                my0 my0Var = vy0Var.c;
+                if (my0Var != null) {
+                    my0Var.invalidate();
                     break;
                 }
                 break;
-            default:
-                AnimatorSet animatorSet2 = qy0Var.y0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    qy0Var.y0 = null;
-                    qy0Var.z0 = (byte) 0;
+            case 1:
+                vy0Var.b0();
+                break;
+            case 2:
+                vy0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                my0 my0Var2 = vy0Var.c;
+                if (my0Var2 != null) {
+                    my0Var2.invalidate();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qy0 qy0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = qy0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    qy0Var.y0 = null;
-                    qy0Var.z0 = (byte) 0;
-                    qy0Var.i0();
-                    ly0 ly0Var = qy0Var.x0;
-                    if (ly0Var != null) {
-                        ly0Var.a();
-                    }
-                    if (qy0Var.J) {
-                        qy0Var.c.setLayerType(0, null);
-                    }
-                    if (qy0Var.V) {
-                        WindowManager.LayoutParams attributes = qy0Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        qy0Var.getWindow().setAttributes(attributes);
-                    }
-                }
-                if (qy0Var.J0) {
-                    yt7.e().k(yt7.m1, 512);
-                }
-                qy0Var.K0.e();
+            case 3:
+                vy0Var.b0();
+                break;
+            case 4:
+                vy0Var.b0();
+                break;
+            case 5:
+                vy0Var.b0();
                 break;
             default:
-                AnimatorSet animatorSet2 = qy0Var.y0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    qy0Var.y0 = null;
-                    qy0Var.z0 = (byte) 0;
-                    ul.e3(new ys0(this, (byte) 7));
-                }
-                yt7.e().k(yt7.m1, 512);
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                vy0Var.s0(vy0Var.X.intValue(), intValue, intValue);
                 break;
         }
     }

@@ -1,174 +1,61 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class iw5 extends AbstractList implements RandomAccess, Serializable {
-    public final int[] a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class iw5 extends mw5 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ r c;
 
-    public iw5(int i, int i2, int[] iArr) {
-        this.a = iArr;
-        this.b = i;
-        this.c = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iw5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        iw9 iw9Var = rVar.x;
+        hw5 hw5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.b;
-        while (true) {
-            if (i >= this.c) {
-                i = -1;
-                break;
-            }
-            if (this.a[i] == intValue) {
-                break;
-            }
-            i++;
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
         }
-        return i != -1;
+        canvas.save();
+        canvas.translate(hw5Var.getLeft() + frameLayout.getLeft() + iw9Var.getLeft(), hw5Var.getTop() + frameLayout.getTop() + iw9Var.getTop());
+        if (this.a.N0 != hw5Var.getWidth()) {
+            float width = hw5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.h(canvas, null);
+        this.a.setAlpha(alpha);
+        canvas.restore();
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // mw5
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
         }
-        if (!(obj instanceof iw5)) {
-            return super.equals(obj);
-        }
-        iw5 iw5Var = (iw5) obj;
-        int size = size();
-        if (iw5Var.size() != size) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (this.a[this.b + i] != iw5Var.a[iw5Var.b + i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        u4f.j(i, size());
-        return Integer.valueOf(this.a[this.b + i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = this.b; i2 < this.c; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i = this.b;
-            int i2 = i;
-            while (true) {
-                if (i2 >= this.c) {
-                    i2 = -1;
-                    break;
-                }
-                if (this.a[i2] == intValue) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return false;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int i;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i2 = this.c;
-            while (true) {
-                i2--;
-                i = this.b;
-                if (i2 < i) {
-                    i2 = -1;
-                    break;
-                }
-                if (this.a[i2] == intValue) {
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        Integer num = (Integer) obj;
-        u4f.j(i, size());
-        int i2 = this.b + i;
-        int[] iArr = this.a;
-        int i3 = iArr[i2];
-        num.getClass();
-        iArr[i2] = num.intValue();
-        return Integer.valueOf(i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c - this.b;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final List subList(int i, int i2) {
-        u4f.n(i, i2, size());
-        if (i == i2) {
-            return Collections.EMPTY_LIST;
-        }
-        int i3 = this.b;
-        return new iw5(i + i3, i3 + i2, this.a);
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(size() * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        int i = this.b;
-        sb.append(iArr[i]);
-        while (true) {
-            i++;
-            if (i >= this.c) {
-                sb.append(']');
-                return sb.toString();
-            }
-            sb.append(", ");
-            sb.append(iArr[i]);
-        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

@@ -1,87 +1,136 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ht5 extends kt5 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ it5 e;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.TextView;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+import org.telegram.ui.g0;
 
-    public /* synthetic */ ht5(it5 it5Var, byte b) {
-        this.d = b;
-        this.e = it5Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ht5 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ht5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        it5 it5Var = this.e;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        e eVar;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                if (obj instanceof jx7) {
-                    jx7 jx7Var = (jx7) obj;
-                    if (jx7Var.a() > 0) {
-                        if (((og9) it5Var).e.b(jx7Var.a) == jx7Var.a()) {
-                            return true;
+                mt5 mt5Var = (mt5) obj3;
+                Runnable runnable = (Runnable) obj;
+                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
+                if (intValue == 0) {
+                    mt5Var.l();
+                    break;
+                } else if (intValue == 1) {
+                    mt5Var.m();
+                    break;
+                } else if (intValue == 2) {
+                    mt5Var.q();
+                    break;
+                } else if (intValue == 3) {
+                    runnable.run();
+                    break;
+                } else if (intValue == 4 && (eVar = mt5Var.a) != null && eVar.getParentActivity() != null) {
+                    try {
+                        if (mt5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
+                            Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
+                            File t0 = bm.t0(false);
+                            if (t0 != null) {
+                                if (Build.VERSION.SDK_INT >= 24) {
+                                    Activity parentActivity = mt5Var.a.getParentActivity();
+                                    a.d();
+                                    intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
+                                    intent.addFlags(2);
+                                    intent.addFlags(1);
+                                } else {
+                                    intent.putExtra("output", Uri.fromFile(t0));
+                                }
+                                intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
+                                intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
+                                intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+                                intent.putExtra("android.intent.extra.durationLimit", 10);
+                                mt5Var.f = t0.getAbsolutePath();
+                            }
+                            mt5Var.a.startActivityForResult(intent, 15);
+                            break;
+                        } else {
+                            mt5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
+                            break;
                         }
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                        return;
                     }
                 }
-                return false;
+                break;
             default:
-                return ((og9) it5Var).contains(obj);
-        }
-    }
-
-    @Override // kt5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override // ss5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // ss5
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final rhc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // kt5
-    public final ys5 r() {
-        return new wt5(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        it5 it5Var = this.e;
-        switch (b) {
-            case 0:
-                og9 og9Var = (og9) it5Var;
-                ht5 ht5Var = og9Var.h;
-                if (ht5Var == null) {
-                    ht5Var = new ht5(og9Var, (byte) 1);
-                    og9Var.h = ht5Var;
+                f0 f0Var = (f0) obj3;
+                lwb lwbVar = (lwb) obj2;
+                g0 g0Var = (g0) obj;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if (i != 0) {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i == 3 && themeActivity.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                                    String M0 = kh6.M0(2131751442, "DeleteThemeTitle");
+                                    de deVar = alertDialog$Builder.a;
+                                    deVar.S = M0;
+                                    deVar.U = kh6.M0(2131751443, "DeleteThemeAlert");
+                                    alertDialog$Builder.j(kh6.M0(2131751556, "Delete"), new ic8((Object) f0Var, (Object) g0Var, (Object) lwbVar, (byte) 17));
+                                    alertDialog$Builder.g(kh6.M0(2131752563, "Cancel"), null);
+                                    themeActivity.showDialog(deVar);
+                                    TextView textView = (TextView) deVar.d(-1);
+                                    if (textView != null) {
+                                        lxb.X(textView, nwb.q7, null);
+                                        break;
+                                    }
+                                }
+                            } else {
+                                themeActivity.presentFragment(new mzb(lwbVar.b, lwbVar, false));
+                                break;
+                            }
+                        } else if (lwbVar.r != null) {
+                            String str = "https://" + themeActivity.getMessagesController().P2 + "/addtheme/" + lwbVar.r.slug;
+                            themeActivity.showDialog(new nma(themeActivity.getParentActivity(), null, str, false, str, false, null));
+                            break;
+                        } else {
+                            themeActivity.getMessagesController().K4(lwbVar.b, lwbVar);
+                            dv7.e().k(dv7.x4, lwbVar.b, lwbVar);
+                            break;
+                        }
+                    } else {
+                        dk.T(themeActivity, i == 1 ? 2 : 1, lwbVar.b, lwbVar);
+                        break;
+                    }
                 }
-                return ht5Var.size();
-            default:
-                return ((og9) it5Var).e.c;
+                break;
         }
     }
 }

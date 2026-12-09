@@ -1,78 +1,20 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class c96 {
+    public s86 a;
+    public y86 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class c96 {
-    public final ul1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final nvb p;
-
-    public c96(ul1 ul1Var, boolean z, nvb nvbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = nvbVar;
-        this.a = ul1Var;
-        paint2.setStrokeWidth(ul.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!sg0.B1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
+    public final void a(b96 b96Var, r86 r86Var) {
+        s86 a = r86Var.a();
+        s86 s86Var = this.a;
+        s86Var.getClass();
+        if (a.compareTo(s86Var) < 0) {
+            s86Var = a;
         }
-        paint2.setColor(ul1Var.h);
-        paint.setStrokeWidth(ul.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(ul1Var.h);
-        paint3.setStrokeWidth(ul.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(ul1Var.h);
-        long[] jArr = ul1Var.a;
-        int length = jArr.length;
-        this.k = new float[z ? length << 3 : length << 2];
-        int length2 = jArr.length;
-        this.l = new float[z ? length2 << 3 : length2 << 2];
-    }
-
-    public void a() {
-        int i;
-        ul1 ul1Var = this.a;
-        int i2 = ul1Var.g;
-        nvb nvbVar = this.p;
-        if (i2 < 0 || !svb.f1(i2)) {
-            i = qo2.h(svb.w0(svb.d6, nvbVar)) < 0.5d ? ul1Var.i : ul1Var.h;
-            this.m = i;
-        } else {
-            i = svb.w0(ul1Var.g, nvbVar);
-            this.m = i;
-        }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
+        this.a = s86Var;
+        this.b.b(b96Var, r86Var);
+        this.a = a;
     }
 }

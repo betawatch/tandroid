@@ -1,26 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class j9f {
-    public final String a;
-
-    public j9f(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public abstract class j9f {
+    public static final Object a(Task task, zv5 zv5Var) {
+        if (!task.isComplete()) {
+            gc1 gc1Var = new gc1(1, ize.a(zv5Var));
+            gc1Var.s();
+            task.addOnCompleteListener(xq3.b, new wl8(gc1Var, (byte) 22));
+            return gc1Var.q();
         }
-        return (obj instanceof j9f) && this.a.equals(((j9f) obj).a);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return xg4.y("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+        Exception exception = task.getException();
+        if (exception != null) {
+            throw exception;
+        }
+        if (!task.isCanceled()) {
+            return task.getResult();
+        }
+        throw new CancellationException("Task " + task + " was cancelled normally.");
     }
 }

@@ -1,29 +1,31 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class my8 extends URLSpan {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ vy8 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public my8(vy8 vy8Var, String str, String str2) {
-        super(str);
-        this.b = vy8Var;
-        this.a = str2;
+public final class my8 extends lz8 {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hm hmVar;
+        super.dispatchDraw(canvas);
+        qm qmVar = this.e;
+        if (qmVar == null || (hmVar = qmVar.k) == null) {
+            return;
+        }
+        hmVar.w0(false);
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        q11.u(this.b.f.getParentActivity(), this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!getImageReceiver().E()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+            return;
+        }
+        accessibilityNodeInfo.setText(kh6.M0(2131754793, null));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(2131747483, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, kh6.M0(2131754813, null)));
     }
 }

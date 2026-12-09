@@ -1,25 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class h7f {
-    public static void a(po5 po5Var) {
-        if (po5Var != null) {
-            try {
-                oo5 oo5Var = (oo5) po5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    oo5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
+public final class h7f implements sy7 {
+    public static final h7f a = new h7f();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

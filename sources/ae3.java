@@ -1,111 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ae3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ef9 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ViewPropertyAnimator f;
-    public final /* synthetic */ rta h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ae3 extends x74 implements Executor {
+    public static final ae3 c = new ae3();
+    public static final wz2 d;
 
-    public /* synthetic */ ae3(rta rtaVar, ef9 ef9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
-        this.a = b;
-        this.h = rtaVar;
-        this.b = ef9Var;
-        this.c = i;
-        this.d = view;
-        this.e = i2;
-        this.f = viewPropertyAnimator;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                }
-                View view2 = this.b.a;
-                if (!(view2 instanceof sh3)) {
-                    if (view2 instanceof hm3) {
-                        ((hm3) view2).a = false;
-                        break;
-                    }
-                } else {
-                    ((sh3) view2).setMoving(false);
-                    break;
-                }
-                break;
+    static {
+        kic kicVar = kic.c;
+        int i = ppb.a;
+        if (64 >= i) {
+            i = 64;
         }
+        d = kicVar.e(e9f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ef9 ef9Var = this.b;
-        rta rtaVar = this.h;
-        ViewPropertyAnimator viewPropertyAnimator = this.f;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                ee3 ee3Var = (ee3) rtaVar;
-                ee3Var.P(ef9Var);
-                ee3Var.v(ef9Var);
-                ee3Var.z.remove(ef9Var);
-                ee3Var.G();
-                ee3Var.z(ef9Var);
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                wj3 wj3Var = (wj3) rtaVar;
-                wj3Var.v(ef9Var);
-                wj3Var.w.remove(ef9Var);
-                wj3Var.A();
-                View view = ef9Var.a;
-                if (view instanceof sh3) {
-                    ((sh3) view).setMoving(false);
-                } else if (view instanceof hm3) {
-                    ((hm3) view).a = false;
-                }
-                View view2 = this.d;
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                break;
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        c(g54.a, runnable);
     }
 
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+    @Override // wz2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

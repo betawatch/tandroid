@@ -1,27 +1,23 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class a1e extends wzd {
-    @Override // wzd
-    public final void a(long j, Object obj) {
-        ((jnd) ((qxd) xce.l(j, obj))).a = false;
+public abstract class a1e {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        a1e.class.getClassLoader();
     }
 
-    @Override // wzd
-    public final void b(zvd zvdVar, zvd zvdVar2, long j) {
-        qxd qxdVar = (qxd) xce.l(j, zvdVar);
-        qxd qxdVar2 = (qxd) xce.l(j, zvdVar2);
-        int size = qxdVar.size();
-        int size2 = qxdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((jnd) qxdVar).a) {
-                qxdVar = qxdVar.f(size2 + size);
-            }
-            qxdVar.addAll(qxdVar2);
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
-        if (size > 0) {
-            qxdVar2 = qxdVar;
-        }
-        xce.d(j, zvdVar, qxdVar2);
     }
 }

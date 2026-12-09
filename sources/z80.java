@@ -1,108 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Build;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class z80 extends qk {
-    public final Integer a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final String l;
+public final class z80 implements sy7 {
+    public static final z80 a = new z80();
+    public static final ce4 b = ce4.c("appId");
+    public static final ce4 c = ce4.c("deviceModel");
+    public static final ce4 d = ce4.c("sessionSdkVersion");
+    public static final ce4 e = ce4.c("osVersion");
+    public static final ce4 f = ce4.c("logEnvironment");
+    public static final ce4 g = ce4.c("androidAppInfo");
 
-    public z80(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
-        this.a = num;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = str8;
-        this.j = str9;
-        this.k = str10;
-        this.l = str11;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qk)) {
-            return false;
-        }
-        qk qkVar = (qk) obj;
-        if (!this.a.equals(((z80) qkVar).a)) {
-            return false;
-        }
-        if (!this.b.equals(((z80) qkVar).b)) {
-            return false;
-        }
-        if (!this.c.equals(((z80) qkVar).c)) {
-            return false;
-        }
-        if (!this.d.equals(((z80) qkVar).d)) {
-            return false;
-        }
-        if (!this.e.equals(((z80) qkVar).e)) {
-            return false;
-        }
-        if (!this.f.equals(((z80) qkVar).f)) {
-            return false;
-        }
-        if (!this.g.equals(((z80) qkVar).g)) {
-            return false;
-        }
-        if (!this.h.equals(((z80) qkVar).h)) {
-            return false;
-        }
-        if (!this.i.equals(((z80) qkVar).i)) {
-            return false;
-        }
-        if (!this.j.equals(((z80) qkVar).j)) {
-            return false;
-        }
-        if (this.k.equals(((z80) qkVar).k)) {
-            return this.l.equals(((z80) qkVar).l);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", hardware=");
-        sb.append(this.c);
-        sb.append(", device=");
-        sb.append(this.d);
-        sb.append(", product=");
-        sb.append(this.e);
-        sb.append(", osBuild=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(this.g);
-        sb.append(", fingerprint=");
-        sb.append(this.h);
-        sb.append(", locale=");
-        sb.append(this.i);
-        sb.append(", country=");
-        sb.append(this.j);
-        sb.append(", mccMnc=");
-        sb.append(this.k);
-        sb.append(", applicationBuild=");
-        return f10.k(sb, this.l, "}");
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        qs qsVar = (qs) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, qsVar.a);
+        ty7Var.a(c, Build.MODEL);
+        ty7Var.a(d, "3.0.8");
+        ty7Var.a(e, Build.VERSION.RELEASE);
+        ty7Var.a(f, wj6.b);
+        ty7Var.a(g, qsVar.b);
     }
 }

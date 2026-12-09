@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class g4e {
-    public static final Object a(oz2 oz2Var, Object obj, Object obj2, ov4 ov4Var, bz2 bz2Var) {
-        Object c = qqd.c(oz2Var, obj2);
-        try {
-            vxa vxaVar = new vxa(bz2Var, oz2Var);
-            nfc.a(2, ov4Var);
-            Object invoke = ov4Var.invoke(obj, vxaVar);
-            qqd.a(oz2Var, c);
-            if (invoke == xz2.a) {
-                bz2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            qqd.a(oz2Var, c);
-            throw th;
+public final class g4e implements sy7 {
+    public static final g4e a = new g4e();
+
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

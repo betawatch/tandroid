@@ -1,75 +1,83 @@
 // default package
 
-import android.content.Intent;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vk implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Intent b;
+public final class vk {
+    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
+    public final Context a;
+    public final r37 b;
+    public final Executor c;
+    public final uk d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
 
-    public /* synthetic */ vk(Intent intent, byte b) {
-        this.a = b;
-        this.b = intent;
+    public vk(Context context, r37 r37Var) {
+        this.a = context.getApplicationContext();
+        this.b = r37Var;
+        Executor a = ze0.a();
+        this.c = a;
+        this.d = new uk(this, (byte) 0);
+        this.e = new AtomicBoolean();
+        this.f = new AtomicBoolean();
+        a.execute(new tk(this, (byte) 1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    int i = uic.t0;
-                    a.v();
-                    byte b2 = 0;
-                    if (!ul.p2(false) && !fma.B) {
-                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
-                        if (!TextUtils.isEmpty(stringExtra)) {
-                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
-                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = qh7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = gk7.a0(i).j0(parseLong)) != null) {
-                                qh7.s1(i).j4(X1, true, false);
-                            }
-                            if (X1 != null) {
-                                nx2.r(i);
-                                if (stringExtra2 != null) {
-                                    Utilities.h.b(new sw2(stringExtra2, b2));
-                                }
-                                vea.B(i).q0(tea.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                                break;
-                            }
-                        }
+    public final /* synthetic */ void a() {
+        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
+        int i = Build.VERSION.SDK_INT;
+        uk ukVar = this.d;
+        Context context = this.a;
+        if (i >= 33) {
+            context.registerReceiver(ukVar, intentFilter, 2);
+        } else {
+            td.o(context, ukVar, intentFilter, 2);
+        }
+        b();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x001e, code lost:
+    
+        if (r4 != null) goto L11;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b() {
+        Cursor query;
+        AtomicBoolean atomicBoolean = this.e;
+        boolean z = atomicBoolean.get();
+        boolean z2 = false;
+        try {
+            query = this.a.getContentResolver().query(g, new String[]{"CarConnectionState"}, null, null, null);
+        } catch (Exception unused) {
+        }
+        if (query != null) {
+            try {
+                int columnIndex = query.getColumnIndex("CarConnectionState");
+                if (columnIndex != -1 && query.moveToNext()) {
+                    boolean z3 = query.getInt(columnIndex) != 0;
+                    query.close();
+                    z2 = z3;
+                    atomicBoolean.set(z2);
+                    if (z != z2 || this.f.get()) {
                     }
-                } catch (Exception e) {
-                    if4.g(e, true);
+                    this.b.run();
                     return;
                 }
-                break;
-            case 1:
-                a.b.sendBroadcast(intent);
-                break;
-            case 2:
-                a.b.sendBroadcast(intent);
-                break;
-            case 3:
-                a.b.sendBroadcast(intent);
-                break;
-            case 4:
-                try {
-                    a.b.sendBroadcast(intent);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            default:
-                a.b.sendBroadcast(intent);
-                break;
+            } finally {
+            }
+        }
+        query.close();
+        atomicBoolean.set(z2);
+        if (z != z2) {
         }
     }
 }

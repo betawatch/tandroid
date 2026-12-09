@@ -1,6 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class t2e extends hde {
+public final class t2e implements l4e {
+    public l4e[] a;
+
+    @Override // l4e
+    public final boolean zza(Class cls) {
+        for (l4e l4eVar : this.a) {
+            if (l4eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // l4e
+    public final b8e zzb(Class cls) {
+        for (l4e l4eVar : this.a) {
+            if (l4eVar.zza(cls)) {
+                return l4eVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    }
 }

@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class ViewStubCompat extends View {
     public int a;
@@ -21,7 +21,7 @@ public final class ViewStubCompat extends View {
     public ViewStubCompat(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
         this.a = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, y89.A, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, da9.A, 0, 0);
         this.b = obtainStyledAttributes.getResourceId(2, -1);
         this.a = obtainStyledAttributes.getResourceId(1, 0);
         setId(obtainStyledAttributes.getResourceId(0, -1));
@@ -33,11 +33,11 @@ public final class ViewStubCompat extends View {
     public final View a() {
         ViewParent parent = getParent();
         if (!(parent instanceof ViewGroup)) {
-            fpb.c("ViewStub must have a non-null ViewGroup viewParent");
+            bqb.d("ViewStub must have a non-null ViewGroup viewParent");
             return null;
         }
         if (this.a == 0) {
-            eg6.i("ViewStub must have a valid layoutResource");
+            jh6.j("ViewStub must have a valid layoutResource");
             return null;
         }
         ViewGroup viewGroup = (ViewGroup) parent;
@@ -100,7 +100,7 @@ public final class ViewStubCompat extends View {
                 view.setVisibility(i);
                 return;
             } else {
-                fpb.c("setVisibility called on un-referenced view");
+                bqb.d("setVisibility called on un-referenced view");
                 return;
             }
         }
@@ -118,6 +118,6 @@ public final class ViewStubCompat extends View {
     public final void draw(Canvas canvas) {
     }
 
-    public void setOnInflateListener(crc crcVar) {
+    public void setOnInflateListener(vrc vrcVar) {
     }
 }

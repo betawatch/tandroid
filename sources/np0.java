@@ -1,53 +1,45 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class np0 extends ma {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+public final class np0 extends View {
+    public final /* synthetic */ byte a = 0;
+    public final bk2 b;
 
-    public np0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public np0(Activity activity) {
+        super(activity);
+        this.b = new bk2(bm.M(30.0f), bm.M(3.0f), nwb.x0(null, nwb.m5, false));
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        bk2 bk2Var = this.b;
+        switch (b) {
+            case 0:
+                bk2Var.setBounds(0, 0, getWidth(), getHeight());
+                bk2Var.b(nwb.x0(null, nwb.m5, false));
+                bk2Var.setAlpha(dv7.d4);
+                bk2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
+                break;
+            default:
+                int M = bm.M(1.0f);
+                bk2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                bk2Var.draw(canvas);
+                invalidate();
+                break;
         }
-        if (obj == null || np0.class != obj.getClass()) {
-            return false;
-        }
-        np0 np0Var = (np0) obj;
-        TL_stories.Boost boost = np0Var.d;
-        boolean z2 = np0Var.f;
-        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-        if (prepaidGiveaway2 != null && (prepaidGiveaway = np0Var.e) != null) {
-            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
-        }
-        TL_stories.Boost boost2 = this.d;
-        if (boost2 == null || boost == null) {
-            return true;
-        }
-        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == np0Var.g;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public np0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    public np0(Context context) {
+        super(context);
+        this.b = new bk2(bm.M(36.0f), bm.M(2.0f), -13522392);
     }
 }

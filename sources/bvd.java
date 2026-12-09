@@ -1,186 +1,86 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class bvd extends ncd implements List, RandomAccess, j$.util.List {
-    public static final htd n = new htd(syd.w, 0);
+public final class bvd extends c4 {
+    public static final Parcelable.Creator<bvd> CREATOR = new eud(24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final jpd e;
+    public final String f;
+    public final Bundle h;
 
-    public static syd A(int i, Object[] objArr) {
-        return i == 0 ? syd.w : new syd(i, objArr);
-    }
-
-    public static syd B(Object[] objArr) {
-        if (objArr.length == 0) {
-            return syd.w;
+    public bvd(String str, String str2, String str3, String str4, jpd jpdVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = jpdVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
+        } else {
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        int length = objArr2.length;
-        for (int i = 0; i < length; i++) {
-            if (objArr2[i] == null) {
-                i8d.i(to9.k(i, "at index "));
-                return null;
-            }
+        ClassLoader classLoader = bvd.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+        } else {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new zr2(sb.toString());
         }
-        return A(length, objArr2);
     }
 
-    @Override // java.util.List
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final htd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new htd(this, i);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            js8.z("{ objectSameAs: '", str, "' } ", sb);
         }
-        du3.g(vdf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        jpd jpdVar = this.e;
+        if (jpdVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(jpdVar.toString());
+            sb.append("' } ");
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (rdf.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                htd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !rdf.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
+        String str2 = this.f;
+        if (str2 != null) {
+            js8.z("{ actionStatus: '", str2, "' } ", sb);
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
         }
-        return i;
+        sb.append("}");
+        return sb.toString();
     }
 
-    @Override // java.util.List
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // ncd
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // ncd
-    public final rhc u() {
-        return listIterator(0);
-    }
-
-    public bvd y() {
-        return size() <= 1 ? this : new oud(this);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public bvd subList(int i, int i2) {
-        vdf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? syd.w : new uud(this, i, i3);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.l(parcel, 2, this.b);
+        r7f.l(parcel, 3, this.c);
+        r7f.l(parcel, 4, this.d);
+        r7f.k(parcel, 5, this.e, i);
+        r7f.l(parcel, 6, this.f);
+        r7f.b(parcel, 7, this.h);
+        r7f.s(parcel, r);
     }
 }

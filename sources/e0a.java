@@ -1,38 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class e0a {
-    public final long a;
-    public final long b;
-    public final long c;
+public final /* synthetic */ class e0a extends fw4 implements vv4 {
+    public static final e0a a = new e0a(3, xp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    public e0a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || e0a.class != obj.getClass()) {
-            return false;
-        }
-        e0a e0aVar = (e0a) obj;
-        return this.a == e0aVar.a && this.c == e0aVar.c && this.b == e0aVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override // vv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((xp4) obj).c(obj2, (gz2) obj3);
     }
 }

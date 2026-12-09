@@ -1,38 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zu5 implements b7a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final yu5 d;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zu5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
-
-    public /* synthetic */ zu5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public zu5(long j, long j2, long j3) {
+        this.d = new yu5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = o3f.a(j3 - j2, j);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                jw9 jw9Var = rVar.Q;
-                if (jw9Var != null) {
-                    jw9Var.y(floatValue2);
-                    break;
-                }
-                break;
+    @Override // b7a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // b7a
+    public final long b() {
+        return this.a;
+    }
+
+    @Override // w6a
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override // w6a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // b7a
+    public final long e(long j) {
+        yu5 yu5Var = this.d;
+        qd qdVar = yu5Var.b;
+        if (qdVar.b == 0) {
+            return -9223372036854775807L;
         }
+        return qdVar.i0(wkc.c(yu5Var.a, j));
+    }
+
+    @Override // w6a
+    public final v6a f(long j) {
+        return this.d.f(j);
+    }
+
+    @Override // b7a
+    public final int g() {
+        return this.c;
+    }
+
+    @Override // w6a
+    public final long h() {
+        return this.d.c;
     }
 }

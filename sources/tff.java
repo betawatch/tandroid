@@ -1,74 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class tff extends xrf {
-    private static final bsf zzb = new npd();
-    private static final tff zzd;
-    private int zze;
-    private mgf zzf;
-    private hlf zzg;
-    private fsf zzh = ttf.d;
-    private asf zzi = yrf.d;
-
-    static {
-        tff tffVar = new tff();
-        zzd = tffVar;
-        xrf.e(tff.class, tffVar);
-    }
-
-    public static qff l() {
-        return (qff) zzd.j();
-    }
-
-    public static /* synthetic */ void m(tff tffVar, mgf mgfVar) {
-        tffVar.zzf = mgfVar;
-        tffVar.zze |= 1;
-    }
-
-    public static void n(tff tffVar, ArrayList arrayList) {
-        List list = tffVar.zzi;
-        if (!((nqf) list).a) {
-            int size = list.size();
-            int i = size == 0 ? 10 : size << 1;
-            yrf yrfVar = (yrf) list;
-            if (i < yrfVar.c) {
-                hb8.i();
-                return;
+public abstract class tff {
+    public static void a(int i, int i2) {
+        String b;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                b = wff.b("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    jh6.j(op9.k(i2, "negative size: "));
+                    return;
+                }
+                b = wff.b("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            tffVar.zzi = new yrf(Arrays.copyOf(yrfVar.b, i), yrfVar.c, true);
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((yrf) tffVar.zzi).zzh(((nef) obj).a);
+            throw new IndexOutOfBoundsException(b);
         }
     }
 
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            hu3.g(d(i, i2, "index"));
         }
-        if (i2 == 2) {
-            return new utf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", blf.class, "zzi", lcf.E});
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : wff.b("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 3) {
-            return new tff();
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return wff.b("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 4) {
-            return new qff(zzd);
+        if (i2 >= 0) {
+            return wff.b("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        jh6.j(op9.k(i2, "negative size: "));
+        return null;
     }
 }

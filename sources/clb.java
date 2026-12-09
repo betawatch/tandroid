@@ -1,52 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class clb extends blb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return null;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class clb extends hj6 {
+    public final /* synthetic */ dlb S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public clb(dlb dlbVar, Context context, float f) {
+        super(context, f);
+        this.S = dlbVar;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
         }
-        int i3 = 0;
-        char charAt = str.charAt(0);
-        int i4 = -2147483647;
-        if (dw5.b(charAt, 48) < 0) {
-            i = 1;
-            if (length == 1) {
-                return null;
-            }
-            if (charAt == '+') {
-                z = false;
-            } else {
-                if (charAt != '-') {
-                    return null;
-                }
-                i4 = TLObject.FLAG_31;
-                z = true;
-            }
-        } else {
-            z = false;
-            i = 0;
-        }
-        int i5 = -59652323;
-        while (i < length) {
-            int digit = Character.digit((int) str.charAt(i), 10);
-            if (digit < 0) {
-                return null;
-            }
-            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                return null;
-            }
-            i3 = i2 - digit;
-            i++;
-        }
-        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

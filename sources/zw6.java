@@ -1,74 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class zw6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+public final /* synthetic */ class zw6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ay6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ zw6(ay6 ay6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = ay6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
-    }
-
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
-    }
-
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
-    }
-
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
-    }
-
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
-    }
-
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
-    }
-
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
-    }
-
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
-    }
-
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
-    }
-
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
-    }
-
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
-    }
-
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        ay6 ay6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new zw6(ay6Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                ay6Var.h(str, arrayList);
+                break;
+            default:
+                ay6Var.h(str, arrayList);
+                break;
+        }
     }
 }

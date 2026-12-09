@@ -1,223 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class p02 extends View implements kvb {
-    public LinearGradient E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public um0 a;
-    public um0 b;
-    public int c;
-    public int d;
-    public n35 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public nvb w;
-    public final Paint x;
-    public LinearGradient y;
+public final class p02 extends HashMap {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public p02(Context context) {
-        super(context);
-        this.n = new Paint();
-        this.x = new Paint();
+    public /* synthetic */ p02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int o = qo2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = qo2.o(this.h, 0);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
-    }
-
-    public final void c(nm0 nm0Var, rm0 rm0Var) {
-        lm0 c = nm0Var.c(this, null, false);
-        c.q(rm0Var);
-        um0 um0Var = new um0(c);
-        this.a = um0Var;
-        um0Var.b(-ul.M(30.0f), true);
-        lm0 c2 = nm0Var.c(this, null, false);
-        c2.q(rm0Var);
-        um0 um0Var2 = new um0(c2);
-        this.b = um0Var2;
-        um0Var2.b(ul.M(30.0f), true);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (svb.i1(this.w)) {
-            int x0 = svb.x0(null, svb.Ca, false);
-            int x02 = svb.x0(null, svb.Da, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != x0 || this.F != x02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = x0;
-                this.F = x02;
-                this.H = this.c;
-                this.I = this.d;
-                this.J = measuredHeight;
-                int[] iArr = {x0, x02, qo2.o(x02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.H > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.H);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.E);
-                paint2.setAlpha(yt7.d4);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-        } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
-        }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 <= 0 || this.a.H <= 0) {
-                paint = paint3;
-            } else {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        switch (this.a) {
+            case 0:
+                byte b = ((s02) this.b).w;
+                ia9 ia9Var = (ia9) super.get(obj);
+                if (ia9Var != null) {
+                    return ia9Var;
                 }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.H);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
-            }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
-                }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(yt7.d4);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
+                r02 r02Var = (r02) obj;
+                ia9 ia9Var2 = new ia9(r02Var.c, bm.M(b), bm.M(b));
+                put(r02Var, ia9Var2);
+                return ia9Var2;
+            default:
+                return super.get(obj);
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
-
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
-
-    public void setFadeTopAlpha(int i) {
-        um0 um0Var = this.a;
-        if (um0Var.H != i) {
-            um0Var.H = i;
-            invalidate();
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                ((nq7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
         }
-    }
-
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setIgnoreFastWay(boolean z) {
-        this.a.G = z;
-        this.b.G = z;
-    }
-
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
-
-    public void setResourcesProvider(nvb nvbVar) {
-        this.w = nvbVar;
-    }
-
-    public void setup(nm0 nm0Var) {
-        c(nm0Var, null);
-    }
-
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            n35 n35Var = new n35();
-            this.e = n35Var;
-            n35Var.a(svb.x0(null, i, false));
-            n35 n35Var2 = this.e;
-            setup(new nm0(n35Var2, n35Var2, n35Var2));
-        }
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        int i;
-        n35 n35Var = this.e;
-        if (n35Var == null || (i = this.f) == -1) {
-            return;
-        }
-        n35Var.a(svb.x0(null, i, false));
-        invalidate();
     }
 }

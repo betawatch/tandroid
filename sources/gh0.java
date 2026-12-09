@@ -1,154 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import j$.util.Objects;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh0 implements hn5 {
+public final /* synthetic */ class gh0 implements ykc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ gh0(Object obj, Object obj2, byte b) {
+    public /* synthetic */ gh0(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
-    @Override // hn5
-    public final void a(imb imbVar, RectF rectF) {
-        byte b = this.a;
-        imbVar.b = true;
-    }
-
-    @Override // hn5
-    public final void f(Canvas canvas, RectF rectF) {
-        RectF rectF2;
-        float f;
-        Canvas canvas2 = canvas;
-        RectF rectF3 = rectF;
+    @Override // ykc
+    public final Object run() {
         byte b = this.a;
         Object obj = this.b;
-        Object obj2 = this.c;
         switch (b) {
             case 0:
-                q5a q5aVar = (q5a) obj2;
-                yl0.a(q5aVar, canvas2, rectF3, q5aVar, (FrameLayout) obj);
-                break;
+                return ((e) obj).getSimpleMenuOverlay();
             case 1:
-                ce9 ce9Var = (ce9) obj2;
-                yl0.a(ce9Var, canvas2, rectF3, ce9Var, (FrameLayout) obj);
-                break;
+                return ((f32) obj).n0();
             case 2:
-                ((eu0) obj2).f.d(canvas2, rectF3, (yd) obj);
-                break;
+                return Boolean.valueOf(((EditTextBoldCursor) obj).x());
             case 3:
-                ((d81) obj2).c0.d(canvas2, rectF3, (wh0) obj);
-                break;
+                return ((lt5) obj).getCloseIntoObject();
             case 4:
-                eb3 eb3Var = (eb3) obj2;
-                b6 b6Var = (b6) obj;
-                int childCount = eb3Var.a.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = eb3Var.a.getChildAt(i);
-                    if (childAt instanceof ce9) {
-                        ce9 ce9Var2 = (ce9) childAt;
-                        yl0.a(ce9Var2, canvas2, rectF3, ce9Var2, b6Var);
-                    }
-                }
-                break;
+                return Boolean.valueOf(((jw3) obj).x());
             case 5:
-                ((dj5) obj2).n.x(canvas2, rectF3, (FrameLayout) obj);
-                break;
+                return ((ProfileActivity) obj).getSimpleMenuOverlay();
             case 6:
-                ((vq6) obj2).S.x(canvas2, rectF3, (p66) obj);
-                break;
-            case 7:
-                rr7 rr7Var = (rr7) obj2;
-                p66 p66Var = (p66) obj;
-                nr7[] nr7VarArr = rr7Var.b;
-                int length = nr7VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    nr7 nr7Var = nr7VarArr[i2];
-                    mr7 mr7Var = nr7Var.g;
-                    if (mr7Var != null && mr7Var.H && mr7Var.getVisibility() == 0 && mr7Var.getAlpha() > 0.0f) {
-                        float alpha = mr7Var.getAlpha();
-                        if (nr7Var != nr7VarArr[2]) {
-                            if (rr7Var.x.getVisibility() == 0 && rr7Var.x.getAlpha() > 0.0f) {
-                                alpha *= rr7Var.x.getAlpha();
-                            }
-                        }
-                        rectF2 = rectF3;
-                        yl0.b(mr7Var, canvas2, rectF2, mr7Var, p66Var, (int) (Math.min(1.0f, alpha) * 255.0f));
-                        i2++;
-                        rectF3 = rectF2;
-                    }
-                    rectF2 = rectF3;
-                    i2++;
-                    rectF3 = rectF2;
-                }
-                break;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                jpc jpcVar = (jpc) obj;
-                RectF rectF4 = ProfileActivity.s7;
-                kz8 kz8Var = profileActivity.G5;
-                Paint paint = profileActivity.m7;
-                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                float f2 = profileActivity.f2();
-                if (f2 > 0.0f) {
-                    kz8Var.a(canvas2, f2);
-                }
-                vw8 vw8Var = profileActivity.O;
-                float f3 = (vw8Var == null || vw8Var.getParent() != profileActivity.a) ? 0.0f : profileActivity.n6;
-                if (f3 < 1.0f) {
-                    jz8 jz8Var = profileActivity.d1;
-                    RectF rectF5 = ProfileActivity.s7;
-                    if (wqc.c(jz8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
-                        yl0.a(new ps0(profileActivity, (byte) 8), canvas2, rectF3, profileActivity.d1, viewGroup);
-                    }
-                    xw8 xw8Var = profileActivity.a;
-                    Objects.requireNonNull(xw8Var);
-                    f = 255.0f;
-                    yl0.a(new ps0(xw8Var, (byte) 9), canvas2, rectF3, profileActivity.a, viewGroup);
-                    jpcVar.f(canvas2, rectF3);
-                } else {
-                    f = 255.0f;
-                }
-                if (f3 > 0.0f) {
-                    float y = f3 < 1.0f ? profileActivity.O.getY() + profileActivity.a.getY() : Float.MAX_VALUE;
-                    if (f2 > 0.0f) {
-                        canvas2.save();
-                        canvas2.clipRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, y));
-                        kz8Var.a(canvas2, f3);
-                        canvas2.restore();
-                    }
-                    if (f2 < 1.0f) {
-                        paint.setColor(svb.w0(svb.a7, profileActivity.A0));
-                        paint.setAlpha((int) ((1.0f - f2) * f3 * f));
-                        canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, y), paint);
-                        canvas2 = canvas;
-                    }
-                }
-                profileActivity.O.x(canvas2, rectF3, viewGroup);
-                ProfileActivity.K1(profileActivity.u0, canvas2, rectF3, viewGroup);
-                ProfileActivity.K1(profileActivity.o0, canvas2, rectF3, viewGroup);
-                ProfileActivity.K1(profileActivity.n0, canvas2, rectF3, viewGroup);
-                break;
-            case 9:
-                ((c7b) obj2).V.d(canvas2, rectF3, (x5b) obj);
-                break;
+                return ((dz9) obj).K;
             default:
-                ((kpb) obj2).V.d(canvas2, rectF3, (x5b) obj);
-                break;
+                return ((h3b) obj).j();
         }
     }
 }

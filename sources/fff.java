@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class fff {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public static /* synthetic */ boolean a(Unsafe unsafe, xxd xxdVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(xxdVar, j, obj, obj2)) {
+            if (unsafe.getObject(xxdVar, j) != obj && unsafe.getObject(xxdVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

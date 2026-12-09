@@ -1,53 +1,168 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
+import java.lang.ref.Reference;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ug9 {
-    public void a() {
+public final class ug9 implements Iterable {
+    public final boolean a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public boolean e;
+    public final Semaphore f;
+    public ug9 h;
+    public tg9 n;
+
+    public ug9(int i, boolean z) {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.f = z ? new Semaphore(1) : null;
+        this.a = true;
+        this.b = new ArrayList();
     }
 
-    public void c() {
+    public final boolean add(Object obj) {
+        synchronized (this.b) {
+            boolean z = false;
+            if (indexOf(obj) != -1) {
+                return false;
+            }
+            if (!this.e) {
+                this.b.add(new WeakReference(obj));
+                return true;
+            }
+            ArrayList arrayList = this.d;
+            boolean z2 = false;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                Reference reference = (Reference) arrayList.get(size);
+                Object obj2 = reference != null ? reference.get() : null;
+                if (obj2 == null) {
+                    arrayList.remove(size);
+                } else if (obj2 == obj) {
+                    z2 = true;
+                }
+            }
+            if (!z2) {
+                arrayList.add(new WeakReference(obj));
+                z = true;
+            }
+            y6f.a(this.c, obj);
+            return z;
+        }
     }
 
-    public void d() {
+    public final void clear() {
+        synchronized (this.b) {
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    Reference reference = (Reference) obj;
+                    if (!this.c.contains(reference)) {
+                        this.c.add(reference);
+                    }
+                    y6f.a(this.d, reference.get());
+                }
+            } else {
+                arrayList.clear();
+            }
+        }
     }
 
-    public void e() {
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        ArrayList arrayList = this.b;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (((Reference) arrayList.get(size)).get() == obj) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    public void f() {
+    public final boolean isEmpty() {
+        synchronized (this.b) {
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                return arrayList.isEmpty() && this.d.isEmpty();
+            }
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 2; size >= 0; size--) {
+                    if (((Reference) arrayList.get(size)).get() == null) {
+                        arrayList.remove(size);
+                    }
+                }
+            }
+            return this.b.isEmpty();
+        }
     }
 
-    public void g() {
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        tg9 tg9Var;
+        Semaphore semaphore = this.f;
+        if (semaphore != null) {
+            semaphore.acquireUninterruptibly();
+        }
+        synchronized (this.b) {
+            if (!this.a) {
+                if (this.b.isEmpty()) {
+                    return Collections.emptyIterator();
+                }
+                return new tg9(this);
+            }
+            if (this.e) {
+                throw new IllegalStateException();
+            }
+            this.e = true;
+            tg9 tg9Var2 = this.n;
+            if (tg9Var2 == null) {
+                tg9Var = new tg9(this);
+                this.n = tg9Var;
+            } else {
+                tg9Var2.a = this.b.size();
+                tg9Var = this.n;
+                tg9Var.b = null;
+            }
+            return tg9Var;
+        }
     }
 
-    public void o() {
+    public final boolean remove(Object obj) {
+        synchronized (this.b) {
+            int indexOf = indexOf(obj);
+            if (indexOf == -1) {
+                return false;
+            }
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                Reference reference = (Reference) arrayList.get(indexOf);
+                if (!this.c.contains(reference)) {
+                    this.c.add(reference);
+                }
+                y6f.a(this.d, reference.get());
+            } else {
+                arrayList.remove(indexOf);
+            }
+            return true;
+        }
     }
 
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(sy6[] sy6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    public ug9() {
+        this(0, false);
     }
 }

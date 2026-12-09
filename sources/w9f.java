@@ -1,123 +1,37 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class w9f extends qre implements RandomAccess {
-    public static final w9f d;
-    public Object[] b;
-    public int c;
-
-    static {
-        w9f w9fVar = new w9f(0, new Object[0]);
-        d = w9fVar;
-        w9fVar.a = false;
-    }
-
-    public w9f(int i, Object[] objArr) {
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            du3.g(j(i));
-            return;
+public abstract class w9f {
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[ez6.y(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case dv7.u0 /* 58 */:
+                    case dv7.v0 /* 59 */:
+                    case dv7.w0 /* 60 */:
+                    case dv7.x0 /* 61 */:
+                    case dv7.y0 /* 62 */:
+                    case dv7.z0 /* 63 */:
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case dv7.b1 /* 91 */:
+                            case dv7.c1 /* 92 */:
+                            case dv7.d1 /* 93 */:
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            du3.g(j(i));
-        }
-    }
-
-    public final String j(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override // qre, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // m2f
-    public final /* synthetic */ m2f zza(int i) {
-        if (i >= this.c) {
-            return new w9f(this.c, Arrays.copyOf(this.b, i));
-        }
-        hb8.i();
-        return null;
-    }
-
-    @Override // qre, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
         return true;
     }
 }

@@ -1,35 +1,32 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class qm4 {
-    public final CountDownLatch a;
-    public v03 b = null;
+public final /* synthetic */ class qm4 implements dv4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    public qm4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
+    public /* synthetic */ qm4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // dv4
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = vqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                rm4.b(a);
+                return a;
+            default:
+                File a2 = vqe.a(context, "firebaseSessions/sessionDataStore.data");
+                rm4.b(a2);
+                return a2;
         }
-        if (!(obj instanceof qm4)) {
-            return false;
-        }
-        qm4 qm4Var = (qm4) obj;
-        return this.a.equals(qm4Var.a) && dw5.a(this.b, qm4Var.b);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        v03 v03Var = this.b;
-        return hashCode + (v03Var == null ? 0 : v03Var.hashCode());
-    }
-
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

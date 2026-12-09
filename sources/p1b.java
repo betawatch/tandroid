@@ -1,43 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class p1b {
-    public final dk a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final ck c;
+public final class p1b extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ h3b b;
 
-    public p1b(dk dkVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = dkVar;
-        this.b = tL_payments_paymentFormStarGift;
-        x4b[][] x4bVarArr = x4b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        dk dkVar2 = dk.a;
-        if (dkVar == dkVar2) {
-            this.c = ck.h(j, dkVar2);
-            return;
-        }
-        dk dkVar3 = dk.b;
-        if (dkVar == dkVar3) {
-            this.c = ck.j(j, dkVar3);
-        } else {
-            this.c = ck.j(0L, dkVar2);
-        }
+    public p1b(h3b h3bVar, long j) {
+        this.b = h3bVar;
+        this.a = j;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.T1(this.a);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

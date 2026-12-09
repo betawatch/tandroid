@@ -1,53 +1,6 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class pkf extends hcd {
-    public final jp5 Z(px7 px7Var, String str, int i) {
-        Parcel R = R();
-        qtd.b(R, px7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        jp5 T = px7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final jp5 a0(px7 px7Var, String str, int i) {
-        Parcel R = R();
-        qtd.b(R, px7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        jp5 T = px7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final jp5 b0(px7 px7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        qtd.b(R, px7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        jp5 T = px7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final jp5 c0(px7 px7Var, String str, int i, px7 px7Var2) {
-        Parcel R = R();
-        qtd.b(R, px7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        qtd.b(R, px7Var2);
-        Parcel P = P(R, 8);
-        jp5 T = px7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
+public abstract class pkf {
 }

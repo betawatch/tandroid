@@ -1,134 +1,204 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.util.Log;
-import android.view.View;
-import android.view.Window;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class df3 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final /* synthetic */ Object c;
+public final class df3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public df3(e5c e5cVar) {
-        this.a = (byte) 2;
-        this.c = e5cVar;
-        Context context = e5cVar.a.getContext();
-        CharSequence charSequence = e5cVar.h;
-        x8 x8Var = new x8();
-        x8Var.e = TLObject.FLAG_12;
-        x8Var.g = TLObject.FLAG_12;
-        x8Var.l = null;
-        x8Var.m = null;
-        x8Var.n = false;
-        x8Var.o = false;
-        x8Var.p = 16;
-        x8Var.i = context;
-        x8Var.a = charSequence;
-        this.b = x8Var;
+    public df3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00be  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                if (!xl3.F4) {
-                    xl3.F4 = true;
-                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                    String str = "Blue";
-                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (svb.P0(string) == null || svb.P0(string).o()) {
-                        string = "Blue";
-                    }
-                    String str2 = "Dark Blue";
-                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (svb.P0(string2) == null || !svb.P0(string2).o()) {
-                        string2 = "Dark Blue";
-                    }
-                    rvb rvbVar = svb.I;
-                    if (!string.equals(string2)) {
-                        str2 = string2;
-                    } else if (rvbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                        str2 = string2;
-                        boolean o = svb.I.o();
-                        boolean z = !o;
-                        rvb P0 = o ? svb.P0(str2) : svb.P0(str);
-                        d99 d99Var = ((ff3) this.c).d;
-                        d99Var.L(o ? d99Var.e[0] - 1 : 0);
-                        ((ff3) this.c).e.getImageView().d();
-                        int[] iArr = {(((ff3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, to9.w(3.0f, ((ff3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
-                        ((ff3) this.c).e.getImageView().getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        int i2 = iArr[1];
-                        yt7.e().k(yt7.y4, P0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((ff3) this.c).e.getImageView(), ((ff3) this.c).e, new dx2((Object) this, this.b, (byte) 27));
-                        break;
-                    }
-                    str = string;
-                    boolean o2 = svb.I.o();
-                    boolean z2 = !o2;
-                    if (o2) {
-                    }
-                    d99 d99Var2 = ((ff3) this.c).d;
-                    d99Var2.L(o2 ? d99Var2.e[0] - 1 : 0);
-                    ((ff3) this.c).e.getImageView().d();
-                    int[] iArr2 = {(((ff3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, to9.w(3.0f, ((ff3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
-                    ((ff3) this.c).e.getImageView().getLocationInWindow(iArr2);
-                    int i3 = iArr2[0];
-                    int i22 = iArr2[1];
-                    yt7.e().k(yt7.y4, P0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((ff3) this.c).e.getImageView(), ((ff3) this.c).e, new dx2((Object) this, this.b, (byte) 27));
+    public final void a(ArrayList arrayList, boolean z) {
+        if (ut4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        ListIterator listIterator = arrayList.listIterator(arrayList.size());
+        if (listIterator.hasPrevious()) {
+            throw null;
+        }
+        if (ut4.K(2)) {
+            Log.v("FragmentManager", "Executing operations from null to null");
+        }
+        if (arrayList.isEmpty()) {
+            throw new NoSuchElementException("List is empty.");
+        }
+        throw null;
+    }
+
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                zwa zwaVar = (zwa) obj;
+                if (!this.b.isEmpty()) {
+                    throw null;
                 }
-                break;
-            case 1:
-                xz6 xz6Var = (xz6) this.c;
-                zz6 zz6Var = xz6Var.z.r;
-                x07 x07Var = (x07) this.b;
-                zz6Var.E = x07Var;
-                x07Var.l();
-                xz6Var.w.setVisibility(4);
-                xz6Var.x.setVisibility(0);
-                break;
-            case 2:
-                e5c e5cVar = (e5c) this.c;
-                Window.Callback callback = e5cVar.k;
-                if (callback != null && e5cVar.l) {
-                    callback.onMenuItemSelected(0, (x8) this.b);
-                    break;
+                zwaVar.getClass();
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                zwa zwaVar2 = (zwa) obj2;
+                if (this.d) {
+                    if (ut4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + zwaVar2);
+                    }
+                    zwaVar2.b();
+                    throw null;
                 }
-                break;
-            default:
-                try {
-                    ((Context) this.b).startActivity((Intent) this.c);
-                    break;
-                } catch (ActivityNotFoundException e) {
-                    Log.e("DeferredLifecycleHelper", "Failed to start resolution intent", e);
-                    return;
+                if (ut4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + zwaVar2);
                 }
+                zwaVar2.a(this.a);
+                this.d = false;
+                this.c.add(zwaVar2);
+            }
+            if (this.b.isEmpty()) {
+                return;
+            }
+            e();
+            ArrayList arrayList2 = new ArrayList(this.b);
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.clear();
+            this.c.addAll(arrayList2);
+            if (ut4.K(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+            }
+            a(arrayList2, this.e);
+            throw null;
         }
     }
 
-    public /* synthetic */ df3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public final void c() {
+        String str;
+        String str2;
+        if (ut4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((zwa) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                zwa zwaVar = (zwa) obj2;
+                if (ut4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + zwaVar);
+                }
+                zwaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((zwa) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                zwa zwaVar2 = (zwa) obj4;
+                if (ut4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + zwaVar2);
+                }
+                zwaVar2.a(this.a);
+            }
+        }
     }
 
-    public df3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() > 0) {
+            throw null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zwa) obj).getClass();
+            yn2.d(null, arrayList2);
+        }
+        List k = sn2.k(sn2.m(arrayList2));
+        int size2 = k.size();
+        for (int i2 = 0; i2 < size2; i2++) {
+            ywa ywaVar = (ywa) k.get(i2);
+            ywaVar.getClass();
+            ViewGroup viewGroup = this.a;
+            viewGroup.getClass();
+            if (!ywaVar.a) {
+                ywaVar.c(viewGroup);
+            }
+            ywaVar.a = true;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zwa) obj).getClass();
+        }
     }
 }

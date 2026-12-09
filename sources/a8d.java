@@ -1,14 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class a8d {
-    public static final ena c = new ena((byte) 17);
-    public final b8d a;
-    public final int b;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    public a8d(b8d b8dVar, int i) {
-        this.a = b8dVar;
-        this.b = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public class a8d {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public a8d(String str) {
+        if (!w9f.a(str)) {
+            jh6.j("'name' is not a valid token.");
+            throw null;
+        }
+        this.a = str;
+        this.b = new LinkedHashMap();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

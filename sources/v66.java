@@ -1,73 +1,38 @@
 // default package
 
-import java.util.logging.Logger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class v66 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v66 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public v66(Class cls, byte b) {
+    public /* synthetic */ v66(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
-            case 3:
-                this.b = new xa1();
-                this.a = cls.getName();
+            case 0:
+                String str = LaunchActivity.C1;
+                if (tLObject != null) {
+                    bm.f3(new ui5(launchActivity, (TL_account.Password) tLObject, (byte) 26));
+                    break;
+                }
                 break;
             default:
-                this.b = new Object();
-                this.a = cls.getName();
+                String str2 = LaunchActivity.C1;
+                bm.f3(new g76(launchActivity, tLObject, (byte) 2));
                 break;
         }
-    }
-
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((ut8) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((xa1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public v66(String str, n59 n59Var, av4 av4Var, wz2 wz2Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public v66(int[] iArr, ut8 ut8Var) {
-        this.b = iArr;
-        this.a = ut8Var;
     }
 }

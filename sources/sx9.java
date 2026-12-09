@@ -1,29 +1,132 @@
 // default package
 
-import android.content.DialogInterface;
+import android.app.BroadcastOptions;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sx9 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hy9 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class sx9 {
+    public static int h;
+    public static PendingIntent i;
+    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
+    public final Context b;
+    public final uuf c;
+    public final ScheduledThreadPoolExecutor d;
+    public Messenger f;
+    public e1e g;
+    public final hua a = new hua(0);
+    public final Messenger e = new Messenger(new lvf(this, Looper.getMainLooper()));
 
-    public /* synthetic */ sx9(hy9 hy9Var, byte b) {
-        this.a = b;
-        this.b = hy9Var;
+    public sx9(Context context) {
+        this.b = context;
+        this.c = new uuf(context);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new ey7("fcm-rpc-timeout-executor"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = scheduledThreadPoolExecutor;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        hy9 hy9Var = this.b;
-        switch (b) {
-            case 0:
-                hy9Var.K0 = null;
-                break;
-            default:
-                hy9Var.dismiss();
-                break;
+    public static synchronized void a(Context context, Intent intent) {
+        synchronized (sx9.class) {
+            PendingIntent pendingIntent = i;
+            if (pendingIntent == null) {
+                Intent intent2 = new Intent();
+                intent2.setPackage("com.google.example.invalidpackage");
+                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, bpf.a);
+                i = pendingIntent;
+            }
+            intent.putExtra("app", pendingIntent);
         }
+    }
+
+    public static synchronized String c() {
+        String num;
+        synchronized (sx9.class) {
+            int i2 = h;
+            h = i2 + 1;
+            num = Integer.toString(i2);
+        }
+        return num;
+    }
+
+    public final void b(String str, Bundle bundle) {
+        hua huaVar = this.a;
+        synchronized (huaVar) {
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) huaVar.remove(str);
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(bundle);
+                return;
+            }
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
+            sb.append("Missing callback for ");
+            sb.append(str);
+            Log.w("Rpc", sb.toString());
+        }
+    }
+
+    public final Task d(Bundle bundle) {
+        String c = c();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        hua huaVar = this.a;
+        synchronized (huaVar) {
+            huaVar.put(c, taskCompletionSource);
+        }
+        Intent intent = new Intent();
+        intent.setPackage("com.google.android.gms");
+        if (this.c.a() == 2) {
+            intent.setAction("com.google.iid.TOKEN_REQUEST");
+        } else {
+            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+        }
+        intent.putExtras(bundle);
+        a(this.b, intent);
+        intent.putExtra("kid", j07.o("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        }
+        intent.putExtra("google.messenger", this.e);
+        if (this.f != null || this.g != null) {
+            Message obtain = Message.obtain();
+            obtain.obj = intent;
+            try {
+                Messenger messenger = this.f;
+                if (messenger != null) {
+                    messenger.send(obtain);
+                } else {
+                    this.g.a.send(obtain);
+                }
+            } catch (RemoteException unused) {
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Messenger failed, fallback to startService");
+                }
+            }
+            taskCompletionSource.getTask().addOnCompleteListener(xq3.d, new kv9((Object) this, (Object) c, (Object) this.d.schedule(new fsa((Object) taskCompletionSource, (byte) 27), 30L, TimeUnit.SECONDS), (byte) 19));
+            return taskCompletionSource.getTask();
+        }
+        int a = this.c.a();
+        Context context = this.b;
+        if (a != 2) {
+            context.startService(intent);
+        } else if (Build.VERSION.SDK_INT < 34) {
+            context.sendBroadcast(intent);
+        } else {
+            context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
+        }
+        taskCompletionSource.getTask().addOnCompleteListener(xq3.d, new kv9((Object) this, (Object) c, (Object) this.d.schedule(new fsa((Object) taskCompletionSource, (byte) 27), 30L, TimeUnit.SECONDS), (byte) 19));
+        return taskCompletionSource.getTask();
     }
 }

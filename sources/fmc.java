@@ -1,149 +1,240 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Shader;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fmc extends View {
-    public final zn a;
-    public final zn b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public boolean f;
-    public final zm h;
-    public final int[] n;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fmc {
+    public static final Matrix p = new Matrix();
+    private final Path a;
+    private final Path b;
+    public final Matrix c;
+    public Paint d;
+    public Paint e;
+    public PathMeasure f;
+    public final cmc g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public String m;
+    public Boolean n;
+    public final ot o;
 
-    public fmc(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        n63 n63Var = n63.h;
-        this.h = new zm(this, 0L, 300L, n63Var);
-        this.n = new int[]{yt7.Z1, yt7.O3, 360, 480, 720, 1080, 1440, 2160};
-        zn znVar = new zn(true, false, false);
-        this.a = znVar;
-        znVar.n(0.4f, 360L, n63Var);
-        znVar.x(ul.p1("fonts/num.otf"));
-        znVar.u(-1);
-        znVar.w(ul.O(10.6f));
-        znVar.setCallback(this);
-        znVar.b = 17;
-        zn znVar2 = new zn(true, false, false);
-        this.b = znVar2;
-        znVar2.n(0.2f, 360L, n63Var);
-        znVar2.x(ul.p1("fonts/num.otf"));
-        znVar2.u(-1);
-        znVar2.w(ul.O(8.6f));
-        znVar2.setCallback(this);
-        znVar2.b = 5;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        znVar2.a.setXfermode(new PorterDuffXfermode(mode));
-        znVar2.N = ul.q.x;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setColor(-1);
-        paint3.setXfermode(new PorterDuffXfermode(mode));
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        this.f = !z || z2;
-        zn znVar = this.b;
-        zn znVar2 = this.a;
-        if (z2) {
-            znVar2.t("GIF", true, true);
-            znVar.t("", true, true);
-        } else {
-            znVar2.t(i >= 720 ? "HD" : "SD", true, true);
-            int[] iArr = this.n;
-            int length = iArr.length - 1;
-            while (true) {
-                if (length < 0) {
-                    length = -1;
-                    break;
-                } else if (i >= iArr[length]) {
-                    break;
-                } else {
-                    length--;
-                }
-            }
-            if (length < 0) {
-                znVar.t("", true, true);
-            } else if (length == 6) {
-                znVar.t("2K", TextUtils.isEmpty(znVar.i), true);
-            } else if (length == 7) {
-                znVar.t("4K", TextUtils.isEmpty(znVar.i), true);
-            } else {
-                znVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(znVar.i), true);
-            }
+    public fmc(fmc fmcVar) {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = dv7.d4;
+        this.m = null;
+        this.n = null;
+        ot otVar = new ot(0);
+        this.o = otVar;
+        this.g = new cmc(fmcVar.g, otVar);
+        this.a = new Path(fmcVar.a);
+        this.b = new Path(fmcVar.b);
+        this.h = fmcVar.h;
+        this.i = fmcVar.i;
+        this.j = fmcVar.j;
+        this.k = fmcVar.k;
+        this.l = fmcVar.l;
+        this.m = fmcVar.m;
+        String str = fmcVar.m;
+        if (str != null) {
+            otVar.put(str, this);
         }
-        setClickable(!this.f);
-        invalidate();
+        this.n = fmcVar.n;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
-        float B = pvb.B(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
-        int i = (int) B;
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        paint.setStrokeWidth(ul.O(1.33f));
-        float O = ul.O(21.33f);
-        float O2 = ul.O(6.0f);
-        zn znVar = this.a;
-        float max = Math.max(O, znVar.c() + O2);
-        float O3 = ul.O(17.33f);
-        RectF rectF = ul.P;
-        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
-        canvas.drawRoundRect(rectF, ul.O(4.0f), ul.O(4.0f), paint);
-        Rect rect = ul.Q;
-        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
-        znVar.setBounds(rect);
-        znVar.C = i;
-        znVar.draw(canvas);
-        zn znVar2 = this.b;
-        rect.set((int) ((ul.O(16.0f) + (getWidth() / 2.0f)) - (znVar2.c() + (ul.O(2.0f) * znVar2.i()))), (int) ((getHeight() / 2.0f) - ul.O(14.0f)), (int) (ul.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - ul.O(14.0f)) + ul.O(8.33f)));
-        rectF.set(rect);
-        rectF.inset(-ul.O(1.33f), -ul.O(1.33f));
-        canvas.drawRoundRect(rectF, ul.O(1.66f), ul.O(1.66f), this.e);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
-        rectF.set(rect);
-        int i2 = (int) (znVar2.i() * B);
-        Paint paint2 = this.d;
-        paint2.setAlpha(i2);
-        canvas.drawRoundRect(rectF, ul.O(1.66f), ul.O(1.66f), paint2);
-        rect.offset((int) (-ul.O(1.33f)), 0);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(cmc cmcVar, Matrix matrix, Canvas canvas, int i, int i2) {
+        int i3;
+        int i4;
+        Matrix matrix2 = cmcVar.a;
+        ArrayList arrayList = cmcVar.b;
+        matrix2.set(matrix);
+        Matrix matrix3 = cmcVar.a;
+        matrix3.preConcat(cmcVar.j);
         canvas.save();
-        znVar2.setBounds(rect);
-        znVar2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        char c = 0;
+        int i5 = 0;
+        while (i5 < arrayList.size()) {
+            dmc dmcVar = (dmc) arrayList.get(i5);
+            if (dmcVar instanceof cmc) {
+                a((cmc) dmcVar, matrix3, canvas, i, i2);
+            } else if (dmcVar instanceof emc) {
+                emc emcVar = (emc) dmcVar;
+                float f = i / this.j;
+                float f2 = i2 / this.k;
+                float min = Math.min(f, f2);
+                Matrix matrix4 = this.c;
+                matrix4.set(matrix3);
+                matrix4.postScale(f, f2);
+                float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
+                matrix3.mapVectors(fArr);
+                float hypot = (float) Math.hypot(fArr[c], fArr[1]);
+                boolean z = c;
+                i3 = i5;
+                float hypot2 = (float) Math.hypot(fArr[2], fArr[3]);
+                float f3 = (fArr[z ? 1 : 0] * fArr[3]) - (fArr[1] * fArr[2]);
+                float max = Math.max(hypot, hypot2);
+                float abs = max > 0.0f ? Math.abs(f3) / max : 0.0f;
+                if (abs != 0.0f) {
+                    Path path = this.a;
+                    path.reset();
+                    l98[] l98VarArr = emcVar.a;
+                    if (l98VarArr != null) {
+                        x4f.f(l98VarArr, path);
+                    }
+                    Path path2 = this.a;
+                    this.b.reset();
+                    if (emcVar instanceof amc) {
+                        this.b.setFillType(emcVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                        this.b.addPath(path2, matrix4);
+                        canvas.clipPath(this.b);
+                    } else {
+                        bmc bmcVar = (bmc) emcVar;
+                        float f4 = bmcVar.i;
+                        if (f4 != 0.0f || bmcVar.j != 1.0f) {
+                            float f5 = bmcVar.k;
+                            float f6 = (f4 + f5) % 1.0f;
+                            float f7 = (bmcVar.j + f5) % 1.0f;
+                            PathMeasure pathMeasure = this.f;
+                            PathMeasure pathMeasure2 = pathMeasure;
+                            if (pathMeasure == null) {
+                                PathMeasure pathMeasure3 = new PathMeasure();
+                                this.f = pathMeasure3;
+                                pathMeasure2 = pathMeasure3;
+                            }
+                            pathMeasure2.setPath(this.a, z);
+                            float length = this.f.getLength();
+                            float f8 = f6 * length;
+                            float f9 = f7 * length;
+                            path2.reset();
+                            PathMeasure pathMeasure4 = this.f;
+                            if (f8 > f9) {
+                                pathMeasure4.getSegment(f8, length, path2, true);
+                                this.f.getSegment(0.0f, f9, path2, true);
+                            } else {
+                                pathMeasure4.getSegment(f8, f9, path2, true);
+                            }
+                            path2.rLineTo(0.0f, 0.0f);
+                        }
+                        this.b.addPath(path2, matrix4);
+                        jq jqVar = bmcVar.f;
+                        if (((Shader) jqVar.c) == null && jqVar.b == 0) {
+                            i4 = 16777215;
+                        } else {
+                            if (this.e == null) {
+                                Paint paint = new Paint(1);
+                                this.e = paint;
+                                paint.setStyle(Paint.Style.FILL);
+                            }
+                            Paint paint2 = this.e;
+                            Shader shader = (Shader) jqVar.c;
+                            if (shader != null) {
+                                shader.setLocalMatrix(matrix4);
+                                paint2.setShader(shader);
+                                paint2.setAlpha(Math.round(bmcVar.h * 255.0f));
+                                i4 = 16777215;
+                            } else {
+                                paint2.setShader(null);
+                                paint2.setAlpha(dv7.d4);
+                                int i6 = jqVar.b;
+                                float f10 = bmcVar.h;
+                                PorterDuff.Mode mode = imc.w;
+                                i4 = 16777215;
+                                paint2.setColor((i6 & 16777215) | (((int) (Color.alpha(i6) * f10)) << 24));
+                            }
+                            paint2.setColorFilter(null);
+                            this.b.setFillType(bmcVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                            canvas.drawPath(this.b, paint2);
+                        }
+                        jq jqVar2 = bmcVar.d;
+                        if (((Shader) jqVar2.c) != null || jqVar2.b != 0) {
+                            if (this.d == null) {
+                                Paint paint3 = new Paint(1);
+                                this.d = paint3;
+                                paint3.setStyle(Paint.Style.STROKE);
+                            }
+                            Paint paint4 = this.d;
+                            Paint.Join join = bmcVar.m;
+                            if (join != null) {
+                                paint4.setStrokeJoin(join);
+                            }
+                            Paint.Cap cap = bmcVar.l;
+                            if (cap != null) {
+                                paint4.setStrokeCap(cap);
+                            }
+                            paint4.setStrokeMiter(bmcVar.n);
+                            Shader shader2 = (Shader) jqVar2.c;
+                            if (shader2 != null) {
+                                shader2.setLocalMatrix(matrix4);
+                                paint4.setShader(shader2);
+                                paint4.setAlpha(Math.round(bmcVar.g * 255.0f));
+                            } else {
+                                paint4.setShader(null);
+                                paint4.setAlpha(dv7.d4);
+                                int i7 = jqVar2.b;
+                                float f11 = bmcVar.g;
+                                PorterDuff.Mode mode2 = imc.w;
+                                paint4.setColor((i7 & i4) | (((int) (Color.alpha(i7) * f11)) << 24));
+                            }
+                            paint4.setColorFilter(null);
+                            paint4.setStrokeWidth(bmcVar.e * min * abs);
+                            canvas.drawPath(this.b, paint4);
+                        }
+                    }
+                }
+                i5 = i3 + 1;
+                c = 0;
+            }
+            i3 = i5;
+            i5 = i3 + 1;
+            c = 0;
+        }
         canvas.restore();
     }
 
-    public void setPhotoState(boolean z) {
-        this.f = false;
-        this.a.t(z ? "HD" : "SD", true, true);
-        this.b.t("", false, true);
+    public float getAlpha() {
+        return getRootAlpha() / 255.0f;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || this.b == drawable || super.verifyDrawable(drawable);
+    public int getRootAlpha() {
+        return this.l;
+    }
+
+    public void setAlpha(float f) {
+        setRootAlpha((int) (f * 255.0f));
+    }
+
+    public void setRootAlpha(int i) {
+        this.l = i;
+    }
+
+    public fmc() {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = dv7.d4;
+        this.m = null;
+        this.n = null;
+        this.o = new ot(0);
+        this.g = new cmc();
+        this.a = new Path();
+        this.b = new Path();
     }
 }

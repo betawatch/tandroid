@@ -1,8 +1,8 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q implements b9d, o8d {
+public final /* synthetic */ class q implements u9d, i9d {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
@@ -13,12 +13,12 @@ public final /* synthetic */ class q implements b9d, o8d {
         this.c = i;
     }
 
-    @Override // o8d
+    @Override // i9d
     public final void a(byte[] bArr) {
         ((WidgetEngineBackend) this.b).lambda$signal$3(this.c, bArr);
     }
 
-    @Override // b9d
+    @Override // u9d
     public final Object run() {
         byte b = this.a;
         int i = this.c;

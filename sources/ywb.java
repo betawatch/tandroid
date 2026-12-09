@@ -1,185 +1,94 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ywb implements xr5, rd9, a4d, td {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jyb b;
+public final class ywb extends FrameLayout implements fwb {
+    public final r6a a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
-    public /* synthetic */ ywb(jyb jybVar, byte b) {
-        this.a = b;
-        this.b = jybVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ywb(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(bm.M(16.0f));
+        r6a r6aVar = new r6a(context);
+        this.a = r6aVar;
+        r6aVar.setReportChanges(true);
+        r6aVar.setSeparatorsCount(18);
+        r6aVar.setDelegate(new n19(this, (byte) 18));
+        r6aVar.setImportantForAccessibility(2);
+        addView(r6aVar, k1f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // rd9
-    public final void c(float f, float f2, int i, View view) {
-        if (view instanceof qd2) {
-            qd2 qd2Var = (qd2) view;
-            boolean C2 = qd2Var.C2(f);
-            jyb jybVar = this.b;
-            if (!C2) {
-                jybVar.d1(2, true);
-            } else if (qd2Var.getMessageObject().P3()) {
-                jybVar.d1(3, true);
-            } else {
-                jybVar.d1(1, true);
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.Kj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int x0 = nwb.x0(null, nwb.I6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(x0);
+        canvas.drawText(String.valueOf(bna.T0), getMeasuredWidth() - bm.M(39.0f), bm.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(bna.T0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        r6a r6aVar = this.a;
+        if (r6aVar == null) {
+            return;
+        }
+        try {
+            int x0 = nwb.x0(null, nwb.Kj, false);
+            if (x0 != this.d) {
+                this.d = x0;
+                r6aVar.setOuterColor(x0);
             }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
-    }
-
-    @Override // a4d
-    public final void h(int i, int i2) {
-        jyb jybVar = this.b;
-        if (jybVar.G1) {
-            jybVar.z0.getBackground();
-            float scaleX = jybVar.D0 != null ? (jybVar.z0.getScaleX() - 1.0f) / (jybVar.A1 - 1.0f) : 1.0f;
-            jybVar.z0.setTranslationX(i * scaleX);
-            jybVar.z0.setTranslationY(i2 * scaleX);
-        }
-    }
-
-    @Override // rd9
-    public final boolean o0(View view) {
-        return false;
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        jyb jybVar = this.b;
-        switch (b) {
-            case 3:
-                jybVar.u0.getActionBarMenuOnItemClick().b(4);
-                break;
-            case 4:
-                jybVar.P0(false);
-                break;
-            case 5:
-                qvb qvbVar = jybVar.w;
-                if (qvbVar.j == 4294967296L) {
-                    qvbVar.j = 0L;
-                    qvbVar.k = 0L;
-                    qvbVar.l = 0L;
-                    qvbVar.m = 0L;
-                    jybVar.r1(false);
-                    svb.t1(false, false);
-                }
-                jybVar.x = true;
-                svb.v1(true);
-                jybVar.d1(2, false);
-                break;
-            case 6:
-                qvb qvbVar2 = jybVar.w;
-                if (svb.c1() && svb.I.j0.d != 0) {
-                    mvb mvbVar = qvbVar2.y;
-                    qvbVar2.j = mvbVar.d;
-                    qvbVar2.k = mvbVar.e;
-                    qvbVar2.l = mvbVar.f;
-                    qvbVar2.m = mvbVar.g;
-                    qvbVar2.n = mvbVar.h;
-                    String str = mvbVar.c;
-                    qvbVar2.o = str;
-                    float f = mvbVar.k;
-                    qvbVar2.p = f;
-                    jybVar.n1 = f;
-                    if (str == null || "c".equals(str)) {
-                        jybVar.Y0 = null;
-                    } else {
-                        int size = jybVar.W0.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) jybVar.W0.get(i2);
-                                if (tL_wallPaper.pattern && qvbVar2.o.equals(tL_wallPaper.slug)) {
-                                    jybVar.Y0 = tL_wallPaper;
-                                } else {
-                                    i2++;
-                                }
-                            }
-                        }
-                    }
-                    jybVar.x = true;
-                    jybVar.L0[1].a(jybVar.Y0 != null, true);
-                    jybVar.r1(false);
-                    svb.t1(false, false);
-                }
-                Drawable background = jybVar.z0.getBackground();
-                if (background instanceof em7) {
-                    em7 em7Var = (em7) background;
-                    em7Var.u(100, null);
-                    boolean o = svb.I.o();
-                    float f2 = jybVar.n1;
-                    if (o) {
-                        if (f2 < 0.0f) {
-                            jybVar.z0.getImageReceiver().W(em7Var.h);
-                        }
-                        f01 f01Var = jybVar.V0;
-                        if (f01Var != null) {
-                            f01Var.setTwoSided(true);
-                        }
-                    } else if (f2 < 0.0f) {
-                        jybVar.n1 = -f2;
-                    }
-                }
-                f01 f01Var2 = jybVar.V0;
-                if (f01Var2 != null) {
-                    f01Var2.setProgress(jybVar.n1);
-                }
-                svb.v1(true);
-                jybVar.d1(2, false);
-                break;
-            default:
-                qvb qvbVar3 = jybVar.w;
-                if (qvbVar3.j == 4294967296L) {
-                    qvbVar3.j = 0L;
-                    qvbVar3.k = 0L;
-                    qvbVar3.l = 0L;
-                    qvbVar3.m = 0L;
-                    jybVar.r1(false);
-                    svb.t1(false, false);
-                }
-                jybVar.x = true;
-                svb.v1(true);
-                jybVar.d1(2, false);
-                break;
-        }
-    }
-
-    @Override // xr5
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        jyb jybVar = this.b;
-        if (jybVar.D1 instanceof k4d) {
-            return;
-        }
-        Drawable t = imageReceiver.t();
-        if (!z || t == null) {
-            return;
-        }
-        kxb kxbVar = jybVar.a;
-        ul.q(t);
-        kxbVar.a(jybVar.Q0(t), t, Float.valueOf(jybVar.n1));
-        if (!z2 && jybVar.H1 && jybVar.y1 == null) {
-            jybVar.z0.getImageReceiver().B0 = false;
-            jybVar.n1();
-            jybVar.z0.getImageReceiver().B0 = true;
-        }
-        jybVar.X0();
-    }
-
-    @Override // xr5
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xr5
-    public final void D(int i, Drawable drawable) {
-    }
-
-    @Override // rd9
-    public final void Q(View view, float f, float f2) {
     }
 }

@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -40,14 +40,14 @@ public final class zzch {
             }
             return linkedHashSet;
         } catch (Exception unused) {
-            return i54.a;
+            return m54.a;
         }
     }
 
     private static final Map zzb() {
-        e48[] e48VarArr = {new e48(0, zzvs.zzb), new e48(1, zzvs.zzc), new e48(2, zzvs.zzd), new e48(3, zzvs.zze), new e48(4, zzvs.zzf), new e48(5, zzvs.zzg), new e48(6, zzvs.zzh), new e48(7, zzvs.zzi), new e48(8, zzvs.zzj), new e48(9, zzvs.zzk), new e48(10, zzvs.zzl), new e48(11, zzvs.zzm), new e48(12, zzvs.zzn), new e48(13, zzvs.zzo), new e48(14, zzvs.zzp), new e48(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(lp6.b(16));
-        lp6.d(linkedHashMap, e48VarArr);
+        m58[] m58VarArr = {new m58(0, zzvs.zzb), new m58(1, zzvs.zzc), new m58(2, zzvs.zzd), new m58(3, zzvs.zze), new m58(4, zzvs.zzf), new m58(5, zzvs.zzg), new m58(6, zzvs.zzh), new m58(7, zzvs.zzi), new m58(8, zzvs.zzj), new m58(9, zzvs.zzk), new m58(10, zzvs.zzl), new m58(11, zzvs.zzm), new m58(12, zzvs.zzn), new m58(13, zzvs.zzo), new m58(14, zzvs.zzp), new m58(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(sq6.b(16));
+        sq6.d(linkedHashMap, m58VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

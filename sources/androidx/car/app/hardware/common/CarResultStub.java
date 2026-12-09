@@ -9,28 +9,28 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class CarResultStub<T> extends ICarHardwareResult.Stub {
-    private final l41 mBundle;
-    private final yd1 mHostDispatcher;
+    private final q41 mBundle;
+    private final de1 mHostDispatcher;
     private final boolean mIsSingleShot;
-    private final Map<ky7, Executor> mListeners = new HashMap();
+    private final Map<pz7, Executor> mListeners = new HashMap();
     private final int mResultType;
     private final T mUnsupportedValue;
 
-    public CarResultStub(int i, l41 l41Var, boolean z, T t, yd1 yd1Var) {
-        Objects.requireNonNull(yd1Var);
-        this.mHostDispatcher = yd1Var;
+    public CarResultStub(int i, q41 q41Var, boolean z, T t, de1 de1Var) {
+        Objects.requireNonNull(de1Var);
+        this.mHostDispatcher = de1Var;
         this.mResultType = i;
-        this.mBundle = l41Var;
+        this.mBundle = q41Var;
         this.mIsSingleShot = z;
         Objects.requireNonNull(t);
         this.mUnsupportedValue = t;
     }
 
-    private T convertAndRecast(l41 l41Var) {
-        return (T) l41Var.a();
+    private T convertAndRecast(q41 q41Var) {
+        return (T) q41Var.a();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -40,47 +40,47 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ Object lambda$onCarHardwareResult$0(boolean z, l41 l41Var) {
-        notifyResults(z, l41Var);
+    public /* synthetic */ Object lambda$onCarHardwareResult$0(boolean z, q41 q41Var) {
+        notifyResults(z, q41Var);
         return null;
     }
 
-    private void notifyResults(boolean z, l41 l41Var) {
-        T convertAndRecast = z ? convertAndRecast(l41Var) : this.mUnsupportedValue;
-        for (Map.Entry<ky7, Executor> entry : this.mListeners.entrySet()) {
-            entry.getValue().execute(new d41(entry, convertAndRecast, (byte) 16));
+    private void notifyResults(boolean z, q41 q41Var) {
+        T convertAndRecast = z ? convertAndRecast(q41Var) : this.mUnsupportedValue;
+        for (Map.Entry<pz7, Executor> entry : this.mListeners.entrySet()) {
+            entry.getValue().execute(new i41(entry, convertAndRecast, (byte) 17));
         }
         if (this.mIsSingleShot) {
             this.mListeners.clear();
         }
     }
 
-    public void addListener(Executor executor, ky7 ky7Var) {
+    public void addListener(Executor executor, pz7 pz7Var) {
         this.mListeners.isEmpty();
-        Objects.requireNonNull(ky7Var);
+        Objects.requireNonNull(pz7Var);
         throw new ClassCastException();
     }
 
     @Override // androidx.car.app.hardware.ICarHardwareResult
-    public void onCarHardwareResult(int i, boolean z, l41 l41Var, IBinder iBinder) {
-        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new ph((Object) this, z, (Object) l41Var, (byte) 3));
+    public void onCarHardwareResult(int i, boolean z, q41 q41Var, IBinder iBinder) {
+        e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new vh((Object) this, z, (Object) q41Var, (byte) 3));
     }
 
-    public boolean removeListener(ky7 ky7Var) {
-        Map<ky7, Executor> map = this.mListeners;
-        Objects.requireNonNull(ky7Var);
-        map.remove(ky7Var);
+    public boolean removeListener(pz7 pz7Var) {
+        Map<pz7, Executor> map = this.mListeners;
+        Objects.requireNonNull(pz7Var);
+        map.remove(pz7Var);
         if (!this.mListeners.isEmpty()) {
             return false;
         }
         if (this.mIsSingleShot) {
             return true;
         }
-        yd1 yd1Var = this.mHostDispatcher;
+        de1 de1Var = this.mHostDispatcher;
         int i = this.mResultType;
-        l41 l41Var = this.mBundle;
-        yd1Var.getClass();
-        e.d("unsubscribeCarHardwareResult", new un0(yd1Var, i, l41Var));
+        q41 q41Var = this.mBundle;
+        de1Var.getClass();
+        e.d("unsubscribeCarHardwareResult", new zn0(de1Var, i, q41Var));
         return true;
     }
 }

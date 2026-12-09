@@ -1,24 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lv2 implements kfa {
-    public final AtomicReference a;
+public final /* synthetic */ class lv2 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ String d;
 
-    public lv2(qfa qfaVar) {
-        this.a = new AtomicReference(qfaVar);
+    public /* synthetic */ lv2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = str;
     }
 
-    @Override // kfa
-    public final Iterator iterator() {
-        kfa kfaVar = (kfa) this.a.getAndSet(null);
-        if (kfaVar != null) {
-            return kfaVar.iterator();
-        }
-        fpb.c("This sequence can be consumed only once.");
-        return null;
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

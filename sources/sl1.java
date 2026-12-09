@@ -1,19 +1,43 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class sl1 {
-    public static final Charset a;
+public final class sl1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+    public sl1(char c, char c2) {
+        this.a = c2;
+        boolean z = hx5.b(c, c2) <= 0;
+        this.b = z;
+        this.c = z ? c : c2;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.c;
+        if (i != this.a) {
+            this.c = i + 1;
+        } else {
+            if (!this.b) {
+                pb5.o();
+                return null;
+            }
+            this.b = false;
+        }
+        return Character.valueOf((char) i);
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

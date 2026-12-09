@@ -1,43 +1,81 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ot0 extends k97 {
-    public TL_iv.RichMessage u3;
-    public final /* synthetic */ boolean v3;
-    public final /* synthetic */ TLRPC.BotInlineResult w3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ot0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.v3 = z;
-        this.w3 = botInlineResult;
+public final class ot0 implements mm1 {
+    @Override // mm1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // k97
-    public final TL_iv.RichMessage E0() {
-        if (!this.v3) {
-            return super.E0();
-        }
-        TL_iv.RichMessage richMessage = this.u3;
-        if (richMessage != null) {
-            return richMessage;
-        }
-        TL_iv.RichMessage n = z8d.n(z8d.w(this.K1, this.w3));
-        this.u3 = n;
-        return n;
-    }
-
-    @Override // k97
-    public final boolean O3() {
+    @Override // mm1
+    public final boolean b0(pm1 pm1Var, float f, float f2) {
         return false;
     }
 
-    @Override // k97
-    public final boolean P3() {
-        return false;
+    @Override // mm1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // mm1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // mm1
+    public final e v() {
+        return null;
+    }
+
+    @Override // mm1
+    public final void H(long j) {
+    }
+
+    @Override // mm1
+    public final void I(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void W(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void h(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void n(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // mm1
+    public final void B(pm1 pm1Var, int i) {
+    }
+
+    @Override // mm1
+    public final void j(pm1 pm1Var, String str) {
+    }
+
+    @Override // mm1
+    public final void a0(pm1 pm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // mm1
+    public final void l(pm1 pm1Var, int i, int i2) {
+    }
+
+    @Override // mm1
+    public final void p(pm1 pm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // mm1
+    public final void x(pm1 pm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

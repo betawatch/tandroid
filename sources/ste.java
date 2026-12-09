@@ -1,35 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class ste {
-    public static md4 a(long j, int i, long j2, float f, float f2, float f3, float f4, ld4 ld4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
-            return null;
-        }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new md4(j, i, j2, max - f, min - f, f6, f5, ld4Var);
-        }
-        return null;
-    }
-
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
-        }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
-        }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ste extends IllegalArgumentException {
+    public ste(int i, int i2) {
+        super(k10.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

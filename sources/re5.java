@@ -1,52 +1,65 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class re5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ te5 b;
+public final class re5 extends ef5 {
+    public final /* synthetic */ byte h = 1;
+    public final /* synthetic */ gf9 n;
 
-    public /* synthetic */ re5(te5 te5Var, byte b) {
-        this.a = b;
-        this.b = te5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public re5(fh5 fh5Var, Context context) {
+        super(context, true);
+        this.n = fh5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        te5 te5Var = this.b;
+    @Override // ef5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        gf9 gf9Var = this.n;
         switch (b) {
             case 0:
-                te5Var.F = false;
-                te5Var.invalidate();
-                break;
-            case 1:
-                se5 se5Var = te5Var.b0;
-                float f = te5Var.W ? 0.0f : 1.0f;
-                te5Var.a0 = f;
-                se5Var.setAlpha(f);
-                se5Var.setVisibility(te5Var.W ? 8 : 0);
-                te5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                te5Var.H0 = null;
-                pe5 pe5Var = te5Var.a;
-                pe5Var.setRotationY(0.0f);
-                if (!te5Var.I0) {
-                    pe5Var.d.a();
+                super.onAttachedToWindow();
+                xe5 xe5Var = ((se5) gf9Var).N;
+                if (xe5Var.F1.getVisibility() == 0 && xe5Var.B4) {
+                    xe5Var.z0(this, true);
                     break;
                 }
                 break;
-            case 3:
-                te5Var.F = false;
-                break;
             default:
-                te5Var.F = false;
+                super.onAttachedToWindow();
+                fh5 fh5Var = (fh5) gf9Var;
+                if (fh5Var.r && getParticipant() != null) {
+                    fh5Var.E(this, true);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // ef5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        gf9 gf9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                xe5 xe5Var = ((se5) gf9Var).N;
+                xe5 xe5Var2 = xe5.o5;
+                xe5Var.z0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((fh5) gf9Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public re5(se5 se5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = se5Var;
     }
 }

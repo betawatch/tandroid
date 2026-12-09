@@ -1,39 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class t24 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ w44 c;
+public final class t24 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ zu7 h;
+    public boolean d = false;
+    public long f = -1;
 
-    public /* synthetic */ t24(w44 w44Var, boolean z, byte b) {
-        this.a = b;
-        this.c = w44Var;
-        this.b = z;
+    public t24(zu7 zu7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = zu7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w44 w44Var = this.c;
-        boolean z = this.b;
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        zu7 zu7Var = this.h;
         switch (b) {
             case 0:
-                if (!z) {
-                    w44Var.y.setVisibility(4);
+                a54 a54Var = (a54) zu7Var;
+                if (a54Var.u1 == null || a54Var.getVisibility() != 0 || !a54Var.L0) {
+                    z = false;
+                    break;
+                } else {
+                    z = true;
                     break;
                 }
                 break;
             default:
-                if (!z) {
-                    w44Var.E.setVisibility(4);
-                    break;
-                }
+                z = ((k77) zu7Var).N();
                 break;
+        }
+        this.d = z;
+        if (z) {
+            return;
+        }
+        if (this.e) {
+            xi7.s1(this.a).Q4(2, 0, this.b, this.c, null);
+        }
+        this.f = -1L;
+    }
+
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                xi7.s1(this.a).Q4(10, 0, this.b, this.c, null);
+            }
         }
     }
 }

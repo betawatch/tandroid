@@ -1,91 +1,91 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class y5d extends c4 {
-    public static final Parcelable.Creator<y5d> CREATOR = new eed((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+public final /* synthetic */ class y5d implements Runnable {
+    public final /* synthetic */ xi7 a;
+    public final /* synthetic */ TLRPC.User[] b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ ConnectionsManager f;
+    public final /* synthetic */ x62 h;
+    public final /* synthetic */ String n;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public y5d(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
+    public /* synthetic */ y5d(xi7 xi7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, x62 x62Var, String str) {
+        this.a = xi7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
+        this.e = iArr;
+        this.f = connectionsManager;
+        this.h = x62Var;
+        this.n = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final x62 x62Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() { // from class: x5d
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final x62 x62Var2 = x62Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                bm.f3(new Runnable() { // from class: w5d
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        x62 x62Var3 = x62Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    a6d a6dVar = new a6d();
+                                    a6dVar.a = d3;
+                                    a6dVar.b = d4;
+                                    a6dVar.c = str3;
+                                    a6dVar.d = parseFloat;
+                                    b6d.a = str2;
+                                    b6d.b = a6dVar;
+                                    x62Var3.a(a6dVar);
+                                    return;
+                                } catch (Exception unused) {
+                                    x62Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        x62Var3.a(null);
+                    }
+                });
             }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof y5d)) {
-            y5d y5dVar = (y5d) obj;
-            if (o3f.a(this.b, y5dVar.b) && this.c == y5dVar.c && this.d == y5dVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder o = gu2.o("Image ", this.c, "x", this.d, " ");
-        o.append(uri);
-        return o.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 2, this.b, i);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        u6f.s(parcel, r);
-    }
-
-    public y5d(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            eg6.i("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            eg6.i("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public y5d(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
+        });
     }
 }

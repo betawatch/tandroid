@@ -1,38 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class czc extends FrameLayout {
-    private final Path a;
+public final class czc extends b0d {
+    public final /* synthetic */ ozc m0;
 
-    public czc(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public czc(ozc ozcVar, Context context) {
         super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+        this.m0 = ozcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ozc ozcVar = this.m0;
+        if (ozcVar.r <= 0 || getMeasuredHeight() <= ozcVar.r) {
+            return;
+        }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ozcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    @Override // b0d
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ozc ozcVar = this.m0;
+        ozcVar.c1(ozcVar.F0);
+        ozcVar.d1(fArr);
     }
 }

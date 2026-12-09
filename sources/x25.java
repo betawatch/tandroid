@@ -1,164 +1,208 @@
 // default package
 
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class x25 extends jwe {
-    public final RenderNode a = new RenderNode("glass-fade-content");
-    public final RenderNode b = new RenderNode("glass-fade-overlay");
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
-    public LinearGradient f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ z25 j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class x25 extends rr2 {
+    public dtb c;
+    public dtb d;
+    public final gn e;
+    private Path f;
+    private final Path h;
+    public final Paint n;
+    public final Paint r;
+    public final float s;
+    public j8b w;
+    public boolean x;
+    public int y;
 
-    public x25(z25 z25Var) {
-        BlendMode blendMode;
-        this.j = z25Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        this.d = new Paint(1);
-        this.e = new Matrix();
-        this.g = -1;
-        this.h = -1;
-        blendMode = BlendMode.DST_IN;
-        paint.setBlendMode(blendMode);
+    public x25(View view, float f) {
+        super(view);
+        this.e = new gn(new ok4(this, (byte) 25), 320L, t63.h, 0);
+        this.f = new Path();
+        this.h = new Path();
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.y = -1;
+        Path path = this.f;
+        this.s = f;
+        d(path, f, false);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        ((Paint) this.b).setColor(-698031);
+        ((Paint) this.b).setPathEffect(new CornerPathEffect(bm.M(2.33f)));
+        paint2.setColor(0);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override // jwe
-    public final void a(Rect rect, RectF rectF) {
+    public static void d(Path path, float f, final boolean z) {
+        hlc hlcVar = new hlc() { // from class: w25
+            @Override // hlc
+            public final Object a(Object obj) {
+                Float f2 = (Float) obj;
+                return Float.valueOf(z ? 48.0f - f2.floatValue() : f2.floatValue());
+            }
+        };
+        path.rewind();
+        float f2 = f * 24.5f;
+        path.moveTo(bh4.i((Float) hlcVar.a(Float.valueOf(46.83f)), f), bm.M(f2));
+        path.lineTo(bh4.i((Float) hlcVar.a(Float.valueOf(23.5f)), f), bm.M(1.17f * f));
+        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(22.75f)), f), bm.M(0.42f * f), bh4.i((Float) hlcVar.a(Float.valueOf(21.73f)), f), 0.0f, bh4.i((Float) hlcVar.a(Float.valueOf(20.68f)), f), 0.0f);
+        float f3 = f * 0.05f;
+        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(19.62f)), f), 0.0f, bh4.i((Float) hlcVar.a(Float.valueOf(2.73f)), f), bm.M(f3), bh4.i((Float) hlcVar.a(Float.valueOf(1.55f)), f), bm.M(f3));
+        path.cubicTo(bh4.i((Float) hlcVar.a(Float.valueOf(0.36f)), f), bm.M(f3), bh4.i((Float) hlcVar.a(Float.valueOf(-0.23f)), f), bm.M(1.4885f * f), bh4.i((Float) hlcVar.a(Float.valueOf(0.6f)), f), bm.M(2.32f * f));
+        path.lineTo(bh4.i((Float) hlcVar.a(Float.valueOf(45.72f)), f), bm.M(47.44f * f));
+        float i = bh4.i((Float) hlcVar.a(Float.valueOf(46.56f)), f);
+        float M = bm.M(48.28f * f);
+        Float valueOf = Float.valueOf(48.0f);
+        path.cubicTo(i, M, bh4.i((Float) hlcVar.a(valueOf), f), bm.M(47.68f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(46.5f * f));
+        path.cubicTo(bh4.i((Float) hlcVar.a(valueOf), f), bm.M(45.31f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(28.38f * f), bh4.i((Float) hlcVar.a(valueOf), f), bm.M(27.32f * f));
+        path.cubicTo(bh4.i((Float) hlcVar.a(valueOf), f), bm.M(26.26f * f), bh4.i((Float) hlcVar.a(Float.valueOf(47.5f)), f), bm.M(25.24f * f), bh4.i((Float) hlcVar.a(Float.valueOf(46.82f)), f), bm.M(f2));
+        path.close();
+    }
+
+    public final void c(Canvas canvas, dtb dtbVar, float f) {
+        canvas.save();
+        canvas.translate(f, f);
+        float width = (getBounds().width() / 2.0f) + bm.M(this.x ? -7.0f : 6.0f);
+        float height = (getBounds().height() / 2.0f) - bm.M(this.x ? 5.0f : 6.0f);
+        canvas.rotate(this.x ? -45.0f : 45.0f, width, height);
+        float min = Math.min(1.0f, bm.M(40.0f) / dtbVar.c);
+        canvas.scale(min, min, width, height);
+        dtbVar.c(width - (dtbVar.j() / 2.0f), height + bm.M(1.0f), 1.0f, this.y, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        canvas.save();
+        canvas.translate(getBounds().right - bm.M(48.0f), getBounds().top);
+        Paint paint = this.r;
+        if (paint.getAlpha() > 0) {
+            paint.setStrokeWidth(bm.M(1.33f) << 1);
+            canvas.drawPath(this.f, paint);
+        }
+        canvas.drawPath(this.f, (Paint) this.b);
+        j8b j8bVar = this.w;
+        float f = this.s;
+        if (j8bVar != null) {
+            float f2 = f * 48.0f;
+            canvas2 = canvas;
+            canvas2.saveLayer(0.0f, 0.0f, bm.M(f2), bm.M(f2), null);
+            this.w.f(0, 0, bm.M(48.0f), bm.M(48.0f));
+            this.w.d();
+            this.w.a(canvas2, -1);
+            this.h.set(this.f);
+            this.h.toggleInverseFillType();
+            canvas2.drawPath(this.h, this.n);
+            canvas2.restore();
+            invalidateSelf();
+        } else {
+            canvas2 = canvas;
+        }
+        if (this.c != null) {
+            gn gnVar = this.e;
+            float e = gnVar.e(false, 1.0f);
+            if (!gnVar.i) {
+                this.d = null;
+            }
+            canvas2.save();
+            if (this.d == null || !gnVar.i) {
+                c(canvas2, this.c, 0.0f);
+            } else {
+                canvas2.clipPath(this.f);
+                float M = bm.M(f * 64.0f);
+                c(canvas2, this.d, M * e);
+                c(canvas2, this.c, (1.0f - e) * (-M));
+            }
+            canvas2.restore();
+        }
+        canvas2.restore();
+    }
+
+    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
         float f;
         float f2;
-        int i;
-        int i2;
-        float f3;
-        int i3;
-        int i4;
-        float f4;
-        float f5;
-        z25 z25Var = this.j;
-        u25 u25Var = z25Var.h;
-        int i5 = (u25Var == null || !u25Var.g() || u25Var.e() <= 0) ? 0 : 1;
-        if (i5 != 0) {
-            int e = u25Var.e();
-            float f6 = i5 * e;
-            f = z25.k(rectF.left, u25Var.f(), e) - f6;
-            f2 = z25.k(rectF.top, u25Var.a(), e) - f6;
-            i = e;
-        } else {
-            f = rectF.left;
-            f2 = rectF.top;
-            i = 1;
+        Paint paint = (Paint) this.b;
+        if (stargiftattributebackdrop == null) {
+            paint.setShader(null);
+            return;
         }
-        float f7 = f - rectF.left;
-        float f8 = f2 - rectF.top;
-        float f9 = i;
-        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i5;
-        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f9)) + i5;
-        int ceil3 = (int) Math.ceil(rect.width() / f9);
-        int ceil4 = (int) Math.ceil(rect.height() / f9);
-        boolean z = z25Var.w;
-        Paint paint = this.c;
-        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i) {
-            f3 = f2;
-            i2 = i5;
-            f4 = f;
-            i4 = ceil;
-            i3 = ceil2;
-            f5 = 0.0f;
+        boolean z3 = this.x ? !z : z;
+        float M = bm.M(48.0f);
+        float M2 = bm.M(48.0f);
+        int i = stargiftattributebackdrop.center_color | (-16777216);
+        float f3 = -0.1f;
+        float f4 = 0.05f;
+        if (z3) {
+            f = -0.15f;
+            f2 = 0.07f;
         } else {
-            int i6 = z25Var.y;
-            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
-            a35 a35Var = z25Var.E;
-            a35Var.getClass();
-            i2 = i5;
-            f3 = f2;
-            i3 = ceil2;
-            i4 = ceil;
-            f4 = f;
-            f5 = 0.0f;
-            LinearGradient l = z25Var.l(a35Var, height, 0.0f, -1, i);
-            this.f = l;
-            paint.setShader(l);
-            a35 a35Var2 = z25Var.F;
-            a35Var2.getClass();
-            LinearGradient l2 = z25Var.l(a35Var2, height, 0.0f, z25Var.I, i);
-            this.b.setPosition(0, 0, ceil3, ceil4);
-            this.b.setPivotX(0.0f);
-            this.b.setPivotY(0.0f);
-            this.b.setScaleX(f9);
-            this.b.setScaleY(f9);
-            Paint paint2 = this.d;
-            paint2.setShader(l2);
-            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
-            this.b.endRecording();
-            paint2.setShader(null);
-            this.g = rect.width();
-            this.h = rect.height();
-            this.i = i;
+            f = -0.1f;
+            f2 = 0.05f;
         }
-        Matrix matrix = this.e;
-        matrix.setTranslate((-f7) / f9, (-f8) / f9);
-        this.f.setLocalMatrix(matrix);
-        this.a.setPosition(0, 0, i4, i3);
-        this.a.setPivotX(f5);
-        this.a.setPivotY(f5);
-        this.a.setScaleX(f9);
-        this.a.setScaleY(f9);
-        this.a.setTranslationX(f7);
-        this.a.setTranslationY(f8);
-        RecordingCanvas beginRecording = this.a.beginRecording();
-        float f10 = i4;
-        float f11 = i3;
-        beginRecording.saveLayer(0.0f, 0.0f, f10, f11, null);
-        beginRecording.drawColor((z25Var.I & 16777215) | (-16777216));
-        if (i2 != 0) {
-            z25Var.h.d(f4, f3, i, beginRecording, rectF);
+        float f5 = 0.0f;
+        int a = nwb.a(f2, f - (z2 ? 0.125f : 0.0f), i);
+        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
+        if (z3) {
+            f3 = -0.15f;
+            f4 = 0.07f;
+        }
+        int[] iArr = {a, nwb.a(f4, f3 - (z2 ? 0.125f : 0.0f), i2)};
+        float f6 = 1.0f;
+        if (!z3) {
+            f5 = 1.0f;
+            f6 = 0.0f;
+        }
+        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f6, f5}, Shader.TileMode.CLAMP));
+    }
+
+    public final void f(int i) {
+        Paint paint = (Paint) this.b;
+        paint.setShader(null);
+        paint.setColor(i);
+    }
+
+    public final void g() {
+        Path path = this.f;
+        this.x = true;
+        d(path, this.s, true);
+    }
+
+    public final void h(int i, String str, boolean z) {
+        this.d = null;
+        this.e.e(true, 1.0f);
+        this.c = new dtb(str, i, z ? bm.o() : null);
+        invalidateSelf();
+    }
+
+    public final void i(int i, String str) {
+        dtb dtbVar = this.c;
+        if (dtbVar == null) {
+            h(i, str, true);
         } else {
-            beginRecording.save();
-            beginRecording.translate(-rectF.left, -rectF.top);
-            z25Var.f.B(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
-            beginRecording.restore();
+            if (TextUtils.equals(dtbVar.i(), str)) {
+                return;
+            }
+            this.d = this.c;
+            this.c = new dtb(str, i, bm.o());
+            this.e.e(true, 0.0f);
+            invalidateSelf();
         }
-        beginRecording.drawRect(0.0f, 0.0f, f10, f11, paint);
-        beginRecording.restore();
-        this.a.endRecording();
-        z25Var.w = false;
-    }
-
-    @Override // jwe
-    public final void b() {
-        this.a.discardDisplayList();
-        this.b.discardDisplayList();
-        this.g = -1;
-    }
-
-    @Override // jwe
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-        canvas.drawRenderNode(this.b);
-    }
-
-    @Override // jwe
-    public final boolean d() {
-        return this.a.hasDisplayList() && this.b.hasDisplayList();
-    }
-
-    @Override // jwe
-    public final void e(float f) {
-        this.a.setAlpha(f);
-        this.b.setAlpha(f);
     }
 }

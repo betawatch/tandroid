@@ -1,49 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class g68 {
-    public static void a(Context context, int i, fkc fkcVar) {
-        if (j21.i) {
-            context.getClass();
-            ik0 ik0Var = new ik0(context, (byte) 1);
-            wd wdVar = new wd(3, null, context);
-            wdVar.t(500L);
-            ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.initPasskeyRegistration(), new sc((byte) 0), new n85(wdVar, fkcVar, ik0Var, context, i));
-        }
+public final /* synthetic */ class g68 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
+
+    public /* synthetic */ g68(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    public static void b(boolean[] zArr, am6 am6Var, boolean z, ik0 ik0Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
-        if (zArr[0]) {
-            return;
-        }
-        if (tL_error != null) {
-            am6Var.a(0L, null, tL_error.text);
-            return;
-        }
-        try {
-            dz4 dz4Var = new dz4(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(dz4Var);
-            yy4 yy4Var = new yy4(nn2.k(arrayList), !z);
-            try {
-                CancellationSignal cancellationSignal = new CancellationSignal();
-                ik0Var.d(context, yy4Var, cancellationSignal, context.getMainExecutor(), new e68(am6Var, context, i));
-                runnableArr[0] = new sk4(cancellationSignal, (byte) 1);
-            } catch (Exception e) {
-                am6Var.a(0L, null, e.getMessage());
-            }
-        } catch (Exception e2) {
-            if4.g(e2, true);
-            am6Var.a(0L, null, e2.getMessage());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                break;
+            case 1:
+                di4 di4Var = passcodeActivity.W;
+                if (di4Var != null) {
+                    bm.f3(di4Var);
+                    passcodeActivity.W = null;
+                }
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                qb6 qb6Var = passcodeActivity.V;
+                if (qb6Var != null) {
+                    bm.f3(qb6Var);
+                    passcodeActivity.V = null;
+                    break;
+                }
+                break;
+            case 3:
+                bm.g3(new g68(passcodeActivity, (byte) 4), passcodeActivity.q0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.q0()) {
+                    for (nm2 nm2Var : passcodeActivity.n.f) {
+                        nm2Var.B(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.S = false;
+                bm.U3(passcodeActivity.r, false);
+                break;
+            default:
+                passcodeActivity.x0();
+                break;
         }
     }
 }

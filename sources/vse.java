@@ -1,108 +1,98 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
+import android.net.Uri;
+import android.os.Build;
+import android.os.SystemClock;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class vse {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+    public static hy6 a(q93 q93Var, String str, byte[] bArr, Map map) {
+        Map map2;
+        List list;
+        byte[] b;
+        w93 w93Var;
+        mab mabVar = new mab(q93Var);
+        Map map3 = Collections.EMPTY_MAP;
+        Uri parse = Uri.parse(str);
+        p5f.l(parse, "The uri must be set.");
+        w93 w93Var2 = new w93(parse, 2, bArr, map, 0L, -1L, null, 1);
+        int i = 0;
+        w93 w93Var3 = w93Var2;
+        while (true) {
             try {
-                deflaterOutputStream.write(bArr);
-                deflaterOutputStream.close();
-                deflater.end();
-                return byteArrayOutputStream.toByteArray();
-            } finally {
-            }
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read < 0) {
-                fpb.c(to9.k(i, "Not enough bytes to read: "));
-                return null;
-            }
-            i2 += read;
-        }
-        return bArr;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
-    
-        if (r0.finished() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        return r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0068, code lost:
-    
-        throw new java.lang.IllegalStateException("Inflater did not finish");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
-        Inflater inflater = new Inflater();
-        try {
-            byte[] bArr = new byte[i2];
-            byte[] bArr2 = new byte[2048];
-            int i3 = 0;
-            int i4 = 0;
-            while (!inflater.finished() && !inflater.needsDictionary() && i3 < i) {
-                int read = fileInputStream.read(bArr2);
-                if (read < 0) {
-                    throw new IllegalStateException("Invalid zip data. Stream ended after $totalBytesRead bytes. Expected " + i + " bytes");
-                }
-                inflater.setInput(bArr2, 0, read);
+                u93 u93Var = new u93(mabVar, w93Var3);
                 try {
-                    i4 += inflater.inflate(bArr, i4, i2 - i4);
-                    i3 += read;
-                } catch (DataFormatException e) {
-                    throw new IllegalStateException(e.getMessage());
+                    try {
+                        b = s61.b(u93Var);
+                        w93Var = w93Var2;
+                    } catch (ao5 e) {
+                        e = e;
+                    }
+                } catch (Throwable th) {
+                    th = th;
                 }
+                try {
+                    dg6 dg6Var = new dg6(-1L, w93Var, SystemClock.elapsedRealtime());
+                    dg6Var.d = mabVar.c;
+                    dg6Var.e = mabVar.d;
+                    dg6Var.g = b.length;
+                    eg6 eg6Var = new eg6(dg6Var);
+                    dq4 dq4Var = new dq4(b);
+                    dq4Var.c = eg6Var;
+                    hy6 hy6Var = new hy6(dq4Var);
+                    String str2 = wkc.a;
+                    try {
+                        u93Var.close();
+                    } catch (IOException unused) {
+                    }
+                    return hy6Var;
+                } catch (ao5 e2) {
+                    e = e2;
+                    w93Var2 = w93Var;
+                    int i2 = e.c;
+                    String str3 = null;
+                    if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
+                        str3 = (String) list.get(0);
+                    }
+                    if (str3 == null) {
+                        throw e;
+                    }
+                    i++;
+                    v93 a = w93Var3.a();
+                    a.a = Uri.parse(str3);
+                    w93Var3 = a.a();
+                    String str4 = wkc.a;
+                    try {
+                        u93Var.close();
+                    } catch (IOException unused2) {
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    Throwable th3 = th;
+                    String str5 = wkc.a;
+                    try {
+                        u93Var.close();
+                        throw th3;
+                    } catch (IOException unused3) {
+                        throw th3;
+                    }
+                }
+            } catch (Exception e3) {
+                throw new iy6(w93Var2, mabVar.c, mabVar.a.getResponseHeaders(), mabVar.b, e3);
             }
-            throw new IllegalStateException("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
-        } finally {
-            inflater.end();
         }
     }
 
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
+    public static boolean b(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
     }
 
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
+    public static boolean c(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
     }
 }

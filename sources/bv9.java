@@ -1,18 +1,116 @@
 // default package
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class bv9 {
-    public final boolean a;
-    public final ByteBuffer b;
-    public final MediaCodec.BufferInfo c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv9 b;
 
-    public bv9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = z;
-        this.b = byteBuffer;
-        this.c = bufferInfo;
+    public /* synthetic */ bv9(mv9 mv9Var, byte b) {
+        this.a = b;
+        this.b = mv9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        vv9 vv9Var;
+        byte b = this.a;
+        mv9 mv9Var = this.b;
+        switch (b) {
+            case 0:
+                mv9Var.U = false;
+                mv9Var.f();
+                pv9 pv9Var = mv9Var.w;
+                if (pv9Var != null) {
+                    long p = pv9Var.p();
+                    vv9 vv9Var2 = mv9Var.v;
+                    if (vv9Var2 != null && p != Long.MAX_VALUE) {
+                        vv9Var2.q = Math.max(0L, p) * 1000;
+                        Handler handler = vv9Var2.u;
+                        if (handler != null) {
+                            handler.removeCallbacks(vv9Var2.y0);
+                        }
+                    }
+                }
+                mv9Var.k();
+                pv9 pv9Var2 = mv9Var.w;
+                if (pv9Var2 != null) {
+                    pv9Var2.u();
+                    mv9Var.w = null;
+                }
+                mv9Var.Y = false;
+                fx9 fx9Var = (fx9) mv9Var.k.b;
+                fx9Var.i.post(new qw9(fx9Var, (byte) 3));
+                break;
+            case 1:
+                mv9Var.H();
+                break;
+            case 2:
+                mv9Var.r();
+                break;
+            case 3:
+                int x = mv9Var.x();
+                if (x != mv9Var.D0 && (vv9Var = mv9Var.v) != null) {
+                    mv9Var.D0 = x;
+                    vv9Var.s0 = x;
+                    Handler handler2 = vv9Var.u;
+                    if (vv9Var.r0 && handler2 != null) {
+                        handler2.post(new xh7((Object) vv9Var, x, (byte) 19));
+                    }
+                    mv9Var.j.b("display rotation applied: degrees=" + x);
+                    break;
+                }
+                break;
+            case 4:
+                mv9Var.c0();
+                break;
+            case 5:
+                mv9Var.d0 = true;
+                Handler handler3 = mv9Var.n;
+                if (handler3 != null) {
+                    handler3.post(new bv9(mv9Var, (byte) 6));
+                    break;
+                }
+                break;
+            case 6:
+                mv9Var.W();
+                break;
+            case 7:
+                pv9 pv9Var3 = mv9Var.x;
+                if (mv9Var.U && !mv9Var.Y && pv9Var3 != null && mv9Var.w == pv9Var3) {
+                    mv9Var.x = null;
+                    mv9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
+                    break;
+                }
+                break;
+            case 8:
+                if (mv9Var.U && !mv9Var.Y && !mv9Var.d0 && mv9Var.z != null) {
+                    mv9Var.j.b("active camera first frame timeout: dualActive=" + mv9Var.m0 + ", captureFrames=" + mv9Var.Z0 + ", retried=" + mv9Var.e0 + ", segmentElapsedMs=" + mv9.y(mv9Var.E0));
+                    if (!mv9Var.e0) {
+                        mv9Var.e0 = true;
+                        if (!mv9Var.m0) {
+                            mv9Var.j("active camera delivered no frames", null);
+                            break;
+                        } else {
+                            mv9Var.z("active camera delivered no frames", null, false);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (mv9Var.m0 && mv9Var.M > 0.0f) {
+                    if (mv9Var.U && !mv9Var.V && mv9Var.z != null && mv9Var.n0) {
+                        mv9Var.w("zoom requested", null, 5);
+                        break;
+                    }
+                } else {
+                    mv9Var.a();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,39 +1,45 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class wi5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class wi5 implements TextWatcher {
+    public final /* synthetic */ xi5 a;
 
-    public wi5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new ag9(looper, (byte) 4);
+    public wi5(xi5 xi5Var) {
+        this.a = xi5Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ag9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new rz9(runnable, (byte) 0));
-                break;
-            default:
-                ((ag9) obj).post(runnable);
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        xi5 xi5Var = this.a;
+        aj5 aj5Var = xi5Var.h;
+        if (xi5Var.c != 0) {
+            aj5Var.getConnectionsManager().cancelRequest(xi5Var.c, true);
+            xi5Var.c = 0;
         }
+        ui5 ui5Var = xi5Var.d;
+        if (ui5Var != null) {
+            bm.r(ui5Var);
+        }
+        xi5Var.e = null;
+        if (trim.isEmpty()) {
+            aj5Var.i0(null);
+            return;
+        }
+        ui5 ui5Var2 = new ui5(this, trim, (byte) 2);
+        xi5Var.d = ui5Var2;
+        bm.g3(ui5Var2, 300L);
     }
 
-    public /* synthetic */ wi5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

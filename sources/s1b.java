@@ -1,145 +1,206 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y1b b;
+import android.content.Context;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ s1b(y1b y1bVar, byte b) {
-        this.a = b;
-        this.b = y1bVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class s1b extends View {
+    public final TextPaint a;
+    public final yb6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
+
+    public s1b(Context context) {
+        super(context);
+        this.h = bm.M(6.0f);
+        this.n = bm.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        this.b = new yb6(true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y1b y1bVar = this.b;
-        switch (b) {
-            case 0:
-                y1bVar.b();
-                break;
-            case 1:
-                i2b i2bVar = y1bVar.a;
-                if (!y1bVar.u) {
-                    y1bVar.v = false;
-                    if (y1bVar.o) {
-                        y1bVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min((currentTimeMillis - y1bVar.m) / 1000.0f, 0.25f);
-                        float f = y1bVar.n + min;
-                        y1bVar.n = f;
-                        float f2 = y1bVar.j.f(f > ul.T1(0.1f, 1.0f, y1bVar.t), min);
-                        float f3 = y1bVar.k.f(y1bVar.n > ul.T1(0.1f, 1.0f, y1bVar.t), min);
-                        float f4 = y1bVar.i.f(y1bVar.j.b(0.5f), min);
-                        float f5 = y1bVar.h.f(y1bVar.j.b(0.5f) && y1bVar.i.b(0.5f), min);
-                        y1bVar.m = currentTimeMillis;
-                        if (y1bVar.j.c() && y1bVar.i.c() && y1bVar.h.c() && !y1bVar.p) {
-                            y1bVar.p = true;
-                            ul.e3(new s1b(y1bVar, (byte) 2));
-                        }
-                        if (y1bVar.j.c() && y1bVar.i.c() && y1bVar.h.b(0.25f) && !y1bVar.q) {
-                            y1bVar.q = true;
-                            ul.e3(new s1b(y1bVar, (byte) 3));
-                        }
-                        d2b d2bVar = y1bVar.b;
-                        if (d2bVar != null) {
-                            u1b u1bVar = y1bVar.h;
-                            t1b t1bVar = u1bVar.b;
-                            float f6 = u1bVar.e - f5;
-                            float f7 = f6 - 1.0f;
-                            t1b t1bVar2 = u1bVar.i;
-                            boolean z = t1bVar == t1bVar2;
-                            t1b t1bVar3 = u1bVar.c;
-                            boolean z2 = t1bVar3 == t1bVar2;
-                            t1b t1bVar4 = u1bVar.d;
-                            d2bVar.a(t1bVar, f7, z, t1bVar3, f6, z2, t1bVar4, f6 + 1.0f, t1bVar4 == t1bVar2);
-                        }
-                        d2b d2bVar2 = y1bVar.c;
-                        if (d2bVar2 != null) {
-                            u1b u1bVar2 = y1bVar.i;
-                            t1b t1bVar5 = u1bVar2.b;
-                            float f8 = u1bVar2.e - f4;
-                            float f9 = f8 - 1.0f;
-                            t1b t1bVar6 = u1bVar2.i;
-                            boolean z3 = t1bVar5 == t1bVar6;
-                            t1b t1bVar7 = u1bVar2.c;
-                            boolean z4 = t1bVar7 == t1bVar6;
-                            t1b t1bVar8 = u1bVar2.d;
-                            d2bVar2.a(t1bVar5, f9, z3, t1bVar7, f8, z4, t1bVar8, f8 + 1.0f, t1bVar8 == t1bVar6);
-                        }
-                        d2b d2bVar3 = y1bVar.d;
-                        if (d2bVar3 != null) {
-                            u1b u1bVar3 = y1bVar.k;
-                            t1b t1bVar9 = u1bVar3.b;
-                            float f10 = u1bVar3.e - f3;
-                            float f11 = f10 - 1.0f;
-                            t1b t1bVar10 = u1bVar3.i;
-                            boolean z5 = t1bVar9 == t1bVar10;
-                            t1b t1bVar11 = u1bVar3.c;
-                            boolean z6 = t1bVar11 == t1bVar10;
-                            t1b t1bVar12 = u1bVar3.d;
-                            d2bVar3.a(t1bVar9, f11, z5, t1bVar11, f10, z6, t1bVar12, f10 + 1.0f, t1bVar12 == t1bVar10);
-                        }
-                        i2bVar.g(0, ((x1b) y1bVar.i.c).c, true);
-                        b2b b2bVar = i2bVar.c;
-                        u1b u1bVar4 = y1bVar.h;
-                        t1b t1bVar13 = u1bVar4.b;
-                        w1b w1bVar = (w1b) t1bVar13;
-                        float f12 = u1bVar4.e - f5;
-                        float f13 = f12 - 1.0f;
-                        t1b t1bVar14 = u1bVar4.i;
-                        boolean z7 = t1bVar13 == t1bVar14;
-                        t1b t1bVar15 = u1bVar4.c;
-                        w1b w1bVar2 = (w1b) t1bVar15;
-                        boolean z8 = t1bVar15 == t1bVar14;
-                        t1b t1bVar16 = u1bVar4.d;
-                        w1b w1bVar3 = (w1b) t1bVar16;
-                        float f14 = f12 + 1.0f;
-                        boolean z9 = t1bVar16 == t1bVar14;
-                        u1b u1bVar5 = y1bVar.j;
-                        v1b v1bVar = (v1b) u1bVar5.b;
-                        float f15 = u1bVar5.e - f2;
-                        v1b v1bVar2 = (v1b) u1bVar5.c;
-                        v1b v1bVar3 = (v1b) u1bVar5.d;
-                        b2bVar.a = w1bVar;
-                        b2bVar.b = w1bVar2;
-                        b2bVar.c = w1bVar3;
-                        b2bVar.d = f13;
-                        b2bVar.e = f12;
-                        b2bVar.f = f14;
-                        b2bVar.h = z7;
-                        b2bVar.n = z8;
-                        b2bVar.r = z9;
-                        b2bVar.s = v1bVar;
-                        b2bVar.w = v1bVar2;
-                        b2bVar.x = v1bVar3;
-                        b2bVar.y = f15 - 1.0f;
-                        b2bVar.E = f15;
-                        b2bVar.F = f15 + 1.0f;
-                        b2bVar.invalidate();
-                        y1bVar.u = false;
-                        y1bVar.b();
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
+        }
+        this.e = new StaticLayout(charSequence, this.a, i - bm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        yb6 yb6Var = this.b;
+        yb6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        yb6Var.e = i2;
+        yb6Var.f = i3;
+        if (this.f) {
+            yb6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            yb6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), yb6Var);
+            yb6Var.a();
+        }
+        invalidate();
+    }
+
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        setVisibility(0);
+        long e = njc.h(i).e();
+        long n = gi3.n(savedStarGift.from_id);
+        long n2 = gi3.n(savedStarGift.gift.owner_id);
+        if (e == n) {
+            set(bm.V2(kh6.a0(null, null, savedStarGift.gift.crafted ? 2131749381 : 2131749382, kh6.r(savedStarGift.date, false))));
+        } else if (e == n2) {
+            set(bm.V2(kh6.a0(null, null, 2131749348, gi3.r(i, n), kh6.r(savedStarGift.date, false))));
+        } else {
+            set(bm.V2(kh6.a0(null, null, 2131749347, gi3.r(i, n), gi3.r(i, n2), kh6.r(savedStarGift.date, false))));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, bm.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
                         break;
                     }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
                 }
-                break;
-            case 2:
-                y1bVar.o = false;
-                y1bVar.a.c.c();
-                yya yyaVar = y1bVar.r;
-                if (yyaVar != null) {
-                    yyaVar.run();
-                    break;
-                }
-                break;
-            default:
-                yya yyaVar2 = y1bVar.s;
-                if (yyaVar2 != null) {
-                    yyaVar2.run();
-                    break;
-                }
-                break;
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -bm.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            yb6 yb6Var = this.b;
+            canvas.drawPath(yb6Var, paint);
+            int r1 = nwb.r1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(r1);
+            canvas.drawPath(yb6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + bm.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(pa7 pa7Var) {
+        TLRPC.Message message;
+        if (pa7Var == null || (message = pa7Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = pa7Var.K1;
+        long e = njc.h(i).e();
+        TLRPC.MessageAction messageAction = pa7Var.k.action;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            setVisibility(8);
+            return;
+        }
+        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+        if (peer == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = gi3.n(peer);
+        long n2 = gi3.n(tL_messageActionStarGiftUnique.peer);
+        if (e == n) {
+            set(bm.V2(kh6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749381 : 2131749382, kh6.r(pa7Var.k.date, false))));
+        } else if (e == n2) {
+            set(bm.V2(kh6.a0(null, null, 2131749348, gi3.r(i, n), kh6.r(pa7Var.k.date, false))));
+        } else {
+            set(bm.V2(kh6.a0(null, null, 2131749347, gi3.r(i, n), gi3.r(i, n2), kh6.r(pa7Var.k.date, false))));
+        }
+        setVisibility(0);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

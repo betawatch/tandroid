@@ -1,10 +1,15 @@
 // default package
 
-import java.io.Closeable;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class hpf implements Closeable {
-    public static final HashMap a = new HashMap();
+public final class hpf {
+    public final ijf a;
+    public final Long b;
+    public final jqf c;
+
+    public /* synthetic */ hpf(z0e z0eVar) {
+        this.a = (ijf) z0eVar.b;
+        this.b = (Long) z0eVar.c;
+        this.c = (jqf) z0eVar.d;
+    }
 }

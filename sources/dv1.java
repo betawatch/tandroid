@@ -1,37 +1,68 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dv1 implements zj7 {
+public final /* synthetic */ class dv1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ uv1 b;
 
-    public /* synthetic */ dv1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ dv1(uv1 uv1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = uv1Var;
     }
 
-    @Override // zj7
-    public final void a(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        uv1 uv1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                gw1 gw1Var = ((qv1) obj2).a;
-                if (i > 0 && gw1Var.getParentActivity() != null && gw1Var.fragmentView != null) {
-                    h41.b0(gw1Var).m(k97.K3(document) ? g41.H : g41.J, i, 0, 0, gw1Var.Da).j();
-                    break;
-                }
+                kw1 kw1Var = uv1Var.a;
+                kw1Var.v5 = null;
+                kw1Var.w5 = null;
+                break;
+            case 1:
+                kw1 kw1Var2 = uv1Var.a;
+                new ys8((e) kw1Var2, 8, true).show();
+                kw1Var2.getMessagesController().P3();
+                break;
+            case 2:
+                kw1 kw1Var3 = uv1Var.a;
+                new ys8((e) kw1Var3, 8, true).show();
+                kw1Var3.getMessagesController().P3();
+                break;
+            case 3:
+                kw1 kw1Var4 = uv1Var.a;
+                new ys8((e) kw1Var4, 8, true).show();
+                kw1Var4.getMessagesController().P3();
+                break;
+            case 4:
+                uv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                break;
+            case 5:
+                kw1 kw1Var5 = uv1Var.a;
+                kw1Var5.v5 = null;
+                kw1Var5.w5 = null;
+                break;
+            case 6:
+                uv1Var.a.a0.n1();
+                break;
+            case 7:
+                uv1Var.a.a0.n1();
+                break;
+            case 8:
+                kw1 kw1Var6 = uv1Var.a;
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.U0 = true;
+                kw1Var6.presentFragment(themeActivity);
                 break;
             default:
-                ((int[]) obj2)[0] = i;
-                ((ce2) obj).run();
+                kw1 kw1Var7 = uv1Var.a;
+                kw1Var7.showDialog(new ys8((e) kw1Var7, 39, false));
                 break;
         }
     }

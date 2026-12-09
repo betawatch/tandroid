@@ -1,13 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.graphics.Typeface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface b28 {
-    void a();
+public final class b28 extends c28 {
+    public final n7 M;
 
-    void s(z11 z11Var);
+    public b28(Context context) {
+        super(context, null);
+        n7 n7Var = new n7((byte) 5, context, this);
+        this.M = n7Var;
+        n7Var.setTextSize(1, 18.0f);
+        lxb.X(n7Var, nwb.G6, null);
+        lxb.D(n7Var, nwb.H6, null);
+        n7Var.setBackground(null);
+        n7Var.setSingleLine(true);
+        n7Var.setInputType(1);
+        n7Var.setTypeface(Typeface.DEFAULT);
+        lxb.l(n7Var, 30, nwb.l6, null);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
+        e(n7Var);
+        addView(n7Var, k1f.e(-1, -2, 16));
+    }
 
-    pd8 w();
+    public EditTextBoldCursor getEditText() {
+        return this.M;
+    }
 
-    void z();
+    public void setHint(String str) {
+        setText(str);
+    }
+
+    @Override // c28, fwb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
 }

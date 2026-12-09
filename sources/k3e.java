@@ -1,21 +1,15 @@
 // default package
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class k3e {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.h(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+public final class k3e {
+    public final y2e a;
+    public final Integer b;
+    public final p3f c;
+
+    public /* synthetic */ k3e(z0e z0eVar) {
+        this.a = (y2e) z0eVar.b;
+        this.b = (Integer) z0eVar.c;
+        this.c = (p3f) z0eVar.d;
     }
 }

@@ -1,29 +1,66 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class v17 extends u17 {
-    @Override // u17
-    public final f37 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        f37 f37Var = new f37();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            i8d.i("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            eg6.i("packageName should be nonempty");
-            return null;
-        }
-        f37Var.a = new h37(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return f37Var;
+public final class v17 {
+    public static final v17 c = new v17(new Bundle(), null);
+    public final Bundle a;
+    public List b;
+
+    public v17(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
     }
 
-    @Override // u17
-    public final void d(f37 f37Var) {
+    public static v17 b(Bundle bundle) {
+        if (bundle != null) {
+            return new v17(bundle, null);
+        }
+        return null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof v17)) {
+            return false;
+        }
+        v17 v17Var = (v17) obj;
+        a();
+        v17Var.a();
+        return this.b.equals(v17Var.b);
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

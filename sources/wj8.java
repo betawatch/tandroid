@@ -1,121 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface wj8 {
-    void A(int i);
+public final class wj8 extends voc {
+    public final /* synthetic */ PhotoViewer i0;
 
-    CharSequence B(int i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj8(PhotoViewer photoViewer, Context context, ai8 ai8Var) {
+        super(context, ai8Var);
+        this.i0 = photoViewer;
+    }
 
-    void C();
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.i0.R2();
+    }
 
-    int D(int i, lmc lmcVar);
-
-    void E(boolean z);
-
-    void F();
-
-    int G();
-
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2);
-
-    xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    k97 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(gw1 gw1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(lmc lmcVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    vr5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.f9;
+            this.i0.R2();
+        }
+    }
 }

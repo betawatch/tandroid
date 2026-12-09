@@ -1,146 +1,137 @@
 // default package
 
-import android.graphics.CornerPathEffect;
-import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class ta6 extends lz2 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
-    public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
+public class ta6 extends eg9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
     public int p;
-    public float q;
-    public float r;
-    public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
 
-    public ta6(boolean z) {
-        this.m = z;
-        this.c = false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ta6(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
     }
 
-    public static CornerPathEffect c() {
-        if (w == null || x != ul.M(5.0f)) {
-            int M = ul.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
+    @Override // eg9
+    public final PointF a(int i) {
+        tf9 tf9Var = this.c;
+        if (tf9Var instanceof ra6) {
+            return ((ra6) tf9Var).D0(i);
         }
-        return w;
+        return null;
     }
 
-    @Override // lz2, android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
+    @Override // eg9
+    public final void d(int i, int i2, dg9 dg9Var) {
+        if (this.b.y.r() == 0) {
+            h();
             return;
         }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                dg9Var.d = this.a;
+                h();
+            } else {
+                eg9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                dg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
             }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                if (f > lineLeft || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (f < lineLeft) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    if (Build.VERSION.SDK_INT < 28) {
-                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
-                    } else if (f7 - f6 > this.p) {
-                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
-                    }
-                    int i = this.o;
-                    if (i < 0) {
-                        f7 += i;
-                    } else if (i > 0) {
-                        f6 += i;
-                    }
-                    if (this.m) {
-                        f(f10 - (ul.M(5.0f) / 2.0f), f6, f11 + (ul.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
-                }
+        }
+    }
+
+    @Override // eg9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // eg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, dg9 dg9Var) {
+        int i;
+        int ceil;
+        tf9 tf9Var = this.c;
+        if (tf9Var != null && tf9Var.e()) {
+            uf9 uf9Var = (uf9) view.getLayoutParams();
+            int y = tf9.y(view) - ((ViewGroup.MarginLayoutParams) uf9Var).topMargin;
+            int v = tf9.v(view) + ((ViewGroup.MarginLayoutParams) uf9Var).bottomMargin;
+            int B = (tf9Var.n - tf9Var.B()) - tf9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? tf9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (tf9Var.E() + this.p) - bm.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
             }
-        } catch (Exception unused) {
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                dg9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
         }
     }
 
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
+    @Override // eg9
+    public void e() {
     }
 
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
-            return;
-        }
-        int i2 = lineCount - 1;
-        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
+    public void i() {
     }
 
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
-    }
-
-    @Override // lz2, android.graphics.Path
-    public final void reset() {
-        if (this.n) {
-            super.reset();
-        }
-    }
-
-    public ta6() {
-        this.c = false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ta6(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

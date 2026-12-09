@@ -1,38 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lo7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mo7 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class lo7 extends zaa {
+    public final /* synthetic */ byte L;
+    public boolean M;
+    public final /* synthetic */ wz0 N;
 
-    public /* synthetic */ lo7(mo7 mo7Var, byte b) {
-        this.a = b;
-        this.b = mo7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lo7(wz0 wz0Var, Context context, iwb iwbVar, byte b) {
+        super(context, iwbVar);
+        this.L = b;
+        this.N = wz0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mo7 mo7Var = this.b;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.L;
+        wz0 wz0Var = this.N;
         switch (b) {
             case 0:
-                mo7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                super.onLayout(z, i, i2, i3, i4);
+                po7 po7Var = (po7) wz0Var;
+                po7Var.c2 = bm.M(64.0f) + getMeasuredHeight();
+                po7Var.b2.G();
+                boolean z2 = this.M;
+                boolean z3 = po7Var.d;
+                if (z2 != z3) {
+                    this.M = z3;
+                    if (z3) {
+                        hf9 hf9Var = po7Var.j1;
+                        ta6 ta6Var = new ta6(po7Var.getContext(), 2, 0.6f);
+                        ta6Var.a = 1;
+                        ta6Var.p = bm.M(36.0f);
+                        hf9Var.getLayoutManager().v0(ta6Var);
+                        break;
+                    }
+                }
                 break;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mo7Var.n = floatValue;
-                View view = mo7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - mo7Var.n);
-                view.setScaleY(1.0f - mo7Var.n);
-                mo7Var.c.setColorFilter(new PorterDuffColorFilter(qo2.f(mo7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                mo7Var.a.invalidate();
+                super.onLayout(z, i, i2, i3, i4);
+                ikc ikcVar = (ikc) wz0Var;
+                ikcVar.g2 = bm.M(64.0f) + getMeasuredHeight();
+                ikcVar.f2.G();
+                boolean z4 = this.M;
+                boolean z5 = ikcVar.d;
+                if (z4 != z5) {
+                    this.M = z5;
+                    if (z5) {
+                        hf9 hf9Var2 = ikcVar.j1;
+                        ta6 ta6Var2 = new ta6(ikcVar.getContext(), 2, 0.6f);
+                        ta6Var2.a = 1;
+                        ta6Var2.p = bm.M(36.0f);
+                        hf9Var2.getLayoutManager().v0(ta6Var2);
+                        break;
+                    }
+                }
                 break;
         }
     }

@@ -1,53 +1,62 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l57 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class l57 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ l57(t57 t57Var, boolean z, k57 k57Var, String str, boolean z2) {
-        this.d = t57Var;
-        this.b = z;
-        this.e = k57Var;
-        this.f = str;
-        this.c = z2;
+    public /* synthetic */ l57(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        long j = this.b;
         switch (b) {
             case 0:
-                t57 t57Var = (t57) obj3;
-                t57Var.getClass();
-                ul.e3(new sv6(t57Var, this.b, (k57) obj2, (String) obj, tL_error, tLObject, this.c));
+                JniCommon.nativeReleaseRef(j);
+                break;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(kw1.ga(j));
+                    break;
+                }
+                break;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(kw1.ga(j));
+                    break;
+                }
+                break;
+            case 3:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    break;
+                }
                 break;
             default:
-                m2b m2bVar = (m2b) obj3;
-                m2bVar.getClass();
-                ul.e3(new sv6(m2bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(kw1.ga(j));
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ l57(m2b m2bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = m2bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
     }
 }

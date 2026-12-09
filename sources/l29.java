@@ -1,90 +1,41 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class l29 {
-    public static final uk9 a = new uk9();
-    public static final Object b = new Object();
-    public static ol7 c = null;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class l29 extends rgc {
+    public static final /* synthetic */ int b = 0;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        return Build.VERSION.SDK_INT >= 33 ? j29.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    static {
+        rgc.h(new l29());
     }
 
-    public static ol7 b() {
-        ol7 ol7Var = new ol7((byte) 24);
-        c = ol7Var;
-        a.k(ol7Var);
-        return c;
-    }
-
-    public static void c(Context context, boolean z) {
-        k29 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 28 || i2 == 30) {
-                    b();
-                    return;
-                }
-                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                long length = file.length();
-                int i3 = 0;
-                boolean z2 = file.exists() && length > 0;
-                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                long length2 = file2.length();
-                boolean z3 = file2.exists() && length2 > 0;
-                try {
-                    long a3 = a(context);
-                    File file3 = new File(context.getFilesDir(), "profileInstalled");
-                    if (file3.exists()) {
-                        try {
-                            a2 = k29.a(file3);
-                        } catch (IOException unused) {
-                            b();
-                            return;
-                        }
-                    } else {
-                        a2 = null;
-                    }
-                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                        i3 = i;
-                    } else if (z2) {
-                        i3 = 1;
-                    } else if (z3) {
-                        i3 = 2;
-                    }
-                    if (z && z3 && i3 != 1) {
-                        i3 = 2;
-                    }
-                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                        i3 = 3;
-                    }
-                    k29 k29Var = new k29(1, i3, a3, length2);
-                    if (a2 == null || !a2.equals(k29Var)) {
-                        try {
-                            k29Var.b(file3);
-                        } catch (IOException unused2) {
-                        }
-                    }
-                    b();
-                } catch (PackageManager.NameNotFoundException unused3) {
-                    b();
-                }
-            }
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ic6 ic6Var = (ic6) view;
+        ic6Var.setGravity(sgcVar.A);
+        Object obj = sgcVar.I;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = sgcVar.H;
+            lxb.X(ic6Var, intValue, obj2 instanceof iwb ? (iwb) obj2 : null);
+        } else {
+            kxb kxbVar = lxb.a;
+            ic6Var.setTag(R.id.theme_bind, null);
+            ic6Var.setTextColor((int) sgcVar.C);
         }
+        ic6Var.setTextSize(1, sgcVar.B);
+        ic6Var.setTypeface(sgcVar.r ? bm.o() : null);
+        int i = sgcVar.i;
+        ic6Var.setPadding(i, 0, i, sgcVar.k);
+        ic6Var.setText(sgcVar.m);
+    }
+
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new k31(context, null, (byte) 7);
     }
 }

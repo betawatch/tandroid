@@ -1,147 +1,120 @@
 // default package
 
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bx1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class bx1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ bx1(gk7 gk7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = gk7Var;
-        this.b = j;
-        this.h = arrayList;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
+    public /* synthetic */ bx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        Object obj = this.h;
-        Object obj2 = this.f;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                CharSequence charSequence = (CharSequence) obj;
                 int i = ChatActivityEnterView.W7;
-                chatActivityEnterView.g0 = null;
-                chatActivityEnterView.Q0(true);
-                az1 az1Var = chatActivityEnterView.F0;
-                if (az1Var != null) {
-                    az1Var.setText("");
+                chatActivityEnterView.G5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.p();
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.W7;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.O1 = floatValue;
+                yb2 F0 = chatActivityEnterView.F0();
+                if (F0 != null) {
+                    F0.setInputBubbleExtraAlpha(1.0f - floatValue);
                 }
-                e02 e02Var = chatActivityEnterView.O3;
-                if (e02Var != null) {
-                    e02Var.v(charSequence, this.c, this.d, this.e, this.b);
+                dy1 dy1Var = chatActivityEnterView.f1;
+                if (dy1Var != null) {
+                    dy1Var.invalidate();
                     break;
                 }
                 break;
-            case 1:
-                ((gk7) obj2).R0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+            case 2:
+                int i3 = ChatActivityEnterView.W7;
+                oy1 oy1Var = chatActivityEnterView.y2;
+                if (oy1Var != null) {
+                    oy1Var.setTranslationX(oy1Var.a);
+                    break;
+                }
+                break;
+            case 3:
+                int i4 = ChatActivityEnterView.W7;
+                chatActivityEnterView.b2.invalidate();
+                break;
+            case 4:
+                int i5 = ChatActivityEnterView.W7;
+                chatActivityEnterView.b2.invalidate();
+                break;
+            case 5:
+                int i6 = ChatActivityEnterView.W7;
+                chatActivityEnterView.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xz1 xz1Var = chatActivityEnterView.V0;
+                if (xz1Var != null) {
+                    xz1Var.Z();
+                    break;
+                }
+                break;
+            case 6:
+                int i7 = ChatActivityEnterView.W7;
+                chatActivityEnterView.y2.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 7:
+                int i8 = ChatActivityEnterView.W7;
+                oy1 oy1Var2 = chatActivityEnterView.y2;
+                if (oy1Var2 != null) {
+                    oy1Var2.setTranslationX(oy1Var2.a);
+                    break;
+                }
+                break;
+            case 8:
+                int i9 = ChatActivityEnterView.W7;
+                chatActivityEnterView.T6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l lVar = chatActivityEnterView.D2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                    break;
+                }
+                break;
+            case 9:
+                int i10 = ChatActivityEnterView.W7;
+                chatActivityEnterView.C2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (!chatActivityEnterView.d1) {
+                    chatActivityEnterView.i1.setAlpha(chatActivityEnterView.J1 ? 1.0f : chatActivityEnterView.C2.getTransformToSeekbarProgressStep3());
+                    chatActivityEnterView.i1.invalidate();
+                }
+                chatActivityEnterView.X0();
+                break;
+            case 10:
+                int i11 = ChatActivityEnterView.W7;
+                chatActivityEnterView.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.l2.setScaleX(bm.U1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setScaleY(bm.U1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setAlpha(floatValue2);
+                break;
+            case 11:
+                int i12 = ChatActivityEnterView.W7;
+                chatActivityEnterView.v(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                TLObject tLObject = (TLObject) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.d;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    qh7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    qh7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                    }
-                }
-                boolean z2 = this.c;
-                long j = this.b;
-                if (tL_starGiftUnique == null || wz7.o(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(dk.b).b != j)) {
-                    int i3 = this.e + 1;
-                    if (i3 < wz7.b.length) {
-                        ul.f3(new ax1(i2, i3, j, str, z2), r0[i3]);
-                        break;
-                    }
-                }
-                if (tL_starGiftUnique != null) {
-                    c.D(i2).B().i(tL_starGiftUnique);
-                    x4b.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = pk9.c0;
-                    if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean o = wz7.o(tL_starGiftUnique);
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        int size = arrayList2.size();
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj3 = arrayList2.get(i4);
-                            i4++;
-                            WeakReference weakReference = (WeakReference) obj3;
-                            gk9 gk9Var = (gk9) weakReference.get();
-                            if (gk9Var == null) {
-                                arrayList.remove(weakReference);
-                            } else {
-                                ArrayList arrayList3 = gk9Var.e;
-                                if (gk9Var.a == i2) {
-                                    if (gk9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
-                                        int i5 = 0;
-                                        while (true) {
-                                            if (i5 < arrayList3.size()) {
-                                                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
-                                                if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
-                                                    i5++;
-                                                } else if (wz7.o(tL_starGiftUnique2)) {
-                                                    if (o) {
-                                                        arrayList3.set(i5, tL_starGiftUnique);
-                                                        mkc mkcVar = gk9Var.d;
-                                                        if (mkcVar != null) {
-                                                            mkcVar.a(Boolean.FALSE);
-                                                        }
-                                                    } else {
-                                                        gk9Var.q(tL_starGiftUnique2);
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
+                int i13 = ChatActivityEnterView.W7;
+                chatActivityEnterView.B7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.q2();
                 break;
         }
-    }
-
-    public /* synthetic */ bx1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
-        this.f = tLObject;
-        this.d = i;
-        this.c = z;
-        this.b = j;
-        this.e = i2;
-        this.h = str;
-    }
-
-    public /* synthetic */ bx1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.h = charSequence;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = j;
     }
 }

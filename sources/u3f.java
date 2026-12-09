@@ -1,33 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class u3f {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+public final class u3f implements sy7 {
+    public static final u3f a = new u3f();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2 = b & 255;
-        int i3 = b & 3;
-        if (i3 != 0) {
-            i = 2;
-            if (i3 != 1 && i3 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        throw null;
     }
 }

@@ -1,19 +1,33 @@
 // default package
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bw5 extends gcd implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class bw5 implements e59, caa {
+    public final Object a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bw5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public /* synthetic */ bw5(Object obj) {
+        this.a = obj;
+    }
+
+    public static bw5 a(Object obj) {
+        if (obj != null) {
+            return new bw5(obj);
+        }
+        c9d.i("instance cannot be null");
+        return null;
+    }
+
+    public final Object b() {
+        if (hsd.b == null) {
+            hsd.b = new d50();
+        }
+        synchronized (hsd.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    }
+
+    @Override // f59
+    public final Object get() {
+        return this.a;
     }
 }

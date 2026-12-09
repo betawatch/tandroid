@@ -1,65 +1,57 @@
 // default package
 
-import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q26 implements xu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ boolean c;
-
-    public /* synthetic */ q26(FrameLayout frameLayout, boolean z, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class q26 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
     }
 
-    @Override // xu3
-    public final void a(jxa jxaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                i36 i36Var = (i36) frameLayout;
-                k28 k28Var = i36Var.V0;
-                if (jxaVar == i36Var.f1) {
-                    i36Var.f1 = null;
-                    if (!z2) {
-                        k28Var.setVisibility(8);
-                    }
-                    k28Var.setMaskProvider(null);
-                    break;
-                }
-                break;
-            case 1:
-                i36 i36Var2 = (i36) frameLayout;
-                d36 d36Var = i36Var2.g1;
-                if (jxaVar == i36Var2.m1) {
-                    i36Var2.m1 = null;
-                    if (!z2) {
-                        d36Var.setVisibility(8);
-                        pd8.e(i36Var2.p1).g();
-                        d36Var.getAdapter().f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                q67 q67Var = (q67) frameLayout;
-                if (!z) {
-                    q67Var.M = null;
-                    q67Var.setVisibility(z2 ? 8 : 0);
-                    if (q67Var.P && z2) {
-                        q67Var.P = false;
-                        q67Var.b.setLayoutManager(q67Var.getNeededLayoutManager());
-                        q67Var.K = true;
-                        q67Var.o(true);
-                        break;
-                    }
-                }
-                break;
+    public static boolean a(Object obj, Object obj2) {
+        int i;
+        if (obj == null) {
+            return obj2 == null;
         }
+        if (obj2 != null) {
+            try {
+                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
+                    JSONObject jSONObject = (JSONObject) obj;
+                    JSONObject jSONObject2 = (JSONObject) obj2;
+                    if (jSONObject.length() == jSONObject2.length()) {
+                        Iterator<String> keys = jSONObject.keys();
+                        while (keys.hasNext()) {
+                            String next = keys.next();
+                            if (jSONObject2.has(next)) {
+                                o5f.h(next);
+                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
+                                }
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
+                        return obj.equals(obj2);
+                    }
+                    JSONArray jSONArray = (JSONArray) obj;
+                    JSONArray jSONArray2 = (JSONArray) obj2;
+                    if (jSONArray.length() == jSONArray2.length()) {
+                        for (0; i < jSONArray.length(); i + 1) {
+                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
+                        }
+                        return true;
+                    }
+                }
+            } catch (JSONException unused) {
+            }
+        }
+        return false;
     }
 }

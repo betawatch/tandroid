@@ -1,121 +1,28 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.Log;
-import j$.util.DesugarArrays;
-import j$.util.Optional;
-import j$.util.function.Function$-CC;
-import java.io.File;
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.function.Function;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLRPC;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c10 implements Function {
-    public final /* synthetic */ byte a;
+public final class c10 extends AudioDeviceCallback {
+    public final /* synthetic */ e10 a;
 
-    public /* synthetic */ c10(byte b) {
-        this.a = b;
+    public c10(e10 e10Var) {
+        this.a = e10Var;
     }
 
-    public final /* synthetic */ Function andThen(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$andThen(this, function);
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
+        this.a.o();
     }
 
-    @Override // java.util.function.Function
-    public final Object apply(Object obj) {
-        String lambda$poll$9;
-        long j;
-        int[] array;
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
-            case 1:
-                return Long.valueOf(ai3.n((TLRPC.Peer) obj));
-            case 2:
-                return Long.valueOf(((k97) obj).a1());
-            case 3:
-                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
-                return lambda$poll$9;
-            case 4:
-                String name = ((File) obj).getName();
-                name.getClass();
-                if (name.equals("trigger-type-anomaly")) {
-                    return 8;
-                }
-                return !name.equals("trigger-type-oom") ? 0 : 7;
-            case 5:
-                File file = (File) obj;
-                try {
-                    f23 f23Var = h23.g;
-                    String f = h23.f(file);
-                    f23Var.getClass();
-                    try {
-                        JsonReader jsonReader = new JsonReader(new StringReader(f));
-                        try {
-                            n90 h = f23.h(jsonReader);
-                            jsonReader.close();
-                            return Optional.of(h);
-                        } catch (Throwable th) {
-                            try {
-                                jsonReader.close();
-                            } catch (Throwable th2) {
-                                th.addSuppressed(th2);
-                            }
-                            throw th;
-                        }
-                    } catch (IllegalStateException e) {
-                        throw new IOException(e);
-                    }
-                } catch (IOException e2) {
-                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
-                    return Optional.empty();
-                }
-            case 6:
-                return Integer.valueOf(((k97) obj).f1());
-            case 7:
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
-                if (channelParticipant == null) {
-                    return null;
-                }
-                return channelParticipant.banned_rights;
-            case 8:
-                return Long.valueOf(ai3.n(((TLRPC.GroupCallParticipant) obj).peer));
-            case 9:
-                return Long.valueOf(ai3.n(((TLRPC.GroupCallParticipant) obj).peer));
-            case 10:
-                return ((i03) obj).a;
-            case 11:
-                String str = (String) obj;
-                Pattern pattern = Utilities.a;
-                try {
-                    j = Long.parseLong(str);
-                } catch (Exception unused) {
-                    j = 0;
-                }
-                return Long.valueOf(j);
-            case 12:
-                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new an((byte) 8)).toArray();
-                return array;
-            case 13:
-                return String.valueOf((Long) obj);
-            case 14:
-                return qh7.V2((int[]) obj);
-            case 15:
-                return ((i03) obj).a;
-            default:
-                return ((lcc) obj).b;
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
+        e10 e10Var = this.a;
+        if (wkc.l(audioDeviceInfoArr, (AudioDeviceInfo) e10Var.s)) {
+            e10Var.s = null;
         }
-    }
-
-    public final /* synthetic */ Function compose(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$compose(this, function);
+        e10Var.o();
     }
 }

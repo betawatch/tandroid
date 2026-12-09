@@ -1,33 +1,40 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hbb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+public final class hbb extends ImageReceiver {
+    public final /* synthetic */ iwb K1;
+    public final /* synthetic */ ibb L1;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - ul.M(24.0f))) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hbb(ibb ibbVar, iwb iwbVar) {
+        super(null);
+        this.L1 = ibbVar;
+        this.K1 = iwbVar;
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        ibb ibbVar = this.L1;
+        ImageView imageView = ibbVar.K;
+        if ((drawable instanceof BitmapDrawable) && ibbVar.L == 0) {
+            int J0 = bm.J0(((BitmapDrawable) drawable).getBitmap());
+            ibbVar.L = J0;
+            if (J0 == -1 || J0 == 0) {
+                int i3 = nwb.q5;
+                iwb iwbVar = this.K1;
+                ibbVar.L = nwb.w0(i3, iwbVar);
+                lxb.B(imageView, nwb.b0(bm.M(12.0f), ibbVar.L), lxb.M(i3), iwbVar);
+            } else {
+                imageView.setBackground(nwb.b0(bm.M(12.0f), ibbVar.L));
+            }
+            invalidate();
         }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+        return super.h0(drawable, str, i, z, i2);
     }
 }

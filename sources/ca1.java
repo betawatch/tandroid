@@ -1,437 +1,121 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.WeakHashMap;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.WallpapersListActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ca1 extends kua {
-    public final /* synthetic */ byte T;
-    public Object U;
+public final /* synthetic */ class ca1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.T = b;
-        this.U = obj;
+    public /* synthetic */ ca1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // kua
-    public final boolean H() {
-        switch (this.T) {
-            case 3:
-            case 9:
-                return false;
-            default:
-                return super.H();
-        }
-    }
-
-    @Override // kua
-    public final boolean I() {
-        switch (this.T) {
-            case 9:
-                return false;
-            default:
-                return super.I();
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view) {
-        switch (this.T) {
-            case 2:
-                if (view instanceof w44) {
-                    ViewGroup.LayoutParams layoutParams = ((w44) view).getLayoutParams();
-                    if (layoutParams == null) {
-                        layoutParams = new FrameLayout.LayoutParams(-1, -2);
-                    }
-                    if (layoutParams instanceof FrameLayout.LayoutParams) {
-                        ((FrameLayout.LayoutParams) layoutParams).gravity = 87;
-                    }
-                    view.setLayoutParams(layoutParams);
-                }
-                super.addView(view);
-                break;
-            default:
-                super.addView(view);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        t25 t25Var;
-        switch (this.T) {
-            case 4:
-                super.dispatchDraw(canvas);
-                break;
-            case 8:
-                yia yiaVar = (yia) this.U;
-                yiaVar.p0();
-                super.dispatchDraw(canvas);
-                t25Var = ((e) yiaVar).glassEngine;
-                t25Var.g();
-                if (!yiaVar.O) {
-                    ul.P(canvas, this, yiaVar.getThemedColor(svb.d6), yiaVar.d0, 1.0f);
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.T) {
-            case 6:
-                if (motionEvent.getY() < ((ga7) this.U).U) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // kua
-    public final Drawable getNewDrawable() {
-        switch (this.T) {
-            case 3:
-                if (!fma.C0) {
-                    break;
-                } else {
-                    int x0 = svb.x0(null, svb.ua, false);
-                    ColorDrawable colorDrawable = (ColorDrawable) this.U;
-                    if (colorDrawable == null || colorDrawable.getColor() != x0) {
-                        this.U = new ColorDrawable(x0);
-                    }
-                    break;
-                }
-            case 6:
-                Drawable m = ((ew1) ((ga7) this.U).d0.G).m();
-                if (m == null) {
-                    break;
-                }
-                break;
-        }
-        return super.getNewDrawable();
-    }
-
-    @Override // kua
-    public final boolean getNewDrawableMotion() {
-        switch (this.T) {
-            case 3:
-                return !fma.C0 && super.getNewDrawableMotion();
-            default:
-                return super.getNewDrawableMotion();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x01b7  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01a6  */
-    @Override // kua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        qi4 qi4Var;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13 = 16;
-        int i14 = 5;
-        int i15 = -1;
-        int i16 = 8;
-        int i17 = 1;
-        switch (this.T) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.Poll poll;
+        byte b = this.a;
+        byte b2 = 3;
+        byte b3 = 0;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((oa1) this.U).b0();
+                ta1 ta1Var = (ta1) obj;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
+                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
+                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
+                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
+                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
+                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
+                    tL_updates.updates.add(tL_updateDeleteMessages);
+                    ta1Var.getMessagesController().Z3(tL_updates, false);
+                    if (tL_messages_affectedFoundMessages.offset != 0) {
+                        TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
+                        tL_messages_deletePhoneCallHistory.revoke = z;
+                        ta1Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new ca1(b3, ta1Var, z));
+                        break;
+                    }
+                }
                 break;
             case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                ContactsActivity contactsActivity = (ContactsActivity) this.U;
-                contactsActivity.c0();
-                hta htaVar = contactsActivity.n;
-                if (htaVar != null) {
-                    kw2 kw2Var = contactsActivity.b;
-                    htaVar.Y((kw2Var == null || kw2Var.J) ? false : true, true);
-                }
-                contactsActivity.d0();
+                bm.f3(new bg7(obj, (Object) tLObject, z, (byte) 10));
                 break;
             case 2:
-                int childCount = getChildCount();
-                int J = J();
-                int paddingLeft = getPaddingLeft();
-                int paddingRight = (i3 - i) - getPaddingRight();
-                int paddingTop = getPaddingTop();
-                int i18 = i4 - i2;
-                int paddingBottom = i18 - getPaddingBottom();
-                int i19 = 0;
-                while (i19 < childCount) {
-                    View childAt = getChildAt(i19);
-                    if (childAt.getVisibility() != 8) {
-                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                        int measuredWidth = childAt.getMeasuredWidth();
-                        int measuredHeight = childAt.getMeasuredHeight();
-                        int i20 = layoutParams.gravity;
-                        if (i20 == -1) {
-                            i20 = 51;
-                        }
-                        int absoluteGravity = Gravity.getAbsoluteGravity(i20, getLayoutDirection());
-                        int i21 = i20 & yt7.w1;
-                        int i22 = absoluteGravity & 7;
-                        if (i22 == i17) {
-                            i5 = (((paddingRight - paddingLeft) - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
-                            i6 = layoutParams.rightMargin;
-                        } else if (i22 != 5) {
-                            i7 = layoutParams.leftMargin + paddingLeft;
-                            if (i21 == i13) {
-                                if (i21 == 48) {
-                                    i9 = layoutParams.topMargin;
-                                } else if (i21 != 80) {
-                                    i9 = layoutParams.topMargin;
-                                } else {
-                                    i8 = (paddingBottom - measuredHeight) - layoutParams.bottomMargin;
-                                }
-                                i8 = i9 + paddingTop;
-                            } else {
-                                i8 = (((((paddingBottom - paddingTop) - measuredHeight) / 2) + paddingTop) + layoutParams.topMargin) - layoutParams.bottomMargin;
-                            }
-                            if (childAt instanceof w44) {
-                                WeakHashMap weakHashMap = gpc.a;
-                                zad a = zoc.a(this);
-                                int i23 = a != null ? a.a.f(8).d : 0;
-                                i8 = (i23 <= 0 || (qi4Var = ((vi4) this.U).L) == null || !qi4Var.b.y) ? ul.Q1() ? i18 - measuredHeight : (i18 + J) - measuredHeight : (i18 - i23) - ul.M(200.0f);
-                            }
-                            childAt.layout(i7, i8, measuredWidth + i7, i8 + measuredHeight);
-                        } else {
-                            i5 = paddingRight - measuredWidth;
-                            i6 = layoutParams.rightMargin;
-                        }
-                        i7 = i5 - i6;
-                        if (i21 == i13) {
-                        }
-                        if (childAt instanceof w44) {
-                        }
-                        childAt.layout(i7, i8, measuredWidth + i7, i8 + measuredHeight);
-                    }
-                    i19++;
-                    i13 = 16;
-                    i17 = 1;
+                eb2 eb2Var = (eb2) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    eb2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new mjc((byte) 11, eb2Var, z));
+                    break;
+                } else {
+                    bm.f3(new ya2(eb2Var, b2));
+                    break;
                 }
-                K();
-                break;
             case 3:
-            case 5:
-            case 6:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
+                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 4:
-                ja6 ja6Var = (ja6) this.U;
-                int scrollY = ja6Var.K.getScrollY();
-                super.onLayout(z, i, i2, i3, i4);
-                if (scrollY != ja6Var.K.getScrollY()) {
-                    ja6Var.K.setTranslationY(r0.getScrollY() - scrollY);
-                    ja6Var.K.animate().cancel();
-                    ja6Var.K.animate().translationY(0.0f).setDuration(250L).setInterpolator(jb.w).start();
+                bm.f3(new bg7(obj, (Object) tLObject, z, (byte) 21));
+                break;
+            case 5:
+                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
+                break;
+            case 6:
+                xi7 xi7Var = (xi7) obj;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    if (z) {
+                        for (int i = 0; i < updates.updates.size(); i++) {
+                            TLRPC.Update update = updates.updates.get(i);
+                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
+                                xi7Var.F0 = System.currentTimeMillis() - 4000;
+                            }
+                        }
+                    }
+                    xi7Var.Z3(updates, false);
                     break;
                 }
                 break;
             case 7:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.U;
-                int childCount2 = getChildCount();
-                int emojiPadding = J() <= ul.M(20.0f) ? popupNotificationActivity.b.getEmojiPadding() : 0;
-                int i24 = 0;
-                while (i24 < childCount2) {
-                    View childAt2 = getChildAt(i24);
-                    if (childAt2.getVisibility() != i16) {
-                        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) childAt2.getLayoutParams();
-                        int measuredWidth2 = childAt2.getMeasuredWidth();
-                        int measuredHeight2 = childAt2.getMeasuredHeight();
-                        int i25 = layoutParams2.gravity;
-                        if (i25 == i15) {
-                            i25 = 51;
-                        }
-                        int i26 = i25 & yt7.w1;
-                        int i27 = i25 & 7;
-                        int i28 = i27 != 1 ? i27 != i14 ? layoutParams2.leftMargin : (i3 - measuredWidth2) - layoutParams2.rightMargin : ((((i3 - i) - measuredWidth2) / 2) + layoutParams2.leftMargin) - layoutParams2.rightMargin;
-                        if (i26 == 16) {
-                            i10 = ((((i4 - emojiPadding) - i2) - measuredHeight2) / 2) + layoutParams2.topMargin;
-                            i11 = layoutParams2.bottomMargin;
-                        } else if (i26 != 80) {
-                            i12 = layoutParams2.topMargin;
-                            if (!popupNotificationActivity.b.U0(childAt2)) {
-                                i12 = getMeasuredHeight();
-                                if (emojiPadding != 0) {
-                                    i12 -= emojiPadding;
-                                }
-                            } else if (childAt2 == popupNotificationActivity.b.C2) {
-                                i12 = ((popupNotificationActivity.F.getMeasuredHeight() + popupNotificationActivity.F.getTop()) - childAt2.getMeasuredHeight()) - layoutParams2.bottomMargin;
-                                i28 = ((popupNotificationActivity.F.getMeasuredWidth() + popupNotificationActivity.F.getLeft()) - childAt2.getMeasuredWidth()) - layoutParams2.rightMargin;
-                            }
-                            childAt2.layout(i28, i12, i28 + measuredWidth2, measuredHeight2 + i12);
-                        } else {
-                            i10 = xg4.f(i4, emojiPadding, i2, measuredHeight2);
-                            i11 = layoutParams2.bottomMargin;
-                        }
-                        i12 = i10 - i11;
-                        if (!popupNotificationActivity.b.U0(childAt2)) {
-                        }
-                        childAt2.layout(i28, i12, i28 + measuredWidth2, measuredHeight2 + i12);
-                    }
-                    i24++;
-                    i14 = 5;
-                    i15 = -1;
-                    i16 = 8;
-                }
-                K();
+                bm.f3(new nh7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ata ataVar;
-        switch (this.T) {
-            case 0:
-                ((oa1) this.U).c0();
-                super.onMeasure(i, i2);
-                break;
-            case 1:
-                ContactsActivity contactsActivity = (ContactsActivity) this.U;
-                ataVar = ((e) contactsActivity).simpleActionBar;
-                measureChildWithMargins(ataVar, i, 0, i2, 0);
-                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = contactsActivity.d.getPaddingTop() + ((ViewGroup.MarginLayoutParams) contactsActivity.d.getLayoutParams()).topMargin;
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-            case 3:
-            case 6:
             case 8:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 4:
-                ja6 ja6Var = (ja6) this.U;
-                super.onMeasure(i, i2);
-                J();
-                int i3 = this.f;
-                if (i3 != 0 && i3 < ul.M(20.0f)) {
-                    ja6Var.G.clearFocus();
-                    ja6Var.L.clearFocus();
-                }
-                ja6Var.I.setVisibility(this.f <= ul.M(20.0f) ? 0 : 8);
-                break;
-            case 5:
-                im6 im6Var = (im6) this.U;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) im6Var.O.getLayoutParams();
-                int M = im6Var.s1() ? ul.M(226.0f) : 0;
-                if (im6Var.s1() && J() > ul.M(20.0f)) {
-                    M -= J();
-                }
-                z31 z31Var = z31.x;
-                if (z31Var == null || !z31Var.m) {
-                    marginLayoutParams.bottomMargin = ul.M(14.0f) + M;
-                } else {
-                    super.onMeasure(i, i2);
-                    marginLayoutParams.bottomMargin = f10.A(10.0f, z31.x.e.getMeasuredHeight() + ul.M(14.0f), M);
-                }
-                int i4 = ul.Q1() ? 0 : ul.m;
-                ((ViewGroup.MarginLayoutParams) im6Var.V.getLayoutParams()).topMargin = ul.M(16.0f) + i4;
-                ((ViewGroup.MarginLayoutParams) im6Var.X.getLayoutParams()).topMargin = ul.M(16.0f) + i4;
-                ((ViewGroup.MarginLayoutParams) im6Var.W.getLayoutParams()).topMargin = ul.M(16.0f) + i4;
-                TextView textView = im6Var.g0;
-                if (textView != null) {
-                    ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = ul.M(16.0f) + i4;
-                }
-                if (im6Var.n0.getMinimumHeight() != i4) {
-                    im6Var.n0.setMinimumHeight(i4);
-                }
-                if (J() > ul.M(20.0f) && im6Var.c.getVisibility() != 8 && !ul.C1() && !im6Var.b0) {
-                    ValueAnimator valueAnimator = im6Var.d;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    im6Var.c.setVisibility(8);
-                }
-                super.onMeasure(i, i2);
-                break;
-            case 7:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.U;
-                View.MeasureSpec.getMode(i);
-                View.MeasureSpec.getMode(i2);
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                if (J() <= ul.M(20.0f)) {
-                    size2 -= popupNotificationActivity.b.getEmojiPadding();
-                }
-                int i5 = size2;
-                int childCount = getChildCount();
-                for (int i6 = 0; i6 < childCount; i6++) {
-                    View childAt = getChildAt(i6);
-                    if (childAt.getVisibility() != 8) {
-                        if (popupNotificationActivity.b.U0(childAt)) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                        } else if (childAt == popupNotificationActivity.b.C2) {
-                            measureChildWithMargins(childAt, i, 0, i2, 0);
-                        } else {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(ul.M(10.0f), ul.M(2.0f) + i5), TLObject.FLAG_30));
-                        }
-                    }
-                }
+                p pVar = (p) obj;
+                pVar.getClass();
+                bm.f3(new nh7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 11));
                 break;
             case 9:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((jrb) this.U).c.getMeasuredHeight() + ul.M(24.0f));
+                bm.f3(new wd8((qe8) obj, tL_error, tLObject, z));
+                break;
+            case 10:
+                eh8 eh8Var = (eh8) obj;
+                if (tLObject != null) {
+                    bm.f3(new ox6((Object) eh8Var, (Object) tLObject, z, (byte) 12));
+                    break;
+                }
+                break;
+            case 11:
+                fgc fgcVar = (fgc) obj;
+                fgcVar.getClass();
+                bm.f3(new nh7((Object) fgcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 20));
+                break;
+            case 12:
+                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
+                break;
+            default:
+                bm.f3(new ymc((WallpapersListActivity) obj, tLObject, z, b2));
                 break;
         }
-    }
-
-    @Override // kua, kvb
-    public final void updateColors() {
-        switch (this.T) {
-            case 8:
-                try {
-                    ((yia) this.U).q0();
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca1(Context context, fp5 fp5Var) {
-        super(context, fp5Var);
-        this.T = (byte) 3;
     }
 }

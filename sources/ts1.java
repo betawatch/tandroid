@@ -1,267 +1,359 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.os.SystemClock;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ts1 extends ChatActivityEnterView {
-    public int X7;
-    public int Y7;
-    public int Z7;
-    public final /* synthetic */ gw1 a8;
+public final class ts1 extends mrc {
+    public final /* synthetic */ byte W;
+    public final /* synthetic */ Object a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ts1(gw1 gw1Var, Activity activity, kua kuaVar, gw1 gw1Var2, boolean z, nvb nvbVar) {
-        super(activity, kuaVar, gw1Var2, z, nvbVar);
-        this.a8 = gw1Var;
+    public /* synthetic */ ts1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.W = b;
+        this.a0 = obj;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void Q0(boolean z) {
-        super.Q0(z);
-        gw1 gw1Var = this.a8;
-        nn1 nn1Var = gw1Var.lc;
-        if (nn1Var != null) {
-            ul.e3(nn1Var);
-            gw1Var.lc = null;
-        }
-    }
-
-    public final void U2() {
-        a aVar;
-        n63 n63Var;
-        n63 n63Var2;
-        gw1 gw1Var = this.a8;
-        aVar = ((e) gw1Var).actionBar;
-        final byte b = 0;
-        if (aVar.C() || gw1Var.b8()) {
-            ValueAnimator valueAnimator = gw1Var.P9;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator valueAnimator2 = gw1Var.O9;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            gw1Var.d0 = 0;
-            this.c4 = false;
-            return;
-        }
-        int backgroundTop = getBackgroundTop();
-        int i = gw1Var.d0;
-        final byte b2 = 1;
-        if (i != 0 && backgroundTop != i && this.X7 == gw1Var.m1.getMeasuredHeight()) {
-            int i2 = (this.I2 + gw1Var.d0) - backgroundTop;
-            setAnimatedTop(i2);
-            this.n2.invalidate();
-            ValueAnimator valueAnimator3 = gw1Var.O9;
-            if (valueAnimator3 != null) {
-                valueAnimator3.removeAllListeners();
-                gw1Var.O9.cancel();
-            }
-            View view = this.v2;
-            if (view != null && view.getVisibility() == 0) {
-                this.v2.setTranslationY(((1.0f - getTopViewEnterProgress()) * this.v2.getLayoutParams().height) + this.I2);
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(i2, 0.0f);
-            gw1Var.O9 = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ss1
-                public final /* synthetic */ ts1 b;
-
-                {
-                    this.b = this;
+    @Override // mrc
+    public final void A(int i) {
+        switch (this.W) {
+            case 0:
+                if (i == 0) {
+                    kw1 kw1Var = (kw1) this.a0;
+                    if (kw1Var.H1) {
+                        kw1Var.H1 = false;
+                        kw1Var.F1.h.clear();
+                        break;
+                    }
                 }
+                break;
+        }
+    }
 
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator4) {
-                    byte b3 = b;
-                    ts1 ts1Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            gw1 gw1Var2 = ts1Var.a8;
-                            float floatValue = ((Float) valueAnimator4.getAnimatedValue()).floatValue();
-                            ts1Var.setAnimatedTop((int) floatValue);
-                            View view2 = ts1Var.v2;
-                            if (view2 == null || view2.getVisibility() != 0) {
-                                gw1Var2.N7();
-                                gw1Var2.P7();
-                            } else {
-                                ts1Var.v2.setTranslationY(((1.0f - ts1Var.getTopViewEnterProgress()) * ts1Var.v2.getLayoutParams().height) + floatValue);
+    @Override // mrc
+    public final int H() {
+        switch (this.W) {
+            case 10:
+                return 12;
+            default:
+                return super.H();
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:48:? A[RETURN, SYNTHETIC] */
+    @Override // mrc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(MotionEvent motionEvent) {
+        byte b;
+        View F;
+        int S;
+        byte b2 = this.W;
+        Object obj = this.a0;
+        switch (b2) {
+            case 0:
+                vs1 vs1Var = ((kw1) obj).E1;
+                return vs1Var != null && vs1Var.b > 0.5f;
+            case 8:
+                kib kibVar = (kib) obj;
+                View currentView = kibVar.h1.getCurrentView();
+                if (currentView instanceof fib) {
+                    if (getCurrentPosition() > 0) {
+                        kibVar.A0();
+                    } else {
+                        fib fibVar = (fib) currentView;
+                        ArrayList arrayList = fibVar.M;
+                        hf9 hf9Var = fibVar.f;
+                        if (fibVar.a == 0 && motionEvent != null && (F = hf9Var.F(motionEvent.getX(), motionEvent.getY() - fibVar.e.getPaddingTop())) != null && (S = RecyclerView.S(F)) >= 0 && S < arrayList.size()) {
+                            uhb uhbVar = (uhb) arrayList.get(S);
+                            if (uhbVar.a == 3 && !uhbVar.n) {
+                                boolean z = kh6.a0;
+                                float x = motionEvent.getX();
+                                if (!z ? x > bm.M(100.0f) : x < fibVar.getWidth() - bm.M(100.0f)) {
+                                    b = uhbVar.i;
+                                    if (b != -1) {
+                                        kibVar.C1 = b;
+                                        if (b == 3) {
+                                            if (!kibVar.n1.isEmpty() && !kibVar.o1.isEmpty()) {
+                                                kibVar.D1 = b;
+                                            }
+                                        } else if (b != 4) {
+                                            kibVar.D1 = b;
+                                        } else if (!kibVar.j1.isEmpty() && !kibVar.k1.isEmpty()) {
+                                            kibVar.D1 = b;
+                                        }
+                                        fibVar.g(true);
+                                        fibVar.f(true);
+                                    }
+                                    if (b != -1) {
+                                        return false;
+                                    }
+                                    kibVar.A0();
+                                }
                             }
-                            ts1Var.n2.invalidate();
-                            ts1Var.invalidate();
-                            break;
-                        default:
-                            ts1Var.F0.setOffsetY(((Float) valueAnimator4.getAnimatedValue()).floatValue());
-                            break;
+                        }
+                        b = -1;
+                        if (b != -1) {
+                        }
+                        if (b != -1) {
+                        }
                     }
                 }
-            });
-            gw1Var.O9.addListener(new f91((Object) this, (byte) 8));
-            gw1Var.O9.setDuration(G0());
-            ValueAnimator valueAnimator4 = gw1Var.O9;
-            n63 n63Var3 = uc2.V;
-            if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (n63Var2 = this.G1) != null) {
-                n63Var3 = n63Var2;
-            }
-            valueAnimator4.setInterpolator(n63Var3);
-            gw1Var.O9.setStartDelay(getLineAnimationDelay());
-            if (!gw1Var.N9) {
-                gw1Var.O9.start();
-            }
-            gw1Var.N7();
-            gw1Var.P7();
-            gw1Var.d0 = 0;
-        } else if (this.X7 != gw1Var.m1.getMeasuredHeight()) {
-            gw1Var.d0 = 0;
+                return true;
+            default:
+                return super.c(motionEvent);
         }
-        if (this.c4) {
-            float scrollY = (this.Z7 - this.F0.getScrollY()) + (this.Y7 - this.F0.getMeasuredHeight());
-            az1 az1Var = this.F0;
-            az1Var.setOffsetY(az1Var.getOffsetY() - scrollY);
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.F0.getOffsetY(), 0.0f);
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ss1
-                public final /* synthetic */ ts1 b;
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // mrc, android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        switch (this.W) {
+            case 4:
+                return false;
+            default:
+                return super.canScrollHorizontally(i);
+        }
+    }
 
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator42) {
-                    byte b3 = b2;
-                    ts1 ts1Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            gw1 gw1Var2 = ts1Var.a8;
-                            float floatValue = ((Float) valueAnimator42.getAnimatedValue()).floatValue();
-                            ts1Var.setAnimatedTop((int) floatValue);
-                            View view2 = ts1Var.v2;
-                            if (view2 == null || view2.getVisibility() != 0) {
-                                gw1Var2.N7();
-                                gw1Var2.P7();
-                            } else {
-                                ts1Var.v2.setTranslationY(((1.0f - ts1Var.getTopViewEnterProgress()) * ts1Var.v2.getLayoutParams().height) + floatValue);
-                            }
-                            ts1Var.n2.invalidate();
-                            ts1Var.invalidate();
-                            break;
-                        default:
-                            ts1Var.F0.setOffsetY(((Float) valueAnimator42.getAnimatedValue()).floatValue());
-                            break;
+    @Override // mrc
+    public final boolean d(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 1:
+                return getCurrentPosition() != 2;
+            case 4:
+                zs7 zs7Var = (zs7) this.a0;
+                vs7[] vs7VarArr = zs7Var.b;
+                int length = vs7VarArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        us7 us7Var = vs7VarArr[i].g;
+                        if (!js8.A(us7Var) || !us7Var.v3) {
+                            i++;
+                        }
+                    } else if (!zs7Var.a1(false)) {
+                        return true;
                     }
                 }
-            });
-            ValueAnimator valueAnimator5 = gw1Var.P9;
-            if (valueAnimator5 != null) {
-                valueAnimator5.cancel();
-            }
-            gw1Var.P9 = ofFloat2;
-            ofFloat2.setDuration(G0());
-            n63 n63Var4 = uc2.V;
-            if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (n63Var = this.G1) != null) {
-                n63Var4 = n63Var;
-            }
-            ofFloat2.setInterpolator(n63Var4);
-            ofFloat2.setStartDelay(getLineAnimationDelay());
-            ofFloat2.start();
-            this.c4 = false;
-        }
-        this.X7 = gw1Var.m1.getMeasuredHeight();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() != 1.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void e1(float f) {
-        this.a8.C5();
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void g1(int i, int i2) {
-        a aVar;
-        a aVar2;
-        gw1 gw1Var = this.a8;
-        if (gw1Var.a0 != null) {
-            if (gw1Var.A0 != null) {
-                if (gw1Var.db > 0.0f) {
-                    return;
-                }
-                aVar = ((e) gw1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) gw1Var).actionBar;
-                    if (aVar2.C()) {
-                        return;
-                    }
-                }
-            }
-            this.c4 = true;
-            this.Y7 = this.F0.getMeasuredHeight();
-            this.Z7 = this.F0.getScrollY();
-            gw1Var.m1.invalidate();
-            gw1Var.d0 = gw1Var.a0.getBackgroundTop();
+                return false;
+            default:
+                return super.d(motionEvent);
         }
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void n1() {
-        if (this.a8.eb != null) {
-            return;
+    @Override // mrc
+    public final boolean g(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 1:
+            case 4:
+            case 7:
+                return false;
+            default:
+                return super.g(motionEvent);
         }
-        super.n1();
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() != 1.0f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a8.Tc();
-    }
-
-    @Override // android.view.View
+    @Override // mrc, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() != 1.0f) {
-            return false;
+        switch (this.W) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        gw1 gw1Var = this.a8;
-        ktf ktfVar = gw1Var.Gd;
-        boolean z = false;
-        boolean z2 = i == 0;
-        if (getMeasuredWidth() > 0 && !gw1Var.wd) {
-            z = true;
+    @Override // mrc
+    public final void s(View view, View view2, int i, int i2) {
+        switch (this.W) {
+            case 8:
+                kib kibVar = (kib) this.a0;
+                if (kibVar.d) {
+                    kibVar.A0();
+                    break;
+                }
+                break;
         }
-        ktfVar.s(1, z2, z);
-        gw1Var.Tc();
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean t1() {
-        return this.a8.f6;
+    @Override // mrc
+    public final void t() {
+        switch (this.W) {
+            case 1:
+                if (getCurrentPosition() == 1) {
+                    ((xq2) this.a0).q1.d.h3.O(false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // mrc
+    public final void u() {
+        rj9 rj9Var;
+        switch (this.W) {
+            case 4:
+                zs7 zs7Var = (zs7) this.a0;
+                if (zs7Var.N && TextUtils.isEmpty(zs7Var.R)) {
+                    zs7Var.x0();
+                    break;
+                }
+                break;
+            case 7:
+                if ((getCurrentView() instanceof sj9) && (rj9Var = ((sj9) getCurrentView()).n) != null) {
+                    bm.w1(rj9Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // mrc
+    public final void v(boolean z) {
+        int i;
+        ts1 ts1Var;
+        byte b = this.W;
+        Object obj = this.a0;
+        switch (b) {
+            case 0:
+                ((kw1) obj).x5();
+                break;
+            case 1:
+                ((xq2) obj).b.invalidate();
+                break;
+            case 2:
+                mz3 mz3Var = (mz3) obj;
+                ts1 ts1Var2 = mz3Var.l1;
+                lz3 lz3Var = mz3Var.m1;
+                if (lz3Var != null) {
+                    lz3Var.G = ts1Var2.getPositionAnimated();
+                    lz3Var.invalidate();
+                }
+                mz3Var.b.invalidate();
+                invalidate();
+                mz3.y1 = ts1Var2.getCurrentPosition();
+                break;
+            case 3:
+                ((uq7) obj).b.invalidate();
+                break;
+            case 4:
+                zs7 zs7Var = (zs7) obj;
+                ns7 ns7Var = zs7Var.y;
+                if (ns7Var != null && (ts1Var = zs7Var.x) != null && !ns7Var.Q) {
+                    int currentPosition = ts1Var.getCurrentPosition();
+                    float positionAnimated = zs7Var.x.getPositionAnimated();
+                    float f = currentPosition;
+                    float abs = Math.abs(positionAnimated - f);
+                    ns7 ns7Var2 = zs7Var.y;
+                    if (abs < 0.001f) {
+                        ns7Var2.j(1.0f, currentPosition);
+                    } else {
+                        ns7Var2.j(abs, positionAnimated > f ? currentPosition + 1 : currentPosition - 1);
+                    }
+                }
+                zs7Var.e2();
+                int currentPosition2 = getCurrentPosition();
+                zs7Var.D1(currentPosition2);
+                if (currentPosition2 != zs7Var.f0 && (currentPosition2 == 0 || currentPosition2 == 1)) {
+                    zs7Var.f0 = currentPosition2;
+                    if (!zs7Var.g0) {
+                        zs7Var.h0 = true;
+                        i = ((e) zs7Var).currentAccount;
+                        boolean z2 = currentPosition2 == 1;
+                        qt7 e = qt7.e(i);
+                        if (e.c != z2) {
+                            e.c = z2;
+                            e.q(i);
+                            TL_feed.TL_feed_setSelectedTab tL_feed_setSelectedTab = new TL_feed.TL_feed_setSelectedTab();
+                            tL_feed_setSelectedTab.open_added = z2;
+                            ConnectionsManager.getInstance(i).sendRequest(tL_feed_setSelectedTab, new nx0(i, (byte) 4));
+                        }
+                    }
+                }
+                if (currentPosition2 != zs7Var.e0) {
+                    zs7Var.e0 = currentPosition2;
+                    zs7Var.v1(currentPosition2);
+                    zs7Var.V1(currentPosition2);
+                    zs7Var.b2(currentPosition2, true);
+                    zs7Var.Z1(true);
+                    break;
+                }
+                break;
+            case 5:
+                bc8 bc8Var = (bc8) obj;
+                float positionAnimated2 = bc8Var.J.getPositionAnimated();
+                bc8Var.N.setSelected(positionAnimated2);
+                bc8Var.e.setProgressToGradient(1.0f - r2f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
+                bc8Var.K0();
+                ub8 F0 = bc8Var.F0();
+                l61 l61Var = bc8Var.R;
+                if (l61Var != null && F0 != null && F0 != bc8Var.S) {
+                    bc8Var.S = F0;
+                    dq4 dq4Var = F0.e;
+                    l61Var.i((CharSequence) dq4Var.b, true, true);
+                    bc8Var.R.g((SpannableStringBuilder) dq4Var.c, true);
+                    break;
+                }
+                break;
+            case 6:
+                ((kq8) obj).e();
+                break;
+            case 7:
+                ((tj9) obj).b.invalidate();
+                break;
+            case 8:
+                ((kib) obj).b.invalidate();
+                break;
+            case 9:
+                ((z1c) obj).e();
+                break;
+            default:
+                ozc ozcVar = (ozc) obj;
+                ozcVar.j1();
+                t1d t1dVar = ozcVar.p0;
+                if (t1dVar != null && t1dVar.i1) {
+                    t1dVar.h0();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // mrc
+    public final void y(int i) {
+        i2d i2dVar;
+        switch (this.W) {
+            case 10:
+                ozc ozcVar = (ozc) this.a0;
+                ozcVar.k0 = i;
+                if (i != 1 && (i2dVar = ozcVar.o0) != null) {
+                    i2dVar.b(false);
+                }
+                if (i == 1) {
+                    ozcVar.x0.post(new wxc(ozcVar, (byte) 9));
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ts1(e eVar, Context context, iwb iwbVar, byte b) {
+        super(context, iwbVar);
+        this.W = b;
+        this.a0 = eVar;
     }
 }

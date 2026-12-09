@@ -1,68 +1,67 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class hr7 extends ue9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ mr7 b;
-    public final /* synthetic */ nr7 c;
-    public final /* synthetic */ rr7 d;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class hr7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ hr7[] b;
 
-    public hr7(rr7 rr7Var, int i, mr7 mr7Var, nr7 nr7Var) {
-        this.d = rr7Var;
-        this.a = i;
-        this.b = mr7Var;
-        this.c = nr7Var;
+    /* JADX INFO: Fake field, exist only in values array */
+    hr7 EF0;
+
+    static {
+        hr7 hr7Var = new hr7("MOBILE", 0);
+        hr7 hr7Var2 = new hr7("WIFI", 1);
+        hr7 hr7Var3 = new hr7("MOBILE_MMS", 2);
+        hr7 hr7Var4 = new hr7("MOBILE_SUPL", 3);
+        hr7 hr7Var5 = new hr7("MOBILE_DUN", 4);
+        hr7 hr7Var6 = new hr7("MOBILE_HIPRI", 5);
+        hr7 hr7Var7 = new hr7("WIMAX", 6);
+        hr7 hr7Var8 = new hr7("BLUETOOTH", 7);
+        hr7 hr7Var9 = new hr7("DUMMY", 8);
+        hr7 hr7Var10 = new hr7("ETHERNET", 9);
+        hr7 hr7Var11 = new hr7("MOBILE_FOTA", 10);
+        hr7 hr7Var12 = new hr7("MOBILE_IMS", 11);
+        hr7 hr7Var13 = new hr7("MOBILE_CBS", 12);
+        hr7 hr7Var14 = new hr7("WIFI_P2P", 13);
+        hr7 hr7Var15 = new hr7("MOBILE_IA", 14);
+        hr7 hr7Var16 = new hr7("MOBILE_EMERGENCY", 15);
+        hr7 hr7Var17 = new hr7("PROXY", 16);
+        hr7 hr7Var18 = new hr7("VPN", 17);
+        hr7 hr7Var19 = new hr7("NONE", 18);
+        b = new hr7[]{hr7Var, hr7Var2, hr7Var3, hr7Var4, hr7Var5, hr7Var6, hr7Var7, hr7Var8, hr7Var9, hr7Var10, hr7Var11, hr7Var12, hr7Var13, hr7Var14, hr7Var15, hr7Var16, hr7Var17, hr7Var18, hr7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, hr7Var);
+        sparseArray.put(1, hr7Var2);
+        sparseArray.put(2, hr7Var3);
+        sparseArray.put(3, hr7Var4);
+        sparseArray.put(4, hr7Var5);
+        sparseArray.put(5, hr7Var6);
+        sparseArray.put(6, hr7Var7);
+        sparseArray.put(7, hr7Var8);
+        sparseArray.put(8, hr7Var9);
+        sparseArray.put(9, hr7Var10);
+        sparseArray.put(10, hr7Var11);
+        sparseArray.put(11, hr7Var12);
+        sparseArray.put(12, hr7Var13);
+        sparseArray.put(13, hr7Var14);
+        sparseArray.put(14, hr7Var15);
+        sparseArray.put(15, hr7Var16);
+        sparseArray.put(16, hr7Var17);
+        sparseArray.put(17, hr7Var18);
+        sparseArray.put(-1, hr7Var19);
     }
 
-    @Override // ue9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            rr7 rr7Var = this.d;
-            jr7[] jr7VarArr = rr7Var.Y;
-            int i2 = this.a;
-            jr7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (rr7Var.getParentActivity() != null) {
-                    ul.v1(rr7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (rr7Var.N && TextUtils.isEmpty(rr7Var.R)) {
-                rr7Var.v0();
-            }
-        }
+    public static hr7 valueOf(String str) {
+        return (hr7) Enum.valueOf(hr7.class, str);
     }
 
-    @Override // ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        rr7 rr7Var = this.d;
-        uk5 uk5Var = rr7Var.z0;
-        if (uk5Var != null) {
-            uk5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 != 2) {
-            rr7Var.b2();
-            rr7Var.S1(i3);
-            rr7Var.Y1(i3, true);
-        }
-        nr7 nr7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.g3.M0() >= r2.h3.E.size() - 5 && !nr7Var.v) {
-                rr7Var.q1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            rr7Var.r1(nr7Var);
-        }
-        if (rr7Var.U0()) {
-            return;
-        }
-        rr7Var.T1(i3);
-        rr7Var.a2(i3);
-        rr7Var.A1(i3);
-        rr7Var.y1(i3);
+    public static hr7[] values() {
+        return (hr7[]) b.clone();
     }
 }

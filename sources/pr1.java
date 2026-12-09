@@ -1,35 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pr1 extends o8 {
-    public final /* synthetic */ gw1 p;
+public final class pr1 extends u11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ vd2 f;
+    public final /* synthetic */ kw1 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pr1(gw1 gw1Var, nr1 nr1Var) {
-        super(nr1Var, -2, -2);
-        this.p = gw1Var;
+    public /* synthetic */ pr1(kw1 kw1Var, int i, vd2 vd2Var, byte b) {
+        this.d = b;
+        this.g = kw1Var;
+        this.e = i;
+        this.f = vd2Var;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        gw1 gw1Var = this.p;
-        if (gw1Var.i9 == this) {
-            gw1Var.i9 = null;
-            gw1Var.n9 = null;
-            gw1Var.m9 = null;
-            gw1Var.C0.R = true;
-            if (gw1Var.j9) {
-                gw1Var.y6(false, true, 0.0f);
-            } else {
-                gw1Var.j9 = true;
-            }
-            ts1 ts1Var = gw1Var.a0;
-            if (ts1Var == null || ts1Var.getEditField() == null) {
-                return;
-            }
-            gw1Var.a0.getEditField().setAllowDrawCursor(true);
+    @Override // u11
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    bm.g3(new be((Object) this, this.e, (byte) 17), 240L);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    bm.g3(new be((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    bm.g3(new be((Object) this, this.e, (byte) 20), 240L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // u11
+    public final void d() {
+        byte b = this.d;
+        vd2 vd2Var = this.f;
+        int i = this.e;
+        kw1 kw1Var = this.g;
+        switch (b) {
+            case 0:
+                kw1Var.uc = i;
+                kw1Var.vc = 6;
+                vd2Var.invalidate();
+                break;
+            case 1:
+                kw1Var.uc = i;
+                kw1Var.vc = 5;
+                kw1Var.xc = null;
+                vd2Var.invalidate();
+                break;
+            default:
+                kw1Var.uc = i;
+                kw1Var.vc = 7;
+                vd2Var.invalidate();
+                break;
         }
     }
 }

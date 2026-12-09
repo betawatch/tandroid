@@ -1,36 +1,54 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fy5 implements m8 {
+public final /* synthetic */ class fy5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sy5 b;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ gf9 h;
 
-    public /* synthetic */ fy5(sy5 sy5Var, byte b) {
+    public /* synthetic */ fy5(gf9 gf9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = sy5Var;
+        this.h = gf9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // m8
-    public final void l(KeyEvent keyEvent) {
-        ly5 ly5Var;
-        ly5 ly5Var2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        iwb iwbVar;
         byte b = this.a;
-        sy5 sy5Var = this.b;
+        gf9 gf9Var = this.h;
         switch (b) {
             case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var = sy5Var.m) != null && ly5Var.isShowing()) {
-                    sy5Var.v();
-                    break;
-                }
+                py5 py5Var = ((ky5) gf9Var).c;
+                esb.b(py5Var.getContext(), py5Var.a, -py5Var.W1, this.b, this.c, this.d, this.e, this.f, py5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((d09) gf9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                iwbVar = ((e) profileActivity).resourceProvider;
+                esb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, iwbVar);
                 break;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var2 = sy5Var.m) != null && ly5Var2.isShowing()) {
-                    sy5Var.v();
-                    break;
-                }
+                kra kraVar = ((wpa) gf9Var).f;
+                esb.b(kraVar.getContext(), kraVar.y1.getCurrentAccount(), kraVar.m1, this.b, this.c, this.d, this.e, this.f, kraVar.I1);
                 break;
         }
     }

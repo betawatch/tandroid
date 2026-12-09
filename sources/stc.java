@@ -1,45 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class stc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ VoIPService a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class stc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vtc b;
 
-    public /* synthetic */ stc(VoIPService voIPService) {
-        this.a = voIPService;
+    public /* synthetic */ stc(vtc vtcVar, byte b) {
+        this.a = b;
+        this.b = vtcVar;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vtc vtcVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = vtcVar.d;
+                layoutParams.x = (int) floatValue;
+                bm.Q3(vtcVar.c, vtcVar.a, layoutParams);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = vtcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                bm.Q3(vtcVar.c, vtcVar.a, layoutParams2);
+                break;
+        }
     }
 }

@@ -1,7 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface ko5 {
-    void c(int i);
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class ko5 {
+    public String G;
+    public int H;
+    public o8 I;
+    public vy0 J;
+    public jc6 b;
+    public yw d;
+    public int e;
+    public View f;
+    public boolean h;
+    public TLRPC.Chat n;
+    public boolean r;
+    public View s;
+    public qg6 w;
+    public VideoPlayerHolderBase x;
+    public uw y;
+    public int a = 0;
+    public final fc6 c = new fc6();
+    public final wn6 E = new wn6();
+    public ArrayList F = new ArrayList();
+
+    public abstract void a(ay ayVar, dub dubVar);
+
+    public abstract boolean b(ay ayVar, TL_iv.PageBlock pageBlock);
 }

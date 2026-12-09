@@ -1,31 +1,28 @@
 // default package
 
-import android.view.View;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zr0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ js0 b;
+public final class zr0 implements LocationListener {
+    public final /* synthetic */ LocationManager a;
+    public final /* synthetic */ LocationListener[] b;
+    public final /* synthetic */ glc c;
+    public final /* synthetic */ bs0 d;
 
-    public /* synthetic */ zr0(js0 js0Var, byte b) {
-        this.a = b;
-        this.b = js0Var;
+    public zr0(bs0 bs0Var, LocationManager locationManager, LocationListener[] locationListenerArr, glc glcVar) {
+        this.d = bs0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = glcVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        js0 js0Var = this.b;
-        switch (b) {
-            case 0:
-                lna lnaVar = js0Var.a0;
-                idb idbVar = js0Var.a;
-                lnaVar.a(idbVar == null ? "" : idbVar.E);
-                break;
-            default:
-                js0Var.a0.b(js0Var.a.E);
-                break;
-        }
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(bs0.g(location));
     }
 }

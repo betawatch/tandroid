@@ -1,111 +1,55 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ux8 implements if2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TLRPC.ChatParticipant b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ ProfileActivity e;
+public final /* synthetic */ class ux8 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ux8(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    public /* synthetic */ ux8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // if2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.e;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.s7;
+                HashSet hashSet = profileActivity.n5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().j4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.l4(true);
+                break;
+            default:
+                bm.f3(new xdb((geb) obj2, (List) obj, (byte) 2));
+                break;
+        }
     }
 
-    @Override // if2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatFull chatFull;
-        boolean z;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
-                } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
-                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
-                tL_chatParticipantAdmin.date = chatParticipant.date;
-                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.v2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.v2.participants.participants.set(indexOf, tL_chatParticipantAdmin);
-                }
-            }
-            if (i != 1 || this.c) {
-                return;
-            }
-            this.d[0] = true;
-            return;
-        }
-        if (i3 == 1 && i == 0 && profileActivity.F2.megagroup && (chatFull = profileActivity.v2) != null && chatFull.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= profileActivity.v2.participants.participants.size()) {
-                    z = false;
-                    break;
-                } else {
-                    if (k97.C1(((TLRPC.TL_chatChannelParticipant) profileActivity.v2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        TLRPC.ChatFull chatFull2 = profileActivity.v2;
-                        chatFull2.participants_count--;
-                        chatFull2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                }
-            }
-            TLRPC.ChatFull chatFull3 = profileActivity.v2;
-            if (chatFull3 != null && chatFull3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.v2.participants.participants.size()) {
-                        break;
-                    }
-                    if (profileActivity.v2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.v2.participants.participants.remove(i2);
-                        z = true;
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            if (z) {
-                profileActivity.m4(true);
-                profileActivity.p4();
-                profileActivity.d.f();
-            }
-        }
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

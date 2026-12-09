@@ -2,45 +2,146 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gw extends View {
-    public final /* synthetic */ hw a;
+public final class gw extends View implements oub, ax {
+    public final ko5 a;
+    public final ay b;
+    public yw c;
+    public final int d;
+    public int e;
+    public TL_iv.pageBlockRelatedArticles f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gw(hw hwVar, Activity activity) {
+    public gw(Activity activity, ko5 ko5Var, ay ayVar) {
         super(activity);
-        this.a = hwVar;
+        this.d = bm.M(18.0f);
+        this.a = ko5Var;
+        this.b = ayVar;
+    }
+
+    @Override // ax
+    public int getBoundLeft() {
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return -1;
+        }
+        return js8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
+    }
+
+    @Override // ax
+    public int getBoundRight() {
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return -1;
+        }
+        return js8.C(this.a, 18.0f, ywVar.n() + ywVar.s);
+    }
+
+    @Override // ax
+    public int getLastLineBoundRight() {
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return -1;
+        }
+        return js8.C(this.a, 18.0f, ywVar.o() + ywVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return js8.a(this);
+    }
+
+    @Override // oub
+    public final void j(ArrayList arrayList) {
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float i;
-        hw hwVar = this.a;
-        if (hwVar.e == null) {
+        if (this.f == null || this.c == null) {
             return;
         }
-        int b = hwVar.c.b();
-        int M = ul.M(4.0f) + to9.y(6.0f, b - 1, ul.M(7.0f) * b);
-        float f = hwVar.x + hwVar.w;
-        if (M < getMeasuredWidth()) {
-            i = (getMeasuredWidth() - M) / 2.0f;
-        } else {
-            float M2 = ul.M(4.0f);
-            int M3 = ul.M(13.0f);
-            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - ul.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
-        }
         canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i2 = 0; i2 < hwVar.e.items.size(); i2++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
-            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(ul.M(4.0f) + i + (ul.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (ul.M(1.0f) * max) + ul.M(2.0f), o.D1);
-        }
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
         canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, ywVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        gw gwVar;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
+        if (pageblockrelatedarticles != null) {
+            gwVar = this;
+            yw n = o.n(this.a, gwVar, null, pageblockrelatedarticles.title, size - bm.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
+            gwVar.c = n;
+            if (n != null) {
+                gwVar.e = ((bm.M(32.0f) - gwVar.c.d.getHeight()) / 2) + bm.M(6.0f);
+            }
+        } else {
+            gwVar = this;
+        }
+        if (gwVar.c == null) {
+            gwVar.setMeasuredDimension(size, 1);
+            return;
+        }
+        gwVar.setMeasuredDimension(size, bm.M(38.0f));
+        yw ywVar = gwVar.c;
+        ywVar.s = gwVar.d;
+        ywVar.w = gwVar.e;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
+        this.f = pageblockrelatedarticles;
+        requestLayout();
     }
 }

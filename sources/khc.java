@@ -1,104 +1,85 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class khc extends v94 {
-    public final /* synthetic */ byte X;
-    public final Object Y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class khc extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final /* synthetic */ lhc i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public khc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new fua();
-    }
-
-    @Override // v94
-    public final fua B1(int i) {
-        switch (this.X) {
-            case 2:
-                fua fuaVar = (fua) this.Y;
-                fuaVar.b = 100.0f;
-                fuaVar.a = 100.0f;
-                return fuaVar;
-            default:
-                return super.B1(i);
+    public khc(lhc lhcVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = lhcVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+            return;
         }
-    }
-
-    @Override // ba5, pe9
-    public final void S(ij2 ij2Var, bf9 bf9Var, View view, v4 v4Var) {
-        switch (this.X) {
-            case 2:
-                super.S(ij2Var, bf9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                v35 v35Var = collectionItemInfo != null ? new v35(collectionItemInfo, (byte) 2) : null;
-                if (v35Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) v35Var.b;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.S(ij2Var, bf9Var, view, v4Var);
-                break;
+        if (readInt32 != 2058772877) {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            return;
         }
+        this.c = nativeByteBuffer.readInt64(true);
+        this.d = nativeByteBuffer.readInt32(true);
+        this.e = nativeByteBuffer.readString(true);
+        this.f = nativeByteBuffer.readString(true);
     }
 
-    @Override // l96
-    public final int V0(bf9 bf9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (!((mhc) obj).j3) {
-                    break;
-                } else {
-                    break;
-                }
-            case 1:
-                if (!((mhc) obj).j3) {
-                    break;
-                } else {
-                    break;
-                }
+    public final long a() {
+        return (xi7.s1(this.i.a).n4.t3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
         }
-        return super.V0(bf9Var);
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
     }
 
-    @Override // l96
-    public final void y0(bf9 bf9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(bf9Var, iArr);
-                iArr[1] = Math.max(iArr[1], tqa.a(1) << 1);
-                break;
-            default:
-                super.y0(bf9Var, iArr);
-                break;
-        }
+    public khc(lhc lhcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        this.i = lhcVar;
+        this.b = tL_updateNewAuthorization.hash;
+        this.d = tL_updateNewAuthorization.date;
+        this.e = tL_updateNewAuthorization.device;
+        this.f = tL_updateNewAuthorization.location;
     }
 
-    @Override // pe9
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ khc(mhc mhcVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = mhcVar;
+    public khc(lhc lhcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        this.i = lhcVar;
+        this.a = true;
+        long j = tL_updateNewBotConnection.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = tL_updateNewBotConnection.date;
+        this.e = tL_updateNewBotConnection.device;
+        this.f = tL_updateNewBotConnection.location;
     }
 }

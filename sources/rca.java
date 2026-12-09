@@ -1,49 +1,81 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vea b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ k97 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ hea f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ hea n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
-
-    public /* synthetic */ rca(vea veaVar, TLObject tLObject, k97 k97Var, String str, hea heaVar, boolean z, hea heaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = veaVar;
-        this.c = tLObject;
-        this.d = k97Var;
-        this.e = str;
-        this.f = heaVar;
-        this.h = z;
-        this.n = heaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class rca implements mm1 {
+    @Override // mm1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-        }
+    @Override // mm1
+    public final boolean b0(pm1 pm1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override // mm1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // mm1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // mm1
+    public final e v() {
+        return null;
+    }
+
+    @Override // mm1
+    public final void H(long j) {
+    }
+
+    @Override // mm1
+    public final void I(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void W(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void h(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void n(pm1 pm1Var) {
+    }
+
+    @Override // mm1
+    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // mm1
+    public final void B(pm1 pm1Var, int i) {
+    }
+
+    @Override // mm1
+    public final void j(pm1 pm1Var, String str) {
+    }
+
+    @Override // mm1
+    public final void a0(pm1 pm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // mm1
+    public final void l(pm1 pm1Var, int i, int i2) {
+    }
+
+    @Override // mm1
+    public final void p(pm1 pm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // mm1
+    public final void x(pm1 pm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

@@ -1,15 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class zt2 extends vt2 {
-    public float d;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-    public final au2 u(ju2 ju2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        au2 au2Var = new au2(s(), this.a, this.d);
-        q(ju2Var, au2Var);
-        return au2Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class zt2 extends du2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
+
+    public zt2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
+    }
+
+    @Override // du2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
+        }
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override // du2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        boolean z = this.f;
+        boolean z2 = this.d;
+        if (z == z2) {
+            return false;
+        }
+        this.f = z2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // du2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            mf4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

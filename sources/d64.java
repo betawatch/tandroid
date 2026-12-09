@@ -1,26 +1,55 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.animation.TimeInterpolator;
+import android.app.Activity;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class d64 extends InputFilter.LengthFilter {
-    public final /* synthetic */ f64 a;
+public final class d64 extends FrameLayout {
+    public final c64 a;
+    public final TransitionSet b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d64(f64 f64Var) {
-        super(128);
-        this.a = f64Var;
+    public d64(Activity activity) {
+        super(activity);
+        this.c = false;
+        setWillNotDraw(false);
+        c64 c64Var = new c64(activity);
+        this.a = c64Var;
+        addView(c64Var, k1f.e(52, 52, 5));
+        TransitionSet transitionSet = new TransitionSet();
+        this.b = transitionSet;
+        transitionSet.setOrdering(0);
+        transitionSet.addTransition(new a6((byte) 1));
+        transitionSet.setDuration(500L);
+        transitionSet.setInterpolator((TimeInterpolator) t63.f);
     }
 
-    @Override // android.text.InputFilter.LengthFilter, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && filter.length() == 0) {
-            ul.B3(this.a.a);
-            by0.E.a();
+    public final void a(View.OnClickListener onClickListener, boolean z) {
+        if (this.c) {
+            return;
         }
-        return filter;
+        this.c = true;
+        if (z) {
+            TransitionManager.beginDelayedTransition(this, this.b);
+        }
+        c64 c64Var = this.a;
+        c64Var.w = dv7.d4;
+        c64Var.n = -1;
+        c64Var.s = 0;
+        c64Var.r = bm.M(8.0f);
+        ViewGroup.LayoutParams layoutParams = c64Var.getLayoutParams();
+        layoutParams.width = -1;
+        c64Var.setLayoutParams(layoutParams);
+        bm.g3(new i04(this, onClickListener, (byte) 8), 500L);
+    }
+
+    public c64 getEndCloseView() {
+        return this.a;
     }
 }

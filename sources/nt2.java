@@ -1,81 +1,45 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class nt2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class nt2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    static {
-        Unsafe unsafe = wx.a;
-        a = unsafe.objectFieldOffset(nt2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(nt2.class.getDeclaredField("_prev$volatile"));
-    }
-
-    public nt2(k6a k6aVar) {
-        this._prev$volatile = k6aVar;
-    }
-
-    public final void b() {
-        wx.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final nt2 c() {
-        Object objectVolatile = wx.a.getObjectVolatile(this, a);
-        if (objectVolatile == zf3.a) {
-            return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nt2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
         }
-        return (nt2) objectVolatile;
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    public abstract boolean d();
-
-    public final void e() {
-        nt2 nt2Var;
-        Unsafe unsafe;
-        if (c() == null) {
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
             return;
         }
-        while (true) {
-            Unsafe unsafe2 = wx.a;
-            long j = b;
-            nt2 nt2Var2 = (nt2) unsafe2.getObjectVolatile(this, j);
-            while (nt2Var2 != null && nt2Var2.d()) {
-                nt2Var2 = (nt2) wx.a.getObjectVolatile(nt2Var2, j);
-            }
-            nt2 c2 = c();
-            c2.getClass();
-            do {
-                nt2Var = c2;
-                if (!nt2Var.d()) {
-                    break;
-                } else {
-                    c2 = nt2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = wx.a.getObjectVolatile(nt2Var, j);
-                nt2 nt2Var3 = ((nt2) objectVolatile) == null ? null : nt2Var2;
-                do {
-                    unsafe = wx.a;
-                    if (unsafe.compareAndSwapObject(nt2Var, b, objectVolatile, nt2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(nt2Var, j) == objectVolatile);
-            }
-            if (nt2Var2 != null) {
-                unsafe.putObjectVolatile(nt2Var2, a, nt2Var);
-            }
-            if (!nt2Var.d() || nt2Var.c() == null) {
-                if (nt2Var2 == null || !nt2Var2.d()) {
-                    return;
-                }
-            }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
         }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new ab2(this, (byte) 18));
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

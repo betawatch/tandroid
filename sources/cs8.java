@@ -1,32 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class cs8 {
+    public static final /* synthetic */ int[] a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cs8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gs8 b;
-
-    public /* synthetic */ cs8(gs8 gs8Var, byte b) {
-        this.a = b;
-        this.b = gs8Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gs8 gs8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gs8Var.E2.getLayoutParams().height = ul.W1(floatValue, gs8Var.F2[0].getHeight(), gs8Var.F2[1].getHeight());
-                gs8Var.E2.requestLayout();
-                break;
-            default:
-                gs8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gs8Var.c.invalidate();
-                break;
+    static {
+        int[] iArr = new int[js8.G(9).length];
+        try {
+            iArr[0] = 1;
+        } catch (NoSuchFieldError unused) {
         }
+        try {
+            iArr[1] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[2] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[3] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[4] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[5] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[7] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[8] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        a = iArr;
     }
 }

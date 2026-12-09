@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class r80 implements nx7 {
+public final class r80 implements sy7 {
     public static final r80 a = new r80();
-    public static final yd4 b = yd4.c("rolloutId");
-    public static final yd4 c = yd4.c("parameterKey");
-    public static final yd4 d = yd4.c("parameterValue");
-    public static final yd4 e = yd4.c("variantId");
-    public static final yd4 f = yd4.c("templateVersion");
 
-    @Override // t54
+    static {
+        ce4.c("messagingClientEventExtension");
+    }
+
+    @Override // x54
     public final void a(Object obj, Object obj2) {
-        au9 au9Var = (au9) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((nb0) au9Var).b);
-        nb0 nb0Var = (nb0) au9Var;
-        ox7Var.a(c, nb0Var.c);
-        ox7Var.a(d, nb0Var.d);
-        ox7Var.a(e, nb0Var.e);
-        ox7Var.g(f, nb0Var.f);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

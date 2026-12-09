@@ -1,90 +1,50 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class zj2 implements aqc {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zj2 implements Animator.AnimatorListener {
+    public final /* synthetic */ ak2 a;
+    public final /* synthetic */ ck2 b;
 
-    public /* synthetic */ zj2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public zj2(ck2 ck2Var, ak2 ak2Var) {
+        this.b = ck2Var;
+        this.a = ak2Var;
     }
 
-    @Override // aqc
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                xy8 xy8Var = (xy8) this.c;
-                ProfileActivity profileActivity = xy8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                xy8Var.a(this.b != k);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        xy8Var.c();
-                        break;
-                    } else {
-                        ul.f3(new dk8(xy8Var, (byte) 19), 500L);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        ck2 ck2Var = this.b;
+        ak2 ak2Var = this.a;
+        ck2Var.a(1.0f, ak2Var, true);
+        ak2Var.k = ak2Var.e;
+        ak2Var.l = ak2Var.f;
+        ak2Var.m = ak2Var.g;
+        ak2Var.a((ak2Var.j + 1) % ak2Var.i.length);
+        if (!ck2Var.f) {
+            ck2Var.e += 1.0f;
+            return;
+        }
+        ck2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (ak2Var.n) {
+            ak2Var.n = false;
         }
     }
 
-    @Override // aqc
-    public final void b(float f, int i, int i2) {
-        t25 t25Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((g09) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    break;
-                }
-                break;
-            default:
-                t25Var = ((e) ((xy8) view).n).glassEngine;
-                t25Var.g();
-                break;
-        }
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
     }
 
-    @Override // aqc
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                break;
-        }
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
     }
 
-    public final void d() {
-        g09 g09Var = (g09) this.c;
-        if (g09Var.x0 != null) {
-            int currentItem = g09Var.getCurrentItem();
-            int k = g09Var.x0.k(currentItem) + g09Var.x0.j();
-            if (currentItem != k) {
-                g09Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

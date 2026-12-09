@@ -1,60 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class hee extends p0f {
-    private static final hee zzl;
-    private static volatile f9f zzm;
-    private int zzc;
-    private boolean zze;
-    private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
-    private String zzd = "";
-    private String zzj = "";
+public abstract class hee {
+    public static final see a;
 
     static {
-        hee heeVar = new hee();
-        zzl = heeVar;
-        p0f.g(hee.class, heeVar);
+        a = (qde.f && qde.e) ? new see((byte) 1) : new see((byte) 0);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [f9f, java.lang.Object] */
-    @Override // p0f
-    public final Object d(int i) {
-        f9f f9fVar;
-        switch (ofe.a[i - 1]) {
-            case 1:
-                return new hee();
-            case 2:
-                return new cee(zzl);
-            case 3:
-                return new u9f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", ege.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
-            case 4:
-                return zzl;
-            case 5:
-                f9f f9fVar2 = zzm;
-                if (f9fVar2 != null) {
-                    return f9fVar2;
-                }
-                synchronized (hee.class) {
-                    f9f f9fVar3 = zzm;
-                    f9fVar = f9fVar3;
-                    if (f9fVar3 == null) {
-                        ?? k0fVar = new k0f();
-                        zzm = k0fVar;
-                        f9fVar = k0fVar;
-                    }
-                }
-                return f9fVar;
-            case 6:
-                return (byte) 1;
-            default:
-                i8d.b();
-            case 7:
-                return null;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
         }
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                pb5.i();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class z extends FrameLayout {
     public final /* synthetic */ PhotoViewer a;
@@ -27,10 +27,10 @@ public final class z extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        gw1 gw1Var = this.a.k4;
-        if (gw1Var != null) {
-            gw1Var.i6();
-            UndoView undoView = gw1Var.N3;
+        kw1 kw1Var = this.a.k4;
+        if (kw1Var != null) {
+            kw1Var.i6();
+            UndoView undoView = kw1Var.N3;
             if (undoView == null || undoView.getVisibility() != 0) {
                 return;
             }
@@ -64,11 +64,11 @@ public final class z extends FrameLayout {
             photoViewer.R.e(false);
         }
         if (photoViewer.K0()) {
-            photoViewer.y(true);
+            photoViewer.z(true);
             return false;
         }
-        if (ty2.e().E) {
-            ty2.e().c();
+        if (yy2.e().E) {
+            yy2.e().c();
             return false;
         }
         PhotoViewer.r0().B(true, false);
@@ -92,19 +92,19 @@ public final class z extends FrameLayout {
                     if (actionMasked != 5) {
                     }
                 }
-                k97 k97Var = photoViewer.S4;
-                if (k97Var == null || !k97Var.r4()) {
+                pa7 pa7Var = photoViewer.S4;
+                if (pa7Var == null || !pa7Var.r4()) {
                     photoViewer.A1();
                 }
             }
-            ul.r(photoViewer.y2);
+            bm.r(photoViewer.y2);
         }
         return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.e9;
+        Drawable[] drawableArr = PhotoViewer.f9;
         super.draw(canvas);
     }
 
@@ -148,8 +148,8 @@ public final class z extends FrameLayout {
         Canvas canvas2;
         PhotoViewer photoViewer = this.a;
         Paint paint = photoViewer.N0;
-        hi8 hi8Var = photoViewer.r5;
-        if (hi8Var != null && hi8Var.getVisibility() == 0) {
+        mj8 mj8Var = photoViewer.r5;
+        if (mj8Var != null && mj8Var.getVisibility() == 0) {
             View view = (View) photoViewer.r5.getParent();
             float min = Math.min(photoViewer.r5.getAlpha(), view != null ? view.getAlpha() : 1.0f);
             if (min > 0.0f) {
@@ -192,7 +192,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new k58(this, (byte) 29));
+                checkBox.post(new mk8(this, (byte) 3));
             }
         }
         if (photoViewer.T5) {
@@ -206,12 +206,12 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && ul.y) {
-            int i3 = ul.q.y;
+        if (!photoViewer.s && bm.y) {
+            int i3 = bm.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += ul.m;
+            size2 += bm.m;
         }
         setMeasuredDimension(size, size2);
         int i4 = size2 - photoViewer.t2.bottom;

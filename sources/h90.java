@@ -1,49 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class h90 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
+public final class h90 extends fl2 {
+    public final e90 a;
 
-    public final i90 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new i90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
+    public h90(e90 e90Var) {
+        this.a = e90Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
+        if (!(obj instanceof fl2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" processName");
+        fl2 fl2Var = (fl2) obj;
+        Object obj2 = el2.a;
+        if (obj2.equals(obj2)) {
+            return this.a.equals(((h90) fl2Var).a);
         }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((el2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ClientInfo{clientType=" + el2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

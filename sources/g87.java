@@ -1,179 +1,343 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.ActionProvider;
+import android.view.CollapsibleActionView;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class g87 extends TLObject {
-    public final TLRPC.Message a;
-    public int b;
+public final class g87 extends xp implements MenuItem {
+    public final hob c;
+    public Method d;
 
-    public g87(TLRPC.Message message) {
-        this.b = 0;
-        this.a = message;
-        int i = message.voiceTranscription != null ? 1 : 0;
-        this.b = i;
-        int i2 = i | (message.voiceTranscriptionForce ? 2 : 0);
-        this.b = i2;
-        int i3 = i2 | (message.originalLanguage != null ? 4 : 0);
-        this.b = i3;
-        int i4 = i3 | (message.translatedToLanguage != null ? 8 : 0);
-        this.b = i4;
-        int i5 = i4 | (message.translatedText != null ? 16 : 0);
-        this.b = i5;
-        int i6 = i5 | (message.translatedPoll != null ? 32 : 0);
-        this.b = i6;
-        int i7 = i6 | (message.errorAllowedPriceStars != 0 ? 64 : 0);
-        this.b = i7;
-        int i8 = i7 | (message.errorNewPriceStars != 0 ? 128 : 0);
-        this.b = i8;
-        int i9 = i8 | (message.translatedVoiceTranscription != null ? 256 : 0);
-        this.b = i9;
-        int flag = TLObject.setFlag(i9, 1024, message.summaryText != null);
-        this.b = flag;
-        int flag2 = TLObject.setFlag(flag, 2048, message.translatedSummaryText != null);
-        this.b = flag2;
-        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_12, message.translatedSummaryLanguage != null);
-        this.b = flag3;
-        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_13, message.translatedRichMessage != null);
-        this.b = flag4;
-        TLRPC.MessageAction messageAction = message.action;
-        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_14, (messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing);
-        this.b = flag5;
-        int flag6 = TLObject.setFlag(flag5, 32768, message.voiceTranscriptionLocal);
-        this.b = flag6;
-        this.b = TLObject.setFlag(flag6, 65536, message.voiceTranscriptionWords != null);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        TLRPC.Message message = this.a;
-        TLRPC.MessageAction messageAction = message.action;
-        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
-            tL_messageActionGramTransfer.comment_encrypted_preparing = !tL_messageActionGramTransfer.comment_encrypted && TLObject.hasFlag(readInt32, TLObject.FLAG_14);
-        }
-        if ((this.b & 1) != 0) {
-            message.voiceTranscription = inputSerializedData.readString(z);
-        }
-        int i = this.b;
-        message.voiceTranscriptionForce = (i & 2) != 0;
-        message.summarizedOpen = (i & 512) != 0;
-        message.voiceTranscriptionOpen = inputSerializedData.readBool(z);
-        message.voiceTranscriptionFinal = inputSerializedData.readBool(z);
-        message.voiceTranscriptionRated = inputSerializedData.readBool(z);
-        message.voiceTranscriptionId = inputSerializedData.readInt64(z);
-        message.premiumEffectWasPlayed = inputSerializedData.readBool(z);
-        if ((this.b & 4) != 0) {
-            message.originalLanguage = inputSerializedData.readString(z);
-        }
-        if ((this.b & 8) != 0) {
-            message.translatedToLanguage = inputSerializedData.readString(z);
-        }
-        if ((this.b & 16) != 0) {
-            message.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 32) != 0) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            message.translatedPoll = (qcc) TLObject.TLdeserialize(qcc.class, 613759672 != readInt322 ? null : new qcc(), inputSerializedData, readInt322, z);
-        }
-        if ((this.b & 64) != 0) {
-            message.errorAllowedPriceStars = inputSerializedData.readInt64(z);
-        }
-        if ((this.b & 128) != 0) {
-            message.errorNewPriceStars = inputSerializedData.readInt64(z);
-        }
-        if ((this.b & 256) != 0) {
-            message.translatedVoiceTranscription = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, 1024)) {
-            message.summaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, 2048)) {
-            message.translatedSummaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
-            message.translatedSummaryLanguage = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
-            message.translatedRichMessage = TL_iv.RichMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        message.voiceTranscriptionLocal = TLObject.hasFlag(this.b, 32768);
-        if (!TLObject.hasFlag(this.b, 65536)) {
-            message.voiceTranscriptionWords = null;
-            return;
-        }
-        int readInt323 = inputSerializedData.readInt32(z);
-        message.voiceTranscriptionWords = new int[readInt323];
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            message.voiceTranscriptionWords[i2] = inputSerializedData.readInt32(z);
+    public g87(Context context, hob hobVar) {
+        super(context);
+        if (hobVar != null) {
+            this.c = hobVar;
+        } else {
+            jh6.j("Wrapped Object can not be null.");
+            throw null;
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        TLRPC.Message message = this.a;
-        boolean z = message.voiceTranscriptionForce;
-        int i = this.b;
-        int i2 = z ? i | 2 : i & (-3);
-        this.b = i2;
-        int i3 = message.summarizedOpen ? i2 | 512 : i2 & (-513);
-        this.b = i3;
-        outputSerializedData.writeInt32(i3);
-        if ((this.b & 1) != 0) {
-            outputSerializedData.writeString(message.voiceTranscription);
+    @Override // android.view.MenuItem
+    public final boolean collapseActionView() {
+        return this.c.collapseActionView();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean expandActionView() {
+        return this.c.expandActionView();
+    }
+
+    @Override // android.view.MenuItem
+    public final ActionProvider getActionProvider() {
+        d87 b = this.c.b();
+        if (b instanceof d87) {
+            return b.a;
         }
-        outputSerializedData.writeBool(message.voiceTranscriptionOpen);
-        outputSerializedData.writeBool(message.voiceTranscriptionFinal);
-        outputSerializedData.writeBool(message.voiceTranscriptionRated);
-        outputSerializedData.writeInt64(message.voiceTranscriptionId);
-        outputSerializedData.writeBool(message.premiumEffectWasPlayed);
-        if ((this.b & 4) != 0) {
-            outputSerializedData.writeString(message.originalLanguage);
+        return null;
+    }
+
+    @Override // android.view.MenuItem
+    public final View getActionView() {
+        View actionView = this.c.getActionView();
+        return actionView instanceof e87 ? (View) ((e87) actionView).a : actionView;
+    }
+
+    @Override // android.view.MenuItem
+    public final int getAlphabeticModifiers() {
+        return this.c.getAlphabeticModifiers();
+    }
+
+    @Override // android.view.MenuItem
+    public final char getAlphabeticShortcut() {
+        return this.c.getAlphabeticShortcut();
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getContentDescription() {
+        return this.c.getContentDescription();
+    }
+
+    @Override // android.view.MenuItem
+    public final int getGroupId() {
+        return this.c.getGroupId();
+    }
+
+    @Override // android.view.MenuItem
+    public final Drawable getIcon() {
+        return this.c.getIcon();
+    }
+
+    @Override // android.view.MenuItem
+    public final ColorStateList getIconTintList() {
+        return this.c.getIconTintList();
+    }
+
+    @Override // android.view.MenuItem
+    public final PorterDuff.Mode getIconTintMode() {
+        return this.c.getIconTintMode();
+    }
+
+    @Override // android.view.MenuItem
+    public final Intent getIntent() {
+        return this.c.getIntent();
+    }
+
+    @Override // android.view.MenuItem
+    public final int getItemId() {
+        return this.c.getItemId();
+    }
+
+    @Override // android.view.MenuItem
+    public final ContextMenu.ContextMenuInfo getMenuInfo() {
+        return this.c.getMenuInfo();
+    }
+
+    @Override // android.view.MenuItem
+    public final int getNumericModifiers() {
+        return this.c.getNumericModifiers();
+    }
+
+    @Override // android.view.MenuItem
+    public final char getNumericShortcut() {
+        return this.c.getNumericShortcut();
+    }
+
+    @Override // android.view.MenuItem
+    public final int getOrder() {
+        return this.c.getOrder();
+    }
+
+    @Override // android.view.MenuItem
+    public final SubMenu getSubMenu() {
+        return this.c.getSubMenu();
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getTitle() {
+        return this.c.getTitle();
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getTitleCondensed() {
+        return this.c.getTitleCondensed();
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getTooltipText() {
+        return this.c.getTooltipText();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean hasSubMenu() {
+        return this.c.hasSubMenu();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isActionViewExpanded() {
+        return this.c.isActionViewExpanded();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isCheckable() {
+        return this.c.isCheckable();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isChecked() {
+        return this.c.isChecked();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isEnabled() {
+        return this.c.isEnabled();
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isVisible() {
+        return this.c.isVisible();
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionProvider(ActionProvider actionProvider) {
+        d87 d87Var = new d87(this, actionProvider);
+        if (actionProvider == null) {
+            d87Var = null;
         }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(message.translatedToLanguage);
+        this.c.a(d87Var);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionView(int i) {
+        hob hobVar = this.c;
+        hobVar.setActionView(i);
+        View actionView = hobVar.getActionView();
+        if (actionView instanceof CollapsibleActionView) {
+            hobVar.setActionView(new e87(actionView));
         }
-        if ((this.b & 16) != 0) {
-            message.translatedText.serializeToStream(outputSerializedData);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setAlphabeticShortcut(char c) {
+        this.c.setAlphabeticShortcut(c);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setCheckable(boolean z) {
+        this.c.setCheckable(z);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setChecked(boolean z) {
+        this.c.setChecked(z);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setContentDescription(CharSequence charSequence) {
+        this.c.setContentDescription(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setEnabled(boolean z) {
+        this.c.setEnabled(z);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIcon(Drawable drawable) {
+        this.c.setIcon(drawable);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.c.setIconTintList(colorStateList);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.c.setIconTintMode(mode);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIntent(Intent intent) {
+        this.c.setIntent(intent);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setNumericShortcut(char c) {
+        this.c.setNumericShortcut(c);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.c.setOnActionExpandListener(onActionExpandListener != null ? new f87(this, onActionExpandListener) : null);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c.setOnMenuItemClickListener(onMenuItemClickListener != null ? new eob(this, onMenuItemClickListener) : null);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setShortcut(char c, char c2) {
+        this.c.setShortcut(c, c2);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final void setShowAsAction(int i) {
+        this.c.setShowAsAction(i);
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setShowAsActionFlags(int i) {
+        this.c.setShowAsActionFlags(i);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setTitle(CharSequence charSequence) {
+        this.c.setTitle(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setTitleCondensed(CharSequence charSequence) {
+        this.c.setTitleCondensed(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setTooltipText(CharSequence charSequence) {
+        this.c.setTooltipText(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setVisible(boolean z) {
+        return this.c.setVisible(z);
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setAlphabeticShortcut(char c, int i) {
+        this.c.setAlphabeticShortcut(c, i);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIcon(int i) {
+        this.c.setIcon(i);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setNumericShortcut(char c, int i) {
+        this.c.setNumericShortcut(c, i);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
+        this.c.setShortcut(c, c2, i, i2);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setTitle(int i) {
+        this.c.setTitle(i);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionView(View view) {
+        if (view instanceof CollapsibleActionView) {
+            view = new e87(view);
         }
-        if ((this.b & 32) != 0) {
-            message.translatedPoll.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 64) != 0) {
-            outputSerializedData.writeInt64(message.errorAllowedPriceStars);
-        }
-        if ((this.b & 128) != 0) {
-            outputSerializedData.writeInt64(message.errorNewPriceStars);
-        }
-        if ((this.b & 256) != 0) {
-            message.translatedVoiceTranscription.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 1024)) {
-            message.summaryText.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 2048)) {
-            message.translatedSummaryText.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
-            outputSerializedData.writeString(message.translatedSummaryLanguage);
-        }
-        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
-            message.translatedRichMessage.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.b, 65536)) {
-            outputSerializedData.writeInt32(message.voiceTranscriptionWords.length);
-            int[] iArr = message.voiceTranscriptionWords;
-            for (int i4 : iArr) {
-                outputSerializedData.writeInt32(i4);
-            }
-        }
+        this.c.setActionView(view);
+        return this;
     }
 }

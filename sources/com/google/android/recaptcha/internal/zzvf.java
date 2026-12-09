@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 final class zzvf {
     static {
@@ -27,7 +27,7 @@ final class zzvf {
             i3 = i6 << 8;
         } else {
             if (i4 != 2) {
-                ka5.h();
+                pb5.i();
                 return 0;
             }
             int i7 = bArr[i];
@@ -79,7 +79,7 @@ final class zzvf {
                         if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
                             throw new zzve(i6, length);
                         }
-                        i8d.l(charAt2, i7);
+                        c9d.l(charAt2, i7);
                         return 0;
                     }
                     int i8 = i6 + 1;
@@ -88,7 +88,7 @@ final class zzvf {
                         if (Character.isSurrogatePair(charAt2, charAt3)) {
                             int i9 = i7 + 3;
                             int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | yt7.O3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | dv7.O3);
                             bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
                             bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
                             i7 += 4;
@@ -149,7 +149,7 @@ final class zzvf {
         if (i2 >= length) {
             return i2;
         }
-        kuf.a(i2 + 4294967296L);
+        dvf.a(i2 + 4294967296L);
         return 0;
     }
 
@@ -190,7 +190,7 @@ final class zzvf {
             } else {
                 if (b2 < -32) {
                     if (i7 >= i4) {
-                        i8d.n("Protocol message had invalid UTF-8.");
+                        c9d.n("Protocol message had invalid UTF-8.");
                         return null;
                     }
                     i3 = i6 + 1;
@@ -198,7 +198,7 @@ final class zzvf {
                     zzvd.zzc(b2, bArr[i7], cArr, i6);
                 } else if (b2 < -16) {
                     if (i7 >= i4 - 1) {
-                        i8d.n("Protocol message had invalid UTF-8.");
+                        c9d.n("Protocol message had invalid UTF-8.");
                         return null;
                     }
                     i3 = i6 + 1;
@@ -207,7 +207,7 @@ final class zzvf {
                     zzvd.zzb(b2, bArr[i7], bArr[i8], cArr, i6);
                 } else {
                     if (i7 >= i4 - 2) {
-                        i8d.n("Protocol message had invalid UTF-8.");
+                        c9d.n("Protocol message had invalid UTF-8.");
                         return null;
                     }
                     byte b4 = bArr[i7];
@@ -279,7 +279,7 @@ final class zzvf {
                         if (i7 > -65) {
                             return false;
                         }
-                        if ((((i7 + yt7.w1) + (i4 << 28)) >> 30) != 0) {
+                        if ((((i7 + dv7.w1) + (i4 << 28)) >> 30) != 0) {
                             return false;
                         }
                         int i8 = i + 3;

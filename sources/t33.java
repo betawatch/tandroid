@@ -1,23 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class t33 extends s43 {
-    public final Context e;
-    public j43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final s33 i;
+public final /* synthetic */ class t33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z33 b;
 
-    public t33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new s33(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    public /* synthetic */ t33(z33 z33Var, byte b) {
+        this.a = b;
+        this.b = z33Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z33 z33Var = this.b;
+        switch (b) {
+            case 0:
+                p43 p43Var = z33Var.f;
+                if (p43Var != null) {
+                    p43Var.F(new c33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
+            default:
+                p43 p43Var2 = z33Var.f;
+                if (p43Var2 != null) {
+                    p43Var2.F(new c33("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
+        }
     }
 }

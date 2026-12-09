@@ -1,51 +1,62 @@
 // default package
 
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ws2 extends us2 {
-    public int d;
-    public boolean e;
-    public final /* synthetic */ byte f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ws2 implements g59 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ws2(byte b) {
-        super((byte) 0);
-        this.f = b;
+    public /* synthetic */ ws2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // c4d
-    public final void B(Canvas canvas, q3d q3dVar) {
-        switch (this.f) {
+    @Override // g59
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                h(canvas, q3dVar, q3dVar.b(), -16777216);
-                break;
+                fs2 fs2Var = (fs2) obj;
+                return fs2Var.f.e0(new ao2(fs2Var, (xs2) obj2));
+            case 1:
+                return new hl5((Context) obj2, (String) obj);
             default:
-                h(canvas, q3dVar, q3dVar.e(), q3dVar.j);
-                break;
+                sl4 sl4Var = (sl4) obj2;
+                Context context = (Context) obj;
+                String d = sl4Var.d();
+                z83 z83Var = new z83();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    context = i >= 24 ? ti0.d(context) : null;
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                z83Var.a = z;
+                return z83Var;
         }
-    }
-
-    public final void h(Canvas canvas, q3d q3dVar, int i, int i2) {
-        f(q3dVar.k, q3dVar);
-        Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((vja) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
-        }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
-        }
-        paint.setColor(i);
-        c(canvas, q3dVar);
     }
 }

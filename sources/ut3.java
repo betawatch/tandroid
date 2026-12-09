@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.UUID;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public interface ut3 {
-    void I(int i, j47 j47Var);
+    UUID a();
 
-    void N(int i, j47 j47Var, ll2 ll2Var);
+    boolean b();
 
-    void a(int i, j47 j47Var, Exception exc);
+    void c(xt3 xt3Var);
 
-    void n(int i, j47 j47Var, int i2);
+    void d(xt3 xt3Var);
 
-    void y(int i, j47 j47Var);
+    int e();
+
+    boolean f(String str);
+
+    tt3 g();
+
+    yu4 h();
 }

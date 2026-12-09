@@ -1,64 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class rz2 extends d2 implements mz2 {
-    public static final qz2 b = new qz2(ll2.b, new pz2((byte) 0));
-
-    public rz2() {
-        super(ll2.b);
-    }
-
-    public void c(oz2 oz2Var, Runnable runnable) {
-        vd3.d.c(oz2Var, runnable);
-    }
-
-    public boolean d(oz2 oz2Var) {
-        return !(this instanceof mgc);
-    }
-
-    public rz2 e(int i) {
-        a1f.a(i);
-        return new a96(this, i);
-    }
-
-    @Override // d2, oz2
-    public final mz2 get(nz2 nz2Var) {
-        mz2 mz2Var;
-        nz2Var.getClass();
-        if (!(nz2Var instanceof qz2)) {
-            if (ll2.b == nz2Var) {
-                return this;
-            }
-            return null;
-        }
-        qz2 qz2Var = (qz2) nz2Var;
-        nz2 nz2Var2 = this.a;
-        if ((nz2Var2 == qz2Var || qz2Var.b == nz2Var2) && (mz2Var = (mz2) qz2Var.a.invoke(this)) != null) {
-            return mz2Var;
-        }
-        return null;
-    }
-
-    @Override // d2, oz2
-    public final oz2 minusKey(nz2 nz2Var) {
-        nz2Var.getClass();
-        if (nz2Var instanceof qz2) {
-            qz2 qz2Var = (qz2) nz2Var;
-            nz2 nz2Var2 = this.a;
-            if (nz2Var2 != qz2Var && qz2Var.b != nz2Var2) {
-                return this;
-            }
-            if (((mz2) qz2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (ll2.b != nz2Var) {
-            return this;
-        }
-        return c54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + pb3.a(this);
-    }
+public interface rz2 extends tz2 {
+    sz2 getKey();
 }

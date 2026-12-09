@@ -1,28 +1,37 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h0b implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class h0b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m2b b;
+    public final /* synthetic */ h3b b;
+    public final /* synthetic */ j15 c;
 
-    public /* synthetic */ h0b(m2b m2bVar, byte b) {
+    public /* synthetic */ h0b(h3b h3bVar, j15 j15Var, byte b) {
         this.a = b;
-        this.b = m2bVar;
+        this.b = h3bVar;
+        this.c = j15Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        m2b m2bVar = this.b;
+        j15 j15Var = this.c;
+        h3b h3bVar = this.b;
         switch (b) {
             case 0:
-                m2bVar.b2.setLoading(false);
+                if (j15Var != null) {
+                    j15Var.dismiss();
+                    h3bVar.M0 = true;
+                }
+                h3bVar.dismiss();
                 break;
             default:
-                m2bVar.b2.setLoading(false);
+                if (j15Var != null) {
+                    j15Var.dismiss();
+                    h3bVar.M0 = true;
+                }
+                h3bVar.dismiss();
                 break;
         }
     }

@@ -1,46 +1,23 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class cj9 {
-    public static final long[] a;
+public final class cj9 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final boolean e;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-                }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            lec.g("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (j21.a) {
-                if4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
-        }
+    public cj9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+    }
+
+    public cj9(float f, float f2, float f3, float f4, int i) {
+        this(f, f2, f3, f4);
+        this.e = true;
     }
 }

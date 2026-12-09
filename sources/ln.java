@@ -1,56 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ln extends yn4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ln {
+    public final RectF a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final long f;
+    public final short g;
 
-    public /* synthetic */ ln(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // yn4
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
-                }
-                return 0.0f;
-            default:
-                return ((ao4) obj2).a;
-        }
-    }
-
-    @Override // yn4
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.X1;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((ao4) obj2).a = f;
-                break;
-        }
+    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
+    public ln(RectF rectF, float f, float f2, long j, long j2) {
+        this.a = rectF;
+        this.b = 0.0f + rectF.left;
+        float f3 = rectF.top;
+        this.c = f3;
+        this.d = f3 + f;
+        this.e = 1.0f - f2;
+        this.f = j;
+        this.g = (int) j2;
     }
 }

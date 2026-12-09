@@ -1,49 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class l5a extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ n5a b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t5a b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l5a(n5a n5aVar, Activity activity) {
-        super(activity);
-        this.b = n5aVar;
-        this.a = new Path();
+    public /* synthetic */ l5a(t5a t5aVar, long j, byte b) {
+        this.a = b;
+        this.b = t5aVar;
+        this.c = j;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        n5a n5aVar = this.b;
-        RectF rectF = n5aVar.S;
-        if (view == n5aVar.O || view == n5aVar.y) {
-            canvas.save();
-            canvas.clipRect(0.0f, ul.T1(n5aVar.U, 0.0f, n5aVar.s), getWidth(), ul.T1(n5aVar.V, getHeight(), n5aVar.s));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        t5a t5aVar = this.b;
+        switch (b) {
+            case 0:
+                wn6 wn6Var = t5aVar.getMessagesController().T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) wn6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    t5aVar.getMessagesController().U.l(dialog.id);
+                }
+                t5aVar.getMessagesStorage().a.b(new l5a(t5aVar, j2, b3));
+                ml7 messagesStorage = t5aVar.getMessagesStorage();
+                messagesStorage.a.b(new nj7(messagesStorage, 1, j2, (byte) 0));
+                t5aVar.getNotificationCenter().k(3, new Object[0]);
+                t5aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                break;
+            case 1:
+                bm.f3(new l5a(t5aVar, j, b2));
+                break;
+            case 2:
+                cx7 notificationsController = t5aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                t5aVar.getNotificationsController().J(longSparseIntArray);
+                break;
+            default:
+                t5aVar.getMessagesController().V(0, j, false);
+                break;
         }
-        if (view != n5aVar.Q) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(rectF.centerX() + n5aVar.O.getX(), rectF.centerY() + n5aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.a);
-        canvas.clipRect(0.0f, ul.T1(n5aVar.U, 0.0f, n5aVar.s), getWidth(), ul.T1(n5aVar.V, getHeight(), n5aVar.s));
-        canvas.translate(-n5aVar.Q.getX(), -n5aVar.Q.getY());
-        canvas.translate(n5aVar.O.getX() + rectF.left, n5aVar.O.getY() + rectF.top);
-        canvas.scale(rectF.width() / n5aVar.Q.getMeasuredWidth(), rectF.height() / n5aVar.Q.getMeasuredHeight(), n5aVar.Q.getX(), n5aVar.Q.getY());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
     }
 }

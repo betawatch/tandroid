@@ -1,41 +1,69 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class s03 extends xfc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class s03 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y03 b;
 
-    static {
-        xfc.h(new s03());
+    public /* synthetic */ s03(y03 y03Var, byte b) {
+        this.a = b;
+        this.b = y03Var;
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        y9a y9aVar = (y9a) view;
-        y9aVar.w = (TLRPC.TL_help_country) yfcVar.H;
-        y9aVar.f();
-        y9aVar.setDivider(z);
-        y9aVar.c(yfcVar.e, false);
-    }
-
-    @Override // xfc
-    public final boolean c(yfc yfcVar, yfc yfcVar2) {
-        return yfcVar.J(yfcVar2);
-    }
-
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        y9a y9aVar = new y9a(context, nvbVar);
-        y9aVar.setBackground(null);
-        return y9aVar;
-    }
-
-    @Override // xfc
-    public final boolean e(yfc yfcVar, yfc yfcVar2) {
-        return yfcVar.K(yfcVar2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        y03 y03Var = this.b;
+        switch (b) {
+            case 0:
+                oo6 oo6Var = y03Var.b2;
+                if (oo6Var != null) {
+                    ArrayList arrayList = new ArrayList(y03Var.a2.keySet());
+                    x82 x82Var = (x82) oo6Var.a;
+                    ArrayList arrayList2 = x82Var.b1;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    int i = x82Var.X0;
+                    if (i >= 0) {
+                        x82Var.K.g(i);
+                    }
+                }
+                y03Var.dismiss();
+                break;
+            case 1:
+                oo6 oo6Var2 = y03Var.b2;
+                if (oo6Var2 != null) {
+                    ArrayList arrayList3 = new ArrayList(y03Var.a2.keySet());
+                    x82 x82Var2 = (x82) oo6Var2.a;
+                    ArrayList arrayList4 = x82Var2.b1;
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList3);
+                    int i2 = x82Var2.X0;
+                    if (i2 >= 0) {
+                        x82Var2.K.g(i2);
+                    }
+                }
+                y03Var.dismiss();
+                break;
+            case 2:
+                HashMap hashMap = y03Var.a2;
+                hashMap.clear();
+                y03Var.Y1.b();
+                y03Var.U1.O(true);
+                y03Var.V1.c(hashMap.size(), true);
+                break;
+            case 3:
+                y03Var.W0(view);
+                break;
+            default:
+                int i3 = y03.i2;
+                y03Var.W0(view);
+                break;
+        }
     }
 }

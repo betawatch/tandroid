@@ -1,372 +1,209 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class f09 extends ak2 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final Context e;
-    public final Paint f;
-    public gf0 g;
-    public final /* synthetic */ g09 h;
+public final /* synthetic */ class f09 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public f09(g09 g09Var, Context context, gx8 gx8Var) {
-        this.h = g09Var;
-        this.e = context;
-        this.g = gx8Var;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-16777216);
+    public /* synthetic */ f09(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // h18
-    public final void a(cqc cqcVar, Object obj) {
-        d09 d09Var = (d09) obj;
-        View view = d09Var.b;
-        if (view != null) {
-            cqcVar.removeView(view);
-        }
-        if (d09Var.a) {
-            return;
-        }
-        b09 b09Var = d09Var.c;
-        if (b09Var.getImageReceiver().n0 != null) {
-            Drawable t = b09Var.getImageReceiver().t();
-            if (t instanceof ym) {
-                ((ym) t).w(b09Var);
-            }
-        }
-        b09Var.setRoundRadius(0);
-        cqcVar.removeView(b09Var);
-        b09Var.getImageReceiver().c();
-    }
-
-    @Override // h18
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // h18
-    public final int c(Object obj) {
-        int indexOf = this.c.indexOf((d09) obj);
-        if (indexOf == -1) {
-            return -2;
-        }
-        return indexOf;
-    }
-
-    @Override // h18
-    public final CharSequence d(int i) {
-        return (k(i) + 1) + "/" + this.h.getRealCount();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:39:0x028c  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x029d  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0168  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x01ac  */
-    @Override // h18
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(cqc cqcVar, int i) {
-        int i2;
-        SparseArray sparseArray;
-        boolean z;
-        boolean z2;
-        String str;
-        Bitmap n;
-        d09 d09Var = (d09) this.c.get(i);
-        int k = k(i);
-        g09 g09Var = this.h;
-        boolean z3 = g09Var.j1;
-        SparseArray sparseArray2 = g09Var.e1;
-        ArrayList arrayList = g09Var.c1;
-        ArrayList arrayList2 = g09Var.b1;
-        ArrayList arrayList3 = g09Var.Y0;
-        ArrayList arrayList4 = g09Var.Z0;
-        ArrayList arrayList5 = g09Var.a1;
-        ArrayList arrayList6 = g09Var.X0;
-        Context context = this.e;
-        if (z3 && k == 0) {
-            d09Var.a = true;
-            e09 e09Var = d09Var.b;
-            if (e09Var == null) {
-                e09Var = new e09(context);
-                d09Var.b = e09Var;
-            }
-            if (e09Var.getParent() == null) {
-                cqcVar.addView(d09Var.b);
-            }
-            return d09Var;
-        }
-        d09Var.a = false;
-        e09 e09Var2 = d09Var.b;
-        if (e09Var2 != null && e09Var2.getParent() != null) {
-            cqcVar.removeView(d09Var.b);
-        }
-        if (d09Var.c == null) {
-            b09 b09Var = new b09(g09Var, context, i, this.f);
-            d09Var.c = b09Var;
-            this.d.set(i, b09Var);
-        }
-        if (d09Var.c.getParent() == null) {
-            cqcVar.addView(d09Var.c);
-        }
-        d09Var.c.getImageReceiver().x0 = true;
-        int i3 = g09Var.j1 ? k - 1 : k;
-        if (i3 != 0) {
-            i2 = k;
-            sparseArray = sparseArray2;
-            if (i3 >= 0 && i3 < arrayList6.size()) {
-                sr5 sr5Var = (sr5) arrayList6.get(i3);
-                d09Var.c.M = sr5Var != null;
-                z = arrayList5.get(i3) == null;
-                sr5 sr5Var2 = (sr5) arrayList4.get(i3);
-                String str2 = (sr5Var2 == null || !(sr5Var2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-                String str3 = "avatar_" + g09Var.F0;
-                b09 b09Var2 = d09Var.c;
-                flc flcVar = (flc) arrayList5.get(i3);
-                sr5 sr5Var3 = (sr5) arrayList3.get(i3);
-                sr5 sr5Var4 = (sr5) arrayList4.get(i3);
-                int intValue = ((Integer) arrayList2.get(i3)).intValue();
-                ImageReceiver imageReceiver = b09Var2.a;
-                if (flcVar != null) {
-                    imageReceiver.g0(flcVar);
-                } else {
-                    imageReceiver.Y(sr5Var, null, sr5Var3, null, sr5Var4, str2, null, intValue, null, str3, 1);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                g09 g09Var = (g09) obj;
+                float V1 = bm.V1(valueAnimator.getAnimatedFraction(), g09Var.e);
+                ProfileActivity profileActivity = g09Var.n;
+                eua euaVar = profileActivity.U0;
+                if (euaVar != null && !profileActivity.q2) {
+                    float f = 1.0f - V1;
+                    euaVar.setScaleX(f);
+                    profileActivity.U0.setScaleY(f);
+                    profileActivity.U0.setAlpha(f);
                 }
-                b09Var2.f();
-                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                }
-                d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-                d09Var.c.getImageReceiver().l1 = (byte) 2;
-                b09 b09Var3 = d09Var.c;
-                int i4 = g09Var.n1;
-                int i5 = g09Var.o1;
-                b09Var3.t(i4, i4, i5, i5);
-                d09Var.c.setTag(Integer.valueOf(i2));
-                return d09Var;
-            }
-            z = false;
-            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-            }
-            d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-            d09Var.c.getImageReceiver().l1 = (byte) 2;
-            b09 b09Var32 = d09Var.c;
-            int i42 = g09Var.n1;
-            int i52 = g09Var.o1;
-            b09Var32.t(i42, i42, i52, i52);
-            d09Var.c.setTag(Integer.valueOf(i2));
-            return d09Var;
-        }
-        gf0 gf0Var = this.g;
-        Drawable t = gf0Var == null ? null : gf0Var.getImageReceiver().t();
-        if (t instanceof ym) {
-            ym ymVar = (ym) t;
-            if (ymVar.s()) {
-                d09Var.c.setImageDrawable(t);
-                ymVar.f(d09Var.c);
-                ymVar.S = true;
-                i2 = k;
-                sparseArray = sparseArray2;
-                z = false;
-                if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                    SparseArray sparseArray3 = sparseArray;
-                    d09Var.c.I = (RadialProgress2) sparseArray3.get(i3);
-                    b09 b09Var4 = d09Var.c;
-                    if (b09Var4.I == null) {
-                        b09Var4.I = new RadialProgress2(b09Var4, null);
-                        RadialProgress2 radialProgress2 = d09Var.c.I;
-                        radialProgress2.E = 0.0f;
-                        radialProgress2.setIcon(10, false, false);
-                        d09Var.c.I.setColors(1107296256, 1107296256, -1, -1);
-                        sparseArray3.append(i3, d09Var.c.I);
-                    }
-                    if (g09Var.h1) {
-                        g09Var.invalidate();
-                    } else {
-                        g09Var.postInvalidateOnAnimation();
-                    }
-                }
-                d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-                d09Var.c.getImageReceiver().l1 = (byte) 2;
-                b09 b09Var322 = d09Var.c;
-                int i422 = g09Var.n1;
-                int i522 = g09Var.o1;
-                b09Var322.t(i422, i422, i522, i522);
-                d09Var.c.setTag(Integer.valueOf(i2));
-                return d09Var;
-            }
-        }
-        if (i3 >= 0 && i3 < arrayList6.size()) {
-            sr5 sr5Var5 = (sr5) arrayList6.get(i3);
-            d09Var.c.M = sr5Var5 != null;
-            boolean z4 = arrayList5.get(i3) == null;
-            if (!g09Var.K0 || sr5Var5 == null) {
-                z2 = z4;
-            } else {
-                z2 = z4;
-                if (sr5Var5.p == 2) {
-                    str = "avatar";
-                    sr5 sr5Var6 = (sr5) arrayList4.get(i3);
-                    gf0 gf0Var2 = this.g;
-                    i2 = k;
-                    n = (gf0Var2 == null && g09Var.f1) ? gf0Var2.getImageReceiver().n() : null;
-                    StringBuilder sb = new StringBuilder("avatar_");
-                    sparseArray = sparseArray2;
-                    sb.append(g09Var.F0);
-                    String sb2 = sb.toString();
-                    if (n == null && arrayList5.get(i3) == null) {
-                        b09 b09Var5 = d09Var.c;
-                        sr5 sr5Var7 = (sr5) arrayList6.get(i3);
-                        sr5 sr5Var8 = (sr5) arrayList3.get(i3);
-                        int intValue2 = ((Integer) arrayList2.get(i3)).intValue();
-                        b09Var5.getClass();
-                        b09Var5.a.Y(sr5Var7, str, sr5Var8, null, null, null, new BitmapDrawable((Resources) null, n), intValue2, null, sb2, 1);
-                        b09Var5.f();
-                    } else if (g09Var.L0 == null) {
-                        b09 b09Var6 = d09Var.c;
-                        flc flcVar2 = (flc) arrayList5.get(i3);
-                        sr5 sr5Var9 = (sr5) arrayList6.get(i3);
-                        sr5 sr5Var10 = (sr5) arrayList3.get(i3);
-                        sr5 sr5Var11 = g09Var.L0;
-                        int intValue3 = ((Integer) arrayList2.get(i3)).intValue();
-                        ImageReceiver imageReceiver2 = b09Var6.a;
-                        if (flcVar2 != null) {
-                            imageReceiver2.g0(flcVar2);
-                        } else {
-                            imageReceiver2.Y(sr5Var9, str, sr5Var10, null, sr5Var11, null, null, intValue3, null, sb2, 1);
-                        }
-                        b09Var6.f();
-                    } else {
-                        String str4 = (sr5Var6 == null || !(sr5Var6.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-                        b09 b09Var7 = d09Var.c;
-                        flc flcVar3 = (flc) arrayList5.get(i3);
-                        sr5 sr5Var12 = (sr5) arrayList3.get(i3);
-                        sr5 sr5Var13 = (sr5) arrayList4.get(i3);
-                        int intValue4 = ((Integer) arrayList2.get(i3)).intValue();
-                        ImageReceiver imageReceiver3 = b09Var7.a;
-                        if (flcVar3 != null) {
-                            imageReceiver3.g0(flcVar3);
-                        } else {
-                            imageReceiver3.Y(sr5Var5, null, sr5Var12, null, sr5Var13, str4, null, intValue4, null, sb2, 1);
-                        }
-                        b09Var7.f();
-                    }
-                    z = z2;
-                    if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-                    }
-                    d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-                    d09Var.c.getImageReceiver().l1 = (byte) 2;
-                    b09 b09Var3222 = d09Var.c;
-                    int i4222 = g09Var.n1;
-                    int i5222 = g09Var.o1;
-                    b09Var3222.t(i4222, i4222, i5222, i5222);
-                    d09Var.c.setTag(Integer.valueOf(i2));
-                    return d09Var;
-                }
-            }
-            str = null;
-            sr5 sr5Var62 = (sr5) arrayList4.get(i3);
-            gf0 gf0Var22 = this.g;
-            i2 = k;
-            if (gf0Var22 == null) {
-            }
-            StringBuilder sb3 = new StringBuilder("avatar_");
-            sparseArray = sparseArray2;
-            sb3.append(g09Var.F0);
-            String sb22 = sb3.toString();
-            if (n == null) {
-            }
-            if (g09Var.L0 == null) {
-            }
-            z = z2;
-            if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-            }
-            d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-            d09Var.c.getImageReceiver().l1 = (byte) 2;
-            b09 b09Var32222 = d09Var.c;
-            int i42222 = g09Var.n1;
-            int i52222 = g09Var.o1;
-            b09Var32222.t(i42222, i42222, i52222, i52222);
-            d09Var.c.setTag(Integer.valueOf(i2));
-            return d09Var;
-        }
-        i2 = k;
-        sparseArray = sparseArray2;
-        z = false;
-        if ((i3 >= 0 || i3 >= arrayList.size() || arrayList.get(i3) == null) ? z : true) {
-        }
-        d09Var.c.getImageReceiver().h1 = new xu4((Object) this, (byte) 27);
-        d09Var.c.getImageReceiver().l1 = (byte) 2;
-        b09 b09Var322222 = d09Var.c;
-        int i422222 = g09Var.n1;
-        int i522222 = g09Var.o1;
-        b09Var322222.t(i422222, i422222, i522222, i522222);
-        d09Var.c.setTag(Integer.valueOf(i2));
-        return d09Var;
-    }
-
-    @Override // h18
-    public final boolean f(View view, Object obj) {
-        d09 d09Var = (d09) obj;
-        return d09Var.a ? view == d09Var.b : view == d09Var.c;
-    }
-
-    @Override // h18
-    public final void g() {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size()) {
+                g09Var.setScaleX(V1);
+                g09Var.setScaleY(V1);
+                g09Var.setAlpha(V1);
                 break;
-            }
-            if (arrayList.get(i) != null) {
-                ((gf0) arrayList.get(i)).getImageReceiver().c();
-            }
-            i++;
+            case 1:
+                j19 j19Var = (j19) obj;
+                j19Var.I.E = bm.U1(j19Var.K, 0.0f, valueAnimator.getAnimatedFraction());
+                break;
+            case 2:
+                r39 r39Var = (r39) obj;
+                r39Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r39Var.c();
+                break;
+            case 3:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                int i = ProfileStoriesView.t0;
+                my8 my8Var = profileStoriesView.h;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileStoriesView.H = floatValue;
+                my8Var.S = floatValue;
+                my8Var.invalidate();
+                profileStoriesView.invalidate();
+                break;
+            case 4:
+                z59 z59Var = (z59) obj;
+                z59Var.E = bm.V1(valueAnimator.getAnimatedFraction(), z59Var.F);
+                z59Var.h.setTextColor(vo2.f(z59Var.E, nwb.x0(null, nwb.z6, false), nwb.x0(null, nwb.q6, false)));
+                break;
+            case 5:
+                s79 s79Var = (s79) obj;
+                s79Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s79Var.invalidate();
+                break;
+            case 6:
+                ((a89) obj).d.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 7:
+                kb9 kb9Var = (kb9) obj;
+                kb9Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kb9Var.invalidate();
+                break;
+            case 8:
+                vb9 vb9Var = (vb9) obj;
+                vb9Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vb9Var.e.setAlpha(floatValue2);
+                vb9Var.h.setAlpha(1.0f - floatValue2);
+                break;
+            case 9:
+                nc9 nc9Var = (nc9) obj;
+                nc9Var.C0 = ((Float) nc9Var.z0.getAnimatedValue()).floatValue();
+                pu puVar = nc9Var.T;
+                if (puVar != null) {
+                    puVar.invalidate();
+                }
+                nc9Var.invalidate();
+                break;
+            case 10:
+                r73 r73Var = (r73) obj;
+                r73Var.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r73Var.setScaleX(floatValue3);
+                r73Var.setScaleY(floatValue3);
+                ((nc9) r73Var.c).T.invalidate();
+                break;
+            case 11:
+                ((vv2) obj).accept((Float) valueAnimator.getAnimatedValue());
+                break;
+            case 12:
+                lc9 lc9Var = (lc9) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lc9Var.J = floatValue4;
+                kc9 kc9Var = lc9Var.b;
+                kc9Var.setScaleY(floatValue4 * (lc9Var.x ? 0.76f : 1.0f));
+                kc9Var.setScaleX(lc9Var.J * (lc9Var.x ? 0.76f : 1.0f));
+                break;
+            case 13:
+                bj9 bj9Var = (bj9) obj;
+                bj9Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bj9Var.invalidateSelf();
+                break;
+            case 14:
+                gr9 gr9Var = (gr9) obj;
+                gr9Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gr9Var.requestLayout();
+                gr9Var.invalidate();
+                break;
+            case 15:
+                yr9 yr9Var = (yr9) obj;
+                yr9Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yr9Var.t.run();
+                break;
+            case 16:
+                os9 os9Var = (os9) obj;
+                os9Var.e0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = os9Var.Y;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 17:
+                tk3 tk3Var = (tk3) obj;
+                tk3Var.getClass();
+                tk3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tk3Var.g();
+                break;
+            case 18:
+                mw9 mw9Var = (mw9) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mw9Var.F = floatValue5;
+                lw9 lw9Var = mw9Var.a;
+                lw9Var.setScaleX(1.0f - floatValue5);
+                lw9Var.setScaleY(1.0f - mw9Var.F);
+                mw9Var.invalidate();
+                break;
+            case 19:
+                ((cz9) obj).k(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 20:
+                j2a j2aVar = (j2a) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j2aVar.r = floatValue6;
+                j2aVar.E.setScaleX(bm.U1(0.8f, 1.0f, floatValue6));
+                j2aVar.E.setScaleY(bm.U1(0.8f, 1.0f, j2aVar.r));
+                j2aVar.E.setAlpha(j2aVar.r);
+                j2aVar.s.invalidate();
+                j2aVar.w.invalidate();
+                break;
+            case 21:
+                u2a u2aVar = (u2a) obj;
+                u2aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u2aVar.j();
+                break;
+            case 22:
+                ((u2a) ((ik8) obj).b).invalidate();
+                break;
+            case 23:
+                ((z2a) obj).setScrollX((int) ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 24:
+                m4a m4aVar = (m4a) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m4aVar.G = floatValue7;
+                m4aVar.setShown(floatValue7);
+                m4aVar.b(false);
+                break;
+            case 25:
+                SecretMediaViewer secretMediaViewer = ((x5a) obj).d;
+                secretMediaViewer.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                secretMediaViewer.Z.invalidate();
+                break;
+            case 26:
+                SecretMediaViewer secretMediaViewer2 = ((x5a) obj).d;
+                secretMediaViewer2.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                secretMediaViewer2.Z.invalidate();
+                break;
+            case 27:
+                ((SecretMediaViewer) ((ik8) obj).b).Z.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
+            case 28:
+                h6a h6aVar = (h6a) obj;
+                h6aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (h6aVar.T) {
+                    h6aVar.O.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((b8a) obj).e.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
         }
-        ArrayList arrayList2 = this.c;
-        arrayList2.clear();
-        arrayList.clear();
-        g09 g09Var = this.h;
-        int size = g09Var.Y0.size();
-        if (g09Var.j1) {
-            size++;
-        }
-        zg7 zg7Var = g09Var.T0;
-        int max = Math.max(zg7Var == null ? 0 : zg7Var.b.size(), size) + (j() << 1);
-        for (int i2 = 0; i2 < max; i2++) {
-            arrayList2.add(new d09());
-            arrayList.add(null);
-        }
-        super.g();
-    }
-
-    @Override // ak2
-    public final int j() {
-        g09 g09Var = this.h;
-        int size = g09Var.Y0.size();
-        if (g09Var.j1) {
-            size++;
-        }
-        if (size >= 2) {
-            return g09Var.getOffscreenPageLimit();
-        }
-        return 0;
     }
 }

@@ -1,63 +1,112 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ay1 extends o02 {
-    public final /* synthetic */ ChatActivityEnterView G;
+public final class ay1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ay1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity);
-        this.G = chatActivityEnterView;
+    public /* synthetic */ ay1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = z;
     }
 
-    @Override // o02, android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ChatActivityEnterView chatActivityEnterView = this.G;
-        Paint paint = chatActivityEnterView.F2;
-        float[] fArr = chatActivityEnterView.e7;
-        float[] fArr2 = chatActivityEnterView.d7;
-        int i = ChatActivityEnterView.W7;
-        if (!chatActivityEnterView.r0()) {
-            super.onDraw(canvas);
-            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || yw6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
-                return;
-            }
-            canvas.drawCircle(ul.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - ul.M(8.0f), ul.M(5.0f), paint);
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b = true;
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = this.c;
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        if (chatActivityEnterView.c7 == null) {
-            d99 d99Var = new d99(R.raw.chat_audio_record_delete_outline, ul.M(28.0f), ul.M(28.0f), false, null);
-            chatActivityEnterView.c7 = d99Var;
-            d99Var.F(true);
-            chatActivityEnterView.c7.p0 = false;
-            int I0 = chatActivityEnterView.I0(svb.Vf);
-            d99 d99Var2 = chatActivityEnterView.c7;
-            d99Var2.a0 = true;
-            d99Var2.M(I0, "Cup Grey");
-            chatActivityEnterView.c7.M(I0, "Box_Grey 2");
-            chatActivityEnterView.c7.M(I0, "Box Grey");
-            chatActivityEnterView.c7.j();
-            chatActivityEnterView.c7.N(this);
-            chatActivityEnterView.c7.P(true, 0.0f);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        oy1 oy1Var;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
+                xz1 xz1Var = chatActivityEnterView.V0;
+                if (xz1Var != null) {
+                    xz1Var.Z();
+                    break;
+                }
+                break;
+            case 1:
+                if (chatActivityEnterView.S7) {
+                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
+                    break;
+                }
+                break;
+            case 2:
+                if (!this.b) {
+                    int i = ChatActivityEnterView.W7;
+                    chatActivityEnterView.s(1.0f);
+                }
+                chatActivityEnterView.R0.setRotation(0.0f);
+                chatActivityEnterView.X5 = false;
+                o02 o02Var = chatActivityEnterView.Z0;
+                if (o02Var != null) {
+                    o02Var.setScaleX(1.0f);
+                    chatActivityEnterView.Z0.setScaleY(1.0f);
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.P = false;
+                    recordCircle.invalidate();
+                }
+                w3b w3bVar = chatActivityEnterView.L5;
+                if (w3bVar != null) {
+                    w3bVar.a();
+                }
+                Bitmap bitmap = chatActivityEnterView.O5;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    chatActivityEnterView.O5 = null;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    if (this.b && (oy1Var = chatActivityEnterView.y2) != null) {
+                        oy1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.h3 = null;
+                    break;
+                }
+                break;
+            default:
+                chatActivityEnterView.B2 = null;
+                if (!this.b) {
+                    chatActivityEnterView.y2.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        d99 d99Var3 = chatActivityEnterView.c7;
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
-        float scaleY = getScaleY() != 0.0f ? getScaleY() : 1.0f;
-        if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
-            width = iq1.y(fArr2[0], fArr[0], scaleX, width);
-        }
-        float M = ul.M(14.0f) / scaleX;
-        float M2 = ul.M(14.0f) / scaleY;
-        d99Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
-        d99Var3.draw(canvas);
+    }
+
+    public ay1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 2;
+        this.c = chatActivityEnterView;
     }
 }

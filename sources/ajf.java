@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ajf extends xrf {
-    private static final ajf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
-
-    static {
-        ajf ajfVar = new ajf();
-        zzb = ajfVar;
-        xrf.e(ajf.class, ajfVar);
-    }
-
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new utf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new ajf();
-        }
-        if (i2 == 4) {
-            return new xle(zzb);
-        }
-        if (i2 != 5) {
+public final class ajf extends h55 {
+    @Override // qh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
-        return zzb;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        return queryLocalInterface instanceof lld ? (lld) queryLocalInterface : new lld(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
+    }
+
+    @Override // qh0
+    public final ib4[] f() {
+        return isd.e;
+    }
+
+    @Override // qh0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // qh0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,48 +1,29 @@
 // default package
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rl4 {
-    public final fe1 a;
+public final class rl4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
 
-    public rl4(fe1 fe1Var) {
-        this.a = fe1Var;
+    public rl4(Context context) {
+        this.a = context;
     }
 
-    public final void a() {
-        fe1 fe1Var = this.a;
-        Boolean bool = Boolean.TRUE;
-        t83 t83Var = (t83) fe1Var.b;
-        synchronized (t83Var) {
-            t83Var.f = false;
-            t83Var.g = bool;
-            SharedPreferences.Editor edit = t83Var.a.edit();
-            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
-            edit.apply();
-            synchronized (t83Var.c) {
-                try {
-                    boolean a = t83Var.a();
-                    boolean z = t83Var.e;
-                    if (a) {
-                        if (!z) {
-                            t83Var.d.trySetResult(null);
-                            t83Var.e = true;
-                        }
-                    } else if (z) {
-                        t83Var.d = new TaskCompletionSource();
-                        t83Var.e = false;
-                    }
-                } finally {
-                }
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (sl4.k) {
+            Iterator it = ((ht) sl4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((sl4) it.next()).e();
             }
         }
-    }
-
-    public final void b(String str, String str2) {
-        fe1 fe1Var = this.a;
-        ((j23) ((f27) fe1Var.n).b).a(new ix2(fe1Var, str, str2, (byte) 1));
+        this.a.unregisterReceiver(this);
     }
 }

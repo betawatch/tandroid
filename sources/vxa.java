@@ -1,32 +1,174 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class vxa implements bz2, yz2 {
-    public final bz2 a;
-    public final oz2 b;
+import android.R;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-    public vxa(bz2 bz2Var, oz2 oz2Var) {
-        this.a = bz2Var;
-        this.b = oz2Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class vxa {
+    public static HashMap n;
+    public final double a;
+    public final double b;
+    public final boolean c;
+    public final mz8 d;
+    public final hw5 e;
+    public uxa f;
+    public final int g;
+    public final int h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
+    public final HashMap k = new HashMap();
+    public int l = 0;
+    public final txa m = new txa(this, 0);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vxa(int i, mz8 mz8Var, int i2, int i3) {
+        double d = 1.0d / ((int) bm.r);
+        this.a = d;
+        this.b = d * 4.0d;
+        this.c = i;
+        this.g = i2;
+        this.h = i3;
+        this.d = mz8Var;
+        hw5 hw5Var = new hw5((byte) 2, mz8Var.getContext(), this);
+        this.e = hw5Var;
+        hw5Var.setSurfaceTextureListener(new kx5(this, (byte) 3));
+        hw5Var.setOpaque(false);
+        mz8Var.addView(hw5Var);
     }
 
-    @Override // yz2
-    public final yz2 getCallerFrame() {
-        bz2 bz2Var = this.a;
-        if (bz2Var instanceof yz2) {
-            return (yz2) bz2Var;
+    public static vxa d(int i, View view, ViewGroup viewGroup) {
+        int min;
+        if (view == null) {
+            return null;
         }
-        return null;
+        HashMap hashMap = n;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            n = hashMap;
+        }
+        vxa vxaVar = (vxa) hashMap.get(Integer.valueOf(i));
+        if (vxaVar == null) {
+            int o = bna.o();
+            if (o == 1) {
+                Point point = bm.q;
+                min = Math.min(900, (int) (((point.x + point.y) / 2.0f) * 0.8f));
+            } else if (o != 2) {
+                Point point2 = bm.q;
+                min = Math.min(720, (int) (((point2.x + point2.y) / 2.0f) * 0.7f));
+            } else {
+                Point point3 = bm.q;
+                min = Math.min(1280, (int) (((point3.x + point3.y) / 2.0f) * 1.0f));
+            }
+            if (viewGroup == null) {
+                return null;
+            }
+            HashMap hashMap2 = n;
+            Integer valueOf = Integer.valueOf(i);
+            mz8 mz8Var = new mz8(viewGroup.getContext(), (byte) 10);
+            viewGroup.addView(mz8Var);
+            vxa vxaVar2 = new vxa(i, mz8Var, min, min);
+            hashMap2.put(valueOf, vxaVar2);
+            vxaVar = vxaVar2;
+        }
+        vxaVar.a(view);
+        return vxaVar;
     }
 
-    @Override // bz2
-    public final oz2 getContext() {
-        return this.b;
+    public static vxa e(View view) {
+        Activity X = bm.X(view.getContext());
+        ViewGroup viewGroup = null;
+        if (X != null) {
+            View rootView = X.findViewById(R.id.content).getRootView();
+            if (rootView instanceof ViewGroup) {
+                viewGroup = (ViewGroup) rootView;
+            }
+        }
+        return d(0, view, viewGroup);
     }
 
-    @Override // bz2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public static void f(boolean z) {
+        uxa uxaVar;
+        HashMap hashMap = n;
+        if (hashMap != null) {
+            for (vxa vxaVar : hashMap.values()) {
+                if (!vxaVar.c && (uxaVar = vxaVar.f) != null) {
+                    uxaVar.b = z;
+                }
+            }
+        }
+    }
+
+    public final void a(View view) {
+        if (this.i) {
+            return;
+        }
+        ArrayList arrayList = this.j;
+        if (arrayList.contains(view)) {
+            return;
+        }
+        arrayList.add(view);
+        int i = this.l;
+        this.l = i + 1;
+        this.k.put(view, Integer.valueOf(i));
+    }
+
+    public final void b(View view) {
+        this.j.remove(view);
+        this.k.remove(view);
+        if (this.i) {
+            return;
+        }
+        txa txaVar = this.m;
+        bm.r(txaVar);
+        bm.g3(txaVar, 30L);
+    }
+
+    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
+        if (canvas == null || view == null) {
+            return;
+        }
+        canvas.save();
+        Integer num = (Integer) this.k.get(view);
+        if (num == null) {
+            num = 0;
+        }
+        int i3 = this.g;
+        int i4 = this.h;
+        if (i > i3 || i2 > i4) {
+            float max = Math.max(i / i3, i2 / i4);
+            canvas.scale(max, max);
+        }
+        if (num.intValue() % 4 == 1) {
+            canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 2) {
+            canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 3) {
+            canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        hw5 hw5Var = this.e;
+        if (z) {
+            Bitmap bitmap = hw5Var.getBitmap();
+            if (bitmap != null) {
+                Paint paint = new Paint(7);
+                paint.setColor(-1);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                bitmap.recycle();
+            }
+        } else {
+            hw5Var.setAlpha(f);
+            hw5Var.draw(canvas);
+        }
+        canvas.restore();
     }
 }

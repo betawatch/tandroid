@@ -12,10 +12,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class MediaTrack extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MediaTrack> CREATOR = new mtd(17);
+    public static final Parcelable.Creator<MediaTrack> CREATOR = new eud(17);
     public final long a;
     public final int b;
     public final String c;
@@ -106,7 +106,7 @@ public final class MediaTrack extends c4 implements ReflectedParcelable {
         if (z != (jSONObject2 == null)) {
             return false;
         }
-        return (jSONObject == null || jSONObject2 == null || l16.a(jSONObject, jSONObject2)) && this.a == mediaTrack.a && this.b == mediaTrack.b && we1.d(this.c, mediaTrack.c) && we1.d(this.d, mediaTrack.d) && we1.d(this.e, mediaTrack.e) && we1.d(this.f, mediaTrack.f) && this.h == mediaTrack.h && we1.d(this.n, mediaTrack.n);
+        return (jSONObject == null || jSONObject2 == null || q26.a(jSONObject, jSONObject2)) && this.a == mediaTrack.a && this.b == mediaTrack.b && bf1.d(this.c, mediaTrack.c) && bf1.d(this.d, mediaTrack.d) && bf1.d(this.e, mediaTrack.e) && bf1.d(this.f, mediaTrack.f) && this.h == mediaTrack.h && bf1.d(this.n, mediaTrack.n);
     }
 
     public final int hashCode() {
@@ -117,19 +117,19 @@ public final class MediaTrack extends c4 implements ReflectedParcelable {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.s;
         this.r = jSONObject == null ? null : jSONObject.toString();
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 8);
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        u6f.q(parcel, 3, 4);
+        r7f.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.l(parcel, 5, this.d);
-        u6f.l(parcel, 6, this.e);
-        u6f.l(parcel, 7, this.f);
-        u6f.q(parcel, 8, 4);
+        r7f.l(parcel, 4, this.c);
+        r7f.l(parcel, 5, this.d);
+        r7f.l(parcel, 6, this.e);
+        r7f.l(parcel, 7, this.f);
+        r7f.q(parcel, 8, 4);
         parcel.writeInt(this.h);
-        u6f.n(parcel, 9, this.n);
-        u6f.l(parcel, 10, this.r);
-        u6f.s(parcel, r);
+        r7f.n(parcel, 9, this.n);
+        r7f.l(parcel, 10, this.r);
+        r7f.s(parcel, r);
     }
 }

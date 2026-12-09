@@ -1,71 +1,57 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class yba extends kua {
-    public int T;
-    public final /* synthetic */ eca U;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class yba extends fba {
+    public final /* synthetic */ zkb O;
+    public final /* synthetic */ eca P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yba(eca ecaVar, Context context) {
-        super(context, null);
-        this.U = ecaVar;
-        this.T = -1;
+    public yba(eca ecaVar, zkb zkbVar, Context context) {
+        super(context);
+        this.P = ecaVar;
+        this.O = zkbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new dba(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, vo2.o(-16777216, dv7.p2)});
     }
 
-    @Override // kua
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // kua
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // kua
-    public final void L() {
-        this.U.j1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
+    @Override // fba
+    public final void b(int i) {
+        vkb vkbVar;
+        eca ecaVar = this.P;
+        zba zbaVar = ecaVar.F;
+        if (ecaVar.x) {
+            return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // kua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        eca ecaVar = this.U;
-        LinearLayout linearLayout = ecaVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        km1 km1Var = ecaVar.b2;
-        km1Var.j0(km1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.T != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.T;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+        if (zbaVar.getCurrentItem() != i) {
+            try {
+                zbaVar.x(i, false);
+            } catch (Throwable th) {
+                mf4.g(th, true);
+                zbaVar.getAdapter().g();
+                zbaVar.x(i, false);
             }
         }
-        super.onMeasure(i, i2);
-        int i4 = this.T;
-        if (i4 == -1) {
-            this.T = Math.max(i4, getMeasuredHeight());
+        zkb zkbVar = this.O;
+        if (zkbVar.O0 == null || (vkbVar = zkbVar.u0) == null) {
+            return;
+        }
+        if (i < 10) {
+            vkbVar.h(false);
+        } else if (i >= this.F.size() - 10) {
+            zkbVar.u0.h(true);
         }
     }
 }

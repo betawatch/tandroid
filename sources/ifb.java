@@ -1,70 +1,39 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ifb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile og4 c;
-    public long d = -1;
-    public volatile boolean e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class ifb extends ie8 {
+    public final /* synthetic */ jfb F3;
 
-    public ifb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ifb(jfb jfbVar, Context context, zkb zkbVar, ge8 ge8Var, g83 g83Var) {
+        super(context, zkbVar, ge8Var, g83Var);
+        this.F3 = jfbVar;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        og4 og4Var = this.c;
-        if (og4Var != null) {
-            try {
-                og4Var.close();
-            } catch (Throwable unused) {
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        if (fo5.c) {
+            fo5.b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
+    @Override // ie8
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.F3.f.getCurrentItem();
     }
 
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (fo5.c) {
+            fo5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
-        if (j >= this.b) {
-            return -1;
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            og4 og4Var = this.c;
-            this.c = null;
-            if (og4Var != null) {
-                og4Var.close();
-            }
-            og4 og4Var2 = new og4();
-            og4Var2.open(new r93(j, this.a));
-            this.c = og4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
     }
 }

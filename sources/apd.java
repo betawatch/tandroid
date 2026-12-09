@@ -1,70 +1,122 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.os.Looper;
+import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class apd extends sqd {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ double s;
-    public final /* synthetic */ vg9 t;
+public abstract class apd {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ apd(vg9 vg9Var, double d, byte b) {
-        super(vg9Var, false);
-        this.r = b;
-        this.t = vg9Var;
-        this.s = d;
-    }
-
-    @Override // sqd
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        vg9 vg9Var = this.t;
-        switch (b) {
-            case 0:
-                emd emdVar = vg9Var.c;
-                lmd o = o();
-                emdVar.getClass();
-                if (Double.isInfinite(d) || Double.isNaN(d)) {
-                    throw new IllegalArgumentException("Volume cannot be " + d);
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
+    
+        if (r2 == null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized ClassLoader a() {
+        ClassLoader classLoader;
+        SecurityException e;
+        Thread thread;
+        ThreadGroup threadGroup;
+        synchronized (apd.class) {
+            classLoader = a;
+            if (classLoader == null) {
+                Thread thread2 = b;
+                ClassLoader classLoader2 = null;
+                if (thread2 == null) {
+                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
+                    if (threadGroup2 == null) {
+                        thread2 = null;
+                    } else {
+                        synchronized (Void.class) {
+                            try {
+                                try {
+                                    int activeGroupCount = threadGroup2.activeGroupCount();
+                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
+                                    threadGroup2.enumerate(threadGroupArr);
+                                    int i = 0;
+                                    int i2 = 0;
+                                    while (true) {
+                                        if (i2 >= activeGroupCount) {
+                                            threadGroup = null;
+                                            break;
+                                        }
+                                        threadGroup = threadGroupArr[i2];
+                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
+                                            break;
+                                        }
+                                        i2++;
+                                    }
+                                    if (threadGroup == null) {
+                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
+                                    }
+                                    int activeCount = threadGroup.activeCount();
+                                    Thread[] threadArr = new Thread[activeCount];
+                                    threadGroup.enumerate(threadArr);
+                                    while (true) {
+                                        if (i >= activeCount) {
+                                            thread = null;
+                                            break;
+                                        }
+                                        thread = threadArr[i];
+                                        if ("GmsDynamite".equals(thread.getName())) {
+                                            break;
+                                        }
+                                        i++;
+                                    }
+                                    if (thread == null) {
+                                        try {
+                                            lid lidVar = new lid(threadGroup, "GmsDynamite");
+                                            try {
+                                                lidVar.setContextClassLoader(null);
+                                                lidVar.start();
+                                                thread = lidVar;
+                                            } catch (SecurityException e2) {
+                                                e = e2;
+                                                thread = lidVar;
+                                                String message = e.getMessage();
+                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
+                                                sb.append("Failed to enumerate thread/threadgroup ");
+                                                sb.append(message);
+                                                Log.w("DynamiteLoaderV2CL", sb.toString());
+                                                thread2 = thread;
+                                                b = thread2;
+                                            }
+                                        } catch (SecurityException e3) {
+                                            e = e3;
+                                        }
+                                    }
+                                } catch (SecurityException e4) {
+                                    e = e4;
+                                    thread = null;
+                                }
+                            } finally {
+                            }
+                        }
+                        thread2 = thread;
+                    }
+                    b = thread2;
                 }
-                JSONObject jSONObject = new JSONObject();
-                long l = emdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
-                    jSONObject.put("mediaSessionId", emdVar.p());
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("level", d);
-                    jSONObject.put("volume", jSONObject2);
-                } catch (JSONException unused) {
+                synchronized (thread2) {
+                    try {
+                        classLoader2 = b.getContextClassLoader();
+                    } catch (SecurityException e5) {
+                        String message2 = e5.getMessage();
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
+                        sb2.append("Failed to get thread context classloader ");
+                        sb2.append(message2);
+                        Log.w("DynamiteLoaderV2CL", sb2.toString());
+                    }
                 }
-                emdVar.n(l, jSONObject.toString());
-                emdVar.n.a(l, o);
-                return;
-            default:
-                emd emdVar2 = vg9Var.c;
-                lmd o2 = o();
-                if (emdVar2.f == null) {
-                    throw new rld();
-                }
-                JSONObject jSONObject3 = new JSONObject();
-                long l2 = emdVar2.l();
-                try {
-                    jSONObject3.put("requestId", l2);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
-                    jSONObject3.put("playbackRate", d);
-                    r4f.i(emdVar2.f, "mediaStatus should not be null");
-                    jSONObject3.put("mediaSessionId", emdVar2.f.b);
-                } catch (JSONException unused2) {
-                }
-                emdVar2.n(l2, jSONObject3.toString());
-                emdVar2.u.a(l2, o2);
-                return;
+                classLoader = classLoader2;
+                a = classLoader;
+            }
         }
+        return classLoader;
     }
 }

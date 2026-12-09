@@ -1,112 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class hya extends h9 implements s67 {
-    public Context c;
-    public ActionBarContextView d;
-    public fj2 e;
-    public WeakReference f;
-    public boolean h;
-    public u67 n;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class hya extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    @Override // s67
-    public final boolean B(u67 u67Var, MenuItem menuItem) {
-        return ((zfa) this.e.b).B(this, menuItem);
+    public hya() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // s67
-    public final void P1(u67 u67Var) {
-        h();
-        d9 d9Var = this.d.d;
-        if (d9Var != null) {
-            d9Var.l();
-        }
-    }
-
-    @Override // h9
-    public final void b() {
-        if (this.h) {
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        Layout layout2 = layout;
+        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
             return;
         }
-        this.h = true;
-        this.e.C(this);
-    }
-
-    @Override // h9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+        Spanned spanned = (Spanned) text;
+        hya[] hyaVarArr = (hya[]) spanned.getSpans(0, spanned.length(), hya.class);
+        if (hyaVarArr == null || hyaVarArr.length == 0) {
+            return;
         }
-        return null;
+        int i = 0;
+        while (i < hyaVarArr.length) {
+            hya hyaVar = hyaVarArr[i];
+            int spanStart = spanned.getSpanStart(hyaVar);
+            int spanEnd = spanned.getSpanEnd(hyaVar);
+            int lineForOffset = layout2.getLineForOffset(spanStart);
+            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+            int i2 = lineForOffset;
+            while (i2 <= lineForOffset2) {
+                float lineBottom = layout2.getLineBottom(i2) - bm.M(1.0f);
+                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
+                hyaVar.getClass();
+                float M = bm.M(1.33f);
+                float M2 = bm.M(10.0f);
+                float M3 = bm.M(2.0f);
+                Paint paint = hyaVar.a;
+                Spanned spanned2 = spanned;
+                hya[] hyaVarArr2 = hyaVarArr;
+                int i3 = i;
+                paint.setColor(nwb.x0(null, nwb.Di, false));
+                paint.setStrokeWidth(M);
+                hyaVar.b.rewind();
+                hyaVar.b.moveTo(primaryHorizontal, lineBottom);
+                float f = primaryHorizontal;
+                while (f < primaryHorizontal2) {
+                    hyaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                    f += M2;
+                    hyaVar.b.quadTo(j07.d(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                    spanStart = spanStart;
+                    spanEnd = spanEnd;
+                }
+                int i4 = spanStart;
+                int i5 = spanEnd;
+                if (f > primaryHorizontal2) {
+                    canvas.save();
+                    float f2 = M / 2.0f;
+                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                    canvas.drawPath(hyaVar.b, paint);
+                    canvas.restore();
+                } else {
+                    canvas.drawPath(hyaVar.b, paint);
+                }
+                i2++;
+                layout2 = layout;
+                spanned = spanned2;
+                hyaVarArr = hyaVarArr2;
+                i = i3;
+                spanStart = i4;
+                spanEnd = i5;
+            }
+            i++;
+            layout2 = layout;
+        }
     }
 
-    @Override // h9
-    public final u67 d() {
-        return this.n;
-    }
-
-    @Override // h9
-    public final knb e() {
-        return new knb(this.d.getContext());
-    }
-
-    @Override // h9
-    public final CharSequence f() {
-        return this.d.getSubtitle();
-    }
-
-    @Override // h9
-    public final CharSequence g() {
-        return this.d.getTitle();
-    }
-
-    @Override // h9
-    public final void h() {
-        this.e.H(this, this.n);
-    }
-
-    @Override // h9
-    public final boolean i() {
-        return this.d.J;
-    }
-
-    @Override // h9
-    public final void l(View view) {
-        this.d.setCustomView(view);
-        this.f = view != null ? new WeakReference(view) : null;
-    }
-
-    @Override // h9
-    public final void m(int i) {
-        n(this.c.getString(i));
-    }
-
-    @Override // h9
-    public final void n(CharSequence charSequence) {
-        this.d.setSubtitle(charSequence);
-    }
-
-    @Override // h9
-    public final void o(int i) {
-        p(this.c.getString(i));
-    }
-
-    @Override // h9
-    public final void p(CharSequence charSequence) {
-        this.d.setTitle(charSequence);
-    }
-
-    @Override // h9
-    public final void q(boolean z) {
-        this.a = z;
-        this.d.setTitleOptional(z);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

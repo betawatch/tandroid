@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ndf {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof ndf);
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+public abstract class ndf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
+            }
+        }
     }
 }

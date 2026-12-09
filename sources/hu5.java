@@ -1,32 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hu5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ku5 b;
+import j$.util.Objects;
+import java.util.Map;
 
-    public /* synthetic */ hu5(ku5 ku5Var, byte b) {
-        this.a = b;
-        this.b = ku5Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class hu5 extends lic {
+    public final lic b;
+    public Object c;
+    public lic d;
+
+    public hu5(du5 du5Var) {
+        super((byte) 0);
+        rh9 rh9Var = du5Var.e;
+        ou5 ou5Var = rh9Var.a;
+        if (ou5Var == null) {
+            ou5Var = rh9Var.c();
+            rh9Var.a = ou5Var;
+        }
+        this.b = ou5Var.iterator();
+        this.c = null;
+        this.d = f06.e;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ku5 ku5Var = this.b;
-        switch (b) {
-            case 0:
-                z11 z11Var = ku5Var.A;
-                if (z11Var != null) {
-                    ku5Var.a.g(z11Var);
-                    ku5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                ku5Var.a(null, true, null);
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((wt5) entry.getValue()).iterator();
         }
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new xt5(obj, this.d.next());
     }
 }

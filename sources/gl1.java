@@ -1,47 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class gl1 extends il1 {
-    public static final gl1 c = new gl1("CharMatcher.any()", (byte) 0);
-    public static final gl1 d = new gl1("CharMatcher.ascii()", (byte) 1);
-    public static final gl1 e = new gl1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final gl1 f = new gl1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+public final class gl1 extends kr5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final kr5[] f;
 
-    public gl1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+    public gl1(String str, boolean z, boolean z2, String[] strArr, kr5[] kr5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = kr5VarArr;
     }
 
-    @Override // ml1
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
-            default:
-                return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // il1, ml1
-    public final ml1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
+        if (obj == null || gl1.class != obj.getClass()) {
+            return false;
         }
+        gl1 gl1Var = (gl1) obj;
+        return this.c == gl1Var.c && this.d == gl1Var.d && this.b.equals(gl1Var.b) && Arrays.equals(this.e, gl1Var.e) && Arrays.equals(this.f, gl1Var.f);
     }
 
-    public final String toString() {
-        return this.a;
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

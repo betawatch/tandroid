@@ -1,20 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class b46 {
-    public final /* synthetic */ byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
+import android.content.Context;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
-            default:
-                return super.toString();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class b46 extends mz3 {
+    public final /* synthetic */ o46 z1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b46(o46 o46Var, Context context, o36 o36Var) {
+        super(o36Var, context, false, false);
+        this.z1 = o46Var;
+    }
+
+    @Override // mz3
+    public final boolean z0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
+        qd1 qd1Var = this.z1.z1;
+        return qd1Var != null && qd1Var.c();
     }
 }

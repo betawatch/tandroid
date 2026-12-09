@@ -1,93 +1,63 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class sz6 {
-    public final Bundle a;
+    public final n57 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
 
-    public sz6(Bundle bundle) {
-        this.a = bundle;
+    public sz6(n57 n57Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
+        boolean z5 = true;
+        p5f.f(!z4 || z2);
+        p5f.f(!z3 || z2);
+        if (z && (z2 || z3 || z4)) {
+            z5 = false;
+        }
+        p5f.f(z5);
+        this.a = n57Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
+    public final sz6 a(long j) {
+        if (j == this.d) {
+            return this;
+        }
+        return new sz6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
+    public final sz6 b(long j, long j2) {
+        if (j == this.b && j2 == this.c) {
+            return this;
+        }
+        return new sz6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
     }
 
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sz6.class != obj.getClass()) {
+            return false;
+        }
+        sz6 sz6Var = (sz6) obj;
+        return this.b == sz6Var.b && this.d == sz6Var.d && this.e == sz6Var.e && this.f == sz6Var.f && this.g == sz6Var.g && this.h == sz6Var.h && this.i == sz6Var.i && this.a.equals(sz6Var.a);
     }
 
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        sb.append(string == null ? null : Uri.parse(string));
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+    public final int hashCode() {
+        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
     }
 }

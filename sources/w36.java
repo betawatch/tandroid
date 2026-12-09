@@ -1,66 +1,45 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w36 implements Comparator {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w36 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cg6 b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ iva c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ w36(cg6 cg6Var, byte b) {
+    public /* synthetic */ w36(iva ivaVar, Object obj, int i, byte b) {
         this.a = b;
-        this.b = cg6Var;
+        this.c = ivaVar;
+        this.d = obj;
+        this.b = i;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        cg6 cg6Var = this.b;
-        cg6 cg6Var2 = (cg6) obj;
-        cg6 cg6Var3 = (cg6) obj2;
+        int i = this.b;
+        Object obj = this.d;
+        iva ivaVar = this.c;
         switch (b) {
             case 0:
-                if (cg6Var2 != cg6Var) {
-                    if (cg6Var3 != cg6Var) {
-                        int i = cg6Var2.k;
-                        int i2 = cg6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
+                o46 o46Var = (o46) ivaVar;
+                if (o46Var.A1 == ((b46) obj)) {
+                    o46Var.A1 = null;
                 }
+                o46Var.k0(false);
+                o46Var.y0(i);
                 break;
             default:
-                if (cg6Var2 != cg6Var) {
-                    if (cg6Var3 != cg6Var) {
-                        List list = tcc.O;
-                        int indexOf = list.indexOf(cg6Var2.f);
-                        int indexOf2 = list.indexOf(cg6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = cg6Var2.k;
-                            int i4 = cg6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
+                y48 y48Var = (y48) ivaVar;
+                y48Var.O1 = null;
+                if (((boolean[]) obj)[0]) {
+                    y48Var.s0(false);
                 }
+                y48Var.L0(i);
                 break;
         }
-        return -1;
     }
 }

@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements csb {
+public final class SignInTemplate implements ysb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final lsa mSignInMethod;
+    private final hta mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements csb {
         return this.mInstructions;
     }
 
-    public lsa getSignInMethod() {
-        lsa lsaVar = this.mSignInMethod;
-        Objects.requireNonNull(lsaVar);
-        return lsaVar;
+    public hta getSignInMethod() {
+        hta htaVar = this.mSignInMethod;
+        Objects.requireNonNull(htaVar);
+        return htaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements csb {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(ksa ksaVar) {
+    public SignInTemplate(gta gtaVar) {
         throw null;
     }
 }

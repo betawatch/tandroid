@@ -1,181 +1,75 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bo implements Drawable.Callback {
+public final /* synthetic */ class bo implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ bo(Object obj, byte b) {
+    public /* synthetic */ bo(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
+        switch (b) {
             case 0:
-                ((fo) this.b).invalidateSelf();
+                ho hoVar = (ho) obj;
+                hoVar.getClass();
+                hoVar.u(vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                hoVar.invalidateSelf();
                 break;
             case 1:
-                ((um0) this.b).invalidateSelf();
+                int T0 = bm.T0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
+                la9 la9Var = ((mh5) obj).f;
+                la9Var.setColorFilter(new PorterDuffColorFilter(T0, PorterDuff.Mode.SRC_IN));
+                nwb.H1(la9Var.getDrawable(), T0 & 620756991, true);
                 break;
             case 2:
-                ((yi2) this.b).invalidateSelf();
+                o46 o46Var = (o46) obj;
+                o46Var.k1.a = vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                o46Var.C0.invalidate();
                 break;
             case 3:
-                ((dl2) this.b).invalidateSelf();
+                y48 y48Var = (y48) obj;
+                y48Var.a1.a = vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                y48Var.t0.invalidate();
                 break;
             case 4:
-                break;
-            case 5:
-                ((b25) this.b).c.invalidate();
-                break;
-            case 6:
-                ((d25) this.b).c.invalidate();
-                break;
-            case 7:
-                km1 km1Var = ((hz8) this.b).g;
-                if (km1Var != null) {
-                    km1Var.invalidate();
-                    break;
-                }
-                break;
-            case 8:
-                ub9 ub9Var = (ub9) this.b;
-                View view = ub9Var.V;
-                if (view != null) {
-                    view.invalidate();
-                    if (ub9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
-                        ((View) view.getParent().getParent()).invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                ((sm9) this.b).b.invalidate();
-                break;
-            case 10:
-                ((f6a) this.b).b.run();
-                break;
-            case 11:
-                ((a2b) this.b).h.invalidate();
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
+                int i3 = ScrollSlidingTextTabStrip.p0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                scrollSlidingTextTabStrip.a0 = i2 * floatValue;
+                scrollSlidingTextTabStrip.b0 = i * floatValue;
+                scrollSlidingTextTabStrip.a.invalidate();
+                scrollSlidingTextTabStrip.invalidate();
                 break;
             default:
-                ((lac) this.b).invalidateSelf();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        switch (this.a) {
-            case 0:
-                ((fo) this.b).scheduleSelf(runnable, j);
-                break;
-            case 1:
-                ((um0) this.b).scheduleSelf(runnable, j);
-                break;
-            case 2:
-                ((yi2) this.b).scheduleSelf(runnable, j);
-                break;
-            case 3:
-                ((dl2) this.b).scheduleSelf(runnable, j);
-                break;
-            case 4:
-                Drawable.Callback callback = (Drawable.Callback) this.b;
-                if (callback != null) {
-                    callback.scheduleDrawable(drawable, runnable, j);
-                    break;
-                }
-                break;
-            case 5:
-                ((b25) this.b).c.invalidate();
-                break;
-            case 6:
-                ((d25) this.b).c.invalidate();
-                break;
-            case 8:
-                View view = ((ub9) this.b).V;
-                if (view != null) {
-                    view.scheduleDrawable(drawable, runnable, j);
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                fdb fdbVar = (fdb) ((ik8) obj).b;
+                fdbVar.i1.setAlpha(animatedFraction);
+                fdbVar.m1.setAlpha(animatedFraction);
+                if (i2 != 0) {
+                    int i4 = (int) ((1.0f - animatedFraction) * i2);
+                    fdbVar.L0(i + i4);
+                    fdbVar.i1.setTranslationY(i4);
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                ((fo) this.b).unscheduleSelf(runnable);
-                break;
-            case 1:
-                ((um0) this.b).unscheduleSelf(runnable);
-                break;
-            case 2:
-                ((yi2) this.b).unscheduleSelf(runnable);
-                break;
-            case 3:
-                ((dl2) this.b).unscheduleSelf(runnable);
-                break;
-            case 4:
-                Drawable.Callback callback = (Drawable.Callback) this.b;
-                if (callback != null) {
-                    callback.unscheduleDrawable(drawable, runnable);
-                    break;
-                }
-                break;
-            case 5:
-                ((b25) this.b).c.invalidate();
-                break;
-            case 6:
-                ((d25) this.b).c.invalidate();
-                break;
-            case 8:
-                View view = ((ub9) this.b).V;
-                if (view != null) {
-                    view.unscheduleDrawable(drawable, runnable);
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void a(Drawable drawable) {
-    }
-
-    private final void g(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void h(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void i(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void j(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void k(Drawable drawable, Runnable runnable) {
-    }
-
-    private final void b(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void c(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void d(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void e(Drawable drawable, Runnable runnable, long j) {
-    }
-
-    private final void f(Drawable drawable, Runnable runnable, long j) {
     }
 }

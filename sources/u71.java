@@ -1,54 +1,55 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class u71 extends qy0 {
-    public static final /* synthetic */ int i1 = 0;
-    public final /* synthetic */ byte h1;
+public final class u71 extends g91 {
+    public final /* synthetic */ byte I = 0;
+    public final /* synthetic */ Object J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u71(int i, nvb nvbVar, Context context, boolean z) {
-        super(i, nvbVar, context, z);
-        this.h1 = (byte) 2;
+    public u71(nh3 nh3Var, Context context, e eVar) {
+        super(context, eVar, null, null);
+        this.J = nh3Var;
     }
 
-    @Override // qy0
-    public final boolean B() {
-        switch (this.h1) {
-            case 0:
-                return false;
-            default:
-                return super.B();
+    public final void f(boolean z) {
+        xta xtaVar;
+        xta xtaVar2;
+        i81 i81Var = (i81) this.J;
+        if (!z) {
+            xtaVar = ((e) i81Var).simpleActionBar;
+            xtaVar.L();
+            return;
         }
+        nn0 nn0Var = i81Var.T;
+        if (nn0Var != null) {
+            nn0Var.a(true, true);
+        }
+        xtaVar2 = ((e) i81Var).simpleActionBar;
+        xtaVar2.g0();
     }
 
-    @Override // qy0
-    public final void l0() {
-        switch (this.h1) {
-            case 2:
-                super.l0();
-                try {
-                    int w0 = svb.w0(svb.h5, this.H0);
-                    if (this.F0 != w0) {
-                        G(w0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
+    @Override // g91, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.I) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((nh3) this.J).m1 - a.getCurrentActionBarHeight()) - bm.m, TLObject.FLAG_30));
                 break;
             default:
-                super.l0();
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u71(byte b, Context context, boolean z) {
-        super(context, z);
-        this.h1 = b;
+    public u71(i81 i81Var, Context context, i81 i81Var2, y35 y35Var, cta ctaVar) {
+        super(context, i81Var2, y35Var, ctaVar);
+        this.J = i81Var;
     }
 }

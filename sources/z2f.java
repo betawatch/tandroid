@@ -1,41 +1,47 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class z2f {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
+    public static ao8 a(ao8 ao8Var, ao8 ao8Var2) {
+        if (ao8Var != null) {
+            tn4 tn4Var = ao8Var.a;
+            if (ao8Var2 != null) {
+                zn8 zn8Var = new zn8();
+                for (int i = 0; i < tn4Var.a.size(); i++) {
+                    if (ao8Var2.a(tn4Var.a(i))) {
+                        zn8Var.a.b(tn4Var.a(i));
+                    }
+                }
+                return zn8Var.b();
+            }
         }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        return b(context, componentName2) == null ? Intent.makeMainActivity(componentName2) : new Intent().setComponent(componentName2);
+        return ao8.b;
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i = Build.VERSION.SDK_INT;
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i >= 29 ? 269222528 : i >= 24 ? 787072 : 640);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
+    public static void b(eo8 eo8Var, q27 q27Var) {
+        int i = q27Var.b;
+        long j = q27Var.c;
+        cu5 cu5Var = q27Var.a;
+        if (i == -1) {
+            if (eo8Var.m0(20)) {
+                eo8Var.N0(cu5Var);
+                return;
+            } else {
+                if (cu5Var.isEmpty()) {
+                    return;
+                }
+                eo8Var.D0((yy6) cu5Var.get(0));
+                return;
+            }
         }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
+        if (eo8Var.m0(20)) {
+            eo8Var.T(cu5Var, q27Var.b, j);
+        } else {
+            if (cu5Var.isEmpty()) {
+                return;
+            }
+            eo8Var.r((yy6) cu5Var.get(0), j);
         }
-        if (string.charAt(0) != '.') {
-            return string;
-        }
-        return context.getPackageName() + string;
     }
 }

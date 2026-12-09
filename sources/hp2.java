@@ -1,21 +1,29 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hp2 implements kkc, ek7 {
-    public final /* synthetic */ lp2 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class hp2 {
+    public static final h33 a = new h33("CommonUtils", "", (byte) 1);
 
-    @Override // ek7
-    public final void a(String str) {
-        lp2 lp2Var = this.a;
-        lp2Var.getMessagesController().M0(Long.valueOf(-lp2Var.b));
-        lp2Var.showDialog(new ep2(lp2Var.getParentActivity(), null, lp2Var.b, new yy1(lp2Var, str, (byte) 9)));
-    }
-
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((yfc) obj);
+    public static String a(Context context) {
+        try {
+            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
+        } catch (PackageManager.NameNotFoundException e) {
+            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
+            h33 h33Var = a;
+            if (!Log.isLoggable(h33Var.a, 6)) {
+                return "";
+            }
+            String str = h33Var.b;
+            if (str != null) {
+                concat = str.concat(concat);
+            }
+            Log.e("CommonUtils", concat);
+            return "";
+        }
     }
 }

@@ -1,223 +1,75 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kfe extends f5e implements RandomAccess, zfe {
-    public static final int[] d;
-    public static final kfe e;
-    public int[] b;
-    public int c;
+public final class kfe extends j1f {
+    private static final kfe zzg;
+    private static volatile z9f zzh;
+    private int zzc;
+    private nfe zzd;
+    private pfe zze;
+    private g3f zzf = qaf.d;
 
     static {
-        int[] iArr = new int[0];
-        d = iArr;
-        e = new kfe(iArr, 0, false);
+        kfe kfeVar = new kfe();
+        zzg = kfeVar;
+        j1f.g(kfe.class, kfeVar);
     }
 
-    public kfe(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public static jfe l() {
+        return (jfe) ((f1f) zzg.d(5));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            du3.g(f10.h(i, this.c, "Index:", ", Size:"));
-            return;
-        }
-        int i3 = i + 1;
-        int[] iArr = this.b;
-        int length = iArr.length;
-        if (i2 < length) {
-            System.arraycopy(iArr, i, iArr, i3, i2 - i);
-        } else {
-            int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, iArr2, 0, i);
-            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-            this.b = iArr2;
-        }
-        this.b[i] = intValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // f5e, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = kge.a;
-        collection.getClass();
-        if (!(collection instanceof kfe)) {
-            return super.addAll(collection);
-        }
-        kfe kfeVar = (kfe) collection;
-        int i = kfeVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        int[] iArr = this.b;
-        if (i3 > iArr.length) {
-            iArr = Arrays.copyOf(iArr, i3);
-            this.b = iArr;
-        }
-        System.arraycopy(kfeVar.b, 0, iArr, this.c, kfeVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // f5e, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kfe)) {
-            return super.equals(obj);
-        }
-        kfe kfeVar = (kfe) obj;
-        if (this.c != kfeVar.c) {
-            return false;
-        }
-        int[] iArr = kfeVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        k(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override // f5e, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        k(i);
-        return this.b[i];
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    public final void j(int i) {
-        h();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        int length = iArr.length;
-        if (i2 == length) {
-            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, iArr, 0, this.c);
-            this.b = iArr;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    public final void k(int i) {
-        if (i < 0 || i >= this.c) {
-            du3.g(f10.h(i, this.c, "Index:", ", Size:"));
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, z9f] */
+    @Override // j1f
+    public final Object d(int i) {
+        z9f z9fVar;
+        switch (hge.a[i - 1]) {
+            case 1:
+                return new kfe();
+            case 2:
+                return new jfe(zzg);
+            case 3:
+                return new oaf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", dfe.class});
+            case 4:
+                return zzg;
+            case 5:
+                z9f z9fVar2 = zzh;
+                if (z9fVar2 != null) {
+                    return z9fVar2;
+                }
+                synchronized (kfe.class) {
+                    z9f z9fVar3 = zzh;
+                    z9fVar = z9fVar3;
+                    if (z9fVar3 == null) {
+                        ?? e1fVar = new e1f();
+                        zzh = e1fVar;
+                        z9fVar = e1fVar;
+                    }
+                }
+                return z9fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                c9d.b();
+            case 7:
+                return null;
         }
     }
 
-    @Override // f5e, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        h();
-        k(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+    public final void j(nfe nfeVar) {
+        this.zzd = nfeVar;
+        this.zzc |= 1;
+    }
+
+    public final void k(ArrayList arrayList) {
+        g3f g3fVar = this.zzf;
+        if (!g3fVar.zza()) {
+            int size = g3fVar.size();
+            this.zzf = g3fVar.zza(size == 0 ? 10 : size << 1);
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 < i) {
-            du3.g("toIndex < fromIndex");
-            return;
-        }
-        int[] iArr = this.b;
-        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        h();
-        k(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // dge
-    public final /* bridge */ /* synthetic */ dge zzd(int i) {
-        if (i >= this.c) {
-            return new kfe(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
-        }
-        hb8.i();
-        return null;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        j(((Integer) obj).intValue());
-        return true;
+        lre.a(arrayList, this.zzf);
     }
 }

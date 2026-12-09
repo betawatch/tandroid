@@ -1,30 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g06 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k5 b;
-    public final /* synthetic */ int c;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class g06 implements Iterator {
+    public static final g06 a;
+    public static final /* synthetic */ g06[] b;
 
-    public /* synthetic */ g06(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    static {
+        g06 g06Var = new g06("INSTANCE", 0);
+        a = g06Var;
+        b = new g06[]{g06Var};
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-        }
+    public static g06 valueOf(String str) {
+        return (g06) Enum.valueOf(g06.class, str);
+    }
+
+    public static g06[] values() {
+        return (g06[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        p5f.o("no calls to next() since the last call to remove()", false);
     }
 }

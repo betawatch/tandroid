@@ -1,108 +1,122 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class mo2 implements TextWatcher {
+public final class mo2 extends erc {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public Object c;
-    public final /* synthetic */ ViewGroup d;
+    public final /* synthetic */ Object b;
 
-    public mo2(no2 no2Var) {
-        this.a = (byte) 0;
-        this.d = no2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    public /* synthetic */ mo2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
+    @Override // erc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((vq2) view).getClass();
+                break;
+            case 2:
+                gb3 gb3Var = (gb3) view;
+                gb3Var.h3 = i;
+                gb3Var.o3.clear();
+                gb3Var.v3 = gb3Var.G1(6) + gb3Var.I1(6) <= 0;
+                gb3Var.J1();
+                gb3Var.K1(false);
+                gb3Var.z0(0);
+                break;
+        }
+    }
+
+    @Override // erc
+    public final View d(int i) {
         byte b = this.a;
-        ViewGroup viewGroup = this.d;
         Object obj = this.b;
         switch (b) {
             case 0:
-                no2 no2Var = (no2) viewGroup;
-                oo2 oo2Var = no2Var.f;
-                EditTextBoldCursor editTextBoldCursor = no2Var.d;
-                if (!no2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
-                    String obj2 = editable.toString();
-                    if (obj2.length() > 8) {
-                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
-                        editTextBoldCursor.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj2.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = oo2Var.l1;
-                            } else {
-                                parseLong = Long.parseLong(obj2, 16);
-                            }
-                            if (i == oo2Var.l1) {
-                                oo2Var.z0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == oo2Var.l1) {
-                        }
-                    }
-                }
-                break;
+                qi2 qi2Var = (qi2) obj;
+                return i != 1 ? i != 2 ? (po2) qi2Var.b : (so2) qi2Var.d : (oo2) qi2Var.c;
+            case 1:
+                xq2 xq2Var = (xq2) obj;
+                return i == 2 ? xq2Var.s1 : i == 0 ? xq2Var.q1 : xq2Var.r1;
+            case 2:
+                jb3 jb3Var = (jb3) obj;
+                gb3 gb3Var = new gb3(jb3Var, jb3Var.getParentActivity());
+                jb3Var.e.add(gb3Var);
+                return gb3Var;
+            case 3:
+                return (View) ((uq7) obj).i1.get(i);
             default:
-                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((cv6) this.c).run();
-                ((xk3) viewGroup).scrollTo(0, 0);
-                break;
+                bc8 bc8Var = (bc8) obj;
+                if (i == 1) {
+                    return bc8Var.h;
+                }
+                if (i == 0) {
+                    return bc8Var.n;
+                }
+                return null;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // erc
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                return ((xq2) obj).D1 ? 1 : 3;
+            case 2:
+                return 4;
+            case 3:
+                return ((uq7) obj).i1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override // erc
+    public final CharSequence g(int i) {
         switch (this.a) {
             case 0:
-                this.c = charSequence.toString();
-                break;
+                return i != 1 ? i != 2 ? kh6.M0(2131747335, null).toUpperCase() : kh6.M0(2131747334, null).toUpperCase() : kh6.M0(2131747329, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : kh6.M0(2131748030, null) : kh6.M0(2131748028, null) : kh6.M0(2131748031, null) : kh6.M0(2131748032, null);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // erc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((xq2) this.b).D1 || i == 2) {
+                    return 2;
+                }
+                return i == 0 ? 0 : 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
     }
 
-    public mo2(ImageView imageView, cv6 cv6Var, xk3 xk3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = cv6Var;
-        this.d = xk3Var;
+    private final void i(View view, int i, int i2) {
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    private final void j(View view, int i, int i2) {
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    private final void k(View view, int i, int i2) {
     }
 }

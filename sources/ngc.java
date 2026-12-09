@@ -1,138 +1,148 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
+import android.graphics.fonts.FontStyle;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.io.IOException;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ngc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rgc b;
-
-    public /* synthetic */ ngc(rgc rgcVar, byte b) {
-        this.a = b;
-        this.b = rgcVar;
+public final class ngc extends jbf {
+    public static Font f(FontFamily fontFamily, int i) {
+        FontStyle fontStyle = new FontStyle((i & 1) != 0 ? 700 : 400, (i & 2) != 0 ? 1 : 0);
+        Font font = fontFamily.getFont(0);
+        int h = h(fontStyle, font.getStyle());
+        for (int i2 = 1; i2 < fontFamily.getSize(); i2++) {
+            Font font2 = fontFamily.getFont(i2);
+            int h2 = h(fontStyle, font2.getStyle());
+            if (h2 < h) {
+                font = font2;
+                h = h2;
+            }
+        }
+        return font;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x007c, code lost:
-    
-        if (r1 == null) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00d5, code lost:
-    
-        if (r1 != null) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00e2, code lost:
-    
-        ul.e3(new ngc(r3, 3));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00eb, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00df, code lost:
-    
-        r1.dispose();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00dd, code lost:
-    
-        if (r1 == null) goto L46;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b = this.a;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r1 = null;
-        SQLiteCursor sQLiteCursor = null;
-        sQLitePreparedStatement = null;
-        rgc rgcVar = this.b;
-        int i = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = rgcVar.b;
-                while (i < arrayList.size()) {
-                    if (((qgc) arrayList.get(i)).a() <= 0) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                rgcVar.d();
-                return;
-            case 1:
-                SQLiteDatabase sQLiteDatabase = gk7.a0(rgcVar.a).b;
+    public static FontFamily g(qr4[] qr4VarArr, ContentResolver contentResolver) {
+        int i;
+        ParcelFileDescriptor openFileDescriptor;
+        int length = qr4VarArr.length;
+        FontFamily.Builder builder = null;
+        while (i < length) {
+            qr4 qr4Var = qr4VarArr[i];
+            try {
+                openFileDescriptor = contentResolver.openFileDescriptor(qr4Var.a, "r", null);
+            } catch (IOException e) {
+                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            }
+            if (openFileDescriptor == null) {
+                i = openFileDescriptor == null ? i + 1 : 0;
+            } else {
                 try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM unconfirmed_auth WHERE 1").stepThis().dispose();
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO unconfirmed_auth VALUES(?)");
-                        ArrayList arrayList2 = rgcVar.b;
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj = arrayList2.get(i);
-                            i++;
-                            qgc qgcVar = (qgc) obj;
-                            sQLitePreparedStatement.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(qgcVar.getObjectSize());
-                            qgcVar.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
-                            sQLitePreparedStatement.step();
-                        }
-                        break;
-                    } catch (Exception e) {
-                        if4.g(e, true);
-                        break;
+                    Font build = new Font.Builder(openFileDescriptor).setWeight(qr4Var.c).setSlant(qr4Var.d ? 1 : 0).setTtcIndex(qr4Var.b).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
+                    } else {
+                        builder.addFont(build);
                     }
-                } finally {
+                } catch (Throwable th) {
+                    try {
+                        openFileDescriptor.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
                 }
-            case 2:
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                HashSet hashSet = new HashSet();
-                ArrayList arrayList5 = new ArrayList();
-                rgc rgcVar2 = this.b;
-                int i2 = rgcVar2.a;
-                SQLiteDatabase sQLiteDatabase2 = gk7.a0(i2).b;
+            }
+            openFileDescriptor.close();
+        }
+        if (builder == null) {
+            return null;
+        }
+        return builder.build();
+    }
+
+    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
+        return (Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100) + (fontStyle.getSlant() == fontStyle2.getSlant() ? 0 : 2);
+    }
+
+    @Override // jbf
+    public final Typeface a(Context context, mr4 mr4Var, Resources resources, int i) {
+        try {
+            FontFamily.Builder builder = null;
+            for (nr4 nr4Var : mr4Var.a) {
                 try {
-                    try {
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT data FROM unconfirmed_auth", new Object[0]);
-                        while (sQLiteCursor.next()) {
-                            NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                try {
-                                    qgc qgcVar2 = new qgc(rgcVar2, byteBufferValue);
-                                    long j = qgcVar2.c;
-                                    arrayList5.add(qgcVar2);
-                                    hashSet.add(Long.valueOf(qgcVar2.b));
-                                    if (qgcVar2.a && !arrayList4.contains(Long.valueOf(j))) {
-                                        arrayList4.add(Long.valueOf(j));
-                                    }
-                                } catch (Exception e2) {
-                                    if4.g(e2, true);
-                                }
-                            }
-                        }
-                        gk7.a0(i2).m0(arrayList4, arrayList3, false);
-                    } catch (Exception e3) {
-                        if4.g(e3, true);
-                        break;
+                    Font build = new Font.Builder(resources, nr4Var.f).setWeight(nr4Var.b).setSlant(nr4Var.c ? 1 : 0).setTtcIndex(nr4Var.e).setFontVariationSettings(nr4Var.d).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
+                    } else {
+                        builder.addFont(build);
                     }
-                    sQLiteCursor.dispose();
-                    ul.e3(new zza(rgcVar2, arrayList3, hashSet, arrayList5, (byte) 21));
-                    return;
-                } finally {
+                } catch (IOException unused) {
                 }
-            default:
-                rgcVar.g = false;
-                return;
+            }
+            if (builder == null) {
+                return null;
+            }
+            FontFamily build2 = builder.build();
+            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override // jbf
+    public final Typeface b(Context context, qr4[] qr4VarArr, int i) {
+        try {
+            FontFamily g = g(qr4VarArr, context.getContentResolver());
+            if (g == null) {
+                return null;
+            }
+            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override // jbf
+    public final Typeface c(Context context, List list, int i) {
+        ContentResolver contentResolver = context.getContentResolver();
+        try {
+            FontFamily g = g((qr4[]) list.get(0), contentResolver);
+            if (g == null) {
+                return null;
+            }
+            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
+            for (int i2 = 1; i2 < list.size(); i2++) {
+                FontFamily g2 = g((qr4[]) list.get(i2), contentResolver);
+                if (g2 != null) {
+                    customFallbackBuilder.addCustomFallback(g2);
+                }
+            }
+            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override // jbf
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        try {
+            Font build = new Font.Builder(resources, i).build();
+            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 }

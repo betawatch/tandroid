@@ -1,31 +1,17 @@
 // default package
 
-import android.view.View;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s9a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w9a b;
-
-    public /* synthetic */ s9a(w9a w9aVar, byte b) {
-        this.a = b;
-        this.b = w9aVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        w9a w9aVar = this.b;
-        switch (b) {
-            case 0:
-                w9aVar.V1.clear();
-                w9aVar.P1.d.b(true);
-                w9aVar.d1(true, false);
-                break;
-            default:
-                w9aVar.Y0(false);
-                break;
+public final class s9a extends EditTextBoldCursor {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !bm.H3(this)) {
+            clearFocus();
+            requestFocus();
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

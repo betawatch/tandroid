@@ -1,42 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class ml5 implements Comparable {
-    public final String a;
-    public final ll5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final ot3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-    public ml5(String str, ll5 ll5Var, long j, int i, long j2, ot3 ot3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = ll5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = ot3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ml5 {
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public ml5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / bm.r;
+        textPaint.setTypeface(bm.o());
+        textPaint.setColor(-1);
+        int o = bna.o();
+        if (o == 0) {
+            f = 0.25f;
+            this.b = 0.25f;
+        } else if (o != 1) {
+            f = 0.75f;
+            this.b = 0.75f;
+        } else {
+            f = 0.5f;
+            this.b = 0.5f;
         }
-        return j < l.longValue() ? -1 : 0;
+        textPaint.setTextSize(bm.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

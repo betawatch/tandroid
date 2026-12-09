@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class myd {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            eg6.g(i3, gu2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            eg6.i(f10.h(i, i2, "fromIndex: ", " > toIndex: "));
+public final class myd implements sy7 {
+    public static final myd a = new myd();
+
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

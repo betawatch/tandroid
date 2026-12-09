@@ -1,882 +1,388 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Rect;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import j$.util.Collection;
-import j$.util.DesugarArrays;
-import j$.util.function.Predicate$-CC;
-import j$.util.stream.Collectors;
-import java.util.ArrayList;
-import java.util.function.Predicate;
-import java.util.regex.Pattern;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class rg3 extends rz0 {
-    public hhc O1;
-    public final TLRPC.Chat P1;
-    public final TLRPC.Chat Q1;
-    public final boolean R1;
-    public final ArrayList S1;
-    public final long T1;
-    public final int U1;
-    public final int V1;
-    public final Runnable W1;
-    public boolean X1;
-    public final boolean Y1;
-    public final qg3 Z1;
-    public final qg3 a2;
-    public final qg3 b2;
-    public final qg3 c2;
-    public final boolean[] d2;
-    public final boolean[] e2;
-    public final boolean f2;
-    public boolean g2;
-    public final long h2;
-    public TL_communities.ParticipantJoinedChats i2;
-    public int[] j2;
-    public boolean k2;
-    public boolean l2;
-    public final TLRPC.TL_chatBannedRights m2;
-    public final TLRPC.TL_chatBannedRights n2;
-    public final ArrayList o2;
-    public boolean p2;
-    public final boolean q2;
-    public final boolean r2;
-    public boolean s2;
-    public boolean t2;
-    public boolean u2;
-    public boolean v2;
-    public float w2;
-    public int x2;
+public final /* synthetic */ class rg3 implements jlc, we9, gl7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wg3 b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:167:0x02c3, code lost:
-    
-        if (r7.send_stickers == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:171:0x02cb, code lost:
-    
-        if (r7.send_gifs == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x02d3, code lost:
-    
-        if (r7.send_games == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:179:0x02db, code lost:
-    
-        if (r7.send_inline == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x02eb, code lost:
-    
-        if (r7.send_plain == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:191:0x02f3, code lost:
-    
-        if (r7.send_polls == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x02fb, code lost:
-    
-        if (r7.send_reactions == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:199:0x0303, code lost:
-    
-        if (r7.change_info == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:203:0x030b, code lost:
-    
-        if (r7.invite_users == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:207:0x0313, code lost:
-    
-        if (r7.pin_messages == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:213:0x031f, code lost:
-    
-        if (r19.R1 != false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:217:0x0327, code lost:
-    
-        if (r7.send_photos == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:221:0x032f, code lost:
-    
-        if (r7.send_videos == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:225:0x0337, code lost:
-    
-        if (r7.send_roundvideos == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:229:0x033f, code lost:
-    
-        if (r7.send_audios == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:233:0x0347, code lost:
-    
-        if (r7.send_voices == false) goto L234;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:237:0x034f, code lost:
-    
-        if (r7.send_docs == false) goto L234;
-     */
+    public /* synthetic */ rg3(wg3 wg3Var, byte b) {
+        this.a = b;
+        this.b = wg3Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x018a  */
+    @Override // jlc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public rg3(e eVar, TLRPC.Chat chat, ArrayList arrayList, ArrayList arrayList2, TLRPC.ChannelParticipant[] channelParticipantArr, long j, int i, int i2, boolean z, Runnable runnable) {
-        super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
+    public final void b(int i, TLObject tLObject) {
+        long j;
         TLRPC.TL_chatBannedRights tL_chatBannedRights;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights2;
-        this.X1 = false;
-        this.k2 = false;
-        this.l2 = false;
-        byte b = 1;
-        this.p2 = true;
-        this.s2 = true;
-        this.t2 = false;
-        this.u2 = false;
-        this.w2 = 10.0f;
-        o0(svb.w0(svb.a7, this.H0));
-        this.t1 = true;
-        F();
-        this.E1 = true;
-        this.r2 = z;
-        ce9 ce9Var = this.j1;
-        int i3 = this.s0;
-        ce9Var.setPadding(i3, this.w1, i3, ul.M(63.0f));
-        this.j1.setClipToPadding(false);
-        this.j1.setOnItemClickListener(new mg3(this, (byte) 4));
-        this.E1 = true;
-        pg3 pg3Var = new pg3(this);
-        pg3Var.m = false;
-        pg3Var.C = false;
-        pg3Var.o(n63.h);
-        pg3Var.n(350L);
-        this.j1.setItemAnimator(pg3Var);
-        this.j1.y1();
-        g61 g61Var = new g61(this.H0, getContext(), true);
-        g61Var.f();
-        g61Var.setText(fg6.M0(2131751471, null));
-        g61Var.setOnClickListener(new x91(this, (byte) 28));
-        this.b.addView(g61Var, n0f.f(48.0f, -1, 87, ul.M(10.0f) + this.s0, 0, ul.M(10.0f) + this.s0, ul.M(10.0f)));
-        this.P1 = chat;
-        this.R1 = se2.c0(chat);
-        this.S1 = arrayList;
-        this.T1 = j;
-        this.U1 = i;
-        this.V1 = i2;
-        this.W1 = runnable;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights3 = chat.default_banned_rights;
-        this.m2 = tL_chatBannedRights3;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights4 = new TLRPC.TL_chatBannedRights();
-        this.n2 = tL_chatBannedRights4;
-        if (tL_chatBannedRights3.view_messages) {
-            tL_chatBannedRights4.view_messages = true;
-        }
-        if (tL_chatBannedRights3.send_messages) {
-            tL_chatBannedRights4.send_messages = true;
-        }
-        if (tL_chatBannedRights3.send_media) {
-            tL_chatBannedRights4.send_media = true;
-        }
-        if (tL_chatBannedRights3.send_stickers) {
-            tL_chatBannedRights4.send_stickers = true;
-        }
-        if (tL_chatBannedRights3.send_gifs) {
-            tL_chatBannedRights4.send_gifs = true;
-        }
-        if (tL_chatBannedRights3.send_games) {
-            tL_chatBannedRights4.send_games = true;
-        }
-        if (tL_chatBannedRights3.send_inline) {
-            tL_chatBannedRights4.send_inline = true;
-        }
-        if (tL_chatBannedRights3.embed_links) {
-            tL_chatBannedRights4.embed_links = true;
-        }
-        if (tL_chatBannedRights3.send_polls) {
-            tL_chatBannedRights4.send_polls = true;
-        }
-        if (tL_chatBannedRights3.invite_users) {
-            tL_chatBannedRights4.invite_users = true;
-        }
-        if (tL_chatBannedRights3.change_info) {
-            tL_chatBannedRights4.change_info = true;
-        }
-        if (tL_chatBannedRights3.pin_messages) {
-            tL_chatBannedRights4.pin_messages = true;
-        }
-        if (tL_chatBannedRights3.manage_topics) {
-            tL_chatBannedRights4.manage_topics = true;
-        }
-        if (tL_chatBannedRights3.send_photos) {
-            tL_chatBannedRights4.send_photos = true;
-        }
-        if (tL_chatBannedRights3.send_videos) {
-            tL_chatBannedRights4.send_videos = true;
-        }
-        if (tL_chatBannedRights3.send_audios) {
-            tL_chatBannedRights4.send_audios = true;
-        }
-        if (tL_chatBannedRights3.send_docs) {
-            tL_chatBannedRights4.send_docs = true;
-        }
-        if (tL_chatBannedRights3.send_voices) {
-            tL_chatBannedRights4.send_voices = true;
-        }
-        if (tL_chatBannedRights3.send_roundvideos) {
-            tL_chatBannedRights4.send_roundvideos = true;
-        }
-        if (tL_chatBannedRights3.send_plain) {
-            tL_chatBannedRights4.send_plain = true;
-        }
-        if (tL_chatBannedRights3.send_reactions) {
-            tL_chatBannedRights4.send_reactions = true;
-        }
-        qh7.s1(this.a);
-        this.Z1 = new qg3(this, 0, arrayList2);
-        this.a2 = new qg3(this, 1, arrayList2);
-        this.b2 = new qg3(this, 3, arrayList2);
-        boolean z2 = arrayList2.size() == 1;
-        this.q2 = z2;
-        this.Y1 = se2.p0(chat);
-        if (chat.linked_community_id != 0) {
-            this.Q1 = qh7.s1(this.a).M0(Long.valueOf(chat.linked_community_id));
-        }
-        byte b2 = 2;
-        if (se2.y(2, this.Q1) && se2.y(27, this.Q1) && z2) {
-            long d = ai3.d((TLObject) arrayList2.get(0));
-            this.h2 = d;
-            qh7 s1 = qh7.s1(this.a);
-            long j2 = this.Q1.id;
-            kg3 kg3Var = new kg3(this, b);
-            TL_communities.TL_communities_getParticipantJoinedChats tL_communities_getParticipantJoinedChats = new TL_communities.TL_communities_getParticipantJoinedChats();
-            tL_communities_getParticipantJoinedChats.community = s1.h1(j2);
-            tL_communities_getParticipantJoinedChats.participant = s1.j1(d);
-            s1.getConnectionsManager().sendRequestTyped(tL_communities_getParticipantJoinedChats, new sc((byte) 0), new ff7(s1, kg3Var, b2));
-        }
-        if (se2.w(2, chat)) {
-            this.d2 = new boolean[arrayList2.size()];
-            int i4 = 0;
-            while (i4 < arrayList2.size()) {
-                TLRPC.ChannelParticipant channelParticipant = i4 < channelParticipantArr.length ? channelParticipantArr[i4] : null;
-                if ((chat.creator || (!(channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) && !(channelParticipant instanceof TLRPC.TL_channelParticipantCreator))) && (!(channelParticipant instanceof TLRPC.TL_channelParticipantBanned) || (tL_chatBannedRights2 = channelParticipant.banned_rights) == null || !tL_chatBannedRights2.view_messages)) {
-                    this.d2[i4] = true;
+        byte b = this.a;
+        wg3 wg3Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Chat chat = wg3Var.P1;
+                if (wg3Var.t2) {
+                    if (tLObject instanceof TLRPC.User) {
+                        xi7.s1(wg3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
+                    } else if (tLObject instanceof TLRPC.Chat) {
+                        xi7.s1(wg3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
+                    }
                 }
-                i4++;
-            }
-            this.e2 = new boolean[arrayList2.size()];
-            TLRPC.TL_chatBannedRights tL_chatBannedRights5 = this.m2;
-            if (!tL_chatBannedRights5.send_messages || !tL_chatBannedRights5.send_media || !tL_chatBannedRights5.send_stickers || !tL_chatBannedRights5.send_gifs || !tL_chatBannedRights5.send_games || !tL_chatBannedRights5.send_inline || !tL_chatBannedRights5.embed_links || !tL_chatBannedRights5.send_polls || !tL_chatBannedRights5.send_reactions || !tL_chatBannedRights5.change_info || !tL_chatBannedRights5.invite_users || !tL_chatBannedRights5.pin_messages || ((!tL_chatBannedRights5.manage_topics && this.R1) || !tL_chatBannedRights5.send_photos || !tL_chatBannedRights5.send_videos || !tL_chatBannedRights5.send_roundvideos || !tL_chatBannedRights5.send_audios || !tL_chatBannedRights5.send_voices || !tL_chatBannedRights5.send_docs || !tL_chatBannedRights5.send_plain)) {
-                int i5 = 0;
-                while (i5 < arrayList2.size()) {
-                    TLRPC.ChannelParticipant channelParticipant2 = i5 < channelParticipantArr.length ? channelParticipantArr[i5] : null;
-                    if (!(arrayList2.get(i5) instanceof TLRPC.Chat)) {
-                        if ((channelParticipant2 instanceof TLRPC.TL_channelParticipantBanned) && (tL_chatBannedRights = channelParticipant2.banned_rights) != null) {
-                            TLRPC.TL_chatBannedRights tL_chatBannedRights6 = this.m2;
-                            if (!tL_chatBannedRights.send_stickers) {
-                            }
-                            if (!tL_chatBannedRights.send_gifs) {
-                            }
-                            if (!tL_chatBannedRights.send_games) {
-                            }
-                            if (!tL_chatBannedRights.send_inline) {
-                            }
-                            if (!tL_chatBannedRights.embed_links) {
-                                if (!tL_chatBannedRights.send_plain) {
-                                    if (!tL_chatBannedRights6.embed_links) {
-                                    }
-                                }
-                            }
-                            if (!tL_chatBannedRights.send_polls) {
-                            }
-                            if (!tL_chatBannedRights.send_reactions) {
-                            }
-                            if (!tL_chatBannedRights.change_info) {
-                            }
-                            if (!tL_chatBannedRights.invite_users) {
-                            }
-                            if (!tL_chatBannedRights.pin_messages) {
-                            }
-                            if (!tL_chatBannedRights.manage_topics) {
-                                if (!tL_chatBannedRights6.manage_topics) {
-                                }
-                            }
-                            if (!tL_chatBannedRights.send_photos) {
-                            }
-                            if (!tL_chatBannedRights.send_videos) {
-                            }
-                            if (!tL_chatBannedRights.send_roundvideos) {
-                            }
-                            if (!tL_chatBannedRights.send_audios) {
-                            }
-                            if (!tL_chatBannedRights.send_voices) {
-                            }
-                            if (!tL_chatBannedRights.send_docs) {
-                            }
-                            if (!tL_chatBannedRights.send_plain) {
-                                if (tL_chatBannedRights6.send_plain) {
-                                }
-                            }
+                if (wg3Var.u2) {
+                    if (!(tLObject instanceof TLRPC.User)) {
+                        if (tLObject instanceof TLRPC.Chat) {
+                            xi7.s1(wg3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
+                            break;
                         }
-                        if (this.d2[i5]) {
-                            this.e2[i5] = true;
-                            this.f2 = true;
-                        }
-                    }
-                    i5++;
-                }
-            }
-            this.o2 = (ArrayList) DesugarArrays.stream(channelParticipantArr).map(new c10((byte) 7)).collect(Collectors.toCollection(new gn1((byte) 0)));
-            qg3 qg3Var = new qg3(this, 2, arrayList2);
-            this.c2 = qg3Var;
-            boolean[] zArr = this.d2;
-            if (qg3Var.g != 0) {
-                qg3Var.e = zArr;
-                qg3Var.h();
-                qg3Var.i();
-            }
-        } else {
-            this.c2 = new qg3(this, 2, new ArrayList(0));
-        }
-        this.O1.O(false);
-        this.k1.setTitle(E0());
-    }
-
-    @Override // rz0
-    public final be9 B0(ce9 ce9Var) {
-        hhc hhcVar = new hhc(ce9Var, getContext(), this.a, this.n1.getClassGuid(), true, new kg3(this, (byte) 0), this.H0);
-        this.O1 = hhcVar;
-        hhcVar.r = false;
-        return hhcVar;
-    }
-
-    @Override // rz0
-    public final CharSequence E0() {
-        boolean[] zArr;
-        if (this.r2) {
-            return this.t2 ? fg6.M0(2131751481, null) : this.u2 ? fg6.M0(2131751463, null) : fg6.G(1, "DeleteReactionOptionsTitle", new Object[0]);
-        }
-        int[] iArr = new int[1];
-        ArrayList arrayList = this.S1;
-        iArr[0] = arrayList != null ? arrayList.size() : 0;
-        int[] iArr2 = this.j2;
-        if (iArr2 != null && this.l2) {
-            if (!this.q2) {
-                int i = 0;
-                while (true) {
-                    qg3 qg3Var = this.a2;
-                    if (i >= qg3Var.g) {
-                        break;
-                    }
-                    if (qg3Var.d[i] && ((zArr = qg3Var.e) == null || zArr[i])) {
-                        iArr[0] = iArr[0] + this.j2[i];
-                    }
-                    i++;
-                }
-            } else if (this.t2) {
-                for (int i2 : iArr2) {
-                    iArr[0] = iArr[0] + i2;
-                }
-            }
-        }
-        return fg6.G(iArr[0], "DeleteOptionsTitle", new Object[0]);
-    }
-
-    public final boolean T0() {
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = this.m2;
-        return tL_chatBannedRights.send_photos && tL_chatBannedRights.send_videos && tL_chatBannedRights.send_stickers && tL_chatBannedRights.send_audios && tL_chatBannedRights.send_docs && tL_chatBannedRights.send_voices && tL_chatBannedRights.send_roundvideos && tL_chatBannedRights.embed_links && tL_chatBannedRights.send_polls && tL_chatBannedRights.send_reactions;
-    }
-
-    public final void U0(ArrayList arrayList, qg3 qg3Var) {
-        boolean e = qg3Var.e();
-        int i = qg3Var.g;
-        byte b = qg3Var.a;
-        if (e) {
-            boolean d = qg3Var.d();
-            String str = qg3Var.b;
-            if (!d) {
-                yfc A = yfc.A(b, str);
-                A.M(qg3Var.i > 0);
-                arrayList.add(A);
-                return;
-            }
-            int i2 = qg3Var.i;
-            if (i2 <= 0) {
-                i2 = qg3Var.e != null ? qg3Var.h : i;
-            }
-            String valueOf = String.valueOf(i2);
-            yfc yfcVar = new yfc(36);
-            yfcVar.d = b;
-            yfcVar.m = str;
-            yfcVar.p = valueOf;
-            yfcVar.M(qg3Var.i > 0);
-            yfcVar.f = qg3Var.f;
-            yfcVar.E = new xc1((Object) this, (Object) qg3Var, (byte) 29);
-            arrayList.add(yfcVar);
-            if (qg3Var.f) {
-                return;
-            }
-            for (int i3 = 0; i3 < i; i3++) {
-                boolean[] zArr = qg3Var.e;
-                if (zArr == null || zArr[i3]) {
-                    TLObject tLObject = (TLObject) qg3Var.c.get(i3);
-                    yfc yfcVar2 = new yfc(37);
-                    yfcVar2.d = (b << 24) | i3;
-                    yfcVar2.H = tLObject;
-                    yfcVar2.M(qg3Var.d[i3]);
-                    yfcVar2.i = 1;
-                    arrayList.add(yfcVar2);
-                }
-            }
-        }
-    }
-
-    public final /* synthetic */ void V0(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
-        byte b = 1;
-        if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
-            this.j2[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) Collection.-EL.stream(this.S1).filter(new fn1(inputPeer, b)).count());
-        }
-        int i2 = iArr[0] - 1;
-        iArr[0] = i2;
-        if (i2 == 0) {
-            this.k2 = false;
-            this.l2 = true;
-            S0();
-        }
-    }
-
-    public final void W0() {
-        if (this.l2) {
-            S0();
-            return;
-        }
-        if (this.k2) {
-            return;
-        }
-        this.k2 = true;
-        qg3 qg3Var = this.a2;
-        int i = qg3Var.g;
-        this.j2 = new int[i];
-        int[] iArr = {i};
-        for (int i2 = 0; i2 < qg3Var.g; i2++) {
-            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-            tL_messages_search.peer = qh7.l1(this.P1);
-            tL_messages_search.q = "";
-            TLRPC.InputPeer k1 = qh7.k1((TLObject) qg3Var.c.get(i2));
-            tL_messages_search.from_id = k1;
-            tL_messages_search.flags |= 1;
-            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-            tL_messages_search.limit = 1;
-            ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_search, new zh((Object) this, (Object) k1, i2, (Object) iArr, (byte) 3));
-        }
-    }
-
-    public final void X0() {
-        boolean z = this.X1;
-        qg3 qg3Var = this.c2;
-        if (z && qg3Var.e()) {
-            this.v2 = qg3Var.i > 0;
-        }
-        if (this.X1 && qg3Var.e() && qg3Var.i == 0) {
-            qg3Var.f();
-        } else if (!this.X1 && qg3Var.e()) {
-            if (this.v2 != (qg3Var.i > 0)) {
-                qg3Var.f();
-            }
-        }
-        if (this.X1 || !qg3Var.e()) {
-            return;
-        }
-        this.v2 = qg3Var.i > 0;
-    }
-
-    @Override // qy0
-    public final void Y() {
-        Rect rect = ul.Q;
-        ce9 ce9Var = this.j1;
-        rect.set(0, 0, ce9Var.getMeasuredWidth(), ce9Var.getMeasuredHeight() - ul.M(34.0f));
-        ce9Var.setClipBounds(rect);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void Y0(boolean z) {
-        final byte b;
-        qg3 qg3Var;
-        final byte b2;
-        boolean[] zArr;
-        TL_communities.ParticipantJoinedChats participantJoinedChats;
-        int i;
-        boolean z2;
-        String str;
-        byte b3 = 6;
-        long j = this.h2;
-        boolean z3 = true;
-        byte b4 = 0;
-        if (z && this.g2 && (participantJoinedChats = this.i2) != null && !participantJoinedChats.creator_chat_ids.isEmpty()) {
-            Context context = getContext();
-            nvb nvbVar = this.H0;
-            int i2 = this.a;
-            ArrayList<Long> arrayList = this.i2.creator_chat_ids;
-            mg3 mg3Var = new mg3(this, b3);
-            lg3 lg3Var = new lg3(this, b4);
-            Pattern pattern = xj.a;
-            LinearLayout j2 = to9.j(context, 1);
-            wd[] wdVarArr = new wd[1];
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nvbVar, context);
-            String M0 = fg6.M0(2131751913, null);
-            wd wdVar = alertDialog$Builder.a;
-            wdVar.S = M0;
-            wdVar.U = ul.U2(fg6.G(arrayList.size(), "CommunityBanWarningMessage", ai3.r(i2, j)));
-            alertDialog$Builder.j(fg6.M0(2131753714, null), new m0(lg3Var, (byte) 12));
-            alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-            alertDialog$Builder.n(j2);
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Long l = arrayList.get(i3);
-                i3++;
-                Long l2 = l;
-                wd wdVar2 = wdVar;
-                long longValue = l2.longValue();
-                TLRPC.Chat M02 = qh7.s1(i2).M0(l2);
-                TLRPC.ChatFull N0 = qh7.s1(i2).N0(longValue);
-                if (M02 == null) {
-                    wdVar = wdVar2;
-                } else {
-                    g91 g91Var = new g91(nvbVar, context, z3);
-                    ((TextView) g91Var.c).setText(ai3.l(M02));
-                    TextView textView = (TextView) g91Var.d;
-                    if (N0 != null) {
-                        i = size;
-                        z2 = 0;
-                        str = fg6.G(N0.participants_count, "Members", new Object[0]);
                     } else {
-                        i = size;
-                        z2 = 0;
-                        str = null;
+                        xi7.s1(wg3Var.a).h0(chat, (TLRPC.User) tLObject, null);
+                        break;
                     }
-                    textView.setText(str);
-                    ((gf0) g91Var.b).g(M02, new uc0(M02));
-                    g91Var.setBackground(svb.M0(z2));
-                    g91Var.setOnClickListener(new rg(wdVarArr, mg3Var, longValue, (byte) 0));
-                    j2.addView(g91Var, n0f.o(-1, -2));
-                    wdVar = wdVar2;
-                    b4 = z2;
-                    z3 = true;
-                    size = i;
                 }
-            }
-            wd wdVar3 = wdVar;
-            wdVarArr[b4] = wdVar3;
-            wdVar3.show();
-            TextView textView2 = (TextView) wdVar3.f(-1);
-            if (textView2 != null) {
-                qwb.X(textView2, svb.q7, null);
-                return;
-            }
-            return;
-        }
-        dismiss();
-        Runnable runnable = this.W1;
-        if (runnable != null) {
-            runnable.run();
-        }
-        qg3 qg3Var2 = this.Z1;
-        int i4 = qg3Var2.i;
-        String G = i4 > 0 ? fg6.G(i4, "UsersReported", new Object[0]) : "";
-        qg3 qg3Var3 = this.c2;
-        if (qg3Var3.i > 0) {
-            if (!TextUtils.isEmpty(G)) {
-                G = G.concat("\n");
-            }
-            boolean z4 = this.X1;
-            int i5 = qg3Var3.i;
-            G = z4 ? G.concat(fg6.G(i5, "UsersRestricted", new Object[0])) : G.concat(fg6.G(i5, "UsersBanned", new Object[0]));
-        }
-        boolean z5 = this.r2;
-        boolean z6 = z5 && !this.t2;
-        int i6 = qg3Var3.i > 0 ? R.raw.ic_admin : R.raw.contact_check;
-        boolean isEmpty = TextUtils.isEmpty(G);
-        e eVar = this.n1;
-        if (isEmpty) {
-            gu2.u(null, z6 ? 2131746056 : 2131748204, h41.b0(eVar), i6, 36);
-        } else {
-            h41.b0(eVar).I(i6, fg6.M0(z6 ? 2131746056 : 2131748204, null), G).j();
-        }
-        if (j == 0 || !this.g2) {
-            b = 0;
-        } else {
-            qh7 s1 = qh7.s1(this.a);
-            long j3 = this.Q1.id;
-            b = 0;
-            sq0 sq0Var = new sq0(b);
-            TL_communities.TL_communities_toggleParticipantBanned tL_communities_toggleParticipantBanned = new TL_communities.TL_communities_toggleParticipantBanned();
-            tL_communities_toggleParticipantBanned.community = s1.h1(j3);
-            tL_communities_toggleParticipantBanned.participant = s1.j1(j);
-            tL_communities_toggleParticipantBanned.unban = false;
-            s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleParticipantBanned, new sc((byte) 0), new oz(s1, j3, sq0Var));
-        }
-        ArrayList arrayList2 = this.S1;
-        ArrayList arrayList3 = (ArrayList) Collection.-EL.stream(arrayList2).filter(new Predicate(this) { // from class: ng3
-            public final /* synthetic */ rg3 b;
-
-            {
-                this.b = this;
-            }
-
-            public final /* synthetic */ Predicate and(Predicate predicate) {
-                byte b5 = b;
-                return Predicate$-CC.$default$and(this, predicate);
-            }
-
-            public final /* synthetic */ Predicate negate() {
-                byte b5 = b;
-                return Predicate$-CC.$default$negate(this);
-            }
-
-            public final /* synthetic */ Predicate or(Predicate predicate) {
-                byte b5 = b;
-                return Predicate$-CC.$default$or(this, predicate);
-            }
-
-            @Override // java.util.function.Predicate
-            public final boolean test(Object obj) {
-                byte b5 = b;
-                rg3 rg3Var = this.b;
-                k97 k97Var = (k97) obj;
-                switch (b5) {
-                    case 0:
-                        long j4 = rg3Var.T1;
-                        TLRPC.Peer peer = k97Var.k.peer_id;
-                        if ((peer != null && peer.chat_id != (-j4)) || j4 == 0) {
-                            break;
-                        }
-                        break;
-                    case 1:
-                        TLRPC.Peer peer2 = k97Var.k.peer_id;
-                        if (peer2 != null) {
-                            long j5 = peer2.chat_id;
-                            long j6 = rg3Var.T1;
-                            if (j5 == (-j6) && j6 != 0) {
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        TLRPC.Peer peer3 = k97Var.k.peer_id;
-                        if (peer3 != null && peer3.chat_id != (-rg3Var.T1)) {
-                            break;
-                        }
-                        break;
-                }
-                return true;
-            }
-        }).map(new c10((byte) 6)).collect(Collectors.toCollection(new gn1(b)));
-        final byte b5 = 1;
-        ArrayList arrayList4 = (ArrayList) Collection.-EL.stream(arrayList2).filter(new Predicate(this) { // from class: ng3
-            public final /* synthetic */ rg3 b;
-
-            {
-                this.b = this;
-            }
-
-            public final /* synthetic */ Predicate and(Predicate predicate) {
-                byte b52 = b5;
-                return Predicate$-CC.$default$and(this, predicate);
-            }
-
-            public final /* synthetic */ Predicate negate() {
-                byte b52 = b5;
-                return Predicate$-CC.$default$negate(this);
-            }
-
-            public final /* synthetic */ Predicate or(Predicate predicate) {
-                byte b52 = b5;
-                return Predicate$-CC.$default$or(this, predicate);
-            }
-
-            @Override // java.util.function.Predicate
-            public final boolean test(Object obj) {
-                byte b52 = b5;
-                rg3 rg3Var = this.b;
-                k97 k97Var = (k97) obj;
-                switch (b52) {
-                    case 0:
-                        long j4 = rg3Var.T1;
-                        TLRPC.Peer peer = k97Var.k.peer_id;
-                        if ((peer != null && peer.chat_id != (-j4)) || j4 == 0) {
-                            break;
-                        }
-                        break;
-                    case 1:
-                        TLRPC.Peer peer2 = k97Var.k.peer_id;
-                        if (peer2 != null) {
-                            long j5 = peer2.chat_id;
-                            long j6 = rg3Var.T1;
-                            if (j5 == (-j6) && j6 != 0) {
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        TLRPC.Peer peer3 = k97Var.k.peer_id;
-                        if (peer3 != null && peer3.chat_id != (-rg3Var.T1)) {
-                            break;
-                        }
-                        break;
-                }
-                return true;
-            }
-        }).map(new c10((byte) 6)).collect(Collectors.toCollection(new gn1((byte) 0)));
-        TLRPC.Chat chat = this.P1;
-        qg3 qg3Var4 = this.a2;
-        if (z5) {
-            if (!this.u2) {
-                qg3Var4.b(new gw2(this, arrayList3, arrayList4, b3));
-            }
-            qg3Var = qg3Var4;
-        } else {
-            if (arrayList3.isEmpty()) {
-                qg3Var = qg3Var4;
-            } else {
-                qg3Var = qg3Var4;
-                qh7.s1(this.a).X(arrayList3, null, null, -chat.id, this.U1, false, this.V1);
-            }
-            if (!arrayList4.isEmpty()) {
-                qh7.s1(this.a).X(arrayList4, null, null, this.T1, this.U1, true, this.V1);
-            }
-        }
-        qg3Var3.c(new mg3(this, (byte) 3));
-        int i7 = 0;
-        while (true) {
-            b2 = 2;
-            if (i7 >= qg3Var2.g) {
                 break;
-            }
-            if (qg3Var2.d[i7] && ((zArr = qg3Var2.e) == null || zArr[i7])) {
-                TLObject tLObject = (TLObject) qg3Var2.c.get(i7);
-                ArrayList<Integer> arrayList5 = (ArrayList) Collection.-EL.stream(arrayList2).filter(new Predicate(this) { // from class: ng3
-                    public final /* synthetic */ rg3 b;
-
-                    {
-                        this.b = this;
+            case 1:
+                TLRPC.Chat chat2 = wg3Var.P1;
+                if (!(tLObject instanceof TLRPC.User)) {
+                    if (tLObject instanceof TLRPC.Chat) {
+                        xi7.s1(wg3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
+                        break;
                     }
-
-                    public final /* synthetic */ Predicate and(Predicate predicate) {
-                        byte b52 = b2;
-                        return Predicate$-CC.$default$and(this, predicate);
+                } else {
+                    xi7.s1(wg3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.Chat chat3 = wg3Var.P1;
+                if (!(tLObject instanceof TLRPC.User)) {
+                    if (tLObject instanceof TLRPC.Chat) {
+                        xi7.s1(wg3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
+                        break;
                     }
-
-                    public final /* synthetic */ Predicate negate() {
-                        byte b52 = b2;
-                        return Predicate$-CC.$default$negate(this);
-                    }
-
-                    public final /* synthetic */ Predicate or(Predicate predicate) {
-                        byte b52 = b2;
-                        return Predicate$-CC.$default$or(this, predicate);
-                    }
-
-                    @Override // java.util.function.Predicate
-                    public final boolean test(Object obj) {
-                        byte b52 = b2;
-                        rg3 rg3Var = this.b;
-                        k97 k97Var = (k97) obj;
-                        switch (b52) {
-                            case 0:
-                                long j4 = rg3Var.T1;
-                                TLRPC.Peer peer = k97Var.k.peer_id;
-                                if ((peer != null && peer.chat_id != (-j4)) || j4 == 0) {
+                } else {
+                    xi7.s1(wg3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
+                    break;
+                }
+                break;
+            default:
+                TLRPC.Chat chat4 = wg3Var.P1;
+                long j2 = chat4.id;
+                if (we2.p0(chat4) && we2.A(wg3Var.a, chat4, 24)) {
+                    long j3 = chat4.linked_monoforum_id;
+                    if (j3 != 0) {
+                        j = j3;
+                        if (!wg3Var.X1) {
+                            TLRPC.TL_chatBannedRights tL_chatBannedRights2 = wg3Var.n2;
+                            TLRPC.TL_chatBannedRights tL_chatBannedRights3 = (TLRPC.TL_chatBannedRights) wg3Var.o2.get(i);
+                            if (tL_chatBannedRights2 == null) {
+                                tL_chatBannedRights = tL_chatBannedRights3;
+                            } else if (tL_chatBannedRights3 == null) {
+                                tL_chatBannedRights = tL_chatBannedRights2;
+                            } else {
+                                TLRPC.TL_chatBannedRights tL_chatBannedRights4 = new TLRPC.TL_chatBannedRights();
+                                tL_chatBannedRights4.view_messages = tL_chatBannedRights2.view_messages || tL_chatBannedRights3.view_messages;
+                                tL_chatBannedRights4.send_messages = tL_chatBannedRights2.send_messages || tL_chatBannedRights3.send_messages;
+                                tL_chatBannedRights4.send_media = tL_chatBannedRights2.send_media || tL_chatBannedRights3.send_media;
+                                tL_chatBannedRights4.send_stickers = tL_chatBannedRights2.send_stickers || tL_chatBannedRights3.send_stickers;
+                                tL_chatBannedRights4.send_gifs = tL_chatBannedRights2.send_gifs || tL_chatBannedRights3.send_gifs;
+                                tL_chatBannedRights4.send_games = tL_chatBannedRights2.send_games || tL_chatBannedRights3.send_games;
+                                tL_chatBannedRights4.send_inline = tL_chatBannedRights2.send_inline || tL_chatBannedRights3.send_inline;
+                                tL_chatBannedRights4.embed_links = tL_chatBannedRights2.embed_links || tL_chatBannedRights3.embed_links;
+                                tL_chatBannedRights4.send_polls = tL_chatBannedRights2.send_polls || tL_chatBannedRights3.send_polls;
+                                tL_chatBannedRights4.send_reactions = tL_chatBannedRights2.send_reactions || tL_chatBannedRights3.send_reactions;
+                                tL_chatBannedRights4.change_info = tL_chatBannedRights2.change_info || tL_chatBannedRights3.change_info;
+                                tL_chatBannedRights4.invite_users = tL_chatBannedRights2.invite_users || tL_chatBannedRights3.invite_users;
+                                tL_chatBannedRights4.pin_messages = tL_chatBannedRights2.pin_messages || tL_chatBannedRights3.pin_messages;
+                                tL_chatBannedRights4.manage_topics = tL_chatBannedRights2.manage_topics || tL_chatBannedRights3.manage_topics;
+                                tL_chatBannedRights4.send_photos = tL_chatBannedRights2.send_photos || tL_chatBannedRights3.send_photos;
+                                tL_chatBannedRights4.send_videos = tL_chatBannedRights2.send_videos || tL_chatBannedRights3.send_videos;
+                                tL_chatBannedRights4.send_roundvideos = tL_chatBannedRights2.send_roundvideos || tL_chatBannedRights3.send_roundvideos;
+                                tL_chatBannedRights4.send_audios = tL_chatBannedRights2.send_audios || tL_chatBannedRights3.send_audios;
+                                tL_chatBannedRights4.send_voices = tL_chatBannedRights2.send_voices || tL_chatBannedRights3.send_voices;
+                                tL_chatBannedRights4.send_docs = tL_chatBannedRights2.send_docs || tL_chatBannedRights3.send_docs;
+                                tL_chatBannedRights4.send_plain = tL_chatBannedRights2.send_plain || tL_chatBannedRights3.send_plain;
+                                tL_chatBannedRights = tL_chatBannedRights4;
+                            }
+                            if (!(tLObject instanceof TLRPC.User)) {
+                                if (tLObject instanceof TLRPC.Chat) {
+                                    xi7.s1(wg3Var.a).b5(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, wg3Var.n1, null);
                                     break;
                                 }
+                            } else {
+                                xi7.s1(wg3Var.a).b5(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, wg3Var.n1, null);
                                 break;
-                            case 1:
-                                TLRPC.Peer peer2 = k97Var.k.peer_id;
-                                if (peer2 != null) {
-                                    long j5 = peer2.chat_id;
-                                    long j6 = rg3Var.T1;
-                                    if (j5 == (-j6) && j6 != 0) {
+                            }
+                        } else if (!(tLObject instanceof TLRPC.User)) {
+                            if (tLObject instanceof TLRPC.Chat) {
+                                xi7.s1(wg3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
+                                break;
+                            }
+                        } else {
+                            xi7.s1(wg3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
+                            break;
+                        }
+                    }
+                }
+                j = j2;
+                if (!wg3Var.X1) {
+                }
+                break;
+        }
+    }
+
+    @Override // we9
+    public final void c(float f, float f2, int i, View view) {
+        boolean z;
+        wg3 wg3Var = this.b;
+        sgc G = wg3Var.O1.G(i - 1);
+        if (G != null) {
+            vg3 vg3Var = wg3Var.b2;
+            vg3 vg3Var2 = wg3Var.a2;
+            vg3 vg3Var3 = wg3Var.Z1;
+            vg3 vg3Var4 = wg3Var.c2;
+            TLRPC.TL_chatBannedRights tL_chatBannedRights = wg3Var.n2;
+            int i2 = G.d;
+            if (i2 == 103) {
+                boolean z2 = !wg3Var.g2;
+                wg3Var.g2 = z2;
+                ((jtb) view).setChecked(z2);
+                return;
+            }
+            int i3 = G.a;
+            if (i3 == 37) {
+                int i4 = i2 >>> 24;
+                int i5 = 16777215 & i2;
+                if (i4 == 0) {
+                    vg3Var3.g(i5);
+                    return;
+                }
+                if (i4 == 1) {
+                    vg3Var2.g(i5);
+                    wg3Var.W0();
+                    return;
+                } else if (i2 == 3) {
+                    vg3Var.g(i5);
+                    wg3Var.W0();
+                    return;
+                } else {
+                    if (i4 == 2) {
+                        vg3Var4.g(i5);
+                        return;
+                    }
+                    return;
+                }
+            }
+            if (i3 != 36 && i3 != 35) {
+                if (i3 == 39) {
+                    if (G.u) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wg3Var.getContext());
+                        String M0 = kh6.M0(2131743307, null);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = M0;
+                        deVar.U = kh6.M0(2131743306, null);
+                        alertDialog$Builder.j(kh6.M0(2131747497, null), null);
+                        deVar.show();
+                        return;
+                    }
+                    if (i2 == 2) {
+                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
+                        wg3Var.X0();
+                    } else if (i2 == 3) {
+                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
+                        wg3Var.X0();
+                    } else if (i2 == 4) {
+                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
+                        wg3Var.X0();
+                    } else if (i2 == 5) {
+                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
+                        wg3Var.X0();
+                    } else if (i2 == 0) {
+                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
+                        wg3Var.X0();
+                    }
+                    wg3Var.O1.O(true);
+                    return;
+                }
+                if (i3 == 40) {
+                    wg3Var.p2 = !wg3Var.p2;
+                    wg3Var.N0();
+                    wg3Var.O1.O(true);
+                    wg3Var.y0();
+                    return;
+                }
+                if (i2 == 100) {
+                    wg3Var.s2 = false;
+                    boolean z3 = !wg3Var.t2;
+                    wg3Var.t2 = z3;
+                    wg3Var.u2 = z3;
+                    wg3Var.N0();
+                    wg3Var.O1.O(true);
+                    wg3Var.y0();
+                    wg3Var.W0();
+                    return;
+                }
+                if (i3 == 38) {
+                    boolean z4 = wg3Var.X1;
+                    wg3Var.X1 = !z4;
+                    boolean[] zArr = !z4 ? wg3Var.e2 : wg3Var.d2;
+                    if (vg3Var4.g != 0) {
+                        vg3Var4.e = zArr;
+                        vg3Var4.h();
+                        vg3Var4.i();
+                    }
+                    wg3Var.O1.O(true);
+                    wg3Var.X0();
+                    return;
+                }
+                return;
+            }
+            if (i2 == 0) {
+                vg3Var3.f();
+                return;
+            }
+            if (i2 == 1) {
+                vg3Var2.f();
+                wg3Var.W0();
+                return;
+            }
+            if (i2 == 3) {
+                vg3Var.f();
+                wg3Var.W0();
+                return;
+            }
+            if (i2 == 2) {
+                vg3Var4.f();
+                return;
+            }
+            if (i3 == 35) {
+                if (G.u) {
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(wg3Var.getContext());
+                    String M02 = kh6.M0(2131743307, null);
+                    de deVar2 = alertDialog$Builder2.a;
+                    deVar2.S = M02;
+                    deVar2.U = kh6.M0(2131743306, null);
+                    alertDialog$Builder2.j(kh6.M0(2131747497, null), null);
+                    deVar2.show();
+                    return;
+                }
+                if (i2 == 6) {
+                    z = true;
+                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
+                    wg3Var.X0();
+                } else {
+                    z = true;
+                    if (i2 == 7) {
+                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
+                        wg3Var.X0();
+                    } else if (i2 == 9) {
+                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
+                        wg3Var.X0();
+                    } else if (i2 == 8) {
+                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
+                        wg3Var.X0();
+                    } else if (i2 == 11) {
+                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
+                        wg3Var.X0();
+                    } else if (i2 == 10) {
+                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
+                        wg3Var.X0();
+                    } else if (i2 == 15) {
+                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
+                        wg3Var.X0();
+                    } else {
+                        if (i2 == 12) {
+                            boolean z5 = !tL_chatBannedRights.send_stickers;
+                            tL_chatBannedRights.send_inline = z5;
+                            tL_chatBannedRights.send_gifs = z5;
+                            tL_chatBannedRights.send_games = z5;
+                            tL_chatBannedRights.send_stickers = z5;
+                            wg3Var.X0();
+                        } else if (i2 == 14) {
+                            if (tL_chatBannedRights.send_plain || wg3Var.m2.send_plain) {
+                                int i6 = 0;
+                                while (true) {
+                                    if (i6 >= wg3Var.O1.E.size()) {
                                         break;
                                     }
+                                    sgc G2 = wg3Var.O1.G(i6);
+                                    if (G2.a == 39 && G2.d == 0) {
+                                        ig9 L = wg3Var.j1.L(i6 + 1);
+                                        if (L != null) {
+                                            View view2 = L.a;
+                                            float f3 = -wg3Var.w2;
+                                            wg3Var.w2 = f3;
+                                            bm.D3(f3, view2, null);
+                                        }
+                                    } else {
+                                        i6++;
+                                    }
                                 }
-                                break;
-                            default:
-                                TLRPC.Peer peer3 = k97Var.k.peer_id;
-                                if (peer3 != null && peer3.chat_id != (-rg3Var.T1)) {
-                                    break;
-                                }
-                                break;
+                                gy0.E.a();
+                                return;
+                            }
+                            tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
+                            wg3Var.X0();
+                        } else if (i2 == 13) {
+                            z = true;
+                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
+                            wg3Var.X0();
+                        } else {
+                            z = true;
+                            if (i2 == 101) {
+                                wg3Var.t2 = !wg3Var.t2;
+                                wg3Var.W0();
+                            } else if (i2 == 102) {
+                                wg3Var.u2 = !wg3Var.u2;
+                                wg3Var.S0();
+                            }
                         }
-                        return true;
+                        z = true;
                     }
-                }).filter(new fn1(tLObject, b2)).map(new c10((byte) 6)).collect(Collectors.toCollection(new gn1((byte) 0)));
-                if (z5 && (tLObject instanceof TLRPC.User) && arrayList5.size() == 1) {
-                    TLRPC.TL_messages_reportReaction tL_messages_reportReaction = new TLRPC.TL_messages_reportReaction();
-                    tL_messages_reportReaction.peer = qh7.l1(chat);
-                    tL_messages_reportReaction.user_id = qh7.s1(this.a).q1((TLRPC.User) tLObject);
-                    tL_messages_reportReaction.id = arrayList5.get(0).intValue();
-                    ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportReaction, null);
-                } else {
-                    TLRPC.TL_channels_reportSpam tL_channels_reportSpam = new TLRPC.TL_channels_reportSpam();
-                    tL_channels_reportSpam.channel = qh7.i1(chat);
-                    if (tLObject instanceof TLRPC.User) {
-                        tL_channels_reportSpam.participant = qh7.n1((TLRPC.User) tLObject);
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        tL_channels_reportSpam.participant = qh7.l1((TLRPC.Chat) tLObject);
-                    }
-                    tL_channels_reportSpam.id = arrayList5;
-                    ConnectionsManager.getInstance(this.a).sendRequest(tL_channels_reportSpam, null);
                 }
+                wg3Var.O1.O(z);
             }
-            i7++;
-        }
-        if (this.q2) {
-            qg3Var.b(new mg3(this, (byte) 0));
-        } else {
-            qg3Var.c(new mg3(this, (byte) 1));
-            this.b2.c(new mg3(this, b2));
         }
     }
 
-    @Override // qy0, android.app.Dialog, android.content.DialogInterface, dh0
-    public final void dismiss() {
-        SharedPreferences.Editor edit = qh7.s1(this.a).a4.edit();
-        edit.putBoolean("delete_report", this.Z1.a());
-        edit.putBoolean("delete_deleteAll", this.a2.a());
-        edit.putBoolean("delete_ban", !this.X1 && this.c2.a());
-        edit.apply();
-        super.dismiss();
+    @Override // we9
+    public final boolean p0(View view) {
+        return false;
     }
 
-    @Override // qy0
-    public final void l0() {
-        super.l0();
-        int w0 = svb.w0(svb.a7, this.H0);
-        if (w0 != this.x2) {
-            this.x2 = w0;
-            o0(w0);
+    @Override // gl7
+    public final void run(long j) {
+        byte b = this.a;
+        wg3 wg3Var = this.b;
+        switch (b) {
+            case 5:
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.presentFragment(kw1.ga(j));
+                }
+                wg3Var.dismiss();
+                break;
+            default:
+                e Q2 = LaunchActivity.Q();
+                if (Q2 != null) {
+                    Q2.presentFragment(kw1.ga(j));
+                }
+                wg3Var.dismiss();
+                break;
         }
     }
 
-    @Override // qy0, android.app.Dialog
-    public final void show() {
-        super.show();
-        z31.e();
-    }
-
-    @Override // rz0
-    public final boolean z0(View view, float f, float f2) {
-        return !(view instanceof gn2);
+    @Override // we9
+    public final void Q(View view, float f, float f2) {
     }
 }

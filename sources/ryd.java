@@ -1,43 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class ryd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
-        }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
-    }
+    public static final ib4[] a = {new ib4("name_ulr_private", 1), new ib4("name_sleep_segment_request", 1), new ib4("get_last_activity_feature_id", 1), new ib4("support_context_feature_id", 1), new ib4("get_current_location", 2), new ib4("get_last_location_with_request", 1), new ib4("set_mock_mode_with_callback", 1), new ib4("set_mock_location_with_callback", 1), new ib4("inject_location_with_callback", 1), new ib4("location_updates_with_callback", 1), new ib4("use_safe_parcelable_in_intents", 1)};
 }

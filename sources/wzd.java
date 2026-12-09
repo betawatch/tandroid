@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class wzd {
-    public static final z0e a = new z0e();
-    public static final a1e b = new a1e();
+public final class wzd implements sy7 {
+    public static final wzd a = new wzd();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) xce.l(j, obj);
-        if (list instanceof rzd) {
-            unmodifiableList = ((rzd) list).g();
-        } else if (z0e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        xce.d(j, obj, unmodifiableList);
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public abstract void b(zvd zvdVar, zvd zvdVar2, long j);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

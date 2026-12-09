@@ -1,59 +1,66 @@
 // default package
 
-import java.util.Map;
+import android.app.PendingIntent;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xkd implements nx7 {
-    public static final /* synthetic */ xkd b = new xkd(0);
-    public static final /* synthetic */ xkd c = new xkd(1);
-    public static final /* synthetic */ xkd d = new xkd(2);
-    public static final /* synthetic */ xkd e = new xkd(3);
-    public static final /* synthetic */ xkd f = new xkd(4);
-    public static final /* synthetic */ xkd g = new xkd(5);
-    public static final /* synthetic */ xkd h = new xkd(6);
-    public static final /* synthetic */ xkd i = new xkd(7);
-    public final /* synthetic */ byte a;
+public abstract class xkd {
+    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    public /* synthetic */ xkd(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                ox7 ox7Var = (ox7) obj2;
-                ox7Var.a(dld.f, entry.getKey());
-                ox7Var.a(dld.g, entry.getValue());
-                return;
-            case 1:
-                throw new w54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                ox7 ox7Var2 = (ox7) obj2;
-                ox7Var2.a(tld.f, entry2.getKey());
-                ox7Var2.a(tld.g, entry2.getValue());
-                return;
-            case 3:
-                throw new w54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                ox7 ox7Var3 = (ox7) obj2;
-                ox7Var3.a(tvd.f, entry3.getKey());
-                ox7Var3.a(tvd.g, entry3.getValue());
-                return;
-            case 5:
-                throw new w54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                ox7 ox7Var4 = (ox7) obj2;
-                ox7Var4.a(xxd.f, entry4.getKey());
-                ox7Var4.a(xxd.g, entry4.getValue());
-                return;
-            default:
-                throw new w54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+    public static Intent a(Context context, tgf tgfVar) {
+        Bundle bundle;
+        ContentProviderClient acquireUnstableContentProviderClient;
+        String str = tgfVar.a;
+        Intent intent = null;
+        if (str == null) {
+            return new Intent().setComponent(null);
         }
+        if (tgfVar.c) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("serviceActionBundleKey", str);
+            try {
+                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
+            } catch (RemoteException | IllegalArgumentException e) {
+                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
+                bundle = null;
+            }
+            if (acquireUnstableContentProviderClient == null) {
+                throw new RemoteException("Failed to acquire ContentProviderClient");
+            }
+            try {
+                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
+                acquireUnstableContentProviderClient.release();
+                if (bundle != null) {
+                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
+                    if (intent2 != null) {
+                        intent = intent2;
+                    } else {
+                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
+                        if (pendingIntent != null) {
+                            StringBuilder sb = new StringBuilder(str.length() + 72);
+                            sb.append("Dynamic lookup for intent failed for action ");
+                            sb.append(str);
+                            sb.append(" but has possible resolution");
+                            Log.w("ServiceBindIntentUtils", sb.toString());
+                            throw new mkd(new bv2(25, pendingIntent, null));
+                        }
+                    }
+                }
+                if (intent == null) {
+                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
+                }
+            } catch (Throwable th) {
+                acquireUnstableContentProviderClient.release();
+                throw th;
+            }
+        }
+        return intent == null ? new Intent(str).setPackage(tgfVar.b) : intent;
     }
 }

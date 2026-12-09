@@ -1,31 +1,33 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class ag9 extends Handler {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ag9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            default:
-                Looper.getMainLooper();
-                break;
+public final class ag9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((zf9) sparseArray.valueAt(i)).a.clear();
+            i++;
         }
     }
 
-    public ag9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    public final zf9 b(int i) {
+        SparseArray sparseArray = this.a;
+        zf9 zf9Var = (zf9) sparseArray.get(i);
+        if (zf9Var != null) {
+            return zf9Var;
+        }
+        zf9 zf9Var2 = new zf9();
+        sparseArray.put(i, zf9Var2);
+        return zf9Var2;
     }
 }

@@ -1,45 +1,42 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qb2 implements xr5 {
-    public boolean a;
-    public final /* synthetic */ d51 b;
-    public final /* synthetic */ f51 c;
+public final class qb2 implements ve9 {
+    public final /* synthetic */ sb2 a;
 
-    public qb2(f51 f51Var, d51 d51Var) {
-        this.c = f51Var;
-        this.b = d51Var;
+    public qb2(sb2 sb2Var) {
+        this.a = sb2Var;
     }
 
-    @Override // xr5
-    public final void D(int i, Drawable drawable) {
-        d99 d99Var;
-        il0 il0Var;
-        if (this.a) {
+    @Override // ve9
+    public final void d(int i, View view) {
+        TLRPC.TL_username tL_username;
+        sb2 sb2Var = this.a;
+        tb2 tb2Var = sb2Var.j3;
+        if (!(view instanceof cg1) || (tL_username = ((cg1) view).w) == null) {
             return;
         }
-        if ((i == 0 || i == 3) && drawable != null) {
-            this.a = true;
-            boolean z = drawable instanceof d99;
-            d51 d51Var = this.b;
-            if (z && (il0Var = (d99Var = (d99) drawable).C0) != null && il0Var.h()) {
-                d99Var.B0 = new kz1(this, d51Var, (byte) 27);
-            } else {
-                this.c.d();
-                d51Var.run();
+        if (tL_username.editable) {
+            if (tb2Var.fragmentView instanceof ScrollView) {
+                tb2Var.a.smoothScrollTo(0, tb2Var.E.getTop() - bm.M(128.0f));
             }
+            tb2Var.b.requestFocus();
+            bm.H3(tb2Var.b);
+            return;
         }
-    }
-
-    @Override // xr5
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xr5
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.getResourceProvider(), sb2Var.getContext());
+        String M0 = kh6.M0(tL_username.active ? 2131743252 : 2131743259, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = kh6.M0(tL_username.active ? 2131743251 : 2131743258, null);
+        alertDialog$Builder.j(kh6.M0(tL_username.active ? 2131749063 : 2131745017, null), new cf((Object) this, (Object) tL_username, (Object) view, (byte) 27));
+        alertDialog$Builder.g(kh6.M0(2131752563, null), new t32((byte) 9));
+        alertDialog$Builder.o();
     }
 }

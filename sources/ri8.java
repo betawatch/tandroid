@@ -1,33 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ri8 extends boc {
-    public final /* synthetic */ PhotoViewer i0;
+public final class ri8 implements q45, rm0 {
+    public final fn0 a;
+    public final /* synthetic */ PhotoViewer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ri8(PhotoViewer photoViewer, Context context, vg8 vg8Var) {
-        super(context, vg8Var);
-        this.i0 = photoViewer;
+    public ri8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new fn0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.i0.R2();
+    @Override // q45
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.e9;
-            this.i0.R2();
-        }
+    @Override // rm0
+    public final qm0 b() {
+        qm0 qm0Var = new qm0(this, this, this);
+        this.b.a0.add(qm0Var);
+        return qm0Var;
+    }
+
+    @Override // rm0
+    public final void c(qm0 qm0Var) {
     }
 }

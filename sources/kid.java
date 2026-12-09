@@ -1,36 +1,42 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kid implements IInterface {
-    public final IBinder a;
+public abstract class kid {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ qh0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ qh0 f;
 
-    public kid(IBinder iBinder) {
-        this.a = iBinder;
+    public kid(qh0 qh0Var, int i, Bundle bundle) {
+        this.f = qh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = qh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    public final void a(r0e r0eVar, ez4 ez4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(r0eVar);
-            obtain.writeInt(1);
-            fdf.a(ez4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public abstract boolean a();
+
+    public abstract void b(bv2 bv2Var);
+
+    public final void c() {
+        d();
+        qh0 qh0Var = this.c;
+        synchronized (qh0Var.q) {
+            qh0Var.q.remove(this);
         }
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

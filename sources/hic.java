@@ -1,84 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class hic extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class hic extends bh0 {
+    public ByteBuffer d;
 
-    public hic(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
+    static {
+        Logger.getLogger(hic.class.getName());
     }
 
-    public final boolean a() {
-        View view = this.b;
-        return view != null && view.getVisibility() == 0;
+    @Override // bh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float T1 = ul.T1(0.1f, 0.75f, ul.R0(getPaddingBottom()));
-        int x0 = svb.x0(null, svb.Di, false);
-        int k = qo2.k(svb.r1(T1, svb.x0(null, svb.d6, false)), x0);
-        Paint paint = this.a;
-        paint.setColor(x0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        int paddingBottom = a ? getPaddingBottom() + ul.M(44.0f) : 0;
-        setMeasuredDimension(size, paddingBottom);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = gpc.a;
-            woc.c(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
-    }
-
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
-        }
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

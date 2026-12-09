@@ -1,120 +1,156 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
+import android.os.Build;
+import android.util.Log;
+import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j65 implements hkc {
-    public final /* synthetic */ c a;
-    public final /* synthetic */ jp1 b;
-    public final /* synthetic */ vea c;
-    public final /* synthetic */ k97 d;
-    public final /* synthetic */ TL_wallet.walletTransaction e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ b g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ TLRPC.User i;
-    public final /* synthetic */ z65 j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class j65 {
+    public static j65 b;
+    public final Context a;
 
-    public /* synthetic */ j65(c cVar, jp1 jp1Var, vea veaVar, k97 k97Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, z65 z65Var) {
-        this.a = cVar;
-        this.b = jp1Var;
-        this.c = veaVar;
-        this.d = k97Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = z65Var;
+    public j65(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b3  */
-    @Override // hkc
+    public static j65 a(Context context) {
+        j65 j65Var;
+        o5f.h(context);
+        synchronized (j65.class) {
+            j65Var = b;
+            if (j65Var == null) {
+                cjf.a(context);
+                j65Var = new j65(context);
+                b = j65Var;
+            }
+        }
+        return j65Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00f0, code lost:
+    
+        r5 = r9;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        c cVar = this.a;
-        jp1 jp1Var = this.b;
-        vea veaVar = this.c;
-        k97 k97Var = this.d;
-        TL_wallet.walletTransaction wallettransaction = this.e;
-        String str = this.f;
-        b bVar = this.g;
-        long j = this.h;
-        TLRPC.User user = this.i;
-        z65 z65Var = this.j;
-        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
-        String str2 = (String) obj2;
-        String str3 = (String) obj3;
-        if (sendtransfer == null) {
-            jp1Var.run();
-            veaVar.k(k97Var, null, false);
-            if (str3 == null) {
-                str3 = "NULL_ERROR";
+    public static final boolean b(PackageInfo packageInfo, boolean z) {
+        old oldVar;
+        old oldVar2;
+        int i;
+        if (packageInfo != null) {
+            if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {
+                ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+                z = (applicationInfo == null || (applicationInfo.flags & dv7.M1) == 0) ? false : true;
             }
-            c.m("failed sending: ".concat(str3));
-            return;
-        }
-        if (str2 != null) {
-            wallettransaction.comment = str2;
-            wallettransaction.comment_encrypted = true;
-        }
-        if (c.b(cVar.y(), str)) {
-            sendtransfer.data_gasless = null;
-        }
-        wallettransaction.comment_encrypted_preparing = false;
-        String str4 = wallettransaction.comment;
-        boolean z2 = wallettransaction.comment_encrypted;
-        if (k97Var != null) {
-            TLRPC.MessageAction messageAction = k97Var.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-                TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
-                tL_messageActionGramTransfer.comment = str4;
-                tL_messageActionGramTransfer.comment_encrypted = z2;
-                tL_messageActionGramTransfer.comment_encrypted_preparing = false;
-                k97Var.M1 = true;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(k97Var.k);
-                veaVar.getMessagesStorage().l1(arrayList, false, true, false, 0, false, 0, 0L);
-                z = false;
-                veaVar.getNotificationCenter().k(yt7.o0, Long.valueOf(k97.B0(k97Var.k)), xg4.t(k97Var));
-                wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-                wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-                wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-                bVar.l();
-                bVar.j();
-                sendtransfer.random_id = j;
-                sendtransfer.user_id = qh7.s1(cVar.a).q1(user);
-                cVar.d0();
-                c.S("prepared sendTransfer, sending");
-                if (z65Var != null) {
-                    z65Var.m = true;
+            try {
+                oldVar = z ? sgf.c : sgf.b;
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28) {
+                    Signature[] signatureArr = packageInfo.signatures;
+                    byte[] bArr = null;
+                    if (signatureArr != null && signatureArr.length == 1) {
+                        bArr = signatureArr[0].toByteArray();
+                    }
+                    if (bArr != null) {
+                        fkd fkdVar = ykd.n;
+                        Object[] objArr = {bArr};
+                        ndf.a(1, objArr);
+                        oldVar2 = new old(1, objArr);
+                    } else {
+                        fkd fkdVar2 = ykd.n;
+                        oldVar2 = old.w;
+                    }
+                } else {
+                    if (i2 < 28) {
+                        throw new IllegalStateException();
+                    }
+                    SigningInfo signingInfo = packageInfo.signingInfo;
+                    if (signingInfo == null || signingInfo.hasMultipleSigners() || signingInfo.getSigningCertificateHistory() == null) {
+                        fkd fkdVar3 = ykd.n;
+                        oldVar2 = old.w;
+                    } else {
+                        fkd fkdVar4 = ykd.n;
+                        Object[] objArr2 = new Object[4];
+                        Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
+                        int length = signingCertificateHistory.length;
+                        int i3 = 0;
+                        int i4 = 0;
+                        while (i3 < length) {
+                            byte[] byteArray = signingCertificateHistory[i3].toByteArray();
+                            byteArray.getClass();
+                            int length2 = objArr2.length;
+                            int i5 = i4 + 1;
+                            if (i5 < 0) {
+                                throw new IllegalArgumentException("cannot store more than Integer.MAX_VALUE elements");
+                            }
+                            if (i5 <= length2) {
+                                i = length2;
+                            } else {
+                                i = (length2 >> 1) + length2 + 1;
+                                if (i < i5) {
+                                    i = Integer.highestOneBit(i4) << 1;
+                                }
+                                if (i < 0) {
+                                    i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                                }
+                            }
+                            if (i > length2) {
+                                objArr2 = Arrays.copyOf(objArr2, i);
+                            }
+                            objArr2[i4] = byteArray;
+                            i3++;
+                            i4 = i5;
+                        }
+                        oldVar2 = i4 == 0 ? old.w : new old(i4, objArr2);
+                    }
                 }
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new sc(z ? (byte) 1 : (byte) 0), new wn1(cVar, wallettransaction, veaVar, k97Var, jp1Var, (byte) 4));
+            } catch (IllegalArgumentException unused) {
+                Log.i("GoogleSignatureVerifier", "package info is not set correctly");
+                if ((z ? c(packageInfo, sgf.a) : c(packageInfo, sgf.a[0])) != null) {
+                }
+            }
+            if (oldVar2.isEmpty()) {
+                throw new IllegalArgumentException("Unable to obtain package certificate history.");
+            }
+            ykd y = oldVar2.y();
+            int size = y.size();
+            int i6 = 0;
+            while (i6 < size) {
+                byte[] bArr2 = (byte[]) y.get(i6);
+                fkd listIterator = oldVar.listIterator(0);
+                do {
+                    int i7 = i6 + 1;
+                    if (listIterator.hasNext()) {
+                    }
+                } while (!Arrays.equals(bArr2, (byte[]) listIterator.next()));
+                return true;
             }
         }
-        z = false;
-        wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-        wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-        wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-        bVar.l();
-        bVar.j();
-        sendtransfer.random_id = j;
-        sendtransfer.user_id = qh7.s1(cVar.a).q1(user);
-        cVar.d0();
-        c.S("prepared sendTransfer, sending");
-        if (z65Var != null) {
+        return false;
+    }
+
+    public static s0f c(PackageInfo packageInfo, s0f... s0fVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            z5f z5fVar = new z5f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < s0fVarArr.length; i++) {
+                if (s0fVarArr[i].equals(z5fVar)) {
+                    return s0fVarArr[i];
+                }
+            }
         }
-        ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new sc(z ? (byte) 1 : (byte) 0), new wn1(cVar, wallettransaction, veaVar, k97Var, jp1Var, (byte) 4));
+        return null;
     }
 }

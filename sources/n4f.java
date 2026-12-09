@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class n4f {
-    public final Long a;
-    public final a6f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-    public /* synthetic */ n4f(vn2 vn2Var) {
-        this.a = (Long) vn2Var.b;
-        this.b = (a6f) vn2Var.c;
-        this.c = (Boolean) vn2Var.d;
-        this.d = (Boolean) vn2Var.e;
-        this.e = (Boolean) vn2Var.f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class n4f {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
+            }
+        }
+        return i;
+    }
+
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
+                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + a);
+                arrayList.add(new xy7(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
+            } catch (BufferUnderflowException unused) {
+            }
+        }
+        return arrayList;
     }
 }

@@ -1,33 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class oab extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pab b;
-
-    public /* synthetic */ oab(pab pabVar, byte b) {
-        this.a = b;
-        this.b = pabVar;
+public abstract class oab extends Drawable {
+    public final void a() {
+        hj2 d = hj2.d();
+        hj2.c();
+        d.d.add(this);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pab pabVar = this.b;
-        switch (b) {
-            case 0:
-                pabVar.s.setVisibility(8);
-                break;
-            case 1:
-                pabVar.s.setVisibility(8);
-                break;
-            default:
-                pabVar.s.setVisibility(8);
-                break;
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

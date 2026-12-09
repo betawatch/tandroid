@@ -1,39 +1,134 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zo0 implements mkc {
-    public final /* synthetic */ dp0 a;
-    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
+public final /* synthetic */ class zo0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ip0 b;
 
-    public /* synthetic */ zo0(dp0 dp0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.a = dp0Var;
-        this.b = tL_prepaidStarsGiveaway;
-        this.c = j;
-        this.d = j2;
-        this.e = prepaidGiveaway;
+    public /* synthetic */ zo0(ip0 ip0Var, byte b) {
+        this.a = b;
+        this.b = ip0Var;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
-        dp0 dp0Var = this.a;
-        dp0Var.dismiss();
-        if (this.b == null) {
-            ul.f3(new c40(dp0Var, this.e, (byte) 13), 220L);
-            return;
-        }
-        e S = LaunchActivity.S();
-        if (S != null) {
-            gw1 ga = gw1.ga(this.c);
-            ga.whenFullyVisible(new ap0(ga, this.d, (byte) 0));
-            S.presentFragment(ga);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final ip0 ip0Var = this.b;
+        switch (b) {
+            case 0:
+                bm.w1(ip0Var.j1);
+                break;
+            case 1:
+                dv7.f(njc.t0).k(dv7.Y2, ip0Var.S1, Boolean.TRUE);
+                break;
+            case 2:
+                dv7.f(njc.t0).k(dv7.Y2, ip0Var.S1, Boolean.FALSE);
+                break;
+            case 3:
+                lt8 lt8Var = new lt8(ip0Var.n1, ip0Var.a, null, ip0Var.H0);
+                lt8Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: cp0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        ip0 ip0Var2 = ip0Var;
+                        switch (b4) {
+                            case 0:
+                                yk5 yk5Var = ip0Var2.X1.r;
+                                if (yk5Var != null) {
+                                    yk5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                yk5 yk5Var2 = ip0Var2.X1.r;
+                                if (yk5Var2 != null) {
+                                    yk5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                lt8Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: dp0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b2;
+                        ip0 ip0Var2 = ip0Var;
+                        switch (b4) {
+                            case 0:
+                                yk5 yk5Var = ip0Var2.X1.r;
+                                if (yk5Var != null) {
+                                    yk5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                yk5 yk5Var2 = ip0Var2.X1.r;
+                                if (yk5Var2 != null) {
+                                    yk5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                lt8Var.show();
+                break;
+            default:
+                lt8 lt8Var2 = new lt8(ip0Var.n1, ip0Var.a, null, ip0Var.H0);
+                lt8Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: cp0
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        ip0 ip0Var2 = ip0Var;
+                        switch (b4) {
+                            case 0:
+                                yk5 yk5Var = ip0Var2.X1.r;
+                                if (yk5Var != null) {
+                                    yk5Var.setPaused(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                yk5 yk5Var2 = ip0Var2.X1.r;
+                                if (yk5Var2 != null) {
+                                    yk5Var2.setPaused(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                lt8Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: dp0
+                    @Override // android.content.DialogInterface.OnShowListener
+                    public final void onShow(DialogInterface dialogInterface) {
+                        byte b4 = b3;
+                        ip0 ip0Var2 = ip0Var;
+                        switch (b4) {
+                            case 0:
+                                yk5 yk5Var = ip0Var2.X1.r;
+                                if (yk5Var != null) {
+                                    yk5Var.setPaused(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                yk5 yk5Var2 = ip0Var2.X1.r;
+                                if (yk5Var2 != null) {
+                                    yk5Var2.setPaused(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                lt8Var2.show();
+                break;
         }
     }
 }

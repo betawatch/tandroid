@@ -1,30 +1,34 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class f5d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class f5d extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    public final String a() {
-        boolean a = g5d.a();
-        float f = this.d;
-        if (!a) {
-            return to9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-        }
-        return Math.round(f) + "°C";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f5d(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.s);
+        if (this.a == nwb.x0(null, nwb.d6, false)) {
+            canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.w);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(50.0f), bm.M(62.0f));
     }
 }

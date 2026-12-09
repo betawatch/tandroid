@@ -1,70 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class l7a extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ nvb e;
-    public final /* synthetic */ Integer f;
-    public final /* synthetic */ r8a h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class l7a {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final jac[] c;
+    public final cy4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l7a(r8a r8aVar, Context context, boolean z, boolean z2, nvb nvbVar, Integer num) {
-        super(context);
-        this.h = r8aVar;
-        this.c = z;
-        this.d = z2;
-        this.e = nvbVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public l7a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new jac[list.size()];
+                cy4 cy4Var = new cy4(new j1c(this, (byte) 7));
+                this.d = cy4Var;
+                cy4Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new jac[list.size()];
+                this.d = new cy4(new qj9(this, (byte) 24));
+                break;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        r8a r8aVar = this.h;
-        if (!r8aVar.R0) {
-            super.dispatchDraw(canvas);
-            return;
+    public final void a(long j, z58 z58Var) {
+        if (z58Var.a() >= 9) {
+            int m = z58Var.m();
+            int m2 = z58Var.m();
+            int A = z58Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, z58Var);
+            }
         }
-        if (!this.c) {
-            super.dispatchDraw(canvas);
-            return;
+    }
+
+    public final void b(oa4 oa4Var, yec yecVar) {
+        byte b = this.a;
+        List list = this.b;
+        jac[] jacVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < jacVarArr.length; i++) {
+                    yecVar.a();
+                    yecVar.b();
+                    jac m0 = oa4Var.m0(yecVar.d, 3);
+                    ur4 ur4Var = (ur4) list.get(i);
+                    String str = ur4Var.t;
+                    p5f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = ur4Var.a;
+                    if (str2 == null) {
+                        yecVar.b();
+                        str2 = yecVar.e;
+                    }
+                    tr4 tr4Var = new tr4();
+                    tr4Var.a = str2;
+                    tr4Var.r = gm7.n("video/mp2t");
+                    tr4Var.s = gm7.n(str);
+                    tr4Var.e = ur4Var.e;
+                    tr4Var.d = ur4Var.d;
+                    tr4Var.S = ur4Var.T;
+                    tr4Var.v = ur4Var.w;
+                    kwb.v(tr4Var, m0);
+                    jacVarArr[i] = m0;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < jacVarArr.length; i2++) {
+                    yecVar.a();
+                    yecVar.b();
+                    jac m02 = oa4Var.m0(yecVar.d, 3);
+                    ur4 ur4Var2 = (ur4) list.get(i2);
+                    String str3 = ur4Var2.t;
+                    p5f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    tr4 tr4Var2 = new tr4();
+                    yecVar.b();
+                    tr4Var2.a = yecVar.e;
+                    tr4Var2.r = gm7.n("video/mp2t");
+                    tr4Var2.s = gm7.n(str3);
+                    tr4Var2.e = ur4Var2.e;
+                    tr4Var2.d = ur4Var2.d;
+                    tr4Var2.S = ur4Var2.T;
+                    tr4Var2.v = ur4Var2.w;
+                    kwb.v(tr4Var2, m02);
+                    jacVarArr[i2] = m02;
+                }
+                break;
         }
-        canvas.save();
-        boolean z = this.d;
-        Paint paint = this.b;
-        if (z) {
-            svb.m(paint);
-        }
-        paint.setColor(svb.w0(svb.G8, this.e));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + ul.M(20.0f);
-        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-        if (r8aVar.m()) {
-            rectF = ul.P;
-            rectF.set((width - (r8aVar.b1 * width)) + getPaddingLeft(), xg4.A(1.0f, r8aVar.c1, height, getPaddingTop()), ((width2 - width) * r8aVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
-        } else {
-            rectF = ul.P;
-            rectF.set((width - (r8aVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * r8aVar.b1) + getPaddingLeft() + width, (height * r8aVar.c1) + getPaddingTop());
-        }
-        this.a.rewind();
-        this.a.addRoundRect(rectF, ul.M(12.0f), ul.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 }

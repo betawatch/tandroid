@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class zzah extends pnb implements ov4 {
+final class zzah extends lob implements tv4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -15,26 +15,26 @@ final class zzah extends pnb implements ov4 {
     final /* synthetic */ zzhk zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, bz2 bz2Var) {
-        super(2, bz2Var);
+    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, gz2 gz2Var) {
+        super(2, gz2Var);
         this.zze = zzxnVar;
         this.zzf = zzajVar;
         this.zzg = zzhkVar;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        return new zzah(this.zze, this.zzf, this.zzg, bz2Var);
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        return new zzah(this.zze, this.zzf, this.zzg, gz2Var);
     }
 
-    @Override // ov4
+    @Override // tv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((wz2) obj, (bz2) obj2)).invokeSuspend(chc.a);
+        return ((zzah) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:12:0x00b4 -> B:5:0x0082). Please report as a decompilation issue!!! */
-    @Override // tg0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -46,16 +46,16 @@ final class zzah extends pnb implements ov4 {
         Iterator it2;
         zzhk zzhkVar;
         int i = this.zzd;
-        xz2 xz2Var = xz2.a;
+        c03 c03Var = c03.a;
         if (i == 0) {
-            i6f.b(obj);
+            f7f.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new jl9(new il9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new jl9(new il9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new dm9(new cm9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,23 +66,23 @@ final class zzah extends pnb implements ov4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                i6f.b(obj);
+                f7f.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
                 this.zzd = 2;
-                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != xz2Var) {
+                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != c03Var) {
                     it = it2;
                     zzk = zzxpVar;
                 }
-                return xz2Var;
+                return c03Var;
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            i6f.b(obj);
+            f7f.b(obj);
         }
         if (!it.hasNext()) {
-            return new jl9(chc.a);
+            return new dm9(whc.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;
@@ -91,7 +91,7 @@ final class zzah extends pnb implements ov4 {
         this.zzc = zzhkVar2;
         this.zzd = 1;
         obj = zzarVar.zzd(zzk, this);
-        if (obj != xz2Var) {
+        if (obj != c03Var) {
             zzxp zzxpVar2 = zzk;
             it2 = it;
             zzhkVar = zzhkVar2;
@@ -100,9 +100,9 @@ final class zzah extends pnb implements ov4 {
             this.zzb = it2;
             this.zzc = null;
             this.zzd = 2;
-            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != xz2Var) {
+            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != c03Var) {
             }
         }
-        return xz2Var;
+        return c03Var;
     }
 }

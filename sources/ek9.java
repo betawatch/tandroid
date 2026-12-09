@@ -2,36 +2,170 @@
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ek9 extends c8 {
-    public final int b0;
-    public long c0;
-    public ck9 d0;
+public final class ek9 extends LinearLayout {
+    public static final /* synthetic */ int c = 0;
+    public TLRPC.RequestPeerType a;
+    public ArrayList b;
 
-    public ek9(int i, nvb nvbVar, Context context) {
-        super(0, nvbVar, context, false, false);
-        this.b0 = i;
-        setPadding(ul.M(18.0f), 0, ul.M(18.0f), 0);
-        int i2 = svb.E8;
-        int i3 = svb.F8;
-        c(i2, i3);
-        h(svb.w0(i3, nvbVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(ul.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new jd(this, (byte) 17));
+    public final void a(Boolean bool, int i, int i2) {
+        if (bool != null) {
+            boolean booleanValue = bool.booleanValue();
+            ArrayList arrayList = this.b;
+            if (booleanValue) {
+                arrayList.add(fk9.a(bm.V2(kh6.M0(i, null))));
+            } else {
+                arrayList.add(fk9.a(bm.V2(kh6.M0(i2, null))));
+            }
+        }
     }
 
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = ul.M(250.0f);
+    /* JADX WARN: Type inference failed for: r13v1, types: [boolean] */
+    public void set(TLRPC.RequestPeerType requestPeerType) {
+        ArrayList arrayList = this.b;
+        if (this.a != requestPeerType) {
+            this.a = requestPeerType;
+            removeAllViews();
+            arrayList.clear();
+            if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
+                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747005, 2131747006);
+            } else {
+                boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
+                if (z) {
+                    a(requestPeerType.has_username, 2131747013, 2131747014);
+                    Boolean bool = requestPeerType.bot_participant;
+                    if (bool != null && bool.booleanValue()) {
+                        arrayList.add(fk9.a(bm.V2(kh6.M0(2131747016, null))));
+                    }
+                    Boolean bool2 = requestPeerType.creator;
+                    if (bool2 != null && bool2.booleanValue()) {
+                        arrayList.add(fk9.a(bm.V2(kh6.M0(2131747015, null))));
+                    }
+                } else {
+                    a(requestPeerType.has_username, 2131747007, 2131747008);
+                    a(requestPeerType.forum, 2131747011, 2131747012);
+                    Boolean bool3 = requestPeerType.bot_participant;
+                    if (bool3 != null && bool3.booleanValue()) {
+                        arrayList.add(fk9.a(bm.V2(kh6.M0(2131747010, null))));
+                    }
+                    Boolean bool4 = requestPeerType.creator;
+                    if (bool4 != null && bool4.booleanValue()) {
+                        arrayList.add(fk9.a(bm.V2(kh6.M0(2131747009, null))));
+                    }
+                }
+                Boolean bool5 = requestPeerType.creator;
+                if (bool5 == null || !bool5.booleanValue()) {
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
+                    SpannableStringBuilder V2 = bm.V2(kh6.M0(2131747003, null));
+                    SpannableStringBuilder V22 = bm.V2(kh6.M0(2131747004, null));
+                    if (tL_chatAdminRights != null) {
+                        ArrayList arrayList2 = new ArrayList();
+                        if (tL_chatAdminRights.change_info) {
+                            j07.q(1, z ? kh6.M0(2131751282, null) : kh6.M0(2131751281, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.post_messages && z) {
+                            j07.q(1, kh6.M0(2131751270, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.edit_messages && z) {
+                            j07.q(1, kh6.M0(2131751277, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.delete_messages) {
+                            j07.q(1, kh6.M0(z ? 2131751279 : 2131751274, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.ban_users && !z) {
+                            j07.q(1, kh6.M0(2131751286, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.invite_users) {
+                            j07.q(1, kh6.M0(2131751288, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.pin_messages && !z) {
+                            j07.q(1, kh6.M0(2131751271, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.add_admins) {
+                            j07.q(1, kh6.M0(2131751289, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.anonymous && !z) {
+                            j07.q(1, kh6.M0(2131751261, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.manage_call) {
+                            j07.q(1, kh6.M0(2131744491, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.manage_topics && !z) {
+                            j07.q(1, kh6.M0(2131748427, null), arrayList2);
+                        }
+                        if (arrayList2.size() == 1) {
+                            arrayList.add(fk9.a(TextUtils.concat(V22, " ", ((fk9) arrayList2.get(0)).b)));
+                        } else if (!arrayList2.isEmpty()) {
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(V2);
+                            valueOf.append((CharSequence) " ");
+                            for (int i = 0; i < arrayList2.size(); i++) {
+                                if (i > 0) {
+                                    valueOf.append((CharSequence) ", ");
+                                }
+                                valueOf.append((CharSequence) ((fk9) arrayList2.get(i)).b.toString().toLowerCase());
+                            }
+                            valueOf.append((CharSequence) ".");
+                            arrayList.add(fk9.a(valueOf));
+                        }
+                    }
+                }
+            }
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            zk5 zk5Var = new zk5(getContext(), 20);
+            zk5Var.setText(kh6.M0(2131747002, null));
+            int i2 = nwb.d6;
+            lxb.h(i2, null, zk5Var);
+            addView(zk5Var, k1f.o(-1, -2));
+            View in4Var = new in4(getContext(), 9, (byte) 1);
+            in4Var.setBackground(null);
+            lxb.h(i2, null, in4Var);
+            addView(in4Var, k1f.o(-1, -2));
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                fk9 fk9Var = (fk9) obj;
+                Context context = getContext();
+                u1 u1Var = new u1((byte) 8, context, false);
+                lxb.h(nwb.d6, null, u1Var);
+                u1Var.setOrientation(0);
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setImageResource(fk9Var.a <= 0 ? R.drawable.list_check : R.drawable.list_circle);
+                lxb.s(imageView, nwb.L6, null, PorterDuff.Mode.MULTIPLY);
+                u1Var.addView(imageView, k1f.q(20, 20, 0.0f, 51, ((fk9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
+                TextView textView = new TextView(context);
+                textView.setTextSize(1, 14.0f);
+                lxb.X(textView, nwb.z6, null);
+                textView.setSingleLine(false);
+                textView.setText(fk9Var.b);
+                u1Var.addView(textView, k1f.t(-1, -2, 1, 6, 4, 24, 4));
+                addView(u1Var, k1f.o(-1, -2));
+            }
+            int i4 = nwb.d6;
+            View in4Var2 = new in4(getContext(), 12, (byte) 1);
+            in4Var2.setBackground(null);
+            lxb.h(i4, null, in4Var2);
+            addView(in4Var2, k1f.o(-1, -2));
+            Drawable X0 = nwb.X0(getContext(), R.drawable.greydivider_bottom, nwb.b7);
+            View in4Var3 = new in4(getContext(), 12, (byte) 1);
+            in4Var3.setBackground(X0);
+            addView(in4Var3, k1f.o(-1, -2));
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

@@ -1,36 +1,27 @@
 // default package
 
-import android.graphics.Path;
-import android.view.View;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ny5 implements mkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ View d;
+public final class ny5 extends kjc {
+    public final TextView c0;
+    public final TextView d0;
 
-    public /* synthetic */ ny5(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
-    }
-
-    @Override // mkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((oy5) view).b(f2, f, (Path) obj);
-                break;
-            default:
-                ((sqa) view).n(f2, f);
-                break;
-        }
+    public ny5(Context context) {
+        super(context, 6, 0, true);
+        LinearLayout j = op9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.c0 = textView;
+        bh4.w(textView, nwb.G6, null, 1, 16.0f);
+        j.addView(textView, k1f.r(-2, -2, 5));
+        TextView textView2 = new TextView(context);
+        this.d0 = textView2;
+        lxb.X(textView2, nwb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        j.addView(textView2, k1f.t(-2, -2, 5, 0, 1, 0, 0));
+        addView(j, k1f.d(-2, -2.0f, (kh6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
     }
 }

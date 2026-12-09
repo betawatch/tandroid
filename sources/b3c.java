@@ -1,48 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum b3c extends m4c {
+public enum b3c extends g5c {
     public b3c() {
-        super("AttributeValue_doubleQuoted", 37);
+        super("Data", 0);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        String g = pl1Var.g(m4c.G0);
-        int length = g.length();
-        r1c r1cVar = w1cVar.i;
-        if (length > 0) {
-            r1cVar.w(g);
-        } else {
-            r1cVar.j = true;
-        }
-        char d = pl1Var.d();
-        if (d == 0) {
-            w1cVar.m(this);
-            w1cVar.i.v((char) 65533);
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
+    
+        r6 = ul1.c(r3, r8.h, r0, r4 - r0);
+     */
+    @Override // g5c
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char c;
+        char i = ul1Var.i();
+        if (i == 0) {
+            q2cVar.m(this);
+            q2cVar.f(ul1Var.d());
             return;
         }
-        if (d == '\"') {
-            w1cVar.c = m4c.e0;
+        if (i == '&') {
+            q2cVar.a(g5c.b);
             return;
         }
-        if (d != '&') {
-            if (d != 65535) {
-                w1cVar.i.v(d);
-                return;
+        if (i == '<') {
+            q2cVar.a(g5c.h);
+            return;
+        }
+        if (i == 65535) {
+            q2cVar.g(new i2c());
+            return;
+        }
+        ul1Var.b();
+        int i2 = ul1Var.e;
+        int i3 = ul1Var.c;
+        char[] cArr = ul1Var.a;
+        while (true) {
+            int i4 = ul1Var.e;
+            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
+                break;
             } else {
-                w1cVar.l(this);
-                w1cVar.c = m4c.a;
-                return;
+                ul1Var.e = i4 + 1;
             }
         }
-        int[] c = w1cVar.c('\"', true);
-        r1c r1cVar2 = w1cVar.i;
-        if (c != null) {
-            r1cVar2.x(c);
-        } else {
-            r1cVar2.v('&');
-        }
+        String str = "";
+        q2cVar.h(str);
     }
 }

@@ -8,33 +8,33 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class d0 extends View {
     public ImageReceiver a;
     public ImageReceiver b;
     public View c;
-    public ze8 d;
+    public eg8 d;
     Path e;
     public Drawable f;
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
         int measuredWidth = getMeasuredWidth() >> 1;
-        int measuredHeight = getMeasuredHeight() - ul.M(30.0f);
-        int M = measuredWidth - ul.M(46.0f);
-        int M2 = ul.M(46.0f) + measuredWidth;
+        int measuredHeight = getMeasuredHeight() - bm.M(30.0f);
+        int M = measuredWidth - bm.M(46.0f);
+        int M2 = bm.M(46.0f) + measuredWidth;
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(M - ul.M(30.0f), measuredHeight - ul.M(30.0f), ul.M(60.0f), ul.M(60.0f));
-        this.b.i0(M2 - ul.M(30.0f), measuredHeight - ul.M(30.0f), ul.M(60.0f), ul.M(60.0f));
+        imageReceiver.i0(M - bm.M(30.0f), measuredHeight - bm.M(30.0f), bm.M(60.0f), bm.M(60.0f));
+        this.b.i0(M2 - bm.M(30.0f), measuredHeight - bm.M(30.0f), bm.M(60.0f), bm.M(60.0f));
         Drawable drawable = this.f;
-        drawable.setBounds(iq1.A(2, measuredWidth, drawable), iq1.z(2, measuredHeight, drawable), iq1.x(2, measuredWidth, drawable), iq1.k(2, measuredHeight, drawable));
+        drawable.setBounds(nq1.A(2, measuredWidth, drawable), nq1.z(2, measuredHeight, drawable), nq1.x(2, measuredWidth, drawable), nq1.k(2, measuredHeight, drawable));
         drawable.draw(canvas);
         this.e.reset();
-        this.e.addCircle(M2, measuredHeight, ul.M(30.0f), Path.Direction.CW);
+        this.e.addCircle(M2, measuredHeight, bm.M(30.0f), Path.Direction.CW);
         imageReceiver.h(canvas, null);
         if (this.c != null) {
-            float M3 = ul.M(60.0f);
+            float M3 = bm.M(60.0f);
             CropAreaView cropAreaView = this.d.b.a;
             float f = M3 / cropAreaView.a;
             float top = (0.0f - this.d.getTop()) - cropAreaView.c;
@@ -43,7 +43,7 @@ public final class d0 extends View {
             canvas.clipPath(this.e);
             canvas.scale(f, f, 0.0f, 0.0f);
             canvas.translate(left, top);
-            canvas.translate((M2 - ul.M(30.0f)) / f, (measuredHeight - ul.M(30.0f)) / f);
+            canvas.translate((M2 - bm.M(30.0f)) / f, (measuredHeight - bm.M(30.0f)) / f);
             PhotoViewer.r0().g4 = true;
             this.c.draw(canvas);
             PhotoViewer.r0().g4 = false;
@@ -70,8 +70,8 @@ public final class d0 extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        this.a.q0(ul.M(30.0f));
-        this.b.q0(ul.M(30.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(86.0f), TLObject.FLAG_30));
+        this.a.q0(bm.M(30.0f));
+        this.b.q0(bm.M(30.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(86.0f), TLObject.FLAG_30));
     }
 }

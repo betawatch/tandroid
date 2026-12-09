@@ -1,61 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class ee9 extends ce9 {
-    public boolean g3;
+public final class ee9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ce9
-    public final void O0(Canvas canvas, RectF rectF, long j) {
-        super.O0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof de9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    nab nabVar = (nab) ((de9) childAt);
-                    if (nabVar.M) {
-                        nabVar.b(canvas, this);
-                    }
-                    canvas.restore();
-                }
-            }
-        }
-    }
-
-    @Override // ce9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        this.g3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof de9) {
-                de9 de9Var = (de9) getChildAt(i);
-                canvas.save();
-                canvas.translate(de9Var.getX(), de9Var.getY());
-                nab nabVar = (nab) de9Var;
-                if (nabVar.M) {
-                    nabVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.g3) {
-            return;
-        }
-        super.invalidate();
-        this.g3 = true;
+    public ee9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

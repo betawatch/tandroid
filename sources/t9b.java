@@ -1,26 +1,40 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class t9b extends BasePendingResult {
-    public final /* synthetic */ byte o;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class t9b {
+    public boolean a;
+    public String b;
+    public long c;
+    public am1 d;
+    public am1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t9b(afd afdVar, byte b) {
-        super(afdVar);
-        this.o = b;
+    /* JADX WARN: Multi-variable type inference failed */
+    public t9b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ kl9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new bqd(status, (byte) 0);
+    public final void a(int i, int i2, int i3, ykc ykcVar) {
+        if (this.k) {
+            return;
         }
+        this.k = true;
+        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+        tL_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new u0b(this, ykcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

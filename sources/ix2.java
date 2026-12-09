@@ -1,646 +1,379 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.net.Uri;
+import android.os.Looper;
+import android.os.Process;
+import android.os.StrictMode;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.Log;
-import android.util.Pair;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
+import android.util.SparseArray;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ThreadPoolExecutor;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicMarkableReference;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.ExternalActionActivity;
-import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ix2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ix2(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public /* synthetic */ ix2(ke1 ke1Var, Throwable th) {
+        this.a = (byte) 7;
+        Map map = Collections.EMPTY_MAP;
+        this.b = ke1Var;
+        this.c = th;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:253:0x05c6  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int i;
-        SQLiteCursor sQLiteCursor;
-        boolean z;
         String str;
-        int i2;
-        TLRPC.User user;
-        SQLiteCursor sQLiteCursor2;
-        int i3;
-        SQLiteDatabase sQLiteDatabase;
-        long j = 0;
-        byte b = 4;
-        byte b2 = 3;
-        b2 = 3;
-        int i4 = 0;
-        SQLiteCursor sQLiteCursor3 = null;
-        r8 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r8 = null;
-        SQLiteCursor sQLiteCursor4 = null;
-        byte b3 = 1;
+        String str2;
+        hf9 hf9Var;
+        int i = 0;
+        boolean equals = false;
         switch (this.a) {
             case 0:
-                nx2 nx2Var = (nx2) this.b;
-                SharedPreferences.Editor editor = (SharedPreferences.Editor) this.c;
-                Vector vector = (Vector) this.d;
-                editor.remove("needGetStatuses").commit();
-                if (vector.objects.isEmpty()) {
-                    i = 1;
-                } else {
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList<T> arrayList2 = vector.objects;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        TLRPC.TL_user tL_user = new TLRPC.TL_user();
-                        TLRPC.TL_contactStatus tL_contactStatus = (TLRPC.TL_contactStatus) obj;
-                        if (tL_contactStatus != null) {
-                            TLRPC.UserStatus userStatus = tL_contactStatus.status;
-                            if (userStatus instanceof TLRPC.TL_userStatusRecently) {
-                                userStatus.expires = userStatus.by_me ? -1000 : -100;
-                            } else if (userStatus instanceof TLRPC.TL_userStatusLastWeek) {
-                                userStatus.expires = userStatus.by_me ? -1001 : -101;
-                            } else if (userStatus instanceof TLRPC.TL_userStatusLastMonth) {
-                                userStatus.expires = userStatus.by_me ? -1002 : -102;
-                            }
-                            TLRPC.User X1 = nx2Var.getMessagesController().X1(Long.valueOf(tL_contactStatus.user_id));
-                            if (X1 != null) {
-                                X1.status = tL_contactStatus.status;
-                            }
-                            tL_user.status = tL_contactStatus.status;
-                            arrayList.add(tL_user);
-                        }
-                    }
-                    i = 1;
-                    nx2Var.getMessagesStorage().n2(arrayList, true);
-                }
-                yt7 notificationCenter = nx2Var.getNotificationCenter();
-                int i6 = qh7.w5;
-                Object[] objArr = new Object[i];
-                objArr[0] = 4;
-                notificationCenter.k(2, objArr);
+                ((sx2) this.b).a((TLRPC.User) this.c);
                 return;
             case 1:
-                fe1 fe1Var = (fe1) this.b;
-                String str2 = (String) this.c;
-                String str3 = (String) this.d;
-                z03 z03Var = (z03) fe1Var.f;
-                z03Var.getClass();
-                try {
-                    ((dl4) z03Var.d.d).H(str2, str3);
-                    return;
-                } catch (IllegalArgumentException e) {
-                    Context context = z03Var.a;
-                    if (context != null && (context.getApplicationInfo().flags & 2) != 0) {
-                        throw e;
-                    }
-                    Log.e("FirebaseCrashlytics", "Attempting to set custom attribute with null key, ignoring.", null);
+                sx2 sx2Var = (sx2) this.b;
+                SparseArray sparseArray = (SparseArray) this.c;
+                if (sx2Var.s) {
                     return;
                 }
+                sx2Var.s = true;
+                HashMap hashMap = new HashMap();
+                HashMap H = sx2Var.H();
+                HashMap hashMap2 = new HashMap();
+                Iterator it = H.entrySet().iterator();
+                while (it.hasNext()) {
+                    px2 px2Var = (px2) ((Map.Entry) it.next()).getValue();
+                    for (int i2 = 0; i2 < px2Var.g.size(); i2++) {
+                        hashMap2.put((String) px2Var.g.get(i2), px2Var.b);
+                    }
+                }
+                for (int i3 = 0; i3 < sparseArray.size(); i3++) {
+                    px2 px2Var2 = (px2) sparseArray.valueAt(i3);
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= px2Var2.g.size()) {
+                            break;
+                        }
+                        String str3 = (String) hashMap2.get((String) px2Var2.g.get(i4));
+                        if (str3 != null) {
+                            px2Var2.b = str3;
+                            hashMap.put(str3, px2Var2);
+                        } else {
+                            i4++;
+                        }
+                    }
+                }
+                if (o21.a) {
+                    mf4.b("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
+                }
+                sx2Var.getMessagesStorage().b1(hashMap, true, false);
+                return;
             case 2:
-                atb atbVar = (atb) this.b;
-                CharSequence charSequence = (CharSequence) this.c;
-                nvb nvbVar = (nvb) this.d;
-                atbVar.setText(charSequence);
-                qwb.X(atbVar.getTextView(), svb.B6, nvbVar);
+                hf9 hf9Var2 = (hf9) this.b;
+                Object obj = this.c;
+                if (hf9Var2 != null) {
+                    hf9Var2.setOnItemClickListener((ve9) obj);
+                    return;
+                }
                 return;
             case 3:
-                xl3 xl3Var = (xl3) this.b;
-                nj1 nj1Var = (nj1) this.c;
-                e eVar = (e) this.d;
-                xl3Var.removeSelfFromStack();
-                nj1Var.removeSelfFromStack();
-                eVar.finishFragment();
+                d52 d52Var = (d52) this.b;
+                String lowerCase = ((String) this.c).trim().toLowerCase();
+                byte b = 4;
+                if (lowerCase.length() == 0) {
+                    bm.f3(new ix2(d52Var, new ArrayList(), b));
+                    return;
+                }
+                String L3 = bm.L3(lowerCase);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = d52Var.f;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    n03 n03Var = (n03) obj2;
+                    String str4 = n03Var.a;
+                    if (str4 == null) {
+                        str4 = str;
+                    }
+                    String lowerCase2 = str4.toLowerCase();
+                    String lowerCase3 = bm.L3(n03Var.a).toLowerCase();
+                    String str5 = n03Var.b;
+                    if (str5 == null) {
+                        str5 = str;
+                    }
+                    String lowerCase4 = str5.toLowerCase();
+                    String lowerCase5 = bm.L3(n03Var.b).toLowerCase();
+                    String str6 = n03Var.c;
+                    if (str6 == null) {
+                        str6 = str;
+                    }
+                    String concat = TextUtils.isEmpty(str6) ? str : "+".concat(str6);
+                    if (lowerCase2.startsWith(lowerCase)) {
+                        str2 = str;
+                    } else {
+                        str2 = str;
+                        str = (lowerCase2.contains(" ".concat(lowerCase)) || lowerCase3.startsWith(L3) || lowerCase3.contains(" ".concat(L3)) || lowerCase4.startsWith(lowerCase) || lowerCase4.contains(" ".concat(lowerCase)) || lowerCase5.startsWith(L3) || lowerCase5.contains(" ".concat(L3)) || str6.startsWith(lowerCase) || concat.startsWith(lowerCase)) ? "" : str2;
+                    }
+                    arrayList.add(n03Var);
+                }
+                bm.f3(new ix2((Object) d52Var, (Object) arrayList, (byte) 4));
                 return;
             case 4:
-                xl3 xl3Var2 = (xl3) this.b;
-                wl3 wl3Var = (wl3) this.c;
-                int length = ((Object[]) this.d).length;
-                xl3Var2.O4(wl3Var);
-                ll3 ll3Var = xl3Var2.A0;
-                if (ll3Var == null || ll3Var.getVisibility() != 0) {
+                d52 d52Var2 = (d52) this.b;
+                ArrayList arrayList3 = (ArrayList) this.c;
+                r03 r03Var = (r03) d52Var2.n;
+                if (r03Var.f) {
+                    d52Var2.e = arrayList3;
+                    if (r03Var.e && (hf9Var = r03Var.a) != null) {
+                        mf9 adapter = hf9Var.getAdapter();
+                        d52 d52Var3 = r03Var.d;
+                        if (adapter != d52Var3) {
+                            r03Var.a.setAdapter(d52Var3);
+                            r03Var.a.setFastScrollVisible(false);
+                        }
+                    }
+                    d52Var2.f();
                     return;
                 }
-                xl3Var2.A0.d();
                 return;
             case 5:
-                ol3 ol3Var = (ol3) this.b;
-                boolean[] zArr = (boolean[]) this.c;
-                wg7 wg7Var = (wg7) this.d;
-                boolean z2 = zArr[0];
-                xl3 xl3Var3 = ol3Var.b;
-                if (z2) {
-                    xl3Var3.presentFragment(new rh4(wg7Var, null));
-                    return;
-                } else {
-                    ii4.V0(xl3Var3, wg7Var, null);
-                    return;
-                }
-            case 6:
-                om3 om3Var = (om3) this.b;
-                gk7 gk7Var = (gk7) this.c;
-                nm3 nm3Var = (nm3) this.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                try {
-                    SQLiteCursor queryFinalized = gk7Var.b.queryFinalized("SELECT uid, time, offset FROM popular_bots ORDER BY pos", new Object[0]);
-                    str = null;
-                    while (queryFinalized.next()) {
-                        try {
-                            try {
-                                try {
-                                    arrayList4.add(Long.valueOf(queryFinalized.longValue(0)));
-                                    j = Math.max(j, queryFinalized.longValue(1));
-                                    str = queryFinalized.stringValue(2);
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    sQLiteCursor = queryFinalized;
-                                    z = true;
-                                    try {
-                                        if4.g(e, z);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        ul.e3(new af7((Object) om3Var, (Object) arrayList3, j, (Object) str, (Object) nm3Var, (byte) 6));
-                                        return;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        if (sQLiteCursor != null) {
-                                        }
-                                        throw th;
-                                    }
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            sQLiteCursor = queryFinalized;
-                            z = true;
-                        }
-                    }
-                    queryFinalized.dispose();
-                    ArrayList k0 = gk7Var.k0(arrayList4);
-                    int size2 = arrayList4.size();
-                    int i7 = 0;
-                    while (i7 < size2) {
-                        Object obj2 = arrayList4.get(i7);
-                        int i8 = i7 + 1;
-                        long longValue = ((Long) obj2).longValue();
-                        int size3 = k0.size();
-                        int i9 = i4;
-                        while (true) {
-                            if (i4 < size3) {
-                                Object obj3 = k0.get(i4);
-                                i4++;
-                                user = (TLRPC.User) obj3;
-                                if (user != null) {
-                                    i2 = i8;
-                                    if (user.id == longValue) {
-                                    }
-                                } else {
-                                    i2 = i8;
-                                }
-                                i8 = i2;
-                            } else {
-                                i2 = i8;
-                                user = null;
-                            }
-                        }
-                        if (user != null) {
-                            arrayList3.add(user);
-                        }
-                        i7 = i2;
-                        i4 = i9;
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e4) {
-                    e = e4;
-                    z = true;
-                    str = null;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    sQLiteCursor = null;
-                }
-                ul.e3(new af7((Object) om3Var, (Object) arrayList3, j, (Object) str, (Object) nm3Var, (byte) 6));
+                ((e13) this.b).b((String) this.c, Boolean.FALSE);
                 return;
-            case 7:
-                wn3 wn3Var = (wn3) this.b;
-                HashSet hashSet = (HashSet) this.c;
-                mn3 mn3Var = (mn3) this.d;
-                int i10 = wn3Var.t0;
-                qh7 s1 = qh7.s1(i10);
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    Pair pair = (Pair) it.next();
-                    boolean booleanValue = ((Boolean) pair.first).booleanValue();
-                    Long l = (Long) pair.second;
-                    long longValue2 = l.longValue();
-                    ConcurrentHashMap concurrentHashMap = booleanValue ? s1.S : s1.R;
-                    gk7 a0 = gk7.a0(i10);
-                    try {
-                        sQLiteDatabase = a0.b;
-                    } catch (Exception e5) {
-                        e = e5;
-                        sQLiteCursor2 = null;
-                    } catch (Throwable th4) {
-                        th = th4;
+            case 6:
+                ke1 ke1Var = (ke1) this.b;
+                String str7 = (String) this.c;
+                xs2 xs2Var = ((e13) ke1Var.f).d;
+                String b2 = l36.b(1024, str7);
+                synchronized (((AtomicMarkableReference) xs2Var.h)) {
+                    String str8 = (String) ((AtomicMarkableReference) xs2Var.h).getReference();
+                    if (b2 != null) {
+                        equals = b2.equals(str8);
+                    } else if (str8 == null) {
+                        equals = true;
                     }
-                    if (booleanValue) {
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT outbox_max FROM dialogs WHERE did = " + longValue2, new Object[0]);
-                        try {
-                            try {
-                            } catch (Exception e6) {
-                                e = e6;
-                                a0.p(e, true);
-                                if (sQLiteCursor2 != null) {
-                                    sQLiteCursor2.dispose();
-                                }
-                                i3 = 0;
-                                concurrentHashMap.put(l, Integer.valueOf(i3));
-                            }
-                            if (sQLiteCursor2.next()) {
-                                i3 = sQLiteCursor2.intValue(0);
-                                sQLiteCursor2.dispose();
-                                concurrentHashMap.put(l, Integer.valueOf(i3));
-                            }
-                            i3 = 0;
-                            sQLiteCursor2.dispose();
-                            concurrentHashMap.put(l, Integer.valueOf(i3));
-                        } catch (Throwable th5) {
-                            th = th5;
-                            sQLiteCursor3 = sQLiteCursor2;
-                            if (sQLiteCursor3 != null) {
-                                sQLiteCursor3.dispose();
-                            }
-                            throw th;
-                        }
-                    } else {
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT last_mid, inbox_max FROM dialogs WHERE did = " + longValue2, new Object[0]);
-                        if (sQLiteCursor2.next()) {
-                            int intValue = sQLiteCursor2.intValue(0);
-                            int intValue2 = sQLiteCursor2.intValue(1);
-                            if (intValue2 <= intValue) {
-                                i3 = intValue2;
-                                sQLiteCursor2.dispose();
-                                concurrentHashMap.put(l, Integer.valueOf(i3));
-                            }
-                        }
-                        i3 = 0;
-                        sQLiteCursor2.dispose();
-                        concurrentHashMap.put(l, Integer.valueOf(i3));
+                    if (equals) {
+                        return;
                     }
+                    ((AtomicMarkableReference) xs2Var.h).set(b2, true);
+                    ((o23) ((j37) xs2Var.b).c).a(new psb(xs2Var, (byte) 27));
+                    return;
                 }
-                ul.e3(mn3Var);
+            case 7:
+                ke1 ke1Var2 = (ke1) this.b;
+                Throwable th = (Throwable) this.c;
+                Map map = Collections.EMPTY_MAP;
+                e13 e13Var = (e13) ke1Var2.f;
+                Thread currentThread = Thread.currentThread();
+                e13Var.getClass();
+                long currentTimeMillis = System.currentTimeMillis();
+                n23 n23Var = e13Var.n;
+                if (n23Var == null || !n23Var.e.get()) {
+                    long j = currentTimeMillis / 1000;
+                    String e = e13Var.e();
+                    if (e == null) {
+                        Log.w("FirebaseCrashlytics", "Tried to write a non-fatal exception while no session was open.", null);
+                        return;
+                    }
+                    p74 p74Var = new p74(e, j, map);
+                    fia fiaVar = e13Var.m;
+                    String concat2 = "Persisting non-fatal event for session ".concat(e);
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", concat2, null);
+                    }
+                    fiaVar.g(th, currentThread, "error", p74Var, false);
+                    return;
+                }
                 return;
             case 8:
-                ((un3) this.b).a((qm6) this.d, (ArrayList) this.c);
+                vy0 vy0Var = (vy0) this.b;
+                Context context = (Context) this.c;
+                vy0Var.dismiss();
+                v11.u(context, "https://t.me/BotFather?start=deletebot");
                 return;
             case 9:
-                go3 go3Var = (go3) this.b;
-                boolean[] zArr2 = (boolean[]) this.c;
-                eo3 eo3Var = (eo3) this.d;
-                go3Var.getClass();
-                if (zArr2[0]) {
-                    return;
-                }
-                zArr2[0] = true;
-                go3Var.b();
-                eo3Var.d(null, null);
+                lw3 lw3Var = (lw3) this.b;
+                TreeSet treeSet = (TreeSet) this.c;
+                String charSequence = lw3Var.getText().toString();
+                String str9 = (a33.a(charSequence, "bot") || a33.c(charSequence, treeSet) != null) ? "" : "bot";
+                kw3 kw3Var = lw3Var.d;
+                kw3Var.setRightText(str9);
+                kw3Var.setPadding(0, bm.M(15.0f), bm.M(TextUtils.isEmpty(str9) ? 21.0f : 63.0f), bm.M(15.0f));
                 return;
             case 10:
-                ip3 ip3Var = (ip3) this.b;
-                String str4 = (String) this.c;
-                String str5 = (String) this.d;
-                ip3Var.getClass();
-                DictationAsr.p0(str4, str5);
-                ip3Var.D(str4);
+                xi7.s1(((r33) this.b).a).Z3((TLRPC.Updates) this.c, false);
                 return;
             case 11:
-                ip3 ip3Var2 = (ip3) this.b;
-                String str6 = (String) this.c;
-                fo3 fo3Var = (fo3) this.d;
-                if (ip3Var2.r == 4) {
-                    ip3Var2.J(3);
-                    ip3Var2.y(str6);
-                    ip3Var2.w.e(fo3Var.a(), false);
-                    ip3Var2.w.setRevert(true);
-                    return;
-                }
+                ((p43) this.b).onResult((c43) this.c);
                 return;
             case 12:
-                cr3 cr3Var = (cr3) this.b;
-                Runnable runnable = (Runnable) this.c;
-                br3 br3Var = (br3) this.d;
-                cr3Var.getClass();
-                runnable.run();
-                Utilities.e.b(new aj3(cr3Var, br3Var, (byte) 21));
-                return;
+                z33 z33Var = (z33) this.b;
+                l33 l33Var = (l33) this.c;
+                p43 p43Var = z33Var.f;
+                if (p43Var != null) {
+                    p43Var.onResult(l33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
             case 13:
-                ss3 ss3Var = (ss3) this.b;
-                ArrayList arrayList5 = (ArrayList) this.c;
-                ArrayList arrayList6 = (ArrayList) this.d;
-                ArrayList arrayList7 = ss3Var.H;
-                arrayList7.clear();
-                arrayList7.addAll(arrayList5);
-                ArrayList arrayList8 = ss3Var.I;
-                arrayList8.clear();
-                arrayList8.addAll(arrayList6);
+                ((p43) this.b).F((d33) this.c);
                 return;
             case 14:
-                tt3 tt3Var = (tt3) this.b;
-                ((ut3) this.c).a(tt3Var.a, tt3Var.b, (Exception) this.d);
+                g43 g43Var = (g43) this.b;
+                TLObject tLObject = (TLObject) this.c;
+                if (tLObject == null || !(tLObject instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                    return;
+                }
+                TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject;
+                g43Var.S1 = groupcallstreamrtmpurl.url;
+                g43Var.T1 = groupcallstreamrtmpurl.key;
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(g43Var.T1);
+                g43Var.U1 = spannableStringBuilder;
+                fvb fvbVar = new fvb();
+                fvbVar.a |= 256;
+                fvbVar.b = 0;
+                fvbVar.c = spannableStringBuilder.length();
+                g43Var.U1.setSpan(new gvb(fvbVar, 0), 0, g43Var.U1.length(), 0);
+                g43Var.V1.O(false);
                 return;
             case 15:
-                tt3 tt3Var2 = (tt3) this.b;
-                ((ut3) this.c).N(tt3Var2.a, tt3Var2.b, (ll2) this.d);
+                ((w43) this.b).e().F((zy4) this.c);
                 return;
             case 16:
-                ((EglRenderer) this.b).lambda$removeFrameListener$2((CountDownLatch) this.c, (EglRenderer.FrameListener) this.d);
+                ((w43) this.b).e().onResult((dz4) this.c);
                 return;
             case 17:
-                ((EglRenderer) this.b).lambda$removeRenderListener$3((CountDownLatch) this.c, (EglRenderer.RenderListener) this.d);
+                ((w43) this.b).e().F(((sg9) this.c).a);
                 return;
             case 18:
-                ((cy3) this.b).o((TLRPC.TL_messages_stickerSet) ((TLObject) this.c), (k97) this.d);
+                ((p43) this.b).F(this.c);
                 return;
             case 19:
-                wy3 wy3Var = (wy3) this.b;
-                String str7 = (String) this.c;
-                TLObject tLObject = (TLObject) this.d;
-                ArrayList arrayList9 = wy3Var.w;
-                xy3 xy3Var = wy3Var.O;
-                ArrayList arrayList10 = wy3Var.s;
-                if (TextUtils.equals(str7, wy3Var.I)) {
-                    wy3Var.y = 0;
-                    arrayList10.clear();
-                    arrayList9.clear();
-                    wy3Var.E.clear();
-                    wy3Var.n.clear();
-                    wy3Var.y++;
-                    arrayList10.add(null);
-                    arrayList9.add(0L);
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        TLRPC.TL_messages_stickers tL_messages_stickers = (TLRPC.TL_messages_stickers) tLObject;
-                        arrayList10.addAll(tL_messages_stickers.stickers);
-                        wy3Var.y = tL_messages_stickers.stickers.size() + wy3Var.y;
-                    }
-                    wy3Var.J = wy3Var.I;
-                    wy3Var.f();
-                    ny3 ny3Var = xy3Var.b;
-                    int i11 = ny3.r3;
-                    ny3Var.G1(0, 0);
-                    xy3Var.f.c(false);
-                    xy3Var.e.n(false);
+                d53 d53Var = (d53) this.b;
+                c43 c43Var = (c43) this.c;
+                p43 p43Var2 = d53Var.f;
+                if (p43Var2 != null) {
+                    p43Var2.onResult(c43Var);
                     return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
                 }
-                return;
             case 20:
-                ik0 ik0Var = (ik0) this.b;
-                qse qseVar = (qse) this.c;
-                ThreadPoolExecutor threadPoolExecutor = (ThreadPoolExecutor) this.d;
-                try {
-                    ar4 a = pqe.a(ik0Var.a);
-                    if (a == null) {
-                        throw new RuntimeException("EmojiCompat font provider not available on this device.");
-                    }
-                    zq4 zq4Var = (zq4) a.a;
-                    synchronized (zq4Var.c) {
-                        try {
-                            zq4Var.e = threadPoolExecutor;
-                        } finally {
-                        }
-                    }
-                    a.a.b(new rz3(qseVar, threadPoolExecutor));
-                    return;
-                } catch (Throwable th6) {
-                    qseVar.a(th6);
-                    threadPoolExecutor.shutdown();
-                    return;
-                }
+                CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25$lambda$24((p43) this.b, (Exception) this.c);
+                return;
             case 21:
-                FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.b;
-                Intent intent = (Intent) this.c;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
-                try {
-                    firebaseMessagingService.b(intent);
-                    return;
-                } finally {
-                    taskCompletionSource.setResult(null);
-                }
+                CredentialProviderPlayServicesImpl.onClearCredential$lambda$14$lambda$13$lambda$12((p43) this.b, (sg9) this.c);
+                return;
             case 22:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.b;
-                wd wdVar = (wd) this.c;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-                ArrayList arrayList11 = ExternalActionActivity.y;
-                try {
-                    wdVar.dismiss();
-                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                        wd u0 = xj.u0(externalActionActivity, fg6.M0(2131743417, null), true);
-                        if (u0 != null) {
-                            u0.setOnDismissListener(new vf(externalActionActivity, tL_error, (byte) 9));
-                        } else {
-                            externalActionActivity.setResult(1, new Intent().putExtra("error", tL_error.text));
-                            externalActionActivity.finish();
-                        }
-                    } else if ("BOT_INVALID".equals(tL_error.text) || "PUBLIC_KEY_REQUIRED".equals(tL_error.text) || "PUBLIC_KEY_INVALID".equals(tL_error.text) || "SCOPE_EMPTY".equals(tL_error.text) || "PAYLOAD_EMPTY".equals(tL_error.text)) {
-                        externalActionActivity.setResult(1, new Intent().putExtra("error", tL_error.text));
-                        externalActionActivity.finish();
-                    } else {
-                        externalActionActivity.setResult(0);
-                        externalActionActivity.finish();
-                    }
-                    return;
-                } catch (Exception e7) {
-                    if4.g(e7, true);
-                    return;
-                }
+                n73 n73Var = (n73) this.b;
+                nc9 nc9Var = (nc9) this.c;
+                n73Var.l = true;
+                n73Var.a.invalidate();
+                nc9Var.d1 = false;
+                nc9Var.invalidate();
+                n73Var.c(true);
+                return;
             case 23:
-                gk7 gk7Var2 = (gk7) this.b;
-                ArrayList arrayList12 = (ArrayList) this.c;
-                jcc jccVar = (jcc) this.d;
-                ArrayList arrayList13 = new ArrayList();
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase2 = gk7Var2.b;
-                        ArrayList arrayList14 = new ArrayList();
-                        int size4 = arrayList12.size();
-                        int i12 = 0;
-                        while (i12 < size4) {
-                            Object obj4 = arrayList12.get(i12);
-                            i12++;
-                            arrayList14.add(Long.valueOf(((ta4) obj4).b));
-                            arrayList13.add(null);
-                        }
-                        sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT data FROM fact_checks WHERE hash IN (" + TextUtils.join(", ", arrayList14) + ")", new Object[0]);
-                        while (true) {
-                            if (sQLiteCursor4.next()) {
-                                NativeByteBuffer byteBufferValue = sQLiteCursor4.byteBufferValue(0);
-                                TLRPC.TL_factCheck TLdeserialize = TLRPC.TL_factCheck.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                if (TLdeserialize != null) {
-                                    int i13 = -1;
-                                    while (i4 < arrayList12.size()) {
-                                        if (TLdeserialize.hash == ((ta4) arrayList12.get(i4)).b) {
-                                            i13 = i4;
-                                        }
-                                        i4++;
-                                    }
-                                    if (i13 >= 0 && i13 < arrayList13.size()) {
-                                        arrayList13.set(i13, TLdeserialize);
-                                    }
-                                }
-                            }
-                        }
-                        sQLiteCursor4.dispose();
-                    } catch (Exception e8) {
-                        if4.g(e8, true);
-                        if (sQLiteCursor4 != null) {
-                            sQLiteCursor4.dispose();
-                        }
-                    }
-                    ul.e3(new h24(jccVar, arrayList13, (byte) 10));
-                    return;
-                } catch (Throwable th7) {
-                    if (sQLiteCursor4 != null) {
-                        sQLiteCursor4.dispose();
-                    }
-                    throw th7;
-                }
+                v73 v73Var = (v73) this.b;
+                ta taVar = (ta) this.c;
+                v73Var.getText().delete(v73Var.getText().getSpanStart(taVar), v73Var.getText().getSpanEnd(taVar));
+                v73Var.setCursorVisible(true);
+                v73Var.setLongClickable(true);
+                return;
             case 24:
-                me4 me4Var = (me4) this.b;
-                int[] iArr = (int[]) this.c;
-                de4 de4Var = (de4) this.d;
-                me4Var.l = null;
-                me4Var.k = true;
-                int i14 = iArr[0] - 1;
-                iArr[0] = i14;
-                if (i14 == 0) {
-                    de4Var.run();
-                    return;
+                z73 z73Var = (z73) this.b;
+                Runnable runnable = (Runnable) this.c;
+                Process.setThreadPriority(z73Var.c);
+                StrictMode.ThreadPolicy threadPolicy = z73Var.d;
+                if (threadPolicy != null) {
+                    StrictMode.setThreadPolicy(threadPolicy);
                 }
+                runnable.run();
                 return;
             case 25:
-                ne4 ne4Var = (ne4) this.b;
-                File[] fileArr = (File[]) this.c;
-                CountDownLatch countDownLatch = (CountDownLatch) this.d;
-                if (ne4Var.Y != 3 || ne4Var.z) {
-                    fileArr[0] = ne4Var.J0;
-                } else {
-                    fileArr[0] = ne4Var.L0;
-                }
-                countDownLatch.countDown();
+                sb3 sb3Var = (sb3) this.b;
+                wn6 wn6Var = (wn6) this.c;
+                tb3 tb3Var = sb3Var.Q2;
+                m41.x(tb3Var.getParentActivity(), tb3Var.b, wn6Var.m(), wn6Var.m() == 1 ? ((TLRPC.Dialog) wn6Var.n(0)).id : 0L, nwb.w0(nwb.uj, sb3Var.H0), nwb.w0(nwb.wj, sb3Var.H0)).j();
                 return;
             case 26:
-                df4 df4Var = (df4) this.b;
-                TLRPC.Document document = (TLRPC.Document) this.c;
-                Object obj5 = this.d;
-                if (document == null) {
-                    ConcurrentHashMap concurrentHashMap2 = og4.I;
-                } else {
-                    Integer num = (Integer) og4.J.get(Long.valueOf(document.id));
-                    if (num != null) {
-                        b2 = num.intValue();
-                    }
+                fd3 fd3Var = (fd3) this.b;
+                ur4 ur4Var = (ur4) this.c;
+                gd3 gd3Var = fd3Var.d;
+                if (gd3Var.F == 0 || fd3Var.c) {
+                    return;
                 }
-                df4Var.a0(document, null, null, null, null, obj5, null, 0L, b2, df4.N, 0L, false, 0);
+                Looper looper = gd3Var.J;
+                looper.getClass();
+                fd3Var.b = gd3Var.b(looper, fd3Var.a, ur4Var, false);
+                gd3Var.y.add(fd3Var);
                 return;
             case 27:
-                df4 df4Var2 = (df4) this.b;
-                ff4 ff4Var = (ff4) this.c;
-                ne4 ne4Var2 = (ne4) this.d;
-                if (((ArrayList) ff4Var.d).remove(ne4Var2)) {
-                    df4Var2.w.remove(ne4Var2.r);
-                    ff4Var.b(ne4Var2.j);
+                ud3 ud3Var = (ud3) this.b;
+                Uri uri = (Uri) this.c;
+                ud3Var.s = false;
+                if (ud3Var.a.equals(ud3Var.y.I) || ud3Var.x) {
+                    ud3Var.b(uri);
                     return;
                 }
                 return;
             case 28:
-                pf4 pf4Var = (pf4) this.b;
-                File file = (File) this.c;
-                of4 of4Var = (of4) this.d;
-                pf4Var.c();
-                try {
-                    try {
-                        sQLitePreparedStatement = pf4Var.c.executeFast("REPLACE INTO paths_by_dialog_id VALUES(?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindString(1, file.getPath().replace("'", "").replace("\"", ""));
-                        sQLitePreparedStatement.bindLong(2, of4Var.a);
-                        sQLitePreparedStatement.bindInteger(3, of4Var.b);
-                        sQLitePreparedStatement.bindInteger(4, of4Var.c);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e9) {
-                        if4.g(e9, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th8) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th8;
+                if3 if3Var = (if3) this.b;
+                e eVar = (e) this.c;
+                kf3 kf3Var = (kf3) if3Var.c;
+                kf3Var.a();
+                kf3Var.c();
+                int x0 = nwb.x0(null, nwb.q6, false);
+                ia9 ia9Var = kf3Var.d;
+                ia9Var.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+                boolean k1 = nwb.k1();
+                gtb gtbVar = kf3Var.e;
+                if (k1) {
+                    gtbVar.p(kh6.M0(2131745130, null), ia9Var, true);
+                    gtbVar.x += 2;
+                } else {
+                    gtbVar.p(kh6.M0(2131745131, null), ia9Var, true);
+                    gtbVar.x += 2;
                 }
+                nwb.M1(eVar);
+                return;
             default:
-                vi4 vi4Var = (vi4) this.b;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
-                TLObject tLObject2 = (TLObject) this.d;
-                vi4Var.getClass();
-                vi4.x0(tL_error2, vi4Var, h41.b0(vi4Var));
-                if (tLObject2 instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite) {
-                    qh7.e1().edit().putBoolean("n_0", true).apply();
-                    vi4Var.getMessagesController().k3(true, null);
-                    TL_chatlists.TL_chatlists_exportedChatlistInvite tL_chatlists_exportedChatlistInvite = (TL_chatlists.TL_chatlists_exportedChatlistInvite) tLObject2;
-                    rh4 rh4Var = new rh4(vi4Var.r, tL_chatlists_exportedChatlistInvite.invite);
-                    rh4Var.y = new vh4(vi4Var, b2);
-                    rh4Var.x = new vh4(vi4Var, b);
-                    vi4Var.presentFragment(rh4Var);
-                    ul.f3(new zh4(vi4Var, tL_chatlists_exportedChatlistInvite, b3), 200L);
-                    return;
-                }
+                ((zf3) ((jj2) this.b).c).i.b((zoc) this.c);
                 return;
         }
+    }
+
+    public /* synthetic */ ix2(sb3 sb3Var, wn6 wn6Var, int i) {
+        this.a = (byte) 25;
+        this.b = sb3Var;
+        this.c = wn6Var;
+    }
+
+    public /* synthetic */ ix2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

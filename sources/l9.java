@@ -7,14 +7,14 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class l9 extends rz0 implements kz4 {
-    public final yfc O1;
+public final class l9 extends wz0 implements oz4 {
+    public final sgc O1;
     public final LongSparseArray P1;
     public ArrayList Q1;
     public boolean R1;
-    public hhc S1;
+    public bic S1;
     public int T1;
 
     public l9(Context context) {
@@ -22,55 +22,55 @@ public final class l9 extends rz0 implements kz4 {
         this.P1 = new LongSparseArray();
         this.Q1 = new ArrayList();
         int i = 0;
-        int x0 = svb.x0(null, svb.a7, false);
+        int x0 = nwb.x0(null, nwb.a7, false);
         this.T1 = x0;
         o0(x0);
-        mz4.c(this.a).f.add(this);
+        qz4.c(this.a).f.add(this);
         this.B1 = false;
-        this.A1 = ul.M(12.0f);
-        F();
+        this.A1 = bm.M(12.0f);
+        G();
         LinearLayout linearLayout = new LinearLayout(context);
         byte b = 1;
         linearLayout.setOrientation(1);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setClickable(true);
-        this.O1 = yfc.j(-1, linearLayout);
-        this.j1.setPadding(this.s0, ul.M(9.0f), this.s0, ul.M(9.0f));
+        this.O1 = sgc.j(-1, linearLayout);
+        this.j1.setPadding(this.s0, bm.M(9.0f), this.s0, bm.M(9.0f));
         this.j1.setOverScrollMode(2);
         this.S1.O(false);
-        ArrayList arrayList = mz4.c(this.a).c;
+        ArrayList arrayList = qz4.c(this.a).c;
         int size = arrayList.size();
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            iz4 iz4Var = (iz4) obj;
-            k9 k9Var = new k9(context, iz4Var);
-            k9Var.a.setOnClickListener(new c0(this, context, iz4Var, b));
-            linearLayout.addView(k9Var, n0f.o(-1, -2));
-            this.P1.put(iz4Var.b, k9Var);
+            mz4 mz4Var = (mz4) obj;
+            k9 k9Var = new k9(context, mz4Var);
+            k9Var.a.setOnClickListener(new c0(this, context, mz4Var, b));
+            linearLayout.addView(k9Var, k1f.o(-1, -2));
+            this.P1.put(mz4Var.b, k9Var);
         }
         c(arrayList);
     }
 
-    @Override // rz0
-    public final be9 B0(ce9 ce9Var) {
-        hhc hhcVar = new hhc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.H0);
-        this.S1 = hhcVar;
-        hhcVar.r = false;
-        return hhcVar;
+    @Override // wz0
+    public final gf9 B0(hf9 hf9Var) {
+        bic bicVar = new bic(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.H0);
+        this.S1 = bicVar;
+        bicVar.r = false;
+        return bicVar;
     }
 
-    @Override // rz0
+    @Override // wz0
     public final CharSequence E0() {
         ArrayList arrayList = this.Q1;
         if (arrayList == null) {
             return null;
         }
-        return fg6.a0(null, null, 2131750372, Integer.valueOf(arrayList.size()));
+        return kh6.a0(null, null, 2131750372, Integer.valueOf(arrayList.size()));
     }
 
-    @Override // kz4
+    @Override // oz4
     public final void c(ArrayList arrayList) {
         this.Q1 = new ArrayList(arrayList);
         this.k1.setTitle(E0());
@@ -79,10 +79,10 @@ public final class l9 extends rz0 implements kz4 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            iz4 iz4Var = (iz4) obj;
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = iz4Var.f;
+            mz4 mz4Var = (mz4) obj;
+            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = mz4Var.f;
             int i2 = tL_starGiftAuctionState != null ? tL_starGiftAuctionState.next_round_at : 0;
-            k9 k9Var = (k9) this.P1.get(iz4Var.b);
+            k9 k9Var = (k9) this.P1.get(mz4Var.b);
             if (k9Var != null) {
                 k9Var.b(this.R1);
                 long max = Math.max(0, i2 - ConnectionsManager.getInstance(this.a).getCurrentTime());
@@ -92,28 +92,28 @@ public final class l9 extends rz0 implements kz4 {
         }
     }
 
-    @Override // qy0, android.app.Dialog, android.content.DialogInterface, dh0
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, ih0
     public final void dismiss() {
-        mz4.c(this.a).f.remove(this);
+        qz4.c(this.a).f.remove(this);
         super.dismiss();
     }
 
-    @Override // qy0
+    @Override // vy0
     public final void i0() {
         this.R1 = true;
     }
 
-    @Override // qy0
+    @Override // vy0
     public final void l0() {
         try {
             super.l0();
-            int x0 = svb.x0(null, svb.a7, false);
+            int x0 = nwb.x0(null, nwb.a7, false);
             if (x0 != this.T1) {
                 this.T1 = x0;
                 o0(x0);
             }
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
         }
     }
 }

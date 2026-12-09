@@ -1,72 +1,28 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gy5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy5 b;
-    public final /* synthetic */ Runnable c;
+public final class gy5 extends cb6 {
+    public final /* synthetic */ ky5 N;
 
-    public /* synthetic */ gy5(sy5 sy5Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = sy5Var;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gy5(ky5 ky5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = ky5Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        sy5 sy5Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    break;
-                }
-                break;
-            case 1:
-                sy5Var.v();
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    int i = -sy5Var.R;
-                    sy5Var.R = i;
-                    ul.C3(i, view, null);
-                    by0.E.a();
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                runnable.run();
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    break;
-                }
-                break;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    break;
-                }
-                break;
-        }
+    @Override // cb6
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        py5 py5Var = this.N.c;
+        my0 my0Var = py5Var.c;
+        int i = py5.d2;
+        e41 Q = new m41(my0Var, py5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

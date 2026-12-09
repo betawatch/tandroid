@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class d2 implements mz2 {
-    public final nz2 a;
+public abstract class d2 implements rz2 {
+    public final sz2 a;
 
-    public d2(nz2 nz2Var) {
-        this.a = nz2Var;
+    public d2(sz2 sz2Var) {
+        this.a = sz2Var;
     }
 
-    @Override // oz2
-    public final Object fold(Object obj, ov4 ov4Var) {
-        return ov4Var.invoke(obj, this);
+    @Override // tz2
+    public final Object fold(Object obj, tv4 tv4Var) {
+        return tv4Var.invoke(obj, this);
     }
 
-    @Override // oz2
-    public mz2 get(nz2 nz2Var) {
-        return eme.a(this, nz2Var);
+    @Override // tz2
+    public rz2 get(sz2 sz2Var) {
+        return xme.a(this, sz2Var);
     }
 
-    @Override // mz2
-    public final nz2 getKey() {
+    @Override // rz2
+    public final sz2 getKey() {
         return this.a;
     }
 
-    @Override // oz2
-    public oz2 minusKey(nz2 nz2Var) {
-        return eme.b(this, nz2Var);
+    @Override // tz2
+    public tz2 minusKey(sz2 sz2Var) {
+        return xme.b(this, sz2Var);
     }
 
-    @Override // oz2
-    public final oz2 plus(oz2 oz2Var) {
-        return eme.c(this, oz2Var);
+    @Override // tz2
+    public final tz2 plus(tz2 tz2Var) {
+        return xme.c(this, tz2Var);
     }
 }

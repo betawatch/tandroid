@@ -1,55 +1,118 @@
 // default package
 
-import android.media.AudioRecord;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ur6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
-    public final /* synthetic */ boolean c;
+public final class ur6 implements vl7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ ur6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
-        this.b = mediaController;
-        this.c = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                ar3 ar3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            ar3Var.b(new ur6(mediaController, z, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        ar3Var.a(mediaController.P1);
-                        ar3Var.b(new tr6(mediaController, (byte) 5));
-                        break;
-                    }
+    public ur6(String str, byte[] bArr, int i, int i2) {
+        boolean z;
+        byte b;
+        str.getClass();
+        switch (str) {
+            case "com.android.capture.fps":
+                if (i2 == 23 && bArr.length == 4) {
+                    z = true;
                 }
+                p5f.f(z);
                 break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
+            case "auxiliary.tracks.interleaved":
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    z = true;
+                }
+                p5f.f(z);
+                break;
+            case "auxiliary.tracks.length":
+            case "auxiliary.tracks.offset":
+                if (i2 == 78 && bArr.length == 8) {
+                    z = true;
+                }
+                p5f.f(z);
+                break;
+            case "auxiliary.tracks.map":
+                p5f.f(i2 == 0);
                 break;
         }
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // vl7
+    public final ur4 a() {
+        return null;
+    }
+
+    @Override // vl7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final ArrayList d() {
+        p5f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = bh4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        }
+        return arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ur6.class != obj.getClass()) {
+            return false;
+        }
+        ur6 ur6Var = (ur6) obj;
+        return this.a.equals(ur6Var.a) && Arrays.equals(this.b, ur6Var.b) && this.c == ur6Var.c && this.d == ur6Var.d;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + lu2.i(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i == 0) {
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder r = bh4.r("track types = ");
+                new e26(String.valueOf(',')).a(r, d.iterator());
+                sb = r.toString();
+            }
+            sb = wkc.g0(bArr);
+        } else if (i == 1) {
+            sb = wkc.r(bArr);
+        } else if (i == 23) {
+            p5f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(Float.intBitsToFloat(jze.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+        } else if (i == 67) {
+            p5f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(jze.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+        } else if (i != 75) {
+            if (i == 78) {
+                sb = String.valueOf(new z58(bArr).G());
+            }
+            sb = wkc.g0(bArr);
+        } else {
+            sb = String.valueOf(bArr[0] & 255);
+        }
+        return bh4.q("mdta: key=", str, ", value=", sb);
+    }
+
+    @Override // vl7
+    public final void b(ez6 ez6Var) {
     }
 }

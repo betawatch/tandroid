@@ -9,7 +9,7 @@ import android.graphics.Rect;
 import android.util.Property;
 import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class t extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class t extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         PhotoViewer photoViewer = this.b;
-        pj8 pj8Var = photoViewer.W4;
+        wk8 wk8Var = photoViewer.W4;
         photoViewer.p6 = null;
         photoViewer.Q0.setVisibility(8);
         photoViewer.T0.setVisibility(8);
@@ -34,7 +34,7 @@ public final class t extends AnimatorListenerAdapter {
         photoViewer.h1.setVisibility(8);
         photoViewer.p1.setVisibility(8);
         photoViewer.p1.setAlpha(0.0f);
-        photoViewer.p1.setTranslationY(-ul.M(10.0f));
+        photoViewer.p1.setTranslationY(-bm.M(10.0f));
         photoViewer.P0.setRotationX(0.0f);
         photoViewer.p1.setEnabled(false);
         photoViewer.L = false;
@@ -56,19 +56,19 @@ public final class t extends AnimatorListenerAdapter {
         }
         Bitmap n = photoViewer.B4.n();
         if (n != null || photoViewer.s1) {
-            photoViewer.D1.b(n, photoViewer.B4.V, photoViewer.d2 != 1, false, photoViewer.E1, photoViewer.s1 ? (hmc) photoViewer.C2 : null, pj8Var.c);
+            photoViewer.D1.b(n, photoViewer.B4.V, photoViewer.d2 != 1, false, photoViewer.E1, photoViewer.s1 ? (cnc) photoViewer.C2 : null, wk8Var.c);
             photoViewer.D1.a();
             int q = photoViewer.B4.q();
             int o = photoViewer.B4.o();
-            us6 us6Var = pj8Var.c;
-            if (us6Var != null) {
-                int i2 = us6Var.k;
+            zt6 zt6Var = wk8Var.c;
+            if (zt6Var != null) {
+                int i2 = zt6Var.k;
                 if (i2 == 90 || i2 == 270) {
                     o = q;
                     q = o;
                 }
-                q = (int) (q * us6Var.e);
-                o = (int) (o * us6Var.f);
+                q = (int) (q * zt6Var.e);
+                o = (int) (o * zt6Var.f);
             }
             float f = q;
             float f2 = o;
@@ -81,15 +81,15 @@ public final class t extends AnimatorListenerAdapter {
             photoViewer.d6 = min2 / min;
             Rect rect = photoViewer.t2;
             photoViewer.b6 = (rect.left / 2) - (rect.right / 2);
-            photoViewer.c6 = (-ul.M(56.0f)) + (!photoViewer.s ? ul.m / 2 : 0);
+            photoViewer.c6 = (-bm.M(56.0f)) + (!photoViewer.s ? bm.m / 2 : 0);
             photoViewer.m6 = System.currentTimeMillis();
             photoViewer.Q6 = true;
         }
         AnimatorSet animatorSet = new AnimatorSet();
         photoViewer.o6 = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.V0, (Property<jc2, Float>) View.TRANSLATION_Y, ul.M(48.0f), 0.0f), ObjectAnimator.ofFloat(photoViewer, lo.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.D1, (Property<ze8, Float>) View.ALPHA, 0.0f, 1.0f));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.V0, (Property<oc2, Float>) View.TRANSLATION_Y, bm.M(48.0f), 0.0f), ObjectAnimator.ofFloat(photoViewer, so.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.D1, (Property<eg8, Float>) View.ALPHA, 0.0f, 1.0f));
         photoViewer.o6.setDuration(200L);
-        photoViewer.o6.addListener(new m58(this, (byte) 10));
+        photoViewer.o6.addListener(new v48(this, (byte) 12));
         photoViewer.o6.start();
     }
 }

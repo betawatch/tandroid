@@ -1,64 +1,62 @@
 // default package
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ls extends BroadcastReceiver {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class ls extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public /* synthetic */ ls(byte b) {
-        this.a = b;
+    public ls(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = bm.M(5.0f);
+        this.d = bm.M(42.0f);
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
-                try {
-                    a.c = a.e.getActiveNetworkInfo();
-                } catch (Throwable unused) {
-                }
-                boolean p = a.p();
-                for (int i = 0; i < 4; i++) {
-                    ConnectionsManager.getInstance(i).checkConnection();
-                    df4.K.b(new tic((byte) 17, df4.H(i), p));
-                }
-                break;
-            case 1:
-                wc6.h(intent);
-                break;
-            case 2:
-                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().U(MediaController.z().v0, true);
-                    break;
-                }
-                break;
-            case 3:
-                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (j21.a) {
-                        if4.b("screen off");
-                    }
-                    ConnectionsManager.getInstance(uic.t0).setAppPaused(true, true);
-                    a.w = false;
-                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (j21.a) {
-                        if4.b("screen on");
-                    }
-                    ConnectionsManager.getInstance(uic.t0).setAppPaused(false, true);
-                    a.w = true;
-                }
-                yt7.e().k(yt7.P4, new Object[0]);
-                break;
-            default:
-                Utilities.d.b(new hl6((byte) 29));
-                break;
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
+    }
+
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
+    }
+
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
+    }
+
+    public void setOuterPadding(int i) {
+        this.c = i;
+    }
+
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

@@ -1,17 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class ak2 extends h18 {
-    public abstract int j();
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-    public final int k(int i) {
-        int size = ((f09) this).c.size();
-        int j = j();
-        if (i < j) {
-            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
-        }
-        int i2 = size - j;
-        return i >= i2 ? i - i2 : i - j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ak2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+
+    public ak2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = dv7.d4;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
+    }
+
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
     }
 }

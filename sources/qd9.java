@@ -1,9 +1,81 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface qd9 {
-    void d(int i, View view);
+public final /* synthetic */ class qd9 implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vd9 b;
+
+    public /* synthetic */ qd9(vd9 vd9Var, byte b) {
+        this.a = b;
+        this.b = vd9Var;
+    }
+
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        vd9 vd9Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.clear();
+                ArrayList arrayList2 = vd9Var.j;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj3 = arrayList2.get(i);
+                    i++;
+                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
+                    long n = gi3.n(messagePeerVote.peer);
+                    TLObject b2 = xi7.s1(vd9Var.a).b2(n);
+                    int i2 = messagePeerVote.date;
+                    wz wzVar = new wz(vd9Var, n, (byte) 5);
+                    int i3 = sd9.b;
+                    sgc L = sgc.L(sd9.class);
+                    L.H = b2;
+                    L.C = n;
+                    L.A = i2;
+                    L.E = wzVar;
+                    arrayList.add(L);
+                }
+                if (!vd9Var.h) {
+                    if (!arrayList2.isEmpty()) {
+                        int i4 = ud9.b;
+                        arrayList.add(sgc.L(ud9.class));
+                        break;
+                    } else {
+                        int i5 = td9.b;
+                        arrayList.add(sgc.L(td9.class));
+                        arrayList.add(sgc.L(td9.class));
+                        arrayList.add(sgc.L(td9.class));
+                        arrayList.add(sgc.L(td9.class));
+                        arrayList.add(sgc.L(td9.class));
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
+                int i6 = vd9Var.a;
+                vd9Var.i = false;
+                if (tL_messages_votesList == null) {
+                    vd9Var.g = null;
+                    vd9Var.h = true;
+                    break;
+                } else {
+                    xi7.s1(i6).k4(tL_messages_votesList.users, false);
+                    xi7.s1(i6).d4(tL_messages_votesList.chats, false);
+                    String str = tL_messages_votesList.next_offset;
+                    vd9Var.g = str;
+                    vd9Var.h = str == null;
+                    vd9Var.j.addAll(tL_messages_votesList.votes);
+                    vd9Var.e.run();
+                    break;
+                }
+        }
+    }
 }

@@ -1,35 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum h4c extends m4c {
+public enum h4c extends g5c {
     public h4c() {
-        super("CdataSection", 66);
+        super("CommentEnd", 48);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        String c;
-        StringBuilder sb = w1cVar.h;
-        String[] strArr = pl1Var.h;
-        char[] cArr = pl1Var.a;
-        int p = pl1Var.p("]]>");
-        if (p != -1) {
-            c = pl1.c(cArr, strArr, pl1Var.e, p);
-            pl1Var.e += p;
-        } else {
-            pl1Var.b();
-            int i = pl1Var.e;
-            c = pl1.c(cArr, strArr, i, pl1Var.c - i);
-            pl1Var.e = pl1Var.c;
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        g2c g2cVar = q2cVar.n;
+        char d = ul1Var.d();
+        f4c f4cVar = g5c.k0;
+        if (d == 0) {
+            q2cVar.m(this);
+            StringBuilder sb = g2cVar.e;
+            sb.append("--");
+            sb.append((char) 65533);
+            q2cVar.c = f4cVar;
+            return;
         }
-        sb.append(c);
-        if (pl1Var.k("]]>") || pl1Var.j()) {
-            String sb2 = sb.toString();
-            k1c k1cVar = new k1c(5, (byte) 2);
-            k1cVar.e = sb2;
-            w1cVar.g(k1cVar);
-            w1cVar.c = m4c.a;
+        if (d == '!') {
+            q2cVar.m(this);
+            q2cVar.c = g5c.n0;
+            return;
+        }
+        if (d == '-') {
+            q2cVar.m(this);
+            g2cVar.e.append('-');
+            return;
+        }
+        b3c b3cVar = g5c.a;
+        if (d == '>') {
+            q2cVar.i();
+            q2cVar.c = b3cVar;
+        } else if (d == 65535) {
+            q2cVar.l(this);
+            q2cVar.i();
+            q2cVar.c = b3cVar;
+        } else {
+            q2cVar.m(this);
+            StringBuilder sb2 = g2cVar.e;
+            sb2.append("--");
+            sb2.append(d);
+            q2cVar.c = f4cVar;
         }
     }
 }

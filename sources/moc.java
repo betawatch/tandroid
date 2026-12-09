@@ -1,71 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class moc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ vec b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class moc extends AsyncTask {
-    public int a = 0;
-    public final /* synthetic */ poc b;
-
-    public moc(poc pocVar) {
-        this.b = pocVar;
+    public /* synthetic */ moc(vec vecVar, int i, long j) {
+        this.b = vecVar;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        poc pocVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = pocVar.r.getFrameAtTime(pocVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(pocVar.E, pocVar.F, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(pocVar.E / frameAtTime.getWidth(), pocVar.F / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((pocVar.E - width) / 2, (pocVar.F - height) / 2, width, height), (Paint) null);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                if4.g(e, true);
-                return bitmap;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        vec vecVar = this.b;
+        switch (b) {
+            case 0:
+                ooc oocVar = (ooc) vecVar.c;
+                String str = wkc.a;
+                nc3 nc3Var = ((w84) oocVar).a.s;
+                ok R = nc3Var.R((n57) nc3Var.d.e);
+                nc3Var.V(R, 1018, new jc3(R, i, j));
+                break;
+            default:
+                ooc oocVar2 = (ooc) vecVar.c;
+                String str2 = wkc.a;
+                nc3 nc3Var2 = ((w84) oocVar2).a.s;
+                ok R2 = nc3Var2.R((n57) nc3Var2.d.e);
+                nc3Var2.V(R2, 1021, new jc3(R2, j, i));
+                break;
         }
-        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        poc pocVar = this.b;
-        pocVar.w.add(bitmap);
-        pocVar.invalidate();
-        int i = this.a;
-        if (i < pocVar.G) {
-            pocVar.b(i + 1);
-        } else {
-            pocVar.P = true;
-        }
+    public /* synthetic */ moc(vec vecVar, long j, int i) {
+        this.b = vecVar;
+        this.c = j;
+        this.d = i;
     }
 }

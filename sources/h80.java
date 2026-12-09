@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class h80 implements nx7 {
-    public static final h80 a = new h80();
-    public static final yd4 b = new yd4("storageMetrics", f10.n(f10.m(n39.class, new oy(1))));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface h80 {
+    void B();
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        ((ox7) obj2).a(b, ((a45) obj).a);
-    }
+    void dismiss();
+
+    void l(int i, int i2);
 }

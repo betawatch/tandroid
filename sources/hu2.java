@@ -1,27 +1,92 @@
 // default package
 
-import java.util.Set;
+import android.content.SharedPreferences;
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class hu2 extends vt2 {
-    public Object d;
+public final class hu2 extends du2 {
+    public final IntSupplier d;
+    public final int e;
+    public final int f;
+    public final Integer g;
+    public final int h;
+    public volatile boolean i;
+    public volatile int j;
 
-    public final iu2 u(ju2 ju2Var) {
-        iu2 iu2Var = new iu2(s(), (Set) this.d, this.a);
-        q(ju2Var, iu2Var);
-        return iu2Var;
+    public hu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
+        super(str);
+        this.d = intSupplier;
+        this.e = i;
+        this.f = i2;
+        this.g = num;
+        this.h = i3;
     }
 
-    public final ku2 v(ju2 ju2Var) {
-        ku2 ku2Var = new ku2(this.a, s(), (String) this.d);
-        q(ju2Var, ku2Var);
-        return ku2Var;
+    @Override // du2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        double d;
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        } else {
+            if (this.g == null) {
+                return false;
+            }
+            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
+                return c(editor);
+            }
+            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
+        }
+        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
+            return false;
+        }
+        int max = Math.max(this.e, Math.min(this.f, (int) d));
+        if (max == f()) {
+            return false;
+        }
+        this.j = max;
+        this.i = true;
+        editor.putInt(e(), max);
+        return true;
     }
 
-    public final lu2 w(ju2 ju2Var) {
-        lu2 lu2Var = new lu2(s(), (Set) this.d, this.a);
-        q(ju2Var, lu2Var);
-        return lu2Var;
+    @Override // du2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2 && this.i) {
+            int i = this.j;
+            this.i = false;
+            editor.remove(e());
+            if (i != f()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // du2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.i = false;
+                return;
+            }
+            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
+            this.i = true;
+        } catch (ClassCastException e) {
+            mf4.g(e, true);
+            this.i = false;
+        }
+    }
+
+    public final int f() {
+        if (this.i) {
+            return this.j;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
+    }
+
+    public final String toString() {
+        return this.a + "=" + f();
     }
 }

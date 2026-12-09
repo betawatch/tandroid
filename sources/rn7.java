@@ -1,27 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rn7 extends cz2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ tn7 e;
-    public int f;
+public final class rn7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rn7(tn7 tn7Var, bz2 bz2Var) {
-        super(bz2Var);
-        this.e = tn7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rn7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override // tg0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    public static rn7 a(int i) {
+        int i2 = (i >> 13) & 7;
+        if (i2 == 0) {
+            return null;
+        }
+        return new rn7(((i & 511) * ((i & 512) != 0 ? -1 : 1)) / 10.0f, i2, (i >> 10) & 7);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rn7)) {
+            return false;
+        }
+        rn7 rn7Var = (rn7) obj;
+        return this.a == rn7Var.a && this.b == rn7Var.b && Float.compare(this.c, rn7Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

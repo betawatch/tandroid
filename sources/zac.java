@@ -1,22 +1,36 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zac extends jbc {
-    public final /* synthetic */ Runnable P1;
+public final /* synthetic */ class zac implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pa7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zac(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+    public /* synthetic */ zac(pa7 pa7Var, long j, String str, byte b) {
+        this.a = b;
+        this.b = pa7Var;
+        this.c = j;
+        this.d = str;
     }
 
-    @Override // jbc, qy0, android.app.Dialog, android.content.DialogInterface, dh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        pa7 pa7Var = this.b;
+        switch (b) {
+            case 0:
+                dv7 f = dv7.f(pa7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(dv7.C1, pa7Var, valueOf, str, bool, bool);
+                break;
+            default:
+                gbc.h(pa7Var, j, str);
+                break;
+        }
     }
 }

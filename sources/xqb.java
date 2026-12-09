@@ -1,88 +1,56 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class xqb extends FrameLayout {
-    public final zqb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+public final class xqb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    public xqb(zqb zqbVar, View view, boolean z) {
-        super(zqbVar.getContext());
-        this.a = zqbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(ul.M(12.66f), ul.M(9.33f), ul.M(12.66f), ul.M(9.33f));
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        addView(view, n0f.c(-1.0f, -1));
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
+        }
+        return Math.max(1, i2);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        zqb zqbVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = ul.M(10.0f);
-            float[] fArr = zqbVar.c;
-            float f = zqbVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
             }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = zqbVar.b;
-            path.rewind();
-            RectF rectF = ul.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = zqbVar.b;
-            path2.addRoundRect(rectF, zqbVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = zqbVar.b;
-                canvas2.drawPath(path4, zqbVar.d);
-            }
-            path3 = zqbVar.b;
-            canvas2.drawPath(path3, zqbVar.e);
-        } else {
-            if (this.b) {
-                float f5 = zqbVar.h;
-                float f6 = zqbVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, zqbVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = zqbVar.h;
-            float f8 = zqbVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, zqbVar.e);
         }
-        super.onDraw(canvas2);
-    }
-
-    public void setFilled(boolean z) {
-        this.b = z;
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

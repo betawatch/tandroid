@@ -1,13 +1,33 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+import java.util.Locale;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class zha {
-    public final /* synthetic */ SessionsActivity a;
+    public final g0c a;
+    public final mlc b;
 
-    public zha(SessionsActivity sessionsActivity) {
-        this.a = sessionsActivity;
+    public zha(g0c g0cVar, mlc mlcVar) {
+        g0cVar.getClass();
+        mlcVar.getClass();
+        this.a = g0cVar;
+        this.b = mlcVar;
+    }
+
+    public final sha a(sha shaVar) {
+        String str;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = zlb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        String str2 = (shaVar == null || (str = shaVar.b) == null) ? lowerCase : str;
+        int i = shaVar != null ? shaVar.c + 1 : 0;
+        this.a.getClass();
+        return new sha(lowerCase, str2, i, g0c.a().b);
     }
 }

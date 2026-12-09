@@ -1,25 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class lt5 extends c4 {
-    public static final Parcelable.Creator<lt5> CREATOR = new k41((byte) 22);
-    public final Bundle a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface lt5 {
+    void J(float f);
 
-    public lt5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void P(boolean z, boolean z2);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.b(parcel, 1, this.a);
-        u6f.s(parcel, r);
-    }
+    void U();
+
+    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean e();
+
+    el8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean y();
 }

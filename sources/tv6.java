@@ -1,33 +1,111 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tv6 implements Runnable {
-    public final /* synthetic */ yw6 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dy6 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ tv6(yw6 yw6Var, long j, int i) {
-        this.a = yw6Var;
-        this.b = j;
-        this.c = i;
+    public /* synthetic */ tv6(dy6 dy6Var, String str, byte b) {
+        this.a = b;
+        this.b = dy6Var;
+        this.c = str;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        yw6 yw6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = yw6Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            if4.g(e, true);
+        int i;
+        int i2;
+        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
+        byte b = this.a;
+        String str = this.c;
+        dy6 dy6Var = this.b;
+        switch (b) {
+            case 0:
+                dy6 dy6Var2 = this.b;
+                String str2 = this.c;
+                String str3 = null;
+                try {
+                    SQLiteCursor queryFinalized = dy6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
+                    if (queryFinalized.next()) {
+                        str3 = queryFinalized.stringValue(0);
+                        i = queryFinalized.intValue(1);
+                        try {
+                            queryFinalized.longValue(2);
+                        } catch (Exception e) {
+                            e = e;
+                            mf4.g(e, true);
+                            String str4 = str3;
+                            i2 = i;
+                            boolean z = o21.a;
+                            if (i2 != -1) {
+                            }
+                            dy6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new fi((Object) dy6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
+                            return;
+                        }
+                    } else {
+                        i = -1;
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    i = -1;
+                }
+                String str42 = str3;
+                i2 = i;
+                boolean z2 = o21.a;
+                if (i2 != -1) {
+                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
+                    tL_messages_getEmojiKeywords.lang_code = str2;
+                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
+                } else {
+                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
+                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
+                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
+                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
+                }
+                dy6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new fi((Object) dy6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
+            case 1:
+                try {
+                    SQLitePreparedStatement executeFast = dy6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                    bm.f3(new tv6(dy6Var, str, (byte) 3));
+                    break;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                    return;
+                }
+            case 2:
+                dy6Var.C1.remove(str);
+                dy6Var.D1.add(str);
+                dy6Var.getNotificationCenter().k(dv7.o3, new Object[0]);
+                break;
+            case 3:
+                dy6Var.C1.remove(str);
+                dy6Var.D1.add(str);
+                dy6Var.O(new String[]{str}, false);
+                dy6Var.getNotificationCenter().k(dv7.o3, new Object[0]);
+                break;
+            case 4:
+                dy6Var.C1.remove(str);
+                dy6Var.getNotificationCenter().k(dv7.M2, str);
+                break;
+            default:
+                dy6Var.T.remove(str);
+                break;
         }
     }
 }

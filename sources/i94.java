@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class i94 {
-    public final l9c a;
-    public final int[] b;
+    public boolean a;
+    public on8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public i94(l9c l9cVar, int... iArr) {
-        if (iArr.length == 0) {
-            vnd.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
-        }
-        this.a = l9cVar;
-        this.b = iArr;
+    public i94(on8 on8Var) {
+        this.b = on8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

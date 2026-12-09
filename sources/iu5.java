@@ -1,30 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iu5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ku5 b;
-    public final /* synthetic */ z78 c;
+import java.util.Collection;
+import java.util.Map;
 
-    public /* synthetic */ iu5(ku5 ku5Var, z78 z78Var, byte b) {
-        this.a = b;
-        this.b = ku5Var;
-        this.c = z78Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class iu5 extends wt5 {
+    public final du5 b;
+
+    public iu5(du5 du5Var) {
+        this.b = du5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z78 z78Var = this.c;
-        ku5 ku5Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new iu5(ku5Var, z78Var, (byte) 1));
-                break;
-            default:
-                ku5Var.i = z78Var.a;
-                break;
+    @Override // wt5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final lic iterator() {
+        du5 du5Var = this.b;
+        du5Var.getClass();
+        return new hu5(du5Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

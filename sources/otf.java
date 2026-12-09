@@ -1,72 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class otf implements vtf {
-    public final lqf a;
-    public final fuf b;
+public final class otf extends c4 {
+    public static final Parcelable.Creator<otf> CREATOR = new ydf(29);
+    public final ArrayList a;
+    public final float[] b;
+    public final Bitmap c;
+    public final ArrayList d;
 
-    public otf(fuf fufVar, qrf qrfVar, lqf lqfVar) {
-        this.b = fufVar;
-        this.a = lqfVar;
+    public otf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = fArr;
+        this.c = bitmap;
+        this.d = arrayList2;
     }
 
-    @Override // vtf
-    public final void a(Object obj) {
-        this.b.getClass();
-        euf eufVar = ((xrf) obj).zzc;
-        if (eufVar.d) {
-            eufVar.d = false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.p(parcel, 1, this.a);
+        float[] fArr = this.b;
+        if (fArr != null) {
+            int r2 = r7f.r(parcel, 2);
+            parcel.writeFloatArray(fArr);
+            r7f.s(parcel, r2);
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // vtf
-    public final boolean b(xrf xrfVar, xrf xrfVar2) {
-        this.b.getClass();
-        return xrfVar.zzc.equals(xrfVar2.zzc);
-    }
-
-    @Override // vtf
-    public final void c(Object obj, crd crdVar) {
-        gu2.t(obj);
-        throw null;
-    }
-
-    @Override // vtf
-    public final void d(Object obj, Object obj2) {
-        wtf.o(this.b, obj, obj2);
-    }
-
-    @Override // vtf
-    public final int e(xrf xrfVar) {
-        this.b.getClass();
-        euf eufVar = xrfVar.zzc;
-        int i = eufVar.c;
-        if (i != -1) {
-            return i;
+        r7f.k(parcel, 3, this.c, i);
+        ArrayList arrayList = this.d;
+        if (arrayList != null) {
+            int r3 = r7f.r(parcel, 4);
+            int size = arrayList.size();
+            parcel.writeInt(size);
+            for (int i2 = 0; i2 < size; i2++) {
+                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
+            }
+            r7f.s(parcel, r3);
         }
-        eufVar.c = 0;
-        return 0;
-    }
-
-    @Override // vtf
-    public final int f(xrf xrfVar) {
-        this.b.getClass();
-        xrfVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // vtf
-    public final boolean g(Object obj) {
-        gu2.t(obj);
-        throw null;
-    }
-
-    @Override // vtf
-    public final xrf zzc() {
-        lqf lqfVar = this.a;
-        return lqfVar instanceof xrf ? (xrf) ((xrf) lqfVar).h(4, null) : ((wrf) ((xrf) lqfVar).h(5, null)).b();
+        r7f.s(parcel, r);
     }
 }

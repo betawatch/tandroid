@@ -1,55 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.os.Looper;
+import com.google.android.gms.common.api.Scope;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class h55 extends g61 {
-    public final RectF m0;
-    public boolean n0;
-    public float o0;
-    public final mf1 p0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class h55 extends qh0 {
+    public final Set E;
 
-    public h55(Context context, nvb nvbVar) {
-        super(nvbVar, context, true);
-        this.m0 = new RectF();
-        mf1 mf1Var = new mf1();
-        this.p0 = mf1Var;
-        mf1Var.n = 1.2f;
-        mf1Var.k = false;
-        mf1Var.m = 4.0f;
-    }
-
-    @Override // g61, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.n0;
-        float f = this.o0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.o0 = f2;
-            if (f2 > 3.0f) {
-                this.n0 = false;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public h55(int i, rg4 rg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
+        super(context, looper, r5, i, new wl8((Object) n55Var, (byte) 29), new n19(o55Var, (byte) 25), (String) rg4Var.e);
+        fnf fnfVar;
+        synchronized (fnf.g) {
+            fnf fnfVar2 = fnf.h;
+            if (fnfVar2 == null) {
+                fnfVar2 = new fnf(context.getApplicationContext(), context.getMainLooper());
+                fnf.h = fnfVar2;
             }
-        } else {
-            float f3 = f - 0.016f;
-            this.o0 = f3;
-            if (f3 < 1.0f) {
-                this.n0 = true;
+            fnfVar = fnfVar2;
+        }
+        Object obj = l55.d;
+        o5f.h(n55Var);
+        o5f.h(o55Var);
+        Set set = (Set) rg4Var.c;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            if (!set.contains((Scope) it.next())) {
+                bqb.d("Expanding scopes is not permitted, use implied scopes instead");
+                throw null;
             }
         }
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.m0;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        xr8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), xr8.d().e());
-        int measuredWidth2 = getMeasuredWidth();
-        mf1 mf1Var = this.p0;
-        mf1Var.f = measuredWidth2;
-        mf1Var.a(ul.M(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        this.E = set;
     }
 }

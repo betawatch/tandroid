@@ -1,7 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.text.TextUtils;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class rmd extends gcd implements fnd {
-    public static final /* synthetic */ int b = 0;
+public abstract class rmd {
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
+                        }
+                    }
+                }
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                mf4.g(e, true);
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
 }

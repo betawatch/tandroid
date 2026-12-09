@@ -1,115 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ef8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public df8 r;
+public final class ef8 extends NestedScrollView {
+    public View W;
+    public final /* synthetic */ lf8 a0;
 
-    public final void a(int i, boolean z) {
-        df8 df8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ef8(lf8 lf8Var, Activity activity) {
+        super(activity);
+        this.a0 = lf8Var;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final int c(Rect rect) {
+        if (this.W == null || this.a0.j1.getTop() != getPaddingTop()) {
+            return 0;
         }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (!z || (df8Var = this.r) == null) {
-            return;
-        }
-        df8Var.i(((Integer) getTag()).intValue(), getProgress());
+        int c = super.c(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+        return currentActionBarHeight > 0 ? js8.D(10.0f, currentActionBarHeight, c) : c;
     }
 
-    public int getProgress() {
-        return (int) ((this.e * (this.n - r0)) + this.h);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i = this.c;
-        int i2 = (measuredHeight - i) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-        float f2 = i / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - ul.M(1.0f), getMeasuredWidth() - r9, ul.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - ul.M(1.0f), measuredWidth, ul.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - ul.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - ul.M(1.0f), measuredWidth, ul.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, ul.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - ul.M(1.0f), getMeasuredWidth() / 2, ul.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            }
-        }
-        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (this.f) {
-                    this.f = false;
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 2 && this.f) {
-                float f = (int) (x - this.d);
-                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
-                df8 df8Var = this.r;
-                if (df8Var != null) {
-                    df8Var.i(((Integer) getTag()).intValue(), getProgress());
-                }
-                invalidate();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void setDelegate(df8 df8Var) {
-        this.r = df8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

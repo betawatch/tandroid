@@ -1,41 +1,126 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class oqb {
-    public static final oqb e = new oqb(false, new lqb(TLObject.FLAG_31, -2147483647), rqb.U, 0.0f);
-    public final boolean a;
-    public final lqb b;
-    public final dqb c;
-    public final float d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class oqb extends y1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final nqb a = new nqb();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
 
-    public oqb(boolean z, lqb lqbVar, dqb dqbVar, float f) {
-        this.a = z;
-        this.b = lqbVar;
-        this.c = dqbVar;
-        this.d = f;
+    public oqb(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    public final dqb a(boolean z) {
-        dqb dqbVar = rqb.U;
-        dqb dqbVar2 = this.c;
-        return dqbVar2 != dqbVar ? dqbVar2 : this.d == 0.0f ? z ? rqb.V : rqb.W : rqb.a0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
         }
-        if (obj == null || oqb.class != obj.getClass()) {
-            return false;
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
+                    sb.append('\\');
+                } else {
+                    sb.append('|');
+                    i = i2;
+                }
+            } else if (charAt != '|') {
+                sb.append(charAt);
+            } else {
+                arrayList.add(sb.toString());
+                sb.setLength(0);
+            }
+            i++;
         }
-        oqb oqbVar = (oqb) obj;
-        return this.c.equals(oqbVar.c) && this.b.equals(oqbVar.b);
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        if (this.e) {
+            this.e = false;
+        } else {
+            this.b.add(charSequence);
+        }
+    }
+
+    @Override // y1
+    public final ql0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final void g(gv5 gv5Var) {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        yqb yqbVar = new yqb();
+        nqb nqbVar = this.a;
+        nqbVar.b(yqbVar);
+        vo6 prbVar = new prb();
+        yqbVar.b(prbVar);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str = (String) arrayList2.get(i);
+            wqb wqbVar = new wqb();
+            if (i < arrayList.size()) {
+                wqbVar.h = (uqb) arrayList.get(i);
+            }
+            gv5Var.a(str.trim(), wqbVar);
+            wqbVar.g = true;
+            prbVar.b(wqbVar);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        vo6 vo6Var = null;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            vo6 prbVar2 = new prb();
+            int i4 = 0;
+            while (i4 < size) {
+                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
+                wqb wqbVar2 = new wqb();
+                if (i4 < arrayList.size()) {
+                    wqbVar2.h = (uqb) arrayList.get(i4);
+                }
+                gv5Var.a(str2.trim(), wqbVar2);
+                prbVar2.b(wqbVar2);
+                i4++;
+            }
+            if (vo6Var == null) {
+                vo6Var = new pqb();
+                nqbVar.b(vo6Var);
+            }
+            vo6Var.b(prbVar2);
+        }
+    }
+
+    @Override // y1
+    public final qm2 h(xr3 xr3Var) {
+        if (xr3Var.a.toString().contains("|")) {
+            return qm2.a(xr3Var.b);
+        }
+        return null;
     }
 }

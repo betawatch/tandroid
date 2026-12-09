@@ -1,49 +1,38 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class h08 {
-    public int a;
-    public int b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h08 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
 
-    public h08(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ h08(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
-    public static String a(int i) {
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        fg6 D0 = fg6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = fg6.c0;
-                    D0.c = fg6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                e41 t = o08.h().t(kh6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
+                break;
+            default:
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                break;
         }
-        String format = D0.c.format(calendar.getTime());
-        return i > 1440 ? fg6.a0(null, null, 2131752722, format) : format;
     }
 
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+    public /* synthetic */ h08(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

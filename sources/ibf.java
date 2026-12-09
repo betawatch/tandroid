@@ -1,41 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ibf implements nx7 {
-    public static final ibf a = new ibf();
-    public static final yd4 b = new yd4("appId", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("appVersion", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("firebaseProjectId", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("mlSdkVersion", f10.n(pvb.p(kvd.class, new ftd(4))));
-    public static final yd4 f = new yd4("tfliteSchemaVersion", f10.n(pvb.p(kvd.class, new ftd(5))));
-    public static final yd4 g = new yd4("gcmSenderId", f10.n(pvb.p(kvd.class, new ftd(6))));
-    public static final yd4 h = new yd4("apiKey", f10.n(pvb.p(kvd.class, new ftd(7))));
-    public static final yd4 i = new yd4("languages", f10.n(pvb.p(kvd.class, new ftd(8))));
-    public static final yd4 j = new yd4("mlSdkInstanceId", f10.n(pvb.p(kvd.class, new ftd(9))));
-    public static final yd4 k = new yd4("isClearcutClient", f10.n(pvb.p(kvd.class, new ftd(10))));
-    public static final yd4 l = new yd4("isStandaloneMlkit", f10.n(pvb.p(kvd.class, new ftd(11))));
-    public static final yd4 m = new yd4("isJsonLogging", f10.n(pvb.p(kvd.class, new ftd(12))));
-    public static final yd4 n = new yd4("buildLevel", f10.n(pvb.p(kvd.class, new ftd(13))));
-    public static final yd4 o = new yd4("optionalModuleVersion", f10.n(pvb.p(kvd.class, new ftd(14))));
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        dqf dqfVar = (dqf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, dqfVar.a);
-        ox7Var.a(c, dqfVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, dqfVar.c);
-        ox7Var.a(f, dqfVar.d);
-        ox7Var.a(g, null);
-        ox7Var.a(h, null);
-        ox7Var.a(i, dqfVar.e);
-        ox7Var.a(j, dqfVar.f);
-        ox7Var.a(k, dqfVar.g);
-        ox7Var.a(l, dqfVar.h);
-        ox7Var.a(m, dqfVar.i);
-        ox7Var.a(n, dqfVar.j);
-        ox7Var.a(o, dqfVar.k);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class ibf {
+    public static jq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        jq jqVar;
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        byte b = 3;
+        Object obj = null;
+        int i2 = 0;
+        if (attributeValue != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i3 = typedValue.type;
+            if (i3 >= 28 && i3 <= 31) {
+                return new jq(obj, obj, typedValue.data, b);
+            }
+            try {
+                jqVar = jq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                jqVar = null;
+            }
+            if (jqVar != null) {
+                return jqVar;
+            }
+        }
+        return new jq(obj, obj, i2, b);
+    }
+
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

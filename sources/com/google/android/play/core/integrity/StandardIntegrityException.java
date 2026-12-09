@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import com.google.android.gms.common.api.Status;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class StandardIntegrityException extends to {
+public class StandardIntegrityException extends ap {
     private final Throwable a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public class StandardIntegrityException extends to {
         if (i != 0) {
             this.a = th;
         } else {
-            eg6.i("ErrorCode should not be 0.");
+            jh6.j("ErrorCode should not be 0.");
             throw null;
         }
     }

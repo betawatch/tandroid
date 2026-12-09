@@ -1,121 +1,102 @@
 // default package
 
-import android.os.Vibrator;
-import android.text.TextUtils;
+import java.io.Serializable;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_forum;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class n5c extends d6 {
-    public final /* synthetic */ r5c a;
+public final /* synthetic */ class n5c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o5c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public n5c(r5c r5cVar) {
-        this.a = r5cVar;
+    public /* synthetic */ n5c(o5c o5cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = o5cVar;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        r5c r5cVar = this.a;
-        if (i == -1) {
-            r5cVar.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            String obj = r5cVar.e.getText() == null ? null : r5cVar.e.getText().toString();
-            if (TextUtils.isEmpty(obj)) {
-                Vibrator vibrator = (Vibrator) r5cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator != null) {
-                    vibrator.vibrate(200L);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                o5c o5cVar = this.b;
+                String str = this.c;
+                int i = this.d;
+                o5cVar.getClass();
+                Utilities.g.b(new n5c(o5cVar, str, i, (byte) 1));
+                break;
+            default:
+                o5c o5cVar2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                p5c p5cVar = o5cVar2.h;
+                ArrayList arrayList = p5cVar.f;
+                String lowerCase = str2.trim().toLowerCase();
+                ArrayList arrayList2 = null;
+                if (lowerCase.length() == 0) {
+                    bm.f3(new wka((gf9) o5cVar2, i2, arrayList2, (Serializable) arrayList2, (byte) 15));
+                    break;
+                } else {
+                    boolean z = false;
+                    String S0 = kh6.D0().S0(lowerCase, true, false);
+                    if (!lowerCase.equals(S0) && S0.length() != 0) {
+                        arrayList2 = S0;
+                    }
+                    int i3 = (arrayList2 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i3];
+                    strArr[0] = lowerCase;
+                    if (arrayList2 != null) {
+                        strArr[1] = arrayList2;
+                    }
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    int i4 = 0;
+                    while (i4 < arrayList.size()) {
+                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
+                        int i5 = z ? 1 : 0;
+                        int i6 = i5;
+                        boolean z2 = z;
+                        while (true) {
+                            if (i5 >= 2) {
+                                break;
+                            }
+                            String K = i5 == 0 ? chat.title : we2.K(chat, z2);
+                            if (K != null) {
+                                String lowerCase2 = K.toLowerCase();
+                                for (int i7 = z2; i7 < i3; i7++) {
+                                    String str3 = strArr[i7];
+                                    if (lowerCase2.startsWith(str3) || op9.t(" ", str3, lowerCase2)) {
+                                        i6 = 1;
+                                        if (i6 == 0) {
+                                            arrayList3.add(chat);
+                                            arrayList4.add((String) p5cVar.h.get(i4));
+                                        }
+                                    }
+                                }
+                                if (i6 == 0) {
+                                }
+                            }
+                            i5++;
+                            z2 = 0;
+                        }
+                        i4++;
+                        z = false;
+                    }
+                    bm.f3(new wka((gf9) o5cVar2, i2, arrayList3, (Serializable) arrayList4, (byte) 15));
+                    break;
                 }
-                ul.B3(r5cVar.e);
-                return;
-            }
-            if (r5cVar.r) {
-                return;
-            }
-            wd wdVar = new wd(3, null, r5cVar.getParentActivity());
-            wdVar.t(500L);
-            r5cVar.r = true;
-            TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
-            tL_messages_createForumTopic.peer = r5cVar.getMessagesController().j1(r5cVar.a);
-            tL_messages_createForumTopic.title = obj;
-            long j = r5cVar.b;
-            if (j != 0) {
-                tL_messages_createForumTopic.icon_emoji_id = j;
-                tL_messages_createForumTopic.flags |= 8;
-            }
-            tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
-            tL_messages_createForumTopic.icon_color = r5cVar.F;
-            tL_messages_createForumTopic.flags |= 1;
-            i4 = ((e) r5cVar).currentAccount;
-            ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new ju8(this, obj, wdVar, (byte) 27));
-            return;
-        }
-        if (i == 2) {
-            String obj2 = r5cVar.e.getText() != null ? r5cVar.e.getText().toString() : null;
-            if (TextUtils.isEmpty(obj2)) {
-                Vibrator vibrator2 = (Vibrator) r5cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator2 != null) {
-                    vibrator2.vibrate(200L);
-                }
-                ul.B3(r5cVar.e);
-                return;
-            }
-            if (!r5cVar.x.title.equals(obj2) || r5cVar.x.icon_emoji_id != r5cVar.b) {
-                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
-                tL_messages_editForumTopic.peer = r5cVar.getMessagesController().j1(r5cVar.a);
-                TLRPC.TL_forumTopic tL_forumTopic = r5cVar.x;
-                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
-                if (!tL_forumTopic.title.equals(obj2)) {
-                    tL_messages_editForumTopic.title = obj2;
-                    tL_messages_editForumTopic.flags |= 1;
-                }
-                long j2 = r5cVar.x.icon_emoji_id;
-                long j3 = r5cVar.b;
-                if (j2 != j3) {
-                    tL_messages_editForumTopic.icon_emoji_id = j3;
-                    tL_messages_editForumTopic.flags |= 2;
-                }
-                i2 = ((e) r5cVar).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new sg2((byte) 0));
-            }
-            if (r5cVar.d != null) {
-                TLRPC.TL_forumTopic tL_forumTopic2 = r5cVar.x;
-                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
-                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
-                    tL_messages_editForumTopic2.peer = r5cVar.getMessagesController().j1(r5cVar.a);
-                    tL_messages_editForumTopic2.topic_id = r5cVar.x.id;
-                    tL_messages_editForumTopic2.hidden = !r5cVar.d.d.h;
-                    tL_messages_editForumTopic2.flags |= 8;
-                    i3 = ((e) r5cVar).currentAccount;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new sg2((byte) 0));
-                }
-            }
-            TLRPC.TL_forumTopic tL_forumTopic3 = r5cVar.x;
-            long j4 = r5cVar.b;
-            tL_forumTopic3.icon_emoji_id = j4;
-            int i5 = tL_forumTopic3.flags;
-            if (j4 != 0) {
-                tL_forumTopic3.flags = i5 | 1;
-            } else {
-                tL_forumTopic3.flags = i5 & (-2);
-            }
-            tL_forumTopic3.title = obj2;
-            if (r5cVar.d != null) {
-                tL_forumTopic3.hidden = !r11.d.h;
-            }
-            l6c l6cVar = r5cVar.getMessagesController().j4;
-            long j5 = r5cVar.a;
-            l6cVar.getMessagesStorage().i2(j5, r5cVar.x, 35);
-            l6cVar.y(-j5, true);
-            r5cVar.finishFragment();
+                break;
         }
     }
 }

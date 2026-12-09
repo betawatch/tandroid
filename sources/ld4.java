@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ld4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+import java.util.ArrayList;
 
-    public ld4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ld4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf b;
+
+    public /* synthetic */ ld4(wf wfVar, byte b) {
+        this.a = b;
+        this.b = wfVar;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ld4) && obj.toString().equals(toString());
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        Long l = this.a;
-        sb.append(l == null ? "-" : l.toString());
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str = this.c;
-        sb.append(str != null ? str : "-");
-        return sb.toString();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wf wfVar = this.b;
+        switch (b) {
+            case 0:
+                ((td4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+            case 1:
+                ((td4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
+                break;
+            default:
+                ((td4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+        }
     }
 }

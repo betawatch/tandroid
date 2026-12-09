@@ -1,47 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class fha {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final x83 e;
-    public final String f;
-    public final String g;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-    public fha(String str, String str2, int i, long j, x83 x83Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = x83Var;
-        this.f = str3;
-        this.g = str4;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class fha extends vy0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public la9 j1;
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fha)) {
-            return false;
-        }
-        fha fhaVar = (fha) obj;
-        return dw5.a(this.a, fhaVar.a) && dw5.a(this.b, fhaVar.b) && this.c == fhaVar.c && this.d == fhaVar.d && this.e.equals(fhaVar.e) && this.f.equals(fhaVar.f) && dw5.a(this.g, fhaVar.g);
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{kh6.M0(2131751725, null)}, new ii((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final int hashCode() {
-        int i = (gu2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return this.g.hashCode() + gu2.i((this.e.hashCode() + ((i + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new wg2((byte) 0));
     }
 }

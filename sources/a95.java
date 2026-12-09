@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class a95 extends g2e {
-    public final /* synthetic */ g61 a;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-    public a95(g61 g61Var) {
-        this.a = g61Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class a95 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ c95 a;
+
+    public a95(c95 c95Var) {
+        this.a = c95Var;
     }
 
-    @Override // g2e, ly0
-    public final boolean b() {
-        return !this.a.R;
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        c95 c95Var = this.a;
+        if (!c95Var.f() || c95Var.f) {
+            return;
+        }
+        if (i == 10 || i == 5) {
+            c95Var.c("AUTH_CANCELED");
+        } else {
+            c95Var.a();
+        }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
     }
 }

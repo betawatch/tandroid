@@ -1,33 +1,61 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class dh2 implements if2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ wh2 b;
+public final /* synthetic */ class dh2 implements gl7, vd, we9, xe9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ai2 b;
 
-    public dh2(wh2 wh2Var, TLObject tLObject) {
-        this.b = wh2Var;
-        this.a = tLObject;
+    public /* synthetic */ dh2(ai2 ai2Var, byte b) {
+        this.a = b;
+        this.b = ai2Var;
     }
 
-    @Override // if2
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
+    @Override // we9
+    public final void c(float f, float f2, int i, View view) {
+        this.b.s0(i, view);
     }
 
-    @Override // if2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // xe9
+    public final boolean d(int i, View view) {
+        ai2 ai2Var = this.b;
+        if (ai2Var.getParentActivity() != null) {
+            mf9 adapter = ai2Var.c.getAdapter();
+            wh2 wh2Var = ai2Var.a;
+            if (adapter == wh2Var) {
+                return ai2Var.i0(wh2Var.E(i), false, view);
+            }
         }
+        return false;
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        ai2 ai2Var = this.b;
+        switch (b) {
+            case 1:
+                ai2Var.y0();
+                break;
+            default:
+                ai2Var.finishFragment();
+                break;
+        }
+    }
+
+    @Override // we9
+    public final boolean p0(View view) {
+        return false;
+    }
+
+    @Override // gl7
+    public final void run(long j) {
+        this.b.t0(j);
+    }
+
+    @Override // we9
+    public final void Q(View view, float f, float f2) {
     }
 }

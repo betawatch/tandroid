@@ -1,44 +1,37 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ gw1 b;
+public final /* synthetic */ class zp1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kw1 b;
     public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+    public final /* synthetic */ TLRPC.User d;
 
-    public /* synthetic */ zp1(gw1 gw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = gw1Var;
+    public /* synthetic */ zp1(kw1 kw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = kw1Var;
         this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+        this.d = user;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
+        TLRPC.User user = this.d;
         TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        gw1 gw1Var = this.b;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                gw1Var.k9(tL_attachMenuBot, tL_error, user);
+                bm.f3(new dq1(kw1Var, tL_error, tL_attachMenuBot, user));
                 break;
             default:
-                gw1Var.i9(tL_attachMenuBot, tL_error, user);
+                bm.f3(new dq1(kw1Var, tL_attachMenuBot, tL_error, user));
                 break;
         }
-    }
-
-    public /* synthetic */ zp1(gw1 gw1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = gw1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
     }
 }

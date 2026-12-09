@@ -1,42 +1,26 @@
 // default package
 
-import java.io.Serializable;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.util.SparseArray;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ul9 extends r08 implements Serializable {
-    public final r08 a;
+public abstract class ul9 {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final WeakHashMap b = new WeakHashMap(0);
+    public static final Object c = new Object();
 
-    public ul9(r08 r08Var) {
-        this.a = r08Var;
-    }
-
-    @Override // r08
-    public final r08 a() {
-        return this.a;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void a(tl9 tl9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
+        synchronized (c) {
+            WeakHashMap weakHashMap = b;
+            SparseArray sparseArray = (SparseArray) weakHashMap.get(tl9Var);
+            if (sparseArray == null) {
+                sparseArray = new SparseArray();
+                weakHashMap.put(tl9Var, sparseArray);
+            }
+            sparseArray.append(i, new sl9(colorStateList, tl9Var.a.getConfiguration(), theme));
         }
-        if (obj instanceof ul9) {
-            return this.a.equals(((ul9) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + ".reverse()";
     }
 }

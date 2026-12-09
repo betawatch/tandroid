@@ -1,57 +1,71 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class sqd extends BasePendingResult {
-    public he9 o;
-    public final boolean p;
-    public final /* synthetic */ vg9 q;
+public final class sqd extends c4 {
+    public static final Parcelable.Creator<sqd> CREATOR = new ind((byte) 24);
+    public final lsd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sqd(vg9 vg9Var, boolean z) {
-        super(null);
-        this.q = vg9Var;
-        this.p = z;
+    public sqd(lsd lsdVar, int i, int i2, int i3) {
+        this.a = lsdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ kl9 d(Status status) {
-        return new bqd(status, (byte) 1);
+    public final void b(zh1 zh1Var) {
+        lsd lsdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            zh1Var.a(lsdVar);
+            return;
+        }
+        if (i == 2) {
+            zh1Var.b(lsdVar);
+            return;
+        }
+        if (i == 3) {
+            zh1Var.c(lsdVar);
+        } else {
+            if (i == 4) {
+                zh1Var.d(lsdVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
     }
 
-    public abstract void n();
-
-    public final lmd o() {
-        he9 he9Var = this.o;
-        if (he9Var != null) {
-            return he9Var;
-        }
-        he9 he9Var2 = new he9(this, (byte) 26);
-        this.o = he9Var2;
-        return he9Var2;
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = kwb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw ez6.l(it);
-            }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((ug9) it2.next()).f();
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (rld unused) {
-            a(new bqd(new Status(2100, null, null, null), (byte) 1));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 2, this.a, i);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        r7f.s(parcel, r);
     }
 }

@@ -1,21 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface vtf {
-    void a(Object obj);
+public final class vtf implements ytf {
+    public final ytf[] a;
 
-    boolean b(xrf xrfVar, xrf xrfVar2);
+    public vtf(ytf... ytfVarArr) {
+        this.a = ytfVarArr;
+    }
 
-    void c(Object obj, crd crdVar);
+    @Override // ytf
+    public final nuf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            ytf ytfVar = this.a[i];
+            if (ytfVar.zzc(cls)) {
+                return ytfVar.zzb(cls);
+            }
+        }
+        ffc.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
 
-    void d(Object obj, Object obj2);
-
-    int e(xrf xrfVar);
-
-    int f(xrf xrfVar);
-
-    boolean g(Object obj);
-
-    xrf zzc();
+    @Override // ytf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

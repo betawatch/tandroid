@@ -1,38 +1,40 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sc8 implements Runnable {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sc8 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ie8 b;
 
-    public /* synthetic */ sc8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+    public /* synthetic */ sc8(ie8 ie8Var, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+        this.b = ie8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        ie8 ie8Var = this.b;
         switch (b) {
             case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                if (!ie8Var.p0(true)) {
+                    wz5 I = wz5.I(ie8Var.j0.w, ie8Var.b0, view);
+                    I.b(R.drawable.msg_edit, kh6.M0(2131748545, null), new pc8(ie8Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, kh6.M0(2131748544, null), new pc8(ie8Var, (byte) 7), ie8Var.k3 > 0);
+                    I.Y(5);
+                    I.l0 = true;
+                    I.c0();
+                    break;
+                } else {
                     break;
                 }
-                break;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    break;
-                }
+                ie8Var.l0.j(ie8Var.p0(false));
                 break;
         }
+        return true;
     }
 }

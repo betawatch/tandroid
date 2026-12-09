@@ -1,91 +1,299 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageButton;
-import android.widget.ImageView;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.view.ContextThemeWrapper;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class h07 extends c07 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final /* synthetic */ i07 I;
-    public final View z;
+public final class h07 extends cq {
+    public TextView E;
+    public LinearLayout F;
+    public Button G;
+    public ProgressBar H;
+    public ListView I;
+    public f07 J;
+    public final uk K;
+    public boolean L;
+    public long M;
+    public final d1 N;
+    public final d27 f;
+    public final e07 h;
+    public v17 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public h07(i07 i07Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.I = i07Var;
-        k07 k07Var = i07Var.x;
-        this.H = new h6(this, (byte) 12);
-        this.z = view;
-        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
-        this.B = progressBar;
-        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
-        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
-        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
-        this.E = checkBox;
-        Context context = k07Var.E;
-        Drawable a = pzd.a(context, R.drawable.mr_cast_checkbox);
-        if (d2f.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
-        }
-        checkBox.setButtonDrawable(a);
-        d2f.i(context, progressBar);
-        this.F = d2f.c(context);
-        Resources resources = context.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
-        this.G = (int) typedValue.getDimension(displayMetrics);
+    public h07(Context context) {
+        super(r3, r1 == 0 ? y2f.e(r3) : r1);
+        byte b = 0;
+        ContextThemeWrapper a = y2f.a(context, false);
+        int g = y2f.g(a, R.attr.mediaRouteTheme);
+        this.n = v17.c;
+        this.N = new d1(this, (byte) 7);
+        this.f = d27.d(getContext());
+        this.h = new e07(this, b);
+        this.K = new uk(this, (byte) 8);
     }
 
-    public final boolean v(x07 x07Var) {
-        if (!x07Var.g()) {
-            ad3 b = this.I.x.r.b(x07Var);
-            if (b == null) {
-                return false;
-            }
-            m07 m07Var = (m07) b.b;
-            if ((m07Var != null ? m07Var.b : 1) != 3) {
-                return false;
-            }
+    @Override // cq, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.K);
+        } catch (IllegalArgumentException unused) {
         }
-        return true;
+        super.dismiss();
     }
 
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
+    public final void e(List list) {
+        this.M = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.J.notifyDataSetChanged();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(2);
+        if (!list.isEmpty()) {
+            i(1);
+        } else {
+            i(0);
+            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
         }
-        if (z2) {
-            this.I.D(z ? this.G : 0, this.D);
+    }
+
+    public final void f() {
+        if (this.L) {
+            this.f.getClass();
+            d27.b();
+            ArrayList arrayList = new ArrayList(d27.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                b27 b27Var = (b27) arrayList.get(i);
+                if (b27Var.d() || !b27Var.g || !b27Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, g07.b);
+            if (SystemClock.uptimeMillis() - this.M >= 300) {
+                e(arrayList);
+                return;
+            }
+            d1 d1Var = this.N;
+            d1Var.removeMessages(1);
+            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
         }
+    }
+
+    public final void h(v17 v17Var) {
+        if (v17Var == null) {
+            jh6.j("selector must not be null");
+            return;
+        }
+        if (this.n.equals(v17Var)) {
+            return;
+        }
+        this.n = v17Var;
+        if (this.L) {
+            d27 d27Var = this.f;
+            e07 e07Var = this.h;
+            d27Var.h(e07Var);
+            d27Var.a(v17Var, e07Var, 1);
+        }
+        f();
+    }
+
+    public final void i(int i) {
+        if (i == 0) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(8);
+            this.w.setVisibility(0);
+            this.H.setVisibility(0);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        if (i == 1) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(0);
+            this.w.setVisibility(8);
+            this.H.setVisibility(8);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        if (i == 2) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(8);
+            this.w.setVisibility(8);
+            this.H.setVisibility(0);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(4);
+            this.x.setVisibility(0);
+            return;
+        }
+        if (i != 3) {
+            return;
+        }
+        setTitle(R.string.mr_chooser_zero_routes_found_title);
+        this.I.setVisibility(8);
+        this.w.setVisibility(8);
+        this.H.setVisibility(8);
+        this.F.setVisibility(0);
+        this.G.setVisibility(0);
+        this.E.setVisibility(0);
+        this.x.setVisibility(0);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(1);
+        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override // cq, rs2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_chooser_dialog);
+        this.r = new ArrayList();
+        this.J = new f07(getContext(), this.r);
+        this.s = (TextView) findViewById(R.id.mr_chooser_title);
+        this.w = (TextView) findViewById(R.id.mr_chooser_searching);
+        this.x = (RelativeLayout) findViewById(R.id.mr_chooser_wifi_warning_container);
+        this.y = (TextView) findViewById(R.id.mr_chooser_wifi_warning_description);
+        this.E = (TextView) findViewById(R.id.mr_chooser_wifi_learn_more);
+        this.F = (LinearLayout) findViewById(R.id.mr_chooser_ok_button_container);
+        this.G = (Button) findViewById(R.id.mr_chooser_ok_button);
+        this.H = (ProgressBar) findViewById(R.id.mr_chooser_search_progress_bar);
+        Context context = getContext();
+        Boolean bool = ure.a;
+        boolean z2 = false;
+        if (bool == null) {
+            if (!ure.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = ure.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    ure.e = bool2;
+                }
+                if (!bool2.booleanValue() && !ure.a(context) && !ure.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    ure.a = bool;
+                }
+            }
+            z = false;
+            bool = Boolean.valueOf(z);
+            ure.a = bool;
+        }
+        if (!bool.booleanValue()) {
+            Boolean bool3 = ure.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                ure.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (ure.c(context) || ure.b(context.getResources())) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tablet);
+                } else if (ure.d(context)) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tv);
+                } else {
+                    PackageManager packageManager2 = context.getPackageManager();
+                    Boolean bool4 = ure.e;
+                    if (bool4 == null) {
+                        bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                        ure.e = bool4;
+                    }
+                    string = bool4.booleanValue() ? context.getString(R.string.mr_chooser_wifi_warning_description_watch) : ure.a(context) ? context.getString(R.string.mr_chooser_wifi_warning_description_car) : context.getString(R.string.mr_chooser_wifi_warning_description_unknown);
+                }
+                this.y.setText(string);
+                this.E.setMovementMethod(LinkMovementMethod.getInstance());
+                this.G.setOnClickListener(new tf5(this, (byte) 28));
+                ListView listView = (ListView) findViewById(R.id.mr_chooser_list);
+                this.I = listView;
+                listView.setAdapter((ListAdapter) this.J);
+                this.I.setOnItemClickListener(this.J);
+                this.I.setEmptyView(findViewById(android.R.id.empty));
+                getWindow().setLayout(x2f.a(getContext()), -2);
+                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+        }
+        string = context.getString(R.string.mr_chooser_wifi_warning_description_phone);
+        this.y.setText(string);
+        this.E.setMovementMethod(LinkMovementMethod.getInstance());
+        this.G.setOnClickListener(new tf5(this, (byte) 28));
+        ListView listView2 = (ListView) findViewById(R.id.mr_chooser_list);
+        this.I = listView2;
+        listView2.setAdapter((ListAdapter) this.J);
+        this.I.setOnItemClickListener(this.J);
+        this.I.setEmptyView(findViewById(android.R.id.empty));
+        getWindow().setLayout(x2f.a(getContext()), -2);
+        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        this.L = false;
+        this.f.h(this.h);
+        d1 d1Var = this.N;
+        d1Var.removeMessages(1);
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // cq, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override // cq, android.app.Dialog
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

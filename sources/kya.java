@@ -1,35 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class kya extends rz0 {
-    public pm3 O1;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class kya {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public kya(Context context) {
-        super(context, null, true, false, null);
-        F();
-        this.u1 = true;
-        this.t1 = true;
-        O0();
-        ce9 ce9Var = this.j1;
-        int i = this.s0;
-        ce9Var.setPadding(i, 0, i, 0);
-        this.j1.j(new wr7(this, (byte) 26));
-        this.j1.setOnItemClickListener(new ua9(this, (byte) 10));
+    static {
+        String str = wkc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override // rz0
-    public final be9 B0(ce9 ce9Var) {
-        pm3 pm3Var = new pm3(ce9Var, getContext(), this.a, 0, true, this.H0);
-        this.O1 = pm3Var;
-        pm3Var.r = false;
-        return pm3Var;
-    }
-
-    @Override // rz0
-    public final CharSequence E0() {
-        return fg6.M0(2131745494, null);
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                ood.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else {
+            if (!find2) {
+                return null;
+            }
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

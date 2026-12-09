@@ -1,68 +1,61 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x95 implements td, kkc {
+public final /* synthetic */ class x95 implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y95 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ x95(y95 y95Var, byte b) {
+    public /* synthetic */ x95(Object obj, byte b) {
         this.a = b;
-        this.b = y95Var;
+        this.b = obj;
     }
 
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        yfc yfcVar = (yfc) obj;
-        y95 y95Var = this.b;
-        if (y95Var.c.h(yfcVar)) {
-            return;
-        }
-        int i = yfcVar.d;
-        if (i == 2 || yfcVar.a == 17) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", y95Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            y95Var.presentFragment(new gw1(bundle));
-            return;
-        }
-        if (i == 1) {
-            y95Var.r = !y95Var.r;
-            y95Var.b.h3.O(true);
-            y95Var.Z(true);
-        } else {
-            if (i == 3) {
-                y51 y51Var = y95Var.c;
-                y95Var.s = true;
-                y51Var.h = true;
-                y95Var.b.h3.O(true);
-                y95Var.Z(true);
-                return;
-            }
-            if (i == 4) {
-                y51 y51Var2 = y95Var.c;
-                y95Var.s = false;
-                y51Var2.h = false;
-                y95Var.b.h3.O(true);
-                y95Var.Z(true);
-            }
-        }
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
         byte b = this.a;
-        y95 y95Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                y95Var.c0();
+                ((ii4) obj).run();
+                break;
+            case 1:
+                ((h36) obj).d();
+                break;
+            case 2:
+                String str = LaunchActivity.C1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder m = op9.m(measuredHeight, "height = ", " displayHeight = ");
+                Point point = bm.q;
+                k10.q(point.y, m);
+                int i = (measuredHeight - bm.n) - bm.m;
+                if (i > bm.M(100.0f) && i < point.y && bm.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (o21.a) {
+                        k10.q(point.y, new StringBuilder("fix display size y to "));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                dzb dzbVar = (dzb) obj;
+                dzbVar.R = SystemClock.elapsedRealtime() + 1500;
+                dzbVar.m0.invalidate();
                 break;
             default:
-                y95Var.finishFragment();
+                d4d d4dVar = (d4d) obj;
+                PopupWindow popupWindow = d4dVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    d4dVar.c();
+                    break;
+                }
                 break;
         }
     }

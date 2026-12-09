@@ -1,17 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e21 extends aw4 implements ov4 {
-    public static final e21 a = new e21(2, f21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-    @Override // ov4
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        xk1 xk1Var = (xk1) obj2;
-        xk1 xk1Var2 = f21.a;
-        d21 d21Var = xk1Var.g;
-        d21Var.getClass();
-        return new xk1(longValue, xk1Var, d21Var, 0);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class e21 {
+    public static final List a = Arrays.asList(new c21(), new x11(), new z11(), new b21(), new y11(), new a21());
+
+    public float a() {
+        return 0.85f;
+    }
+
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
+        }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

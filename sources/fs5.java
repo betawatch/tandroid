@@ -1,40 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fs5 extends qj8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ is5 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fs5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ vs5 b;
 
-    public fs5(is5 is5Var, ArrayList arrayList) {
-        this.b = is5Var;
-        this.a = arrayList;
+    public fs5(vs5 vs5Var, int i) {
+        this.b = vs5Var;
+        this.a = i;
     }
 
-    @Override // qj8, wj8
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((ct6) this.a.get(0));
-    }
-
-    @Override // qj8, wj8
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        hs5 hs5Var = this.b.b;
-        if (hs5Var == null) {
-            return null;
+    public final void a(yg4 yg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = yg4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            yg4Var.S = elapsedRealtime;
+            final int i = this.a;
+            bm.f3(new Runnable() { // from class: ds5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    dv7.f(i).k(dv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+                }
+            });
         }
-        return hs5Var.getCloseIntoObject();
-    }
-
-    @Override // qj8, wj8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // qj8, wj8
-    public final boolean y() {
-        return false;
     }
 }

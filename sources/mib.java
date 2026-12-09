@@ -1,48 +1,162 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class mib extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kjb b;
+public abstract class mib extends View {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ mib(kjb kjbVar, byte b) {
-        this.a = b;
-        this.b = kjbVar;
+    public static void a(int i, pgb pgbVar) {
+        iib iibVar;
+        if (pgbVar != null) {
+            try {
+                String string = xi7.s1(i).a4.getString("story_privacy2", null);
+                if (string == null) {
+                    iibVar = new iib();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    iibVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (iibVar.f.isEmpty() && iibVar.b.isEmpty()) {
+                        iibVar = new iib();
+                    } else {
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(iibVar.c);
+                        Iterator it = iibVar.d.values().iterator();
+                        while (it.hasNext()) {
+                            hashSet.addAll((ArrayList) it.next());
+                        }
+                        if (!hashSet.isEmpty()) {
+                            ml7 a0 = ml7.a0(i);
+                            a0.a.b(new qz8((Object) a0, (Object) hashSet, i, (byte) 23));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                mf4.g(e, true);
+                iibVar = new iib();
+            }
+            pgbVar.E0 = iibVar;
+            pgbVar.F0.clear();
+            pgbVar.F0.addAll(pgbVar.E0.b);
+            if (njc.h(i).p()) {
+                pgbVar.I0 = xi7.s1(i).a4.getInt("story_period", 86400);
+            } else {
+                pgbVar.I0 = 86400;
+            }
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        kjb kjbVar = this.b;
-        switch (b) {
-            case 0:
-                kjbVar.k2 = null;
-                kjbVar.r.setTranslationY(0.0f);
-                kjbVar.r.b(0.0f);
-                break;
-            case 1:
-                kjbVar.n.removeView(kjbVar.N0);
-                kjbVar.N0 = null;
-                kjbVar.o2 = null;
-                kjbVar.q2 = null;
-                kjbVar.d1.M.b(kjbVar.g0 != 1);
-                break;
-            default:
-                uib uibVar = kjbVar.E2;
-                if (uibVar != null) {
-                    if (uibVar.getParent() != null) {
-                        ((ViewGroup) kjbVar.E2.getParent()).removeView(kjbVar.E2);
-                    }
-                    kjbVar.E2 = null;
-                }
-                kjbVar.G2 = null;
-                super.onAnimationEnd(animator);
-                break;
+    public static iib b(SerializedData serializedData) {
+        boolean z = true;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) != 481674261) {
+            ul4.j("wrong Vector magic in TL_StoryPrivacy");
+            return null;
+        }
+        int readInt322 = serializedData.readInt32(true);
+        ArrayList arrayList = new ArrayList(readInt322);
+        for (int i = 0; i < readInt322; i++) {
+            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            ul4.j("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
+        }
+        int readInt323 = serializedData.readInt32(true);
+        ArrayList arrayList2 = new ArrayList(readInt323);
+        for (int i2 = 0; i2 < readInt323; i2++) {
+            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            ul4.j("wrong Vector magic in TL_StoryPrivacy (3)");
+            return null;
+        }
+        int readInt324 = serializedData.readInt32(true);
+        HashMap hashMap = new HashMap();
+        int i3 = 0;
+        while (i3 < readInt324) {
+            long readInt64 = serializedData.readInt64(z);
+            if (serializedData.readInt32(z) != 481674261) {
+                ul4.j("wrong Vector magic in TL_StoryPrivacy (4)");
+                return null;
+            }
+            int readInt325 = serializedData.readInt32(z);
+            ArrayList arrayList3 = new ArrayList(readInt325);
+            int i4 = 0;
+            while (i4 < readInt325) {
+                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                i4++;
+                z = true;
+            }
+            hashMap.put(Long.valueOf(readInt64), arrayList3);
+            i3++;
+            z = true;
+        }
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(arrayList2);
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            hashSet.addAll((ArrayList) it.next());
+        }
+        iib iibVar = new iib(readInt32, arrayList, 0);
+        ArrayList arrayList4 = iibVar.c;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList2);
+        HashMap hashMap2 = iibVar.d;
+        hashMap2.clear();
+        hashMap2.putAll(hashMap);
+        return iibVar;
+    }
+
+    public static void c(SerializedData serializedData, iib iibVar) {
+        int i = iibVar.a;
+        HashMap hashMap = iibVar.d;
+        ArrayList arrayList = iibVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(Vector.constructor);
+        ArrayList arrayList2 = iibVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(Vector.constructor);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
+            }
         }
     }
 }

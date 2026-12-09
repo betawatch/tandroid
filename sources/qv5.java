@@ -1,52 +1,6 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class qv5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
-
-    public qv5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
-        }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        ka5.n();
-        return 0;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
+public interface qv5 {
 }

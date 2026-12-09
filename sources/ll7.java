@@ -1,47 +1,38 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ll7 implements Closeable, t76 {
-    public static final b33 e = new b33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final hn6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class ll7 {
+    public long a;
+    public long b;
 
-    public ll7(hn6 hn6Var, Executor executor) {
-        this.b = hn6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) hn6Var.b).incrementAndGet();
-        hn6Var.a(executor, sod.a, cancellationTokenSource.getToken()).addOnFailureListener(lff.f);
+    public static ll7 a(long j, long j2) {
+        ll7 ll7Var = new ll7();
+        ll7Var.a = j;
+        ll7Var.b = j2;
+        return ll7Var;
     }
 
-    public final synchronized Task c(su5 su5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new hl7("This detector is already closed!", 14));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (su5Var.b < 32 || su5Var.c < 32) {
-            return Tasks.forException(new hl7("InputImage width and height should be at least 32!", 3));
+        if (obj != null && ll7.class == obj.getClass()) {
+            ll7 ll7Var = (ll7) obj;
+            if (this.a == ll7Var.a && this.b == ll7Var.b) {
+                return true;
+            }
         }
-        return this.b.a(this.d, new vra(this, su5Var), this.c.getToken());
+        return false;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @sy7(k76.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

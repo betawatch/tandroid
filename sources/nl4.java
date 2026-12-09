@@ -1,29 +1,34 @@
 // default package
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.hardware.fingerprint.FingerprintManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nl4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
-
-    public nl4(Context context) {
-        this.a = context;
+public abstract class nl4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            mf4.g(e, true);
+            return false;
+        }
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (ol4.k) {
-            Iterator it = ((bt) ol4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((ol4) it.next()).e();
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
             }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            mf4.g(e, true);
+            return false;
         }
-        this.a.unregisterReceiver(this);
     }
 }

@@ -1,138 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class huc extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final unc s;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class huc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public huc(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new unc(this, (byte) 15);
-        textPaint.setTextSize(ul.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(qo2.o(-1, yt7.F3));
-        paint2.setColor(qo2.o(-1, yt7.m1));
-        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
-        this.r = drawable;
-        drawable.setBounds(0, 0, ul.M(24.0f), ul.M(24.0f));
+    public /* synthetic */ huc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 2;
+        this.b = voIPService;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    public final void a() {
-        unc uncVar = this.s;
-        removeCallbacks(uncVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        String h0 = ul.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(uncVar, 300L);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        int M = staticLayout == null ? 0 : ul.M(21.0f) + staticLayout.getWidth();
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-ul.M(7.0f), -ul.M(3.0f));
-            this.r.draw(canvas);
-        } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - ul.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                Paint paint = i2 > this.h ? this.d : this.c;
-                float f = i;
-                float O = ul.O(4.16f) * f;
-                float O2 = ul.O(2.75f) * (3 - i);
-                float O3 = ul.O(2.75f) + (ul.O(4.16f) * f);
-                float M2 = ul.M(11.0f);
-                RectF rectF = this.b;
-                rectF.set(O, O2, O3, M2);
-                canvas.drawRoundRect(rectF, ul.O(0.7f), ul.O(0.7f), paint);
-                i = i2;
-            }
-        }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(ul.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(15.0f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.d;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                break;
+            case 1:
+                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
+                break;
+            default:
+                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
+                break;
         }
     }
 
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
-        }
-        super.setVisibility(i);
+    public /* synthetic */ huc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

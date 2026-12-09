@@ -1,102 +1,78 @@
 // default package
 
-import android.app.Notification;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageInfo;
-import android.hardware.display.DisplayManager;
-import android.view.Display;
-import android.view.ViewConfiguration;
-import android.webkit.WebView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class yu5 {
-    public static Context a;
-    public static Boolean b;
+public final class yu5 implements w6a {
+    public final qd a;
+    public final qd b;
+    public long c;
 
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+    public yu5(long j, long[] jArr, long[] jArr2) {
+        qd qdVar;
+        qd qdVar2;
+        p5f.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            qdVar = new qd(length, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(length, (byte) 9);
+            this.b = qdVar2;
+        } else {
+            int i = length + 1;
+            qdVar = new qd(i, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(i, (byte) 9);
+            this.b = qdVar2;
+            qdVar.X(0L);
+            qdVar2.X(0L);
+        }
+        qdVar.Y(jArr);
+        qdVar2.Y(jArr2);
+        this.c = j;
     }
 
-    public static boolean b(Context context) {
-        Display.HdrCapabilities hdrCapabilities;
-        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
-        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
-        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
-            return false;
-        }
-        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
-            if (i == 1) {
-                return true;
-            }
-        }
+    @Override // w6a
+    public final boolean c() {
+        return this.b.b > 0;
+    }
+
+    @Override // w6a
+    public final boolean d() {
         return false;
     }
 
-    public static PackageInfo c() {
-        return WebView.getCurrentWebViewPackage();
-    }
-
-    public static float d(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledHorizontalScrollFactor();
-    }
-
-    public static float e(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledVerticalScrollFactor();
-    }
-
-    public static synchronized boolean f(Context context) {
-        Boolean bool;
-        Boolean bool2;
-        synchronized (yu5.class) {
-            Context applicationContext = context.getApplicationContext();
-            Context context2 = a;
-            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
-                return bool2.booleanValue();
-            }
-            b = null;
-            if (m4f.a()) {
-                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
-                b = bool;
-            } else {
-                try {
-                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
-                    bool = Boolean.TRUE;
-                    b = bool;
-                } catch (ClassNotFoundException unused) {
-                    bool = Boolean.FALSE;
-                    b = bool;
-                }
-            }
-            a = applicationContext;
-            return bool.booleanValue();
+    @Override // w6a
+    public final v6a f(long j) {
+        qd qdVar = this.b;
+        if (qdVar.b == 0) {
+            y6a y6aVar = y6a.c;
+            return new v6a(y6aVar, y6aVar);
         }
+        int c = wkc.c(qdVar, j);
+        long i0 = qdVar.i0(c);
+        qd qdVar2 = this.a;
+        y6a y6aVar2 = new y6a(i0, qdVar2.i0(c));
+        if (i0 == j || c == qdVar.b - 1) {
+            return new v6a(y6aVar2, y6aVar2);
+        }
+        int i = c + 1;
+        return new v6a(y6aVar2, new y6a(qdVar.i0(i), qdVar2.i0(i)));
     }
 
-    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    @Override // w6a
+    public final long h() {
+        return this.c;
     }
 
-    public static void h(Notification.Builder builder) {
-        builder.setBadgeIconType(0);
-    }
-
-    public static void i(Notification.Builder builder, int i) {
-        builder.setGroupAlertBehavior(i);
-    }
-
-    public static void j(Notification.Builder builder) {
-        builder.setSettingsText(null);
-    }
-
-    public static void k(Notification.Builder builder, String str) {
-        builder.setShortcutId(str);
-    }
-
-    public static void l(Notification.Builder builder, long j) {
-        builder.setTimeoutAfter(j);
+    public final void i(long j, long j2) {
+        qd qdVar = this.b;
+        int i = qdVar.b;
+        qd qdVar2 = this.a;
+        if (i == 0 && j > 0) {
+            qdVar2.X(0L);
+            qdVar.X(0L);
+        }
+        qdVar2.X(j2);
+        qdVar.X(j);
     }
 }

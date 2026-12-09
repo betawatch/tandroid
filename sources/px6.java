@@ -1,53 +1,89 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class px6 {
-    public static final px6 d = new px6(new uo3((byte) 17, false));
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class px6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
 
-    static {
-        String str = dkc.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ px6(b4a b4aVar, int i, boolean z) {
+        this.a = (byte) 2;
+        this.d = b4aVar;
+        this.c = i;
+        this.b = z;
     }
 
-    public px6(uo3 uo3Var) {
-        this.a = (Uri) uo3Var.b;
-        this.b = (String) uo3Var.c;
-        this.c = (Bundle) uo3Var.d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        boolean z = this.b;
+        byte b2 = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                dy6 dy6Var = (dy6) obj;
+                if (z) {
+                    i = 2;
+                } else {
+                    i = 3;
+                    if (b2 != 0) {
+                        if (b2 == 1) {
+                            i = 4;
+                        } else if (b2 == 3) {
+                            i = 6;
+                        } else {
+                            i = 7;
+                            if (b2 != 5) {
+                                i = b2 == 7 ? 8 : 5;
+                            }
+                        }
+                    }
+                }
+                try {
+                    SQLiteCursor queryFinalized = dy6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    while (queryFinalized.next()) {
+                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
+                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                arrayList.add(TLdeserialize);
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                    bm.f3(new vx6(dy6Var, z, arrayList, b2));
+                    break;
+                } catch (Throwable th) {
+                    dy6Var.getMessagesStorage().p(th, true);
+                    return;
+                }
+            case 1:
+                ((ol8) obj).a.b.M2(b2, z);
+                break;
+            default:
+                b4a b4aVar = (b4a) obj;
+                b4aVar.o = null;
+                b4aVar.c(b2, z, true);
+                break;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof px6)) {
-            return false;
-        }
-        px6 px6Var = (px6) obj;
-        if (Objects.equals(this.a, px6Var.a) && Objects.equals(this.b, px6Var.b)) {
-            if ((this.c == null) == (px6Var.c == null)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Uri uri = this.a;
-        int hashCode = (uri == null ? 0 : uri.hashCode()) * 31;
-        String str = this.b;
-        return ((hashCode + (str == null ? 0 : str.hashCode())) * 31) + (this.c != null ? 1 : 0);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ px6(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

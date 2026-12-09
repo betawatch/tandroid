@@ -1,20 +1,25 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class et1 extends cy3 {
-    public final /* synthetic */ gw1 O;
+public final class et1 extends z17 {
+    public final /* synthetic */ kw1 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public et1(gw1 gw1Var, gw1 gw1Var2, FrameLayout frameLayout, cs1 cs1Var, int i, long j, long j2) {
-        super(gw1Var2, frameLayout, cs1Var, i, j, j2);
-        this.O = gw1Var;
+    public et1(kw1 kw1Var, hs1 hs1Var, ks1 ks1Var) {
+        super(hs1Var, ks1Var);
+        this.x = kw1Var;
     }
 
-    @Override // cy3
-    public final void h() {
-        this.O.ed();
+    @Override // z17
+    public final void o(int i) {
+        if (this.x.pb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

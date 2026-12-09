@@ -1,39 +1,41 @@
 // default package
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class soe {
-    public static final /* synthetic */ int[] a;
+public final class soe extends qsf {
+    private static final soe zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private sne zzi;
+    private int zzj;
 
     static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+        soe soeVar = new soe();
+        zzb = soeVar;
+        qsf.e(soe.class, soeVar);
+    }
+
+    @Override // qsf
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (i2 == 2) {
+            return new nuf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", dl5.h, "zzg", "zzh", "zzi", "zzj", pl2.h});
         }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
+        if (i2 == 3) {
+            return new soe();
         }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
+        if (i2 == 4) {
+            return new qme(zzb);
         }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
+        if (i2 != 5) {
+            return null;
         }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        return zzb;
     }
 }

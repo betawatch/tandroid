@@ -1,152 +1,93 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.accounts.Account;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class iz4 {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class iz4 extends c4 {
+    public static final Parcelable.Creator<iz4> CREATOR = new ydf((byte) 1);
+    public static final Scope[] F = new Scope[0];
+    public static final ib4[] G = new ib4[0];
+    public final String E;
     public final int a;
-    public final long b;
-    public final long c;
-    public TL_stars.StarGift d;
-    public TL_stars.TL_StarGiftAuctionUserState e;
-    public TL_stars.TL_starGiftAuctionState f;
-    public TL_stars.TL_starGiftAuctionStateFinished g;
-    public ArrayList h;
-    public int i;
+    public final int b;
+    public final int c;
+    public String d;
+    public IBinder e;
+    public Scope[] f;
+    public Bundle h;
+    public Account n;
+    public ib4[] r;
+    public ib4[] s;
+    public final boolean w;
+    public final int x;
+    public boolean y;
 
-    public iz4(int i, TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
+    public iz4(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, ib4[] ib4VarArr, ib4[] ib4VarArr2, boolean z, int i4, boolean z2, String str2) {
+        Account account2;
+        Scope[] scopeArr2 = scopeArr == null ? F : scopeArr;
+        Bundle bundle2 = bundle == null ? new Bundle() : bundle;
+        ib4[] ib4VarArr3 = G;
+        ib4[] ib4VarArr4 = ib4VarArr == null ? ib4VarArr3 : ib4VarArr;
+        ib4VarArr3 = ib4VarArr2 != null ? ib4VarArr2 : ib4VarArr3;
         this.a = i;
-        this.d = starGift;
-        this.e = tL_StarGiftAuctionUserState;
-        this.b = starGift.id;
-        TLRPC.Document document = starGift.sticker;
-        this.c = document != null ? document.id : 0L;
-        a(starGiftAuctionState);
-    }
-
-    public final boolean a(TL_stars.StarGiftAuctionState starGiftAuctionState) {
-        int i;
-        if (starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionState) {
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = (TL_stars.TL_starGiftAuctionState) starGiftAuctionState;
-            if (f()) {
-                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2 = this.f;
-                i = tL_starGiftAuctionState2 != null ? tL_starGiftAuctionState2.version : 0;
-            }
-            if (tL_starGiftAuctionState.version > i) {
-                this.f = tL_starGiftAuctionState;
-                h();
-                return true;
-            }
-        } else if ((starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionStateFinished) && !f()) {
-            this.g = (TL_stars.TL_starGiftAuctionStateFinished) starGiftAuctionState;
-            return true;
+        this.b = i2;
+        this.c = i3;
+        if ("com.google.android.gms".equals(str)) {
+            this.d = "com.google.android.gms";
+        } else {
+            this.d = str;
         }
-        return false;
-    }
-
-    public final long b(int i) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return e();
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i2);
-            i2++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            if (i <= tL_AuctionBidLevel2.pos) {
-                return tL_AuctionBidLevel2.amount;
-            }
-        }
-        return e();
-    }
-
-    public final int c(int i, long j) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return -1;
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i3);
-            i3++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            long j2 = tL_AuctionBidLevel2.amount;
-            if (j > j2 || (j == j2 && i <= tL_AuctionBidLevel2.date)) {
-                return tL_AuctionBidLevel2.pos;
-            }
-            i2 = tL_AuctionBidLevel2.pos;
-        }
-        return i2 + 1;
-    }
-
-    public final int d() {
-        TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-        if (tL_StarGiftAuctionUserState.returned) {
-            return 3;
-        }
-        if (tL_StarGiftAuctionUserState.bid_amount == 0) {
-            return 4;
-        }
-        return this.i <= this.d.gifts_per_round ? 1 : 2;
-    }
-
-    public final long e() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState != null) {
-            long j = this.e.min_bid_amount;
-            if (j > 0) {
-                return Math.max(tL_starGiftAuctionState.min_bid_amount, j);
-            }
-        }
-        long j2 = this.e.min_bid_amount;
-        if (j2 > 0) {
-            return j2;
-        }
-        if (tL_starGiftAuctionState != null) {
-            return tL_starGiftAuctionState.min_bid_amount;
-        }
-        return 0L;
-    }
-
-    public final boolean f() {
-        return this.g != null;
-    }
-
-    public final boolean g(int i) {
-        return this.d.auction_start_date > i;
-    }
-
-    public final void h() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        int i = -1;
-        if (tL_starGiftAuctionState != null) {
-            if (tL_starGiftAuctionState.top_bidders != null) {
-                long e = uic.h(this.a).e();
-                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
-                    if (e == this.f.top_bidders.get(i2).longValue()) {
-                        i = i2 + 1;
-                        break;
+        if (i < 2) {
+            account2 = null;
+            if (iBinder != null) {
+                int i5 = f5.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                jo5 fsfVar = queryLocalInterface instanceof jo5 ? (jo5) queryLocalInterface : new fsf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                long clearCallingIdentity = Binder.clearCallingIdentity();
+                try {
+                    try {
+                        fsf fsfVar2 = (fsf) fsfVar;
+                        Parcel P = fsfVar2.P(fsfVar2.R(), 2);
+                        Account account3 = (Account) iud.a(P, Account.CREATOR);
+                        P.recycle();
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
+                        account2 = account3;
+                    } catch (RemoteException unused) {
+                        Log.w("AccountAccessor", "Remote account accessor probably died");
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
                     }
+                } catch (Throwable th) {
+                    Binder.restoreCallingIdentity(clearCallingIdentity);
+                    throw th;
                 }
             }
-            TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-            long j = tL_StarGiftAuctionUserState.bid_amount;
-            if (j > 0 && !tL_StarGiftAuctionUserState.returned) {
-                i = c(tL_StarGiftAuctionUserState.bid_date, j);
-            }
+        } else {
+            this.e = iBinder;
+            account2 = account;
         }
-        this.i = i;
+        this.n = account2;
+        this.f = scopeArr2;
+        this.h = bundle2;
+        this.r = ib4VarArr4;
+        this.s = ib4VarArr3;
+        this.w = z;
+        this.x = i4;
+        this.y = z2;
+        this.E = str2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        ydf.a(this, parcel, i);
     }
 }

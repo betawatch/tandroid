@@ -1,77 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ir8 extends ao {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ kr8 w;
+public final /* synthetic */ class ir8 implements vd, elc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jr8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ir8(kr8 kr8Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = kr8Var;
+    public /* synthetic */ ir8(jr8 jr8Var, byte b) {
+        this.a = b;
+        this.b = jr8Var;
     }
 
-    @Override // ao, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        kr8 kr8Var = this.w;
+    @Override // elc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        if (((sgc) obj).d == 1) {
+            ktb ktbVar = (ktb) view;
+            boolean z = !ktbVar.e.h;
+            jr8 jr8Var = this.b;
+            jr8Var.n = z;
+            ktbVar.setChecked(z);
+            jr8Var.d.h3.O(true);
+            jr8Var.Z(true);
+        }
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        jr8 jr8Var = this.b;
         switch (b) {
             case 0:
-                if (kr8Var.P > 0.0f) {
-                    if (kr8Var.O == null) {
-                        kr8Var.O = new xj2(kr8Var.f.getTextColor());
-                    }
-                    int M = (int) ((1.0f - kr8Var.P) * ul.M(24.0f));
-                    kr8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
-                    kr8Var.O.setAlpha((int) (kr8Var.P * 255.0f));
-                    kr8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f = kr8Var.P;
-                if (f < 1.0f) {
-                    if (f == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (kr8Var.P * ul.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (kr8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
+                jr8Var.d0();
                 break;
             default:
-                if (kr8Var.P > 0.0f) {
-                    if (kr8Var.O == null) {
-                        kr8Var.O = new xj2(kr8Var.f.getTextColor());
-                    }
-                    int M2 = (int) ((1.0f - kr8Var.P) * ul.M(24.0f));
-                    kr8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
-                    kr8Var.O.setAlpha((int) (kr8Var.P * 255.0f));
-                    kr8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f2 = kr8Var.P;
-                if (f2 < 1.0f) {
-                    if (f2 == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (kr8Var.P * ul.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (kr8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
+                jr8Var.finishFragment();
                 break;
         }
     }

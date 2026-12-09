@@ -1,71 +1,26 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.util.SparseArray;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fx {
-    public TextPaint a;
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public final SparseArray h = new SparseArray();
-    public final SparseArray i = new SparseArray();
-    public final SparseArray j = new SparseArray();
-    public final SparseArray k = new SparseArray();
-    public final SparseArray l = new SparseArray();
-    public final SparseArray m = new SparseArray();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray o = new SparseArray();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray t = new SparseArray();
-    public final SparseArray u = new SparseArray();
-    public final SparseArray v = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseArray x = new SparseArray();
-    public final SparseArray y = new SparseArray();
-    public final SparseArray z = new SparseArray();
-    public final SparseArray A = new SparseArray();
+public final class fx extends z32 {
+    public boolean d0;
 
-    public static void a(gn5 gn5Var, SparseArray sparseArray) {
-        for (int i = 0; i < sparseArray.size(); i++) {
-            int keyAt = sparseArray.keyAt(i);
-            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
-            if (textPaint != null) {
-                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(svb.x0(null, svb.G6, false));
-                } else {
-                    textPaint.setColor(svb.x0(null, svb.J6, false));
-                }
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.d0 = true;
+        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
+        this.d0 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - bm.M(56.0f)) - bm.m, TLObject.FLAG_30));
     }
 
-    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
-        if ((i & 1) != 0) {
-            if ((i & 2) != 0) {
-                textPaint.setTypeface(typeface2);
-                return;
-            } else {
-                textPaint.setTypeface(typeface3);
-                return;
-            }
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d0) {
+            return;
         }
-        if ((i & 2) != 0) {
-            textPaint.setTypeface(typeface4);
-        } else {
-            if ((i & 4) != 0) {
-                return;
-            }
-            textPaint.setTypeface(typeface);
-        }
+        super.requestLayout();
     }
 }

@@ -1,29 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class eq9 extends xfc {
-    public static final /* synthetic */ int b = 0;
+public final class eq9 {
+    public final /* synthetic */ jq9 a;
 
-    static {
-        xfc.h(new eq9());
-    }
-
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ((fq9) view).g((ql0) yfcVar.H, (dq9) yfcVar.I);
-    }
-
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new fq9(i, nvbVar, context);
-    }
-
-    @Override // xfc
-    public final boolean f() {
-        return false;
+    public eq9(jq9 jq9Var) {
+        this.a = jq9Var;
     }
 }

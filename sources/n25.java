@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class n25 implements Runnable {
-    public int a;
-    public int b;
-    public final /* synthetic */ q5a c;
-    public final /* synthetic */ t25 d;
+import android.content.Context;
 
-    public n25(t25 t25Var, q5a q5aVar) {
-        this.d = t25Var;
-        this.c = q5aVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class n25 extends yca {
+    public final /* synthetic */ a35 q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n25(a35 a35Var, Context context, int i, r15 r15Var, long j, g25 g25Var) {
+        super(context, i, null, r15Var, j, g25Var, false, false);
+        this.q2 = a35Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q5a q5aVar = this.c;
-        int scrollX = q5aVar.getScrollX();
-        int scrollY = q5aVar.getScrollY();
-        t25 t25Var = this.d;
-        t25Var.k = (scrollX - this.a) + t25Var.k;
-        t25Var.l = (scrollY - this.b) + t25Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        t25Var.g++;
+    @Override // yca
+    public final m41 U0() {
+        a35 a35Var = this.q2;
+        return new m41(a35Var.c, a35Var.H0);
     }
 }

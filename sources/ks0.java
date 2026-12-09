@@ -1,32 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ks0 extends xfc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ks0 extends bo4 {
+    public final Paint V;
+    public final /* synthetic */ os0 W;
 
-    static {
-        xfc.h(new ks0());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ks0(os0 os0Var, Context context) {
+        super(context, null);
+        this.W = os0Var;
+        this.V = new Paint();
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ls0 ls0Var = (ls0) view;
-        lcc lccVar = (lcc) yfcVar.H;
-        ls0Var.a.setText(lccVar.b);
-        ls0Var.b.setText(lccVar.c);
-        if (ls0Var.c != z) {
-            ls0Var.invalidate();
-        }
-        ls0Var.c = z;
-        ls0Var.setWillNotDraw(!z);
+    @Override // bo4
+    public final int getColumnsCount() {
+        return this.W.d;
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new ls0(context);
+    @Override // bo4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override // bo4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = nwb.w0(nwb.d6, this.W.a0.c);
+        Paint paint = this.V;
+        paint.setColor(w0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

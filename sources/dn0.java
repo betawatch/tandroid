@@ -1,83 +1,122 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dn0 implements Runnable {
+public final class dn0 implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ dn0(int i, long j, byte b) {
+    public /* synthetic */ dn0(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        long j = this.c;
-        int i = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(gw1.fa(i, j));
+                bn0 bn0Var = (bn0) obj;
+                if (bn0Var != null) {
+                    bn0Var.d.add((fn0) obj2);
                     break;
                 }
                 break;
             case 1:
-                vea.B(i).q0(tea.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                dtb dtbVar = (dtb) obj2;
+                dtbVar.k = bn.update(dtbVar.l, (View) obj, dtbVar.k, dtbVar.b);
                 break;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = gk7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
             default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if (j < 0) {
-                        long j2 = -j;
-                        if (!se2.V(qh7.s1(i).M0(Long.valueOf(j2)))) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", j2);
-                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
-                            wh2 wh2Var = new wh2(bundle);
-                            wh2Var.B0(qh7.s1(i).N0(j2));
-                            S2.presentFragment(wh2Var);
-                            break;
-                        } else {
-                            S2.presentFragment(new eq8(j2));
-                            break;
-                        }
-                    } else {
-                        S2.presentFragment(new PrivacyControlActivity(10, false));
-                        break;
+                txc txcVar = (txc) obj2;
+                sxc sxcVar = txcVar.m;
+                if (sxcVar != null) {
+                    sxcVar.setPaused(!txcVar.n);
+                }
+                txcVar.a.isAttachedToWindow();
+                int i = txcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        dv7.f(i).n(txcVar.x0, 70);
                     }
+                    txcVar.v0 = -1;
+                    break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ dn0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                fn0 fn0Var = (fn0) obj2;
+                bn0 bn0Var = (bn0) obj;
+                if (bn0Var != null) {
+                    ArrayList arrayList = bn0Var.d;
+                    arrayList.remove(fn0Var);
+                    if (bn0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        bn0Var.n.a();
+                    }
+                }
+                fn0Var.n = null;
+                Paint paint = fn0Var.h;
+                fn0Var.o = null;
+                paint.setShader(null);
+                break;
+            case 1:
+                bn.release((View) obj, ((dtb) obj2).k);
+                break;
+            default:
+                txc txcVar = (txc) obj2;
+                pm1 pm1Var = txcVar.a;
+                txcVar.f();
+                txcVar.M = false;
+                txcVar.N = 0L;
+                txcVar.k();
+                fya fyaVar = txcVar.Z;
+                if (fyaVar != null) {
+                    fyaVar.d();
+                    txcVar.Z = null;
+                }
+                txcVar.a0 = 1.0f;
+                pm1Var.invalidate();
+                if (pm1Var.getParent() instanceof View) {
+                    ((View) pm1Var.getParent()).invalidate();
+                }
+                txcVar.l();
+                d0d d0dVar = txcVar.k;
+                WeakHashMap weakHashMap = d0dVar.e;
+                weakHashMap.remove((pm1) obj);
+                if (weakHashMap.isEmpty()) {
+                    d0dVar.a();
+                }
+                pm1Var.isAttachedToWindow();
+                int i = txcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        dv7.f(i).n(txcVar.x0, 70);
+                    }
+                    txcVar.v0 = -1;
+                }
+                sxc sxcVar = txcVar.m;
+                if (sxcVar != null) {
+                    sxcVar.setPaused(true);
+                }
+                txcVar.l.stop();
+                txcVar.H = false;
+                break;
+        }
     }
 }

@@ -1,85 +1,154 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qb7 extends v8b {
-    public final /* synthetic */ rb7 w;
+public final class qb7 extends View implements fwb {
+    public final ho a;
+    public final iwb b;
+    public final mb7 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qb7(rb7 rb7Var, Context context, int i, rg0 rg0Var, nvb nvbVar) {
-        super(context, i, rg0Var, nvbVar);
-        this.w = rb7Var;
+    public qb7(Context context, int i, String str, int i2, String str2, iwb iwbVar) {
+        super(context);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = iwbVar;
+        int i3 = nwb.i6;
+        pg0 f0 = nwb.f0(nwb.w0(i3, iwbVar), 2, -1);
+        hxb M = lxb.M(i3);
+        setBackground(f0);
+        lxb.j(this, f0, null, M, iwbVar);
+        ho hoVar = new ho(true, true, true);
+        this.a = hoVar;
+        hoVar.n(0.35f, 300L, t63.h);
+        hoVar.w(bm.M(16.0f));
+        hoVar.u(nwb.w0(nwb.E8, iwbVar));
+        hoVar.setCallback(this);
+        hoVar.q(!kh6.a0);
+        if (kh6.a0) {
+            hoVar.b = 5;
+        }
+        float M2 = bm.M(77.0f);
+        TextPaint textPaint = hoVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        hoVar.N = max;
+        mb7 mb7Var = new mb7((byte) 0);
+        ia9 ia9Var = new ia9(i, bm.M(24.0f), bm.M(24.0f));
+        mb7Var.c = ia9Var;
+        ia9Var.N(this);
+        ia9Var.F(true);
+        ia9Var.h = true;
+        ia9Var.G(0);
+        ia9 ia9Var2 = new ia9(i2, bm.M(24.0f), bm.M(24.0f));
+        mb7Var.d = ia9Var2;
+        ia9Var2.N(this);
+        ia9Var2.F(true);
+        ia9Var2.h = true;
+        ia9Var2.G(0);
+        mb7Var.e = ia9Var;
+        this.c = mb7Var;
+        lxb.x(this, mb7Var, nwb.F8, iwbVar, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // v8b
-    public final void c() {
-        int i;
-        int i2;
-        int i3;
-        tb7 tb7Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            sg0 sg0Var = this.b;
-            if (sg0Var.u0.H) {
-                long selectedDate = sg0Var.getSelectedDate();
-                x8b x8bVar = this.r;
-                if (this.s == 4) {
-                    x8bVar.e = new wxa(x8bVar.d, selectedDate);
-                    g(false);
-                    return;
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !kh6.a0;
+            ho hoVar = this.a;
+            hoVar.t(str, z3, true);
+            mb7 mb7Var = this.c;
+            ia9 ia9Var = (ia9) mb7Var.d;
+            ia9 ia9Var2 = (ia9) mb7Var.c;
+            mb7Var.b = z;
+            if (z2) {
+                mb7Var.e = z ? ia9Var2 : ia9Var;
+                ia9Var2.I(0);
+                ia9Var.I(0);
+                ((ia9) mb7Var.e).start();
+            } else {
+                if (z) {
+                    ia9Var = ia9Var2;
                 }
-                if (x8bVar.g == null) {
-                    return;
-                }
-                f();
-                String str = this.r.g + "_" + selectedDate;
-                vl1 vl1Var = (vl1) tb7Var.w.i(str);
-                if (vl1Var != null) {
-                    this.r.e = vl1Var;
-                    g(false);
-                    return;
-                }
-                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                tL_loadAsyncGraph.token = this.r.g;
-                if (selectedDate != 0) {
-                    tL_loadAsyncGraph.x = selectedDate;
-                    tL_loadAsyncGraph.flags |= 1;
-                }
-                k9b k9bVar = new k9b();
-                tb7Var.x = k9bVar;
-                tb7Var.f.getClass();
-                k9bVar.a = RecyclerView.S(this);
-                sg0Var.u0.d(true, false);
-                i = ((e) tb7Var).currentAccount;
-                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new ua5(this, str, k9bVar, (byte) 15), null, null, 0, tb7Var.a.stats_dc, 1, true);
-                i2 = ((e) tb7Var).currentAccount;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                i3 = ((e) tb7Var).classGuid;
-                connectionsManager.bindRequestToGuid(sendRequest, i3);
+                mb7Var.e = ia9Var;
+                ia9Var.I(ia9Var.e[0] - 1);
             }
+            this.d = false;
+            setContentDescription(hoVar.i);
         }
     }
 
-    @Override // v8b
-    public final void f() {
-        tb7 tb7Var = this.w.d;
-        k9b k9bVar = tb7Var.x;
-        if (k9bVar != null) {
-            k9bVar.b = true;
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.E8));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = kh6.a0;
+        ho hoVar = this.a;
+        mb7 mb7Var = this.c;
+        if (z) {
+            mb7Var.setBounds(getMeasuredWidth() - bm.M(41.0f), js8.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - bm.M(17.0f), (bm.M(24.0f) + getMeasuredHeight()) / 2);
+            hoVar.setBounds(0, 0, getMeasuredWidth() - bm.M(59.0f), getMeasuredHeight());
+        } else {
+            mb7Var.setBounds(bm.M(17.0f), js8.E(24.0f, getMeasuredHeight(), 2), bm.M(41.0f), (bm.M(24.0f) + getMeasuredHeight()) / 2);
+            hoVar.setBounds(bm.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
         }
-        int childCount = tb7Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = tb7Var.f.getChildAt(i);
-            if (childAt instanceof v8b) {
-                ((v8b) childAt).b.u0.d(false, true);
+        hoVar.draw(canvas);
+        mb7Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            ho hoVar = this.a;
+            if (hoVar != null) {
+                hoVar.u(nwb.w0(nwb.E8, this.b));
+                invalidate();
             }
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

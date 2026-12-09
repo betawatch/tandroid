@@ -1,57 +1,42 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class elb extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ fe1 b;
-    public final /* synthetic */ ad3 c;
-    public final /* synthetic */ sg9 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class elb extends at5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public elb(sg9 sg9Var, String str, fe1 fe1Var, ad3 ad3Var) {
-        this.d = sg9Var;
-        this.a = str;
-        this.b = fe1Var;
-        this.c = ad3Var;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        sg9 sg9Var = this.d;
-        try {
-            ou9 c = hlb.c(c8f.a(this.b), new sg9(this.a, (byte) 1));
-            Object obj = sg9Var.b;
-            return new flb(c, null);
-        } catch (ilb e) {
-            Object obj2 = sg9Var.b;
-            return new flb(null, e);
-        }
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        flb flbVar = (flb) obj;
-        Object obj2 = this.d.b;
-        ou9 ou9Var = flbVar.a;
-        ad3 ad3Var = this.c;
-        if (ou9Var != null) {
-            p pVar = (p) ad3Var.b;
-            if (pVar.R0) {
-                return;
+    public elb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new blb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new dlb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
             }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) ou9Var.c, (String) ou9Var.b);
-            ul.e3(new k58(ad3Var, (byte) 7));
-            return;
         }
-        ilb ilbVar = flbVar.b;
-        if (ilbVar != null) {
-            ad3Var.R(ilbVar);
-        } else {
-            ad3Var.R(new RuntimeException("Somehow got neither a token response or an error response"));
+    }
+
+    @Override // at5
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((alb) arrayList.get(i)).c(imageReceiver.e);
+                ((alb) arrayList.get(i)).b(true);
+            }
         }
     }
 }

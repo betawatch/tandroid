@@ -1,111 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class t87 extends m64 {
-    public final Paint n;
-    private Path r;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class t87 implements Menu {
+    public final wz5 a;
+    public final nw0 b;
+    public final Runnable c;
+    public final gh0 d;
 
-    public t87(u87 u87Var, Context context) {
-        super(u87Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public t87(wz5 wz5Var, jw3 jw3Var) {
+        Objects.requireNonNull(jw3Var);
+        nw0 nw0Var = new nw0(jw3Var, (byte) 1);
+        Runnable onPremiumMenuLockClickListener = jw3Var.getOnPremiumMenuLockClickListener();
+        gh0 gh0Var = new gh0(jw3Var, (byte) 4);
+        this.a = wz5Var;
+        this.b = nw0Var;
+        this.c = onPremiumMenuLockClickListener;
+        this.d = gh0Var;
     }
 
-    @Override // m64
-    public final int a(float f, float f2) {
-        float M = ul.M(1.0f);
-        float M2 = ul.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float measuredHeight = getMeasuredHeight() - f4;
-        float f5 = (measuredHeight / 2.0f) + f3;
-        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
-            return 1;
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        if (i2 != R.id.menu_quote || ((Boolean) this.d.run()).booleanValue()) {
+            Runnable runnable = this.c;
+            if ((i2 != R.id.menu_regular || runnable == null) && (runnable == null || !vp4.r.contains(Integer.valueOf(i2)) || !xi7.s1(njc.t0).N3())) {
+                v23 v23Var = new v23(this, i2, (byte) 26);
+                wz5 wz5Var = this.a;
+                wz5Var.b(0, charSequence, v23Var, false);
+                if (runnable != null && vp4.r.contains(Integer.valueOf(i2))) {
+                    wz5Var.P(runnable);
+                }
+            }
         }
-        float f6 = f3 + measuredWidth;
-        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
-            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
-        }
-        return 2;
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float M = ul.M(2.0f);
-        float O = ul.O(5.66f);
-        float M2 = M + O + ul.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = ul.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = ul.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (ul.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + ul.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        return 0;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
+        return false;
+    }
+
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return false;
+    }
+
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return false;
+    }
+
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return false;
+    }
+
+    @Override // android.view.Menu
+    public final int size() {
+        return 0;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+    }
+
+    @Override // android.view.Menu
+    public final void setQwertyMode(boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        add(i, i2, i3, kh6.M0(i4, null));
+        return null;
     }
 }

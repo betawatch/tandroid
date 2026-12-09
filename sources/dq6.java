@@ -1,63 +1,331 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class dq6 {
+    public final xo3 a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class dq6 extends ReplacementSpan {
-    public static final /* synthetic */ int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
-
-    public dq6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
+    public dq6(ccd ccdVar, ecd ecdVar, ks8 ks8Var) {
+        this.a = new xo3((Object) ccdVar, (Object) ecdVar, (Object) ks8Var, (byte) 16);
     }
 
-    public static dq6 a(String str, int i, float f) {
-        c46 a;
-        if (str == null || str.isEmpty() || (a = c46.a(str, f, true)) == null) {
-            return null;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0116  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0127  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0142  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x014b  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0159  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0166  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0182  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0190  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x019a  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x01b2  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x01b9  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x01c0  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x01c8  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x01d5  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x01e1  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x01ed  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x01f5  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(xo3 xo3Var, Object obj, Object obj2) {
+        int i;
+        int size;
+        int h;
+        ecd ecdVar;
+        int size2;
+        int h2;
+        ccd ccdVar = (ccd) xo3Var.b;
+        int i2 = de4.c;
+        int i3 = 1;
+        int g = xm2.g(1);
+        dcd dcdVar = gcd.d;
+        if (ccdVar == dcdVar) {
+            g <<= 1;
         }
-        return new dq6(str, a.a, a.b, a.c, i, a.d);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
+        switch (ccdVar.ordinal()) {
+            case 0:
+                ((Double) obj).getClass();
+                i = 8;
+                int i4 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                    g2 <<= 1;
+                }
+                switch (ecdVar.ordinal()) {
+                    case 0:
+                        ((Double) obj2).getClass();
+                        i3 = 8;
+                        break;
+                    case 1:
+                        ((Float) obj2).getClass();
+                        i3 = 4;
+                        break;
+                    case 2:
+                        i3 = xm2.i(((Long) obj2).longValue());
+                        break;
+                    case 3:
+                        i3 = xm2.i(((Long) obj2).longValue());
+                        break;
+                    case 4:
+                        i3 = xm2.i(((Integer) obj2).intValue());
+                        break;
+                    case 5:
+                        ((Long) obj2).getClass();
+                        i3 = 8;
+                        break;
+                    case 6:
+                        ((Integer) obj2).getClass();
+                        i3 = 4;
+                        break;
+                    case 7:
+                        ((Boolean) obj2).getClass();
+                        break;
+                    case 8:
+                        if (obj2 instanceof w61) {
+                            size2 = ((w61) obj2).size();
+                            h2 = xm2.h(size2);
+                            i3 = h2 + size2;
+                            break;
+                        } else {
+                            i3 = xm2.f((String) obj2);
+                        }
+                    case 9:
+                        i3 = ((ly4) ((p3) obj2)).a(null);
+                        break;
+                    case 10:
+                        size2 = ((ly4) ((p3) obj2)).a(null);
+                        h2 = xm2.h(size2);
+                        i3 = h2 + size2;
+                        break;
+                    case 11:
+                        if (obj2 instanceof w61) {
+                            size2 = ((w61) obj2).size();
+                            h2 = xm2.h(size2);
+                        } else {
+                            size2 = ((byte[]) obj2).length;
+                            h2 = xm2.h(size2);
+                        }
+                        i3 = h2 + size2;
+                        break;
+                    case 12:
+                        i3 = xm2.h(((Integer) obj2).intValue());
+                        break;
+                    case 13:
+                        i3 = xm2.i(((Integer) obj2).intValue());
+                        break;
+                    case 14:
+                        ((Integer) obj2).getClass();
+                        i3 = 4;
+                        break;
+                    case 15:
+                        ((Long) obj2).getClass();
+                        i3 = 8;
+                        break;
+                    case 16:
+                        int intValue = ((Integer) obj2).intValue();
+                        i3 = xm2.h((intValue << 1) ^ (intValue >> 31));
+                        break;
+                    case 17:
+                        long longValue = ((Long) obj2).longValue();
+                        i3 = xm2.i((longValue << 1) ^ (longValue >> 63));
+                        break;
+                    default:
+                        ul4.j("There is no way to get here, but the compiler thinks otherwise.");
+                        break;
+                }
+            case 1:
+                ((Float) obj).getClass();
+                i = 4;
+                int i42 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 2:
+                i = xm2.i(((Long) obj).longValue());
+                int i422 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 3:
+                i = xm2.i(((Long) obj).longValue());
+                int i4222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 4:
+                i = xm2.i(((Integer) obj).intValue());
+                int i42222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 5:
+                ((Long) obj).getClass();
+                i = 8;
+                int i422222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 6:
+                ((Integer) obj).getClass();
+                i = 4;
+                int i4222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 7:
+                ((Boolean) obj).getClass();
+                i = 1;
+                int i42222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 8:
+                if (obj instanceof w61) {
+                    size = ((w61) obj).size();
+                    h = xm2.h(size);
+                    i = size + h;
+                    int i422222222 = i + g;
+                    ecdVar = (ecd) xo3Var.c;
+                    int g222222222 = xm2.g(2);
+                    if (ecdVar == dcdVar) {
+                    }
+                    switch (ecdVar.ordinal()) {
+                    }
+                } else {
+                    i = xm2.f((String) obj);
+                    int i4222222222 = i + g;
+                    ecdVar = (ecd) xo3Var.c;
+                    int g2222222222 = xm2.g(2);
+                    if (ecdVar == dcdVar) {
+                    }
+                    switch (ecdVar.ordinal()) {
+                    }
+                }
+            case 9:
+                i = ((ly4) ((p3) obj)).a(null);
+                int i42222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 10:
+                size = ((ly4) ((p3) obj)).a(null);
+                h = xm2.h(size);
+                i = size + h;
+                int i422222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 11:
+                if (obj instanceof w61) {
+                    size = ((w61) obj).size();
+                    h = xm2.h(size);
+                } else {
+                    size = ((byte[]) obj).length;
+                    h = xm2.h(size);
+                }
+                i = size + h;
+                int i4222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 12:
+                i = xm2.h(((Integer) obj).intValue());
+                int i42222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 13:
+                i = xm2.i(((Integer) obj).intValue());
+                int i422222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g222222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 14:
+                ((Integer) obj).getClass();
+                i = 4;
+                int i4222222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2222222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 15:
+                ((Long) obj).getClass();
+                i = 8;
+                int i42222222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g22222222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 16:
+                int intValue2 = ((Integer) obj).intValue();
+                i = xm2.h((intValue2 << 1) ^ (intValue2 >> 31));
+                int i422222222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g222222222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            case 17:
+                long longValue2 = ((Long) obj).longValue();
+                i = xm2.i((longValue2 << 1) ^ (longValue2 >> 63));
+                int i4222222222222222222 = i + g;
+                ecdVar = (ecd) xo3Var.c;
+                int g2222222222222222222 = xm2.g(2);
+                if (ecdVar == dcdVar) {
+                }
+                switch (ecdVar.ordinal()) {
+                }
+            default:
+                ul4.j("There is no way to get here, but the compiler thinks otherwise.");
+                break;
         }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
-        }
-        return this.c;
+        return 0;
     }
 }

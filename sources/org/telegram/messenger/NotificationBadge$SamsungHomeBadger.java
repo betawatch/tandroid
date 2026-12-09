@@ -8,9 +8,9 @@ import android.net.Uri;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class NotificationBadge$SamsungHomeBadger implements mt7 {
+public class NotificationBadge$SamsungHomeBadger implements ru7 {
     public static final String[] a = {"_id", "class"};
     public static NotificationBadge$DefaultBadger b;
 
@@ -24,7 +24,7 @@ public class NotificationBadge$SamsungHomeBadger implements mt7 {
         return contentValues;
     }
 
-    @Override // mt7
+    @Override // ru7
     public final void a(int i) {
         try {
             NotificationBadge$DefaultBadger notificationBadge$DefaultBadger = b;
@@ -39,18 +39,18 @@ public class NotificationBadge$SamsungHomeBadger implements mt7 {
         ContentResolver contentResolver = a.b.getContentResolver();
         Cursor cursor = null;
         try {
-            cursor = contentResolver.query(parse, a, "package=?", new String[]{ot7.d.getPackageName()}, null);
+            cursor = contentResolver.query(parse, a, "package=?", new String[]{tu7.d.getPackageName()}, null);
             if (cursor != null) {
-                String className = ot7.d.getClassName();
+                String className = tu7.d.getClassName();
                 boolean z = false;
                 while (cursor.moveToNext()) {
-                    contentResolver.update(parse, c(ot7.d, i, false), "_id=?", new String[]{String.valueOf(cursor.getInt(0))});
+                    contentResolver.update(parse, c(tu7.d, i, false), "_id=?", new String[]{String.valueOf(cursor.getInt(0))});
                     if (className.equals(cursor.getString(cursor.getColumnIndex("class")))) {
                         z = true;
                     }
                 }
                 if (!z) {
-                    contentResolver.insert(parse, c(ot7.d, i, true));
+                    contentResolver.insert(parse, c(tu7.d, i, true));
                 }
             }
             if (cursor == null || cursor.isClosed()) {
@@ -61,7 +61,7 @@ public class NotificationBadge$SamsungHomeBadger implements mt7 {
         }
     }
 
-    @Override // mt7
+    @Override // ru7
     public final List b() {
         return Arrays.asList("com.sec.android.app.launcher", "com.sec.android.app.twlauncher");
     }

@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class bdf {
-    public static final bdf c = new bdf();
-    public volatile Thread a;
-    public volatile bdf b;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-    public bdf() {
-        bif.f.b(this, Thread.currentThread());
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class bdf {
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            vdd vddVar = (vdd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", vddVar.a);
+            bundle.putLong("event_timestamp", vddVar.b);
+            arrayList2.add(bundle);
+        }
+        return arrayList2;
     }
 }

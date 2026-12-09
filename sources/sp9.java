@@ -1,62 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class sp9 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+public final class sp9 {
+    public final /* synthetic */ jq9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sp9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public sp9(jq9 jq9Var) {
+        this.a = jq9Var;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    int i3 = ((tp9) this.b).L;
-                    if (mode == Integer.MIN_VALUE) {
-                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                    }
-                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public final void a(vl0 vl0Var) {
+        jq9 jq9Var = this.a;
+        ArrayList arrayList = jq9Var.u3;
+        int indexOf = arrayList.indexOf(vl0Var);
+        if (indexOf < 0 || !jq9.A3(vl0Var)) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        ttb textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                wo9 wo9Var = ((ws9) this.b).F;
-                if (wo9Var != null && (textSelectionHelper = wo9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                break;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                break;
+        int T3 = jq9Var.T3(indexOf);
+        if (T3 >= arrayList.size()) {
+            T3 = arrayList.size() - 1;
+        }
+        wo9 wo9Var = jq9Var.S3;
+        if (wo9Var != null) {
+            wo9Var.d();
+        }
+        while (T3 >= indexOf) {
+            arrayList.remove(T3);
+            T3--;
+        }
+        vl0 vl0Var2 = null;
+        vl0 vl0Var3 = indexOf > 0 ? (vl0) arrayList.get(indexOf - 1) : null;
+        if (vl0Var3 != null && !vl0Var3.i && !jq9.A3(vl0Var3) && !jq9.H3(vl0Var3.b)) {
+            vl0Var2 = vl0Var3;
+        }
+        if (arrayList.isEmpty()) {
+            vl0Var2 = new vl0(new TL_iv.pageBlockParagraph(), 0, 0);
+            arrayList.add(vl0Var2);
+        }
+        jq9Var.h3.O(false);
+        wo9 wo9Var2 = jq9Var.S3;
+        if (wo9Var2 != null) {
+            wo9Var2.h();
+        }
+        if (vl0Var2 != null) {
+            jq9Var.post(new dp9(jq9Var, vl0Var2, (byte) 23));
         }
     }
 }

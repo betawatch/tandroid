@@ -1,21 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class af4 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ df4 d;
+import java.util.ArrayList;
 
-    public af4(df4 df4Var, boolean z, String str, boolean z2) {
-        this.d = df4Var;
-        this.a = z;
-        this.b = str;
-        this.c = z2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class af4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hf4 b;
+
+    public /* synthetic */ af4(hf4 hf4Var, byte b) {
+        this.a = b;
+        this.b = hf4Var;
     }
 
-    public final void a() {
-        df4.K.b(new hb1(this, this.a, this.b, this.c, (byte) 2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hf4 hf4Var = this.b;
+        switch (b) {
+            case 0:
+                jf4[] jf4VarArr = hf4Var.c;
+                jf4[] jf4VarArr2 = hf4Var.b;
+                for (int i = 0; i < jf4VarArr2.length; i++) {
+                    if (((ArrayList) jf4VarArr2[i].d).size() > 0 || ((ArrayList) jf4VarArr[i].d).size() > 0) {
+                        mf4.b("download queue: dc" + (i + 1) + " account=" + hf4Var.currentAccount + " small_operations=" + ((ArrayList) jf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) jf4VarArr[i].d).size());
+                    }
+                }
+                if (o21.a) {
+                    hf4.K.a(hf4Var.I);
+                    hf4.K.c(hf4Var.I, 10000L);
+                    break;
+                }
+                break;
+            default:
+                hf4Var.getNotificationCenter().k(dv7.g5, new Object[0]);
+                break;
+        }
     }
 }

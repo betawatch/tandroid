@@ -1,24 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ub5 extends View {
-    public final /* synthetic */ td5 a;
+public final /* synthetic */ class ub5 implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xe5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ub5(td5 td5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = td5Var;
+    public /* synthetic */ ub5(xe5 xe5Var, byte b) {
+        this.a = b;
+        this.b = xe5Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.a.D0();
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        xe5 xe5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    xi7.s1(xe5Var.j1.a).Z3(updates, false);
+                } else {
+                    xe5Var.getClass();
+                }
+                bm.f3(new lb5(xe5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    xi7.s1(xe5Var.j1.a).Z3(updates, false);
+                    break;
+                }
+                break;
         }
     }
 }

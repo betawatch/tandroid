@@ -1,16 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class d74 {
-    public final v39 a;
+import java.util.UUID;
 
-    public d74(v39 v39Var) {
-        v39Var.getClass();
-        this.a = v39Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class d74 implements ut3 {
+    public final tt3 a;
+
+    public d74(tt3 tt3Var) {
+        this.a = tt3Var;
     }
 
-    public final void a(zga zgaVar) {
-        ((ycc) ((xcc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new v54("json"), new du3(this, (byte) 11)).a(sa0.a(zgaVar), new fpb((byte) 26));
+    @Override // ut3
+    public final UUID a() {
+        return x61.b;
+    }
+
+    @Override // ut3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // ut3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // ut3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // ut3
+    public final tt3 g() {
+        return this.a;
+    }
+
+    @Override // ut3
+    public final yu4 h() {
+        return null;
+    }
+
+    @Override // ut3
+    public final void c(xt3 xt3Var) {
+    }
+
+    @Override // ut3
+    public final void d(xt3 xt3Var) {
     }
 }

@@ -1,9 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface j43 {
-    void F(Object obj);
+import android.content.Context;
 
-    void onResult(Object obj);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class j43 implements f59 {
+    public final /* synthetic */ byte a;
+    public final u9 b;
+
+    public /* synthetic */ j43(u9 u9Var, byte b) {
+        this.a = b;
+        this.b = u9Var;
+    }
+
+    @Override // f59
+    public final Object get() {
+        byte b = this.a;
+        u9 u9Var = this.b;
+        switch (b) {
+            case 0:
+                return new j37((Context) u9Var.a, new yje(), new egf((byte) 28), false, (byte) 26);
+            default:
+                String packageName = ((Context) u9Var.a).getPackageName();
+                if (packageName != null) {
+                    return packageName;
+                }
+                c9d.i("Cannot return null from a non-@Nullable @Provides method");
+                return null;
+        }
+    }
 }

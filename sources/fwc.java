@@ -1,108 +1,100 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fwc {
-    public final hm a;
-    public ValueAnimator b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public final suc k;
-    public final int l;
-    public int m = 0;
-    public float n = 0.0f;
-    public int o;
-    public int p;
-    public boolean q;
-    public ValueAnimator r;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fwc implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mwc b;
 
-    public fwc(TLRPC.User user, suc sucVar, int i) {
-        this.k = sucVar;
-        this.l = i;
-        boolean e = wc6.e(512);
-        long o = ijc.o(user);
-        if (!e || o == 0) {
-            return;
-        }
-        hm hmVar = new hm(i, 13, sucVar, false);
-        this.a = hmVar;
-        hmVar.j(o, false);
-        hmVar.k(-16777216);
-        hmVar.w = this.m;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.b = ofFloat;
-        ofFloat.addUpdateListener(new scb(this, sucVar, (byte) 6));
-        this.e = ul.M(12.0f) + this.c;
-        this.f = ul.M(12.0f) + this.d;
-        SecureRandom secureRandom = Utilities.b;
-        this.c = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-        this.d = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-        this.b.setInterpolator(new LinearInterpolator());
-        this.b.addListener(new ewc(this));
-        this.b.setDuration(2000L);
+    public /* synthetic */ fwc(mwc mwcVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
     }
 
-    public final void a(Canvas canvas) {
-        hm hmVar = this.a;
-        if (hmVar == null) {
-            return;
-        }
-        canvas.save();
-        float f = this.n;
-        canvas.scale(f, f, this.o / 2.0f, ul.M(300.0f));
-        canvas.translate(this.i - this.p, this.j);
-        int i = this.g;
-        int i2 = this.h;
-        int i3 = this.l;
-        hmVar.setBounds(i, i2, i + i3, i3 + i2);
-        hmVar.w = this.m;
-        hmVar.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void b(int i, int i2) {
-        am amVar;
-        hm hmVar = this.a;
-        if (hmVar != null) {
-            this.i = i;
-            this.j = i2;
-            this.k.invalidate();
-            if (this.q) {
-                return;
-            }
-            byte b = 0;
-            Drawable drawable = hmVar.f[0];
-            if (!(drawable instanceof jm) || ((amVar = ((jm) drawable).k) != null && amVar.C())) {
-                byte b2 = 1;
-                this.q = true;
-                this.p = this.i > this.o / 2 ? ul.M(12.0f) : -ul.M(12.0f);
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.setInterpolator(new n63(0.34d, 1.36d, 0.64d, 1.0d));
-                ofFloat.addUpdateListener(new dwc(this, b));
-                ofFloat.setDuration(350L);
-                ofFloat.setStartDelay(180L);
-                ofFloat.start();
-                ValueAnimator ofInt = ValueAnimator.ofInt(0, yt7.d4, yt7.d4);
-                ofInt.setInterpolator(n63.f);
-                ofInt.addUpdateListener(new dwc(this, b2));
-                ofInt.setStartDelay(180L);
-                ofInt.setDuration(350L);
-                ofInt.start();
-            }
+    @Override // glc
+    public final void a(Object obj) {
+        pwc pwcVar;
+        int I0;
+        byte b = this.a;
+        byte b2 = 0;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (mwcVar.c == 3 && (pwcVar = mwcVar.h) != null) {
+                    pwcVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        mwcVar.n = str;
+                        mwcVar.h.r(str);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!mwcVar.n.trim().isEmpty()) {
+                    c cVar = mwcVar.b;
+                    String trim = mwcVar.n.trim();
+                    if (!trim.isEmpty() && mwcVar.h != null) {
+                        bm.r(mwcVar.m0);
+                        bm.r(mwcVar.l0);
+                        Drawable drawable = null;
+                        if (gcf.a == mwcVar) {
+                            gcf.a = null;
+                        }
+                        mq3 mq3Var = mwcVar.f;
+                        if (mq3Var != null) {
+                            mq3Var.c();
+                            mwcVar.f = null;
+                        }
+                        cp3 cp3Var = mwcVar.d;
+                        if (cp3Var != null) {
+                            cp3Var.d();
+                            mwcVar.d = null;
+                        }
+                        mwcVar.e = null;
+                        mwcVar.c = (byte) 3;
+                        mf4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        mwcVar.h.setListening(false);
+                        cVar.e();
+                        if (mwcVar.H == null) {
+                            mwcVar.H = trim;
+                        }
+                        boolean z = obj instanceof io3;
+                        mwcVar.h.setStyleLabel(z ? ((io3) obj).a() : null);
+                        pwc pwcVar2 = mwcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            io3 io3Var = (io3) obj;
+                            long j = io3Var.b;
+                            if (j != 0) {
+                                drawable = qm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (io3Var.d) {
+                                drawable = new sc(chatActivityEnterView.getContext());
+                                if (nwb.I.o()) {
+                                    I0 = -1;
+                                } else {
+                                    int i = nwb.G6;
+                                    int i2 = ChatActivityEnterView.W7;
+                                    I0 = chatActivityEnterView.I0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        pwcVar2.setStyleIcon(drawable);
+                        mwcVar.h.setReview(true);
+                        mwcVar.h.setBusy(true);
+                        cVar.f(obj, mwcVar.H, new fwc(mwcVar, b2));
+                        bm.g3(mwcVar.I, 400L);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

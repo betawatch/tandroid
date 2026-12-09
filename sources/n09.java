@@ -1,34 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b19 b;
-    public final /* synthetic */ int c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-    public /* synthetic */ n09(b19 b19Var, int i, byte b) {
-        this.a = b;
-        this.b = b19Var;
-        this.c = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class n09 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public n09(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        b19 b19Var = this.b;
-        switch (b) {
-            case 0:
-                b19Var.f.scrollBy(0, i);
-                break;
-            default:
-                ya yaVar = b19Var.f;
-                if (yaVar != null) {
-                    yaVar.setSpanCount(i);
-                    break;
-                }
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof n09) && this.f == ((n09) obj).f;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public n09(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public n09(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public n09(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

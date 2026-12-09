@@ -1,70 +1,138 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import android.util.SparseIntArray;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class if7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ut7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class if7 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xi7 b;
 
-    public /* synthetic */ if7(qh7 qh7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
-        this.d = qh7Var;
-        this.b = i;
-        this.e = chat;
-        this.f = user;
-        this.c = z;
+    public /* synthetic */ if7(xi7 xi7Var, byte b) {
+        this.a = b;
+        this.b = xi7Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005d, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0062, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c3, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L67;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x00c8, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L57;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        TLRPC.Dialog dialog;
+        int i;
+        int i2;
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        ut7 ut7Var = this.d;
+        xi7 xi7Var = this.b;
         switch (b) {
             case 0:
-                qh7 qh7Var = (qh7) ut7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                qh7Var.getClass();
-                if (tL_error == null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Integer.valueOf(this.b));
-                    qh7Var.getMessagesStorage().f2(chat != null ? -chat.id : user.id, arrayList, !this.c, -1, 0, false, null);
-                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) obj;
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) obj2;
+                di7 di7Var = xi7Var.t4;
+                int i3 = di7Var == null ? Integer.MIN_VALUE : di7Var.j.get(dialog2.id, TLObject.FLAG_31);
+                di7 di7Var2 = xi7Var.t4;
+                int i4 = di7Var2 == null ? Integer.MIN_VALUE : di7Var2.j.get(dialog3.id, TLObject.FLAG_31);
+                if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
+                    break;
+                } else {
                     break;
                 }
-                break;
+                if (i3 != Integer.MIN_VALUE) {
+                    if (i4 != Integer.MIN_VALUE) {
+                        if (i3 <= i4) {
+                            if (i3 >= i4) {
+                                return 0;
+                            }
+                        }
+                        return 1;
+                    }
+                    return -1;
+                }
+                if (i4 == Integer.MIN_VALUE) {
+                    dy6 mediaDataController = xi7Var.getMediaDataController();
+                    long i5 = gi3.i(dialog2, mediaDataController.T(dialog2.id, 0L));
+                    long i6 = gi3.i(dialog3, mediaDataController.T(dialog3.id, 0L));
+                    if (i5 >= i6) {
+                        if (i5 <= i6) {
+                            return 0;
+                        }
+                        return -1;
+                    }
+                }
+                return 1;
             case 1:
-                ul.e3(new p65((rr7) ut7Var, tLObject, (nr7) obj2, this.b, (String) obj, this.c));
+                TLRPC.Dialog dialog4 = (TLRPC.Dialog) obj;
+                TLRPC.Dialog dialog5 = (TLRPC.Dialog) obj2;
+                if (!(dialog4 instanceof TLRPC.TL_dialogFolder)) {
+                    break;
+                } else {
+                    break;
+                }
+                if (dialog4.pinned) {
+                    if (dialog5.pinned) {
+                        int i7 = dialog4.pinnedNum;
+                        int i8 = dialog5.pinnedNum;
+                        if (i7 >= i8) {
+                            if (i7 <= i8) {
+                                return 0;
+                            }
+                        }
+                        return 1;
+                    }
+                    return -1;
+                }
+                if (!dialog5.pinned) {
+                    dy6 mediaDataController2 = xi7Var.getMediaDataController();
+                    long i9 = gi3.i(dialog4, mediaDataController2.T(dialog4.id, 0L));
+                    long i10 = gi3.i(dialog5, mediaDataController2.T(dialog5.id, 0L));
+                    if (i9 >= i10) {
+                        if (i9 <= i10) {
+                            return 0;
+                        }
+                        return -1;
+                    }
+                }
+                return 1;
+            case 2:
+                ci7 ci7Var = (ci7) obj2;
+                TLRPC.Dialog dialog6 = ((ci7) obj).d;
+                if (dialog6 != null && (dialog = ci7Var.d) != null) {
+                    return xi7Var.v4.compare(dialog6, dialog);
+                }
+                if (ci7Var.d != null) {
+                    return 1;
+                }
+                return dialog6 != null ? -1 : 0;
+            case 3:
+                SparseIntArray sparseIntArray = xi7Var.H0;
+                i = sparseIntArray.get(((ut8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray.get(((ut8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
             default:
-                ul.e3(new p65((zf8) ut7Var, (String) obj2, this.b, tLObject, this.c, (TLRPC.User) obj));
+                SparseIntArray sparseIntArray2 = xi7Var.G0;
+                i = sparseIntArray2.get(((ut8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray2.get(((ut8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
         }
-    }
-
-    public /* synthetic */ if7(rr7 rr7Var, nr7 nr7Var, int i, String str, boolean z) {
-        this.d = rr7Var;
-        this.e = nr7Var;
-        this.b = i;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ if7(zf8 zf8Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = zf8Var;
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.f = user;
+        return i - i2;
     }
 }

@@ -1,142 +1,112 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import java.io.StringReader;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserFactory;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class srd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public abstract class srd {
+    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
+    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
+    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract jsd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005e, code lost:
+    
+        if (r6 == (-1)) goto L22;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static xi2 a(String str) {
+        XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
+        newPullParser.setInput(new StringReader(str));
+        newPullParser.next();
+        if (!xcf.c(newPullParser, "x:xmpmeta")) {
+            throw c68.a("Couldn't find xmp metadata", null);
+        }
+        au5 au5Var = cu5.b;
+        mh9 mh9Var = mh9.e;
+        long j = -9223372036854775807L;
+        loop0: while (true) {
+            newPullParser.next();
+            if (xcf.c(newPullParser, "rdf:Description")) {
+                int i = 0;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= 4) {
+                        break loop0;
+                    }
+                    String a2 = xcf.a(newPullParser, a[i2]);
+                    if (a2 == null) {
+                        i2++;
+                    } else {
+                        if (Integer.parseInt(a2) != 1) {
+                            break;
+                        }
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= 4) {
+                                break;
+                            }
+                            String a3 = xcf.a(newPullParser, b[i3]);
+                            if (a3 != null) {
+                                j = Long.parseLong(a3);
+                            } else {
+                                i3++;
+                            }
+                        }
+                        j = -9223372036854775807L;
+                        while (true) {
+                            if (i >= 2) {
+                                au5 au5Var2 = cu5.b;
+                                mh9Var = mh9.e;
+                                break;
+                            }
+                            String a4 = xcf.a(newPullParser, c[i]);
+                            if (a4 != null) {
+                                mh9Var = cu5.v(new ln7("image/jpeg", "Primary", 0L, 0L), new ln7("video/mp4", "MotionPhoto", Long.parseLong(a4), 0L));
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            } else if (xcf.c(newPullParser, "Container:Directory")) {
+                mh9Var = b(newPullParser, "Container", "Item");
+            } else if (xcf.c(newPullParser, "GContainer:Directory")) {
+                mh9Var = b(newPullParser, "GContainer", "GContainerItem");
+            }
+            if (xcf.b(newPullParser, "x:xmpmeta")) {
+                if (!mh9Var.isEmpty()) {
+                    return new xi2(j, (Object) mh9Var, (byte) 3);
+                }
+            }
+        }
         return null;
     }
 
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
+    public static mh9 b(XmlPullParser xmlPullParser, String str, String str2) {
+        zt5 p = cu5.p();
+        String concat = str.concat(":Item");
+        String concat2 = str.concat(":Directory");
+        do {
+            xmlPullParser.next();
+            if (xcf.c(xmlPullParser, concat)) {
+                String concat3 = str2.concat(":Mime");
+                String concat4 = str2.concat(":Semantic");
+                String concat5 = str2.concat(":Length");
+                String concat6 = str2.concat(":Padding");
+                String a2 = xcf.a(xmlPullParser, concat3);
+                String a3 = xcf.a(xmlPullParser, concat4);
+                String a4 = xcf.a(xmlPullParser, concat5);
+                String a5 = xcf.a(xmlPullParser, concat6);
+                if (a2 == null || a3 == null) {
+                    return mh9.e;
+                }
+                p.c(new ln7(a2, a3, a4 != null ? Long.parseLong(a4) : 0L, a5 != null ? Long.parseLong(a5) : 0L));
             }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
-        }
-        h(objArr);
-        return objArr;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+        } while (!xcf.b(xmlPullParser, concat2));
+        return p.f();
     }
 }

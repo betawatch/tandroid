@@ -1,36 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tk8 b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ rk8(tk8 tk8Var, byte b) {
-        this.a = b;
-        this.b = tk8Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class rk8 extends gbb {
+    private final Path t0;
+    public boolean u0;
+    public final gn v0;
+    public final /* synthetic */ PhotoViewer w0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new gn(this, 0L, 420L, t63.h);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tk8 tk8Var = this.b;
-        switch (b) {
-            case 0:
-                tk8Var.d.a(false);
-                break;
-            default:
-                Runnable runnable = tk8Var.I;
-                tk8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = tk8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
         }
+        invalidate();
+    }
+
+    @Override // gbb, l61, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        this.t0.addRoundRect(this.n0, bm.M(this.r0), bm.M(this.r0), Path.Direction.CW);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
+        }
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(nwb.r1(d, -1));
+        }
+        setTextColor(vo2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

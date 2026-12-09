@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.view.DisplayCutout;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mr3 extends vz5 {
-    public final lr3 e;
+public final class mr3 {
+    public final DisplayCutout a;
 
-    public mr3(lr3 lr3Var) {
-        this.e = lr3Var;
+    public mr3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override // vz5
-    public final boolean k() {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mr3.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((mr3) obj).a);
     }
 
-    @Override // vz5
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

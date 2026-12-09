@@ -1,36 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum t3c extends m4c {
+public enum t3c extends g5c {
     public t3c() {
-        super("AfterDoctypeName", 53);
+        super("AfterAttributeName", 35);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        boolean j = pl1Var.j();
-        h2c h2cVar = m4c.a;
-        if (j) {
-            w1cVar.l(this);
-            w1cVar.j();
-            w1cVar.c = h2cVar;
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        s3c s3cVar = g5c.Y;
+        if (d == 0) {
+            q2cVar.m(this);
+            q2cVar.i.u((char) 65533);
+            q2cVar.c = s3cVar;
             return;
         }
-        if (pl1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            pl1Var.a();
-            return;
-        }
-        if (pl1Var.m('>')) {
-            w1cVar.j();
-            w1cVar.a(h2cVar);
-        } else if (pl1Var.l("PUBLIC")) {
-            w1cVar.c = m4c.s0;
-        } else if (pl1Var.l("SYSTEM")) {
-            w1cVar.c = m4c.y0;
-        } else {
-            w1cVar.m(this);
-            w1cVar.a(m4c.D0);
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    q2cVar.c = g5c.f0;
+                    return;
+                }
+                b3c b3cVar = g5c.a;
+                if (d == 65535) {
+                    q2cVar.l(this);
+                    q2cVar.c = b3cVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case dv7.w0 /* 60 */:
+                        break;
+                    case dv7.x0 /* 61 */:
+                        q2cVar.c = g5c.a0;
+                        break;
+                    case dv7.y0 /* 62 */:
+                        q2cVar.k();
+                        q2cVar.c = b3cVar;
+                        break;
+                    default:
+                        q2cVar.i.A();
+                        ul1Var.q();
+                        q2cVar.c = s3cVar;
+                        break;
+                }
+                return;
+            }
+            q2cVar.m(this);
+            q2cVar.i.A();
+            q2cVar.i.u(d);
+            q2cVar.c = s3cVar;
         }
     }
 }

@@ -1,154 +1,59 @@
 // default package
 
-import android.R;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.StaticLayout;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class wr4 {
-    public final qd2 a;
-    public final z51 d;
-    public int f;
-    public kg0 g;
-    public lf6 h;
-    public final Path b = new Path();
-    public final Rect c = new Rect();
-    public final RectF e = new RectF();
+    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
+    public final b74 a;
+    public final byte b;
 
-    public wr4(qd2 qd2Var) {
-        this.a = qd2Var;
-        this.d = new z51(qd2Var, 0.8f, 1.4f);
+    public wr4(int i) {
+        int i2 = (i >> 3) & 3;
+        if (i2 < 0 || i2 >= 4) {
+            mc8.i();
+            throw null;
+        }
+        this.a = b74.e[i2];
+        this.b = (byte) (i & 7);
     }
 
-    public final void a(Canvas canvas, boolean z) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        kg0 kg0Var = this.g;
-        Rect rect = this.c;
-        if (kg0Var != null) {
-            kg0Var.setBounds(rect);
-            this.g.draw(canvas);
-        }
-        lf6 lf6Var = this.h;
-        if (z) {
-            if (lf6Var == null) {
-                lf6 lf6Var2 = new lf6();
-                this.h = lf6Var2;
-                lf6Var2.D = true;
-            } else if (lf6Var.c() || this.h.d()) {
-                lf6 lf6Var3 = this.h;
-                lf6Var3.b = -1L;
-                lf6Var3.c = -1L;
+    public static wr4 a(int i, int i2) {
+        int bitCount;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i4 = 0;
+        for (int i5 = 0; i5 < 32; i5++) {
+            int[] iArr = c[i5];
+            int i6 = iArr[0];
+            if (i6 == i || i6 == i2) {
+                return new wr4(iArr[1]);
             }
-        } else if (lf6Var != null && !lf6Var.d() && !this.h.c()) {
-            this.h.a();
-        }
-        canvas.restore();
-        lf6 lf6Var4 = this.h;
-        if (lf6Var4 == null || lf6Var4.c()) {
-            return;
-        }
-        this.h.l(this.b);
-        this.h.g(svb.r1(0.7f, this.f), svb.r1(1.3f, this.f), svb.r1(1.5f, this.f), svb.r1(2.0f, this.f));
-        this.h.setBounds(rect);
-        canvas.save();
-        this.h.draw(canvas);
-        canvas.restore();
-        this.a.invalidate();
-    }
-
-    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
-        float M;
-        int M2 = ul.M(4.0f) + (((int) svb.X2.getTextSize()) << 1);
-        float max = Math.max(0, Math.min(6, fma.T0) - 1);
-        float min = Math.min(9, fma.T0);
-        float min2 = Math.min(3, fma.T0);
-        float f = -ul.M(f10.B(min, 9.0f, 2.66f, 4.0f));
-        float f2 = -ul.M(3.0f);
-        float M3 = ul.M(5.0f) + M2;
-        float lineWidth = staticLayoutArr[0].getLineWidth(0) + ul.M(r1);
-        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + ul.M(r1);
-        this.b.rewind();
-        if (!z) {
-            max = fma.T0 / 2.0f;
-        }
-        float M4 = ul.M(max) << 1;
-        RectF rectF = this.e;
-        rectF.set(f, f2, f + M4, M4 + f2);
-        this.b.arcTo(rectF, 180.0f, 90.0f);
-        float f3 = lineWidth - lineWidth2;
-        float max2 = Math.abs(f3) < ((float) ul.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
-        if (Math.abs(f3) > ul.M(r14)) {
-            float M5 = ul.M(min2) << 1;
-            if (lineWidth < lineWidth2) {
-                float A = xg4.A(M3, f2, 0.45f, f2);
-                M = ul.M(min) << 1;
-                rectF.set(max2 - M, f2, max2, f2 + M);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
-                this.b.arcTo(rectF, 180.0f, -90.0f);
-                float f4 = lineWidth2 - (M3 - A);
-                rectF.set(f4, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(f4, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            } else {
-                float A2 = xg4.A(M3, f2, 0.55f, f2);
-                float f5 = A2 - f2;
-                rectF.set(max2 - f5, f2, max2, A2);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                M = ul.M(min) << 1;
-                rectF.set(lineWidth - f5, f2, lineWidth, A2);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
-                this.b.arcTo(rectF, 270.0f, -90.0f);
-                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
+            int bitCount2 = Integer.bitCount(i ^ i6);
+            if (bitCount2 < i3) {
+                i4 = iArr[1];
+                i3 = bitCount2;
             }
-        } else {
-            M = ul.M(min) << 1;
-            float f6 = max2 - M;
-            rectF.set(f6, f2, max2, f2 + M);
-            this.b.arcTo(rectF, 270.0f, 90.0f);
-            rectF.set(f6, M3 - M, max2, M3);
-            this.b.arcTo(rectF, 0.0f, 90.0f);
-        }
-        rectF.set(f, M3 - M, M + f, M3);
-        this.b.arcTo(rectF, 90.0f, 90.0f);
-        this.b.close();
-        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
-    }
-
-    public final void c(int i) {
-        if (this.f != i) {
-            kg0 kg0Var = this.g;
-            if (kg0Var == null) {
-                this.g = svb.f0(i, 2, -1);
-            } else {
-                svb.H1(kg0Var, i, true);
+            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
+                i4 = iArr[1];
+                i3 = bitCount;
             }
-            this.g.setCallback(this.a);
-            this.f = i;
         }
+        if (i3 <= 3) {
+            return new wr4(i4);
+        }
+        return null;
     }
 
-    public final void d(boolean z) {
-        kg0 kg0Var;
-        Rect rect = this.c;
-        float centerX = rect.centerX();
-        float centerY = rect.centerY();
-        this.d.c(z);
-        if (z && (kg0Var = this.g) != null) {
-            kg0Var.setHotspot(centerX, centerY);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wr4)) {
+            return false;
         }
-        kg0 kg0Var2 = this.g;
-        if (kg0Var2 != null) {
-            kg0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
-        }
-        this.a.invalidate();
+        wr4 wr4Var = (wr4) obj;
+        return this.a == wr4Var.a && this.b == wr4Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a.ordinal() << 3) | this.b;
     }
 }

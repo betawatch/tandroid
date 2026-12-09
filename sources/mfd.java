@@ -1,20 +1,13 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mfd extends orb {
-    public final /* synthetic */ nrb d;
+public abstract class mfd {
+    public final lfd a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mfd(nrb nrbVar, eb4[] eb4VarArr, boolean z, int i) {
-        super(eb4VarArr, z, i);
-        this.d = nrbVar;
+    public mfd(lfd lfdVar) {
+        this.a = lfdVar;
     }
 
-    @Override // orb
-    public final void c(c45 c45Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(c45Var, taskCompletionSource);
-    }
+    public abstract void a();
 }

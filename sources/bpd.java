@@ -1,17 +1,6 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bpd {
-    public static final zi6 c = new zi6("MediaRouterOPTListener", null);
-    public final drd a;
-    public final ag9 b;
-
-    public bpd(drd drdVar) {
-        r4f.h(drdVar);
-        this.a = drdVar;
-        this.b = new ag9(Looper.getMainLooper(), (byte) 3);
-    }
+public final class bpd extends add {
 }

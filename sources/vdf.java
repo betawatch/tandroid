@@ -1,38 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class vdf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = wdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    eg6.i(to9.k(i2, "negative size: "));
-                    return;
-                }
-                a = wdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class vdf extends h55 {
+    @Override // qh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        return queryLocalInterface instanceof lce ? (lce) queryLocalInterface : new lce(iBinder);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : wdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    @Override // qh0
+    public final ib4[] f() {
+        return tsd.c;
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return wdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return wdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        eg6.i(to9.k(i2, "negative size: "));
-        return null;
+    @Override // qh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override // qh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // qh0
+    public final boolean x() {
+        return false;
     }
 }

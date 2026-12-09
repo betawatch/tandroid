@@ -1,108 +1,93 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class xr8 {
-    public static xr8 j;
-    public final wr8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public vr8 f;
-    public vr8 g;
-    public final vr8 h;
-    public int i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class xr8 extends lob implements tv4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ tv4 d;
 
-    public xr8() {
-        wr8 wr8Var = new wr8(svb.Ak, svb.Bk, svb.Ck, svb.Dk, null);
-        this.a = wr8Var;
-        wr8 wr8Var2 = new wr8(svb.Uk, svb.Vk, -1, -1, null);
-        this.b = wr8Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), wr8Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), wr8Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), wr8Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        wr8Var.a();
-        b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xr8(tv4 tv4Var, gz2 gz2Var, byte b) {
+        super(2, gz2Var);
+        this.a = b;
+        this.d = tv4Var;
     }
 
-    public static vr8 c(Drawable drawable, wr8 wr8Var) {
-        if (drawable == null) {
-            return null;
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        byte b = this.a;
+        tv4 tv4Var = this.d;
+        switch (b) {
+            case 0:
+                xr8 xr8Var = new xr8(tv4Var, gz2Var, (byte) 0);
+                xr8Var.c = obj;
+                return xr8Var;
+            default:
+                xr8 xr8Var2 = new xr8(tv4Var, gz2Var, (byte) 1);
+                xr8Var2.c = obj;
+                return xr8Var2;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        wr8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        wr8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, wr8Var.f);
-        wr8Var.f.setXfermode(null);
-        int[] iArr = wr8Var.l;
-        vr8 vr8Var = new vr8(a.b.getResources(), createBitmap);
-        vr8Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        vr8Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return vr8Var;
     }
 
-    public static xr8 d() {
-        xr8 xr8Var = j;
-        if (xr8Var != null) {
-            return xr8Var;
+    @Override // tv4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        whc whcVar = whc.a;
+        rp7 rp7Var = (rp7) obj;
+        gz2 gz2Var = (gz2) obj2;
+        switch (b) {
         }
-        xr8 xr8Var2 = new xr8();
-        j = xr8Var2;
-        return xr8Var2;
+        return ((xr8) create(rp7Var, gz2Var)).invokeSuspend(whcVar);
     }
 
-    public final vr8 a(vr8 vr8Var) {
-        wr8 wr8Var = this.a;
-        int[] iArr = wr8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = vr8Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? vr8Var : c(vr8Var.b, wr8Var);
-    }
-
-    public final void b() {
-        int i = svb.z9;
-        if (svb.x0(null, i, false) != this.i) {
-            this.i = svb.x0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        tv4 tv4Var = this.d;
+        c03 c03Var = c03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    f7f.b(obj);
+                    rp7 rp7Var = (rp7) this.c;
+                    this.b = true;
+                    obj = tv4Var.invoke(rp7Var, this);
+                    if (obj == c03Var) {
+                        return c03Var;
+                    }
+                } else {
+                    if (!z) {
+                        bqb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    f7f.b(obj);
+                }
+                rp7 rp7Var2 = (rp7) obj;
+                rp7Var2.getClass();
+                ((AtomicBoolean) rp7Var2.b.a).set(true);
+                return rp7Var2;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    f7f.b(obj);
+                    rp7 rp7Var3 = new rp7(new LinkedHashMap(((rp7) this.c).a()), false);
+                    this.c = rp7Var3;
+                    this.b = true;
+                    return tv4Var.invoke(rp7Var3, this) == c03Var ? c03Var : rp7Var3;
+                }
+                if (!z2) {
+                    bqb.d("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                rp7 rp7Var4 = (rp7) this.c;
+                f7f.b(obj);
+                return rp7Var4;
         }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (!qh7.s1(uic.t0).N3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(svb.x0(null, svb.Di, false));
-        return this.c;
-    }
-
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
     }
 }

@@ -1,17 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class efd {
-    public final yk7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
 
-    public efd(yk7 yk7Var, int i, long j, int i2) {
-        this.a = yk7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class efd implements n55, o55 {
+    public final /* synthetic */ ffd a;
+
+    public /* synthetic */ efd(ffd ffdVar) {
+        this.a = ffdVar;
+    }
+
+    @Override // n55
+    public final void onConnected(Bundle bundle) {
+        ffd ffdVar = this.a;
+        o5f.h(ffdVar.I);
+        dta dtaVar = ffdVar.w;
+        o5f.h(dtaVar);
+        dtaVar.B(new dfd(ffdVar));
+    }
+
+    @Override // o55
+    public final void onConnectionFailed(bv2 bv2Var) {
+        ffd ffdVar = this.a;
+        ReentrantLock reentrantLock = ffdVar.b;
+        reentrantLock.lock();
+        try {
+            if (ffdVar.x && !bv2Var.b()) {
+                ffdVar.f();
+                ffdVar.b();
+            } else {
+                ffdVar.g(bv2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // n55
+    public final void onConnectionSuspended(int i) {
     }
 }

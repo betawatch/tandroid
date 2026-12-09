@@ -1,33 +1,16 @@
 // default package
 
-import androidx.appcompat.widget.SearchView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class v3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SearchView b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class v3a extends FrameLayout {
+    public dna a;
 
-    public /* synthetic */ v3a(SearchView searchView, byte b) {
-        this.a = b;
-        this.b = searchView;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SearchView searchView = this.b;
-        switch (b) {
-            case 0:
-                searchView.r();
-                break;
-            default:
-                y63 y63Var = searchView.i0;
-                if (y63Var instanceof xmb) {
-                    y63Var.b(null);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 }

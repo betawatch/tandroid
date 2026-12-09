@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class sje implements nx7 {
-    public static final sje a = new sje();
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        pvb.y(pvb.o(nld.class, new gkd(1)));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class sje extends c4 implements em9 {
+    public static final Parcelable.Creator<sje> CREATOR = new mce(20);
+    public final Status a;
+
+    public sje(Status status) {
+        this.a = status;
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // em9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.s(parcel, r);
     }
 }

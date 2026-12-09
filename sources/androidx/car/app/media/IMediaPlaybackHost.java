@@ -5,18 +5,18 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public interface IMediaPlaybackHost extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$media$IMediaPlaybackHost".replace('$', '.');
 
-    void registerMediaSessionToken(l41 l41Var);
+    void registerMediaSessionToken(q41 q41Var);
 
-    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
     public static abstract class Stub extends Binder implements IMediaPlaybackHost {
         static final int TRANSACTION_registerMediaSessionToken = 1;
 
-        /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+        /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
         private static class Proxy implements IMediaPlaybackHost {
             private IBinder mRemote;
 
@@ -34,14 +34,14 @@ public interface IMediaPlaybackHost extends IInterface {
             }
 
             @Override // androidx.car.app.media.IMediaPlaybackHost
-            public void registerMediaSessionToken(l41 l41Var) {
+            public void registerMediaSessionToken(q41 q41Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IMediaPlaybackHost.DESCRIPTOR);
-                    if (l41Var != null) {
+                    if (q41Var != null) {
                         obtain.writeInt(1);
-                        obtain.writeBundle(l41Var.a);
+                        obtain.writeBundle(q41Var.a);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -79,7 +79,7 @@ public interface IMediaPlaybackHost extends IInterface {
             if (i != 1) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
-            registerMediaSessionToken(parcel.readInt() != 0 ? l41.CREATOR.createFromParcel(parcel) : null);
+            registerMediaSessionToken(parcel.readInt() != 0 ? q41.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();
             return true;
         }
@@ -90,7 +90,7 @@ public interface IMediaPlaybackHost extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
     public static class Default implements IMediaPlaybackHost {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -98,7 +98,7 @@ public interface IMediaPlaybackHost extends IInterface {
         }
 
         @Override // androidx.car.app.media.IMediaPlaybackHost
-        public void registerMediaSessionToken(l41 l41Var) {
+        public void registerMediaSessionToken(q41 q41Var) {
         }
     }
 }

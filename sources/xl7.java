@@ -1,72 +1,64 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class xl7 extends rve implements ScheduledFuture, lc6, Future {
-    public final u2 b;
-    public final ScheduledFuture c;
+public final class xl7 {
+    public final vl7[] a;
+    public final long b;
 
-    public xl7(u2 u2Var, ScheduledFuture scheduledFuture) {
-        this.b = u2Var;
-        this.c = scheduledFuture;
+    public xl7(List list) {
+        this((vl7[]) list.toArray(new vl7[0]));
     }
 
-    @Override // lc6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    public final xl7 a(vl7... vl7VarArr) {
+        if (vl7VarArr.length == 0) {
+            return this;
         }
-        return e;
+        String str = wkc.a;
+        vl7[] vl7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(vl7VarArr2, vl7VarArr2.length + vl7VarArr.length);
+        System.arraycopy(vl7VarArr, 0, copyOf, vl7VarArr2.length, vl7VarArr.length);
+        return new xl7(this.b, (vl7[]) copyOf);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    public final xl7 b(xl7 xl7Var) {
+        return xl7Var == null ? this : a(xl7Var.a);
     }
 
-    @Override // rve
-    public final Object d() {
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xl7.class == obj.getClass()) {
+            xl7 xl7Var = (xl7) obj;
+            if (Arrays.equals(this.a, xl7Var.a) && this.b == xl7Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
+    public final int hashCode() {
+        return i2f.b(this.b) + (Arrays.hashCode(this.a) * 31);
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : j07.n(j, ", presentationTimeUs="));
+        return sb.toString();
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
+    public xl7(long j, vl7... vl7VarArr) {
+        this.b = j;
+        this.a = vl7VarArr;
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public xl7(vl7... vl7VarArr) {
+        this(-9223372036854775807L, vl7VarArr);
     }
 }

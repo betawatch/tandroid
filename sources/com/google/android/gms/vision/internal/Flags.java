@@ -1,21 +1,19 @@
 package com.google.android.gms.vision.internal;
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final mn4 zza;
+    private static final qn4 zza;
 
     static {
-        eua euaVar;
-        ln4 ln4Var = new ln4();
-        eua euaVar2 = eua.b;
-        synchronized (eua.class) {
-            euaVar = eua.b;
+        bva bvaVar;
+        pn4 pn4Var = new pn4();
+        bva bvaVar2 = bva.b;
+        synchronized (bva.class) {
+            bvaVar = bva.b;
         }
-        ((ArrayList) euaVar.a.b).add(ln4Var);
-        zza = ln4Var;
+        bvaVar.a.a.add(pn4Var);
+        zza = pn4Var;
     }
 
     private Flags() {

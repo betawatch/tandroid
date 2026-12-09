@@ -1,59 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ep8 extends qd2 {
-    public final /* synthetic */ byte Nd;
-    public final /* synthetic */ int Od;
-    public final /* synthetic */ int Pd;
+public final class ep8 extends ap8 {
+    public final hu6 b;
+    public final pfa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ep8(Context context, int i, nvb nvbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, nvbVar);
-        this.Nd = b;
-        this.Od = i2;
-        this.Pd = i3;
-    }
-
-    @Override // qd2
-    public final void i1(Canvas canvas) {
-        switch (this.Nd) {
-            case 0:
-                this.U4 = 0;
-                this.V4 = this.S4.size() - 1;
-                super.i1(canvas);
-                break;
-            default:
-                this.U4 = 0;
-                this.V4 = this.S4.size() - 1;
-                super.i1(canvas);
-                break;
+    public ep8(pfa pfaVar) {
+        ws5 ws5Var;
+        this.c = pfaVar;
+        hu6 hu6Var = pfaVar.y;
+        this.b = hu6Var;
+        this.a.q0(bm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(0, 0, true);
+        String str = hu6Var.g;
+        int i = hu6Var.C;
+        if (str != null) {
+            ws5Var = ws5.g(str);
+        } else {
+            String str2 = hu6Var.c;
+            if (str2 != null) {
+                ws5Var = ws5.g(str2);
+            } else if (hu6Var.I == null) {
+                imageReceiver.f();
+                ws5Var = null;
+            } else if (!hu6Var.b || hu6Var.d()) {
+                StringBuilder m = op9.m(i, "thumb://", ":");
+                m.append(hu6Var.I);
+                ws5Var = ws5.g(m.toString());
+                imageReceiver.o0(hu6Var.J, hu6Var.K, true);
+            } else {
+                StringBuilder m2 = op9.m(i, "vthumb://", ":");
+                m2.append(hu6Var.I);
+                ws5Var = ws5.g(m2.toString());
+            }
         }
-    }
-
-    @Override // qd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Nd) {
-            case 0:
-                setMeasuredDimension(this.Od, this.Pd);
-                break;
-            default:
-                setMeasuredDimension(this.Od, this.Pd);
-                break;
+        ws5 ws5Var2 = ws5Var;
+        if (ws5Var2 != null) {
+            imageReceiver.d0(ws5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
         }
-    }
-
-    @Override // qd2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.Nd;
-    }
-
-    private final void f4(boolean z) {
-    }
-
-    private final void g4(boolean z) {
     }
 }

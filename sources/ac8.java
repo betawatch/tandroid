@@ -1,158 +1,128 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ac8 implements v22 {
-    public final /* synthetic */ dd8 a;
+public final class ac8 extends FrameLayout {
+    public int E;
+    public int F;
+    public jb8 G;
+    public qm0 H;
+    public qm0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final cv a;
+    public final ra6 b;
+    public final is c;
+    public int d;
+    public final gn e;
+    public final ArrayList f;
+    public mb8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public ac8(dd8 dd8Var) {
-        this.a = dd8Var;
+    public ac8(Context context, iwb iwbVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = TLObject.FLAG_31;
+        cv cvVar = new cv(this, context, iwbVar, (byte) 28);
+        this.a = cvVar;
+        cvVar.setClipToPadding(false);
+        cvVar.setClipChildren(false);
+        cvVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        cvVar.setOverScrollMode(2);
+        cvVar.setHorizontalScrollBarEnabled(false);
+        cvVar.setItemAnimator(null);
+        ra6 ra6Var = new ra6(0, false);
+        this.b = ra6Var;
+        cvVar.setLayoutManager(ra6Var);
+        is isVar = new is(this, (byte) 6);
+        this.c = isVar;
+        cvVar.setAdapter(isVar);
+        cvVar.setOnItemClickListener(new lk4(this, (byte) 18));
+        addView(cvVar, k1f.e(-1, -1, dv7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new gn(cvVar, 0L, 320L, t63.h);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v5, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r6v3 */
-    @Override // v22
-    public final void C0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        TL_stories.StoryItem storyItem;
-        k5 accountInstance;
-        boolean z5;
-        String str;
-        dd8 dd8Var = this.a;
-        if (!dd8Var.j0.n0 || (storyItem = dd8Var.o1.a) == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.e(true, i);
         }
-        if (i != 8 && i != 7 && (i != 4 || dd8Var.i2.p1.getSelectedPhotos().isEmpty())) {
-            j51 j51Var = dd8Var.i2;
-            if (j51Var != null) {
-                j51Var.Y(i);
-                return;
-            }
-            return;
+        b(i2);
+        if (i != i2) {
+            b(i);
         }
-        boolean z6 = true;
-        if (i != 8) {
-            dd8Var.i2.W(true);
-        }
-        HashMap<Object, Object> selectedPhotos = dd8Var.i2.p1.getSelectedPhotos();
-        ArrayList<Object> selectedPhotosOrder = dd8Var.i2.p1.getSelectedPhotosOrder();
-        if (selectedPhotos.isEmpty()) {
-            return;
-        }
-        ?? r6 = 0;
-        int i4 = 0;
-        while (i4 < Math.ceil(selectedPhotos.size() / 10.0f)) {
-            int i5 = i4 * 10;
-            int min = Math.min(10, selectedPhotos.size() - i5);
-            ?? arrayList = new ArrayList();
-            for (int i6 = r6; i6 < min; i6++) {
-                int i7 = i5 + i6;
-                if (i7 < selectedPhotosOrder.size()) {
-                    ct6 ct6Var = (ct6) selectedPhotos.get(selectedPhotosOrder.get(i7));
-                    uea ueaVar = new uea();
-                    boolean z7 = ct6Var.b;
-                    if (z7 || (str = ct6Var.h) == null) {
-                        String str2 = ct6Var.I;
-                        if (str2 != null) {
-                            ueaVar.c = str2;
-                        }
-                    } else {
-                        ueaVar.c = str;
-                    }
-                    ueaVar.e = ct6Var.c;
-                    ueaVar.f = ct6Var.g;
-                    ueaVar.o = z7;
-                    CharSequence charSequence = ct6Var.a;
-                    ueaVar.d = charSequence != null ? charSequence.toString() : null;
-                    ueaVar.i = ct6Var.n;
-                    ueaVar.j = ct6Var.r;
-                    ueaVar.h = ct6Var.x;
-                    ueaVar.k = ct6Var.s;
-                    ueaVar.r = ct6Var.L;
-                    ueaVar.t = vea.h(ct6Var.a);
-                    ueaVar.u = ct6Var.M;
-                    arrayList.add(ueaVar);
-                    ct6Var.e();
-                }
-            }
-            boolean z8 = i4 == 0 ? ((uea) arrayList.get(r6)).t : r6;
-            HashMap<Object, Object> hashMap = selectedPhotos;
-            accountInstance = dd8Var.getAccountInstance();
-            ArrayList<Object> arrayList2 = selectedPhotosOrder;
-            boolean z9 = r6;
-            long j3 = dd8Var.b1;
-            if (i == 4 || z4) {
-                z5 = z9;
-                z9 = true;
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        cv cvVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                cvVar.C0(j);
             } else {
-                z5 = z9;
+                cvVar.z0(j);
             }
-            vea.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z8, null, null, 0L, false, 0L, dd8Var.B1.getSendMonoForumPeerId(), dd8Var.B1.getSendMessageSuggestionParams(), null, false);
-            i4++;
-            z6 = true;
-            selectedPhotos = hashMap;
-            selectedPhotosOrder = arrayList2;
-            r6 = z5;
         }
-        boolean z10 = z6;
-        boolean z11 = r6;
-        dd8Var.B1.setFieldText("");
-        dd8Var.U(j2 <= 0 ? z10 : z11);
+        cvVar.invalidate();
     }
 
-    @Override // v22
-    public final boolean I0() {
-        return false;
-    }
-
-    @Override // v22
-    public final void e0() {
-        this.a.B1.V();
-    }
-
-    @Override // v22
-    public final void n(p1 p1Var) {
-        yt7.f(this.a.c2).d(p1Var);
-    }
-
-    @Override // v22
-    public final void o0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        dd8 dd8Var = this.a;
-        TL_stories.StoryItem storyItem = dd8Var.o1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.F : this.E);
+            m.invalidate();
         }
-        accountInstance = dd8Var.getAccountInstance();
-        Editable editable2 = editable != null ? editable : null;
-        long j3 = dd8Var.b1;
-        ar3 ar3Var = vea.J;
-        new Thread(new sca(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
-        dd8Var.U(j2 <= 0);
     }
 
-    @Override // v22
-    public final boolean x() {
-        return this.a.A0();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        mt3.g(this.H, 0, 0, getWidth(), getHeight());
+        mt3.g(this.I, 0, 0, getWidth(), getHeight());
+        (this.J ? this.I : this.H).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // v22
-    public final void Q() {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // v22
-    public final void h0(Object obj) {
-    }
-
-    @Override // v22
-    public final void y0(TLRPC.User user) {
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = bm.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, bm.M(18.0f) - M, bm.M(18.0f) - M, Path.Direction.CW);
     }
 }

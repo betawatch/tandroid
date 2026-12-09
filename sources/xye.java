@@ -1,25 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class xye {
-    public static final void a(oz2 oz2Var) {
-        rz5 rz5Var = (rz5) oz2Var.get(zj5.c);
-        if (rz5Var != null && !rz5Var.isActive()) {
-            throw rz5Var.getCancellationException();
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
-    }
-
-    public static final rz5 b(oz2 oz2Var) {
-        rz5 rz5Var = (rz5) oz2Var.get(zj5.c);
-        if (rz5Var != null) {
-            return rz5Var;
-        }
-        ka5.i(oz2Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final lr3 c(rz5 rz5Var, boolean z, vz5 vz5Var) {
-        return rz5Var instanceof f06 ? ((f06) rz5Var).z(z, vz5Var) : rz5Var.invokeOnCompletion(vz5Var.k(), z, new uz5(1, vz5Var, vz5.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

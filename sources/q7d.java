@@ -1,32 +1,61 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class q7d {
-    public static final s7d a;
+public final /* synthetic */ class q7d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t7d b;
+    public final /* synthetic */ s7d c;
 
-    static {
-        s7d ll2Var;
-        try {
-            ll2Var = new he9((WebViewProviderFactoryBoundaryInterface) tz0.a(WebViewProviderFactoryBoundaryInterface.class, rbf.a()), (byte) 20);
-        } catch (ClassNotFoundException unused) {
-            ll2Var = new ll2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            fpb.d(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            fpb.d(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            fpb.d(e);
-            return;
+    public /* synthetic */ q7d(t7d t7dVar, s7d s7dVar, byte b) {
+        this.a = b;
+        this.b = t7dVar;
+        this.c = s7dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s7d s7dVar = this.c;
+        t7d t7dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    t7dVar.c = null;
+                    t7dVar.g(s7dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    q7d q7dVar = (q7d) t7dVar.c;
+                    if (q7dVar != null) {
+                        bm.r(q7dVar);
+                        t7dVar.c = null;
+                    }
+                    int i = s7dVar.d;
+                    if (i != 0) {
+                        q7d q7dVar2 = new q7d(t7dVar, s7dVar, (byte) 2);
+                        t7dVar.d = q7dVar2;
+                        bm.g3(q7dVar2, 20000L);
+                        nv2 nv2Var = s7dVar.a;
+                        ((ConnectionsManager) nv2Var.b).checkWebProxyInternal(s7dVar.b, i, new r7d(t7dVar, s7dVar));
+                        break;
+                    } else {
+                        t7dVar.g(s7dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    t7dVar.d = null;
+                    t7dVar.g(s7dVar);
+                    break;
+                }
+                break;
         }
-        a = ll2Var;
     }
 }

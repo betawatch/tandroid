@@ -1,156 +1,209 @@
 // default package
 
-import java.util.ArrayDeque;
+import android.graphics.Color;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class jf1 implements amb {
-    public final ArrayDeque a = new ArrayDeque();
-    public final ArrayDeque b;
-    public final ArrayDeque c;
-    public hf1 d;
-    public long e;
-    public long f;
-    public long g;
+public final class jf1 {
+    public static final boolean[] A;
+    public static final int[] B;
+    public static final int[] C;
+    public static final int[] D;
+    public static final int[] E;
+    public static final int v = c(2, 2, 2, 0);
+    public static final int w;
+    public static final int[] x;
+    public static final int[] y;
+    public static final int[] z;
+    public final ArrayList a = new ArrayList();
+    public final SpannableStringBuilder b = new SpannableStringBuilder();
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+
+    static {
+        int c = c(0, 0, 0, 0);
+        w = c;
+        int c2 = c(0, 0, 0, 3);
+        x = new int[]{0, 0, 0, 0, 0, 2, 0};
+        y = new int[]{0, 0, 0, 0, 0, 0, 2};
+        z = new int[]{3, 3, 3, 3, 3, 3, 1};
+        A = new boolean[]{false, false, false, true, true, true, false};
+        B = new int[]{c, c2, c, c, c2, c, c};
+        C = new int[]{0, 1, 2, 3, 4, 3, 4};
+        D = new int[]{0, 0, 0, 0, 0, 3, 3};
+        E = new int[]{c, c, c, c, c, c2, c2};
+    }
 
     public jf1() {
-        byte b = 0;
-        for (int i = 0; i < 10; i++) {
-            this.a.add(new hf1());
-        }
-        this.b = new ArrayDeque();
-        for (int i2 = 0; i2 < 2; i2++) {
-            ArrayDeque arrayDeque = this.b;
-            gf1 gf1Var = new gf1(this, b);
-            if1 if1Var = new if1();
-            if1Var.c = gf1Var;
-            arrayDeque.add(if1Var);
-        }
-        this.c = new ArrayDeque();
-        this.g = -9223372036854775807L;
+        d();
     }
 
-    @Override // rb3
-    public final void a(long j) {
-        this.g = j;
-    }
-
-    @Override // amb
-    public final void b(long j) {
-        this.e = j;
-    }
-
-    @Override // rb3
-    public final Object d() {
-        u4f.p(this.d == null);
-        ArrayDeque arrayDeque = this.a;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        hf1 hf1Var = (hf1) arrayDeque.pollFirst();
-        this.d = hf1Var;
-        return hf1Var;
-    }
-
-    @Override // rb3
-    public final void e(Object obj) {
-        fmb fmbVar = (fmb) obj;
-        u4f.f(fmbVar == this.d);
-        hf1 hf1Var = (hf1) fmbVar;
-        if (!hf1Var.isEndOfStream()) {
-            long j = hf1Var.e;
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.g;
-                if (j2 != -9223372036854775807L && j < j2) {
-                    hf1Var.clear();
-                    this.a.add(hf1Var);
-                    this.d = null;
-                }
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0023  */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002d  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0025  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(int i, int i2, int i3, int i4) {
+        int i5;
+        p5f.j(i, 4);
+        p5f.j(i2, 4);
+        p5f.j(i3, 4);
+        p5f.j(i4, 4);
+        if (i4 != 0 && i4 != 1) {
+            if (i4 == 2) {
+                i5 = dv7.K1;
+            } else if (i4 == 3) {
+                i5 = 0;
             }
+            return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
         }
-        long j3 = this.f;
-        this.f = 1 + j3;
-        hf1Var.s = j3;
-        this.c.add(hf1Var);
-        this.d = null;
+        i5 = 255;
+        return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
     }
 
-    public abstract kf1 f();
-
-    @Override // rb3
-    public void flush() {
-        ArrayDeque arrayDeque;
-        this.f = 0L;
-        this.e = 0L;
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque = this.a;
-            if (isEmpty) {
-                break;
-            }
-            hf1 hf1Var = (hf1) arrayDeque2.poll();
-            String str = dkc.a;
-            hf1Var.clear();
-            arrayDeque.add(hf1Var);
+    public final void a(char c) {
+        SpannableStringBuilder spannableStringBuilder = this.b;
+        if (c != '\n') {
+            spannableStringBuilder.append(c);
+            return;
         }
-        hf1 hf1Var2 = this.d;
-        if (hf1Var2 != null) {
-            hf1Var2.clear();
-            arrayDeque.add(hf1Var2);
-            this.d = null;
+        SpannableString b = b();
+        ArrayList arrayList = this.a;
+        arrayList.add(b);
+        spannableStringBuilder.clear();
+        if (this.o != -1) {
+            this.o = 0;
         }
-    }
-
-    public abstract void g(hf1 hf1Var);
-
-    @Override // rb3
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public gmb c() {
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return null;
+        if (this.p != -1) {
+            this.p = 0;
+        }
+        if (this.q != -1) {
+            this.q = 0;
+        }
+        if (this.s != -1) {
+            this.s = 0;
         }
         while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            if (arrayDeque2.isEmpty()) {
-                return null;
+            if (arrayList.size() < this.j && arrayList.size() < 15) {
+                this.u = arrayList.size();
+                return;
             }
-            hf1 hf1Var = (hf1) arrayDeque2.peek();
-            String str = dkc.a;
-            if (hf1Var.e > this.e) {
-                return null;
-            }
-            hf1 hf1Var2 = (hf1) arrayDeque2.poll();
-            boolean isEndOfStream = hf1Var2.isEndOfStream();
-            ArrayDeque arrayDeque3 = this.a;
-            if (isEndOfStream) {
-                gmb gmbVar = (gmb) arrayDeque.pollFirst();
-                gmbVar.addFlag(4);
-                hf1Var2.clear();
-                arrayDeque3.add(hf1Var2);
-                return gmbVar;
-            }
-            g(hf1Var2);
-            if (i()) {
-                kf1 f = f();
-                gmb gmbVar2 = (gmb) arrayDeque.pollFirst();
-                long j = hf1Var2.e;
-                gmbVar2.timeUs = j;
-                gmbVar2.a = f;
-                gmbVar2.b = j;
-                hf1Var2.clear();
-                arrayDeque3.add(hf1Var2);
-                return gmbVar2;
-            }
-            hf1Var2.clear();
-            arrayDeque3.add(hf1Var2);
+            arrayList.remove(0);
         }
     }
 
-    public abstract boolean i();
+    public final SpannableString b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
+        int length = spannableStringBuilder.length();
+        if (length > 0) {
+            if (this.o != -1) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
+            }
+            if (this.p != -1) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
+            }
+            if (this.q != -1) {
+                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
+            }
+            if (this.s != -1) {
+                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
+            }
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
 
-    @Override // rb3
-    public void release() {
+    public final void d() {
+        this.a.clear();
+        this.b.clear();
+        this.o = -1;
+        this.p = -1;
+        this.q = -1;
+        this.s = -1;
+        this.u = 0;
+        this.c = false;
+        this.d = false;
+        this.e = 4;
+        this.f = false;
+        this.g = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 15;
+        this.k = 0;
+        this.l = 0;
+        this.m = 0;
+        int i = w;
+        this.n = i;
+        this.r = v;
+        this.t = i;
+    }
+
+    public final void e(boolean z2, boolean z3) {
+        int i = this.o;
+        SpannableStringBuilder spannableStringBuilder = this.b;
+        if (i != -1) {
+            if (!z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
+                this.o = -1;
+            }
+        } else if (z2) {
+            this.o = spannableStringBuilder.length();
+        }
+        if (this.p == -1) {
+            if (z3) {
+                this.p = spannableStringBuilder.length();
+            }
+        } else {
+            if (z3) {
+                return;
+            }
+            spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
+            this.p = -1;
+        }
+    }
+
+    public final void f(int i, int i2) {
+        int i3 = this.q;
+        SpannableStringBuilder spannableStringBuilder = this.b;
+        if (i3 != -1 && this.r != i) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
+        }
+        if (i != v) {
+            this.q = spannableStringBuilder.length();
+            this.r = i;
+        }
+        if (this.s != -1 && this.t != i2) {
+            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
+        }
+        if (i2 != w) {
+            this.s = spannableStringBuilder.length();
+            this.t = i2;
+        }
     }
 }

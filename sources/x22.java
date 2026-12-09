@@ -1,50 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class x22 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
 
-    public final boolean a() {
-        int i = this.a;
-        int i2 = 2;
-        if ((i & 7) != 0) {
-            int i3 = this.d;
-            int i4 = this.b;
-            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class x22 extends bu4 {
+    public final f32 L;
+
+    public x22(f32 f32Var, iwb iwbVar, Context context) {
+        super(context, iwbVar);
+        this.L = f32Var;
+    }
+
+    public final boolean h() {
+        n7 n7Var = this.r;
+        boolean isFocused = n7Var.isFocused();
+        f32 f32Var = this.L;
+        boolean z = isFocused && f32Var.G;
+        if (n7Var.length() == 0 && !z) {
+            f32Var.getClass();
+            if (!n7Var.hasFocus()) {
                 return false;
             }
-        }
-        if ((i & yt7.w1) != 0) {
-            int i5 = this.d;
-            int i6 = this.c;
-            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
+            if (Build.VERSION.SDK_INT < 28) {
+                f32Var.c.requestFocus();
                 return false;
             }
+            n7Var.clearFocus();
+            return false;
         }
-        if ((i & 1792) != 0) {
-            int i7 = this.e;
-            int i8 = this.b;
-            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
-                return false;
-            }
+        if (n7Var.length() > 0) {
+            n7Var.setText("");
         }
-        if ((i & 28672) != 0) {
-            int i9 = this.e;
-            int i10 = this.c;
-            if (i9 > i10) {
-                i2 = 1;
-            } else if (i9 != i10) {
-                i2 = 4;
-            }
-            if ((i & (i2 << 12)) == 0) {
-                return false;
-            }
+        f32Var.j(n7Var);
+        if (!n7Var.hasFocus()) {
+            return true;
         }
+        if (Build.VERSION.SDK_INT < 28) {
+            f32Var.c.requestFocus();
+            return true;
+        }
+        n7Var.clearFocus();
         return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.L.A0(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class une implements nx7 {
-    public static final une a = new une();
-    public static final yd4 b = new yd4("appId", f10.n(pvb.n(lkd.class, new ijd(1))));
-    public static final yd4 c = new yd4("appVersion", f10.n(pvb.n(lkd.class, new ijd(2))));
-    public static final yd4 d = new yd4("firebaseProjectId", f10.n(pvb.n(lkd.class, new ijd(3))));
-    public static final yd4 e = new yd4("mlSdkVersion", f10.n(pvb.n(lkd.class, new ijd(4))));
-    public static final yd4 f = new yd4("tfliteSchemaVersion", f10.n(pvb.n(lkd.class, new ijd(5))));
-    public static final yd4 g = new yd4("gcmSenderId", f10.n(pvb.n(lkd.class, new ijd(6))));
-    public static final yd4 h = new yd4("apiKey", f10.n(pvb.n(lkd.class, new ijd(7))));
-    public static final yd4 i = new yd4("languages", f10.n(pvb.n(lkd.class, new ijd(8))));
-    public static final yd4 j = new yd4("mlSdkInstanceId", f10.n(pvb.n(lkd.class, new ijd(9))));
-    public static final yd4 k = new yd4("isClearcutClient", f10.n(pvb.n(lkd.class, new ijd(10))));
-    public static final yd4 l = new yd4("isStandaloneMlkit", f10.n(pvb.n(lkd.class, new ijd(11))));
-    public static final yd4 m = new yd4("isJsonLogging", f10.n(pvb.n(lkd.class, new ijd(12))));
-    public static final yd4 n = new yd4("buildLevel", f10.n(pvb.n(lkd.class, new ijd(13))));
-    public static final yd4 o = new yd4("optionalModuleVersion", f10.n(pvb.n(lkd.class, new ijd(14))));
+public final class une extends loe {
+    public final int d;
+    public final int e;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        r9f r9fVar = (r9f) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, r9fVar.a);
-        ox7Var.a(c, r9fVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, r9fVar.c);
-        ox7Var.a(f, r9fVar.d);
-        ox7Var.a(g, null);
-        ox7Var.a(h, null);
-        ox7Var.a(i, r9fVar.e);
-        ox7Var.a(j, r9fVar.f);
-        ox7Var.a(k, r9fVar.g);
-        ox7Var.a(l, r9fVar.h);
-        ox7Var.a(m, r9fVar.i);
-        ox7Var.a(n, r9fVar.j);
-        ox7Var.a(o, r9fVar.k);
+    public une(byte[] bArr, int i, int i2) {
+        super(bArr);
+        loe.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override // loe
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(op9.k(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(k10.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // loe
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // loe
+    public final int j() {
+        return this.d;
+    }
+
+    @Override // loe
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // loe
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

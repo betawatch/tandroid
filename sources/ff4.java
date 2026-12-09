@@ -1,138 +1,136 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
+import android.os.SystemClock;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class ff4 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
-
-    public ff4(View view) {
-        this.h = new Paint(1);
-        this.d = new zm(350L, view, n63.h);
-        this.f = new q89(view);
-        this.g = new z51(view);
-        zn znVar = new zn(false, false, false);
-        this.e = znVar;
-        znVar.w(ul.M(11.0f));
-        znVar.r(true, true);
-        znVar.setCallback(view);
-        znVar.N = (int) (ul.q.x * 0.3f);
-        this.b = false;
-        znVar.t(fg6.M0(2131746114, null), false, true);
-        String M0 = fg6.M0(2131746113, null);
-        TextPaint textPaint = znVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(fg6.M0(2131746114, null))));
-    }
-
-    public final void a(ne4 ne4Var) {
-        ArrayList arrayList = (ArrayList) this.d;
-        int i = 0;
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            if (arrayList.get(i2) == ne4Var) {
-                arrayList.remove(i2);
-                i2--;
-            }
-            i2++;
-        }
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            } else if (ne4Var.W0 > ((ne4) arrayList.get(i)).W0) {
-                break;
-            } else {
-                i++;
-            }
-        }
-        if (i >= 0) {
-            arrayList.add(i, ne4Var);
-        } else {
-            arrayList.add(ne4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        ar3 ar3Var = (ar3) this.f;
-        ef4 ef4Var = (ef4) this.h;
-        if (z) {
-            ar3Var.a(ef4Var);
-            ef4Var.run();
-        } else {
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            ar3Var.a(ef4Var);
-            ar3Var.c(ef4Var, 20L);
-        }
-    }
-
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
-        Paint paint = (Paint) this.h;
-        q89 q89Var = (q89) this.f;
-        zn znVar = (zn) this.e;
-        if (z != this.b) {
-            this.b = z;
-            znVar.t(fg6.M0(z ? 2131746113 : 2131746114, null), true, true);
-        }
-        int c = (int) (znVar.c() + ul.M(23.66f));
-        float M = ul.M(17.66f);
-        rectF.set(f - c, f2 - M, f, f2);
-        float a = ((z51) this.g).a(0.02f) * ((zm) this.d).d(z2);
-        if (a > 0.0f) {
-            paint.setColor(qo2.o(i, 30));
-            canvas.save();
-            canvas.scale(a, a, f, f2);
-            float f3 = M / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-            znVar.setBounds((int) (rectF.left + ul.M(6.0f)), (int) rectF.top, (int) (rectF.right - ul.M(17.66f)), (int) rectF.bottom);
-            znVar.u(i);
-            znVar.draw(canvas);
-            float M2 = ul.M(14.0f);
-            int M3 = (int) ((rectF.right - ul.M(3.33f)) - M2);
-            float f4 = M2 / 2.0f;
-            q89Var.setBounds(M3, (int) ((rectF.centerY() - f4) + ul.M(0.33f)), (int) (rectF.right - ul.M(3.33f)), (int) (rectF.centerY() + f4 + ul.M(0.33f)));
-            Paint paint2 = q89Var.b;
-            paint2.setColor(i);
-            paint2.setAlpha(q89Var.d);
-            boolean z3 = !z;
-            if (q89Var.e != z3) {
-                q89Var.e = z3;
-                q89Var.a.invalidate();
-            }
-            q89Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void d(boolean z) {
-        this.c = z;
-        ((z51) this.g).c(z);
-    }
+    public final /* synthetic */ Object a;
+    public final /* synthetic */ TLRPC.Document b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ hf4 e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ff4(int i, int i2, ar3 ar3Var) {
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.c = false;
-        this.g = new ef4(this, (byte) 0);
-        this.h = new ef4(this, (byte) 1);
-        this.a = i;
-        this.b = i2;
-        this.f = ar3Var;
+    public ff4(hf4 hf4Var, Object obj, TLRPC.Document document, String str, int i) {
+        this.e = hf4Var;
+        this.a = obj;
+        this.b = document;
+        this.c = str;
+        this.d = i;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x004b, code lost:
+    
+        if (r6 > r8) goto L22;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(re4 re4Var, long j, long j2) {
+        int i;
+        fs5 fs5Var = this.e.F;
+        if (fs5Var != null) {
+            vs5 vs5Var = fs5Var.b;
+            String str = this.c;
+            vs5Var.u.put(str, new long[]{j, j2});
+            if (!vs5Var.h.isEmpty() && (i = re4Var.J) > 0) {
+                long j3 = i;
+                if (re4Var.a0 > j3) {
+                    ArrayList arrayList = re4Var.M;
+                    if (arrayList != null) {
+                        long j4 = Long.MAX_VALUE;
+                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                            try {
+                                j4 = Math.min(j4, ((pe4) arrayList.get(i2)).a);
+                            } catch (Throwable th) {
+                                mf4.g(th, true);
+                            }
+                        }
+                    }
+                    vs5Var.s.b(new ii4((Object) fs5Var, (Object) str, (Object) re4Var, (byte) 24));
+                }
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j5 = re4Var.L;
+            if (j5 == 0 || j5 < elapsedRealtime - 500 || j == 0) {
+                re4Var.L = elapsedRealtime;
+                bm.f3(new t40(fs5Var.a, j, j2, str));
+            }
+        }
+    }
+
+    public final void b(re4 re4Var, int i) {
+        int i2;
+        Object obj = this.a;
+        hf4 hf4Var = this.e;
+        ConcurrentHashMap concurrentHashMap = hf4Var.x;
+        String str = this.c;
+        concurrentHashMap.remove(str);
+        hf4.K.c(new nx2(hf4Var, re4Var.e1, re4Var, (byte) 27), 0L);
+        fs5 fs5Var = hf4Var.F;
+        if (fs5Var != null) {
+            fs5Var.b.u.remove(str);
+            i2 = i;
+            bm.f3(new mr1((Object) fs5Var, (Object) str, i2, fs5Var.a, (byte) 6));
+        } else {
+            i2 = i;
+        }
+        if (this.b == null || !(obj instanceof pa7) || i2 != 0) {
+            if (i2 == -1) {
+                LaunchActivity.E(2);
+            }
+        } else {
+            ws3 downloadController = hf4Var.getDownloadController();
+            pa7 pa7Var = (pa7) obj;
+            downloadController.getClass();
+            bm.f3(new cl7((Object) downloadController, (Object) pa7Var, i2, (byte) 22));
+            downloadController.getMessagesStorage().a.b(new rs3(downloadController, pa7Var, (byte) 0));
+        }
+    }
+
+    public final void c(re4 re4Var, File file) {
+        Object obj = this.a;
+        hf4 hf4Var = this.e;
+        byte b = 27;
+        if (!re4Var.y && re4Var.z) {
+            hf4.K.c(new nx2(hf4Var, re4Var.e1, re4Var, b), 0L);
+            return;
+        }
+        sf4 F = hf4.F(obj);
+        if (F != null) {
+            tf4 tf4Var = hf4Var.getFileLoader().d;
+            tf4Var.getClass();
+            if (file != null) {
+                tf4Var.i(new nx2(tf4Var, file, F, (byte) 28));
+            }
+        }
+        if (obj instanceof pa7) {
+            pa7 pa7Var = (pa7) obj;
+            if (this.b != null && pa7Var.P) {
+                ws3 downloadController = hf4Var.getDownloadController();
+                downloadController.getClass();
+                if (pa7Var.F0() != null) {
+                    bm.f3(new ts3(downloadController, pa7Var.F0(), pa7Var, (byte) 1));
+                }
+            }
+        }
+        if (!re4Var.y) {
+            hf4Var.x.remove(this.c);
+            fs5 fs5Var = hf4Var.F;
+            if (fs5Var != null) {
+                String str = this.c;
+                Object obj2 = this.a;
+                byte b2 = this.d;
+                fs5Var.b.u.remove(str);
+                bm.f3(new u62(fs5Var, file, str, fs5Var.a, obj2, b2));
+            }
+        }
+        hf4.K.c(new nx2(hf4Var, re4Var.e1, re4Var, b), 0L);
     }
 }

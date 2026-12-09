@@ -1,91 +1,108 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.os.Message;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewStub;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.ref.WeakReference;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ed implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wd b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ed {
+    public final Context a;
+    public final ee b;
+    public final Window c;
+    public CharSequence d;
+    public AlertController$RecycleListView e;
+    public View f;
+    public Button h;
+    public Button i;
+    public CharSequence j;
+    public Message k;
+    public Button l;
+    public NestedScrollView m;
+    public Drawable n;
+    public ImageView o;
+    public TextView p;
+    public TextView q;
+    public View r;
+    public ListAdapter s;
+    public final int u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final boolean y;
+    public final cd z;
+    public boolean g = false;
+    public int t = -1;
+    public final h6 A = new h6(this, 1);
 
-    public /* synthetic */ ed(wd wdVar, byte b) {
-        this.a = b;
-        this.b = wdVar;
+    public ed(Context context, ee eeVar, Window window) {
+        this.a = context;
+        this.b = eeVar;
+        this.c = window;
+        cd cdVar = new cd();
+        cdVar.b = new WeakReference(eeVar);
+        this.z = cdVar;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, da9.e, R.attr.alertDialogStyle, 0);
+        this.u = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.getResourceId(2, 0);
+        this.v = obtainStyledAttributes.getResourceId(4, 0);
+        obtainStyledAttributes.getResourceId(5, 0);
+        this.w = obtainStyledAttributes.getResourceId(7, 0);
+        this.x = obtainStyledAttributes.getResourceId(3, 0);
+        this.y = obtainStyledAttributes.getBoolean(6, true);
+        obtainStyledAttributes.getDimensionPixelSize(1, 0);
+        obtainStyledAttributes.recycle();
+        eeVar.c().c(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wd wdVar = this.b;
-        switch (b) {
-            case 0:
-                wdVar.dismiss();
-                break;
-            case 1:
-                wdVar.e();
-                break;
-            case 2:
-                if (wdVar.p1) {
-                    wdVar.p1 = false;
-                    ul.r(wdVar.q1);
-                    wdVar.a(wdVar.i1);
-                    break;
-                }
-                break;
-            case 3:
-                wdVar.n1 = true;
-                if (wdVar.l1 && wdVar.m1) {
-                    wdVar.e();
-                    break;
-                }
-                break;
-            case 4:
-                if (!wdVar.isShowing()) {
-                    try {
-                        wdVar.show();
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            case 5:
-                try {
-                    wdVar.dismiss();
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            case 6:
-                wdVar.dismiss();
-                break;
-            case 7:
-                wdVar.dismiss();
-                break;
-            case 8:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    wdVar.dismiss();
-                    break;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
-            default:
-                wdVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    z31 Q = h41.b0(S).Q(R.raw.error, 36, fg6.M0(2131748296, null));
-                    Q.u = true;
-                    Q.j();
-                    break;
-                }
-                break;
+    public static boolean a(View view) {
+        if (view.onCheckIsTextEditor()) {
+            return true;
         }
+        if (!(view instanceof ViewGroup)) {
+            return false;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        int childCount = viewGroup.getChildCount();
+        while (childCount > 0) {
+            childCount--;
+            if (a(viewGroup.getChildAt(childCount))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static ViewGroup b(View view, View view2) {
+        if (view == null) {
+            if (view2 instanceof ViewStub) {
+                view2 = ((ViewStub) view2).inflate();
+            }
+            return (ViewGroup) view2;
+        }
+        if (view2 != null) {
+            ViewParent parent = view2.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(view2);
+            }
+        }
+        if (view instanceof ViewStub) {
+            view = ((ViewStub) view).inflate();
+        }
+        return (ViewGroup) view;
     }
 }

@@ -1,25 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class sp {
-    public int a;
-    public int b;
-    public byte c;
-    public int d;
-    public rp e;
-    public View f;
-    public View g;
-    public u67 h;
-    public ac6 i;
-    public az2 j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public Bundle p;
+public abstract class sp {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (locales.equals(locales2)) {
+            return;
+        }
+        configuration3.setLocales(locales2);
+        configuration3.locale = configuration2.locale;
+    }
+
+    public static mh6 b(Configuration configuration) {
+        return mh6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(mh6 mh6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(mh6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, mh6 mh6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(mh6Var.a.a()));
+    }
 }

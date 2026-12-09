@@ -1,30 +1,45 @@
 // default package
 
-import java.util.Comparator;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oo0 implements Comparator {
+public final /* synthetic */ class oo0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Comparator b;
+    public final /* synthetic */ TLRPC.Chat b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ glc e;
 
-    public /* synthetic */ oo0(Comparator comparator, byte b) {
+    public /* synthetic */ oo0(TLRPC.Chat chat, int i, ArrayList arrayList, glc glcVar, byte b) {
         this.a = b;
-        this.b = comparator;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = glcVar;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Comparator comparator = this.b;
+        glc glcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
-            case 1:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+                if (chat == null) {
+                    wo0.o(i, arrayList);
+                }
+                glcVar.a(arrayList);
+                break;
             default:
-                return comparator.compare(((i03) obj).a, ((i03) obj2).a);
+                if (chat == null) {
+                    wo0.o(i, arrayList);
+                }
+                glcVar.a(arrayList);
+                break;
         }
     }
 }

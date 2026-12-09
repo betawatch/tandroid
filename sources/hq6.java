@@ -1,15 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.PixelCopy;
+import android.view.Surface;
+import android.view.SurfaceView;
+import android.view.View;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class hq6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+    public final Runnable a;
+    public SurfaceView d;
+    public Bitmap e;
+    public Bitmap f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public final Handler b = new Handler(Looper.getMainLooper());
+    public final Paint c = new Paint(2);
+    public final tu4 m = new tu4(this, (byte) 1);
+    public final l66 n = new l66(this, (byte) 20);
+
+    public hq6(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public static View b(View view, Class cls) {
+        if (cls.isInstance(view)) {
+            return (View) cls.cast(view);
+        }
+        if (!(view instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        for (int i = 0; i < viewGroup.getChildCount(); i++) {
+            View b = b(viewGroup.getChildAt(i), cls);
+            if (b != null) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    public final void a(Canvas canvas, RectF rectF, float f) {
+        Bitmap bitmap = this.e;
+        if (bitmap == null || bitmap.isRecycled() || f <= 0.0f) {
+            return;
+        }
+        int min = (int) (Math.min(1.0f, f) * 255.0f);
+        Paint paint = this.c;
+        paint.setAlpha(min);
+        canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
+    }
+
+    public final void c() {
+        this.l = SystemClock.uptimeMillis() + 1500;
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
+        d();
+    }
+
+    public final void d() {
+        if (!this.g || this.i || this.d == null || this.j || this.k) {
+            return;
+        }
+        if (SystemClock.uptimeMillis() < this.l) {
+            this.j = true;
+            Choreographer.getInstance().postFrameCallback(this.m);
+        } else {
+            this.k = true;
+            this.b.postDelayed(this.n, 400L);
+        }
+    }
+
+    public final void e() {
+        Surface surface;
+        if (!this.g || this.i) {
+            return;
+        }
+        if (!this.h) {
+            SurfaceView surfaceView = this.d;
+            if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
+                int max = Math.max(1, surfaceView.getWidth() / 4);
+                int max2 = Math.max(1, surfaceView.getHeight() / 4);
+                Bitmap bitmap = this.f;
+                if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
+                    this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                }
+                Bitmap bitmap2 = this.f;
+                this.h = true;
+                try {
+                    PixelCopy.request(surfaceView, bitmap2, new jl(this, bitmap2, (byte) 2), this.b);
+                } catch (Exception e) {
+                    this.h = false;
+                    mf4.g(e, true);
+                }
+            }
+        }
+        d();
+    }
+
+    public final void f() {
+        if (this.j) {
+            Choreographer.getInstance().removeFrameCallback(this.m);
+            this.j = false;
+        }
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
+    }
 }

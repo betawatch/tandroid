@@ -1,37 +1,27 @@
 // default package
 
-import java.io.File;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class pa3 extends m36 implements av4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class pa3 extends hz2 {
+    public xa3 a;
+    public t8b b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ xa3 e;
+    public int f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pa3(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public pa3(xa3 xa3Var, gz2 gz2Var) {
+        super(gz2Var);
+        this.e = xa3Var;
     }
 
-    @Override // av4
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                sa3 sa3Var = (sa3) this.c;
-                if (th != null) {
-                    sa3Var.h.K(new al4(th));
-                }
-                if (sa3Var.j.b != zj5.d) {
-                    ((lg4) sa3Var.j.getValue()).close();
-                }
-                return chc.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new tn7(((zy2) this.c).a, file);
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.g(false, this);
     }
 }

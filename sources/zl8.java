@@ -1,37 +1,42 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class zl8 {
-    public static final Method a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zl8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ am8 b;
+    public final /* synthetic */ Runnable c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (dw5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (dw5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
+    public /* synthetic */ zl8(am8 am8Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = am8Var;
+        this.c = runnable;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        am8 am8Var = this.b;
+        switch (b) {
+            case 0:
+                gua guaVar = am8Var.d;
+                if (guaVar.I) {
+                    am8Var.I = runnable;
+                    guaVar.a(true);
                     break;
                 }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !dw5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+                break;
+            default:
+                gua guaVar2 = am8Var.d;
+                if (guaVar2.I) {
+                    am8Var.I = runnable;
+                    guaVar2.a(true);
+                    break;
+                }
+                break;
         }
     }
 }

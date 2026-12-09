@@ -1,128 +1,110 @@
 // default package
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pma implements at4, ek7, rl3 {
-    public final /* synthetic */ oqa a;
+public final class pma extends Drawable {
+    public final Paint a;
+    public final ia9 b;
+    public final Drawable c;
+    public final iwb d;
+    public int e;
+    public int f;
+    public int g;
 
-    public /* synthetic */ pma(oqa oqaVar) {
-        this.a = oqaVar;
-    }
-
-    @Override // rl3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // ek7
-    public final void a(String str) {
-        this.a.A0(str);
-    }
-
-    public final void b(boolean z) {
-        oqa oqaVar = this.a;
+    public pma(Context context, View view, boolean z, int i, iwb iwbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = dv7.d4;
+        this.d = iwbVar;
+        this.e = nwb.w0(nwb.Wk, iwbVar);
+        this.f = nwb.w0(nwb.Xk, iwbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
         if (!z) {
-            oqaVar.requestLayout();
+            this.b = null;
+            Drawable e = k10.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
         }
-        oqaVar.setVisibleHeight(oqaVar.S1);
+        ia9 ia9Var = new ia9(R.raw.story_repost, bm.M(42.0f), bm.M(42.0f), true, null);
+        this.b = ia9Var;
+        ia9Var.N(view);
+        bm.g3(new lm1(ia9Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    @Override // rl3
-    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
-        oqa oqaVar = this.a;
-        SparseArray[] sparseArrayArr = oqaVar.c1;
-        e eVar = oqaVar.y1;
-        ArrayList arrayList2 = new ArrayList();
-        boolean z3 = true;
-        int i3 = 1;
-        while (true) {
-            int i4 = 0;
-            if (i3 < 0) {
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        iwb iwbVar = this.d;
+        try {
+            int w0 = nwb.w0(nwb.Wk, iwbVar);
+            int w02 = nwb.w0(nwb.Xk, iwbVar);
+            if (w0 != this.e || w02 != this.f) {
+                this.e = w0;
+                this.f = w02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{w0, w02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            ArrayList arrayList3 = new ArrayList();
-            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
-                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
-            }
-            Collections.sort(arrayList3);
-            int size = arrayList3.size();
-            while (i4 < size) {
-                Object obj = arrayList3.get(i4);
-                i4++;
-                Integer num = (Integer) obj;
-                if (num.intValue() > 0) {
-                    arrayList2.add((k97) sparseArrayArr[i3].get(num.intValue()));
-                }
-            }
-            sparseArrayArr[i3].clear();
-            i3--;
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
-        oqaVar.d1 = 0;
-        oqaVar.p1(false);
-        zpa zpaVar = oqaVar.U;
-        if (zpaVar != null) {
-            zpaVar.x.clear();
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = bm.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = bm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
         }
-        UndoView undoView = null;
-        if (arrayList.size() <= 1 && ((fk7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
-            long j = ((fk7) arrayList.get(0)).a;
-            Bundle k = gu2.k("scrollToTopOnResume", true);
-            if (ai3.B(j)) {
-                k.putInt("enc_id", (int) (j & 4294967295L));
-            } else {
-                if (ai3.D(j)) {
-                    k.putLong("user_id", j);
-                } else {
-                    k.putLong("chat_id", -j);
-                }
-                if (!eVar.getMessagesController().C(k, xl3Var, null, null)) {
-                    return true;
-                }
-            }
-            eVar.getNotificationCenter().k(yt7.s, new Object[0]);
-            gw1 gw1Var = new gw1(k);
-            vr4.a(gw1Var, (fk7) arrayList.get(0));
-            xl3Var.presentFragment(gw1Var, true);
-            gw1Var.dc(arrayList2);
-            return true;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
         }
-        oqaVar.O1(true);
-        int i6 = 0;
-        while (i6 < arrayList.size()) {
-            long j2 = ((fk7) arrayList.get(i6)).a;
-            if (charSequence != null) {
-                eVar.getSendMessagesHelper().q0(tea.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-            i6++;
-            z3 = z3;
-            undoView = undoView;
-        }
-        boolean z4 = z3;
-        UndoView undoView2 = undoView;
-        xl3Var.finishFragment();
-        UndoView undoView3 = eVar instanceof ProfileActivity ? ((ProfileActivity) eVar).M : undoView2;
-        if (undoView3 == null) {
-            return z4;
-        }
-        if (arrayList.size() == z4) {
-            undoView3.m(((fk7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
-            return z4;
-        }
-        undoView3.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
-        return z4;
     }
 
-    @Override // rl3
-    public final boolean u(xl3 xl3Var) {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

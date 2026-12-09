@@ -1,22 +1,20 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class b17 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
+    public final Object a;
+    public final byte b;
 
-    public b17(a17 a17Var) {
-        this.a = a17Var.a;
-        this.b = a17Var.b;
-        this.c = a17Var.c;
-        this.d = a17Var.d;
-        Bundle bundle = a17Var.e;
-        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+    public b17(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof b27) {
+            this.b = (byte) 2;
+        } else {
+            mc8.i();
+            throw null;
+        }
     }
 }

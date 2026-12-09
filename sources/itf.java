@@ -1,15 +1,29 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class itf {
-    public final Executor a;
-    public final Runnable b;
-
-    public /* synthetic */ itf(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+public final class itf extends add implements ktf {
+    public final gtf Z(uy7 uy7Var, qtf qtfVar) {
+        gtf gtfVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = sud.a;
+        obtain.writeStrongBinder(uy7Var);
+        obtain.writeInt(1);
+        qtfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            gtfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            gtfVar = queryLocalInterface instanceof gtf ? (gtf) queryLocalInterface : new gtf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
+        }
+        T.recycle();
+        return gtfVar;
     }
 }

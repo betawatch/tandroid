@@ -1,26 +1,42 @@
 // default package
 
-import android.content.Context;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fuc extends tub {
-    public final /* synthetic */ guc M;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fuc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ AtomicInteger e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ String g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fuc(guc gucVar, Context context) {
-        super(context);
-        this.M = gucVar;
+    public /* synthetic */ fuc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
-    @Override // tub, org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                break;
+            default:
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                break;
+        }
     }
 }

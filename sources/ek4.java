@@ -1,141 +1,91 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ek4 extends be9 {
-    public final Context c;
-    public final /* synthetic */ gk4 d;
+public final class ek4 extends yma {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ gf9 n0;
 
-    public ek4(gk4 gk4Var, Context context) {
-        this.d = gk4Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ek4(fk4 fk4Var, Context context) {
+        super(1, null, context);
+        this.m0 = (byte) 0;
+        this.n0 = fk4Var;
     }
 
-    @Override // be9
-    public final boolean D(ef9 ef9Var) {
-        return false;
-    }
-
-    @Override // ie9
-    public final int b() {
-        gk4 gk4Var = this.d;
-        if (gk4Var.f.isEmpty()) {
-            return 0;
-        }
-        return ((int) Math.ceil(r0.size() / gk4Var.s)) + (!gk4Var.O ? 1 : 0);
-    }
-
-    @Override // ie9
-    public final int d(int i) {
-        gk4 gk4Var = this.d;
-        return i < ((int) Math.ceil((double) (((float) gk4Var.f.size()) / ((float) gk4Var.s)))) ? 0 : 1;
-    }
-
-    @Override // ie9
-    public final void t(ef9 ef9Var, int i) {
-        gk4 gk4Var = this.d;
-        yj4 yj4Var = gk4Var.T;
-        ArrayList arrayList = gk4Var.f;
-        int i2 = ef9Var.f;
-        View view = ef9Var.a;
-        if (i2 != 0) {
-            if (i2 != 3) {
-                if (i2 == 1) {
-                    int ceil = (int) Math.ceil(arrayList.size() / gk4Var.s);
-                    byte b = gk4Var.s;
-                    ((wn4) view).w = b - ((ceil * b) - arrayList.size());
-                    return;
+    @Override // yma
+    public final boolean d(pa7 pa7Var) {
+        long playlistTopicId;
+        long playlistTopicId2;
+        byte b = this.m0;
+        gf9 gf9Var = this.n0;
+        switch (b) {
+            case 0:
+                kk4 kk4Var = ((fk4) gf9Var).w;
+                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
+                    boolean V = MediaController.z().V(pa7Var);
+                    MediaController.z().u0(V ? kk4Var.f : null, false);
+                    return V;
                 }
-                return;
-            }
-            sh3 sh3Var = (sh3) view;
-            sh3Var.s2 = i != b() - 1;
-            k97 k97Var = (k97) arrayList.get(i);
-            boolean z = sh3Var.getMessage() != null && sh3Var.getMessage().f1() == k97Var.f1();
-            sh3Var.O = gk4Var.q0;
-            sh3Var.e0(k97.B0(k97Var.k), k97Var, k97Var.k.date, false, false);
-            if (!gk4Var.p0.v()) {
-                sh3Var.d0(false, z);
-                return;
-            }
-            int f1 = k97Var.f1();
-            yj4Var.a = k97.B0(k97Var.k);
-            yj4Var.b = f1;
-            sh3Var.d0(gk4Var.p0.e(yj4Var), z);
-            return;
-        }
-        tqa tqaVar = (tqa) view;
-        tqaVar.setItemsCount(gk4Var.s);
-        tqaVar.setIsFirst(i == 0);
-        int i3 = 0;
-        while (true) {
-            byte b2 = gk4Var.s;
-            if (i3 >= b2) {
-                tqaVar.requestLayout();
-                return;
-            }
-            int i4 = (b2 * i) + i3;
-            if (i4 < arrayList.size()) {
-                k97 k97Var2 = (k97) arrayList.get(i4);
-                tqaVar.c(i3, arrayList.indexOf(k97Var2), k97Var2);
-                if (gk4Var.p0.v()) {
-                    int f12 = k97Var2.f1();
-                    yj4Var.a = k97.B0(k97Var2.k);
-                    yj4Var.b = f12;
-                    tqaVar.b(i3, gk4Var.p0.e(yj4Var), true);
-                } else {
-                    tqaVar.b(i3, false, true);
+                if (!pa7Var.J3()) {
+                    return false;
                 }
-            } else {
-                tqaVar.c(i3, i4, null);
-            }
-            i3++;
+                String str = kk4Var.R;
+                long j = kk4Var.F;
+                long j2 = kk4Var.I;
+                iu6 iu6Var = new iu6(str, j, j2, j2, kk4Var.E);
+                iu6Var.g = kk4Var.O;
+                iu6Var.h = kk4Var.w;
+                iu6Var.f = kk4Var.P;
+                iu6Var.i = kk4Var.K;
+                return MediaController.z().q0(kk4Var.f, pa7Var, 0L, true, iu6Var, 0L);
+            case 1:
+                gqa gqaVar = (gqa) gf9Var;
+                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
+                    boolean V2 = MediaController.z().V(pa7Var);
+                    MediaController.z().u0(V2 ? gqaVar.d : null, false);
+                    if (pa7Var.h4()) {
+                        MediaController.z().m0(false);
+                    }
+                    return V2;
+                }
+                if (!pa7Var.J3()) {
+                    return false;
+                }
+                MediaController z = MediaController.z();
+                ArrayList arrayList = gqaVar.d;
+                kra kraVar = gqaVar.w;
+                long j3 = kraVar.f1;
+                playlistTopicId = kraVar.getPlaylistTopicId();
+                return z.q0(arrayList, pa7Var, j3, true, null, playlistTopicId);
+            default:
+                xqa xqaVar = (xqa) gf9Var;
+                byte b2 = xqaVar.d;
+                kra kraVar2 = xqaVar.f;
+                if (pa7.R4(pa7Var.k) || pa7Var.h4()) {
+                    boolean V3 = MediaController.z().V(pa7Var);
+                    MediaController.z().u0(V3 ? kraVar2.w1[b2].a : null, false);
+                    return V3;
+                }
+                if (!pa7Var.J3()) {
+                    return false;
+                }
+                MediaController z2 = MediaController.z();
+                ArrayList arrayList2 = kraVar2.w1[b2].a;
+                long j4 = kraVar2.f1;
+                playlistTopicId2 = kraVar2.getPlaylistTopicId();
+                return z2.q0(arrayList2, pa7Var, j4, true, null, playlistTopicId2);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v10, types: [tj4, wn4] */
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            tqa tqaVar = new tqa(context);
-            Paint paint = new Paint();
-            tqaVar.n = paint;
-            tqaVar.s = uic.t0;
-            tqaVar.r = true;
-            paint.setColor(svb.x0(null, svb.Ai, false));
-            tqaVar.b = new k97[6];
-            tqaVar.a = new pqa[6];
-            tqaVar.c = new int[6];
-            for (int i2 = 0; i2 < 6; i2++) {
-                tqaVar.a[i2] = new pqa(tqaVar, context);
-                tqaVar.addView(tqaVar.a[i2]);
-                tqaVar.a[i2].setVisibility(4);
-                tqaVar.a[i2].setTag(Integer.valueOf(i2));
-                tqaVar.a[i2].setOnClickListener(new gu8(tqaVar, (byte) 28));
-                tqaVar.a[i2].setOnLongClickListener(new rt(tqaVar, (byte) 17));
-            }
-            tqaVar.setDelegate(new in6(this));
-            frameLayout = tqaVar;
-        } else if (i != 2) {
-            ?? tj4Var = new tj4((byte) 1, context, this);
-            tj4Var.setIsSingleCell(true);
-            tj4Var.setViewType(2);
-            frameLayout = tj4Var;
-        } else {
-            FrameLayout w95Var = new w95(context, null);
-            w95Var.setBackgroundColor(svb.x0(null, svb.e7, false) & (-218103809));
-            frameLayout = w95Var;
-        }
-        return ez6.h(frameLayout, frameLayout, -1, -2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ek4(gf9 gf9Var, Context context, iwb iwbVar, byte b) {
+        super(0, iwbVar, context);
+        this.m0 = b;
+        this.n0 = gf9Var;
     }
 }

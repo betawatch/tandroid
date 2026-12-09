@@ -1,77 +1,26 @@
 // default package
 
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TurnCustomizer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lec implements NativeLifecycleLock.NativeDisposer, Vector.TLDeserializer, td, w3d {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class lec implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ pec c;
 
-    public /* synthetic */ lec(byte b) {
-        this.a = b;
+    public lec(pec pecVar, int i) {
+        this.c = pecVar;
+        this.b = i;
     }
 
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static /* synthetic */ void d() {
-        throw new ClassCastException();
-    }
-
-    public static /* synthetic */ void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void f(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static /* synthetic */ void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    public static /* synthetic */ void j(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    @Override // w3d
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        TurnCustomizer.lambda$dispose$0(j);
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        switch (this.a) {
-            case 10:
-                wdVar.dismiss();
-                break;
-            default:
-                wdVar.dismiss();
-                break;
-        }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        pec pecVar = this.c;
+        pecVar.O = true;
+        pecVar.n.scrollBy(0, floatValue - this.a);
+        pecVar.O = false;
+        this.a = floatValue;
     }
 }

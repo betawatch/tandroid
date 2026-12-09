@@ -1,48 +1,39 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ya8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ya8 implements glc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ MediaStream c;
+    public final /* synthetic */ bc8 b;
 
-    public /* synthetic */ ya8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+    public /* synthetic */ ya8(bc8 bc8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+        this.b = bc8Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
+    @Override // glc
+    public final void a(Object obj) {
         byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
+        bc8 bc8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
+                Integer num = (Integer) obj;
+                ts1 ts1Var = bc8Var.J;
+                if (ts1Var != null) {
+                    ts1Var.E(num.intValue());
+                    break;
+                }
                 break;
             default:
-                peerConnection.lambda$dispose$47(mediaStream);
+                bc8Var.r = false;
+                bc8Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    bc8Var.A0();
+                    bc8Var.finishFragment();
+                    bc8Var.I0();
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

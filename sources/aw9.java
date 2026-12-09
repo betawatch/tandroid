@@ -1,27 +1,28 @@
 // default package
 
-import android.content.Context;
-import java.io.File;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class aw9 {
-    public final Context a;
-    public final dv5 b;
-    public File c;
-    public cw9 d;
-    public hw9 e;
-    public dw9 f;
-    public ew9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public kt4 k;
-    public zrb l;
-    public d45 m;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public class aw9 extends zd0 {
+    public final int d;
 
-    public aw9(Context context, dv5 dv5Var) {
-        this.a = context;
-        this.b = dv5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aw9(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
+        switch (b) {
+            case 1:
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+                break;
+            default:
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
+                break;
+        }
+    }
+
+    public aw9() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", fw9.G);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

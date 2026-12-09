@@ -1,17 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ig1 implements fd9, p25 {
-    public final /* synthetic */ dh1 a;
+import java.util.concurrent.CancellationException;
 
-    @Override // fd9
-    public final void e() {
-        this.a.h1();
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public interface ig1 extends mca {
+    public static final hg1 p = hg1.a;
 
-    @Override // p25
-    public final void j(int i) {
-        this.a.R0(i);
-    }
+    void cancel(CancellationException cancellationException);
 }

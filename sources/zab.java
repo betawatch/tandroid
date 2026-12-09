@@ -1,68 +1,37 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zab {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public yy1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public k97 r;
-    public lmc s;
-    public float t;
-    public float u;
+public final class zab extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ abb b;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                if4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    public /* synthetic */ zab(abb abbVar, byte b) {
+        this.a = b;
+        this.b = abbVar;
     }
 
-    public final float b() {
-        float f = this.m == null ? 0.9f : 1.0f;
-        if (this.s == null) {
-            return f * this.u;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        abb abbVar = this.b;
+        switch (b) {
+            case 0:
+                abbVar.E = 1.0f;
+                abbVar.invalidate();
+                abbVar.H = null;
+                break;
+            case 1:
+                abbVar.m(((Float) abbVar.w.getAnimatedValue()).floatValue());
+                abbVar.w = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                abbVar.G = null;
+                break;
         }
-        return pvb.z(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

@@ -1,53 +1,49 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ol1 implements Iterable {
-    public final char a;
+public final class ol1 extends nl1 {
+    public final /* synthetic */ byte a;
     public final char b;
 
-    static {
-        new ol1((char) 1, (char) 0);
+    public /* synthetic */ ol1(char c, byte b) {
+        this.a = b;
+        this.b = c;
     }
 
-    public ol1(char c, char c2) {
-        this.a = c;
-        this.b = (char) j5f.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ol1)) {
-            return false;
+    @Override // rl1
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                }
+                break;
+            default:
+                if (c != this.b) {
+                }
+                break;
         }
-        char c = this.a;
-        char c2 = this.b;
-        if (dw5.b(c, c2) > 0) {
-            ol1 ol1Var = (ol1) obj;
-            if (dw5.b(ol1Var.a, ol1Var.b) > 0) {
-                return true;
-            }
-        }
-        ol1 ol1Var2 = (ol1) obj;
-        return c == ol1Var2.a && c2 == ol1Var2.b;
+        return false;
     }
 
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (dw5.b(c, c2) > 0) {
-            return -1;
+    @Override // nl1, rl1
+    public final rl1 c() {
+        switch (this.a) {
+            case 0:
+                return new ol1(this.b, (byte) 1);
+            default:
+                return new ol1(this.b, (byte) 0);
         }
-        return (c * 31) + c2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new nl1(this.a, this.b);
     }
 
     public final String toString() {
-        return this.a + ".." + this.b;
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + rl1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + rl1.d(c) + "')";
+        }
     }
 }

@@ -1,55 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fu implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final /* synthetic */ class fu implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fu(p11 p11Var, wd[] wdVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = p11Var;
-        this.e = wdVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public /* synthetic */ fu(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ul.e3(new wt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (k97) obj2, this.c, (String) obj));
+                ((o) obj).i0.N.c(true, f);
+                break;
+            case 1:
+                u21 u21Var = (u21) obj;
+                if (u21Var.a.getTranslationX() == f) {
+                    u21Var.E.b();
+                    break;
+                }
+                break;
+            case 2:
+                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
+                break;
+            case 3:
+                ew8 ew8Var = (ew8) obj;
+                ysc yscVar = ew8Var.c;
+                int i = yscVar.x;
+                if (f > 0.0f) {
+                    if (i < 2) {
+                        yscVar.c(i + 1, true);
+                    }
+                } else if (i > 0) {
+                    yscVar.c(i - 1, true);
+                }
+                ew8Var.b = false;
+                break;
+            case 4:
+                dz9 dz9Var = ((sy9) obj).a;
+                if (dz9Var.t0 != f) {
+                    dz9Var.t0 = f;
+                    dz9Var.r();
+                    dz9Var.f.requestLayout();
+                    break;
+                }
                 break;
             default:
-                ul.e3(new wt((p11) obj4, (wd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                pz9 pz9Var = (pz9) obj;
+                pz9Var.i = f;
+                b94 b94Var = pz9Var.f;
+                if (b94Var != null) {
+                    b94Var.R(f);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ fu(o oVar, int i, TLRPC.WebPage webPage, k97 k97Var, boolean z, String str) {
-        this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = k97Var;
-        this.c = z;
-        this.g = str;
     }
 }

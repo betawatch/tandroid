@@ -1,33 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qp8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+public final class qp8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xp8 b;
 
-    public qp8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    public /* synthetic */ qp8(xp8 xp8Var, byte b) {
+        this.a = b;
+        this.b = xp8Var;
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xp8 xp8Var = this.b;
+        switch (b) {
+            case 0:
+                xp8Var.S.setTranslationY(0.0f);
+                break;
+            case 1:
+                xp8Var.S.setTranslationY(0.0f);
+                break;
+            default:
+                xp8Var.S.setTranslationY(0.0f);
+                xp8Var.n0();
+                break;
         }
-        return this.e ? 1 : 2;
-    }
-
-    public final int b() {
-        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
     }
 }

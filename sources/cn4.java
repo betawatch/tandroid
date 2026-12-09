@@ -1,58 +1,41 @@
 // default package
 
-import java.util.Arrays;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class cn4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class cn4 extends ho {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ Object f0;
 
-    public final boolean a() {
-        return this.d > 15 && this.h == 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cn4(Runnable runnable) {
+        super(false, true, true, true, false);
+        this.e0 = (byte) 1;
+        this.f0 = runnable;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
-        } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            long abs = Math.abs(j4 - this.b);
-            boolean[] zArr = this.g;
-            if (abs <= 1000000) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                ((View) obj).invalidate();
+                break;
+            case 1:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((exa) obj).invalidate();
+                break;
         }
-        this.d++;
-        this.c = j;
     }
 
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cn4(View view, byte b) {
+        super(false, false, false, true, true);
+        this.e0 = b;
+        this.f0 = view;
     }
 }

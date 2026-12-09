@@ -1,18 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class o3a {
-    public wb9 a;
-    public int b;
-    public String c;
-    public int d;
+import java.util.ArrayList;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof o3a)) {
-            return false;
-        }
-        o3a o3aVar = (o3a) obj;
-        return this.b == o3aVar.b && this.a.h == o3aVar.a.h && this.d == o3aVar.d;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface o3a {
+    boolean D1(int i);
+
+    wn6 E0();
+
+    void Y1(ArrayList arrayList);
+
+    wn6 Z0();
+
+    void p(int i);
 }

@@ -1,63 +1,43 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class jff {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+    public void a(udf udfVar, udf udfVar2) {
+        udfVar.b = udfVar2;
+    }
+
+    public void b(udf udfVar, Thread thread) {
+        udfVar.a = thread;
+    }
+
+    public boolean c(uif uifVar, bqe bqeVar, bqe bqeVar2) {
+        synchronized (uifVar) {
+            if (uifVar.b != bqeVar) {
+                return false;
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = er8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
+            uifVar.b = bqeVar2;
+            return true;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+    }
+
+    public boolean d(uif uifVar, Object obj, Object obj2) {
+        synchronized (uifVar) {
+            if (uifVar.a != obj) {
+                return false;
             }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            uifVar.a = obj2;
+            return true;
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
+    }
+
+    public boolean e(uif uifVar, udf udfVar, udf udfVar2) {
+        synchronized (uifVar) {
+            if (uifVar.c != udfVar) {
+                return false;
             }
-            sb2.append(']');
+            uifVar.c = udfVar2;
+            return true;
         }
-        return sb2.toString();
     }
 }

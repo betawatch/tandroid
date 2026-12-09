@@ -1,34 +1,147 @@
 // default package
 
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.View;
-import android.widget.ImageButton;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import org.telegram.messenger.beta.R;
+import android.widget.SeekBar;
+import j$.util.DesugarCollections;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class e07 extends c07 {
-    public final int A;
-    public final /* synthetic */ i07 B;
-    public final TextView z;
+public final class e07 extends w17 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cq b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public e07(i07 i07Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.B = i07Var;
-        k07 k07Var = i07Var.x;
-        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
-        Resources resources = k07Var.E.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
-        this.A = (int) typedValue.getDimension(displayMetrics);
+    public /* synthetic */ e07(cq cqVar, byte b) {
+        this.a = b;
+        this.b = cqVar;
+    }
+
+    @Override // w17
+    public final void d(b27 b27Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((h07) cqVar).f();
+                break;
+            case 2:
+                ((e17) cqVar).e();
+                break;
+            case 3:
+                ((p17) cqVar).n();
+                break;
+        }
+    }
+
+    @Override // w17
+    public final void e(b27 b27Var) {
+        tm4 b;
+        r17 r17Var;
+        byte b2 = this.a;
+        cq cqVar = this.b;
+        switch (b2) {
+            case 0:
+                ((h07) cqVar).f();
+                break;
+            case 1:
+                ((u07) cqVar).q(true);
+                break;
+            case 2:
+                ((e17) cqVar).e();
+                break;
+            default:
+                p17 p17Var = (p17) cqVar;
+                if (b27Var == p17Var.r && b27.a() != null) {
+                    a27 a27Var = b27Var.a;
+                    d27.b();
+                    for (b27 b27Var2 : DesugarCollections.unmodifiableList(a27Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(p17Var.r.v).contains(b27Var2) && (b = p17Var.r.b(b27Var2)) != null && (r17Var = (r17) b.b) != null && r17Var.d && !p17Var.w.contains(b27Var2)) {
+                            p17Var.o();
+                            p17Var.l();
+                            break;
+                        }
+                    }
+                }
+                p17Var.n();
+                break;
+        }
+    }
+
+    @Override // w17
+    public final void f(b27 b27Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((h07) cqVar).f();
+                break;
+            case 2:
+                ((e17) cqVar).e();
+                break;
+            case 3:
+                ((p17) cqVar).n();
+                break;
+        }
+    }
+
+    @Override // w17
+    public final void g(b27 b27Var) {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 0:
+                ((h07) cqVar).dismiss();
+                break;
+            case 2:
+                ((e17) cqVar).dismiss();
+                break;
+            case 3:
+                p17 p17Var = (p17) cqVar;
+                p17Var.r = b27Var;
+                p17Var.o();
+                p17Var.l();
+                break;
+        }
+    }
+
+    @Override // w17
+    public final void i() {
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 1:
+                ((u07) cqVar).q(false);
+                break;
+            case 3:
+                ((p17) cqVar).n();
+                break;
+        }
+    }
+
+    @Override // w17
+    public final void k(b27 b27Var) {
+        h17 h17Var;
+        byte b = this.a;
+        cq cqVar = this.b;
+        switch (b) {
+            case 1:
+                u07 u07Var = (u07) cqVar;
+                SeekBar seekBar = (SeekBar) u07Var.i0.get(b27Var);
+                int i = b27Var.p;
+                short s = u07.G0;
+                if (seekBar != null && u07Var.d0 != b27Var) {
+                    seekBar.setProgress(i);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = p17.k0;
+                p17 p17Var = (p17) cqVar;
+                if (p17Var.N != b27Var && (h17Var = (h17) p17Var.M.get(b27Var.c)) != null) {
+                    int i3 = h17Var.v.p;
+                    h17Var.u(i3 == 0);
+                    h17Var.x.setProgress(i3);
+                    break;
+                }
+                break;
+        }
     }
 }

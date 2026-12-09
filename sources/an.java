@@ -1,75 +1,76 @@
 // default package
 
-import java.util.Map;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class an implements ToIntFunction {
-    public final /* synthetic */ byte a;
+public class an extends TextView {
+    public int a;
+    public PorterDuffColorFilter b;
+    public xm c;
 
-    public /* synthetic */ an(byte b) {
-        this.a = b;
+    public an(Context context) {
+        super(context);
+        this.a = 0;
     }
 
-    @Override // java.util.function.ToIntFunction
-    public final int applyAsInt(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((bn) obj).d;
-            case 1:
-                return ((bn) obj).e;
-            case 2:
-                return ((hl0) obj).a;
-            case 3:
-                return ((k97) obj).f1();
-            case 4:
-                return -((TLRPC.TL_forumTopic) obj).top_message;
-            case 5:
-                return ((iz4) obj).e.bid_date;
-            case 6:
-                return ((String) ((Map.Entry) obj).getKey()).hashCode();
-            case 7:
-                sm5 sm5Var = (sm5) obj;
-                return sm5Var.d - sm5Var.b;
-            case 8:
-                return Integer.parseInt((String) obj);
-            case 9:
-                return ((TLRPC.Message) obj).id;
-            case 10:
-                return ((TLRPC.Message) obj).id;
-            case 11:
-                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
-                int i = messagePeerReaction.date;
-                return (i <= 0 || messagePeerReaction.reaction != null) ? TLObject.FLAG_31 : -i;
-            case 12:
-                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
-                int i2 = messagePeerReaction2.date;
-                return (i2 <= 0 || messagePeerReaction2.reaction != null) ? TLObject.FLAG_31 : -i2;
-            case 13:
-                return -((TL_stories.StoryView) obj).date;
-            case 14:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 15:
-                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
-            case 16:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 17:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 18:
-                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
-            case 19:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 20:
-                return ((TL_stories.StoryItem) obj).date;
-            case 21:
-                return -((TL_stories.StoryItem) f10.g(1, ((TL_stories.PeerStories) obj).stories)).date;
-            default:
-                return ((Integer) ((Object[]) obj)[1]).intValue();
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c = bn.update(this.a, this, this.c, getLayout());
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bn.release(this, this.c);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        float height = ((getGravity() & 16) == 0 || getLayout() == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        float paddingRight = kh6.a0 ? getPaddingRight() : getPaddingLeft();
+        if (height == 0.0f && paddingRight == 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas.save();
+            canvas2 = canvas;
+            canvas2.translate(paddingRight, height);
         }
+        bn.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
+        if (height == 0.0f && paddingRight == 0.0f) {
+            return;
+        }
+        canvas.restore();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = bn.update(this.a, this, this.c, getLayout());
+    }
+
+    public void setCacheType(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        this.c = bn.update(i, this, this.c, getLayout());
+    }
+
+    public void setEmojiColor(int i) {
+        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.c = bn.update(this.a, this, this.c, getLayout());
     }
 }

@@ -1,46 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class efa extends LinearLayout {
-    public final lta a;
-    public final TextView b;
-    public final TextView c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class efa implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
+    public final /* synthetic */ hfa b;
 
-    public efa(Context context, nvb nvbVar) {
-        super(context);
-        setLayoutParams(new qe9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = ul.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        lta ltaVar = new lta(context);
-        this.a = ltaVar;
-        addView(ltaVar, n0f.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, n0f.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = svb.E8;
-        qwb.X(textView, i2, nvbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        qwb.Y(textView2, qwb.g(i2, yt7.m1), nvbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public efa(hfa hfaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = hfaVar;
+        this.a = tL_messages_initHistoryImport;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new nx8((Object) this, (Object) tLObject, (Object) this.a, (Object) tL_error, (byte) 18));
     }
 }

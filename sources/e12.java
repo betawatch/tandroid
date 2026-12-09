@@ -1,41 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class e12 {
+    public int a;
+    public boolean b;
+    public boolean c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e12 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b32 b;
-
-    public /* synthetic */ e12(b32 b32Var, byte b) {
-        this.a = b;
-        this.b = b32Var;
+    public e12() {
+        this.a = 0;
+        this.b = false;
+        this.c = false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b32 b32Var = this.b;
-        switch (b) {
-            case 0:
-                b32Var.M1.invalidate();
-                break;
-            case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                b32Var.G();
-                b32Var.b.invalidate();
-                break;
-            case 2:
-                b32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b32Var.F(b32Var.o3.a);
-                break;
-            case 3:
-                b32Var.w1();
-                break;
-            default:
-                b32Var.w1();
-                break;
-        }
+    public /* synthetic */ e12(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.c = z;
+        this.b = z2;
     }
 }

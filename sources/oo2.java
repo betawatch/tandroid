@@ -1,163 +1,128 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class oo2 extends qy0 {
-    public static final /* synthetic */ int p1 = 0;
-    public final mi2 h1;
-    public final ImageView i1;
-    public final fo2 j1;
-    private Path k1;
-    public int l1;
-    public pv2 m1;
-    public jy n1;
-    public boolean o1;
+public final class oo2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final /* synthetic */ to2 n;
 
-    public oo2(Context context, nvb nvbVar) {
-        super(1, nvbVar, context, true);
-        this.k1 = new Path();
-        G(-14342875);
-        Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.q0 = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, ul.M(16.0f), 0, 0);
-        ImageView imageView = new ImageView(context);
-        this.i1 = imageView;
-        imageView.setImageResource(R.drawable.picker);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(svb.f0(1090519039, 1, -1));
-        imageView.setOnClickListener(new xc1((Object) this, (Object) context, (byte) 22));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setImageResource(R.drawable.ic_ab_done);
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(svb.f0(1090519039, 1, -1));
-        imageView2.setOnClickListener(new x91(this, (byte) 16));
-        fo2 fo2Var = new fo2(this, context);
-        this.j1 = fo2Var;
-        fo2Var.c = 1.0f;
-        fo2Var.a();
-        fo2Var.invalidate();
-        mi2 mi2Var = new mi2(context, (byte) 2);
-        mi2Var.setOrientation(1);
-        ko2 ko2Var = new ko2(this, context);
-        mi2Var.b = ko2Var;
-        ko2Var.a(this.l1);
-        mi2Var.c = new jo2(this, context);
-        mi2Var.d = new no2(this, context);
-        go2 go2Var = new go2(context, this.H0);
-        go2Var.setAdapter(new ho2(mi2Var, (byte) 0));
-        mi2Var.addView(go2Var, n0f.l(1.0f, -1, 0));
-        mi2Var.addView(fo2Var, n0f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, n0f.o(28, 28));
-        linearLayout2.addView(go2Var.k(8, false), n0f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, n0f.o(28, 28));
-        mi2Var.addView(linearLayout2, n0f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
-        this.h1 = mi2Var;
-        linearLayout.addView(mi2Var, n0f.o(-1, 0));
-        eo2 eo2Var = new eo2(this, context, linearLayout);
-        eo2Var.addView(linearLayout);
-        this.N = eo2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo2(to2 to2Var, Context context) {
+        super(context);
+        this.n = to2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
-    @Override // qy0, android.app.Dialog, android.content.DialogInterface, dh0
-    public final void dismiss() {
-        super.dismiss();
-        pv2 pv2Var = this.m1;
-        if (pv2Var != null) {
-            pv2Var.accept(Integer.valueOf(this.l1));
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        if (f2 <= 0.22f) {
+            f = 1.0f - (f2 / 0.22f);
+        } else {
+            if (f2 < 0.78f) {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                to2 to2Var = this.n;
+                to2Var.l1 = HSVToColor;
+                to2Var.z0(HSVToColor, 0);
+                invalidate();
+            }
+            f = (f2 - 0.78f) / 0.22000003f;
         }
+        fArr[1] = bm.U1(1.0f, 0.0f, f);
+        float f3 = this.d;
+        fArr[2] = f3 > 0.22f ? bm.U1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        to2 to2Var2 = this.n;
+        to2Var2.l1 = HSVToColor2;
+        to2Var2.z0(HSVToColor2, 0);
+        invalidate();
     }
 
-    @Override // qy0, android.app.Dialog
-    public final void show() {
-        jy jyVar = this.n1;
-        boolean z = false;
-        switch (jyVar.a) {
-            case 6:
-                if (((Bitmap) jyVar.c) != null) {
-                    z = true;
-                    break;
-                }
-                break;
-        }
-        if (!z) {
-            this.i1.setVisibility(8);
-        }
-        super.show();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = bm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
+        float M = bm.M(13.0f);
+        Paint paint = this.c;
+        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
+        float M2 = bm.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = r2f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = r2f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = bm.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        int i = (int) ((a - M) - rect.left);
+        int i2 = (int) ((a2 - M) - rect.top);
+        float f3 = rect.bottom;
+        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        y28.H1(a, a2, strokeWidth, vo2.o(this.n.l1, dv7.d4), canvas);
     }
 
-    public final void z0(int i, int i2) {
-        View findFocus;
-        if (!this.o1) {
-            if (i2 != 2) {
-                return;
-            } else {
-                this.o1 = true;
-            }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
+        } else if (actionMasked == 1) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            a(motionEvent);
+        } else if (actionMasked == 2) {
+            a(motionEvent);
+        } else if (actionMasked == 3) {
+            getParent().requestDisallowInterceptTouchEvent(false);
         }
-        mi2 mi2Var = this.h1;
-        if (i2 != 5 && (findFocus = mi2Var.findFocus()) != null) {
-            findFocus.clearFocus();
-            ul.v1(findFocus);
-        }
-        if (i2 != 3) {
-            ((ko2) mi2Var.b).a(i);
-        }
-        if (i2 != 0) {
-            jo2 jo2Var = (jo2) mi2Var.c;
-            boolean z = i2 != 1;
-            jo2Var.n.l1 = i;
-            float[] fArr = jo2Var.h;
-            Color.colorToHSV(i, fArr);
-            if (z) {
-                float f = (fArr[1] * 0.5f) + 1.0f;
-                float f2 = fArr[2];
-                jo2Var.d = f - (f2 <= 0.5f ? 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f) : ez6.B(1.0f, f2, 0.22f, 1.0f));
-                jo2Var.e = fArr[0] / 360.0f;
-            }
-            jo2Var.invalidate();
-        }
-        if (i2 != 1) {
-            fo2 fo2Var = this.j1;
-            fo2Var.c = Color.alpha(i) / 255.0f;
-            fo2Var.a();
-            fo2Var.invalidate();
-        }
-        no2 no2Var = (no2) mi2Var.d;
-        no2Var.e = true;
-        no2Var.a.b();
-        no2Var.b.b();
-        no2Var.c.b();
-        EditTextBoldCursor editTextBoldCursor = no2Var.d;
-        if (!editTextBoldCursor.isFocused()) {
-            int selectionStart = editTextBoldCursor.getSelectionStart();
-            int selectionEnd = editTextBoldCursor.getSelectionEnd();
-            StringBuilder sb = new StringBuilder(Integer.toHexString(no2Var.f.l1));
-            while (sb.length() < 8) {
-                sb.insert(0, "0");
-            }
-            editTextBoldCursor.setText(sb.toString().toUpperCase().substring(2));
-            editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        }
-        no2Var.e = false;
+        return true;
     }
 }

@@ -1,36 +1,24 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oc5 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wd b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class oc5 extends UndoView {
+    public final /* synthetic */ xe5 k0;
 
-    public /* synthetic */ oc5(Object obj, wd wdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = wdVar;
-        this.c = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oc5(xe5 xe5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = xe5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        wd wdVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((uc5) obj).b.f1(null, wdVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((pc5) obj).n1.b.f1(null, wdVar, editTextBoldCursor, true);
-                break;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
+            return;
         }
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

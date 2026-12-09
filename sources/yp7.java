@@ -1,101 +1,61 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.Arrays;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 yp7, still in use, count: 1, list:
-  (r0v0 yp7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 yp7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class yp7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF15(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(10),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(15),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(16),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(17),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(18),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(19),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF236(100);
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public static final SparseArray a;
-
-    static {
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(5, r9);
-        sparseArray.put(6, r11);
-        sparseArray.put(7, r13);
-        sparseArray.put(8, r15);
-        sparseArray.put(9, r14);
-        sparseArray.put(10, r12);
-        sparseArray.put(11, r10);
-        sparseArray.put(12, r8);
-        sparseArray.put(13, r6);
-        sparseArray.put(14, r4);
-        sparseArray.put(15, r2);
-        sparseArray.put(16, r6);
-        sparseArray.put(17, r4);
-        sparseArray.put(18, r2);
-        sparseArray.put(19, r6);
-    }
-
+    /* JADX WARN: Multi-variable type inference failed */
     public yp7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[dv7.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    public static yp7 valueOf(String str) {
-        return (yp7) Enum.valueOf(yp7.class, str);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
+        }
     }
 
-    public static yp7[] values() {
-        return (yp7[]) b.clone();
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        p5f.p(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

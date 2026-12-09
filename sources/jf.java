@@ -1,29 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xj7 b;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ jf(xj7 xj7Var, byte b) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jf implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+
+    public /* synthetic */ jf(Activity activity, byte b) {
         this.a = b;
-        this.b = xj7Var;
+        this.b = activity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vd
+    public final void m(de deVar, int i) {
         byte b = this.a;
-        xj7 xj7Var = this.b;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                xj7Var.i(false);
-                break;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
             case 1:
-                xj7Var.i(false);
-                break;
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent2);
+                    break;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent3);
+                    break;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                    return;
+                }
+            case 3:
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent4);
+                    break;
+                } catch (Exception e4) {
+                    mf4.g(e4, true);
+                    return;
+                }
             default:
-                xj7Var.i(true);
+                Intent intent5 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                intent5.setData(Uri.fromParts("package", activity.getPackageName(), null));
+                activity.startActivity(intent5);
                 break;
         }
     }

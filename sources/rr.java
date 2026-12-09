@@ -1,242 +1,572 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.RectF;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.method.TransformationMethod;
-import android.util.Log;
-import android.util.TypedValue;
+import android.text.InputFilter;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
+import android.util.AttributeSet;
+import android.view.ActionMode;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.textclassifier.TextClassifier;
 import android.widget.TextView;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rr {
-    public static final RectF l = new RectF();
-    public static final ConcurrentHashMap m = new ConcurrentHashMap();
-    public int a = 0;
-    public boolean b = false;
-    public float c = -1.0f;
-    public float d = -1.0f;
-    public float e = -1.0f;
-    public int[] f = new int[0];
-    public boolean g = false;
-    public TextPaint h;
-    public final TextView i;
-    public final Context j;
-    public final or k;
+public class rr extends TextView implements o1c {
+    public final cy4 a;
+    public final or b;
+    public final gr c;
+    public hq d;
+    public boolean e;
+    public oo6 f;
+    public Future h;
 
-    public rr(TextView textView) {
-        this.i = textView;
-        this.j = textView.getContext();
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.k = new pr();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rr(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        m1c.a(context);
+        this.e = false;
+        this.f = null;
+        qzb.a(getContext(), this);
+        cy4 cy4Var = new cy4(this);
+        this.a = cy4Var;
+        cy4Var.h(attributeSet, i);
+        or orVar = new or(this);
+        this.b = orVar;
+        orVar.f(attributeSet, i);
+        orVar.b();
+        gr grVar = new gr();
+        grVar.a = this;
+        this.c = grVar;
+        getEmojiTextViewHelper().a(attributeSet, i);
+    }
+
+    private hq getEmojiTextViewHelper() {
+        hq hqVar = this.d;
+        if (hqVar != null) {
+            return hqVar;
+        }
+        hq hqVar2 = new hq(this);
+        this.d = hqVar2;
+        return hqVar2;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.b();
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public int getAutoSizeMaxTextSize() {
+        if (wrc.b) {
+            return super.getAutoSizeMaxTextSize();
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            return Math.round(orVar.i.e);
+        }
+        return -1;
+    }
+
+    @Override // android.widget.TextView
+    public int getAutoSizeMinTextSize() {
+        if (wrc.b) {
+            return super.getAutoSizeMinTextSize();
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            return Math.round(orVar.i.d);
+        }
+        return -1;
+    }
+
+    @Override // android.widget.TextView
+    public int getAutoSizeStepGranularity() {
+        if (wrc.b) {
+            return super.getAutoSizeStepGranularity();
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            return Math.round(orVar.i.c);
+        }
+        return -1;
+    }
+
+    @Override // android.widget.TextView
+    public int[] getAutoSizeTextAvailableSizes() {
+        if (wrc.b) {
+            return super.getAutoSizeTextAvailableSizes();
+        }
+        or orVar = this.b;
+        return orVar != null ? orVar.i.f : new int[0];
+    }
+
+    @Override // android.widget.TextView
+    public int getAutoSizeTextType() {
+        if (wrc.b) {
+            return super.getAutoSizeTextType() == 1 ? 1 : 0;
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            return orVar.i.a;
+        }
+        return 0;
+    }
+
+    @Override // android.widget.TextView
+    public ActionMode.Callback getCustomSelectionActionModeCallback() {
+        return r9f.d(super.getCustomSelectionActionModeCallback());
+    }
+
+    @Override // android.widget.TextView
+    public int getFirstBaselineToTopHeight() {
+        return getPaddingTop() - getPaint().getFontMetricsInt().top;
+    }
+
+    @Override // android.widget.TextView
+    public int getLastBaselineToBottomHeight() {
+        return getPaddingBottom() + getPaint().getFontMetricsInt().bottom;
+    }
+
+    public pr getSuperCaller() {
+        oo6 oo6Var = this.f;
+        if (oo6Var != null) {
+            return oo6Var;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            qr qrVar = new qr(this);
+            this.f = qrVar;
+            return qrVar;
+        }
+        if (i < 26) {
+            return oo6Var;
+        }
+        oo6 oo6Var2 = new oo6(this);
+        this.f = oo6Var2;
+        return oo6Var2;
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override // android.widget.TextView
+    public CharSequence getText() {
+        Future future = this.h;
+        if (future != null) {
+            try {
+                this.h = null;
+                if (future.get() != null) {
+                    throw new ClassCastException();
+                }
+                if (Build.VERSION.SDK_INT >= 29) {
+                    throw null;
+                }
+                r9f.a(this);
+                throw null;
+            } catch (InterruptedException | ExecutionException unused) {
+            }
+        }
+        return super.getText();
+    }
+
+    @Override // android.widget.TextView
+    public TextClassifier getTextClassifier() {
+        gr grVar;
+        if (Build.VERSION.SDK_INT >= 28 || (grVar = this.c) == null) {
+            return super.getTextClassifier();
+        }
+        TextClassifier textClassifier = grVar.b;
+        return textClassifier == null ? fr.a(grVar.a) : textClassifier;
+    }
+
+    public or8 getTextMetricsParamsCompat() {
+        return r9f.a(this);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        this.b.getClass();
+        or.h(editorInfo, onCreateInputConnection, this);
+        h0e.a(editorInfo, onCreateInputConnection, this);
+        return onCreateInputConnection;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        or orVar = this.b;
+        if (orVar == null || wrc.b) {
+            return;
+        }
+        orVar.i.a();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public void onMeasure(int i, int i2) {
+        Future future = this.h;
+        if (future != null) {
+            try {
+                this.h = null;
+                if (future.get() != null) {
+                    throw new ClassCastException();
+                }
+                if (Build.VERSION.SDK_INT >= 29) {
+                    throw null;
+                }
+                r9f.a(this);
+                throw null;
+            } catch (InterruptedException | ExecutionException unused) {
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        or orVar = this.b;
+        if (orVar != null) {
+            yr yrVar = orVar.i;
+            if (wrc.b || !yrVar.f()) {
+                return;
+            }
+            yrVar.a();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override // android.widget.TextView
+    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
+        if (wrc.b) {
+            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
+            return;
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.i(i, i2, i3, i4);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
+        if (wrc.b) {
+            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
+            return;
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.j(iArr, i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setAutoSizeTextTypeWithDefaults(int i) {
+        if (wrc.b) {
+            super.setAutoSizeTextTypeWithDefaults(i);
+            return;
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.k(i);
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.i();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.j(i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
+        Context context = getContext();
+        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? i0e.a(context, i) : null, i2 != 0 ? i0e.a(context, i2) : null, i3 != 0 ? i0e.a(context, i3) : null, i4 != 0 ? i0e.a(context, i4) : null);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
+        Context context = getContext();
+        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? i0e.a(context, i) : null, i2 != 0 ? i0e.a(context, i2) : null, i3 != 0 ? i0e.a(context, i3) : null, i4 != 0 ? i0e.a(context, i4) : null);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
+        super.setCustomSelectionActionModeCallback(r9f.e(callback, this));
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((kte) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    @Override // android.widget.TextView
+    public void setFirstBaselineToTopHeight(int i) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            getSuperCaller().v(i);
         } else {
-            this.k = new or();
+            r9f.b(this, i);
         }
     }
 
-    public static int[] b(int[] iArr) {
-        int length = iArr.length;
-        if (length != 0) {
-            Arrays.sort(iArr);
-            ArrayList arrayList = new ArrayList();
-            for (int i : iArr) {
-                if (i > 0 && Collections.binarySearch(arrayList, Integer.valueOf(i)) < 0) {
-                    arrayList.add(Integer.valueOf(i));
-                }
-            }
-            if (length != arrayList.size()) {
-                int size = arrayList.size();
-                int[] iArr2 = new int[size];
-                for (int i2 = 0; i2 < size; i2++) {
-                    iArr2[i2] = ((Integer) arrayList.get(i2)).intValue();
-                }
-                return iArr2;
-            }
-        }
-        return iArr;
-    }
-
-    public static Method d(String str) {
-        try {
-            ConcurrentHashMap concurrentHashMap = m;
-            Method method = (Method) concurrentHashMap.get(str);
-            if (method == null && (method = TextView.class.getDeclaredMethod(str, null)) != null) {
-                method.setAccessible(true);
-                concurrentHashMap.put(str, method);
-            }
-            return method;
-        } catch (Exception e) {
-            Log.w("ACTVAutoSizeHelper", "Failed to retrieve TextView#" + str + "() method", e);
-            return null;
+    @Override // android.widget.TextView
+    public void setLastBaselineToBottomHeight(int i) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            getSuperCaller().s(i);
+        } else {
+            r9f.c(this, i);
         }
     }
 
-    public static Object e(Object obj, Object obj2, String str) {
-        try {
-            return d(str).invoke(obj, null);
-        } catch (Exception e) {
-            Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#" + str + "() method", e);
-            return obj2;
+    @Override // android.widget.TextView
+    public void setLineHeight(int i) {
+        if (i < 0) {
+            mc8.i();
+            return;
+        }
+        if (i != getPaint().getFontMetricsInt(null)) {
+            setLineSpacing(i - r0, 1.0f);
         }
     }
 
-    public final void a() {
-        if (f()) {
-            if (this.b) {
-                if (this.i.getMeasuredHeight() <= 0 || this.i.getMeasuredWidth() <= 0) {
-                    return;
-                }
-                int measuredWidth = this.k.b(this.i) ? TLObject.FLAG_20 : (this.i.getMeasuredWidth() - this.i.getTotalPaddingLeft()) - this.i.getTotalPaddingRight();
-                int height = (this.i.getHeight() - this.i.getCompoundPaddingBottom()) - this.i.getCompoundPaddingTop();
-                if (measuredWidth <= 0 || height <= 0) {
-                    return;
-                }
-                RectF rectF = l;
-                synchronized (rectF) {
-                    rectF.setEmpty();
-                    rectF.right = measuredWidth;
-                    rectF.bottom = height;
-                    float c = c(rectF);
-                    if (c != this.i.getTextSize()) {
-                        g(c, 0);
-                    }
-                }
-            }
-            this.b = true;
+    public void setPrecomputedText(pr8 pr8Var) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            throw null;
+        }
+        r9f.a(this);
+        throw null;
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.p(colorStateList);
         }
     }
 
-    public final int c(RectF rectF) {
-        CharSequence transformation;
-        int length = this.f.length;
-        if (length == 0) {
-            fpb.c("No available text sizes to choose from.");
-            return 0;
-        }
-        int i = length - 1;
-        int i2 = 0;
-        int i3 = 1;
-        while (true) {
-            int[] iArr = this.f;
-            if (i3 > i) {
-                return iArr[i2];
-            }
-            int i4 = (i3 + i) / 2;
-            int i5 = iArr[i4];
-            TextView textView = this.i;
-            CharSequence text = textView.getText();
-            TransformationMethod transformationMethod = textView.getTransformationMethod();
-            CharSequence charSequence = (transformationMethod == null || (transformation = transformationMethod.getTransformation(text, textView)) == null) ? text : transformation;
-            int b = lr.b(textView);
-            TextPaint textPaint = this.h;
-            if (textPaint == null) {
-                this.h = new TextPaint();
-            } else {
-                textPaint.reset();
-            }
-            this.h.set(textView.getPaint());
-            this.h.setTextSize(i5);
-            StaticLayout a = nr.a(charSequence, (Layout.Alignment) e(textView, Layout.Alignment.ALIGN_NORMAL, "getLayoutAlignment"), Math.round(rectF.right), b, this.i, this.h, this.k);
-            if ((b == -1 || (a.getLineCount() <= b && a.getLineEnd(a.getLineCount() - 1) == charSequence.length())) && a.getHeight() <= rectF.bottom) {
-                int i6 = i4 + 1;
-                i2 = i3;
-                i3 = i6;
-            } else {
-                i2 = i4 - 1;
-                i = i2;
-            }
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.q(mode);
         }
     }
 
-    public final boolean f() {
-        return j() && this.a != 0;
+    @Override // o1c
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        or orVar = this.b;
+        orVar.l(colorStateList);
+        orVar.b();
     }
 
-    public final void g(float f, int i) {
-        Context context = this.j;
-        float applyDimension = TypedValue.applyDimension(i, f, (context == null ? Resources.getSystem() : context.getResources()).getDisplayMetrics());
-        TextView textView = this.i;
-        if (applyDimension != textView.getPaint().getTextSize()) {
-            textView.getPaint().setTextSize(applyDimension);
-            boolean a = mr.a(textView);
-            if (textView.getLayout() != null) {
-                this.b = false;
-                try {
-                    Method d = d("nullLayouts");
-                    if (d != null) {
-                        d.invoke(textView, null);
-                    }
-                } catch (Exception e) {
-                    Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#nullLayouts() method", e);
-                }
-                if (a) {
-                    textView.forceLayout();
-                } else {
-                    textView.requestLayout();
-                }
-                textView.invalidate();
+    @Override // o1c
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        or orVar = this.b;
+        orVar.m(mode);
+        orVar.b();
+    }
+
+    @Override // android.widget.TextView
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.g(context, i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextClassifier(TextClassifier textClassifier) {
+        gr grVar;
+        if (Build.VERSION.SDK_INT >= 28 || (grVar = this.c) == null) {
+            super.setTextClassifier(textClassifier);
+        } else {
+            grVar.b = textClassifier;
+        }
+    }
+
+    public void setTextFuture(Future<pr8> future) {
+        this.h = future;
+        if (future != null) {
+            requestLayout();
+        }
+    }
+
+    public void setTextMetricsParamsCompat(or8 or8Var) {
+        TextDirectionHeuristic textDirectionHeuristic;
+        TextDirectionHeuristic textDirectionHeuristic2 = or8Var.b;
+        TextDirectionHeuristic textDirectionHeuristic3 = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+        int i = 1;
+        if (textDirectionHeuristic2 != textDirectionHeuristic3 && textDirectionHeuristic2 != (textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR)) {
+            if (textDirectionHeuristic2 == TextDirectionHeuristics.ANYRTL_LTR) {
+                i = 2;
+            } else if (textDirectionHeuristic2 == TextDirectionHeuristics.LTR) {
+                i = 3;
+            } else if (textDirectionHeuristic2 == TextDirectionHeuristics.RTL) {
+                i = 4;
+            } else if (textDirectionHeuristic2 == TextDirectionHeuristics.LOCALE) {
+                i = 5;
+            } else if (textDirectionHeuristic2 == textDirectionHeuristic) {
+                i = 6;
+            } else if (textDirectionHeuristic2 == textDirectionHeuristic3) {
+                i = 7;
             }
         }
+        setTextDirection(i);
+        getPaint().set(or8Var.a);
+        setBreakStrategy(or8Var.c);
+        setHyphenationFrequency(or8Var.d);
     }
 
-    public final boolean h() {
-        if (!j() || this.a != 1) {
-            this.b = false;
-            return false;
-        }
-        if (!this.g || this.f.length == 0) {
-            int floor = ((int) Math.floor((this.e - this.d) / this.c)) + 1;
-            int[] iArr = new int[floor];
-            for (int i = 0; i < floor; i++) {
-                iArr[i] = Math.round((i * this.c) + this.d);
-            }
-            this.f = b(iArr);
-        }
-        this.b = true;
-        return true;
-    }
-
-    public final boolean i() {
-        boolean z = this.f.length > 0;
-        this.g = z;
+    @Override // android.widget.TextView
+    public final void setTextSize(int i, float f) {
+        boolean z = wrc.b;
         if (z) {
-            this.a = 1;
-            this.d = r0[0];
-            this.e = r0[r1 - 1];
-            this.c = -1.0f;
+            super.setTextSize(i, f);
+            return;
         }
-        return z;
+        or orVar = this.b;
+        if (orVar != null) {
+            yr yrVar = orVar.i;
+            if (z || yrVar.f()) {
+                return;
+            }
+            yrVar.g(f, i);
+        }
     }
 
-    public final boolean j() {
-        return !(this.i instanceof zp);
+    @Override // android.widget.TextView
+    public final void setTypeface(Typeface typeface, int i) {
+        Typeface typeface2;
+        if (this.e) {
+            return;
+        }
+        if (typeface == null || i <= 0) {
+            typeface2 = null;
+        } else {
+            Context context = getContext();
+            jbf jbfVar = igc.a;
+            if (context == null) {
+                jh6.j("Context cannot be null");
+                return;
+            }
+            typeface2 = Typeface.create(typeface, i);
+        }
+        this.e = true;
+        if (typeface2 != null) {
+            typeface = typeface2;
+        }
+        try {
+            super.setTypeface(typeface, i);
+        } finally {
+            this.e = false;
+        }
     }
 
-    public final void k(float f, float f2, float f3) {
-        if (f <= 0.0f) {
-            throw new IllegalArgumentException("Minimum auto-size text size (" + f + "px) is less or equal to (0px)");
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
         }
-        if (f2 <= f) {
-            throw new IllegalArgumentException("Maximum auto-size text size (" + f2 + "px) is less or equal to minimum auto-size text size (" + f + "px)");
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
         }
-        if (f3 <= 0.0f) {
-            throw new IllegalArgumentException("The auto-size step granularity (" + f3 + "px) is less or equal to (0px)");
-        }
-        this.a = 1;
-        this.d = f;
-        this.e = f2;
-        this.c = f3;
-        this.g = false;
+    }
+
+    public rr(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, R.attr.textViewStyle);
     }
 }

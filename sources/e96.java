@@ -1,286 +1,137 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class e96 extends sg0 {
-    @Override // sg0
-    public final c96 h(ul1 ul1Var) {
-        return new c96(ul1Var, false, null);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class e96 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
+
+    public static void a(Constructor constructor, Object obj) {
+        try {
+            constructor.newInstance(obj).getClass();
+            throw new ClassCastException();
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(e2);
+        } catch (InvocationTargetException e3) {
+            throw new RuntimeException(e3);
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0157  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0164  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x015d  */
-    @Override // sg0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static int b(Class cls) {
+        Constructor constructor;
         boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        float f5;
-        float f6;
-        float f7;
-        if (this.i0 == null) {
-            return;
+        HashMap hashMap = a;
+        Integer num = (Integer) hashMap.get(cls);
+        if (num != null) {
+            return num.intValue();
         }
-        float f8 = this.G0;
-        bm1 bm1Var = this.h0;
-        float f9 = bm1Var.l;
-        float f10 = bm1Var.k;
-        float f11 = f8 / (f9 - f10);
-        float f12 = sg0.l1;
-        float f13 = (f10 * f11) - f12;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i3 >= arrayList.size()) {
-                return;
+        int i = 1;
+        if (cls.getCanonicalName() != null) {
+            int i2 = 0;
+            ArrayList arrayList = null;
+            try {
+                Package r4 = cls.getPackage();
+                String canonicalName = cls.getCanonicalName();
+                String name = r4 != null ? r4.getName() : "";
+                name.getClass();
+                if (name.length() != 0) {
+                    canonicalName.getClass();
+                    canonicalName = canonicalName.substring(name.length() + 1);
+                }
+                canonicalName.getClass();
+                String concat = zlb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
+                if (name.length() != 0) {
+                    concat = name + '.' + concat;
+                }
+                constructor = Class.forName(concat).getDeclaredConstructor(cls);
+                if (!constructor.isAccessible()) {
+                    constructor.setAccessible(true);
+                }
+            } catch (ClassNotFoundException unused) {
+                constructor = null;
+            } catch (NoSuchMethodException e) {
+                bqb.f(e);
+                return 0;
             }
-            c96 c96Var = (c96) arrayList.get(i3);
-            boolean z2 = c96Var.n;
-            float[] fArr = c96Var.k;
-            Paint paint = c96Var.c;
-            if (z2 || c96Var.o != 0.0f) {
-                float[] fArr2 = this.i0.b;
-                float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
-                long[] jArr = c96Var.a.a;
-                int i4 = ((int) (f12 / f14)) + 1;
-                c96Var.f.reset();
-                int max = Math.max(i2, this.G - i4);
-                int min = Math.min(this.i0.b.length - 1, this.H + i4);
-                boolean z3 = true;
-                int i5 = 0;
-                while (true) {
-                    z = sg0.B1;
-                    if (max > min) {
-                        break;
-                    }
-                    int i6 = max;
-                    long j = jArr[i6];
-                    if (j < 0) {
-                        f5 = f11;
-                        f6 = f13;
-                        f7 = f12;
-                    } else {
-                        float f15 = (this.i0.b[i6] * f11) - f13;
-                        float f16 = this.x;
-                        f5 = f11;
-                        float f17 = (j - f16) / (this.w - f16);
-                        float strokeWidth = paint.getStrokeWidth() / 2.0f;
-                        f6 = f13;
-                        f7 = f12;
-                        float B = ez6.B((getMeasuredHeight() - this.s) - sg0.o1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
-                        if (z) {
-                            int i7 = i5 + 1;
-                            if (i5 == 0) {
-                                fArr[i5] = f15;
-                                i5 += 2;
-                                fArr[i7] = B;
-                            } else {
-                                fArr[i5] = f15;
-                                fArr[i7] = B;
-                                int i8 = i5 + 3;
-                                fArr[i5 + 2] = f15;
-                                i5 += 4;
-                                fArr[i8] = B;
-                            }
-                        } else {
-                            Path path = c96Var.f;
-                            if (z3) {
-                                path.moveTo(f15, B);
-                                z3 = false;
-                            } else {
-                                path.lineTo(f15, B);
-                            }
-                        }
-                    }
-                    max = i6 + 1;
-                    f11 = f5;
-                    f13 = f6;
-                    f12 = f7;
-                }
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                canvas.save();
-                byte b = this.z0;
-                float f18 = 1.0f;
-                if (b == 2) {
-                    rac racVar = this.A0;
-                    float f19 = racVar.f;
-                    f4 = f19 > 0.5f ? 0.0f : 1.0f - (f19 * 2.0f);
-                    canvas.scale((f19 * 2.0f) + 1.0f, 1.0f, racVar.d, racVar.e);
-                } else if (b == 1) {
-                    float f20 = this.A0.f;
-                    f4 = f20 < 0.3f ? 0.0f : f20;
-                    canvas.save();
-                    rac racVar2 = this.A0;
-                    float f21 = racVar2.f;
-                    canvas.scale(f21, f21, racVar2.d, racVar2.e);
-                } else {
-                    if (b == 3) {
-                        f18 = this.A0.f;
-                    }
-                    paint.setAlpha((int) (c96Var.o * 255.0f * f18));
-                    if (this.H - this.G <= 100) {
-                        paint.setStrokeCap(Paint.Cap.SQUARE);
-                    } else {
-                        paint.setStrokeCap(Paint.Cap.ROUND);
-                    }
-                    if (z) {
-                        canvas.drawPath(c96Var.f, paint);
-                        i = 0;
-                    } else {
-                        i = 0;
-                        canvas.drawLines(fArr, 0, i5, paint);
-                    }
-                    canvas.restore();
-                }
-                f18 = f4;
-                paint.setAlpha((int) (c96Var.o * 255.0f * f18));
-                if (this.H - this.G <= 100) {
-                }
-                if (z) {
-                }
-                canvas.restore();
+            HashMap hashMap2 = b;
+            if (constructor != null) {
+                hashMap2.put(cls, tn2.a(constructor));
             } else {
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                i = i2;
-            }
-            i3++;
-            i2 = i;
-            f11 = f;
-            f13 = f2;
-            f12 = f3;
-        }
-    }
-
-    @Override // sg0
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                c96 c96Var = (c96) arrayList3.get(i3);
-                boolean z2 = c96Var.n;
-                float[] fArr = c96Var.l;
-                Paint paint = c96Var.b;
-                float f4 = 0.0f;
-                if (z2 || c96Var.o != 0.0f) {
-                    c96Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = c96Var.a.a;
-                    c96Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = sg0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            vl1 vl1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = vl1Var.b[i4] * this.D0;
-                            if (sg0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = vl1Var.e;
-                                f2 = vl1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = c96Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    c96Var.j = i5;
-                    if (c96Var.n || c96Var.o != f9) {
-                        paint.setAlpha((int) (c96Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, c96Var.j, paint);
-                        } else {
-                            canvas.drawPath(c96Var.e, paint);
-                        }
-                    }
+                lk2 lk2Var = lk2.c;
+                HashMap hashMap3 = lk2Var.b;
+                Boolean bool = (Boolean) hashMap3.get(cls);
+                if (bool != null) {
+                    z = bool.booleanValue();
                 } else {
-                    arrayList = arrayList3;
-                    i = size;
+                    try {
+                        Method[] declaredMethods = cls.getDeclaredMethods();
+                        int length = declaredMethods.length;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= length) {
+                                hashMap3.put(cls, Boolean.FALSE);
+                                z = false;
+                                break;
+                            }
+                            if (((xz7) declaredMethods[i3].getAnnotation(xz7.class)) != null) {
+                                lk2Var.a(cls, declaredMethods);
+                                z = true;
+                                break;
+                            }
+                            i3++;
+                        }
+                    } catch (NoClassDefFoundError e2) {
+                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
+                    }
                 }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
+                if (!z) {
+                    Class superclass = cls.getSuperclass();
+                    if (superclass != null && a96.class.isAssignableFrom(superclass)) {
+                        superclass.getClass();
+                        if (b(superclass) != 1) {
+                            Object obj = hashMap2.get(superclass);
+                            obj.getClass();
+                            arrayList = new ArrayList((Collection) obj);
+                        }
+                    }
+                    Class<?>[] interfaces = cls.getInterfaces();
+                    interfaces.getClass();
+                    int length2 = interfaces.length;
+                    while (true) {
+                        if (i2 < length2) {
+                            Class<?> cls2 = interfaces[i2];
+                            if (cls2 != null && a96.class.isAssignableFrom(cls2)) {
+                                cls2.getClass();
+                                if (b(cls2) == 1) {
+                                    break;
+                                }
+                                if (arrayList == null) {
+                                    arrayList = new ArrayList();
+                                }
+                                Object obj2 = hashMap2.get(cls2);
+                                obj2.getClass();
+                                arrayList.addAll((Collection) obj2);
+                            }
+                            i2++;
+                        } else if (arrayList != null) {
+                            hashMap2.put(cls, arrayList);
+                        }
+                    }
+                }
             }
+            i = 2;
         }
-    }
-
-    @Override // sg0
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+        hashMap.put(cls, Integer.valueOf(i));
+        return i;
     }
 }

@@ -1,31 +1,37 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nu5 extends InputConnectionWrapper {
-    public final /* synthetic */ pu5 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nu5(InputConnection inputConnection, pu5 pu5Var) {
-        super(inputConnection, false);
-        this.a = pu5Var;
+public final class nu5 extends ut5 {
+    @Override // vt5
+    public final /* bridge */ /* synthetic */ vt5 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        kt4 kt4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            kt4Var = new kt4((Object) new qu5(inputContentInfo), (byte) 6);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
+
+    public final ou5 g() {
+        int i = this.b;
+        if (i == 0) {
+            int i2 = ou5.c;
+            return th9.s;
         }
-        if (this.a.e(kt4Var, i, bundle)) {
-            return true;
+        Object[] objArr = this.a;
+        if (i != 1) {
+            ou5 p = ou5.p(i, objArr);
+            this.b = p.size();
+            this.c = true;
+            return p;
         }
-        return super.commitContent(inputContentInfo, i, bundle);
+        Object obj = objArr[0];
+        Objects.requireNonNull(obj);
+        int i3 = ou5.c;
+        return new ava(obj);
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class w0f implements nx7 {
-    public static final w0f a = new w0f();
+import android.os.Parcel;
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class w0f extends zcd implements c6f {
+    public w0f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // zcd
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw null;
+        sje sjeVar = (sje) nud.a(parcel, sje.CREATOR);
+        nud.b(parcel);
+        t(sjeVar);
+        return true;
     }
 }

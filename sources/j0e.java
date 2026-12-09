@@ -1,38 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class j0e extends c4 {
-    public static final Parcelable.Creator<j0e> CREATOR = new u2e((byte) 15);
-    public final long a;
-    public final xi5[] b;
-    public final int c;
-    public final boolean d;
+public final class j0e implements u0e {
+    public static final c86 b = new c86(j0e.class, (byte) 3);
+    public final Object a;
 
-    public j0e(long j, xi5[] xi5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = xi5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
+    public j0e(Object obj) {
+        this.a = obj;
+    }
+
+    @Override // u0e
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor == null) {
+            c9d.i("Executor was null.");
+            return;
+        }
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", bh4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
         }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        u6f.o(parcel, 3, this.b, i);
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u6f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u6f.s(parcel, r);
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

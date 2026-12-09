@@ -1,85 +1,119 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class d6d {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public vn1 l;
-    public final ArrayList m = new ArrayList();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class d6d extends r64 {
+    public final hj6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public final a6d w0;
 
-    public d6d(int i) {
-        this.a = i;
+    public d6d(Context context, PointF pointF, int i, a6d a6dVar, float f, int i2) {
+        super(context, pointF);
+        hj6 hj6Var = new hj6(context, f);
+        this.s0 = hj6Var;
+        hj6Var.setMaxWidth(i2);
+        hj6Var.e(0, this.u0);
+        this.w0 = a6dVar;
+        String str = a6dVar.c;
+        String a = a6dVar.a();
+        hj6Var.d(i, str);
+        hj6Var.setText(a);
+        m();
+        addView(hj6Var, k1f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public final void a() {
-        vn1 vn1Var;
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (vn1Var = this.l) == null) {
-            return;
-        }
-        vn1Var.run();
+    @Override // r64
+    public final q64 a() {
+        return new c6d(this, getContext());
     }
 
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!fma.s0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
+    public int getColor() {
+        return this.u0;
     }
 
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
+    @Override // r64
+    public float getMaxScale() {
+        return 1.5f;
     }
 
-    public final void d(qw0 qw0Var) {
-        if (this.c) {
-            return;
+    @Override // r64
+    public ee9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ee9();
         }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            f6d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = qw0Var.getUrl();
-        this.e = qw0Var.getProgress();
-        this.f = qw0Var.b;
-        vn1 vn1Var = this.l;
-        if (vn1Var != null) {
-            vn1Var.run();
-        }
-        this.l = f6d.e(qw0Var, new c6d(this, (byte) 1));
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = op9.e(M, 2.0f, getPositionX(), scaleX);
+        return new ee9(e, op9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // r64
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override // r64
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override // r64
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override // r64
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    @Override // r64
+    public void setIsVideo(boolean z) {
+        this.s0.setIsVideo(true);
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

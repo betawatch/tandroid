@@ -1,33 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class hc8 extends mgb {
-    public final /* synthetic */ dkb I;
-    public final /* synthetic */ dd8 J;
+public final /* synthetic */ class hc8 implements NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ SessionDescription d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hc8(dd8 dd8Var, Context context, kc8 kc8Var, b83 b83Var, dkb dkbVar) {
-        super(context, kc8Var, b83Var);
-        this.J = dd8Var;
-        this.I = dkbVar;
+    public /* synthetic */ hc8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
-    @Override // mgb
-    public final void b(boolean z) {
-        zc8 zc8Var = this.J.q1;
-        if (zc8Var != null) {
-            dkb dkbVar = ((ujb) zc8Var).d;
-            dkbVar.i1 = z;
-            dkbVar.U();
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                break;
+            default:
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                break;
         }
-    }
-
-    @Override // mgb
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

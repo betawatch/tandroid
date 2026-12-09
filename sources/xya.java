@@ -1,46 +1,88 @@
 // default package
 
-import android.view.View;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xya implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m2b b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class xya implements zg3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ xya(m2b m2bVar, int i, byte b) {
-        this.a = b;
-        this.b = m2bVar;
-        this.c = i;
+    public xya(char c) {
+        this.a = c;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.c;
-        m2b m2bVar = this.b;
-        switch (b) {
-            case 0:
-                m2bVar.L2 = i;
-                v0b v0bVar = m2bVar.Q1;
-                v0bVar.E(v0bVar.getCurrentPosition() + (i > m2bVar.r1() ? 1 : -1));
+    @Override // zg3
+    public final void a(etb etbVar, etb etbVar2, int i) {
+        zg3 zg3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                zg3Var = (zg3) linkedList.getFirst();
                 break;
-            case 1:
-                m2bVar.L2 = i;
-                v0b v0bVar2 = m2bVar.Q1;
-                v0bVar2.E(v0bVar2.getCurrentPosition() + (i > m2bVar.r1() ? 1 : -1));
-                break;
-            case 2:
-                m2bVar.L2 = i;
-                v0b v0bVar3 = m2bVar.Q1;
-                v0bVar3.E(v0bVar3.getCurrentPosition() + (i > m2bVar.r1() ? 1 : -1));
-                break;
-            default:
-                m2bVar.L2 = i;
-                v0b v0bVar4 = m2bVar.Q1;
-                v0bVar4.E(v0bVar4.getCurrentPosition() + (i > m2bVar.r1() ? 1 : -1));
-                break;
+            } else {
+                zg3Var = (zg3) it.next();
+                if (zg3Var.c() <= i) {
+                    break;
+                }
+            }
         }
+        zg3Var.a(etbVar, etbVar2, i);
+    }
+
+    @Override // zg3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // zg3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // zg3
+    public final int d(yg3 yg3Var, yg3 yg3Var2) {
+        zg3 zg3Var;
+        int i = yg3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                zg3Var = (zg3) linkedList.getFirst();
+                break;
+            }
+            zg3Var = (zg3) it.next();
+            if (zg3Var.c() <= i) {
+                break;
+            }
+        }
+        return zg3Var.d(yg3Var, yg3Var2);
+    }
+
+    @Override // zg3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(zg3 zg3Var) {
+        int c = zg3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((zg3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(zg3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(zg3Var);
+        this.b = c;
     }
 }

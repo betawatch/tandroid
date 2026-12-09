@@ -1,31 +1,74 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gx8 extends fy8 {
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        am amVar;
-        super.dispatchDraw(canvas);
-        jm jmVar = this.e;
-        if (jmVar == null || (amVar = jmVar.k) == null) {
-            return;
-        }
-        amVar.w0(false);
+public final /* synthetic */ class gx8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_channels_getParticipants e;
+
+    public /* synthetic */ gx8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                ProfileActivity profileActivity = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().o1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        ml7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.b(new uk7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long C1 = pa7.C1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = C1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(C1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
+                        }
+                    }
+                }
+                profileActivity.B1 = false;
+                profileActivity.t3();
+                profileActivity.j4(true, false);
+                break;
+            default:
+                RectF rectF2 = ProfileActivity.s7;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new gx8(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                break;
         }
-        accessibilityNodeInfo.setText(fg6.M0(2131754793, null));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fg6.M0(2131747492, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, fg6.M0(2131754813, null)));
     }
 }

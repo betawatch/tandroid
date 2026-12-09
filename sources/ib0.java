@@ -1,42 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ib0 extends aq7 {
-    public final zp7 a;
-    public final yp7 b;
+public final class ib0 {
+    public final String a;
+    public final String b;
 
-    public ib0(zp7 zp7Var, yp7 yp7Var) {
-        this.a = zp7Var;
-        this.b = yp7Var;
+    public ib0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            c9d.i("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof aq7) {
-            aq7 aq7Var = (aq7) obj;
-            zp7 zp7Var = this.a;
-            if (zp7Var != null ? zp7Var.equals(((ib0) aq7Var).a) : ((ib0) aq7Var).a == null) {
-                yp7 yp7Var = this.b;
-                ib0 ib0Var = (ib0) aq7Var;
-                if (yp7Var != null ? yp7Var.equals(ib0Var.b) : ib0Var.b == null) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof ib0)) {
+            return false;
         }
-        return false;
+        ib0 ib0Var = (ib0) obj;
+        return this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b);
     }
 
     public final int hashCode() {
-        zp7 zp7Var = this.a;
-        int hashCode = ((zp7Var == null ? 0 : zp7Var.hashCode()) ^ 1000003) * 1000003;
-        yp7 yp7Var = this.b;
-        return hashCode ^ (yp7Var != null ? yp7Var.hashCode() : 0);
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return k10.k(sb, this.b, "}");
     }
 }

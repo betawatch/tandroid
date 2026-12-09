@@ -1,355 +1,155 @@
 // default package
 
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.app.RemoteInput;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.LocusId;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Insets;
-import android.media.AudioAttributes;
-import android.media.AudioFormat;
-import android.media.AudioTrack;
-import android.media.MediaCodecInfo;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Process;
-import android.text.TextUtils;
-import android.util.Log;
-import android.util.SparseArray;
-import android.util.TypedValue;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class js {
-    public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
-        boolean z;
-        int i3;
-        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
-        if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
-            cm1.p();
-            MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
-            int i4 = 0;
-            while (true) {
-                z = true;
-                if (i4 >= supportedPerformancePoints.size()) {
-                    i3 = 1;
-                    break;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class js extends sf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ js(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // sf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, fg9 fg9Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ns nsVar = (ns) obj;
+                int b2 = recyclerView.U(view).b();
+                if (b2 == 0) {
+                    rect.left = bm.M(18.0f);
                 }
-                if (eg6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
-                    i3 = 2;
-                    break;
-                }
-                i4++;
-            }
-            if (i3 == 1 && x1f.a == null) {
-                int i5 = Build.VERSION.SDK_INT;
-                if (i5 < 37) {
-                    int d2 = d(true);
-                    if (i5 < 35) {
-                        x1f.a = Boolean.valueOf(z);
-                        if (!z) {
-                        }
+                if (b2 != nsVar.getAdapter().b() - 1) {
+                    int b3 = nsVar.getAdapter().b();
+                    if (b3 != 4) {
+                        rect.right = bm.M(24.0f);
+                        break;
                     } else {
-                        x1f.a = Boolean.valueOf(z);
-                        if (!z) {
-                        }
-                    }
-                }
-                z = false;
-                x1f.a = Boolean.valueOf(z);
-                if (!z) {
-                }
-            }
-            return i3;
-        }
-        return 0;
-    }
-
-    public static int b(Context context, String str) {
-        if (str != null) {
-            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new dv7(context).a() ? 0 : -1;
-        }
-        i8d.i("permission must be non-null");
-        return 0;
-    }
-
-    public static LocusId c(String str) {
-        return new LocusId(str);
-    }
-
-    public static int d(boolean z) {
-        MediaCodecInfo.VideoCapabilities videoCapabilities;
-        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
-        try {
-            nr4 nr4Var = new nr4();
-            nr4Var.s = al7.n("video/avc");
-            or4 or4Var = new or4(nr4Var);
-            if (or4Var.t != null) {
-                ig9 g = nr6.g(or4Var, z, false);
-                for (int i = 0; i < g.d; i++) {
-                    if (((er6) g.get(i)).d != null && (videoCapabilities = ((er6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
-                        cm1.p();
-                        MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
-                        for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
-                            if (eg6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
-                                return 2;
-                            }
-                        }
-                        return 1;
-                    }
-                }
-            }
-        } catch (kr6 unused) {
-        }
-        return 0;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0040, code lost:
-    
-        if (r6 == r8.hashCode()) goto L18;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ColorStateList e(Context context, int i) {
-        ColorStateList colorStateList;
-        ColorStateList colorStateList2;
-        yk9 yk9Var;
-        Resources resources = context.getResources();
-        Resources.Theme theme = context.getTheme();
-        zk9 zk9Var = new zk9(resources, theme);
-        synchronized (al9.c) {
-            SparseArray sparseArray = (SparseArray) al9.b.get(zk9Var);
-            colorStateList = null;
-            if (sparseArray != null && sparseArray.size() > 0 && (yk9Var = (yk9) sparseArray.get(i)) != null) {
-                if (yk9Var.b.equals(resources.getConfiguration())) {
-                    int i2 = yk9Var.c;
-                    if (theme == null) {
-                        if (i2 != 0) {
-                        }
-                        colorStateList2 = yk9Var.a;
-                    }
-                }
-                sparseArray.remove(i);
-            }
-            colorStateList2 = null;
-        }
-        if (colorStateList2 != null) {
-            return colorStateList2;
-        }
-        ThreadLocal threadLocal = al9.a;
-        TypedValue typedValue = (TypedValue) threadLocal.get();
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            threadLocal.set(typedValue);
-        }
-        resources.getValue(i, typedValue, true);
-        int i3 = typedValue.type;
-        if (i3 < 28 || i3 > 31) {
-            try {
-                colorStateList = po2.a(resources, resources.getXml(i), theme);
-            } catch (Exception e) {
-                Log.w("ResourcesCompat", "Failed to inflate ColorStateList, leaving it to the framework", e);
-            }
-        }
-        if (colorStateList == null) {
-            return resources.getColorStateList(i, theme);
-        }
-        al9.a(zk9Var, i, colorStateList, theme);
-        return colorStateList;
-    }
-
-    public static ig9 f(t00 t00Var) {
-        vs5 p = ys5.p();
-        ct5 ct5Var = w00.h;
-        kt5 kt5Var = ct5Var.b;
-        if (kt5Var == null) {
-            kt5Var = ct5Var.d();
-            ct5Var.b = kt5Var;
-        }
-        rhc it = kt5Var.iterator();
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            if (Build.VERSION.SDK_INT >= dkc.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), t00Var.b())) {
-                p.c(num);
-            }
-        }
-        p.c(2);
-        return p.f();
-    }
-
-    public static Executor g(Context context) {
-        return Build.VERSION.SDK_INT >= 28 ? yo.i(context) : new dk0(new Handler(context.getMainLooper()), (byte) 2);
-    }
-
-    public static int h(int i, int i2, t00 t00Var) {
-        for (int i3 = 10; i3 > 0; i3--) {
-            int t = dkc.t(i3);
-            if (t != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(t).build(), t00Var.b())) {
-                return i3;
-            }
-        }
-        return 0;
-    }
-
-    public static String i(Context context) {
-        return context.getOpPackageName();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00a2  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void j(Context context) {
-        boolean z;
-        Context applicationContext;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        if (m5f.a(context).getBoolean("proxy_notification_initialized", false)) {
-            return;
-        }
-        try {
-            applicationContext = context.getApplicationContext();
-            packageManager = applicationContext.getPackageManager();
-        } catch (PackageManager.NameNotFoundException unused) {
-        }
-        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_messaging_notification_delegation_enabled")) {
-            z = applicationInfo.metaData.getBoolean("firebase_messaging_notification_delegation_enabled");
-            if (Build.VERSION.SDK_INT >= 29) {
-                Tasks.forResult(null);
-                return;
-            }
-            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-            try {
-                if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
-                    SharedPreferences.Editor edit = m5f.a(context).edit();
-                    edit.putBoolean("proxy_notification_initialized", true);
-                    edit.apply();
-                    NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
-                    if (z) {
-                        notificationManager.setNotificationDelegate("com.google.android.gms");
-                    } else if ("com.google.android.gms".equals(notificationManager.getNotificationDelegate())) {
-                        notificationManager.setNotificationDelegate(null);
+                        rect.right = ((nsVar.getWidth() - bm.M(36.0f)) - (bm.M(58.0f) * b3)) / (b3 - 1);
+                        break;
                     }
                 } else {
-                    Log.e("FirebaseMessaging", "error configuring notification delegate for package " + context.getPackageName());
+                    rect.right = bm.M(18.0f);
+                    break;
                 }
-                taskCompletionSource.trySetResult(null);
-                taskCompletionSource.getTask();
-                return;
-            } catch (Throwable th) {
-                taskCompletionSource.trySetResult(null);
-                throw th;
-            }
-        }
-        z = true;
-        if (Build.VERSION.SDK_INT >= 29) {
-        }
-    }
-
-    public static boolean k(Context context) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            if (Binder.getCallingUid() != context.getApplicationInfo().uid) {
-                Log.e("FirebaseMessaging", "error retrieving notification delegate for package " + context.getPackageName());
-                return false;
-            }
-            if ("com.google.android.gms".equals(((NotificationManager) context.getSystemService(NotificationManager.class)).getNotificationDelegate())) {
-                if (!Log.isLoggable("FirebaseMessaging", 3)) {
-                    return true;
+            case 1:
+                if (RecyclerView.S(view) == ((ArrayList) obj).size() - 1) {
+                    rect.bottom = bm.M(4.0f);
+                    break;
                 }
-                Log.d("FirebaseMessaging", "GMS core is set for proxying");
-                return true;
-            }
-        } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Platform doesn't support proxying.");
+                break;
+            case 2:
+                lp3 lp3Var = (lp3) obj;
+                if (lp3Var.G0 > 0.0f && RecyclerView.S(view) == 0) {
+                    rect.bottom += (int) lp3Var.G0;
+                    break;
+                }
+                break;
+            case 3:
+                rect.right = ((vy3) obj).e.C1(RecyclerView.S(view)) ? 0 : bm.M(4.0f);
+                rect.bottom = bm.M(4.0f);
+                break;
+            case 4:
+                boolean z = view instanceof x04;
+                ex exVar = ((y04) obj).m1;
+                if (!z) {
+                    exVar.getClass();
+                    if (RecyclerView.S(view) == 1) {
+                        rect.top = bm.M(14.0f);
+                        break;
+                    }
+                } else {
+                    rect.left = -exVar.getPaddingLeft();
+                    rect.right = -exVar.getPaddingRight();
+                    break;
+                }
+                break;
+            case 5:
+                a54 a54Var = (a54) obj;
+                n34 n34Var = a54Var.Q;
+                if (!(view instanceof fcb)) {
+                    if (!(view instanceof hf9) && !(view instanceof s34)) {
+                        if (view instanceof lf0) {
+                            rect.bottom = bm.M(12.0f);
+                            break;
+                        }
+                    } else {
+                        rect.left = -n34Var.getPaddingLeft();
+                        rect.right = -n34Var.getPaddingRight();
+                        if (view instanceof s34) {
+                            rect.top = bm.M(8.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = bm.M(5.0f);
+                    rect.right = bm.M(5.0f);
+                    if (RecyclerView.S(view) + 1 > a54Var.S.F && !njc.h(a54Var.d1).p() && !a54Var.V0) {
+                        rect.top = bm.M(10.0f);
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                if (RecyclerView.S(view) == ((zb7) obj).c.size() - 1) {
+                    rect.bottom = bm.M(4.0f);
+                    break;
+                }
+                break;
+            case 7:
+                super.d(rect, view, recyclerView, fg9Var);
+                po7 po7Var = (po7) obj;
+                if (RecyclerView.S(view) == po7Var.T1.size()) {
+                    rect.bottom = po7Var.c2;
+                    break;
+                }
+                break;
+            case 8:
+                int S = RecyclerView.S(view);
+                ub8 ub8Var = (ub8) obj;
+                int i = ub8Var.c0;
+                if (S >= i) {
+                    int i2 = ub8Var.g0;
+                    if (S < i + i2) {
+                        int i3 = S - i;
+                        int i4 = i3 / 3;
+                        boolean z2 = i4 == 0;
+                        boolean z3 = i4 == (i2 - 1) / 3;
+                        int i5 = i3 % 3;
+                        boolean z4 = i5 == 0;
+                        boolean z5 = i5 == 2;
+                        rect.top = z2 ? bm.M(8.0f) : 0;
+                        rect.bottom = z3 ? bm.M(8.0f) : 0;
+                        rect.left = z4 ? bm.M(10.0f) : 0;
+                        rect.right = z5 ? bm.M(10.0f) : 0;
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                super.d(rect, view, recyclerView, fg9Var);
+                raa raaVar = (raa) obj;
+                if (RecyclerView.S(view) == raaVar.U1.size()) {
+                    rect.bottom = raaVar.g2;
+                    break;
+                }
+                break;
+            default:
+                super.d(rect, view, recyclerView, fg9Var);
+                ikc ikcVar = (ikc) obj;
+                if (RecyclerView.S(view) == ikcVar.W1.size()) {
+                    rect.bottom = ikcVar.g2;
+                    break;
+                }
+                break;
         }
-        return false;
-    }
-
-    public static String l(Context context) {
-        String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (d4f.b(context, str) == 0) {
-            return str;
-        }
-        if (Build.VERSION.SDK_INT >= 29) {
-            str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-            if (d4f.b(context, str) == 0) {
-                return str;
-            }
-        }
-        ql4.i(xg4.y("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
-        return null;
-    }
-
-    public static Insets m(int i, int i2, int i3, int i4) {
-        return Insets.of(i, i2, i3, i4);
-    }
-
-    public static void n(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        if ((i & 2) == 0) {
-            if ((i & 4) == 0) {
-                eg6.i("One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required");
-                return;
-            }
-        } else if ((i & 4) != 0) {
-            eg6.i("Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED");
-            return;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 33) {
-            yu5.g(context, broadcastReceiver, intentFilter, i);
-            return;
-        }
-        if (i2 >= 26) {
-            m10.h(context, broadcastReceiver, intentFilter, i);
-        } else if ((i & 4) != 0) {
-            context.registerReceiver(broadcastReceiver, intentFilter, l(context), null);
-        } else {
-            context.registerReceiver(broadcastReceiver, intentFilter, null, null);
-        }
-    }
-
-    public static void o(Notification.Builder builder, boolean z) {
-        builder.setAllowSystemGeneratedContextualActions(z);
-    }
-
-    public static void p(AudioAttributes.Builder builder, int i) {
-        builder.setAllowedCapturePolicy(i);
-    }
-
-    public static void q(Notification.Builder builder, Notification.BubbleMetadata bubbleMetadata) {
-        builder.setBubbleMetadata(bubbleMetadata);
-    }
-
-    public static void r(Notification.Action.Builder builder) {
-        builder.setContextual(false);
-    }
-
-    public static void s(RemoteInput.Builder builder) {
-        builder.setEditChoicesBeforeSending(0);
-    }
-
-    public static void t(AudioAttributes.Builder builder, boolean z) {
-        builder.setHapticChannelsMuted(z);
-    }
-
-    public static void u(Notification.Builder builder, Object obj) {
-        builder.setLocusId((LocusId) obj);
     }
 }

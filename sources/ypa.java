@@ -1,38 +1,22 @@
 // default package
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ypa extends sh3 {
-    public final /* synthetic */ zpa a5;
+public interface ypa {
+    void K();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ypa(zpa zpaVar, Context context, int i, nvb nvbVar) {
-        super(null, context, true, i, nvbVar);
-        this.a5 = zpaVar;
-    }
+    void W();
 
-    @Override // sh3
-    public final boolean Y() {
-        return false;
-    }
+    boolean Y();
 
-    @Override // sh3
-    public final boolean getIsPinned() {
-        zpa zpaVar = this.a5;
-        ArrayList arrayList = zpaVar.f;
-        tna tnaVar = zpaVar.s;
-        if (tnaVar == null || tnaVar.getAdapter() != zpaVar) {
-            return false;
-        }
-        zpaVar.s.getClass();
-        int S = RecyclerView.S(this);
-        if (S < 0 || S >= arrayList.size()) {
-            return false;
-        }
-        return ((o0a) arrayList.get(S)).b;
-    }
+    hf9 d();
+
+    TLRPC.Chat f();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean v();
 }

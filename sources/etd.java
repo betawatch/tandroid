@@ -1,30 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class etd extends tpd {
+public final class etd extends mqd {
+    public static final etd r = new etd(0, new Object[0]);
     public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+    public final transient int n;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public etd(int i, Object[] objArr) {
         super((byte) 1);
         this.h = objArr;
         this.n = i;
-        this.r = true;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        oif.b(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        qjf.a(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
         return obj;
     }
 
+    @Override // mqd, wmd
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // wmd
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // wmd
+    public final int j() {
+        return 0;
+    }
+
+    @Override // wmd
+    public final Object[] k() {
+        return this.h;
+    }
+
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.r ? 1 : 0;
+        return this.n;
     }
 }

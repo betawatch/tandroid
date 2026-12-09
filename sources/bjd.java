@@ -1,12 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class bjd {
-    public static final zi6 b = new zi6("DiscoveryManager", null);
-    public final vld a;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
-    public bjd(vld vldVar) {
-        this.a = vldVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class bjd extends fja {
+    public final lr2 b;
+    public final /* synthetic */ hld c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bjd(hld hldVar, lr2 lr2Var) {
+        super((byte) 2);
+        this.c = hldVar;
+        lr2Var.getClass();
+        this.b = lr2Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
+            }
+            d3Var.next();
+            d3Var.remove();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

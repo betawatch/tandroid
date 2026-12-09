@@ -1,28 +1,77 @@
 // default package
 
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface s30 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+public final class s30 {
+    public final mh9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
 
-    boolean a();
+    public s30(mh9 mh9Var) {
+        this.a = mh9Var;
+        t30 t30Var = t30.e;
+        this.d = false;
+    }
 
-    ByteBuffer b();
+    public final int a() {
+        return this.c.length - 1;
+    }
 
-    void c(q30 q30Var);
+    public final boolean b() {
+        return this.d && ((x30) this.b.get(a())).a() && !this.c[a()].hasRemaining();
+    }
 
-    void d(ByteBuffer byteBuffer);
+    public final boolean c() {
+        return !this.b.isEmpty();
+    }
 
-    o30 e(o30 o30Var);
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= a()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    x30 x30Var = (x30) arrayList.get(i);
+                    if (!x30Var.a()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : x30.a;
+                        long remaining = byteBuffer2.remaining();
+                        x30Var.d(byteBuffer2);
+                        this.c[i] = x30Var.b();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < a()) {
+                        ((x30) arrayList.get(i + 1)).f();
+                    }
+                }
+                i++;
+            }
+        }
+    }
 
-    void f();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof s30) {
+            mh9 mh9Var = ((s30) obj).a;
+            mh9 mh9Var2 = this.a;
+            if (mh9Var2.d == mh9Var.d) {
+                for (int i = 0; i < mh9Var2.d; i++) {
+                    if (mh9Var2.get(i) == mh9Var.get(i)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
 
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

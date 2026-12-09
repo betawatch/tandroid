@@ -1,19 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface m43 {
-    boolean isAvailableOnDevice();
+public abstract class m43 {
+    public Object a;
 
-    void onCreateCredential(Context context, d33 d33Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public m43(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                break;
+            case 3:
+            default:
+                this.a = new LinkedHashMap();
+                break;
+            case 4:
+                this.a = new HashMap();
+                break;
+        }
+    }
 
-    void onGetCredential(Context context, ct8 ct8Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public abstract Object a(Object obj);
 
-    void onGetCredential(Context context, yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public Object b(l43 l43Var) {
+        return null;
+    }
 
-    void onPrepareCredential(yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
+        }
+    }
+
+    public void d() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void e() {
+        synchronized (this) {
+        }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public /* synthetic */ m43(Object obj) {
+        this.a = obj;
+    }
+
+    public m43(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public m43(y7d y7dVar, String str, dl5 dl5Var) {
+        this.a = y7dVar;
+    }
 }

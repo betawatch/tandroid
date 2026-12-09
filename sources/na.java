@@ -1,19 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class na extends be9 {
-    public final la c = new la();
+public abstract class na {
+    public int a;
+    public boolean b;
 
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList2 == null) {
-            arrayList2 = new ArrayList();
-        }
-        la laVar = this.c;
-        laVar.b = arrayList;
-        laVar.c = arrayList2;
-        p48.a(laVar, true).c(this);
+    public na(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
+
+    public boolean a(na naVar) {
+        return false;
     }
 }

@@ -1,23 +1,38 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class or2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+public final class or2 extends pr2 {
+    public final int d;
+
+    public or2(int i) {
+        this.d = i;
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
+    @Override // pr2
+    public final int e() {
+        return this.d;
     }
 
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override // pr2
+    public final pr2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override // pr2
+    public final pr2 c(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // pr2
+    public final pr2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // pr2
+    public final pr2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

@@ -1,35 +1,10 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a57 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ VideoTrack d;
-
-    public /* synthetic */ a57(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
-            case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
-            default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
-        }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a57 implements yu2 {
+    @Override // yu2
+    public final qd6 run() {
+        return qt5.b;
     }
 }

@@ -1,28 +1,85 @@
 // default package
 
-import android.opengl.GLES20;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public class ev9 extends ud0 {
-    public final int d;
+public final /* synthetic */ class ev9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv9 b;
+    public final /* synthetic */ pv9 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ev9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                break;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                break;
-        }
+    public /* synthetic */ ev9(mv9 mv9Var, pv9 pv9Var, byte b) {
+        this.a = b;
+        this.b = mv9Var;
+        this.c = pv9Var;
     }
 
-    public ev9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", jv9.G);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    @Override // java.lang.Runnable
+    public final void run() {
+        vv9 vv9Var;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                mv9 mv9Var = this.b;
+                pv9 pv9Var = this.c;
+                mv9Var.getClass();
+                ev9 ev9Var = new ev9(mv9Var, pv9Var, (byte) 3);
+                Handler handler = mv9Var.n;
+                if (handler != null) {
+                    handler.post(ev9Var);
+                    return;
+                }
+                return;
+            case 1:
+                mv9 mv9Var2 = this.b;
+                pv9 pv9Var2 = this.c;
+                mv9Var2.getClass();
+                ev9 ev9Var2 = new ev9(mv9Var2, pv9Var2, b);
+                Handler handler2 = mv9Var2.n;
+                if (handler2 != null) {
+                    handler2.post(ev9Var2);
+                    return;
+                }
+                return;
+            case 2:
+                mv9 mv9Var3 = this.b;
+                pv9 pv9Var3 = this.c;
+                if (mv9Var3.U && !mv9Var3.Y && mv9Var3.w == pv9Var3) {
+                    mv9Var3.f();
+                    if (mv9Var3.h0 == 0) {
+                        mv9Var3.h0 = pv9Var3.e;
+                    }
+                    mv9Var3.j.b("common A/V start completed: segmentElapsedMs=" + mv9.y(mv9Var3.E0));
+                    fx9 fx9Var = (fx9) mv9Var3.k.b;
+                    fx9Var.i.post(new qw9(fx9Var, b));
+                    return;
+                }
+                return;
+            default:
+                mv9 mv9Var4 = this.b;
+                pv9 pv9Var4 = this.c;
+                if (!mv9Var4.U || mv9Var4.Y || mv9Var4.w != pv9Var4 || mv9Var4.z == null || (vv9Var = mv9Var4.v) == null) {
+                    return;
+                }
+                try {
+                    long j = pv9Var4.F;
+                    if (j <= 0) {
+                        throw new IllegalArgumentException("Invalid recording time origin");
+                    }
+                    vv9Var.p = j;
+                    vv9Var.Q = -1L;
+                    vv9Var.R = 0L;
+                    vv9Var.S = -1L;
+                    vv9Var.q = Long.MAX_VALUE;
+                    vv9Var.t0 = true;
+                    mv9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + mv9.y(mv9Var4.E0));
+                    return;
+                } catch (RuntimeException e) {
+                    mv9Var4.f();
+                    mv9Var4.N(e);
+                    return;
+                }
+        }
     }
 }

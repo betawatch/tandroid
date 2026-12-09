@@ -4,35 +4,35 @@ import com.google.firebase.components.ComponentRegistrar;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class FirebaseMessagingRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-fcm";
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ FirebaseMessaging lambda$getComponents$0(l79 l79Var, ls2 ls2Var) {
-        ol4 ol4Var = (ol4) ls2Var.b(ol4.class);
-        if (ls2Var.b(zl4.class) == null) {
-            return new FirebaseMessaging(ol4Var, ls2Var.e(sf3.class), ls2Var.e(bk5.class), (xl4) ls2Var.b(xl4.class), ls2Var.i(l79Var), (xlb) ls2Var.b(xlb.class));
+    public static /* synthetic */ FirebaseMessaging lambda$getComponents$0(r89 r89Var, qs2 qs2Var) {
+        sl4 sl4Var = (sl4) qs2Var.a(sl4.class);
+        if (qs2Var.a(dm4.class) == null) {
+            return new FirebaseMessaging(sl4Var, qs2Var.c(wf3.class), qs2Var.c(fl5.class), (bm4) qs2Var.a(bm4.class), qs2Var.e(r89Var), (tmb) qs2Var.a(tmb.class));
         }
-        lec.d();
+        ffc.d();
         return null;
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<as2> getComponents() {
-        l79 l79Var = new l79(vcc.class, xcc.class);
-        zr2 b = as2.b(FirebaseMessaging.class);
+    public List<fs2> getComponents() {
+        r89 r89Var = new r89(pdc.class, rdc.class);
+        es2 b = fs2.b(FirebaseMessaging.class);
         b.a = LIBRARY_NAME;
-        b.a(vg3.b(ol4.class));
-        b.a(new vg3(0, 0, zl4.class));
-        b.a(new vg3(0, 1, sf3.class));
-        b.a(new vg3(0, 1, bk5.class));
-        b.a(vg3.b(xl4.class));
-        b.a(new vg3(l79Var, 0, 1));
-        b.a(vg3.b(xlb.class));
-        b.f = new kd3(l79Var, (byte) 1);
+        b.a(ah3.b(sl4.class));
+        b.a(new ah3(0, 0, dm4.class));
+        b.a(new ah3(0, 1, wf3.class));
+        b.a(new ah3(0, 1, fl5.class));
+        b.a(ah3.b(bm4.class));
+        b.a(new ah3(r89Var, 0, 1));
+        b.a(ah3.b(tmb.class));
+        b.f = new pd3(r89Var, (byte) 1);
         b.c(1);
-        return Arrays.asList(b.b(), z0f.a(LIBRARY_NAME, "25.1.3"));
+        return Arrays.asList(b.b(), u1f.a(LIBRARY_NAME, "25.1.3"));
     }
 }

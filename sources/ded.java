@@ -1,37 +1,20 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ded extends c4 implements kl9 {
-    public static final Parcelable.Creator<ded> CREATOR = new eed((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
+public final class ded implements im4 {
+    public static final ui0 b = new ui0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final ycd a;
 
-    public ded(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
-    }
-
-    @Override // kl9
-    public final Status a() {
-        return this.b == 0 ? Status.e : Status.r;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u6f.k(parcel, 3, this.c, i);
-        u6f.s(parcel, r);
+    public ded(Context context, ycd ycdVar, nk0 nk0Var, wdd wddVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = ycdVar;
+        ynb ynbVar = new ynb();
+        af3 af3Var = lr3.a;
+        xme.c(ynbVar, wo6.a);
     }
 }

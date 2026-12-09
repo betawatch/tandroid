@@ -1,30 +1,25 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wi3 implements mkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xl3 b;
+public final class wi3 extends na {
+    public final long c;
 
-    public /* synthetic */ wi3(xl3 xl3Var, byte b) {
-        this.a = b;
-        this.b = xl3Var;
+    public wi3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xl3 xl3Var = this.b;
-        switch (b) {
-            case 0:
-                xl3Var.Q1 = (Long) obj;
-                xl3Var.q5();
-                break;
-            default:
-                xl3Var.q4((TL_account.TL_birthday) obj);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof wi3) && this.c == ((wi3) obj).c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

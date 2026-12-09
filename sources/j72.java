@@ -1,32 +1,48 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class j72 implements wx4 {
-    public final WeakReference a;
+public final class j72 extends TextView {
+    public float a;
+    public boolean b;
+    public final /* synthetic */ Paint c;
 
-    public j72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j72(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
-    @Override // wx4
-    public final void a(tx4 tx4Var, int[] iArr) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
-        if (chatAttachAlertPhotoLayout == null) {
-            xx4.a().c(this);
-            return;
-        }
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        if (chatAttachAlertPhotoLayout.S != null) {
-            if (tx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
-                return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (z) {
+            float f2 = f + 0.026666667f;
+            this.a = f2;
+            if (f2 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
             }
-            chatAttachAlertPhotoLayout.j1 = tx4Var;
-            ul.r(chatAttachAlertPhotoLayout.k1);
-            chatAttachAlertPhotoLayout.g0();
+        } else {
+            float f3 = f - 0.026666667f;
+            this.a = f3;
+            if (f3 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
         }
+        super.onDraw(canvas);
+        canvas.drawCircle(bm.M(14.0f), getMeasuredHeight() / 2, bm.M(4.0f), paint);
+        invalidate();
     }
 }

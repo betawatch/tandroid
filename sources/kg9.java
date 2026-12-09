@@ -1,59 +1,116 @@
 // default package
 
-import java.util.Map;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kg9 extends kt5 {
-    public final transient ct5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+public final class kg9 extends r4 {
+    public final RecyclerView d;
+    public final jg9 e = new jg9(this);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kg9(ct5 ct5Var, Object[] objArr, int i, int i2) {
-        this.d = ct5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public kg9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
-    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
+    @Override // r4
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if (!(view instanceof RecyclerView) || e()) {
+            return;
+        }
+        RecyclerView recyclerView = (RecyclerView) view;
+        if (recyclerView.getLayoutManager() != null) {
+            ra6 ra6Var = (ra6) recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = ra6Var.b;
+            mj2 mj2Var = recyclerView2.b;
+            if (accessibilityEvent != null) {
+                boolean z = true;
+                if (!recyclerView2.canScrollVertically(1) && !ra6Var.b.canScrollVertically(-1) && !ra6Var.b.canScrollHorizontally(-1) && !ra6Var.b.canScrollHorizontally(1)) {
+                    z = false;
+                }
+                accessibilityEvent.setScrollable(z);
+                mf9 mf9Var = ra6Var.b.x;
+                if (mf9Var != null) {
+                    accessibilityEvent.setItemCount(mf9Var.b());
+                }
+            }
+            if (ra6Var.r() > 0) {
+                accessibilityEvent.setFromIndex(ra6Var.K0());
+                accessibilityEvent.setToIndex(ra6Var.M0());
+            }
+        }
+    }
+
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (e()) {
+            return;
+        }
+        RecyclerView recyclerView = this.d;
+        if (recyclerView.getLayoutManager() != null) {
+            tf9 layoutManager = recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = layoutManager.b;
+            layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[ADDED_TO_REGION] */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(View view, int i, Bundle bundle) {
+        int E;
+        int C;
+        if (super.d(view, i, bundle)) {
+            return true;
+        }
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                tf9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                mj2 mj2Var = recyclerView2.b;
+                if (i == 4096) {
+                    E = recyclerView2.canScrollVertically(1) ? (layoutManager.n - layoutManager.E()) - layoutManager.B() : 0;
+                    if (layoutManager.b.canScrollHorizontally(1)) {
+                        C = (layoutManager.m - layoutManager.C()) - layoutManager.D();
+                        if (E == 0) {
+                        }
+                        layoutManager.b.A0(C, E, null);
+                        return true;
+                    }
+                    C = 0;
+                    if (E == 0) {
+                    }
+                    layoutManager.b.A0(C, E, null);
+                    return true;
+                }
+                if (i != 8192) {
+                    E = 0;
+                    C = 0;
+                } else {
+                    E = recyclerView2.canScrollVertically(-1) ? -((layoutManager.n - layoutManager.E()) - layoutManager.B()) : 0;
+                    if (layoutManager.b.canScrollHorizontally(-1)) {
+                        C = -((layoutManager.m - layoutManager.C()) - layoutManager.D());
+                    }
+                    C = 0;
+                }
+                if (E == 0 || C != 0) {
+                    layoutManager.b.A0(C, E, null);
+                    return true;
+                }
             }
         }
         return false;
     }
 
-    @Override // ss5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // ss5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final rhc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // kt5
-    public final ys5 r() {
-        return new jg9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        return recyclerView.b0() || recyclerView.v0.g;
     }
 }

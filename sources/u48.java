@@ -1,43 +1,51 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class u48 extends IOException {
-    public final boolean a;
-    public final byte b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class u48 extends FrameLayout {
+    Path a;
+    public final /* synthetic */ w48 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u48(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u48(w48 w48Var, Context context) {
+        super(context);
+        this.b = w48Var;
+        this.a = new Path();
     }
 
-    public static u48 a(String str, Exception exc) {
-        return new u48(str, exc, true, 1);
-    }
-
-    public static u48 b(String str, Exception exc) {
-        return new u48(str, exc, true, 4);
-    }
-
-    public static u48 c(String str) {
-        return new u48(str, null, true, 8);
-    }
-
-    public static u48 d(String str) {
-        return new u48(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return to9.l(sb, this.b, "}");
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        w48 w48Var = this.b;
+        if (w48Var.h != null) {
+            if (w48Var.f) {
+                if (view == w48Var.d) {
+                    f = w48Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == w48Var.c) {
+                f = 1.0f - w48Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

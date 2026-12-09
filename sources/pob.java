@@ -1,456 +1,418 @@
 // default package
 
-import android.app.PendingIntent;
-import android.app.PictureInPictureParams;
-import android.app.PictureInPictureUiState;
-import android.app.RemoteAction;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.provider.Settings;
-import android.util.Rational;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class pob {
-    public final ke3 a;
-    public LaunchActivity b;
-    public sob c;
-    public q66 d;
-    public gl8 e;
-    public gl8 f;
-    public hl8 g;
-    public View h;
-    public boolean i;
-    public boolean j;
-    public n17 k;
-    public String n;
-    public boolean o;
-    public boolean q;
-    public String r;
-    public boolean u;
-    public final RectF l = new RectF();
-    public final int[] m = new int[2];
-    public final Rect p = new Rect();
-    public final StringBuilder s = new StringBuilder();
-    public final ArrayList t = new ArrayList();
-    public final ok v = new ok(this, 13);
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public pob(ke3 ke3Var) {
-        this.a = ke3Var;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    public final void a(gl8 gl8Var) {
-        PictureInPictureParams b = b(gl8Var);
-        String str = this.r;
-        if (str == null || !str.equals(this.n)) {
-            this.n = this.r;
-            ul.s3(this.b, b);
-        }
-    }
-
-    public final PictureInPictureParams b(gl8 gl8Var) {
-        PictureInPictureParams.Builder c = uk.c();
-        StringBuilder sb = this.s;
-        boolean z = false;
-        sb.setLength(0);
-        int Z = gl8Var.a.Z();
-        dl8 dl8Var = gl8Var.a;
-        int x0 = dl8Var.x0();
-        if (Z > 0 && x0 > 0) {
-            float f = Z / x0;
-            Rational rational = f < 0.45f ? new Rational(45, 100) : f > 2.35f ? new Rational(yt7.K3, 100) : new Rational(Z, x0);
-            c.setAspectRatio(rational);
-            sb.append(rational);
-        }
-        byte b = gl8Var.c;
-        Rect rect = this.p;
-        if (b != 2) {
-            this.q = e(gl8Var, rect);
-        }
-        if (this.q) {
-            c.setSourceRectHint(rect);
-            sb.append('|');
-            sb.append(rect.toShortString());
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.t;
-        arrayList2.clear();
-        dl8Var.A0(this.b.getMaxNumPictureInPictureActions(), arrayList2);
-        for (int i = 0; i < arrayList2.size(); i++) {
-            cl8 cl8Var = (cl8) arrayList2.get(i);
-            Intent intent = new Intent("org.telegram.utils.pip.ACTION");
-            intent.setPackage(this.b.getPackageName());
-            intent.putExtra("action_id", (int) cl8Var.a);
-            PendingIntent broadcast = PendingIntent.getBroadcast(this.b, cl8Var.a, intent, 201326592);
-            Icon createWithResource = Icon.createWithResource(this.b, cl8Var.b);
-            String str = cl8Var.c;
-            RemoteAction remoteAction = new RemoteAction(createWithResource, str, str, broadcast);
-            remoteAction.setEnabled(cl8Var.d);
-            arrayList.add(remoteAction);
-        }
-        arrayList2.clear();
-        if (!arrayList.isEmpty() && !this.u) {
-            this.u = true;
-            IntentFilter intentFilter = new IntentFilter("org.telegram.utils.pip.ACTION");
-            int i2 = Build.VERSION.SDK_INT;
-            LaunchActivity launchActivity = this.b;
-            ok okVar = this.v;
-            if (i2 >= 33) {
-                launchActivity.registerReceiver(okVar, intentFilter, 4);
-            } else {
-                launchActivity.registerReceiver(okVar, intentFilter);
-            }
-        }
-        c.setActions(arrayList);
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            RemoteAction remoteAction2 = (RemoteAction) arrayList.get(i3);
-            sb.append('|');
-            sb.append(remoteAction2.getTitle());
-            sb.append(remoteAction2.isEnabled());
-        }
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 31) {
-            if (i4 >= 31 && gl8Var.c != 2) {
-                z = true;
-            }
-            c.setAutoEnterEnabled(z);
-            sb.append('|');
-            sb.append(z);
-        }
-        this.r = sb.toString();
-        return c.build();
-    }
-
-    public final void c() {
-        LaunchActivity launchActivity;
-        h();
-        if (this.u && (launchActivity = this.b) != null) {
-            this.u = false;
-            try {
-                launchActivity.unregisterReceiver(this.v);
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
-        }
-        sob sobVar = this.c;
-        if (sobVar != null) {
-            ul.D2(sobVar);
-            this.c = null;
-        }
-        q66 q66Var = this.d;
-        if (q66Var != null) {
-            q66Var.a();
-            this.d = null;
-        }
-        this.b = null;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.j = false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0036  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0044  */
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x0058, code lost:
+    
+        r15 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0085, code lost:
+    
+        if (r15 == false) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x00ea, code lost:
+    
+        r3 = r2;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:119:? A[LOOP:6: B:113:0x0041->B:119:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0122  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x013d A[ADDED_TO_REGION, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x002d A[LOOP:1: B:28:0x002d->B:34:?, LOOP_START] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0069  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00a4 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00f1  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x00f6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0029  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x00c5 A[PHI: r4 r6
+      0x00c5: PHI (r4v2 boolean) = (r4v1 boolean), (r4v0 boolean) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]
+      0x00c5: PHI (r6v10 char) = (r6v9 char), (r6v8 char) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x00c1  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void d() {
-        Bitmap bitmap;
-        q66 q66Var;
-        sob sobVar;
-        ap4 ap4Var;
-        gl8 gl8Var = this.f;
-        hl8 hl8Var = this.g;
-        View view = this.h;
-        ke3.e("system: exit to app");
-        if (gl8Var != null && view == null && hl8Var != null && gl8Var.d != 1 && hl8Var.isAvailable()) {
-            try {
-                bitmap = hl8Var.getBitmap();
-            } catch (Throwable th) {
-                if4.g(th, true);
-            }
-            this.f = null;
-            this.g = null;
-            this.h = null;
-            this.i = false;
-            this.o = false;
-            q66Var = this.d;
-            if (q66Var != null) {
-                q66Var.b(false);
-            }
-            sobVar = this.c;
-            if (sobVar != null) {
-                sobVar.a(null, null);
-            }
-            ke3 ke3Var = this.a;
-            if (gl8Var != null) {
-                dl8 dl8Var = gl8Var.a;
-                if (view != null) {
-                    gl8Var.c = gl8Var.d;
-                    dl8Var.l(view);
-                    dl8Var.P(view);
-                    ke3Var.d();
-                    return;
-                }
-                if (hl8Var != null) {
-                    if (gl8Var.d != 1 || (ap4Var = gl8Var.e) == null) {
-                        gl8Var.c = (byte) 0;
-                        SurfaceTexture surfaceTexture = hl8Var.a;
-                        hl8Var.a = null;
-                        if (surfaceTexture == null && Build.VERSION.SDK_INT >= 26) {
-                            surfaceTexture = uk.d();
-                        }
-                        if (surfaceTexture != null) {
-                            dl8Var.t(surfaceTexture, bitmap);
-                        }
-                    } else {
-                        gl8Var.c = (byte) 1;
-                        ap4Var.l = hl8Var;
-                        ul.D2(hl8Var);
-                        ap4Var.k.addView(hl8Var, 0, n0f.c(-1.0f, -1));
-                        ap4Var.a();
-                        ap4Var.l();
-                    }
-                    ke3Var.d();
-                    return;
-                }
-            }
-            ke3Var.d();
-        }
-        bitmap = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
-        this.i = false;
-        this.o = false;
-        q66Var = this.d;
-        if (q66Var != null) {
-        }
-        sobVar = this.c;
-        if (sobVar != null) {
-        }
-        ke3 ke3Var2 = this.a;
-        if (gl8Var != null) {
-        }
-        ke3Var2.d();
-    }
-
-    public final boolean e(gl8 gl8Var, Rect rect) {
-        if (this.b != null) {
-            if (gl8Var.g()) {
-                ap4 ap4Var = gl8Var.e;
-                RectF rectF = this.l;
-                ap4Var.g(rectF);
-                rectF.round(rect);
-            } else {
-                gl8Var.a.N(rect);
-            }
-            if (!rect.isEmpty()) {
-                View decorView = this.b.getWindow().getDecorView();
-                int[] iArr = this.m;
-                decorView.getLocationOnScreen(iArr);
-                rect.offset(-iArr[0], -iArr[1]);
-                float width = rect.width() / rect.height();
-                if (rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight()) && Math.abs(((rect.width() / rect.height()) / width) - 1.0f) < 0.02f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void f(Object obj) {
-        gl8 gl8Var;
-        if (Build.VERSION.SDK_INT >= 35 && er8.A(obj) && ((PictureInPictureUiState) obj).isTransitioningToPip() && this.f == null && (gl8Var = this.e) != null) {
-            i(gl8Var);
-        }
-    }
-
-    public final void g() {
+    public final float a() {
+        boolean z;
+        char b;
         int i;
-        if (this.b == null || (i = Build.VERSION.SDK_INT) < 26 || i >= 31 || this.f != null) {
-            return;
-        }
-        j();
-        gl8 gl8Var = this.e;
-        if (gl8Var != null) {
-            PictureInPictureParams b = b(gl8Var);
-            i(this.e);
-            try {
-                if (this.b.enterPictureInPictureMode(b)) {
-                    return;
-                }
-                d();
-            } catch (Exception e) {
-                if4.g(e, true);
-                d();
-            }
-        }
-    }
-
-    public final void h() {
-        n17 n17Var = this.k;
-        if (n17Var != null) {
-            try {
-                synchronized (n17.c) {
-                    n17.d.remove(n17Var.a.i);
-                }
-                n17Var.a.p();
-            } catch (Exception unused) {
-            }
-            this.k = null;
-        }
-    }
-
-    public final void i(gl8 gl8Var) {
-        ap4 ap4Var;
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder("system: start enter, from state ");
-        byte b = gl8Var.c;
-        dl8 dl8Var = gl8Var.a;
-        sb.append((int) b);
-        ke3.e(sb.toString());
-        Rect rect = new Rect();
-        if (!e(gl8Var, rect)) {
-            rect.setEmpty();
-        }
-        this.f = gl8Var;
-        hl8 hl8Var = null;
-        this.e = null;
-        this.o = true;
-        gl8Var.d = gl8Var.c;
-        View O = gl8Var.e == null ? dl8Var.O(this.b) : null;
-        boolean z = O != null && rect.isEmpty();
-        q66 q66Var = this.d;
-        if (q66Var != null && !z) {
-            q66Var.b(true);
-        }
-        if (O != null) {
-            if (z) {
-                O.setVisibility(4);
-            }
-            this.c.a(O, rect);
-            dl8Var.t0(O);
-        } else if (gl8Var.c != 1 || (ap4Var = gl8Var.e) == null) {
-            hl8Var = new hl8(this.b);
-            this.c.a(hl8Var, rect);
-            dl8Var.V(hl8Var);
-        } else {
-            hl8 hl8Var2 = ap4Var.l;
-            ap4Var.l = null;
-            ap4Var.d();
-            ap4Var.m();
-            if (hl8Var2 != null) {
-                ul.D2(hl8Var2);
-            }
-            this.c.a(hl8Var2, rect);
-            hl8Var = hl8Var2;
-        }
-        this.c.bringToFront();
-        this.g = hl8Var;
-        this.h = O;
-        gl8Var.c = (byte) 2;
-        k(gl8Var);
-    }
-
-    public final void j() {
-        gl8 gl8Var;
-        ap4 ap4Var;
-        LaunchActivity launchActivity = this.b;
-        if (launchActivity == null || Build.VERSION.SDK_INT < 26) {
-            return;
-        }
-        gl8 gl8Var2 = this.f;
-        if (gl8Var2 != null) {
-            if (!this.o) {
-                a(gl8Var2);
-            }
-            k(this.f);
-            return;
-        }
-        if (!j4f.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
-            gl8Var = null;
-        } else {
-            ArrayList arrayList = (ArrayList) this.a.c;
-            int size = arrayList.size() - 1;
-            while (true) {
-                if (size >= 0) {
-                    gl8Var = (gl8) arrayList.get(size);
-                    boolean z = gl8Var.a.W() != 1;
-                    dl8 dl8Var = gl8Var.a;
-                    if (z && gl8Var.c == 0 && dl8Var.T() == null && dl8Var.U() && dl8Var.d0()) {
-                        break;
-                    } else {
-                        size--;
-                    }
-                } else {
-                    gl8Var = null;
-                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                        gl8 gl8Var3 = (gl8) arrayList.get(size2);
-                        boolean z2 = gl8Var3.a.W() != 1;
-                        dl8 dl8Var2 = gl8Var3.a;
-                        if (z2 && gl8Var3.c == 1 && dl8Var2.d0() && ((ap4Var = gl8Var3.e) == null ? !(!gl8Var3.g || gl8Var3.h) : !(ap4Var.g || ap4Var.m != null)) && (gl8Var == null || dl8Var2.q() > gl8Var.a.q())) {
-                            gl8Var = gl8Var3;
+        int i2;
+        char c;
+        int i3;
+        char c2;
+        char b2;
+        int i4;
+        int i5;
+        char charAt;
+        d();
+        char c3 = this.a;
+        int i6 = 0;
+        boolean z2 = true;
+        if (c3 == '+') {
+            z = true;
+        } else if (c3 != '-') {
+            b = c3;
+            z = true;
+            float f = 0.0f;
+            switch (b) {
+                case '.':
+                    i = 0;
+                    i2 = 0;
+                    boolean z3 = false;
+                    c = b;
+                    i3 = 0;
+                    if (c == '.') {
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                            case '0':
+                                if (i3 == 0) {
+                                    while (true) {
+                                        c2 = b();
+                                        this.a = c2;
+                                        i--;
+                                        switch (c2) {
+                                        }
+                                    }
+                                }
+                                break;
+                            case '1':
+                            case '2':
+                            case dv7.n0 /* 51 */:
+                            case dv7.o0 /* 52 */:
+                            case dv7.p0 /* 53 */:
+                            case dv7.q0 /* 54 */:
+                            case dv7.r0 /* 55 */:
+                            case '8':
+                            case dv7.t0 /* 57 */:
+                                while (true) {
+                                    if (i3 < 9) {
+                                        i3++;
+                                        i--;
+                                        i2 = (this.a - '0') + (i2 * 10);
+                                    }
+                                    c2 = b();
+                                    this.a = c2;
+                                    switch (c2) {
+                                    }
+                                    if (c2 != 'E' || c2 == 'e') {
+                                        b2 = b();
+                                        this.a = b2;
+                                        if (b2 != '+') {
+                                            if (b2 != '-') {
+                                                switch (b2) {
+                                                    case '0':
+                                                    case '1':
+                                                    case '2':
+                                                    case dv7.n0 /* 51 */:
+                                                    case dv7.o0 /* 52 */:
+                                                    case dv7.p0 /* 53 */:
+                                                    case dv7.q0 /* 54 */:
+                                                    case dv7.r0 /* 55 */:
+                                                    case '8':
+                                                    case dv7.t0 /* 57 */:
+                                                        switch (b2) {
+                                                            case '0':
+                                                                while (true) {
+                                                                    char b3 = b();
+                                                                    this.a = b3;
+                                                                    switch (b3) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                            case '1':
+                                                            case '2':
+                                                            case dv7.n0 /* 51 */:
+                                                            case dv7.o0 /* 52 */:
+                                                            case dv7.p0 /* 53 */:
+                                                            case dv7.q0 /* 54 */:
+                                                            case dv7.r0 /* 55 */:
+                                                            case '8':
+                                                            case dv7.t0 /* 57 */:
+                                                                int i7 = 0;
+                                                                while (true) {
+                                                                    if (i6 < 3) {
+                                                                        i6++;
+                                                                        i7 = (this.a - '0') + (i7 * 10);
+                                                                    }
+                                                                    char b4 = b();
+                                                                    this.a = b4;
+                                                                    switch (b4) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                        }
+                                                    default:
+                                                        c(b2);
+                                                        throw null;
+                                                }
+                                            } else {
+                                                z2 = false;
+                                            }
+                                        }
+                                        b2 = b();
+                                        this.a = b2;
+                                        switch (b2) {
+                                            case '0':
+                                            case '1':
+                                            case '2':
+                                            case dv7.n0 /* 51 */:
+                                            case dv7.o0 /* 52 */:
+                                            case dv7.p0 /* 53 */:
+                                            case dv7.q0 /* 54 */:
+                                            case dv7.r0 /* 55 */:
+                                            case '8':
+                                            case dv7.t0 /* 57 */:
+                                                break;
+                                            default:
+                                                c(b2);
+                                                throw null;
+                                        }
+                                    }
+                                    if (!z2) {
+                                        i6 = -i6;
+                                    }
+                                    i4 = i6 + i;
+                                    if (!z) {
+                                        i2 = -i2;
+                                    }
+                                    if (i4 >= -125 && i2 != 0) {
+                                        if (i4 < 128) {
+                                            f = i2 > 0 ? Float.POSITIVE_INFINITY : Float.NEGATIVE_INFINITY;
+                                        } else if (i4 == 0) {
+                                            f = i2;
+                                        } else {
+                                            if (i2 >= 67108864) {
+                                                i2++;
+                                            }
+                                            double d = i2;
+                                            double[] dArr = uob.a;
+                                            f = (float) (i4 > 0 ? d * dArr[i4] : d / dArr[-i4]);
+                                        }
+                                    }
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d && ((charAt = this.b.charAt(i5)) == '\t' || charAt == '\n' || charAt == ' ' || charAt == ',')) {
+                                            this.a = b();
+                                        }
+                                    }
+                                    return f;
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!z3) {
+                                    c(c);
+                                    throw null;
+                                }
+                                break;
                         }
                     }
-                    if (gl8Var == null) {
-                        for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                            gl8 gl8Var4 = (gl8) arrayList.get(size3);
-                            boolean z3 = gl8Var4.a.W() != 1;
-                            dl8 dl8Var3 = gl8Var4.a;
-                            if (z3 && gl8Var4.c == 0 && dl8Var3.k0() && dl8Var3.d0() && (gl8Var == null || dl8Var3.q() > gl8Var.a.q())) {
-                                gl8Var = gl8Var4;
+                    c2 = c;
+                    if (c2 != 'E') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    if (b2 != '+') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    switch (b2) {
+                    }
+                    if (!z2) {
+                    }
+                    i4 = i6 + i;
+                    if (!z) {
+                    }
+                    if (i4 >= -125) {
+                        if (i4 < 128) {
+                        }
+                    }
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '/':
+                default:
+                    f = Float.NaN;
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '0':
+                    while (true) {
+                        char b5 = b();
+                        this.a = b5;
+                        if (b5 != '.' && b5 != 'E' && b5 != 'e') {
+                            switch (b5) {
+                                case '0':
+                                case '1':
+                                case '2':
+                                case dv7.n0 /* 51 */:
+                                case dv7.o0 /* 52 */:
+                                case dv7.p0 /* 53 */:
+                                case dv7.q0 /* 54 */:
+                                case dv7.r0 /* 55 */:
+                                case '8':
+                                case dv7.t0 /* 57 */:
+                                    break;
+                                default:
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d) {
+                                        }
+                                        this.a = b();
+                                    }
+                                    return f;
                             }
                         }
                     }
-                }
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                            i3++;
+                            i2 = (i2 * 10) + (this.a - '0');
+                        } else {
+                            i++;
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                    }
+                    break;
+                case '1':
+                case '2':
+                case dv7.n0 /* 51 */:
+                case dv7.o0 /* 52 */:
+                case dv7.p0 /* 53 */:
+                case dv7.q0 /* 54 */:
+                case dv7.r0 /* 55 */:
+                case '8':
+                case dv7.t0 /* 57 */:
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                        break;
+                    }
+                    break;
             }
+        } else {
+            z = false;
         }
-        this.e = gl8Var;
-        if (gl8Var != null) {
-            this.j = true;
-            a(gl8Var);
-        } else if (this.j) {
-            this.j = false;
-            this.n = null;
-            ul.Z2(this.b);
+        b = b();
+        this.a = b;
+        float f2 = 0.0f;
+        switch (b) {
         }
-        h();
     }
 
-    public final void k(gl8 gl8Var) {
-        xm8 i0 = gl8Var != null ? gl8Var.a.i0() : null;
-        if (i0 == null) {
-            h();
-            return;
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
         }
-        n17 n17Var = this.k;
-        if (n17Var != null) {
-            m27 m27Var = n17Var.a;
-            m27Var.t();
-            if (m27Var.t.a == i0) {
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i >= this.d || !Character.isWhitespace(this.b.charAt(i))) {
                 return;
+            } else {
+                this.a = b();
             }
-        }
-        h();
-        try {
-            h17 h17Var = new h17(this.b, i0);
-            h17Var.c = "utils-pip-media-session";
-            this.k = h17Var.a();
-        } catch (Exception e) {
-            if4.g(e, true);
         }
     }
 }

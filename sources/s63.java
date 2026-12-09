@@ -1,23 +1,16 @@
 // default package
 
-import java.util.List;
+import android.hardware.biometrics.BiometricPrompt;
+import android.security.identity.IdentityCredential;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class s63 {
-    public final ys5 a;
-    public final long b;
-    public final long c;
-    public final long d;
+public abstract class s63 {
+    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
+        return new BiometricPrompt.CryptoObject(identityCredential);
+    }
 
-    public s63(long j, long j2, List list) {
-        this.a = ys5.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
-        }
-        this.d = j3;
+    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getIdentityCredential();
     }
 }

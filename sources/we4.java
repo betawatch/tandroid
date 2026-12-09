@@ -1,40 +1,77 @@
 // default package
 
+import java.io.File;
 import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class we4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ df4 b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ we4(df4 df4Var, byte b) {
-        this.a = b;
-        this.b = df4Var;
+    public /* synthetic */ we4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        df4 df4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ff4[] ff4VarArr = df4Var.c;
-                ff4[] ff4VarArr2 = df4Var.b;
-                for (int i = 0; i < ff4VarArr2.length; i++) {
-                    if (((ArrayList) ff4VarArr2[i].d).size() > 0 || ((ArrayList) ff4VarArr[i].d).size() > 0) {
-                        if4.b("download queue: dc" + (i + 1) + " account=" + df4Var.currentAccount + " small_operations=" + ((ArrayList) ff4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) ff4VarArr[i].d).size());
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            mf4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            mf4.g(e3, true);
+                        }
+                    }
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        mf4.g(e4, true);
                     }
                 }
-                if (j21.a) {
-                    df4.K.a(df4Var.I);
-                    df4.K.c(df4Var.I, 10000L);
+                if (i == 2) {
+                    vs5.z().f();
                     break;
                 }
                 break;
             default:
-                df4Var.getNotificationCenter().k(yt7.g5, new Object[0]);
+                xi7.s1(this.b).k4(this.c, true);
                 break;
         }
+    }
+
+    public /* synthetic */ we4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

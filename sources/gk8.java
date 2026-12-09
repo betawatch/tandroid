@@ -1,44 +1,67 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gk8 implements Runnable {
+public final class gk8 extends Fade {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ik8 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public /* synthetic */ gk8(ik8 ik8Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gk8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = ik8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ik8 ik8Var = this.b;
         switch (b) {
-            case 0:
-                fj8 fj8Var = ik8Var.a;
-                RadialProgressView radialProgressView = fj8Var.n;
-                c8 c8Var = fj8Var.r;
-                radialProgressView.setVisibility(4);
-                if (fj8Var.G) {
-                    fj8Var.G = false;
-                    fj8Var.setPlaybackSpeed(fj8Var.F);
-                }
-                c8Var.setEnabled(true);
-                c8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = fj8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.t();
-                    break;
-                }
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 break;
             default:
-                ik8Var.a.h.setVisibility(4);
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
                 break;
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.R1) {
+                    onAppear.addListener(new v48(this, (byte) 15));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new oe6(this, (byte) 15));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.R1) {
+                    onDisappear.addListener(new v48(this, (byte) 16));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new oe6(this, (byte) 16));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

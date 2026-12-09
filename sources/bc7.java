@@ -1,34 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class bc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ pc7 b;
+    public final /* synthetic */ EditText c;
 
-    public /* synthetic */ bc7(qh7 qh7Var, TLRPC.User user, byte b) {
+    public /* synthetic */ bc7(pc7 pc7Var, EditText editText, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = user;
+        this.b = pc7Var;
+        this.c = editText;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        qh7 qh7Var = this.b;
+        EditText editText = this.c;
+        pc7 pc7Var = this.b;
         switch (b) {
             case 0:
-                qh7Var.f3(user, qh7Var.m1, true, null);
-                break;
-            case 1:
-                qh7Var.j1.remove(Long.valueOf(user.id));
+                byte b2 = 1;
+                if (!pc7Var.t0) {
+                    try {
+                        Window window = pc7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        pc7Var.t0 = true;
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                    }
+                }
+                bm.g3(new bc7(pc7Var, editText, b2), 100L);
                 break;
             default:
-                qh7Var.getContactsController().a(user);
+                bm.H3(editText);
+                if (pc7Var.W != null) {
+                    pc7Var.b(pc7Var.r0);
+                    pc7Var.X.setScaleX(pc7Var.W.getScaleX());
+                    pc7Var.X.setScaleY(pc7Var.W.getScaleY());
+                    break;
+                }
                 break;
         }
     }

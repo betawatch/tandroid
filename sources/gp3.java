@@ -1,46 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gp3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final /* synthetic */ class gp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lp3 b;
+    public final /* synthetic */ String c;
 
-    public gp3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ul.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ gp3(lp3 lp3Var, String str, byte b) {
+        this.a = b;
+        this.b = lp3Var;
+        this.c = str;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + ul.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - ul.M(f2));
-        this.b.lineTo(ul.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + ul.M(f2));
-        canvas.drawPath(this.b, paint2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return ul.M(this.c + 3.0f + 1.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        lp3 lp3Var = this.b;
+        switch (b) {
+            case 0:
+                lp3Var.D(str);
+                break;
+            default:
+                lp3Var.L = str;
+                io3 io3Var = new io3(dcc.A0(dcc.F0(str, null, null, false)), 0L, null, false);
+                io3Var.e = str;
+                io3Var.f = R.drawable.outline_ai_translate2;
+                lp3Var.c(io3Var);
+                break;
+        }
     }
 }

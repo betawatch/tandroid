@@ -1,139 +1,32 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ljd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final ou9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile uid e = null;
+public final class ljd extends c4 {
+    public static final Parcelable.Creator<ljd> CREATOR = new rid((byte) 11);
+    public final long a;
 
-    public ljd(ou9 ou9Var, String str, Object obj) {
-        if (((Uri) ou9Var.b) == null) {
-            eg6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = ou9Var;
-        String valueOf = String.valueOf((String) ou9Var.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) ou9Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
+    public ljd(long j) {
+        this.a = j;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ljd) && this.a == ((ljd) obj).a;
     }
 
-    public static Object c(lld lldVar) {
-        try {
-            return lldVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return lldVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(d4f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        r7f.s(parcel, r);
     }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            fpb.c("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new mv2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = uid.h;
-                uid uidVar = (uid) concurrentHashMap.get(uri);
-                if (uidVar == null) {
-                    uidVar = new uid(contentResolver, uri);
-                    uid uidVar2 = (uid) concurrentHashMap.putIfAbsent(uri, uidVar);
-                    if (uidVar2 == null) {
-                        uidVar.a.registerContentObserver(uidVar.b, false, uidVar.c);
-                    } else {
-                        uidVar = uidVar2;
-                    }
-                }
-                this.e = uidVar;
-            }
-            String str2 = (String) c(new cxa(this, this.e, (byte) 13));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = tuf.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = tuf.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
-                        }
-                    }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
-                }
-                return obj2 != null ? obj2 : this.d;
-            }
-        }
-        obj = null;
-        if (obj == null) {
-        }
-    }
-
-    public abstract Object d(String str);
 }

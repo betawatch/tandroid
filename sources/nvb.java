@@ -1,33 +1,22 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import org.telegram.messenger.voip.OrientationHelper;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public interface nvb {
-    boolean b();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class nvb extends OrientationHelper {
+    public final /* synthetic */ pvb a;
 
-    void c(float f, float f2, int i, int i2);
+    public nvb(pvb pvbVar) {
+        this.a = pvbVar;
+    }
 
-    ColorFilter d();
-
-    Paint e(String str);
-
-    boolean f();
-
-    int g(int i);
-
-    Drawable getDrawable(String str);
-
-    boolean h();
-
-    nvb i();
-
-    int j(int i);
-
-    void k(int i, int i2);
-
-    int l(int i);
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        pvb pvbVar = this.a;
+        if (pvbVar.x) {
+            return;
+        }
+        pvbVar.f();
+    }
 }

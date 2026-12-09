@@ -1,16 +1,16 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class s76 extends bn4 {
+    @Override // bn4
+    public final void b() {
+        setVisibility(8);
+    }
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface s76 {
-    void a(String str, o76 o76Var);
-
-    o76 b(Class cls, String str);
-
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+    @Override // bn4
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
+    }
 }

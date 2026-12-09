@@ -1,25 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class s94 extends c4 {
-    public static final Parcelable.Creator<s94> CREATOR = new k41((byte) 17);
-    public final Bundle a;
-
-    public s94(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class s94 extends rgc {
+    static {
+        rgc.h(new s94());
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.b(parcel, 1, this.a);
-        u6f.s(parcel, r);
+    public static sgc i(String str, CharSequence charSequence, int i) {
+        sgc L = sgc.L(s94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
+    }
+
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ((t94) view).a(sgcVar.A, sgcVar.m, sgcVar.n);
+    }
+
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new t94(0, iwbVar, context);
     }
 }

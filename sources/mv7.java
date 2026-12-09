@@ -1,72 +1,25 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xv7 b;
-    public final /* synthetic */ ArrayList c;
-
-    public /* synthetic */ mv7(xv7 xv7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xv7Var;
-        this.c = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                xv7 xv7Var = this.b;
-                xv7Var.x = this.c;
-                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", xv7Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                break;
-            case 1:
-                xv7 xv7Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    xv7Var2.w.remove(arrayList.get(i));
-                }
-                yt7.e().k(yt7.i4, new Object[0]);
-                break;
-            case 2:
-                xv7 xv7Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    xv7Var3.w.remove(arrayList2.get(i2));
-                }
-                yt7.e().k(yt7.i4, new Object[0]);
-                break;
-            case 3:
-                xv7 xv7Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    xv7Var4.w.remove(arrayList3.get(i3));
-                }
-                yt7.e().k(yt7.i4, new Object[0]);
-                break;
-            default:
-                xv7 xv7Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    xv7Var5.w.remove(arrayList4.get(i4));
-                }
-                yt7.e().k(yt7.i4, new Object[0]);
-                break;
+public abstract class mv7 {
+    public static Notification.BubbleMetadata a(ov7 ov7Var) {
+        PendingIntent pendingIntent;
+        if (ov7Var == null || (pendingIntent = ov7Var.a) == null) {
+            return null;
         }
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = ov7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(yye.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((ov7Var.d & 1) != 0).setSuppressNotification((ov7Var.d & 2) != 0);
+        int i = ov7Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
+        }
+        return suppressNotification.build();
     }
 }

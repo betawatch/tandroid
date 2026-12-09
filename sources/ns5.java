@@ -1,39 +1,39 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ns5 extends cq {
-    public final hg9 E() {
-        if (this.b == 0) {
-            return hg9.r;
+public final /* synthetic */ class ns5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs5 b;
+
+    public /* synthetic */ ns5(qs5 qs5Var, byte b) {
+        this.a = b;
+        this.b = qs5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qs5 qs5Var = this.b;
+        switch (b) {
+            case 0:
+                vs5 vs5Var = qs5Var.h;
+                ThreadLocal threadLocal = vs5.I;
+                vs5Var.R(true);
+                break;
+            case 1:
+                qs5Var.h.u.remove(qs5Var.a.e);
+                bm.f3(new ns5(qs5Var, (byte) 3));
+                break;
+            case 2:
+                vs5 vs5Var2 = qs5Var.h;
+                ThreadLocal threadLocal2 = vs5.I;
+                vs5Var2.R(true);
+                break;
+            default:
+                js5 js5Var = qs5Var.a;
+                dv7.f(js5Var.o).k(dv7.b2, js5Var.e, 1);
+                break;
         }
-        return new hg9(this.b, (Object[]) this.c);
-    }
-
-    public final void F(l9c l9cVar, String str) {
-        super.x(l9cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // cq
-    public final ct5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // cq
-    public final cq x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // cq
-    public final cq y(Set set) {
-        super.y(set);
-        return this;
     }
 }

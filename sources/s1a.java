@@ -1,18 +1,7 @@
 // default package
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class s1a {
-    public final r1a a;
-
-    public s1a(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new q1a(nestedScrollView);
-        } else {
-            this.a = new rif((byte) 25);
-        }
-    }
+public interface s1a extends b96 {
+    np g();
 }

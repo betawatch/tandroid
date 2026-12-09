@@ -1,49 +1,35 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qu5 implements ru5 {
-    public final InputContentInfo a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qu5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public la9 c;
+    public LinearLayout d;
 
-    public qu5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // ru5
-    public final Uri e() {
-        return this.a.getContentUri();
+    public void setGravity(int i) {
+        this.b.setGravity(i);
     }
 
-    @Override // ru5
-    public final void g() {
-        this.a.requestPermission();
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    @Override // ru5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override // ru5
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // ru5
-    public final Object l() {
-        return this.a;
-    }
-
-    @Override // ru5
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public qu5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        lxb.q(textView);
+        textView.setTextColor(i);
     }
 }

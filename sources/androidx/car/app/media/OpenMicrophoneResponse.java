@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class OpenMicrophoneResponse {
     private final CarAudioCallbackDelegate mCarAudioCallbackDelegate;
@@ -30,14 +30,14 @@ public final class OpenMicrophoneResponse {
                 createReliablePipe[1].close();
                 parcelFileDescriptor = createReliablePipe[0];
             } catch (IOException e) {
-                dma.k(e);
+                zma.k(e);
                 return null;
             }
         }
         return new ParcelFileDescriptor.AutoCloseInputStream(parcelFileDescriptor);
     }
 
-    public OpenMicrophoneResponse(f08 f08Var) {
+    public OpenMicrophoneResponse(k18 k18Var) {
         throw null;
     }
 }

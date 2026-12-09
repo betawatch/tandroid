@@ -1,37 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class itb extends uw3 {
-    public final /* synthetic */ ktb i2;
+public final class itb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ktb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public itb(ktb ktbVar, Context context) {
-        super(context);
-        this.i2 = ktbVar;
+    public /* synthetic */ itb(ktb ktbVar, int i, byte b) {
+        this.a = b;
+        this.c = ktbVar;
+        this.b = i;
     }
 
-    @Override // jw3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        m64 m64Var = this.i2.J;
-        if (m64Var == null || m64Var.getVisibility() != 0) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        ktb ktbVar = this.c;
+        switch (b) {
+            case 0:
+                ktbVar.r = 0;
+                ktbVar.setBackgroundColor(i);
+                ktbVar.invalidate();
+                break;
+            default:
+                ktbVar.setBackgroundColor(i);
+                ktbVar.r = 0;
+                ktbVar.invalidate();
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // jw3, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
     }
 }

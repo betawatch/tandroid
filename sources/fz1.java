@@ -1,27 +1,82 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class fz1 extends kb7 {
-    public final /* synthetic */ kvc E0;
-    public final /* synthetic */ ChatActivityEnterView F0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class fz1 implements View.OnKeyListener {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, nvb nvbVar, kvc kvcVar) {
-        super(context, nvbVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = kvcVar;
+    public fz1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // kb7
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        kvc kvcVar = this.E0;
-        if (kvcVar != null) {
-            kvcVar.invalidate();
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
+    
+        if (r7.getAction() != 0) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
+    
+        if (r4.O2 != null) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
+    
+        r4.D1();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
+    
+        return true;
+     */
+    @Override // android.view.View.OnKeyListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        if (keyEvent != null) {
+            chatActivityEnterView.E0 = keyEvent.isShiftPressed();
+            chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
         }
+        if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.T0() && keyEvent.getAction() == 1) {
+            if (yy2.g0 != null && yy2.e().E) {
+                yy2.e().c();
+                return true;
+            }
+            if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
+                if (keyEvent.getAction() == 1) {
+                    if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
+                        xi7.s1(chatActivityEnterView.R).a4.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.f1()).commit();
+                    }
+                    if (chatActivityEnterView.G2 != 0) {
+                        chatActivityEnterView.Y1(0, true);
+                        xz1 xz1Var = chatActivityEnterView.V0;
+                        if (xz1Var != null) {
+                            xz1Var.r(true);
+                        }
+                        chatActivityEnterView.F0.requestFocus();
+                        return true;
+                    }
+                    if (chatActivityEnterView.o4) {
+                        chatActivityEnterView.Z1(false, true, false, true);
+                        return true;
+                    }
+                    if (chatActivityEnterView.q4 == null) {
+                        if (chatActivityEnterView.b3 != null && chatActivityEnterView.U2 != 1 && TextUtils.isEmpty(chatActivityEnterView.F0.getTextToUse())) {
+                            chatActivityEnterView.h2(1, 1, true, true);
+                            return true;
+                        }
+                        chatActivityEnterView.h2(0, 0, true, false);
+                    }
+                }
+                return true;
+            }
+        } else if (i == 66 && !keyEvent.isShiftPressed()) {
+            if (chatActivityEnterView.q3) {
+            }
+        }
+        return false;
     }
 }

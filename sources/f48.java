@@ -1,34 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class f48 {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f48 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y48 b;
 
-    public f48(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ f48(y48 y48Var, byte b) {
+        this.a = b;
+        this.b = y48Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f48)) {
-            return false;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        y48 y48Var = this.b;
+        switch (b) {
+            case 0:
+                y48Var.s0(false);
+                break;
+            default:
+                y48Var.s0(false);
+                break;
         }
-        f48 f48Var = (f48) obj;
-        return Objects.equals(f48Var.a, this.a) && Objects.equals(f48Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

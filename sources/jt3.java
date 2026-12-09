@@ -1,50 +1,110 @@
 // default package
 
-import android.R;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class jt3 {
-    public static final int[] a = {R.attr.state_checked};
-    public static final int[] b = new int[0];
+public final /* synthetic */ class jt3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ml7 b;
+    public final /* synthetic */ kt3 c;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            return;
-        }
-        int[] state = drawable.getState();
-        if (state == null || state.length == 0) {
-            drawable.setState(a);
-        } else {
-            drawable.setState(b);
-        }
-        drawable.setState(state);
+    public /* synthetic */ jt3(ml7 ml7Var, kt3 kt3Var, byte b) {
+        this.a = b;
+        this.b = ml7Var;
+        this.c = kt3Var;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i == 3) {
-            return PorterDuff.Mode.SRC_OVER;
-        }
-        if (i == 5) {
-            return PorterDuff.Mode.SRC_IN;
-        }
-        if (i == 9) {
-            return PorterDuff.Mode.SRC_ATOP;
-        }
-        switch (i) {
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
+    @Override // java.lang.Runnable
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        byte b = this.a;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        kt3 kt3Var = this.c;
+        ml7 ml7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        sQLiteDatabase2 = ml7Var.b;
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        kt3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        kt3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, kt3Var.a);
+                        sQLitePreparedStatement.bindLong(2, kt3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (kt3Var.G) {
+                            i = 1;
+                        } else if (kt3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
             default:
-                return mode;
+                try {
+                    try {
+                        sQLiteDatabase = ml7Var.b;
+                    } catch (Exception e2) {
+                        mf4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        kt3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        kt3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, kt3Var.a);
+                        sQLitePreparedStatement.bindLong(2, kt3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (kt3Var.G) {
+                            i = 1;
+                        } else if (kt3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
+                }
         }
     }
 }

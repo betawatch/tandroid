@@ -1,76 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.nio.ByteBuffer;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z69 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i79 b;
-    public final /* synthetic */ int c;
+public final class z69 {
+    public static final z69[] f = new z69[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    public /* synthetic */ z69(i79 i79Var, int i, byte b) {
-        this.a = b;
-        this.b = i79Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte[] bArr;
-        switch (this.a) {
-            case 0:
-                i79 i79Var = this.b;
-                int i = this.c;
-                synchronized (i79.class) {
-                    if (i79.N9 != null) {
-                        bArr = i79.N9;
-                    } else {
-                        float M = ul.M(30.0f) / 4.0f;
-                        int ceil = (int) Math.ceil(3.0f * r0);
-                        int ceil2 = ((int) Math.ceil(M)) + ceil + 1;
-                        int i2 = (ceil2 << 1) + 2;
-                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
-                        Paint paint = new Paint(1);
-                        paint.setMaskFilter(new BlurMaskFilter(gu2.B(((ul.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
-                        float f = ceil;
-                        float f2 = i2 - ceil;
-                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M, M, paint);
-                        Bitmap extractAlpha = createBitmap.extractAlpha();
-                        createBitmap.recycle();
-                        int rowBytes = extractAlpha.getRowBytes();
-                        byte[] bArr2 = new byte[rowBytes * i2];
-                        byte[] bArr3 = new byte[i2 * i2];
-                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
-                        extractAlpha.recycle();
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
-                        }
-                        i79.O9 = i2;
-                        i79.P9 = ceil;
-                        i79.Q9 = ceil2;
-                        i79.N9 = bArr3;
-                        bArr = bArr3;
-                    }
-                }
-                int i4 = i79.O9;
-                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
-                int[] iArr = new int[i4 * i4];
-                i79.s(iArr, bArr, i);
-                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
-                createBitmap2.prepareToDraw();
-                ul.e3(new l86((Object) i79Var, (Object) createBitmap2, (Object) iArr, i, (byte) 24));
-                return;
-            case 1:
-                this.b.F0(this.c);
-                return;
-            default:
-                this.b.F0(this.c);
-                return;
+    public z69(int i) {
+        this.a = i;
+        String string = xi7.s1(i).a4.getString("qrBackdrops", null);
+        if (TextUtils.isEmpty(string)) {
+            return;
+        }
+        try {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+            }
+            serializedData.cleanup();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
     }
 }

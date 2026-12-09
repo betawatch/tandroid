@@ -1,50 +1,41 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PopupNotificationActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i12 implements View.OnTouchListener {
+public final /* synthetic */ class i12 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ f32 b;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 21:
-                int i = PopupNotificationActivity.c0;
+    public /* synthetic */ i12(f32 f32Var, byte b) {
+        this.a = b;
+        this.b = f32Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        f32 f32Var = this.b;
+        switch (b) {
             case 0:
+                f32Var.M1.invalidate();
+                break;
             case 1:
+                ((Float) valueAnimator.getAnimatedValue()).getClass();
+                f32Var.H();
+                f32Var.b.invalidate();
+                break;
             case 2:
+                f32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f32Var.G(f32Var.o3.a);
+                break;
             case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return true;
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
+                f32Var.w1();
+                break;
             default:
-                return true;
+                f32Var.w1();
+                break;
         }
     }
 }

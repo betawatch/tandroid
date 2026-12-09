@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class byd implements nx7 {
-    public static final byd a = new byd();
+public final class byd {
+    public static final byd a;
+    public static final /* synthetic */ byd[] b;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
+        byd bydVar = new byd("DEFAULT", 0);
+        a = bydVar;
+        b = new byd[]{bydVar, new byd("SIGNED", 1), new byd("FIXED", 2)};
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static byd[] values() {
+        return (byd[]) b.clone();
     }
 }

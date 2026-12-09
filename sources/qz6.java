@@ -1,55 +1,23 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class qz6 extends xh3 {
-    public boolean B0 = false;
-    public vp C0;
-    public r07 D0;
+public interface qz6 extends iga {
+    long c(n94[] n94VarArr, boolean[] zArr, x0a[] x0aVarArr, boolean[] zArr2, long j);
 
-    public qz6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
-    }
+    void d();
 
-    @Override // xh3, ks4
-    public final void I() {
-        super.I();
-        vp vpVar = this.C0;
-        if (vpVar == null || this.B0) {
-            return;
-        }
-        ((pz6) vpVar).i(false);
-    }
+    long i(long j, x6a x6aVar);
 
-    @Override // xh3
-    public final Dialog P() {
-        if (this.B0) {
-            k07 k07Var = new k07(n());
-            this.C0 = k07Var;
-            k07Var.i(this.D0);
-        } else {
-            this.C0 = new pz6(n());
-        }
-        return this.C0;
-    }
+    void k();
 
-    @Override // ks4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        vp vpVar = this.C0;
-        if (vpVar != null) {
-            if (this.B0) {
-                ((k07) vpVar).j();
-            } else {
-                ((pz6) vpVar).s();
-            }
-        }
-    }
+    long l(long j);
+
+    void m(long j);
+
+    long p();
+
+    void q(pz6 pz6Var, long j);
+
+    gac r();
 }

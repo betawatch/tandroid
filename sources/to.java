@@ -1,40 +1,44 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class to extends Exception {
+public final class to implements TypeEvaluator {
+    public l98[] a;
 
-    @Deprecated
-    protected final Status mStatus;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public to(Status status) {
-        super(r4.toString());
-        int i = status.a;
-        String str = status.b;
-        str = str == null ? "" : str;
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(": ");
-        sb.append(str);
-        this.mStatus = status;
-    }
-
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        l98[] l98VarArr = (l98[]) obj;
+        l98[] l98VarArr2 = (l98[]) obj2;
+        if (!x4f.a(l98VarArr, l98VarArr2)) {
+            jh6.j("Can't interpolate between two incompatible pathData");
+            return null;
+        }
+        if (!x4f.a(this.a, l98VarArr)) {
+            this.a = x4f.e(l98VarArr);
+        }
+        int i = 0;
+        while (true) {
+            int length = l98VarArr.length;
+            l98[] l98VarArr3 = this.a;
+            if (i >= length) {
+                return l98VarArr3;
+            }
+            l98 l98Var = l98VarArr3[i];
+            l98 l98Var2 = l98VarArr[i];
+            l98 l98Var3 = l98VarArr2[i];
+            l98Var.getClass();
+            l98Var.a = l98Var2.a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = l98Var2.b;
+                if (i2 < fArr.length) {
+                    l98Var.b[i2] = (l98Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    i2++;
+                }
+            }
+            i++;
+        }
     }
 }

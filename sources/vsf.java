@@ -1,47 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class vsf extends c4 {
-    public static final Parcelable.Creator<vsf> CREATOR = new fdf(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
+public abstract class vsf {
+    public static tcf a;
 
-    public vsf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public static synchronized nsf a(bsf bsfVar) {
+        nsf nsfVar;
+        synchronized (vsf.class) {
+            tcf tcfVar = a;
+            if (tcfVar == null) {
+                tcfVar = new tcf((byte) 4);
+                a = tcfVar;
+            }
+            nsfVar = (nsf) tcfVar.c(bsfVar);
+        }
+        return nsfVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = u6f.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            u6f.s(parcel, r2);
+    public static synchronized nsf b() {
+        nsf a2;
+        synchronized (vsf.class) {
+            a2 = a(new bsf());
         }
-        u6f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = u6f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            u6f.s(parcel, r3);
-        }
-        u6f.s(parcel, r);
+        return a2;
     }
 }

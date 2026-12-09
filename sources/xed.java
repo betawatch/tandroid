@@ -1,510 +1,910 @@
 // default package
 
-import android.content.Context;
+import android.accounts.Account;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.database.CursorWindow;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Looper;
-import android.os.Message;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseIntArray;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class xed implements j45, k45 {
-    public final c45 b;
-    public final zo c;
-    public final bec d;
-    public final int i;
-    public final lfd j;
-    public boolean k;
-    public final /* synthetic */ m45 o;
-    public final LinkedList a = new LinkedList();
-    public final HashSet e = new HashSet();
-    public final HashMap f = new HashMap();
-    public final ArrayList l = new ArrayList();
-    public wu2 m = null;
-    public int n = 0;
+public final class xed implements Parcelable.Creator {
+    public final /* synthetic */ byte a;
 
-    public xed(m45 m45Var, g45 g45Var) {
-        this.o = m45Var;
-        Looper looper = m45Var.y.getLooper();
-        f27 a = g45Var.a();
-        kt ktVar = (kt) a.b;
-        String str = (String) a.c;
-        String str2 = (String) a.d;
-        jsa jsaVar = jsa.a;
-        ng4 ng4Var = new ng4(ktVar, null, str, str2, jsaVar);
-        c45 a2 = g45Var.d.a.a(g45Var.a, looper, ng4Var, g45Var.e, this, this);
-        lz lzVar = g45Var.c;
-        if (lzVar == null || !(a2 instanceof kh0)) {
-            String str3 = g45Var.b;
-            if (str3 != null && (a2 instanceof kh0)) {
-                a2.x = str3;
-            }
-        } else {
-            a2.y = lzVar;
-        }
-        this.b = a2;
-        this.c = g45Var.f;
-        this.d = new bec((byte) 7);
-        this.i = g45Var.h;
-        if (!a2.w()) {
-            this.j = null;
-            return;
-        }
-        Context context = m45Var.e;
-        ag9 ag9Var = m45Var.y;
-        f27 a3 = g45Var.a();
-        this.j = new lfd(context, ag9Var, new ng4((kt) a3.b, null, (String) a3.c, (String) a3.d, jsaVar));
+    public /* synthetic */ xed(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        c45 c45Var = this.b;
-        m45 m45Var = this.o;
-        r4f.d(m45Var.y);
-        this.m = null;
-        i(wu2.f);
-        if (this.k) {
-            ag9 ag9Var = m45Var.y;
-            zo zoVar = this.c;
-            ag9Var.removeMessages(11, zoVar);
-            m45Var.y.removeMessages(9, zoVar);
-            this.k = false;
-        }
-        Iterator it = this.f.values().iterator();
-        while (it.hasNext()) {
-            kfd kfdVar = ((jfd) it.next()).a;
-            if (j(kfdVar.b) != null) {
-                it.remove();
-            } else {
+    @Override // android.os.Parcelable.Creator
+    public final Object createFromParcel(Parcel parcel) {
+        int i = 0;
+        boolean z = false;
+        boolean z2 = false;
+        boolean z3 = false;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        boolean z4 = false;
+        int i6 = 0;
+        int i7 = 0;
+        ArrayList arrayList = null;
+        LatLng latLng = null;
+        String str = null;
+        byte[] bArr = null;
+        String str2 = null;
+        PendingIntent pendingIntent = null;
+        GoogleSignInAccount googleSignInAccount = null;
+        Account account = null;
+        bv2 bv2Var = null;
+        ghd ghdVar = null;
+        ArrayList arrayList2 = null;
+        Uri uri = null;
+        ArrayList arrayList3 = null;
+        ArrayList arrayList4 = null;
+        Intent intent = null;
+        PendingIntent pendingIntent2 = null;
+        switch (this.a) {
+            case 0:
+                int z5 = o7f.z(parcel);
+                while (parcel.dataPosition() < z5) {
+                    int readInt = parcel.readInt();
+                    char c = (char) readInt;
+                    if (c == 1) {
+                        i = o7f.u(parcel, readInt);
+                    } else if (c != 2) {
+                        o7f.y(parcel, readInt);
+                    } else {
+                        arrayList = o7f.l(parcel, readInt, em7.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z5);
+                return new wsb(i, arrayList);
+            case 1:
+                int z6 = o7f.z(parcel);
+                while (parcel.dataPosition() < z6) {
+                    int readInt2 = parcel.readInt();
+                    if (((char) readInt2) != 1) {
+                        o7f.y(parcel, readInt2);
+                    } else {
+                        pendingIntent2 = (PendingIntent) o7f.g(parcel, readInt2, PendingIntent.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z6);
+                return new ym7(pendingIntent2);
+            case 2:
+                int z7 = o7f.z(parcel);
+                int i8 = 0;
+                while (parcel.dataPosition() < z7) {
+                    int readInt3 = parcel.readInt();
+                    char c2 = (char) readInt3;
+                    if (c2 == 1) {
+                        i7 = o7f.u(parcel, readInt3);
+                    } else if (c2 == 2) {
+                        i8 = o7f.u(parcel, readInt3);
+                    } else if (c2 != 3) {
+                        o7f.y(parcel, readInt3);
+                    } else {
+                        intent = (Intent) o7f.g(parcel, readInt3, Intent.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z7);
+                return new wed(i7, i8, intent);
+            case 3:
+                int z8 = o7f.z(parcel);
+                long j = 0;
+                String str3 = null;
+                String str4 = null;
+                String str5 = null;
+                String str6 = null;
+                Uri uri2 = null;
+                String str7 = null;
+                String str8 = null;
+                ArrayList arrayList5 = null;
+                String str9 = null;
+                String str10 = null;
+                while (parcel.dataPosition() < z8) {
+                    int readInt4 = parcel.readInt();
+                    switch ((char) readInt4) {
+                        case 2:
+                            str3 = o7f.h(parcel, readInt4);
+                            break;
+                        case 3:
+                            str4 = o7f.h(parcel, readInt4);
+                            break;
+                        case 4:
+                            str5 = o7f.h(parcel, readInt4);
+                            break;
+                        case 5:
+                            str6 = o7f.h(parcel, readInt4);
+                            break;
+                        case 6:
+                            uri2 = (Uri) o7f.g(parcel, readInt4, Uri.CREATOR);
+                            break;
+                        case 7:
+                            str7 = o7f.h(parcel, readInt4);
+                            break;
+                        case '\b':
+                            j = o7f.w(parcel, readInt4);
+                            break;
+                        case '\t':
+                            str8 = o7f.h(parcel, readInt4);
+                            break;
+                        case '\n':
+                            arrayList5 = o7f.l(parcel, readInt4, Scope.CREATOR);
+                            break;
+                        case 11:
+                            str9 = o7f.h(parcel, readInt4);
+                            break;
+                        case '\f':
+                            str10 = o7f.h(parcel, readInt4);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt4);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z8);
+                return new GoogleSignInAccount(str3, str4, str5, str6, uri2, str7, j, str8, arrayList5, str9, str10);
+            case 4:
+                int z9 = o7f.z(parcel);
+                long j2 = 0;
+                int i9 = 0;
+                int i10 = 0;
+                boolean z10 = false;
+                String str11 = null;
+                while (parcel.dataPosition() < z9) {
+                    int readInt5 = parcel.readInt();
+                    char c3 = (char) readInt5;
+                    if (c3 == 1) {
+                        i9 = o7f.u(parcel, readInt5);
+                    } else if (c3 == 2) {
+                        str11 = o7f.h(parcel, readInt5);
+                    } else if (c3 == 3) {
+                        j2 = o7f.w(parcel, readInt5);
+                    } else if (c3 == 4) {
+                        i10 = o7f.u(parcel, readInt5);
+                    } else if (c3 != 5) {
+                        o7f.y(parcel, readInt5);
+                    } else {
+                        z10 = o7f.n(parcel, readInt5);
+                    }
+                }
+                o7f.m(parcel, z9);
+                return new jfd(i9, i10, j2, str11, z10);
+            case 5:
+                int z11 = o7f.z(parcel);
+                boolean z12 = false;
+                while (parcel.dataPosition() < z11) {
+                    int readInt6 = parcel.readInt();
+                    char c4 = (char) readInt6;
+                    if (c4 == 1) {
+                        i6 = o7f.u(parcel, readInt6);
+                    } else if (c4 != 2) {
+                        o7f.y(parcel, readInt6);
+                    } else {
+                        z12 = o7f.n(parcel, readInt6);
+                    }
+                }
+                o7f.m(parcel, z11);
+                return new zm7(i6, z12);
+            case 6:
+                int z13 = o7f.z(parcel);
+                String str12 = null;
+                String str13 = null;
+                while (parcel.dataPosition() < z13) {
+                    int readInt7 = parcel.readInt();
+                    char c5 = (char) readInt7;
+                    if (c5 == 1) {
+                        arrayList4 = o7f.l(parcel, readInt7, ib4.CREATOR);
+                    } else if (c5 == 2) {
+                        z4 = o7f.n(parcel, readInt7);
+                    } else if (c5 == 3) {
+                        str12 = o7f.h(parcel, readInt7);
+                    } else if (c5 != 4) {
+                        o7f.y(parcel, readInt7);
+                    } else {
+                        str13 = o7f.h(parcel, readInt7);
+                    }
+                }
+                o7f.m(parcel, z13);
+                return new ep(arrayList4, z4, str12, str13);
+            case 7:
+                int z14 = o7f.z(parcel);
+                int i11 = 0;
+                int i12 = 0;
+                String[] strArr = null;
+                CursorWindow[] cursorWindowArr = null;
+                Bundle bundle = null;
+                while (parcel.dataPosition() < z14) {
+                    int readInt8 = parcel.readInt();
+                    char c6 = (char) readInt8;
+                    if (c6 == 1) {
+                        strArr = o7f.i(parcel, readInt8);
+                    } else if (c6 == 2) {
+                        cursorWindowArr = (CursorWindow[]) o7f.k(parcel, readInt8, CursorWindow.CREATOR);
+                    } else if (c6 == 3) {
+                        i12 = o7f.u(parcel, readInt8);
+                    } else if (c6 == 4) {
+                        bundle = o7f.a(parcel, readInt8);
+                    } else if (c6 != 1000) {
+                        o7f.y(parcel, readInt8);
+                    } else {
+                        i11 = o7f.u(parcel, readInt8);
+                    }
+                }
+                o7f.m(parcel, z14);
+                DataHolder dataHolder = new DataHolder(i11, strArr, cursorWindowArr, i12, bundle);
+                dataHolder.c = new Bundle();
+                int i13 = 0;
+                while (true) {
+                    String[] strArr2 = dataHolder.b;
+                    if (i13 >= strArr2.length) {
+                        CursorWindow[] cursorWindowArr2 = dataHolder.d;
+                        dataHolder.h = new int[cursorWindowArr2.length];
+                        int i14 = 0;
+                        for (int i15 = 0; i15 < cursorWindowArr2.length; i15++) {
+                            dataHolder.h[i15] = i14;
+                            i14 += cursorWindowArr2[i15].getNumRows() - (i14 - cursorWindowArr2[i15].getStartPosition());
+                        }
+                        dataHolder.n = i14;
+                        return dataHolder;
+                    }
+                    dataHolder.c.putInt(strArr2[i13], i13);
+                    i13++;
+                }
+            case 8:
+                int z15 = o7f.z(parcel);
+                int i16 = 0;
+                boolean z16 = false;
+                boolean z17 = false;
+                boolean z18 = false;
+                ArrayList arrayList6 = null;
+                Account account2 = null;
+                String str14 = null;
+                String str15 = null;
+                String str16 = null;
+                while (parcel.dataPosition() < z15) {
+                    int readInt9 = parcel.readInt();
+                    switch ((char) readInt9) {
+                        case 1:
+                            i16 = o7f.u(parcel, readInt9);
+                            break;
+                        case 2:
+                            arrayList6 = o7f.l(parcel, readInt9, Scope.CREATOR);
+                            break;
+                        case 3:
+                            account2 = (Account) o7f.g(parcel, readInt9, Account.CREATOR);
+                            break;
+                        case 4:
+                            z16 = o7f.n(parcel, readInt9);
+                            break;
+                        case 5:
+                            z17 = o7f.n(parcel, readInt9);
+                            break;
+                        case 6:
+                            z18 = o7f.n(parcel, readInt9);
+                            break;
+                        case 7:
+                            str14 = o7f.h(parcel, readInt9);
+                            break;
+                        case '\b':
+                            str15 = o7f.h(parcel, readInt9);
+                            break;
+                        case '\t':
+                            arrayList3 = o7f.l(parcel, readInt9, h65.CREATOR);
+                            break;
+                        case '\n':
+                            str16 = o7f.h(parcel, readInt9);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt9);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z15);
+                return new GoogleSignInOptions(i16, arrayList6, account2, z16, z17, z18, str14, str15, GoogleSignInOptions.c(arrayList3), str16);
+            case 9:
+                int z19 = o7f.z(parcel);
+                int i17 = 0;
+                int i18 = 0;
+                while (parcel.dataPosition() < z19) {
+                    int readInt10 = parcel.readInt();
+                    char c7 = (char) readInt10;
+                    if (c7 == 1) {
+                        i5 = o7f.u(parcel, readInt10);
+                    } else if (c7 == 2) {
+                        uri = (Uri) o7f.g(parcel, readInt10, Uri.CREATOR);
+                    } else if (c7 == 3) {
+                        i17 = o7f.u(parcel, readInt10);
+                    } else if (c7 != 4) {
+                        o7f.y(parcel, readInt10);
+                    } else {
+                        i18 = o7f.u(parcel, readInt10);
+                    }
+                }
+                o7f.m(parcel, z19);
+                return new r6d(i5, uri, i17, i18);
+            case 10:
+                int z20 = o7f.z(parcel);
+                String str17 = null;
+                while (parcel.dataPosition() < z20) {
+                    int readInt11 = parcel.readInt();
+                    char c8 = (char) readInt11;
+                    if (c8 == 1) {
+                        arrayList2 = o7f.j(parcel, readInt11);
+                    } else if (c8 != 2) {
+                        o7f.y(parcel, readInt11);
+                    } else {
+                        str17 = o7f.h(parcel, readInt11);
+                    }
+                }
+                o7f.m(parcel, z20);
+                return new qgd(str17, arrayList2);
+            case 11:
+                int z21 = o7f.z(parcel);
+                while (parcel.dataPosition() < z21) {
+                    int readInt12 = parcel.readInt();
+                    char c9 = (char) readInt12;
+                    if (c9 == 1) {
+                        i4 = o7f.u(parcel, readInt12);
+                    } else if (c9 != 2) {
+                        o7f.y(parcel, readInt12);
+                    } else {
+                        ghdVar = (ghd) o7f.g(parcel, readInt12, ghd.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z21);
+                return new sgd(i4, ghdVar);
+            case 12:
+                int z22 = o7f.z(parcel);
+                ihd ihdVar = null;
+                while (parcel.dataPosition() < z22) {
+                    int readInt13 = parcel.readInt();
+                    char c10 = (char) readInt13;
+                    if (c10 == 1) {
+                        i3 = o7f.u(parcel, readInt13);
+                    } else if (c10 == 2) {
+                        bv2Var = (bv2) o7f.g(parcel, readInt13, bv2.CREATOR);
+                    } else if (c10 != 3) {
+                        o7f.y(parcel, readInt13);
+                    } else {
+                        ihdVar = (ihd) o7f.g(parcel, readInt13, ihd.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z22);
+                return new ygd(i3, bv2Var, ihdVar);
+            case 13:
+                int z23 = o7f.z(parcel);
+                long j3 = 0;
+                long j4 = 0;
+                int i19 = -1;
+                int i20 = 0;
+                int i21 = 0;
+                int i22 = 0;
+                int i23 = 0;
+                String str18 = null;
+                String str19 = null;
+                while (parcel.dataPosition() < z23) {
+                    int readInt14 = parcel.readInt();
+                    switch ((char) readInt14) {
+                        case 1:
+                            i20 = o7f.u(parcel, readInt14);
+                            break;
+                        case 2:
+                            i21 = o7f.u(parcel, readInt14);
+                            break;
+                        case 3:
+                            i22 = o7f.u(parcel, readInt14);
+                            break;
+                        case 4:
+                            j3 = o7f.w(parcel, readInt14);
+                            break;
+                        case 5:
+                            j4 = o7f.w(parcel, readInt14);
+                            break;
+                        case 6:
+                            str18 = o7f.h(parcel, readInt14);
+                            break;
+                        case 7:
+                            str19 = o7f.h(parcel, readInt14);
+                            break;
+                        case '\b':
+                            i23 = o7f.u(parcel, readInt14);
+                            break;
+                        case '\t':
+                            i19 = o7f.u(parcel, readInt14);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt14);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z23);
+                return new em7(i20, i21, i22, j3, j4, str18, str19, i23, i19);
+            case 14:
+                int z24 = o7f.z(parcel);
+                int i24 = 0;
+                GoogleSignInAccount googleSignInAccount2 = null;
+                while (parcel.dataPosition() < z24) {
+                    int readInt15 = parcel.readInt();
+                    char c11 = (char) readInt15;
+                    if (c11 == 1) {
+                        i2 = o7f.u(parcel, readInt15);
+                    } else if (c11 == 2) {
+                        account = (Account) o7f.g(parcel, readInt15, Account.CREATOR);
+                    } else if (c11 == 3) {
+                        i24 = o7f.u(parcel, readInt15);
+                    } else if (c11 != 4) {
+                        o7f.y(parcel, readInt15);
+                    } else {
+                        googleSignInAccount2 = (GoogleSignInAccount) o7f.g(parcel, readInt15, GoogleSignInAccount.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z24);
+                return new ghd(i2, account, i24, googleSignInAccount2);
+            case 15:
+                int z25 = o7f.z(parcel);
+                int i25 = 0;
+                boolean z26 = false;
+                boolean z27 = false;
+                IBinder iBinder = null;
+                bv2 bv2Var2 = null;
+                while (parcel.dataPosition() < z25) {
+                    int readInt16 = parcel.readInt();
+                    char c12 = (char) readInt16;
+                    if (c12 == 1) {
+                        i25 = o7f.u(parcel, readInt16);
+                    } else if (c12 == 2) {
+                        iBinder = o7f.t(parcel, readInt16);
+                    } else if (c12 == 3) {
+                        bv2Var2 = (bv2) o7f.g(parcel, readInt16, bv2.CREATOR);
+                    } else if (c12 == 4) {
+                        z26 = o7f.n(parcel, readInt16);
+                    } else if (c12 != 5) {
+                        o7f.y(parcel, readInt16);
+                    } else {
+                        z27 = o7f.n(parcel, readInt16);
+                    }
+                }
+                o7f.m(parcel, z25);
+                return new ihd(i25, iBinder, bv2Var2, z26, z27);
+            case 16:
+                int z28 = o7f.z(parcel);
+                String str20 = "";
+                String str21 = "";
+                while (parcel.dataPosition() < z28) {
+                    int readInt17 = parcel.readInt();
+                    char c13 = (char) readInt17;
+                    if (c13 == 4) {
+                        str20 = o7f.h(parcel, readInt17);
+                    } else if (c13 == 7) {
+                        googleSignInAccount = (GoogleSignInAccount) o7f.g(parcel, readInt17, GoogleSignInAccount.CREATOR);
+                    } else if (c13 != '\b') {
+                        o7f.y(parcel, readInt17);
+                    } else {
+                        str21 = o7f.h(parcel, readInt17);
+                    }
+                }
+                o7f.m(parcel, z28);
+                return new SignInAccount(str20, googleSignInAccount, str21);
+            case 17:
+                int z29 = o7f.z(parcel);
+                boolean z30 = false;
+                int i26 = 0;
+                boolean z31 = false;
+                pi0 pi0Var = null;
+                mi0 mi0Var = null;
+                String str22 = null;
+                oi0 oi0Var = null;
+                ni0 ni0Var = null;
+                while (parcel.dataPosition() < z29) {
+                    int readInt18 = parcel.readInt();
+                    switch ((char) readInt18) {
+                        case 1:
+                            pi0Var = (pi0) o7f.g(parcel, readInt18, pi0.CREATOR);
+                            break;
+                        case 2:
+                            mi0Var = (mi0) o7f.g(parcel, readInt18, mi0.CREATOR);
+                            break;
+                        case 3:
+                            str22 = o7f.h(parcel, readInt18);
+                            break;
+                        case 4:
+                            z30 = o7f.n(parcel, readInt18);
+                            break;
+                        case 5:
+                            i26 = o7f.u(parcel, readInt18);
+                            break;
+                        case 6:
+                            oi0Var = (oi0) o7f.g(parcel, readInt18, oi0.CREATOR);
+                            break;
+                        case 7:
+                            ni0Var = (ni0) o7f.g(parcel, readInt18, ni0.CREATOR);
+                            break;
+                        case '\b':
+                            z31 = o7f.n(parcel, readInt18);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt18);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z29);
+                return new qi0(pi0Var, mi0Var, str22, z30, i26, oi0Var, ni0Var, z31);
+            case 18:
+                int z32 = o7f.z(parcel);
+                while (parcel.dataPosition() < z32) {
+                    int readInt19 = parcel.readInt();
+                    if (((char) readInt19) != 1) {
+                        o7f.y(parcel, readInt19);
+                    } else {
+                        pendingIntent = (PendingIntent) o7f.g(parcel, readInt19, PendingIntent.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z32);
+                return new ri0(pendingIntent);
+            case 19:
+                int z33 = o7f.z(parcel);
+                boolean z34 = false;
+                boolean z35 = false;
+                boolean z36 = false;
+                String str23 = null;
+                String str24 = null;
+                String str25 = null;
+                ArrayList arrayList7 = null;
+                while (parcel.dataPosition() < z33) {
+                    int readInt20 = parcel.readInt();
+                    switch ((char) readInt20) {
+                        case 1:
+                            z34 = o7f.n(parcel, readInt20);
+                            break;
+                        case 2:
+                            str23 = o7f.h(parcel, readInt20);
+                            break;
+                        case 3:
+                            str24 = o7f.h(parcel, readInt20);
+                            break;
+                        case 4:
+                            z35 = o7f.n(parcel, readInt20);
+                            break;
+                        case 5:
+                            str25 = o7f.h(parcel, readInt20);
+                            break;
+                        case 6:
+                            arrayList7 = o7f.j(parcel, readInt20);
+                            break;
+                        case 7:
+                            z36 = o7f.n(parcel, readInt20);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt20);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z33);
+                return new mi0(z34, str23, str24, z35, str25, arrayList7, z36);
+            case 20:
+                int z37 = o7f.z(parcel);
+                while (parcel.dataPosition() < z37) {
+                    int readInt21 = parcel.readInt();
+                    char c14 = (char) readInt21;
+                    if (c14 == 1) {
+                        z3 = o7f.n(parcel, readInt21);
+                    } else if (c14 != 2) {
+                        o7f.y(parcel, readInt21);
+                    } else {
+                        str2 = o7f.h(parcel, readInt21);
+                    }
+                }
+                o7f.m(parcel, z37);
+                return new ni0(str2, z3);
+            case 21:
+                int z38 = o7f.z(parcel);
+                String str26 = null;
+                while (parcel.dataPosition() < z38) {
+                    int readInt22 = parcel.readInt();
+                    char c15 = (char) readInt22;
+                    if (c15 == 1) {
+                        z2 = o7f.n(parcel, readInt22);
+                    } else if (c15 == 2) {
+                        bArr = o7f.b(parcel, readInt22);
+                    } else if (c15 != 3) {
+                        o7f.y(parcel, readInt22);
+                    } else {
+                        str26 = o7f.h(parcel, readInt22);
+                    }
+                }
+                o7f.m(parcel, z38);
+                return new oi0(z2, bArr, str26);
+            case 22:
+                int z39 = o7f.z(parcel);
+                while (parcel.dataPosition() < z39) {
+                    int readInt23 = parcel.readInt();
+                    if (((char) readInt23) != 1) {
+                        o7f.y(parcel, readInt23);
+                    } else {
+                        z = o7f.n(parcel, readInt23);
+                    }
+                }
+                o7f.m(parcel, z39);
+                return new pi0(z);
+            case 23:
+                int z40 = o7f.z(parcel);
+                GoogleSignInOptions googleSignInOptions = null;
+                while (parcel.dataPosition() < z40) {
+                    int readInt24 = parcel.readInt();
+                    char c16 = (char) readInt24;
+                    if (c16 == 2) {
+                        str = o7f.h(parcel, readInt24);
+                    } else if (c16 != 5) {
+                        o7f.y(parcel, readInt24);
+                    } else {
+                        googleSignInOptions = (GoogleSignInOptions) o7f.g(parcel, readInt24, GoogleSignInOptions.CREATOR);
+                    }
+                }
+                o7f.m(parcel, z40);
+                return new SignInConfiguration(str, googleSignInOptions);
+            case 24:
+                int z41 = o7f.z(parcel);
+                String str27 = null;
+                String str28 = null;
+                String str29 = null;
+                String str30 = null;
+                Uri uri3 = null;
+                String str31 = null;
+                String str32 = null;
+                String str33 = null;
+                e69 e69Var = null;
+                while (parcel.dataPosition() < z41) {
+                    int readInt25 = parcel.readInt();
+                    switch ((char) readInt25) {
+                        case 1:
+                            str27 = o7f.h(parcel, readInt25);
+                            break;
+                        case 2:
+                            str28 = o7f.h(parcel, readInt25);
+                            break;
+                        case 3:
+                            str29 = o7f.h(parcel, readInt25);
+                            break;
+                        case 4:
+                            str30 = o7f.h(parcel, readInt25);
+                            break;
+                        case 5:
+                            uri3 = (Uri) o7f.g(parcel, readInt25, Uri.CREATOR);
+                            break;
+                        case 6:
+                            str31 = o7f.h(parcel, readInt25);
+                            break;
+                        case 7:
+                            str32 = o7f.h(parcel, readInt25);
+                            break;
+                        case '\b':
+                            str33 = o7f.h(parcel, readInt25);
+                            break;
+                        case '\t':
+                            e69Var = (e69) o7f.g(parcel, readInt25, e69.CREATOR);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt25);
+                            break;
+                    }
+                }
+                o7f.m(parcel, z41);
+                return new eta(str27, str28, str29, str30, uri3, str31, str32, str33, e69Var);
+            case 25:
                 try {
-                    kfdVar.e.a.accept(c45Var, new TaskCompletionSource());
-                } catch (DeadObjectException unused) {
-                    onConnectionSuspended(3);
-                    c45Var.d("DeadObjectException thrown while calling register listener method.");
-                } catch (RemoteException e) {
-                    e = e;
-                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
-                    it.remove();
-                } catch (RuntimeException e2) {
-                    e = e2;
-                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
-                    it.remove();
+                    return Transport.a(parcel.readString());
+                } catch (odc e) {
+                    bqb.f(e);
+                    return null;
                 }
-            }
-        }
-        d();
-        h();
-    }
-
-    public final void b(int i) {
-        r4f.d(this.o.y);
-        this.m = null;
-        this.k = true;
-        String str = this.b.f;
-        bec becVar = this.d;
-        becVar.getClass();
-        StringBuilder sb = new StringBuilder("The connection to Google Play services was lost");
-        if (i == 1) {
-            sb.append(" due to service disconnection.");
-        } else if (i == 3) {
-            sb.append(" due to dead object exception.");
-        }
-        if (str != null) {
-            sb.append(" Last reason for disconnect: ");
-            sb.append(str);
-        }
-        becVar.y(new Status(20, sb.toString(), null, null), true);
-        zo zoVar = this.c;
-        m45 m45Var = this.o;
-        ag9 ag9Var = m45Var.y;
-        ag9Var.sendMessageDelayed(Message.obtain(ag9Var, 9, zoVar), 5000L);
-        ag9 ag9Var2 = m45Var.y;
-        ag9Var2.sendMessageDelayed(Message.obtain(ag9Var2, 11, zoVar), 120000L);
-        SparseIntArray sparseIntArray = (SparseIntArray) m45Var.h.b;
-        synchronized (sparseIntArray) {
-            sparseIntArray.clear();
-        }
-        Iterator it = this.f.values().iterator();
-        while (it.hasNext()) {
-            ((jfd) it.next()).getClass();
-        }
-    }
-
-    public final boolean c(wu2 wu2Var) {
-        synchronized (m45.H) {
-            this.o.getClass();
-        }
-        return false;
-    }
-
-    public final void d() {
-        LinkedList linkedList = this.a;
-        ArrayList arrayList = new ArrayList(linkedList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            agd agdVar = (agd) arrayList.get(i);
-            if (!this.b.q()) {
-                return;
-            }
-            if (e(agdVar)) {
-                linkedList.remove(agdVar);
-            }
-        }
-    }
-
-    public final boolean e(agd agdVar) {
-        if (!(agdVar instanceof ffd)) {
-            bec becVar = this.d;
-            c45 c45Var = this.b;
-            agdVar.c(becVar, c45Var.w());
-            try {
-                agdVar.d(this);
-                return true;
-            } catch (DeadObjectException unused) {
-                onConnectionSuspended(1);
-                c45Var.d("DeadObjectException thrown while running ApiCallRunner.");
-                return true;
-            }
-        }
-        ffd ffdVar = (ffd) agdVar;
-        eb4 j = j(ffdVar.f(this));
-        if (j == null) {
-            bec becVar2 = this.d;
-            c45 c45Var2 = this.b;
-            agdVar.c(becVar2, c45Var2.w());
-            try {
-                agdVar.d(this);
-                return true;
-            } catch (DeadObjectException unused2) {
-                onConnectionSuspended(1);
-                c45Var2.d("DeadObjectException thrown while running ApiCallRunner.");
-                return true;
-            }
-        }
-        String name = this.b.getClass().getName();
-        String str = j.a;
-        long b = j.b();
-        int length = name.length();
-        StringBuilder sb = new StringBuilder(length + 53 + String.valueOf(str).length() + 2 + String.valueOf(b).length() + 2);
-        ez6.u(sb, name, " could not execute call because it requires feature (", str, ", ");
-        sb.append(b);
-        sb.append(").");
-        Log.w("GoogleApiManager", sb.toString());
-        m45 m45Var = this.o;
-        if (!m45Var.E || !ffdVar.g(this)) {
-            ffdVar.b(new aic(j));
-            return true;
-        }
-        int h = ffdVar.h(this);
-        yed yedVar = new yed(this.c, j);
-        ArrayList arrayList = this.l;
-        int indexOf = arrayList.indexOf(yedVar);
-        if (indexOf >= 0) {
-            yed yedVar2 = (yed) arrayList.get(indexOf);
-            m45Var.y.removeMessages(15, yedVar2);
-            m45Var.y.sendMessageDelayed(Message.obtain(m45Var.y, 15, yedVar2), 5000L);
-            return false;
-        }
-        arrayList.add(yedVar);
-        m45Var.y.sendMessageDelayed(Message.obtain(m45Var.y, 15, yedVar), 5000L);
-        m45Var.y.sendMessageDelayed(Message.obtain(m45Var.y, 16, yedVar), 120000L);
-        wu2 wu2Var = new wu2(1, 2, null, null, Integer.valueOf(h));
-        if (c(wu2Var)) {
-            String str2 = j.a;
-            long b2 = j.b();
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str2).length() + 61 + String.valueOf(b2).length());
-            er8.z("A dialog should be displayed for missing feature: ", str2, ", version: ", sb2);
-            sb2.append(b2);
-            Log.w("GoogleApiManager", sb2.toString());
-            return false;
-        }
-        if (!m45Var.g(wu2Var, this.i)) {
-            return false;
-        }
-        String str3 = j.a;
-        long b3 = j.b();
-        StringBuilder sb3 = new StringBuilder(String.valueOf(str3).length() + 55 + String.valueOf(b3).length());
-        er8.z("Notification displayed for missing feature: ", str3, ", version: ", sb3);
-        sb3.append(b3);
-        Log.w("GoogleApiManager", sb3.toString());
-        return false;
-    }
-
-    public final void f(Status status, RuntimeException runtimeException, boolean z) {
-        r4f.d(this.o.y);
-        if ((status == null) == (runtimeException == null)) {
-            eg6.i("Status XOR exception should be null");
-            return;
-        }
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            agd agdVar = (agd) it.next();
-            if (!z || agdVar.a == 2) {
-                if (status != null) {
-                    agdVar.a(status);
-                } else {
-                    agdVar.b(runtimeException);
+            case 26:
+                try {
+                    return mz.a(parcel.readString());
+                } catch (lz e2) {
+                    bqb.f(e2);
+                    return null;
                 }
-                it.remove();
-            }
-        }
-    }
-
-    public final void g(Status status) {
-        r4f.d(this.o.y);
-        f(status, null, false);
-    }
-
-    public final void h() {
-        m45 m45Var = this.o;
-        ag9 ag9Var = m45Var.y;
-        zo zoVar = this.c;
-        ag9Var.removeMessages(12, zoVar);
-        ag9 ag9Var2 = m45Var.y;
-        ag9Var2.sendMessageDelayed(ag9Var2.obtainMessage(12, zoVar), m45Var.a);
-    }
-
-    public final void i(wu2 wu2Var) {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        if (!it.hasNext()) {
-            hashSet.clear();
-            return;
-        }
-        if (it.next() != null) {
-            lec.d();
-            return;
-        }
-        if (o3f.a(wu2Var, wu2.f)) {
-            c45 c45Var = this.b;
-            if (!c45Var.q() || c45Var.g == null) {
-                ql4.i("Failed to connect when checking package");
-                return;
-            }
-        }
-        throw null;
-    }
-
-    public final eb4 j(eb4[] eb4VarArr) {
-        if (eb4VarArr != null && eb4VarArr.length != 0) {
-            zze zzeVar = this.b.B;
-            eb4[] eb4VarArr2 = zzeVar == null ? null : zzeVar.b;
-            if (eb4VarArr2 == null) {
-                eb4VarArr2 = new eb4[0];
-            }
-            ht htVar = new ht(eb4VarArr2.length);
-            for (eb4 eb4Var : eb4VarArr2) {
-                htVar.put(eb4Var.a, Long.valueOf(eb4Var.b()));
-            }
-            for (eb4 eb4Var2 : eb4VarArr) {
-                Long l = (Long) htVar.get(eb4Var2.a);
-                if (l == null || l.longValue() < eb4Var2.b()) {
-                    return eb4Var2;
+            case 27:
+                int z42 = o7f.z(parcel);
+                long j5 = 0;
+                long j6 = 0;
+                String str34 = null;
+                String str35 = null;
+                String str36 = null;
+                String str37 = null;
+                String str38 = null;
+                String str39 = null;
+                String str40 = null;
+                String str41 = null;
+                String str42 = null;
+                ulc ulcVar = null;
+                while (parcel.dataPosition() < z42) {
+                    int readInt26 = parcel.readInt();
+                    switch ((char) readInt26) {
+                        case 2:
+                            str34 = o7f.h(parcel, readInt26);
+                            break;
+                        case 3:
+                            str35 = o7f.h(parcel, readInt26);
+                            break;
+                        case 4:
+                            j5 = o7f.w(parcel, readInt26);
+                            break;
+                        case 5:
+                            str36 = o7f.h(parcel, readInt26);
+                            break;
+                        case 6:
+                            str37 = o7f.h(parcel, readInt26);
+                            break;
+                        case 7:
+                            str38 = o7f.h(parcel, readInt26);
+                            break;
+                        case '\b':
+                            str39 = o7f.h(parcel, readInt26);
+                            break;
+                        case '\t':
+                            str40 = o7f.h(parcel, readInt26);
+                            break;
+                        case '\n':
+                            str41 = o7f.h(parcel, readInt26);
+                            break;
+                        case 11:
+                            j6 = o7f.w(parcel, readInt26);
+                            break;
+                        case '\f':
+                            str42 = o7f.h(parcel, readInt26);
+                            break;
+                        case '\r':
+                            ulcVar = (ulc) o7f.g(parcel, readInt26, ulc.CREATOR);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt26);
+                            break;
+                    }
                 }
-            }
-        }
-        return null;
-    }
-
-    public final void k(wu2 wu2Var) {
-        r4f.d(this.o.y);
-        c45 c45Var = this.b;
-        String name = c45Var.getClass().getName();
-        String valueOf = String.valueOf(wu2Var);
-        StringBuilder sb = new StringBuilder(name.length() + 25 + valueOf.length());
-        sb.append("onSignInFailed for ");
-        sb.append(name);
-        sb.append(" with ");
-        sb.append(valueOf);
-        c45Var.d(sb.toString());
-        l(wu2Var, null);
-    }
-
-    public final void l(wu2 wu2Var, RuntimeException runtimeException) {
-        hsa hsaVar;
-        m45 m45Var = this.o;
-        r4f.d(m45Var.y);
-        lfd lfdVar = this.j;
-        if (lfdVar != null && (hsaVar = lfdVar.j) != null) {
-            hsaVar.c();
-        }
-        r4f.d(this.o.y);
-        this.m = null;
-        SparseIntArray sparseIntArray = (SparseIntArray) m45Var.h.b;
-        synchronized (sparseIntArray) {
-            sparseIntArray.clear();
-        }
-        i(wu2Var);
-        if ((this.b instanceof lgd) && wu2Var.b != 24) {
-            m45Var.b = true;
-            ag9 ag9Var = m45Var.y;
-            ag9Var.sendMessageDelayed(ag9Var.obtainMessage(19), 300000L);
-        }
-        int i = wu2Var.b;
-        if (i == 4) {
-            g(m45.G);
-            return;
-        }
-        if (i == 25) {
-            g(m45.d(this.c, wu2Var));
-            return;
-        }
-        LinkedList linkedList = this.a;
-        if (linkedList.isEmpty()) {
-            this.m = wu2Var;
-            return;
-        }
-        if (runtimeException != null) {
-            r4f.d(m45Var.y);
-            f(null, runtimeException, false);
-            return;
-        }
-        boolean z = m45Var.E;
-        zo zoVar = this.c;
-        if (!z) {
-            g(m45.d(zoVar, wu2Var));
-            return;
-        }
-        f(m45.d(zoVar, wu2Var), null, true);
-        if (linkedList.isEmpty() || c(wu2Var) || m45Var.g(wu2Var, this.i)) {
-            return;
-        }
-        if (wu2Var.b == 18) {
-            this.k = true;
-        }
-        if (!this.k) {
-            g(m45.d(zoVar, wu2Var));
-        } else {
-            ag9 ag9Var2 = m45Var.y;
-            ag9Var2.sendMessageDelayed(Message.obtain(ag9Var2, 9, zoVar), 5000L);
-        }
-    }
-
-    public final void m(agd agdVar) {
-        r4f.d(this.o.y);
-        boolean q = this.b.q();
-        LinkedList linkedList = this.a;
-        if (q) {
-            if (e(agdVar)) {
-                h();
-                return;
-            } else {
-                linkedList.add(agdVar);
-                return;
-            }
-        }
-        linkedList.add(agdVar);
-        wu2 wu2Var = this.m;
-        if (wu2Var == null || !wu2Var.b()) {
-            o();
-        } else {
-            l(this.m, null);
-        }
-    }
-
-    public final void n() {
-        m45 m45Var = this.o;
-        r4f.d(m45Var.y);
-        Status status = m45.F;
-        g(status);
-        this.d.y(status, false);
-        for (mc6 mc6Var : (mc6[]) this.f.keySet().toArray(new mc6[0])) {
-            m(new vfd(mc6Var, new TaskCompletionSource()));
-        }
-        i(new wu2(4, null, null));
-        if (this.b.q()) {
-            m45Var.y.post(new jra((Object) new cp8(this, (byte) 28), (byte) 22));
-        }
-    }
-
-    public final void o() {
-        m45 m45Var = this.o;
-        r4f.d(m45Var.y);
-        c45 c45Var = this.b;
-        if (c45Var.q() || c45Var.r()) {
-            return;
-        }
-        try {
-            int w = m45Var.h.w(m45Var.e, c45Var);
-            if (w != 0) {
-                wu2 wu2Var = new wu2(w, null, null);
-                String name = c45Var.getClass().getName();
-                String wu2Var2 = wu2Var.toString();
-                StringBuilder sb = new StringBuilder(name.length() + 35 + wu2Var2.length());
-                sb.append("The service for ");
-                sb.append(name);
-                sb.append(" is not available: ");
-                sb.append(wu2Var2);
-                Log.w("GoogleApiManager", sb.toString());
-                l(wu2Var, null);
-                return;
-            }
-            zed zedVar = new zed(m45Var, c45Var, this.c);
-            if (c45Var.w()) {
-                lfd lfdVar = this.j;
-                r4f.h(lfdVar);
-                hsa hsaVar = lfdVar.j;
-                if (hsaVar != null) {
-                    hsaVar.c();
+                o7f.m(parcel, z42);
+                return new ba(str34, str35, j5, str36, str37, str38, str39, str40, str41, j6, str42, ulcVar);
+            case 28:
+                int z43 = o7f.z(parcel);
+                boolean z44 = false;
+                boolean z45 = false;
+                String str43 = null;
+                String str44 = null;
+                IBinder iBinder2 = null;
+                jw7 jw7Var = null;
+                while (parcel.dataPosition() < z43) {
+                    int readInt27 = parcel.readInt();
+                    switch ((char) readInt27) {
+                        case 2:
+                            str43 = o7f.h(parcel, readInt27);
+                            break;
+                        case 3:
+                            str44 = o7f.h(parcel, readInt27);
+                            break;
+                        case 4:
+                            iBinder2 = o7f.t(parcel, readInt27);
+                            break;
+                        case 5:
+                            jw7Var = (jw7) o7f.g(parcel, readInt27, jw7.CREATOR);
+                            break;
+                        case 6:
+                            z44 = o7f.n(parcel, readInt27);
+                            break;
+                        case 7:
+                            z45 = o7f.n(parcel, readInt27);
+                            break;
+                        default:
+                            o7f.y(parcel, readInt27);
+                            break;
+                    }
                 }
-                ng4 ng4Var = lfdVar.i;
-                ng4Var.h = Integer.valueOf(System.identityHashCode(lfdVar));
-                aw5 aw5Var = lfdVar.e;
-                Context context = lfdVar.c;
-                ag9 ag9Var = lfdVar.d;
-                lfdVar.j = (hsa) aw5Var.a(context, ag9Var.getLooper(), ng4Var, (jsa) ng4Var.f, lfdVar, lfdVar);
-                lfdVar.k = zedVar;
-                Set set = lfdVar.f;
-                if (set == null || set.isEmpty()) {
-                    ag9Var.post(new jra(lfdVar));
-                } else {
-                    hsa hsaVar2 = lfdVar.j;
-                    hsaVar2.getClass();
-                    hsaVar2.a(new jh0(hsaVar2));
+                o7f.m(parcel, z43);
+                return new ue1(str43, str44, iBinder2, jw7Var, z44, z45);
+            default:
+                int z46 = o7f.z(parcel);
+                float f = 0.0f;
+                float f2 = 0.0f;
+                float f3 = 0.0f;
+                while (parcel.dataPosition() < z46) {
+                    int readInt28 = parcel.readInt();
+                    char c17 = (char) readInt28;
+                    if (c17 == 2) {
+                        latLng = (LatLng) o7f.g(parcel, readInt28, LatLng.CREATOR);
+                    } else if (c17 == 3) {
+                        f = o7f.r(parcel, readInt28);
+                    } else if (c17 == 4) {
+                        f2 = o7f.r(parcel, readInt28);
+                    } else if (c17 != 5) {
+                        o7f.y(parcel, readInt28);
+                    } else {
+                        f3 = o7f.r(parcel, readInt28);
+                    }
                 }
-            }
-            try {
-                c45Var.a(zedVar);
-            } catch (SecurityException e) {
-                l(new wu2(10, null, null), e);
-            }
-        } catch (IllegalStateException e2) {
-            l(new wu2(10, null, null), e2);
+                o7f.m(parcel, z46);
+                return new CameraPosition(latLng, f, f2, f3);
         }
     }
 
-    @Override // j45
-    public final void onConnected(Bundle bundle) {
-        m45 m45Var = this.o;
-        if (Looper.myLooper() == m45Var.y.getLooper()) {
-            a();
-        } else {
-            m45Var.y.post(new jra((Object) this, (byte) 21));
-        }
-    }
-
-    @Override // k45
-    public final void onConnectionFailed(wu2 wu2Var) {
-        l(wu2Var, null);
-    }
-
-    @Override // j45
-    public final void onConnectionSuspended(int i) {
-        m45 m45Var = this.o;
-        if (Looper.myLooper() == m45Var.y.getLooper()) {
-            b(i);
-        } else {
-            m45Var.y.post(new jg0(this, i, (byte) 5));
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new wsb[i];
+            case 1:
+                return new ym7[i];
+            case 2:
+                return new wed[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new jfd[i];
+            case 5:
+                return new zm7[i];
+            case 6:
+                return new ep[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new r6d[i];
+            case 10:
+                return new qgd[i];
+            case 11:
+                return new sgd[i];
+            case 12:
+                return new ygd[i];
+            case 13:
+                return new em7[i];
+            case 14:
+                return new ghd[i];
+            case 15:
+                return new ihd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new qi0[i];
+            case 18:
+                return new ri0[i];
+            case 19:
+                return new mi0[i];
+            case 20:
+                return new ni0[i];
+            case 21:
+                return new oi0[i];
+            case 22:
+                return new pi0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new eta[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new mz[i];
+            case 27:
+                return new ba[i];
+            case 28:
+                return new ue1[i];
+            default:
+                return new CameraPosition[i];
         }
     }
 }

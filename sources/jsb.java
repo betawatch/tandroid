@@ -1,26 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class jsb extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class jsb {
+    public final ib4[] a;
+    public final boolean b;
+    public final char c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public jsb(ib4[] ib4VarArr, boolean z, int i) {
+        this.a = ib4VarArr;
+        boolean z2 = false;
+        if (ib4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public static isb b() {
+        isb isbVar = new isb();
+        isbVar.b = true;
+        isbVar.d = (char) 0;
+        return isbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-    }
+    public abstract void c(h55 h55Var, TaskCompletionSource taskCompletionSource);
 }

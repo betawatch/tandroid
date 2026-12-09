@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class pve {
-    public static final u9 a;
+public final class pve extends zcd {
+    public final /* synthetic */ wpe b;
 
-    static {
-        int i = qvd.r;
-        Object[] objArr = yyd.F;
-        new c0e("FIDO");
-        a = new u9(Boolean.FALSE);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pve(wpe wpeVar) {
+        super((byte) 5, false);
+        this.b = wpeVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

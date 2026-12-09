@@ -1,69 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class wm7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
-        }
-        this.a = i2;
-        this.b = cod.a[3 - i3];
-        int i6 = cod.b[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    hb8.i();
-                    return false;
-                }
-                i8 = 384;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class wm7 extends FutureTask {
+    public final /* synthetic */ ly a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wm7(ly lyVar, vm7 vm7Var) {
+        super(vm7Var);
+        this.a = lyVar;
+    }
+
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
             }
-        } else if (i2 != 3) {
-            i8 = 576;
-        }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? cod.c[i4 - 1] : cod.d[i4 - 1];
-            this.f = i9;
-            this.c = ez6.y(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = yt7.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? cod.e[i4 - 1] : cod.f[i4 - 1];
-                this.f = i11;
-                this.c = ez6.y(i11, yt7.Z1, i6, i7);
-            } else {
-                int i12 = cod.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
-                }
-                this.c = ez6.y(i10, i12, i6, i7);
+            lyVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
             }
+            lyVar.b(null);
+        } catch (ExecutionException e2) {
+            ffc.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            ffc.g("An error occurred while executing doInBackground()", th);
         }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
-        return true;
     }
 }

@@ -1,34 +1,82 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class en3 extends LinearLayout {
-    Path a;
-    public Paint b;
+public final class en3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ig9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ ak3 e;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int x0 = svb.x0(null, svb.d6, false);
-        Paint paint = this.b;
-        if (paint.getColor() != x0) {
-            paint.setColor(x0);
-        }
-        canvas.drawPath(this.a, paint);
-        super.onDraw(canvas);
+    public en3(ak3 ak3Var, ig9 ig9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = ak3Var;
+        this.b = ig9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = ul.P;
-        rectF.set(ul.M(12.0f), ul.M(6.0f), getMeasuredWidth() - ul.M(12.0f), getMeasuredHeight() - ul.M(12.0f));
-        this.a.addRoundRect(rectF, ul.M(10.0f), ul.M(10.0f), Path.Direction.CW);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.setAlpha(1.0f);
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ig9 ig9Var = this.b;
+        ak3 ak3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                this.c.setAlpha(1.0f);
+                ak3Var.d(ig9Var);
+                ak3Var.x.remove(ig9Var);
+                ak3Var.A();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                ak3Var.u(ig9Var);
+                ak3Var.v.remove(ig9Var);
+                ak3Var.A();
+                View view = ig9Var.a;
+                if (view instanceof yh3) {
+                    ((yh3) view).setMoving(false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.e.y();
+                break;
+        }
+    }
+
+    public en3(ak3 ak3Var, ig9 ig9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = ak3Var;
+        this.b = ig9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
     }
 }

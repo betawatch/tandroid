@@ -1,62 +1,42 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class uv3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ fw3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ wv3 d;
+public final class uv3 extends qf9 {
+    public final tv3[] a = new tv3[4];
+    public final ArrayList b = new ArrayList();
 
-    public uv3(wv3 wv3Var, int i, fw3 fw3Var, boolean z) {
-        this.d = wv3Var;
-        this.a = i;
-        this.b = fw3Var;
-        this.c = z;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        wv3 wv3Var = this.d;
-        boolean z = wv3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                wv3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                fw3 fw3Var = this.b;
-                fw3Var.setText(subSequence);
-                fw3Var.setSelection(fw3Var.length());
-                wv3Var.a = false;
-            }
-            wv3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
+    @Override // qf9
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        tv3[] tv3VarArr = this.a;
+        tv3 tv3Var = tv3VarArr[i];
+        byte b = 0;
+        if (tv3Var != null) {
+            tv3Var.c.removeCallbacks(tv3Var.d);
+            if (tv3Var.e) {
+                tv3Var.e = false;
+                sv3 sv3Var = tv3Var.b;
+                if (sv3Var != null) {
+                    sv3Var.a(tv3Var.a, false);
                 }
             }
+            tv3Var.f = true;
         }
-        zn znVar = wv3Var.y;
-        if (znVar == null || i <= 0) {
-            return;
-        }
-        znVar.a();
-        wv3Var.c();
+        tv3 tv3Var2 = new tv3(recyclerView, i, new sv3(this, b));
+        tv3VarArr[i] = tv3Var2;
+        return tv3Var2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final float b(int i) {
+        tv3 tv3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || tv3Var == null || tv3Var.isFinished()) {
+            return 0.0f;
+        }
+        return tv3Var.getDistance();
     }
 }

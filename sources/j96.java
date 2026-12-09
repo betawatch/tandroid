@@ -1,70 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class j96 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class j96 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k96 b;
+    public final /* synthetic */ l96 c;
 
-    public final void a(View view) {
-        int b;
-        int size = this.k.size();
-        View view2 = null;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((ef9) this.k.get(i2)).a;
-            qe9 qe9Var = (qe9) view3.getLayoutParams();
-            if (view3 != view && !qe9Var.a.j() && (b = (qe9Var.b() - this.d) * this.e) >= 0 && b < i) {
-                view2 = view3;
-                if (b == 0) {
-                    break;
-                } else {
-                    i = b;
-                }
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((qe9) view2.getLayoutParams()).b();
-        }
+    public /* synthetic */ j96(l96 l96Var, k96 k96Var, byte b) {
+        this.a = b;
+        this.c = l96Var;
+        this.b = k96Var;
     }
 
-    public final boolean b(bf9 bf9Var) {
-        int i = this.d;
-        return i >= 0 && i < bf9Var.b();
-    }
-
-    public final View c(ij2 ij2Var) {
-        List list = this.k;
-        if (list == null) {
-            View view = ij2Var.k(this.d, Long.MAX_VALUE).a;
-            this.d += this.e;
-            return view;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l96 l96Var = this.c;
+        k96 k96Var = this.b;
+        switch (b) {
+            case 0:
+                k96Var.f = null;
+                l96Var.a();
+                break;
+            default:
+                k96Var.f = null;
+                l96Var.a();
+                break;
         }
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            View view2 = ((ef9) this.k.get(i)).a;
-            qe9 qe9Var = (qe9) view2.getLayoutParams();
-            if (!qe9Var.a.j() && this.d == qe9Var.b()) {
-                a(view2);
-                return view2;
-            }
-        }
-        return null;
     }
 }

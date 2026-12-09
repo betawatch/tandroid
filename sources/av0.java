@@ -1,49 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class av0 implements ut7, dh0, hz0 {
-    public static void l(int i, long j) {
-        TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = qh7.s1(i).Y1(j);
-        if (Y1 == null || (botInfo = Y1.bot_info) == null) {
-            return;
+public final /* synthetic */ class av0 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c28 b;
+    public final /* synthetic */ EditTextBoldCursor c;
+
+    public /* synthetic */ av0(c28 c28Var, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = c28Var;
+        this.c = editTextBoldCursor;
+    }
+
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        c28 c28Var = this.b;
+        switch (b) {
+            case 0:
+                c28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 1:
+                c28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            default:
+                c28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
         }
-        String str = botInfo.privacy_policy_url;
-        if (str == null && str == null) {
-            ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    str = fg6.M0(2131753084, null);
-                    break;
-                }
-                TLRPC.BotCommand botCommand = arrayList.get(i2);
-                i2++;
-                if ("privacy".equals(botCommand.command)) {
-                    break;
-                }
-            }
-        }
-        if (str != null) {
-            q11.u(a.b, str);
-            return;
-        }
-        e S = LaunchActivity.S();
-        if (S == null) {
-            return;
-        }
-        if (!(S instanceof gw1) || ((gw1) S).a() != j) {
-            S.presentFragment(gw1.ga(j));
-        }
-        ul.f3(new dn0(i, j, (byte) 1), 150L);
     }
 }

@@ -1,113 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class sb5 extends FrameLayout {
-    public final Rect a;
-    public final RectF b;
-    final Path c;
-    public final /* synthetic */ td5 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sb5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb5(td5 td5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.d = td5Var;
-        this.a = new Rect();
-        this.b = new RectF();
-        this.c = new Path();
+    public /* synthetic */ sb5(kh6 kh6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = kh6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        View view;
-        te5 te5Var;
-        td5 td5Var = this.d;
-        qb5 qb5Var = td5Var.h1;
-        if (td5Var.S3 != 1.0f) {
-            if (td5Var.I4 != null && td5Var.M4) {
-                canvas.save();
-                float measuredHeight = (td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / td5Var.I4.getAvatarImageView().getMeasuredHeight());
-                float f = (1.0f - td5Var.S3) * measuredHeight;
-                float M = ul.M(13.0f);
-                float f2 = td5Var.S3;
-                int i = (int) ((M * f2) + f);
-                int i2 = (int) ((1.0f - f2) * measuredHeight);
-                td5Var.I4.getAvatarWavesDrawable().a(canvas, td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
-                td5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                td5Var.I4.getAvatarImageView().t(i, i, i2, i2);
-                td5Var.I4.getAvatarImageView().getImageReceiver().h(canvas, null);
-                td5Var.I4.getAvatarImageView().setRoundRadius(td5Var.I4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
-            } else if (td5Var.L4 != null && td5Var.K4 == null && td5Var.A4) {
-                canvas.save();
-                float measuredHeight2 = (td5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / td5Var.L4.getAvatarImageView().getMeasuredHeight());
-                float f3 = (1.0f - td5Var.S3) * measuredHeight2;
-                float M2 = ul.M(13.0f);
-                float f4 = td5Var.S3;
-                int i3 = (int) ((M2 * f4) + f3);
-                int i4 = (int) ((1.0f - f4) * measuredHeight2);
-                td5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                td5Var.L4.getAvatarImageView().t(i3, i3, i4, i4);
-                td5Var.L4.getAvatarImageView().getImageReceiver().h(canvas, null);
-                td5Var.L4.getAvatarImageView().setRoundRadius(td5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
-            }
-        }
-        qb5Var.setAlpha(td5Var.S3);
-        this.c.reset();
-        float measuredHeight3 = getMeasuredHeight();
-        float measuredWidth = getMeasuredWidth();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredHeight3, measuredWidth);
-        this.c.addRoundRect(rectF, new float[]{ul.M(13.0f), ul.M(13.0f), ul.M(13.0f), ul.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
-        canvas.save();
-        canvas.clipPath(this.c);
-        if (qb5Var.j1) {
-            for (int i5 = 0; i5 < qb5Var.getChildCount(); i5++) {
-                view = qb5Var.getChildAt(i5);
-                if (view instanceof e09) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new zt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
+                break;
+            case 1:
+                kh6 kh6Var = (kh6) obj;
+                if (tLObject instanceof Vector) {
+                    bm.f3(new zt1((Object) kh6Var, tLObject, this.b, this.c, (byte) 7));
                     break;
                 }
-            }
+                break;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                break;
         }
-        view = null;
-        if (view != null && (te5Var = td5Var.K4) != null && te5Var.w && !td5Var.r4) {
-            canvas.save();
-            Rect rect = this.a;
-            rect.setEmpty();
-            qb5Var.getChildVisibleRect(view, rect, null);
-            int i6 = rect.left;
-            if (i6 < (-qb5Var.getMeasuredWidth())) {
-                i6 += qb5Var.getMeasuredWidth() << 1;
-            } else if (i6 > qb5Var.getMeasuredWidth()) {
-                i6 -= qb5Var.getMeasuredWidth() << 1;
-            }
-            canvas.translate(i6, 0.0f);
-            td5Var.K4.draw(canvas);
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.d.b.invalidate();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, TLObject.FLAG_30));
+    public /* synthetic */ sb5(zu7 zu7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = zu7Var;
+        this.c = i;
+        this.b = z;
     }
 }

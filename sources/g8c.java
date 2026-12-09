@@ -1,43 +1,24 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class g8c {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public ou9 b;
-    public final ScheduledThreadPoolExecutor c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g8c implements vd {
+    public final /* synthetic */ i8c a;
 
-    public g8c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    public /* synthetic */ g8c(i8c i8cVar) {
+        this.a = i8cVar;
     }
 
-    public final synchronized t5c a() {
-        t5c t5cVar;
-        String w = this.b.w();
-        Pattern pattern = t5c.d;
-        t5cVar = null;
-        if (!TextUtils.isEmpty(w)) {
-            String[] split = w.split("!", -1);
-            if (split.length == 2) {
-                t5cVar = new t5c(split[0], split[1]);
-            }
+    @Override // vd
+    public final void m(de deVar, int i) {
+        l8c l8cVar = this.a.a;
+        Iterator it = l8cVar.e.iterator();
+        while (it.hasNext()) {
+            l8cVar.Z(((Integer) it.next()).intValue());
         }
-        return t5cVar;
-    }
-
-    public final synchronized void b() {
-        this.b = ou9.m(this.a, this.c);
-    }
-
-    public final synchronized void c(t5c t5cVar) {
-        this.b.z(t5cVar.c);
+        l8cVar.e.clear();
+        l8cVar.a0();
     }
 }

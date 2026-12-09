@@ -1,113 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bab extends be9 {
-    public int c;
-    public final /* synthetic */ jab d;
+public final class bab extends LinearLayout implements fwb {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public bab(jab jabVar) {
-        this.d = jabVar;
-    }
-
-    @Override // be9
-    public final boolean D(ef9 ef9Var) {
-        return ef9Var.f == 1;
-    }
-
-    @Override // ie9
-    public final int b() {
-        jab jabVar = this.d;
-        gab[] gabVarArr = jabVar.h3;
-        int length = (gabVarArr == null ? 0 : gabVarArr.length) + 1;
-        if (length != this.c) {
-            ox8 ox8Var = jabVar.u3;
-            if (ox8Var != null) {
-                ox8Var.requestLayout();
+    public bab(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = op9.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = op9.j(context, 1);
+                LinearLayout j3 = op9.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(bm.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(bm.M(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, k1f.l(1.0f, -1, -2));
             }
-            this.c = length;
+            addView(j, k1f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
-        return length;
     }
 
-    @Override // ie9
-    public final int d(int i) {
-        return i == 0 ? 0 : 1;
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
     }
 
-    @Override // ie9
-    public final void t(ef9 ef9Var, int i) {
-        jab jabVar;
-        gab[] gabVarArr;
-        if (ef9Var.f != 1 || (gabVarArr = (jabVar = this.d).h3) == null) {
+    public void setData(dab dabVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(dabVar.b);
+        textViewArr[1].setText(dabVar.f);
+        textViewArr[2].setText(dabVar.j);
+        textViewArr[3].setText(dabVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(dabVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(dabVar.d ? nwb.x6 : nwb.p7));
+        textViewArr2[1].setText(dabVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(dabVar.h ? nwb.x6 : nwb.p7));
+        textViewArr2[2].setText(dabVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(dabVar.l ? nwb.x6 : nwb.p7));
+        textViewArr2[3].setText(dabVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(dabVar.p ? nwb.x6 : nwb.p7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(dabVar.a);
+        textViewArr3[1].setText(dabVar.e);
+        textViewArr3[2].setText(dabVar.i);
+        textViewArr3[3].setText(dabVar.m);
+        updateColors();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
             return;
         }
-        int i2 = i - 1;
-        gab gabVar = gabVarArr[i2];
-        final fab fabVar = (fab) ef9Var.a;
-        boolean z = jabVar.v3 == i2;
-        fabVar.getClass();
-        if (!TextUtils.isEmpty(gabVar.d)) {
-            fabVar.setContentDescription(gabVar.d);
-        } else if (TextUtils.isEmpty(gabVar.a)) {
-            fabVar.setContentDescription(null);
-        } else {
-            fabVar.setContentDescription(gabVar.a);
-        }
-        ValueAnimator valueAnimator = fabVar.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            fabVar.H = null;
-        }
-        fabVar.setImageResource(0);
-        fabVar.a();
-        final boolean I1 = fabVar.I.I1();
-        fabVar.x = false;
-        fabVar.E = 1.0f;
-        jm.g(uic.t0).b(gabVar.c, new gm() { // from class: dab
-            @Override // gm
-            public final void a(TLRPC.Document document) {
-                boolean z2 = !I1;
-                fab fabVar2 = fab.this;
-                fabVar2.setOnlyLastFrame(z2);
-                fabVar2.g(24, 24, document);
-                fabVar2.d();
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = nwb.G6;
+            textView.setTextColor(nwb.x0(null, i2, false));
+            textViewArr2[i].setTextColor(nwb.x0(null, nwb.z6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(nwb.x0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(nwb.x0(null, i2, false));
             }
-        });
-        ul.f3(new kna((Object) fabVar, (byte) 28), 60L);
-        fabVar.l(z, false);
-        fabVar.setAlpha(jabVar.x3);
-        fabVar.setScaleX(jabVar.x3);
-        fabVar.setScaleY(jabVar.x3);
-        fabVar.j();
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        fab fabVar;
-        jab jabVar = this.d;
-        if (i == 0) {
-            ox8 ox8Var = new ox8((byte) 11, jabVar.getContext(), this);
-            jabVar.u3 = ox8Var;
-            fabVar = ox8Var;
-        } else {
-            fabVar = new fab(jabVar, jabVar.getContext());
-        }
-        return new md9(fabVar);
-    }
-
-    @Override // ie9
-    public final void y(ef9 ef9Var) {
-        if (ef9Var.f == 1) {
-            fab fabVar = (fab) ef9Var.a;
-            fabVar.l(this.d.v3 == ef9Var.b() - 1, false);
-            fabVar.j();
-        }
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

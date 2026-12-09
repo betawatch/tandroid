@@ -1,51 +1,35 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class p90 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public r90 g;
-    public qa0 h;
-    public pa0 i;
-    public u90 j;
-    public List k;
-    public int l;
-    public byte m;
+public final class p90 extends j13 {
+    public final String a;
+    public final String b;
 
-    public final q90 a() {
-        String str;
-        String str2;
-        r90 r90Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (r90Var = this.g) != null) {
-            return new q90(str, str2, this.c, this.d, this.e, this.f, r90Var, this.h, this.i, this.j, this.k, this.l);
+    public p90(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (!(obj instanceof j13)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" identifier");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        p90 p90Var = (p90) ((j13) obj);
+        return this.a.equals(p90Var.a) && this.b.equals(p90Var.b);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
+        sb.append(this.a);
+        sb.append(", value=");
+        return k10.k(sb, this.b, "}");
     }
 }

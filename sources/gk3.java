@@ -1,264 +1,109 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.os.Bundle;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gk3 implements e02, bjb {
-    public final /* synthetic */ xl3 a;
+public final class gk3 extends mm3 {
+    public final /* synthetic */ am3 c0;
+    public final /* synthetic */ bm3 d0;
 
-    public /* synthetic */ gk3(xl3 xl3Var) {
-        this.a = xl3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gk3(bm3 bm3Var, bm3 bm3Var2, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType, am3 am3Var) {
+        super(bm3Var2, context, i, i2, z, arrayList, i3, requestPeerType);
+        this.d0 = bm3Var;
+        this.c0 = am3Var;
     }
 
-    @Override // e02
-    public final vv1 D() {
-        return null;
+    @Override // mm3
+    public final void K() {
+        this.d0.presentFragment(new at());
     }
 
-    @Override // e02
-    public final int I0() {
-        return 0;
+    @Override // mm3
+    public final void L() {
+        bm3 bm3Var = this.d0;
+        de deVar = new de(3, null, bm3Var.getParentActivity());
+        TLRPC.RequestPeerType requestPeerType = bm3Var.H;
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
+            Bundle j = j07.j(0, "step");
+            Boolean bool = bm3Var.H.has_username;
+            if (bool != null) {
+                j.putBoolean("forcePublic", bool.booleanValue());
+            }
+            rj1 rj1Var = new rj1(j);
+            rj1Var.v0 = new p((Object) bm3Var, (Object) rj1Var, (Object) deVar, (byte) 8);
+            bm3Var.presentFragment(rj1Var);
+            return;
+        }
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
+            Bundle bundle = new Bundle();
+            Boolean bool2 = bm3Var.H.bot_participant;
+            bundle.putLongArray("result", (bool2 == null || !bool2.booleanValue()) ? new long[]{bm3Var.getUserConfig().e()} : new long[]{bm3Var.getUserConfig().e(), bm3Var.I});
+            Boolean bool3 = bm3Var.H.forum;
+            bundle.putInt("chatType", (bool3 == null || !bool3.booleanValue()) ? 4 : 5);
+            bundle.putBoolean("canToggleTopics", false);
+            ki5 ki5Var = new ki5(bundle);
+            ki5Var.Z = new yk3(bm3Var, deVar);
+            bm3Var.presentFragment(ki5Var);
+        }
     }
 
-    @Override // e02
-    public final TL_stories.StoryItem K0() {
-        return null;
+    @Override // mm3
+    public final void M(TLRPC.User user) {
+        int i;
+        i = ((e) this.d0).currentAccount;
+        xi7.s1(i).H3(null, user, null, 0, null, false, false);
     }
 
-    @Override // e02
-    public final boolean L0(long j) {
-        return false;
+    @Override // mm3
+    public final boolean O() {
+        return this.d0.T0 == 0;
     }
 
-    @Override // e02
-    public final boolean Q0() {
-        return false;
+    @Override // mm3, mf9
+    public final void f() {
+        b();
+        int i = am3.M;
+        try {
+            super.f();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+        bm3 bm3Var = this.d0;
+        if (bm3Var.T0 == 15) {
+            bm3Var.k0.setVisibility(this.V ? 8 : 0);
+        }
     }
 
-    @Override // e02
-    public final void T0(CharSequence charSequence, boolean z, boolean z2) {
-        xl3 xl3Var = this.a;
-        ul.f3(new gj3(xl3Var, (byte) 18), 100L);
-        zla zlaVar = xl3Var.I2;
-        if (zlaVar != null) {
-            if (z) {
-                if (zlaVar.h) {
-                    zlaVar.e(charSequence, true);
+    @Override // mm3, uh3
+    public final void o(yh3 yh3Var) {
+        int i;
+        if (yh3Var.getMessage() != null) {
+            bm3 bm3Var = this.d0;
+            f7c f7cVar = bm3Var.getMessagesController().j4;
+            long j = -yh3Var.getDialogId();
+            i = ((e) bm3Var).currentAccount;
+            TLRPC.TL_forumTopic f = f7cVar.f(j, pa7.c2(i, yh3Var.getMessage().k, true, false));
+            if (f != null) {
+                if (bm3Var.n2) {
+                    bm3Var.j3(yh3Var.getDialogId(), f.id, false, null);
+                } else {
+                    bs4.n(bm3Var, -yh3Var.getDialogId(), f, 0);
                 }
-            } else {
-                aj3 aj3Var = xl3Var.J2;
-                if (aj3Var != null) {
-                    ul.r(aj3Var);
-                }
-                aj3 aj3Var2 = new aj3(this, charSequence, (byte) 3);
-                xl3Var.J2 = aj3Var2;
-                ul.f3(aj3Var2, 1000L);
             }
         }
     }
 
-    @Override // e02
-    public final boolean V0() {
-        return false;
-    }
-
-    @Override // bjb
-    public final fjb a(long j) {
-        mk3 mk3Var = this.a.F0;
-        return fjb.c(mk3Var != null ? mk3Var.e(j) : null);
-    }
-
-    @Override // bjb
-    public final void b(long j, dya dyaVar) {
-        xl3 xl3Var = this.a;
-        if (xl3Var.F0 == null) {
-            dyaVar.run();
-            return;
-        }
-        xl3Var.R4(false, true);
-        xl3Var.R = true;
-        xl3Var.fragmentView.invalidate();
-        if (j == 0 || j == xl3Var.getUserConfig().e()) {
-            xl3Var.F0.T.g1(0, 0);
-        } else {
-            xl3Var.F0.k(j);
-        }
-        xl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, dyaVar, (byte) 2));
-    }
-
-    @Override // e02
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // e02
-    public final boolean e0() {
-        return true;
-    }
-
-    @Override // e02
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override // e02
-    public final int i() {
-        return 0;
-    }
-
-    @Override // e02
-    public final TLRPC.Peer j() {
-        return null;
-    }
-
-    @Override // e02
-    public final void v(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        xl3 xl3Var = this.a;
-        ArrayList arrayList = xl3Var.K2;
-        if (xl3Var.E2 == null || arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(fk7.a(((Long) xl3Var.K2.get(i3)).longValue(), 0L));
-        }
-        xl3Var.E2.s(xl3Var, arrayList2, charSequence, false, z, i, i2, null);
-    }
-
-    @Override // e02
-    public final TLRPC.TL_channels_sendAsPeers w() {
-        return null;
-    }
-
-    @Override // e02
-    public final void B(boolean z) {
-    }
-
-    @Override // e02
-    public final void C() {
-    }
-
-    @Override // e02
-    public final void C0(int i) {
-    }
-
-    @Override // e02
-    public final void G1() {
-    }
-
-    @Override // e02
-    public final void N1(int i) {
-    }
-
-    @Override // e02
-    public final void O1() {
-    }
-
-    @Override // e02
-    public final void P1(boolean z) {
-    }
-
-    @Override // e02
-    public final void Q() {
-    }
-
-    @Override // e02
-    public final void U0() {
-    }
-
-    @Override // e02
-    public final void W1() {
-    }
-
-    @Override // e02
-    public final void Y0() {
-    }
-
-    @Override // e02
-    public final void Y1() {
-    }
-
-    @Override // e02
-    public final void Z0() {
-    }
-
-    @Override // e02
-    public final void b1() {
-    }
-
-    @Override // e02
-    public final void b2() {
-    }
-
-    @Override // e02
-    public final void c() {
-    }
-
-    @Override // e02
-    public final void d() {
-    }
-
-    @Override // e02
-    public final void f1(CharSequence charSequence) {
-    }
-
-    @Override // e02
-    public final void h0() {
-    }
-
-    @Override // e02
-    public final void k1() {
-    }
-
-    @Override // e02
-    public final void l() {
-    }
-
-    @Override // e02
-    public final void n(float f) {
-    }
-
-    @Override // e02
-    public final void o(boolean z) {
-    }
-
-    @Override // e02
-    public final void o0() {
-    }
-
-    @Override // e02
-    public final void p() {
-    }
-
-    @Override // e02
-    public final void s() {
-    }
-
-    @Override // e02
-    public final void s1() {
-    }
-
-    @Override // e02
-    public final void y() {
-    }
-
-    @Override // e02
-    public final void y0() {
-    }
-
-    @Override // e02
-    public final void x(float f, int i) {
-    }
-
-    @Override // e02
-    public final void d1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // e02
-    public final void R1(int i, int i2, int i3, long j, long j2, boolean z) {
+    @Override // mm3, uh3
+    public final void w(yh3 yh3Var) {
+        am3 am3Var = this.c0;
+        am3Var.a.getClass();
+        this.d0.D4(yh3Var, RecyclerView.S(yh3Var), 0.0f, am3Var.d);
     }
 }

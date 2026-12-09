@@ -1,36 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class inf extends xrf {
-    private static final inf zzb;
-    private int zzd;
-    private egf zze;
+public final class inf {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public long f;
 
-    static {
-        inf infVar = new inf();
-        zzb = infVar;
-        xrf.e(inf.class, infVar);
-    }
-
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new inf();
-        }
-        if (i2 == 4) {
-            return new ylf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public inf(jlf jlfVar) {
+        this.a = jlfVar.a;
+        this.b = jlfVar.b;
+        this.c = jlfVar.c;
+        this.d = jlfVar.d;
+        this.e = jlfVar.e;
     }
 }

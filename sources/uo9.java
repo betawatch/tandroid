@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
 public final class uo9 {
-    public final /* synthetic */ op9 a;
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final i67 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public uo9(op9 op9Var) {
-        this.a = op9Var;
+    public uo9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, i67 i67Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = i67Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

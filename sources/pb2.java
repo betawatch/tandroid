@@ -1,60 +1,91 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pb2 extends TextView {
-    public s2b a;
-    private final Path b;
+public final class pb2 extends d26 {
+    public final /* synthetic */ Context x;
+    public final /* synthetic */ tb2 y;
 
-    public pb2(Context context) {
-        super(context);
-        this.b = new Path();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pb2(tb2 tb2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = tb2Var;
+        this.x = context2;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    @Override // d26
+    public final boolean a(final boolean z, b26 b26Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        iwb iwbVar;
+        tb2 tb2Var = this.y;
+        final byte b = 1;
+        if (!tb2Var.W || (chatFull = tb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
         }
-        super.onDraw(canvas);
-    }
+        String str = tb2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
+        Context context = this.x;
+        iwbVar = ((e) tb2Var).resourceProvider;
+        final byte b2 = 0;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        String M0 = kh6.M0(2131754189, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = bm.V2(kh6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(kh6.M0(2131754191, null), new vd(this) { // from class: ob2
+            public final /* synthetic */ pb2 b;
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        s2b s2bVar = new s2b(10);
-        this.a = s2bVar;
-        s2bVar.N = 100;
-        s2bVar.I = false;
-        s2bVar.L = true;
-        s2bVar.G = false;
-        s2bVar.J = true;
-        s2bVar.H = true;
-        s2bVar.r = (byte) 1;
-        s2bVar.w = 0.98f;
-        s2bVar.v = 0.98f;
-        s2bVar.u = 0.98f;
-        s2bVar.g = false;
-        s2bVar.o = 0.0f;
-        s2bVar.x = (short) 750;
-        s2bVar.y = (short) 750;
-        s2bVar.c();
-        RectF rectF = ul.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+            {
+                this.b = this;
+            }
+
+            @Override // vd
+            public final void m(de deVar2, int i2) {
+                byte b3 = b2;
+                boolean z2 = z;
+                pb2 pb2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = true;
+                        break;
+                    default:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        alertDialog$Builder.g(kh6.M0(2131754190, null), new vd(this) { // from class: ob2
+            public final /* synthetic */ pb2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // vd
+            public final void m(de deVar2, int i2) {
+                byte b3 = b;
+                boolean z2 = z;
+                pb2 pb2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = true;
+                        break;
+                    default:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        tb2Var.showDialog(deVar);
+        return false;
     }
 }

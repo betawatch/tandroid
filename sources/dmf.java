@@ -1,38 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class dmf extends xrf {
+public final class dmf extends qsf {
     private static final dmf zzb;
     private int zzd;
-    private boolean zze;
-    private boolean zzf;
+    private int zze;
+    private long zzf;
     private int zzg;
-    private int zzi;
-    private int zzj;
-    private String zzh = "";
-    private String zzk = "";
 
     static {
         dmf dmfVar = new dmf();
         zzb = dmfVar;
-        xrf.e(dmf.class, dmfVar);
+        qsf.e(dmf.class, dmfVar);
     }
 
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
+    @Override // qsf
+    public final Object h(int i, qsf qsfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new utf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", um7.s, "zzf", "zzg", zrf.h});
         }
         if (i2 == 3) {
             return new dmf();
         }
         if (i2 == 4) {
-            return new ylf(zzb);
+            return new qme(zzb);
         }
         if (i2 != 5) {
             return null;

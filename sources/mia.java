@@ -1,21 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class mia {
-    public final j40 a;
-    public final n10 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
 
-    public mia(long j, j40 j40Var, n10 n10Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = j40Var;
-        this.b = n10Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mia implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+
+    public /* synthetic */ mia(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.r0();
+                        sessionsActivity.a.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                sessionsActivity.n0((Boolean) obj);
+                break;
+        }
     }
 }

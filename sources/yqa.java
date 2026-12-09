@@ -1,91 +1,176 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class yqa extends pnb implements qv4 {
-    public /* synthetic */ bra a;
-    public /* synthetic */ ko7 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class yqa extends cf9 {
+    public final Context r;
+    public final /* synthetic */ kra s;
 
-    @Override // qv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        yqa yqaVar = new yqa(3, (bz2) obj3);
-        yqaVar.a = (bra) obj;
-        yqaVar.b = (ko7) obj2;
-        return yqaVar.invokeSuspend(chc.a);
+    public yqa(kra kraVar, Context context) {
+        this.s = kraVar;
+        this.r = context;
     }
 
-    @Override // tg0
-    public final Object invokeSuspend(Object obj) {
-        i6f.b(obj);
-        bra braVar = this.a;
-        ko7 ko7Var = this.b;
-        Set keySet = ko7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(pn2.c(keySet, 10));
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            arrayList.add(((vq8) it.next()).a);
+    @Override // pe9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // pe9
+    public final void G(hf9 hf9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // cf9
+    public final int M(int i) {
+        zqa[] zqaVarArr = this.s.w1;
+        if ((zqaVarArr[3].c.size() == 0 && !zqaVarArr[3].g) || i >= zqaVarArr[3].c.size()) {
+            return 1;
         }
-        Map<String, ?> all = braVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
+        zqa zqaVar = zqaVarArr[3];
+        return ((ArrayList) zqaVar.d.get(zqaVar.c.get(i))).size() + (i == 0 ? 0 : 1);
+    }
+
+    @Override // cf9
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override // cf9
+    public final int P(int i, int i2) {
+        zqa[] zqaVarArr = this.s.w1;
+        if (zqaVarArr[3].c.size() == 0 && !zqaVarArr[3].g) {
+            return 5;
+        }
+        if (i < zqaVarArr[3].c.size()) {
+            return (i == 0 || i2 != 0) ? 4 : 3;
+        }
+        return 6;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
+    
+        if (r5[1] != false) goto L13;
+     */
+    @Override // cf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int R() {
+        zqa[] zqaVarArr = this.s.w1;
+        int i = 1;
+        if (zqaVarArr[3].c.size() == 0 && !zqaVarArr[3].g) {
+            return 1;
+        }
+        int size = zqaVarArr[3].c.size();
+        if (!zqaVarArr[3].c.isEmpty()) {
+            boolean[] zArr = zqaVarArr[3].i;
+            if (zArr[0]) {
             }
-            Map.Entry<String, ?> next = it2.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = braVar.b;
-            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
-                linkedHashMap.put(next.getKey(), next.getValue());
+            return size + i;
+        }
+        i = 0;
+        return size + i;
+    }
+
+    @Override // cf9
+    public final View T(int i, View view) {
+        kra kraVar = this.s;
+        zqa[] zqaVarArr = kraVar.w1;
+        if (view == null) {
+            view = new bb5(28, kraVar.I1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < zqaVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((bb5) view).setText(kh6.e0(((pa7) ((ArrayList) zqaVarArr[3].d.get((String) zqaVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // cf9
+    public final boolean V(int i, int i2, ig9 ig9Var) {
+        zqa[] zqaVarArr = this.s.w1;
+        if (zqaVarArr[3].c.size() != 0 || zqaVarArr[3].g) {
+            return i == 0 || i2 != 0;
+        }
+        return false;
+    }
+
+    @Override // cf9
+    public final void W(int i, int i2, ig9 ig9Var) {
+        kra kraVar = this.s;
+        zqa[] zqaVarArr = kraVar.w1;
+        int i3 = ig9Var.f;
+        View view = ig9Var.a;
+        if (i3 == 6 || i3 == 5) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) zqaVarArr[3].d.get((String) zqaVarArr[3].c.get(i));
+        int i4 = ig9Var.f;
+        if (i4 == 3) {
+            pa7 pa7Var = (pa7) arrayList.get(0);
+            if (view instanceof bb5) {
+                ((bb5) view).setText(kh6.e0(pa7Var.k.date, false));
+                return;
+            }
+            return;
+        }
+        if (i4 == 4) {
+            if (i != 0) {
+                i2--;
+            }
+            if (!(view instanceof gna) || i2 < 0 || i2 >= arrayList.size()) {
+                return;
+            }
+            gna gnaVar = (gna) view;
+            pa7 pa7Var2 = (pa7) arrayList.get(i2);
+            gnaVar.E = i2 != arrayList.size() - 1 || (i == zqaVarArr[3].c.size() - 1 && zqaVarArr[3].g);
+            gnaVar.e();
+            gnaVar.c0 = pa7Var2;
+            gnaVar.requestLayout();
+            if (kraVar.F1) {
+                gnaVar.f(kraVar.c1[(pa7.B0(pa7Var2.k) > kraVar.m1 ? 1 : (pa7.B0(pa7Var2.k) == kraVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(pa7Var2.f1()) >= 0, !kraVar.e1);
+            } else {
+                gnaVar.f(false, !kraVar.e1);
             }
         }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(lp6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = nn2.m((Iterable) value);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        bb5 bb5Var;
+        kra kraVar = this.s;
+        iwb iwbVar = kraVar.I1;
+        Context context = this.r;
+        if (i == 3) {
+            bb5Var = new bb5(28, iwbVar, context);
+        } else if (i == 4) {
+            gna gnaVar = new gna(0, iwbVar, context);
+            gnaVar.setDelegate(kraVar.Y1);
+            bb5Var = gnaVar;
+        } else {
+            if (i == 5) {
+                wi H = kra.H(3, kraVar.m1, iwbVar, context);
+                H.setLayoutParams(new uf9(-1, -1));
+                return new re9(H);
             }
-            linkedHashMap2.put(key2, value);
+            bo4 bo4Var = new bo4(context, iwbVar);
+            bo4Var.setIsSingleCell(true);
+            bo4Var.x = false;
+            bo4Var.setViewType(5);
+            bb5Var = bo4Var;
         }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        ko7 ko7Var2 = new ko7(new LinkedHashMap(ko7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                ko7Var2.d(new vq8(str), (Set) value2);
-            }
-        }
-        return new ko7(new LinkedHashMap(ko7Var2.a()), true);
+        return j07.h(bb5Var, bb5Var, -1, -2);
     }
 }

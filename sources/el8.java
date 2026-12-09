@@ -1,55 +1,28 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class el8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
-
-    public el8(hl8 hl8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        hl8Var.setSurfaceTextureListener(new fw5(this, (byte) 1));
-        SurfaceTexture surfaceTexture = hl8Var.getSurfaceTexture();
-        if (surfaceTexture == null || hl8Var.a == null) {
-            return;
-        }
-        int width = hl8Var.getWidth();
-        int height = hl8Var.getHeight();
-        if (this.c || this.b == surfaceTexture) {
-            return;
-        }
-        this.b = surfaceTexture;
-        if (width > 0 && height > 0) {
-            eglRenderer.setLayoutAspectRatio(width / height);
-        }
-        eglRenderer.createEglSurface(surfaceTexture);
-    }
-
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        if (this.c) {
-            return;
-        }
-        this.a.onFrame(videoFrame);
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class el8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public zs5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public xoa m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

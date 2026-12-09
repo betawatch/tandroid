@@ -1,43 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ej3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ xl3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+public final /* synthetic */ class ej3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bm3 b;
 
-    public /* synthetic */ ej3(xl3 xl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = xl3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public /* synthetic */ ej3(bm3 bm3Var, byte b) {
+        this.a = b;
+        this.b = bm3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bm3 bm3Var = this.b;
+        switch (b) {
             case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+                bm3Var.T4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                bm3Var.Z4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                bm3Var.X4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
-    }
-
-    public /* synthetic */ ej3(xl3 xl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = xl3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

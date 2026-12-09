@@ -1,42 +1,51 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import java.util.Map;
+import java.util.Set;
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class fld extends ljd {
-    public final Object i;
-    public String j;
-    public ioe k;
+public abstract class fld implements osd {
+    public transient bjd a;
+    public transient e3 b;
 
-    public fld(ou9 ou9Var, String str, ioe ioeVar) {
-        super(ou9Var, str, ioeVar);
-        this.i = new Object();
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        hld hldVar = (hld) this;
+        e3 e3Var2 = new e3(hldVar, hldVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
     }
 
-    @Override // ljd
-    public final Object d(String str) {
-        ioe ioeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    ioe g = ioe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                ioeVar = this.k;
-            }
-            return ioeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    public final Set b() {
+        bjd bjdVar = this.a;
+        if (bjdVar != null) {
+            return bjdVar;
         }
+        hld hldVar = (hld) this;
+        bjd bjdVar2 = new bjd(hldVar, hldVar.c);
+        this.a = bjdVar2;
+        return bjdVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof osd) {
+            return a().equals(((fld) ((osd) obj)).a());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((lr2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((lr2) ((e3) a()).d).toString();
     }
 }

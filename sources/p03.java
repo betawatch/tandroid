@@ -1,36 +1,62 @@
 // default package
 
-import j$.util.function.BiConsumer$-CC;
-import java.util.List;
-import java.util.function.BiConsumer;
+import java.util.Timer;
+import java.util.TimerTask;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p03 implements BiConsumer {
+public final class p03 extends TimerTask {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rz0 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ p03(rz0 rz0Var, byte b) {
+    public /* synthetic */ p03(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = rz0Var;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.util.function.BiConsumer
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        rz0 rz0Var = this.b;
-        switch (b) {
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((t03) rz0Var).S1.addAll((List) obj2);
-                break;
+                try {
+                    ((Timer) ((d52) this.c).h).cancel();
+                    ((d52) this.c).h = null;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                }
+                Utilities.g.b(new ix2((d52) this.c, (String) this.b, (byte) 3));
+                return;
+            case 1:
+                tx5 tx5Var = (tx5) this.c;
+                try {
+                    tx5Var.f.cancel();
+                    tx5Var.f = null;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                }
+                bm.f3(new sx5(this, (String) this.b, (byte) 0));
+                return;
+            case 2:
+                synchronized (((MediaController) this.c).x1) {
+                    bm.f3(new qn6((Object) this, this.b, (byte) 8));
+                }
+                return;
             default:
-                ((w9a) rz0Var).b2.addAll((List) obj2);
-                break;
+                i3a i3aVar = (i3a) this.c;
+                try {
+                    i3aVar.n.cancel();
+                    i3aVar.n = null;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                }
+                String str = (String) this.b;
+                i3aVar.getClass();
+                bm.f3(new wx9((Object) i3aVar, (Object) str, (byte) 5));
+                return;
         }
-    }
-
-    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

@@ -1,198 +1,75 @@
 // default package
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ht3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public File g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ht3 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lt3 b;
 
-    public ht3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
-            return;
-        }
-        this.f = true;
-        dt3 dt3Var = new dt3(this, (byte) 0);
-        gk7 a0 = gk7.a0(i);
-        a0.a.b(new we7((Object) a0, true, (Object) dt3Var, (byte) 17));
+    public /* synthetic */ ht3(lt3 lt3Var, byte b) {
+        this.a = b;
+        this.b = lt3Var;
     }
 
-    public final void a(gt3 gt3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        gk7 a0 = gk7.a0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(gt3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(gt3Var.G);
-        if (gt3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(gt3Var.H);
-            sb3.append(", ");
-            if (gt3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = gt3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = gt3Var.K;
-            }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(gt3Var.L);
-            str = sb3.toString();
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        if4.b(sb2.toString());
-        a0.a.b(new ft3(a0, gt3Var, (byte) 1));
-        yt7.f(i).k(yt7.D5, new Object[0]);
-    }
-
-    public final void b(ufb ufbVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(ufbVar);
-        c(arrayList);
-    }
-
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
-            int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                ufb ufbVar = (ufb) arrayList.get(i);
-                if (ufbVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(ufbVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(ufbVar.g);
-                    if (ufbVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(ufbVar.f);
-                        sb3.append(", ");
-                        if (ufbVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = ufbVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = ufbVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(ufbVar.J);
-                        str = sb3.toString();
+    @Override // glc
+    public final void a(Object obj) {
+        File file;
+        File file2;
+        byte b = this.a;
+        lt3 lt3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    pgb a = ((kt3) arrayList.get(i)).a();
+                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
                     } else {
-                        str = "";
+                        arrayList3.add(a);
                     }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    if4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(ufbVar.b));
-                    ufbVar.i(true);
                 }
-                i++;
-            }
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            gk7 a0 = gk7.a0(i2);
-            a0.a.b(new u51(a0, arrayList2, b));
-            yt7.f(i2).k(yt7.D5, new Object[0]);
+                lt3Var.c(arrayList3);
+                lt3Var.f = false;
+                lt3Var.e = true;
+                reb O1 = xi7.s1(lt3Var.a).O1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    qeb qebVar = new qeb(O1, (pgb) obj2);
+                    O1.c(qebVar.K, qebVar, O1.b, false);
+                }
+                dv7.f(O1.a).k(dv7.A5, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList5 = (ArrayList) obj;
+                lt3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    pgb a2 = ((kt3) arrayList5.get(i3)).a();
+                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
+                        lt3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    } else {
+                        arrayList7.add(a2);
+                    }
+                }
+                lt3Var.c(arrayList7);
+                lt3Var.d = false;
+                lt3Var.c = true;
+                dv7.f(lt3Var.a).k(dv7.D5, new Object[0]);
+                break;
         }
-    }
-
-    public final void d(ufb ufbVar) {
-        if (ufbVar == null) {
-            return;
-        }
-        e(ufbVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(ufbVar);
-        byte b = 0;
-        if (!ufbVar.w) {
-            arrayList.add(0, ufbVar);
-        }
-        gt3 gt3Var = new gt3(ufbVar);
-        int i = this.a;
-        gk7 a0 = gk7.a0(i);
-        a0.a.b(new ft3(a0, gt3Var, b));
-        yt7.f(i).k(yt7.D5, new Object[0]);
-    }
-
-    public final void e(ufb ufbVar) {
-        if (ufbVar == null) {
-            return;
-        }
-        if (ufbVar.b == 0) {
-            ufbVar.b = Utilities.b.nextLong();
-        }
-        ufbVar.d = System.currentTimeMillis();
-        ufbVar.c = true;
-        boolean z = ufbVar.M;
-        File file = ufbVar.L;
-        if (z) {
-            ufbVar.L = f(file);
-        } else if (file != null) {
-            File w = ufb.w(this.a, ufbVar.K ? "mp4" : "jpg");
-            try {
-                ul.E(ufbVar.L, w);
-                ufbVar.L = f(w);
-                ufbVar.M = true;
-            } catch (IOException e) {
-                if4.g(e, true);
-            }
-        }
-        ufbVar.Z0 = f(ufbVar.Z0);
-        ufbVar.P0 = f(ufbVar.P0);
-        ufbVar.O0 = f(ufbVar.O0);
-    }
-
-    public final File f(File file) {
-        if (file == null) {
-            return null;
-        }
-        if (this.g == null) {
-            File file2 = new File(df4.A(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
-            }
-        }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
-            }
-        }
-        return file;
     }
 }

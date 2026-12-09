@@ -1,55 +1,52 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ek5 extends u99 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ek5 extends kra {
+    public final /* synthetic */ hk5 C2;
 
-    static {
-        String str = dkc.a;
-        d = "1";
-        e = "2";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ek5(hk5 hk5Var, Context context, cra craVar, hk5 hk5Var2, dk5 dk5Var, iwb iwbVar) {
+        super(context, 0L, craVar, 0, null, null, null, 8, 0, hk5Var2, dk5Var, 0, iwbVar, null);
+        this.C2 = hk5Var;
     }
 
-    public ek5() {
-        this.b = false;
-        this.c = false;
+    @Override // kra
+    public final int getInitialTab() {
+        return 8;
     }
 
-    @Override // u99
-    public final boolean b() {
-        return this.b;
+    @Override // kra
+    public final String getStoriesHashtag() {
+        return this.C2.b;
     }
 
-    @Override // u99
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(u99.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
+    @Override // kra
+    public final String getStoriesHashtagUsername() {
+        return this.C2.c;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ek5)) {
-            return false;
-        }
-        ek5 ek5Var = (ek5) obj;
-        return this.c == ek5Var.c && this.b == ek5Var.b;
+    @Override // kra
+    public final boolean u0() {
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    @Override // kra
+    public final void N0(SparseArray sparseArray) {
     }
 
-    public ek5(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override // kra
+    public final void V0(boolean z) {
+    }
+
+    @Override // kra
+    public final void X0(float f) {
+    }
+
+    @Override // kra
+    public final void p1(boolean z) {
     }
 }

@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class bxd implements nx7 {
-    public static final bxd a = new bxd();
+public abstract class bxd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new syd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw syd.a();
+            }
+        } catch (syd e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static swd a(Object obj, Object obj2) {
+        swd swdVar = (swd) ((fnd) obj);
+        qwd qwdVar = (qwd) swdVar.a(5);
+        qwdVar.a(swdVar);
+        fnd fndVar = (fnd) obj2;
+        if (qwdVar.a.getClass().isInstance(fndVar)) {
+            qwdVar.a((swd) fndVar);
+            return qwdVar.c();
         }
-        throw null;
+        jh6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

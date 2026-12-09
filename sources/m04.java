@@ -1,60 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class m04 extends View {
-    public ur5[] a;
-    public am b;
-    public um c;
-    public ValueAnimator d;
-    public float e;
+public final class m04 extends xp {
+    public final /* synthetic */ y04 c;
 
-    public TLRPC.Document getDocument() {
-        um umVar = this.c;
-        if (umVar == null) {
-            return null;
-        }
-        TLRPC.Document document = umVar.document;
-        if (document != null) {
-            return document;
-        }
-        return jm.e(uic.t0, umVar.getDocumentId());
+    public m04(y04 y04Var) {
+        this.c = y04Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(ul.M(2.0f), ul.M(2.0f), ul.M(2.0f), ul.M(2.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.d) != null) {
-                valueAnimator.removeAllListeners();
-                this.d.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.e;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.d = ofFloat;
-                ofFloat.addUpdateListener(new lt1(this, (byte) 23));
-                this.d.addListener(new ji2(this, (byte) 18));
-                f10.o(5.0f, this.d);
-                this.d.setDuration(350L);
-                this.d.start();
-            }
+    @Override // xp
+    public final int i(int i) {
+        TLRPC.StickerSet stickerSet;
+        y04 y04Var = this.c;
+        gb5 gb5Var = y04Var.t1;
+        k04 k04Var = y04Var.k1;
+        ex exVar = y04Var.m1;
+        if (exVar.getAdapter() == null || exVar.getAdapter().d(i) != 1) {
+            return gb5Var.J;
         }
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = k04Var.c;
+            if (i2 >= arrayListArr.length) {
+                break;
+            }
+            int size = arrayListArr[i2].size();
+            if (k04Var.c.length > 1) {
+                size = Math.min(gb5Var.J << 1, size);
+            }
+            i3 += size + 2;
+            if (i < i3) {
+                break;
+            }
+            i2++;
+        }
+        ArrayList arrayList = k04Var.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) k04Var.b.get(i2);
+        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
     }
 }

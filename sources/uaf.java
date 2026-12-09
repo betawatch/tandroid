@@ -1,24 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class uaf {
-    public static final Object a(l1a l1aVar, l1a l1aVar2, ov4 ov4Var) {
-        Object tr2Var;
-        Object C;
-        try {
-            nfc.a(2, ov4Var);
-            tr2Var = ov4Var.invoke(l1aVar2, l1aVar);
-        } catch (Throwable th) {
-            tr2Var = new tr2(th, false);
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            a6c.a(view, charSequence);
+            return;
         }
-        xz2 xz2Var = xz2.a;
-        if (tr2Var == xz2Var || (C = l1aVar.C(tr2Var)) == qnd.b) {
-            return xz2Var;
+        c6c c6cVar = c6c.w;
+        if (c6cVar != null && c6cVar.a == view) {
+            c6c.b(null);
         }
-        if (C instanceof tr2) {
-            throw ((tr2) C).a;
+        if (!TextUtils.isEmpty(charSequence)) {
+            new c6c(view, charSequence);
+            return;
         }
-        return qnd.a(C);
+        c6c c6cVar2 = c6c.x;
+        if (c6cVar2 != null && c6cVar2.a == view) {
+            c6cVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

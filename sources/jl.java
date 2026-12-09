@@ -1,69 +1,61 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class jl extends ClickableSpan {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jl implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ jl(Runnable runnable, byte b) {
+    public /* synthetic */ jl(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
-                runnable.run();
-                break;
-            case 4:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
         switch (this.a) {
             case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                zArr[0] = i == 0;
+                countDownLatch.countDown();
                 break;
             case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setUnderlineText(false);
+                zs0 zs0Var = (zs0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                zs0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += bm.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - zs0Var.r) >= 0.02f) {
+                        zs0Var.r = f2;
+                        zs0Var.checkSystemBarColors();
+                        break;
+                    }
+                }
                 break;
             default:
-                textPaint.setUnderlineText(false);
+                hq6 hq6Var = (hq6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                hq6Var.h = false;
+                if (!hq6Var.i && i == 0) {
+                    hq6Var.f = hq6Var.e;
+                    hq6Var.e = bitmap2;
+                    hq6Var.a.run();
+                    break;
+                }
                 break;
         }
     }

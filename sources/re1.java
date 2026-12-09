@@ -1,95 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class re1 extends c4 {
-    public static final Parcelable.Creator<re1> CREATOR;
-    public static final d0f H = new d0f(false);
-    public static final q9f I = new q9f(0);
-    public static final pe1 J;
-    public final boolean E;
-    public final d0f F;
-    public q9f G;
-    public final String a;
-    public final ArrayList b;
-    public final boolean c;
-    public final r66 d;
-    public final boolean e;
-    public final pe1 f;
-    public final boolean h;
-    public final double n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final ArrayList x;
-    public final boolean y;
+public final class re1 implements wo {
+    public final CastDevice a;
+    public final qvf b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    static {
-        new ev7(ev7.Z, ev7.a0, 10000L, null, g3f.a("smallIconDrawableResId"), g3f.a("stopLiveStreamDrawableResId"), g3f.a("pauseDrawableResId"), g3f.a("playDrawableResId"), g3f.a("skipNextDrawableResId"), g3f.a("skipPrevDrawableResId"), g3f.a("forwardDrawableResId"), g3f.a("forward10DrawableResId"), g3f.a("forward30DrawableResId"), g3f.a("rewindDrawableResId"), g3f.a("rewind10DrawableResId"), g3f.a("rewind30DrawableResId"), g3f.a("disconnectDrawableResId"), g3f.a("notificationImageSizeDimenResId"), g3f.a("castingToDeviceStringResId"), g3f.a("stopLiveStreamStringResId"), g3f.a("pauseStringResId"), g3f.a("playStringResId"), g3f.a("skipNextStringResId"), g3f.a("skipPrevStringResId"), g3f.a("forwardStringResId"), g3f.a("forward10StringResId"), g3f.a("forward30StringResId"), g3f.a("rewindStringResId"), g3f.a("rewind10StringResId"), g3f.a("rewind30StringResId"), g3f.a("disconnectStringResId"), null, false, false);
-        J = new pe1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
-        CREATOR = new fdf((byte) 7);
+    public /* synthetic */ re1(j37 j37Var) {
+        this.a = (CastDevice) j37Var.b;
+        this.b = (qvf) j37Var.c;
+        this.c = (Bundle) j37Var.d;
     }
 
-    public re1(String str, ArrayList arrayList, boolean z, r66 r66Var, boolean z2, pe1 pe1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, d0f d0fVar, q9f q9fVar) {
-        this.a = true == TextUtils.isEmpty(str) ? "" : str;
-        int size = arrayList == null ? 0 : arrayList.size();
-        ArrayList arrayList3 = new ArrayList(size);
-        this.b = arrayList3;
-        if (size > 0) {
-            arrayList3.addAll(arrayList);
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
+    
+        if (r3 == r1) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.c = z;
-        this.d = r66Var == null ? new r66() : r66Var;
-        this.e = z2;
-        this.f = pe1Var;
-        this.h = z3;
-        this.n = d;
-        this.r = z4;
-        this.s = z5;
-        this.w = z6;
-        this.x = arrayList2;
-        this.y = z7;
-        this.E = z8;
-        this.F = d0fVar;
-        this.G = q9fVar;
+        if (!(obj instanceof re1)) {
+            return false;
+        }
+        re1 re1Var = (re1) obj;
+        if (m4f.a(this.a, re1Var.a)) {
+            Bundle bundle = re1Var.c;
+            Bundle bundle2 = this.c;
+            if (bundle2 != null && bundle != null) {
+                if (bundle2.size() == bundle.size()) {
+                    Set<String> keySet = bundle2.keySet();
+                    if (keySet.containsAll(bundle.keySet())) {
+                        for (String str : keySet) {
+                            if (!m4f.a(bundle2.get(str), bundle.get(str))) {
+                                break;
+                            }
+                        }
+                        if (m4f.a(this.d, re1Var.d)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u6f.k(parcel, 5, this.d, i);
-        u6f.q(parcel, 6, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        u6f.k(parcel, 7, this.f, i);
-        u6f.q(parcel, 8, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        u6f.q(parcel, 9, 8);
-        parcel.writeDouble(this.n);
-        u6f.q(parcel, 10, 4);
-        parcel.writeInt(this.r ? 1 : 0);
-        u6f.q(parcel, 11, 4);
-        parcel.writeInt(this.s ? 1 : 0);
-        u6f.q(parcel, 12, 4);
-        parcel.writeInt(this.w ? 1 : 0);
-        u6f.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
-        u6f.q(parcel, 14, 4);
-        parcel.writeInt(this.y ? 1 : 0);
-        u6f.q(parcel, 15, 4);
-        parcel.writeInt(0);
-        u6f.q(parcel, 16, 4);
-        parcel.writeInt(this.E ? 1 : 0);
-        u6f.k(parcel, 17, this.F, i);
-        u6f.k(parcel, 18, this.G, i);
-        u6f.s(parcel, r);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

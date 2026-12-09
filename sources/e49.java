@@ -1,29 +1,45 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e49 implements sd9, td {
-    public final /* synthetic */ ProxyListActivity a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class e49 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public /* synthetic */ e49(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public e49(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override // sd9
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof e49)) {
             return false;
         }
-        proxyListActivity.a.P(i);
-        return true;
+        e49 e49Var = (e49) obj;
+        return Objects.equals(this.a, e49Var.a) && Objects.equals(this.b, e49Var.b) && Objects.equals(this.c, e49Var.c) && Objects.equals(this.d, e49Var.d) && Objects.equals(this.e, e49Var.e);
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        this.a.f0();
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

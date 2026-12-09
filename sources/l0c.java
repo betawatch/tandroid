@@ -1,214 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class l0c extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final nvb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class l0c {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
 
-    public l0c(Context context, nvb nvbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = nvbVar;
-        textPaint.setTypeface(ul.p1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(ul.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    static {
+        String str = wkc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
     }
 
-    public static l0c a(int i) {
-        l0c l0cVar = new l0c(a.b, null);
-        l0cVar.b(i);
-        l0cVar.l = true;
-        return l0cVar;
+    public l0c() {
+        ga gaVar = ga.c;
     }
 
-    public final void b(int i) {
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(R.drawable.msg_autodelete_badge2).mutate();
-            } else {
-                Drawable mutate = context.getDrawable(i == 0 ? R.drawable.msg_mini_autodelete : R.drawable.msg_mini_autodelete_empty).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i2 = this.f;
-            if (i2 >= 1 && i2 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745361, null));
-                }
-            } else if (i2 >= 60 && i2 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745363, null));
-                }
-            } else if (i2 >= 3600 && i2 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745364, null));
-                }
-            } else if (i2 >= 86400 && i2 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745365, null));
-                }
-            } else if (i2 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745360, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i2 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745362, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fg6.M0(2131745359, null));
-                }
-            }
-            String str = valueOf;
-            float M = ul.M(11.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > ul.M(13.0f)) {
-                textPaint.setTextSize(ul.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > ul.M(13.0f)) {
-                textPaint.setTextSize(ul.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                if4.g(e, true);
-            }
-            invalidateSelf();
+    public final long a(int i2, int i3) {
+        ea a = ga.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
         }
+        return -9223372036854775807L;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M = ul.M(23.0f);
-        int M2 = ul.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        TextPaint textPaint = this.a;
-        nvb nvbVar = this.j;
-        if (z) {
-            textPaint.setColor(-1);
-        } else if (this.l) {
-            textPaint.setColor(svb.w0(svb.F8, nvbVar));
-        } else {
-            if (!this.k) {
-                paint.setColor(svb.w0(svb.s8, nvbVar));
-            }
-            textPaint.setColor(svb.w0(svb.A8, nvbVar));
-        }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int w0 = svb.w0(svb.A8, nvbVar);
-                if (this.h != w0) {
-                    this.h = w0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+    public final int b(long j2) {
+        ea a;
+        int i2;
+        ga gaVar = ga.c;
+        long j3 = this.d;
+        int i3 = gaVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i4 = 0;
+            while (i4 < i3) {
+                gaVar.a(i4).getClass();
+                gaVar.a(i4).getClass();
+                if (0 > j2 && ((i2 = (a = gaVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
+                    break;
                 }
+                i4++;
             }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = ul.Q;
-                rect.set(getBounds().centerX() - ul.M(10.5f), getBounds().centerY() - ul.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - ul.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - ul.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
+            if (i4 < i3) {
+                if (j3 != -9223372036854775807L) {
+                    gaVar.a(i4).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i4;
             }
         }
-        if (this.f == 0 || this.c == null) {
-            return;
+        return -1;
+    }
+
+    public final int c(long j2) {
+        int i2;
+        ga gaVar = ga.c;
+        int i3 = gaVar.a;
+        int i4 = i3 - 1;
+        if (i4 == i3 - 1) {
+            gaVar.a(i4).getClass();
         }
-        int i = ul.p != 3.0f ? 0 : -1;
-        canvas.save();
-        if (this.m) {
-            canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-            this.c.draw(canvas);
-        } else {
-            canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-            this.c.draw(canvas);
+        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
+            gaVar.a(i4).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i4--;
         }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ul.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ul.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
+        if (i4 >= 0) {
+            ea a = gaVar.a(i4);
+            int i5 = a.a;
+            if (i5 != -1) {
+                while (i2 < i5) {
+                    int i6 = a.d[i2];
+                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
+                }
+            }
+            return i4;
         }
+        return -1;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final long d(int i2) {
+        ga.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return ga.c.a(i2).a(-1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !l0c.class.equals(obj.getClass())) {
+            return false;
+        }
+        l0c l0cVar = (l0c) obj;
+        if (!Objects.equals(this.a, l0cVar.a) || !Objects.equals(this.b, l0cVar.b) || this.c != l0cVar.c || this.d != l0cVar.d || this.e != l0cVar.e || this.f != l0cVar.f) {
+            return false;
+        }
+        ga gaVar = ga.c;
+        return gaVar.equals(gaVar);
+    }
+
+    public final boolean f(int i2) {
+        ga gaVar = ga.c;
+        int i3 = gaVar.a;
+        if (i2 != i3 - 1 || i2 != i3 - 1) {
+            return false;
+        }
+        gaVar.a(i2).getClass();
+        return false;
+    }
+
+    public final boolean g(int i2) {
+        ga.c.a(i2).getClass();
+        return false;
+    }
+
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ga gaVar = ga.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (dv7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
+        Object obj2 = this.b;
+        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
+        long j2 = this.d;
+        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.e;
+        return ga.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

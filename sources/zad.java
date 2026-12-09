@@ -1,119 +1,85 @@
 // default package
 
-import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zad {
-    public static final zad b;
-    public final wad a;
+public final class zad extends cbd {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final fb4 f = new fb4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = vad.s;
-        } else if (i >= 30) {
-            b = uad.r;
-        } else {
-            b = wad.b;
-        }
-    }
-
-    public zad(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new vad(this, windowInsets);
+    public static void e(View view, dbd dbdVar) {
+        qad i = i(view);
+        if (i != null) {
+            i.b(dbdVar);
             return;
         }
-        if (i >= 30) {
-            this.a = new uad(this, windowInsets);
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), dbdVar);
+            }
+        }
+    }
+
+    public static void f(View view, dbd dbdVar, sbd sbdVar, boolean z) {
+        qad i = i(view);
+        if (i != null) {
+            i.a = sbdVar;
+            if (!z) {
+                i.c(dbdVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), dbdVar, sbdVar, z);
+            }
+        }
+    }
+
+    public static void g(View view, sbd sbdVar, List list) {
+        qad i = i(view);
+        if (i != null) {
+            i.d(sbdVar, list);
             return;
         }
-        if (i >= 29) {
-            this.a = new tad(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new sad(this, windowInsets);
-        } else {
-            this.a = new rad(this, windowInsets);
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), sbdVar, list);
+            }
         }
     }
 
-    public static uu5 e(uu5 uu5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, uu5Var.a - i);
-        int max2 = Math.max(0, uu5Var.b - i2);
-        int max3 = Math.max(0, uu5Var.c - i3);
-        int max4 = Math.max(0, uu5Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? uu5Var : uu5.b(max, max2, max3, max4);
-    }
-
-    public static zad h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        zad zadVar = new zad(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = gpc.a;
-            zad a = zoc.a(view);
-            wad wadVar = zadVar.a;
-            wadVar.r(a);
-            wadVar.d(view.getRootView());
-            wadVar.t(view.getWindowSystemUiVisibility());
+    public static void h(View view, dbd dbdVar, yxa yxaVar) {
+        qad i = i(view);
+        if (i != null) {
+            i.e(dbdVar, yxaVar);
+            return;
         }
-        return zadVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), dbdVar, yxaVar);
+            }
         }
-        if (obj instanceof zad) {
-            return Objects.equals(this.a, ((zad) obj).a);
-        }
-        return false;
     }
 
-    public final zad f(int i, int i2, int i3, int i4) {
-        int i5 = Build.VERSION.SDK_INT;
-        pad oadVar = i5 >= 34 ? new oad(this) : i5 >= 30 ? new nad(this) : i5 >= 29 ? new mad(this) : new lad(this);
-        oadVar.g(uu5.b(i, i2, i3, i4));
-        return oadVar.b();
-    }
-
-    public final WindowInsets g() {
-        wad wadVar = this.a;
-        if (wadVar instanceof qad) {
-            return ((qad) wadVar).c;
+    public static qad i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof yad) {
+            return ((yad) tag).a;
         }
         return null;
-    }
-
-    public final int hashCode() {
-        wad wadVar = this.a;
-        if (wadVar == null) {
-            return 0;
-        }
-        return wadVar.hashCode();
-    }
-
-    public zad() {
-        this.a = new wad(this);
     }
 }

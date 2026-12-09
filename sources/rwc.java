@@ -1,25 +1,35 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class rwc implements po {
-    public final byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class rwc extends AnimatorListenerAdapter {
+    public final /* synthetic */ vd2 a;
+    public final /* synthetic */ q97 b;
+    public final /* synthetic */ swc c;
 
-    public rwc(h10 h10Var) {
-        this.a = h10Var.a;
+    public rwc(swc swcVar, vd2 vd2Var, q97 q97Var) {
+        this.c = swcVar;
+        this.a = vd2Var;
+        this.b = q97Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rwc) || !o3f.a(Integer.valueOf(this.a), Integer.valueOf(((rwc) obj).a)) || !o3f.a(1, 1) || !o3f.a(null, null)) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        q97 q97Var = this.b;
+        ArrayList arrayList = q97Var.a;
+        swc swcVar = this.c;
+        arrayList.remove(swcVar);
+        q97Var.a();
+        q97Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = swcVar.g;
+        if (recordCircle != null) {
+            recordCircle.O = false;
         }
-        Boolean bool = Boolean.TRUE;
-        return o3f.a(bool, bool);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

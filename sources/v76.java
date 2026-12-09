@@ -1,20 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class v76 {
-    public l76 a;
-    public r76 b;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-    public final void a(u76 u76Var, k76 k76Var) {
-        l76 a = k76Var.a();
-        l76 l76Var = this.a;
-        l76Var.getClass();
-        if (a.compareTo(l76Var) < 0) {
-            l76Var = a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class v76 implements OnBackInvokedCallback {
+    public final /* synthetic */ LaunchActivity a;
+
+    public v76(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void onBackInvoked() {
+        boolean R1 = bm.R1();
+        LaunchActivity launchActivity = this.a;
+        if (R1) {
+            launchActivity.onBackPressed();
+            return;
         }
-        this.a = l76Var;
-        this.b.b(u76Var, k76Var);
-        this.a = a;
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.j1) {
+                actionBarLayout.G();
+            } else {
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+            }
+        }
     }
 }

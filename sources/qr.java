@@ -1,14 +1,23 @@
 // default package
 
-import android.text.StaticLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class qr {
-    public abstract void a(StaticLayout.Builder builder, TextView textView);
+public final class qr extends oo6 {
+    public final /* synthetic */ rr e;
 
-    public boolean b(TextView textView) {
-        return ((Boolean) rr.e(textView, Boolean.FALSE, "getHorizontallyScrolling")).booleanValue();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qr(rr rrVar) {
+        super(rrVar);
+        this.e = rrVar;
+    }
+
+    @Override // oo6, pr
+    public final void s(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
+
+    @Override // oo6, pr
+    public final void v(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }
 }

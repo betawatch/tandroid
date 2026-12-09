@@ -1,32 +1,31 @@
 // default package
 
-import android.graphics.Outline;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class du9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
+public final class du9 extends rgc {
+    public static final /* synthetic */ int b = 0;
 
-    public du9(int i) {
-        this.b = i;
+    static {
+        rgc.h(new du9());
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), ul.O(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
-        }
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ((fu9) view).d((vl0) sgcVar.H, (cu9) sgcVar.I, sgcVar.s);
     }
 
-    public du9(float f) {
-        this.b = f;
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        fu9 fu9Var = new fu9(context, iwbVar);
+        fu9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
+        return fu9Var;
+    }
+
+    @Override // rgc
+    public final boolean f() {
+        return false;
     }
 }

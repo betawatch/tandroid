@@ -1,160 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class xnd extends s07 {
-    public static final zi6 f = new zi6("MRDiscoveryCallback", null);
-    public final cxa e;
-    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
-    public final LinkedHashSet d = new LinkedHashSet();
-    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
-    public final und a = new und(this);
+public final class xnd extends znd {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ znd r;
 
-    public xnd(Context context) {
-        this.e = new cxa(context, (byte) 16);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xnd(znd zndVar, int i, int i2) {
+        super((byte) 0);
+        this.r = zndVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // s07
-    public final void d(x07 x07Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
-        o(x07Var, true);
+    @Override // java.util.List
+    public final Object get(int i) {
+        ygf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    @Override // s07
-    public final void e(x07 x07Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
-        o(x07Var, true);
+    @Override // wmd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    @Override // s07
-    public final void f(x07 x07Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
-        o(x07Var, false);
+    @Override // wmd
+    public final int j() {
+        return this.r.j() + this.h;
     }
 
-    public final void m() {
-        zi6 zi6Var = f;
-        zi6Var.b(xg4.n(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
-        zi6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            n();
-        } else {
-            new ag9(Looper.getMainLooper(), (byte) 3).post(new bnd(this, (byte) 1));
-        }
+    @Override // wmd
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    public final void n() {
-        cxa cxaVar = this.e;
-        z07 z07Var = (z07) cxaVar.c;
-        if (z07Var == null) {
-            z07Var = z07.d((Context) cxaVar.b);
-            cxaVar.c = z07Var;
-        }
-        z07Var.h(this);
-        synchronized (this.d) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                String a = w3e.a(str);
-                ArrayList<String> arrayList = new ArrayList<>();
-                if (!arrayList.contains(a)) {
-                    arrayList.add(a);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putStringArrayList("controlCategories", arrayList);
-                r07 r07Var = new r07(bundle, arrayList);
-                if (((ond) this.c.get(str)) == null) {
-                    this.c.put(str, new ond(r07Var));
-                }
-                f.b("Adding mediaRouter callback for control category " + w3e.a(str), new Object[0]);
-                cxa cxaVar2 = this.e;
-                z07 z07Var2 = (z07) cxaVar2.c;
-                if (z07Var2 == null) {
-                    z07Var2 = z07.d((Context) cxaVar2.b);
-                    cxaVar2.c = z07Var2;
-                }
-                z07Var2.a(r07Var, this, 4);
-            }
-        }
-        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+    @Override // znd, java.util.List
+    /* renamed from: l */
+    public final znd subList(int i, int i2) {
+        ygf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
-    public final void o(x07 x07Var, boolean z) {
-        boolean z2;
-        Set z3;
-        boolean remove;
-        zi6 zi6Var = f;
-        zi6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), x07Var);
-        synchronized (this.c) {
-            zi6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-            z2 = false;
-            for (Map.Entry entry : this.c.entrySet()) {
-                String str = (String) entry.getKey();
-                ond ondVar = (ond) entry.getValue();
-                if (x07Var.h(ondVar.b)) {
-                    zi6 zi6Var2 = f;
-                    if (z) {
-                        zi6Var2.b("Adding/updating route for appId " + str, new Object[0]);
-                        remove = ondVar.a.add(x07Var);
-                        if (!remove) {
-                            Log.w(zi6Var2.a, zi6Var2.d("Route " + String.valueOf(x07Var) + " already exists for appId " + str, new Object[0]));
-                        }
-                    } else {
-                        zi6Var2.b("Removing route for appId " + str, new Object[0]);
-                        remove = ondVar.a.remove(x07Var);
-                        if (!remove) {
-                            Log.w(zi6Var2.a, zi6Var2.d("Route " + String.valueOf(x07Var) + " already removed from appId " + str, new Object[0]));
-                        }
-                    }
-                    z2 = remove;
-                }
-            }
-        }
-        if (z2) {
-            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
-            synchronized (this.b) {
-                HashMap hashMap = new HashMap();
-                synchronized (this.c) {
-                    try {
-                        for (String str2 : this.c.keySet()) {
-                            ond ondVar2 = (ond) this.c.get(xef.a(str2));
-                            if (ondVar2 == null) {
-                                int i = the.r;
-                                z3 = ike.G;
-                            } else {
-                                LinkedHashSet linkedHashSet = ondVar2.a;
-                                int i2 = the.r;
-                                Object[] array = linkedHashSet.toArray();
-                                z3 = the.z(array.length, array);
-                            }
-                            if (!z3.isEmpty()) {
-                                hashMap.put(str2, z3);
-                            }
-                        }
-                    } finally {
-                    }
-                }
-                kkd.b(hashMap.entrySet());
-                Iterator it = this.b.iterator();
-                if (it.hasNext()) {
-                    if (it.next() != null) {
-                        throw new ClassCastException();
-                    }
-                    throw null;
-                }
-            }
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

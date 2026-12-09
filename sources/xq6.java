@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface xq6 {
-    public static final lff z = new lff((byte) 21);
+public final class xq6 extends jv5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    long a();
+    @Override // jv5
+    public final vo6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        n06 n06Var = new n06();
+        n06Var.g = lu2.m(1, 1, a);
+        return n06Var;
+    }
 
-    long h();
-
-    boolean next();
+    @Override // jv5
+    public final char c() {
+        return '$';
+    }
 }

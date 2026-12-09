@@ -1,35 +1,21 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class b4f {
-    public static final l4f a = new l4f();
-    public static final z4f b = new z4f();
-
-    public abstract void a(p0f p0fVar, p0f p0fVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) mdf.l(obj, j);
-        if (list instanceof g4f) {
-            unmodifiableList = ((g4f) list).zze();
-        } else {
-            if (l4f.c.isAssignableFrom(list.getClass())) {
-                return;
+    public static int a(String str) {
+        try {
+            Map map = ResourceProvider.a;
+            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
+            if (num != null) {
+                return num.intValue();
             }
-            if ((list instanceof a9f) && (list instanceof m2f)) {
-                m2f m2fVar = (m2f) list;
-                if (m2fVar.zza()) {
-                    m2fVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
         }
-        mdf.d(j, obj, unmodifiableList);
+        return 0;
     }
 }

@@ -1,44 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class ex4 extends View {
-    public int a;
-    public final /* synthetic */ hx4 b;
+public final class ex4 extends lx4 {
+    public final /* synthetic */ mx4 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex4(hx4 hx4Var, Context context) {
-        super(context);
-        this.b = hx4Var;
+    public ex4(mx4 mx4Var) {
+        super(mx4Var);
+        this.y = mx4Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        hx4 hx4Var = this.b;
-        ds0 ds0Var = hx4Var.e;
-        ArrayList arrayList = hx4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    @Override // lx4
+    public final void F(boolean z) {
+        mx4 mx4Var = this.y;
+        t7 t7Var = mx4Var.H;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
-        if (hx4Var.f0 == hx4.m0) {
-            i3 = arrayList.size();
+        mx4Var.s.e(z, true);
+    }
+
+    @Override // mf9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        kbb kbbVar = this.y.s;
+        if (isEmpty) {
+            kbbVar.setStickerType(11);
+            kbbVar.d.setText(kh6.M0(2131745424, null));
         } else {
-            List list = hx4Var.g0;
-            if (list != null) {
-                i3 = (hx4Var.e0 ? arrayList.size() : 0) + list.size() + (hx4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
+            kbbVar.setStickerType(1);
+            kbbVar.d.setText(kh6.a0(null, null, 2131747836, this.f));
         }
-        setMeasuredDimension(size, Math.max(0, (ul.q.y - ul.M(62.0f)) - (((int) (((int) (size / ds0Var.J)) * hx4Var.P)) * ((int) Math.ceil(i3 / ds0Var.J)))));
     }
 }

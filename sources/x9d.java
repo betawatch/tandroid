@@ -1,104 +1,37 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class x9d {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public zad a;
-    public final FrameLayout b;
-    public int c;
-    public final qf9 d = new qf9(0, false);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y9d b;
 
-    public x9d(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = gpc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            iad.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = gad.e;
-        View.OnApplyWindowInsetsListener fadVar = new fad(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, fadVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(fadVar);
-        }
+    public /* synthetic */ x9d(y9d y9dVar, byte b) {
+        this.a = b;
+        this.b = y9dVar;
     }
 
-    public static zad a(zad zadVar, View view, View view2) {
-        if (view == null || view2 == null || zadVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!wqc.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return zadVar;
-        }
-        return zadVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
-    }
-
-    public void b(kad kadVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((w9d) it.next()).Q();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y9d y9dVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = y9dVar.e;
+                if (zVar != null) {
+                    zVar.f(y9dVar.w);
+                    break;
                 }
-            }
-        }
-    }
-
-    public final void d(zad zadVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((kad) it.next()).a.c();
-        }
-        if (v1e.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                w9d w9dVar = (w9d) it2.next();
-                zad a = a(zadVar, w9dVar.S(), this.b);
-                if (a != null) {
-                    w9dVar.p(a);
+                break;
+            default:
+                z zVar2 = y9dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(y9dVar.w);
+                    break;
                 }
-            }
+                break;
         }
-    }
-
-    public cxa e(kad kadVar, cxa cxaVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((w9d) it.next()).x();
-            }
-        }
-        this.c++;
-        return cxaVar;
-    }
-
-    public void c(kad kadVar) {
     }
 }

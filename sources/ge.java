@@ -1,49 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ge implements View.OnClickListener {
+public final class ge extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ AlertDialog$Builder d;
+    public final /* synthetic */ je b;
 
-    public /* synthetic */ ge(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+    public /* synthetic */ ge(je jeVar, byte b) {
         this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+        this.b = jeVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
+        je jeVar = this.b;
         switch (b) {
             case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
+                DialogInterface.OnShowListener onShowListener = jeVar.q1;
+                if (onShowListener != null) {
+                    onShowListener.onShow(jeVar);
+                    break;
                 }
-                alertDialog$Builder.a.J0.run();
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
+                jeVar.u().removeView(jeVar.n1);
+                DialogInterface.OnDismissListener onDismissListener = jeVar.r1;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(jeVar);
+                    break;
                 }
-                alertDialog$Builder.a.J0.run();
                 break;
         }
     }

@@ -1,32 +1,32 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class zzev extends pnb implements av4 {
+final class zzev extends lob implements fv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
     final /* synthetic */ zzfp zzd;
     final /* synthetic */ zzye zze;
-    final /* synthetic */ of9 zzf;
+    final /* synthetic */ sg9 zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzev(zzgr zzgrVar, zzfp zzfpVar, zzye zzyeVar, of9 of9Var, bz2 bz2Var) {
-        super(1, bz2Var);
+    public zzev(zzgr zzgrVar, zzfp zzfpVar, zzye zzyeVar, sg9 sg9Var, gz2 gz2Var) {
+        super(1, gz2Var);
         this.zzc = zzgrVar;
         this.zzd = zzfpVar;
         this.zze = zzyeVar;
-        this.zzf = of9Var;
+        this.zzf = sg9Var;
     }
 
-    @Override // tg0
-    public final bz2 create(bz2 bz2Var) {
-        return new zzev(this.zzc, this.zzd, this.zze, this.zzf, bz2Var);
+    @Override // yg0
+    public final gz2 create(gz2 gz2Var) {
+        return new zzev(this.zzc, this.zzd, this.zze, this.zzf, gz2Var);
     }
 
-    @Override // av4
+    @Override // fv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzev) create((bz2) obj)).invokeSuspend(chc.a);
+        return ((zzev) create((gz2) obj)).invokeSuspend(whc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0040, code lost:
@@ -41,17 +41,17 @@ final class zzev extends pnb implements av4 {
     
         if (r6 != r3) goto L13;
      */
-    @Override // tg0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        xz2 xz2Var = xz2.a;
+        c03 c03Var = c03.a;
         try {
             if (i == 0) {
-                i6f.b(obj);
+                f7f.b(obj);
                 zzgrVar = this.zzc;
                 zzfp zzfpVar = this.zzd;
                 zzye zzyeVar = this.zze;
@@ -60,11 +60,11 @@ final class zzev extends pnb implements av4 {
                 obj = new zzhf(48, new zzes(zzfpVar, zzyeVar, null), null);
             } else {
                 if (i != 1) {
-                    i6f.b(obj);
+                    f7f.b(obj);
                     return (zzyg) obj;
                 }
                 zzgrVar = (zzgr) this.zza;
-                i6f.b(obj);
+                f7f.b(obj);
             }
             this.zza = null;
             this.zzb = 2;

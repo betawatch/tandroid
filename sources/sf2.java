@@ -1,57 +1,62 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jg2 b;
+public abstract class sf2 extends FrameLayout {
+    public lrc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public /* synthetic */ sf2(jg2 jg2Var, byte b) {
-        this.a = b;
-        this.b = jg2Var;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new eq1(this, (byte) 12));
+        this.e.setInterpolator(t63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 19, (Object) this, z));
+        this.e.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jg2 jg2Var = this.b;
-        switch (b) {
-            case 0:
-                jg2Var.m1.f();
-                break;
-            case 1:
-                jg2Var.z0(true);
-                break;
-            case 2:
-                gw1 gw1Var = jg2Var.q1;
-                e e0 = l9b.e0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
-                eh0 eh0Var = new eh0();
-                eh0Var.a = true;
-                e0.setResourceProvider(gw1Var.getResourceProvider());
-                eh0Var.c = new uc((byte) 23);
-                eh0Var.d = new sf2(jg2Var, (byte) 3);
-                eh0Var.b = new sf2(jg2Var, (byte) 4);
-                eh0Var.e = true;
-                jg2Var.M1 = e0;
-                gw1Var.showAsSheet(e0, eh0Var);
-                break;
-            case 3:
-                jg2Var.D0();
-                break;
-            case 4:
-                jg2Var.M1 = null;
-                break;
-            case 5:
-                jg2Var.D0();
-                break;
-            case 6:
-                jg2Var.M1 = null;
-                break;
-            default:
-                jg2Var.J1.c(jg2Var.v1);
-                break;
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        lrc lrcVar = this.a;
+        if (lrcVar != null) {
+            lrcVar.setPivotX(lrcVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
+            this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(lrc lrcVar) {
+        this.a = lrcVar;
+        addView(lrcVar, k1f.c(-1.0f, -1));
     }
 }

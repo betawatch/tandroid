@@ -1,27 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i65 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fkc b;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
 
-    public /* synthetic */ i65(fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = fkcVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class i65 implements em9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
+
+    public i65(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        fkc fkcVar = this.b;
-        switch (b) {
-            case 0:
-                fkcVar.a((b75) obj, (String) obj2);
-                break;
-            default:
-                fkcVar.a((Long) obj, (Boolean) obj2);
-                break;
-        }
+    @Override // em9
+    public final Status a() {
+        return this.a;
     }
 }

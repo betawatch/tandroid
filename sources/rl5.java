@@ -1,27 +1,20 @@
 // default package
 
-import android.net.Uri;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public abstract class rl5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, dv7.C4, 10, -2013375, -1482439, -7666429, 500, 900, dv7.d3, 7, -1214690, -1214690, -6606592, dv7.Y3, 600, dv7.f2, 4, -1926647, -1926647, -6668800, 100, dv7.W4, dv7.u1, 3, -12539616, -12539616, -15244800, 50, dv7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+    }
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class rl5 {
-    public final Uri a;
-    public final or4 b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-
-    public rl5(Uri uri, or4 or4Var, String str, String str2, String str3, String str4, String str5, String str6) {
-        this.a = uri;
-        this.b = or4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = xi7.s1(i).W3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
+            }
+        }
+        return 0;
     }
 }

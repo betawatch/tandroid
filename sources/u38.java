@@ -1,0 +1,47 @@
+// default package
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u38 implements bv3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y48 b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ u38(y48 y48Var, boolean z, byte b) {
+        this.a = b;
+        this.b = y48Var;
+        this.c = z;
+    }
+
+    @Override // bv3
+    public final void a(fya fyaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        boolean z2 = this.c;
+        y48 y48Var = this.b;
+        switch (b) {
+            case 0:
+                h48 h48Var = y48Var.W0;
+                if (fyaVar == y48Var.c1) {
+                    y48Var.c1 = null;
+                    if (!z2) {
+                        h48Var.setVisibility(8);
+                        ue8.e(y48Var.f1).g();
+                        h48Var.getAdapter().f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                q38 q38Var = y48Var.M0;
+                if (fyaVar == y48Var.V0) {
+                    y48Var.V0 = null;
+                    if (!z2) {
+                        q38Var.setVisibility(8);
+                    }
+                    q38Var.setMaskProvider(null);
+                    break;
+                }
+                break;
+        }
+    }
+}

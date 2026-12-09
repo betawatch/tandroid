@@ -1,127 +1,88 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class d78 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r78 b;
+public final class d78 extends Dialog {
+    public final FrameLayout a;
+    public final c78 b;
 
-    public /* synthetic */ d78(r78 r78Var, byte b) {
-        this.a = b;
-        this.b = r78Var;
+    public d78(LaunchActivity launchActivity) {
+        super(launchActivity, R.style.TransparentDialog);
+        bm.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        yt7 yt7Var = new yt7((byte) 25);
+        WeakHashMap weakHashMap = aqc.a;
+        spc.i(frameLayout, yt7Var);
+        c78 c78Var = new c78(this, launchActivity);
+        this.b = c78Var;
+        frameLayout.addView(c78Var, k1f.e(-1, -1, dv7.D1));
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
-        byte b = this.a;
-        r78 r78Var = this.b;
-        switch (b) {
-            case 0:
-                if (!r78Var.a1 && r78Var.U0 != 0 && r78Var.Z[0].length() == r78Var.U0) {
-                    r78Var.M.callOnClick();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList = r78Var.V0;
-                HashMap hashMap = r78Var.X0;
-                if (!r78Var.a1) {
-                    r78Var.a1 = true;
-                    String i = ud8.i(r78Var.Z[1].getText().toString(), false);
-                    r78Var.Z[1].setText(i);
-                    pk5 pk5Var = (pk5) r78Var.Z[2];
-                    if (i.length() == 0) {
-                        pk5Var.setHintText((String) null);
-                        pk5Var.setHint(fg6.M0(2131747047, null));
-                        r78Var.Z[0].setText(fg6.M0(2131752092, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        String str2 = i.substring(i2) + r78Var.Z[2].getText().toString();
-                                        r78Var.Z[1].setText(substring);
-                                        str = str2;
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + r78Var.Z[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = r78Var.Z[1];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
-                            pk5Var.setHintText((String) null);
-                            pk5Var.setHint(fg6.M0(2131747047, null));
-                            r78Var.Z[0].setText(fg6.M0(2131742359, null));
-                        } else {
-                            r78Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str4 = (String) r78Var.Y0.get(i);
-                            if (str4 != null) {
-                                pk5Var.setHintText(str4.replace('X', (char) 8211));
-                                pk5Var.setHint((CharSequence) null);
-                            }
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = r78Var.Z[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            pk5Var.requestFocus();
-                            pk5Var.setText(str);
-                            pk5Var.setSelection(pk5Var.length());
-                        }
-                    }
-                    r78Var.a1 = false;
-                    break;
-                }
-                break;
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
+            return;
         }
+        launchActivity.moveTaskToBack(true);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() != 4 || keyEvent.getRepeatCount() != 0) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+        return true;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
+            return;
+        }
+        launchActivity.moveTaskToBack(true);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = dv7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = o21.a;
+        attributes.flags = i | TLObject.FLAG_13;
+        bm.i2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        bm.l3(this, false);
     }
 }

@@ -1,40 +1,27 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class rg5 extends au4 {
-    public final /* synthetic */ ah5 r;
+public final class rg5 implements uqc {
+    public final /* synthetic */ ud5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg5(ah5 ah5Var, Context context, int i) {
-        super(context, i);
-        this.r = ah5Var;
+    public rg5(ud5 ud5Var) {
+        this.a = ud5Var;
     }
 
-    @Override // au4
-    public final void a(ih5 ih5Var) {
-        super.a(ih5Var);
-        this.r.v0();
+    @Override // uqc
+    public final void b(float f, int i, int i2) {
+        ud5 ud5Var = this.a;
+        ud5Var.m1 = i;
+        ud5Var.l1 = f;
+        ud5Var.y0();
     }
 
-    @Override // au4
-    public final void b() {
-        super.b();
-        this.r.v0();
+    @Override // uqc
+    public final void a(int i) {
     }
 
-    @Override // au4
-    public final void c(ih5 ih5Var) {
-        ah5 ah5Var = this.r;
-        if (ih5Var == ah5Var.Y) {
-            ah5Var.Y = null;
-        }
-        if (ih5Var == ah5Var.Z) {
-            ah5Var.Z = null;
-        }
-        super.c(ih5Var);
-        ah5Var.v0();
+    @Override // uqc
+    public final void c(int i) {
     }
 }

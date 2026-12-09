@@ -1,77 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public enum gy0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{dv7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{dv7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{dv7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{dv7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{dv7.d3, 0, dv7.d3, 0, dv7.d4, 0, dv7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{dv7.E2, 0, dv7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{dv7.B3, 0, dv7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public /* synthetic */ gy0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    gy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((qy0) obj).s0(i2, intValue, intValue);
-                break;
-            case 1:
-                tw3 tw3Var = (tw3) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tw3Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                tw3Var.V = f;
-                if (i2 > 0 && ((i = tw3Var.L) == 2 || i == 3)) {
-                    tw3Var.d.setAlpha(f);
-                }
-                tw3Var.c();
-                break;
-            case 2:
-                r rVar = (r) obj;
-                if (i2 == rVar.v0) {
-                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    if (floatValue2 >= 0.5f) {
-                        floatValue2 -= 1.0f;
-                    }
-                    rVar.y.setRotationY(floatValue2 * 180.0f);
-                    break;
-                }
-                break;
-            case 3:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                gd9 gd9Var = (gd9) ((e52) obj).d;
-                gd9Var.b.put(i2, f2);
-                gd9Var.d = true;
-                gd9Var.a.invalidate();
-                break;
-            case 4:
-                axa axaVar = (axa) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                axaVar.n = floatValue3;
-                axaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                axaVar.p = true;
-                axaVar.invalidateSelf();
-                break;
-            default:
-                qd2 qd2Var = (qd2) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (qd2Var.getMessageObject() != null && qd2Var.getMessageObject().f1() == i2) {
-                    qd2Var.setSelectedBackgroundProgress(floatValue4);
-                    break;
-                }
-                break;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = bm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                bm.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
         }
+        Vibrator vibrator2 = bm.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            bm.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                bm.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
+        }
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

@@ -1,209 +1,63 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class btf extends nqf implements RandomAccess, dsf, rtf {
-    public static final btf d = new btf(new long[0], 0, false);
-    public long[] b;
-    public int c;
+public final class btf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public btf(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public btf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            du3.g(f10.h(i, this.c, "Index:", ", Size:"));
-            return;
-        }
-        int i3 = i + 1;
-        long[] jArr = this.b;
-        if (i2 < jArr.length) {
-            System.arraycopy(jArr, i, jArr, i3, i2 - i);
-        } else {
-            long[] jArr2 = new long[ez6.y(i2, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-            this.b = jArr2;
-        }
-        this.b[i] = longValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // nqf, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = gsf.a;
-        collection.getClass();
-        if (!(collection instanceof btf)) {
-            return super.addAll(collection);
-        }
-        btf btfVar = (btf) collection;
-        int i = btfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        long[] jArr = this.b;
-        if (i3 > jArr.length) {
-            jArr = Arrays.copyOf(jArr, i3);
-            this.b = jArr;
-        }
-        System.arraycopy(btfVar.b, 0, jArr, this.c, btfVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // nqf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof btf)) {
-            return super.equals(obj);
-        }
-        btf btfVar = (btf) obj;
-        if (this.c != btfVar.c) {
-            return false;
-        }
-        long[] jArr = btfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        i(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override // nqf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = gsf.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            du3.g(f10.h(i, this.c, "Index:", ", Size:"));
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
         }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
-            return -1;
-        }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
-            }
-        }
-        return -1;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    @Override // nqf, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 < i) {
-            du3.g("toIndex < fromIndex");
-            return;
-        }
-        long[] jArr = this.b;
-        System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
     }
 
-    @Override // fsf
-    public final /* bridge */ /* synthetic */ fsf zzg(int i) {
-        if (i >= this.c) {
-            return new btf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        hb8.i();
-        return null;
-    }
-
-    @Override // nqf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        h();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[ez6.y(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public btf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

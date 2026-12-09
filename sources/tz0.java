@@ -1,51 +1,44 @@
 // default package
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Proxy;
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class tz0 extends of9 {
+    public final /* synthetic */ of9 a;
+    public final /* synthetic */ uz0 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class tz0 {
-    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
-
-    public static Object a(Class cls, InvocationHandler invocationHandler) {
-        if (invocationHandler == null) {
-            return null;
-        }
-        return cls.cast(Proxy.newProxyInstance(tz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
+    public tz0(uz0 uz0Var, of9 of9Var) {
+        this.b = uz0Var;
+        this.a = of9Var;
     }
 
-    public static void b(ByteBuffer byteBuffer, boolean z) {
-        ArrayList b = s3f.b(byteBuffer.asReadOnlyBuffer());
-        int size = b.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = b.get(i);
-            i++;
-            sx7 sx7Var = (sx7) obj;
-            byte b2 = sx7Var.a;
-            ByteBuffer byteBuffer2 = sx7Var.b;
-            if (b2 == 5) {
-                try {
-                    u4f.f(b2 == 5);
-                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (s3f.a(asReadOnlyBuffer) == 4) {
-                        if (z && asReadOnlyBuffer.remaining() >= 6) {
-                            int position = asReadOnlyBuffer.position();
-                            for (int i2 = 0; i2 < 6; i2++) {
-                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
-                                }
-                            }
-                        }
-                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
-                        break;
-                    }
-                } catch (BufferUnderflowException unused) {
-                }
-            }
-        }
+    @Override // of9
+    public final void a() {
+        this.a.a();
+    }
+
+    @Override // of9
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((wz0) this.b.f).F1 ? 1 : 0), i2);
+    }
+
+    @Override // of9
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((wz0) this.b.f).F1 ? 1 : 0), i2, obj);
+    }
+
+    @Override // of9
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((wz0) this.b.f).F1 ? 1 : 0), i2);
+    }
+
+    @Override // of9
+    public final void e(int i, int i2) {
+        int i3 = !((wz0) this.b.f).F1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override // of9
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((wz0) this.b.f).F1 ? 1 : 0), i2);
     }
 }

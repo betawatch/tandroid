@@ -1,116 +1,89 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ff5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public abstract class ff5 extends FrameLayout implements fwb {
+    public lf0 a;
+    public qua b;
+    public qua c;
+    public ImageView d;
+    public zc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public ff5(int i) {
-        this.i = i;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        nwb.H1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
-    public final void a(float f) {
-        int i = this.i;
-        if (i == 0) {
-            int i2 = this.j;
-            int i3 = svb.Ih;
-            if (i2 != svb.x0(null, i3, false) || this.k != svb.x0(null, svb.Jh, false)) {
-                int x0 = svb.x0(null, i3, false);
-                this.j = x0;
-                int x02 = svb.x0(null, svb.Jh, false);
-                this.k = x02;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x0, x02}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else if (i == 1) {
-            int i4 = this.j;
-            int i5 = svb.Kh;
-            if (i4 != svb.x0(null, i5, false) || this.k != svb.x0(null, svb.Lh, false)) {
-                int x03 = svb.x0(null, i5, false);
-                this.j = x03;
-                int x04 = svb.x0(null, svb.Lh, false);
-                this.k = x04;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x03, x04}, (float[]) null, Shader.TileMode.CLAMP);
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(kh6.a0 ? 0.0f : bm.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
         } else {
-            if (i != 3) {
-                return;
-            }
-            int i6 = this.j;
-            int i7 = svb.Xh;
-            if (i6 != svb.x0(null, i7, false) || this.k != svb.x0(null, svb.Yh, false) || this.l != svb.x0(null, svb.Zh, false)) {
-                int x05 = svb.x0(null, svb.Yh, false);
-                this.k = x05;
-                int x06 = svb.x0(null, svb.Zh, false);
-                this.l = x06;
-                int x07 = svb.x0(null, i7, false);
-                this.j = x07;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x05, x06, x07}, (float[]) null, Shader.TileMode.CLAMP);
-            }
+            canvas2 = canvas;
         }
-        int M = ul.M(130.0f);
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(700) + 500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                b();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            b();
-        }
-        float g = gu2.g(0.32f, f, 16.0f, this.f);
-        this.f = g;
-        float f3 = this.e;
-        if (g > f3) {
-            this.f = f3;
-            g = f3;
-        }
-        float interpolation = n63.g.getInterpolation(g / f3);
-        float f4 = M;
-        float f5 = this.c;
-        float f6 = ((((this.a - f5) * interpolation) + f5) * f4) - 200.0f;
-        float f7 = this.d;
-        float f8 = ((((this.b - f7) * interpolation) + f7) * f4) - 200.0f;
-        float f9 = (f4 / 400.0f) * (i == 3 ? 2.0f : 1.5f);
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f6, f8);
-        matrix.postScale(f9, f9, f6 + 200.0f, f8 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+        super.dispatchDraw(canvas2);
     }
 
-    public final void b() {
-        int i = this.i;
-        if (i == 0) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = ez6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
-            this.b = ez6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
-        } else if (i == 3) {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = ez6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
-            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
-        } else {
-            SecureRandom secureRandom3 = Utilities.b;
-            this.a = f10.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom3.nextInt(100) / 100.0f;
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        int x0;
+        try {
+            this.h.setColor(nwb.x0(null, nwb.Vg, false));
+            if (this.d != null && this.c != null && (x0 = nwb.x0(null, this.n, false)) != this.s) {
+                this.s = x0;
+                a(this.n, x0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

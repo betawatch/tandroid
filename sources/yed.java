@@ -1,34 +1,34 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class yed {
-    public final zo a;
-    public final eb4 b;
+public final class yed extends mfd {
+    public final /* synthetic */ byte b = 1;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ yed(zo zoVar, eb4 eb4Var) {
-        this.a = zoVar;
-        this.b = eb4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yed(zed zedVar, zed zedVar2) {
+        super(zedVar2);
+        this.c = zedVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof yed)) {
-            return false;
+    @Override // mfd
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((zed) obj).G0(1);
+                break;
+            default:
+                ((oh0) obj).a(new bv2(16, null, null));
+                break;
         }
-        yed yedVar = (yed) obj;
-        return o3f.a(this.a, yedVar.a) && o3f.a(this.b, yedVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        et4 et4Var = new et4(this);
-        et4Var.d(this.a, "key");
-        et4Var.d(this.b, "feature");
-        return et4Var.toString();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yed(cfd cfdVar, lfd lfdVar, oh0 oh0Var) {
+        super(lfdVar);
+        this.c = oh0Var;
     }
 }

@@ -1,161 +1,196 @@
 // default package
 
-import android.text.Layout;
-import android.text.TextPaint;
-import java.text.BreakIterator;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.Xml;
+import java.io.File;
+import java.io.FileInputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public abstract class k8f {
-    public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
-        int[] iArr = null;
-        for (int i4 = 1; i4 <= 4; i4++) {
-            iArr = c(i, i4, i3, arrayList);
-            int i5 = 0;
-            for (int i6 : iArr) {
-                i5 += i6;
-            }
-            if (i5 <= i2) {
-                break;
-            }
-        }
-        if (iArr == null) {
-            return new int[Math.max(0, i)];
-        }
-        int i7 = 0;
-        for (int i8 : iArr) {
-            i7 += i8;
-        }
-        int i9 = i2 - i7;
-        if (i9 > 0) {
-            int[] c = c(i, 1, i3, arrayList);
-            int i10 = 0;
-            for (int i11 = 0; i11 < i; i11++) {
-                i10 += Math.max(0, c[i11] - iArr[i11]);
-            }
-            if (i10 > 0) {
-                float min = Math.min(1.0f, i9 / i10);
-                for (int i12 = 0; i12 < i; i12++) {
-                    iArr[i12] = iArr[i12] + ((int) Math.floor(Math.max(0, c[i12] - r1) * min));
-                }
-            }
-        }
-        return iArr;
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlPullParser.getAttributeValue(null, str) : attributeValue;
     }
 
-    public static bqb b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
-        float f;
-        float measureText;
-        float measureText2;
-        bqb bqbVar = new bqb();
-        bqbVar.a = i;
-        int i6 = 1;
-        bqbVar.b = Math.max(1, i2);
-        bqbVar.c = i3;
-        int i7 = 0;
-        bqbVar.e = Math.max(0, Math.min(i4, i5));
-        if (charSequence == null || charSequence.length() == 0 || textPaint == null) {
-            bqbVar.d = bqbVar.e;
-            bqbVar.g = true;
-            return bqbVar;
-        }
-        int length = charSequence.length();
-        for (int i8 = 0; i8 < length; i8++) {
-            if (charSequence.charAt(i8) == '\n') {
-                i6++;
-            }
-        }
-        bqbVar.f = new float[i6];
-        int length2 = charSequence.length();
-        int i9 = 0;
-        int i10 = 0;
-        while (true) {
-            f = 0.0f;
-            if (i7 > length2) {
-                break;
-            }
-            if (i7 == length2 || charSequence.charAt(i7) == '\n') {
-                float[] fArr = bqbVar.f;
-                int i11 = i10 + 1;
-                if (i7 > i9) {
-                    try {
-                        measureText2 = Layout.getDesiredWidth(charSequence, i9, i7, textPaint);
-                    } catch (Exception unused) {
-                        measureText2 = textPaint.measureText(charSequence, i9, i7);
+    public static ot b(File file, Context context) {
+        tsa c;
+        ot otVar = new ot(0);
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                if (file.exists()) {
+                    XmlPullParser newPullParser = Xml.newPullParser();
+                    newPullParser.setInput(fileInputStream, "UTF_8");
+                    while (true) {
+                        int next = newPullParser.next();
+                        if (next == 1) {
+                            break;
+                        }
+                        if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
+                            otVar.put(c.c.b, c);
+                        }
                     }
-                    f = measureText2;
                 }
-                fArr[i10] = f;
-                i9 = i7 + 1;
-                i10 = i11;
+                fileInputStream.close();
+                return otVar;
+            } finally {
             }
-            i7++;
-        }
-        String charSequence2 = charSequence.toString();
-        BreakIterator lineInstance = BreakIterator.getLineInstance();
-        lineInstance.setText(charSequence2);
-        int first = lineInstance.first();
-        while (true) {
-            int i12 = first;
-            first = lineInstance.next();
-            if (first == -1) {
-                bqbVar.d = Math.min(bqbVar.e, (int) Math.ceil(f));
-                return bqbVar;
-            }
-            int i13 = first;
-            while (true) {
-                if (i13 <= i12) {
-                    break;
-                }
-                if (!Character.isWhitespace(charSequence2.charAt(i13 - 1))) {
-                    try {
-                        measureText = Layout.getDesiredWidth(charSequence, i12, i13, textPaint);
-                    } catch (Exception unused2) {
-                        measureText = textPaint.measureText(charSequence, i12, i13);
-                    }
-                    f = Math.max(f, measureText);
-                    break;
-                }
-                i13--;
-            }
+        } catch (Exception e) {
+            file.delete();
+            Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
+            return otVar;
         }
     }
 
-    public static int[] c(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int i5;
-        int max = Math.max(0, i);
-        int[] iArr = new int[max];
-        for (int i6 = 0; i6 < max; i6++) {
-            iArr[i6] = i3;
+    public static tsa c(XmlPullParser xmlPullParser, Context context) {
+        tsa tsaVar;
+        Intent intent;
+        if (!xmlPullParser.getName().equals("target")) {
+            return null;
         }
-        int size = arrayList.size();
-        for (int i7 = 0; i7 < size; i7++) {
-            bqb bqbVar = (bqb) arrayList.get(i7);
-            if (bqbVar.b == 1 && (i5 = bqbVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], bqbVar.b(i2));
+        String a = a(xmlPullParser, "id");
+        String a2 = a(xmlPullParser, "short_label");
+        if (TextUtils.isEmpty(a) || TextUtils.isEmpty(a2)) {
+            return null;
+        }
+        int parseInt = Integer.parseInt(a(xmlPullParser, "rank"));
+        String a3 = a(xmlPullParser, "long_label");
+        String a4 = a(xmlPullParser, "disabled_message");
+        String a5 = a(xmlPullParser, "component");
+        ComponentName unflattenFromString = TextUtils.isEmpty(a5) ? null : ComponentName.unflattenFromString(a5);
+        String a6 = a(xmlPullParser, "icon_resource_name");
+        String a7 = a(xmlPullParser, "icon_bitmap_path");
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        while (true) {
+            int next = xmlPullParser.next();
+            if (next == 1) {
+                tsaVar = null;
+                break;
+            }
+            if (next != 2) {
+                tsaVar = null;
+                if (next == 3 && xmlPullParser.getName().equals("target")) {
+                    break;
+                }
+            } else {
+                String name = xmlPullParser.getName();
+                name.getClass();
+                if (name.equals("intent")) {
+                    String a8 = a(xmlPullParser, "action");
+                    String a9 = a(xmlPullParser, "targetPackage");
+                    String a10 = a(xmlPullParser, "targetClass");
+                    if (a8 == null) {
+                        intent = null;
+                    } else {
+                        intent = new Intent(a8);
+                        if (!TextUtils.isEmpty(a9) && !TextUtils.isEmpty(a10)) {
+                            intent.setClassName(a9, a10);
+                        }
+                    }
+                    if (intent != null) {
+                        arrayList.add(intent);
+                    }
+                } else if (name.equals("categories")) {
+                    String a11 = a(xmlPullParser, "name");
+                    if (!TextUtils.isEmpty(a11)) {
+                        hashSet.add(a11);
+                    }
+                }
             }
         }
-        int size2 = arrayList.size();
-        for (int i8 = 0; i8 < size2; i8++) {
-            bqb bqbVar2 = (bqb) arrayList.get(i8);
-            int i9 = bqbVar2.b;
-            if (i9 > 1 && (i4 = bqbVar2.a) >= 0 && i4 < i) {
-                int min = Math.min(i, i4 + i9);
-                int i10 = 0;
-                for (int i11 = bqbVar2.a; i11 < min; i11++) {
-                    i10 += iArr[i11];
-                }
-                int b = bqbVar2.b(i2) - i10;
-                for (int i12 = bqbVar2.a; i12 < min && b > 0; i12++) {
-                    int i13 = min - i12;
-                    int i14 = ((b + i13) - 1) / i13;
-                    iArr[i12] = iArr[i12] + i14;
-                    b -= i14;
-                }
+        nsa nsaVar = new nsa();
+        nsaVar.a = context;
+        nsaVar.b = a;
+        nsaVar.e = a2;
+        nsaVar.m = parseInt;
+        if (!TextUtils.isEmpty(a3)) {
+            nsaVar.f = a3;
+        }
+        if (!TextUtils.isEmpty(a4)) {
+            nsaVar.g = a4;
+        }
+        if (unflattenFromString != null) {
+            nsaVar.d = unflattenFromString;
+        }
+        if (!arrayList.isEmpty()) {
+            nsaVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
+        }
+        if (!hashSet.isEmpty()) {
+            qt qtVar = new qt(0);
+            qtVar.addAll(hashSet);
+            nsaVar.j = qtVar;
+        }
+        if (TextUtils.isEmpty(nsaVar.e)) {
+            jh6.j("Shortcut must have a non-empty label");
+            return tsaVar;
+        }
+        Intent[] intentArr = nsaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return new tsa(nsaVar, a6, a7);
+        }
+        jh6.j("Shortcut must have an intent");
+        return tsaVar;
+    }
+
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        xmlSerializer.attribute(null, str, str2);
+    }
+
+    public static void e(XmlSerializer xmlSerializer, tsa tsaVar) {
+        xmlSerializer.startTag(null, "target");
+        nsa nsaVar = tsaVar.c;
+        String str = tsaVar.b;
+        String str2 = tsaVar.a;
+        d(xmlSerializer, "id", nsaVar.b);
+        d(xmlSerializer, "short_label", nsaVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(nsaVar.m));
+        if (!TextUtils.isEmpty(nsaVar.f)) {
+            d(xmlSerializer, "long_label", nsaVar.f.toString());
+        }
+        if (!TextUtils.isEmpty(nsaVar.g)) {
+            d(xmlSerializer, "disabled_message", nsaVar.g.toString());
+        }
+        ComponentName componentName = nsaVar.d;
+        if (componentName != null) {
+            d(xmlSerializer, "component", componentName.flattenToString());
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            d(xmlSerializer, "icon_resource_name", str2);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            d(xmlSerializer, "icon_bitmap_path", str);
+        }
+        Intent[] intentArr = nsaVar.c;
+        for (Intent intent : (Intent[]) Arrays.copyOf(intentArr, intentArr.length)) {
+            xmlSerializer.startTag(null, "intent");
+            d(xmlSerializer, "action", intent.getAction());
+            if (intent.getComponent() != null) {
+                d(xmlSerializer, "targetPackage", intent.getComponent().getPackageName());
+                d(xmlSerializer, "targetClass", intent.getComponent().getClassName());
+            }
+            xmlSerializer.endTag(null, "intent");
+        }
+        for (String str3 : nsaVar.j) {
+            if (!TextUtils.isEmpty(str3)) {
+                xmlSerializer.startTag(null, "categories");
+                d(xmlSerializer, "name", str3);
+                xmlSerializer.endTag(null, "categories");
             }
         }
-        return iArr;
+        xmlSerializer.endTag(null, "target");
     }
 }

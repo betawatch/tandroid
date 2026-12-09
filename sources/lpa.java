@@ -1,84 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class lpa extends FrameLayout implements kvb {
-    public final nvb a;
-    public final c29 b;
-    public final View c;
+public final class lpa implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ ooa a;
+    public final /* synthetic */ SparseBooleanArray b;
+    public final /* synthetic */ bo4 c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ kra e;
 
-    public lpa(int i, Context context, boolean z, nvb nvbVar, kna knaVar) {
-        super(context);
-        this.a = nvbVar;
-        c29 c29Var = new c29(context, nvbVar);
-        c29Var.F0 = true;
-        this.b = c29Var;
-        int i2 = svb.i6;
-        kg0 f0 = svb.f0(svb.w0(i2, nvbVar), 2, -1);
-        mwb M = qwb.M(i2);
-        c29Var.setBackground(f0);
-        qwb.j(c29Var, f0, null, M, nvbVar);
-        addView(c29Var, n0f.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{svb.r1(0.4f, svb.t0(nvbVar)), svb.t0(nvbVar)}));
-        addView(view, n0f.c(60.0f, -1));
-        g61 g61Var = new g61(nvbVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) fg6.M0(z ? 2131748073 : 2131748071, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new ro2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        g61Var.i(spannableStringBuilder, false, true);
-        addView(g61Var, n0f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        g61Var.setOnClickListener(new gu8(knaVar, (byte) 27));
-        db6 db6Var = new db6(context, nvbVar);
-        db6Var.setTextSize(1, 13.0f);
-        db6Var.setTextAlignment(4);
-        db6Var.setGravity(17);
-        qwb.X(db6Var, svb.G6, nvbVar);
-        qwb.G(db6Var, svb.n6, nvbVar);
-        db6Var.setLineSpacing(ul.M(3.0f), 1.0f);
-        SpannableStringBuilder P2 = ul.P2(fg6.M0(z ? 2131748072 : 2131748070, null), -1, 2, new kna(knaVar, (byte) 3), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(qh7.s1(i).n4.c2.f()));
-        spannableString2.setSpan(new vfc(ul.o()), 0, spannableString2.length(), 33);
-        db6Var.setText(ul.I2(P2, spannableString2, "%s"));
-        addView(db6Var, n0f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+    public lpa(kra kraVar, ooa ooaVar, SparseBooleanArray sparseBooleanArray, bo4 bo4Var, int i) {
+        this.e = kraVar;
+        this.a = ooaVar;
+        this.b = sparseBooleanArray;
+        this.c = bo4Var;
+        this.d = i;
     }
 
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.d6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(145.0f), TLObject.FLAG_30));
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        nvb nvbVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{svb.r1(0.4f, svb.t0(nvbVar)), svb.t0(nvbVar)});
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        kra kraVar = this.e;
+        kraVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        final ooa ooaVar = this.a;
+        mf9 adapter = ooaVar.getAdapter();
+        final byte b = 2;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        if (adapter == kraVar.K || adapter == kraVar.N || adapter == kraVar.P || adapter == kraVar.O) {
+            SparseBooleanArray sparseBooleanArray = this.b;
+            if (sparseBooleanArray != null) {
+                int childCount = ooaVar.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    int S = kra.S(ooaVar.getChildAt(i));
+                    if (S != 0 && sparseBooleanArray.get(S, false)) {
+                        kraVar.U1.put(S, Float.valueOf(0.0f));
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        ofFloat.addUpdateListener(new q54((Object) this, S, (Object) ooaVar, (byte) 4));
+                        ofFloat.addListener(new co(this, S, (byte) 11));
+                        ofFloat.setStartDelay((int) ((Math.min(ooaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / ooaVar.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(250L);
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: kpa
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b4 = b3;
+                                ooa ooaVar2 = ooaVar;
+                                switch (b4) {
+                                    case 0:
+                                        if (ooaVar2.g1()) {
+                                            ooaVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                    case 1:
+                                        if (ooaVar2.g1()) {
+                                            ooaVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (ooaVar2.g1()) {
+                                            ooaVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        ofFloat.start();
+                    }
+                    ooaVar.invalidate();
                 }
-            } catch (Exception e) {
-                if4.g(e, true);
+            }
+            return true;
+        }
+        int childCount2 = ooaVar.getChildCount();
+        AnimatorSet animatorSet = new AnimatorSet();
+        for (int i2 = 0; i2 < childCount2; i2++) {
+            View childAt = ooaVar.getChildAt(i2);
+            bo4 bo4Var = this.c;
+            if (childAt != bo4Var && RecyclerView.S(childAt) >= this.d - 1) {
+                childAt.setAlpha(0.0f);
+                int min = (int) ((Math.min(ooaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / ooaVar.getMeasuredHeight()) * 100.0f);
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                ofFloat2.setStartDelay(min);
+                ofFloat2.setDuration(200L);
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: kpa
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b4 = b2;
+                        ooa ooaVar2 = ooaVar;
+                        switch (b4) {
+                            case 0:
+                                if (ooaVar2.g1()) {
+                                    ooaVar2.invalidate();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (ooaVar2.g1()) {
+                                    ooaVar2.invalidate();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (ooaVar2.g1()) {
+                                    ooaVar2.invalidate();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                animatorSet.playTogether(ofFloat2);
+            }
+            if (bo4Var != null && bo4Var.getParent() == null) {
+                ooaVar.addView(bo4Var);
+                tf9 layoutManager = ooaVar.getLayoutManager();
+                if (layoutManager != null) {
+                    layoutManager.L(bo4Var);
+                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(bo4Var, (Property<bo4, Float>) View.ALPHA, bo4Var.getAlpha(), 0.0f);
+                    ofFloat3.addListener(new h39(this, layoutManager));
+                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: kpa
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b4 = b;
+                            ooa ooaVar2 = ooaVar;
+                            switch (b4) {
+                                case 0:
+                                    if (ooaVar2.g1()) {
+                                        ooaVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                                case 1:
+                                    if (ooaVar2.g1()) {
+                                        ooaVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                                default:
+                                    if (ooaVar2.g1()) {
+                                        ooaVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                            }
+                        }
+                    });
+                    ofFloat3.start();
+                }
             }
         }
+        animatorSet.start();
+        return true;
     }
 }

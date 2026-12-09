@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class w2f implements nx7 {
-    public static final w2f a = new w2f();
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class w2f {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(op9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        throw null;
     }
 }

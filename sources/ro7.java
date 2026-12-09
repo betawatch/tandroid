@@ -1,61 +1,28 @@
 // default package
 
-import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class ro7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+    public final HashMap a = new HashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ro7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[yt7.O1];
-        this.d = bArr;
-        bArr[2] = 1;
-    }
-
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.b) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.d;
-            int length = bArr2.length;
-            int i4 = this.e + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.d = bArr2;
+    public ro7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            qo7 qo7Var = (qo7) it.next();
+            qo7Var.getClass();
+            if (this.a.containsKey(yr5.class)) {
+                Integer num = (Integer) hashMap.get(yr5.class);
+                o5f.h(num);
+                if (num.intValue() <= 0) {
+                }
             }
-            System.arraycopy(bArr, i, bArr2, this.e, i3);
-            this.e += i3;
-        }
-    }
-
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        u4f.p(!this.b);
-        boolean z = i == this.a;
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
+            this.a.put(yr5.class, qo7Var.a);
+            hashMap.put(yr5.class, 0);
         }
     }
 }

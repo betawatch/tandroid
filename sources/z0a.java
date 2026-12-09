@@ -1,46 +1,38 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class z0a {
-    public static final List a = on2.b(Application.class, q0a.class);
-    public static final List b = on2.a(q0a.class);
+public final class z0a {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = lt.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    public z0a(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    public static final lpc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (lpc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            kw9.f("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            lec.g("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || z0a.class != obj.getClass()) {
+            return false;
+        }
+        z0a z0aVar = (z0a) obj;
+        return this.a == z0aVar.a && this.c == z0aVar.c && this.b == z0aVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.c;
+        return i + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

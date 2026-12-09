@@ -1,245 +1,383 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import android.net.NetworkRequest;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.content.res.Resources;
+import android.view.View;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
+import java.util.Locale;
+import java.util.Set;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class oe1 {
-    public static final zi6 l = new zi6("CastContext", null);
-    public static final Object m = new Object();
-    public static volatile oe1 n;
-    public final Context a;
-    public final rkd b;
-    public final gha c;
-    public final bjd d;
-    public final re1 e;
-    public final wd4 f;
-    public final ujd g;
-    public final xnd h;
-    public final List i;
-    public final drd j;
-    public final jkd k;
+public final class oe1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public oe1(Context context, re1 re1Var, List list, upd updVar, wd4 wd4Var) {
-        vld vldVar;
-        tnd tndVar;
-        LinkProperties linkProperties;
-        this.a = context;
-        this.e = re1Var;
-        this.f = wd4Var;
-        this.i = list;
-        this.h = new xnd(context);
-        this.j = updVar.e;
-        if (TextUtils.isEmpty(re1Var.a)) {
-            this.k = null;
-        } else {
-            this.k = new jkd(context, re1Var, updVar);
-        }
-        HashMap hashMap = new HashMap();
-        jkd jkdVar = this.k;
-        if (jkdVar != null) {
-            hashMap.put(jkdVar.b, jkdVar.c);
-        }
-        byte b = 1;
-        if (list != null) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                jkd jkdVar2 = (jkd) it.next();
-                r4f.i(jkdVar2, "Additional SessionProvider must not be null.");
-                String str = jkdVar2.b;
-                r4f.g(str, "Category for SessionProvider must not be null or empty string.");
-                r4f.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
-                hashMap.put(str, jkdVar2.c);
+    public oe1(fid fidVar, pe1 pe1Var, c87 c87Var, y77 y77Var) {
+        this.a = (byte) 0;
+        this.e = fidVar;
+        this.b = pe1Var;
+        this.c = c87Var;
+        this.d = y77Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
+    
+        if (r2.isEmpty() == false) goto L9;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void a() {
+        String str;
+        ovf ovfVar;
+        pbf pbfVar = (pbf) this.b;
+        oy oyVar = (oy) this.c;
+        eve eveVar = (eve) this.d;
+        String str2 = (String) this.e;
+        t7d t7dVar = (t7d) oyVar.c;
+        t7dVar.b = eveVar;
+        x6f x6fVar = (x6f) t7dVar.a;
+        if (x6fVar != null) {
+            str = x6fVar.d;
+            int i = l0f.a;
+            if (str != null) {
             }
         }
-        re1Var.G = new q9f(1);
-        try {
-            rkd a = yjd.a(context, re1Var, updVar, hashMap);
-            this.b = a;
-            try {
-                hkd hkdVar = (hkd) a;
-                Parcel T = hkdVar.T(hkdVar.R(), 6);
-                IBinder readStrongBinder = T.readStrongBinder();
-                if (readStrongBinder == null) {
-                    vldVar = null;
+        str = "NA";
+        l6f l6fVar = new l6f();
+        l6fVar.a = pbfVar.a;
+        l6fVar.b = pbfVar.b;
+        synchronized (pbf.class) {
+            ovfVar = pbf.j;
+            if (ovfVar == null) {
+                mh6 a = g8e.a(Resources.getSystem().getConfiguration());
+                Object[] objArr = new Object[4];
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < a.a.size()) {
+                    Locale locale = a.a.get(i2);
+                    h33 h33Var = hp2.a;
+                    String languageTag = locale.toLanguageTag();
+                    languageTag.getClass();
+                    int i4 = i3 + 1;
+                    int length = objArr.length;
+                    if (length < i4) {
+                        int i5 = length + (length >> 1) + 1;
+                        if (i5 < i4) {
+                            i5 = Integer.highestOneBit(i3) << 1;
+                        }
+                        if (i5 < 0) {
+                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        }
+                        objArr = Arrays.copyOf(objArr, i5);
+                    }
+                    objArr[i3] = languageTag;
+                    i2++;
+                    i3 = i4;
+                }
+                nqf nqfVar = etf.f;
+                ovfVar = i3 == 0 ? ovf.r : new ovf(i3, objArr);
+                pbf.j = ovfVar;
+            }
+        }
+        l6fVar.k = ovfVar;
+        l6fVar.g = Boolean.TRUE;
+        l6fVar.d = str;
+        l6fVar.c = str2;
+        l6fVar.e = pbfVar.f.isSuccessful() ? (String) pbfVar.f.getResult() : pbfVar.d.a();
+        l6fVar.i = 10;
+        l6fVar.j = Integer.valueOf(pbfVar.h);
+        oyVar.d = l6fVar;
+        pbfVar.c.a(oyVar);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
+    
+        if (r2.isEmpty() == false) goto L9;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void b() {
+        String str;
+        etd etdVar;
+        whf whfVar = (whf) this.b;
+        oy oyVar = (oy) this.c;
+        a7f a7fVar = (a7f) this.d;
+        String str2 = (String) this.e;
+        dq dqVar = (dq) oyVar.c;
+        dqVar.b = a7fVar;
+        zef zefVar = (zef) dqVar.a;
+        if (zefVar != null) {
+            str = zefVar.d;
+            int i = uof.a;
+            if (str != null) {
+            }
+        }
+        str = "NA";
+        l6f l6fVar = new l6f();
+        l6fVar.a = whfVar.a;
+        l6fVar.b = whfVar.b;
+        synchronized (whf.class) {
+            etdVar = whf.k;
+            if (etdVar == null) {
+                mh6 a = g8e.a(Resources.getSystem().getConfiguration());
+                Object[] objArr = new Object[4];
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < a.a.size()) {
+                    Locale locale = a.a.get(i2);
+                    h33 h33Var = hp2.a;
+                    String languageTag = locale.toLanguageTag();
+                    languageTag.getClass();
+                    int i4 = i3 + 1;
+                    int length = objArr.length;
+                    if (length < i4) {
+                        int i5 = length + (length >> 1) + 1;
+                        if (i5 < i4) {
+                            i5 = Integer.highestOneBit(i3) << 1;
+                        }
+                        if (i5 < 0) {
+                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        }
+                        objArr = Arrays.copyOf(objArr, i5);
+                    }
+                    objArr[i3] = languageTag;
+                    i2++;
+                    i3 = i4;
+                }
+                bqd bqdVar = mqd.f;
+                etdVar = i3 == 0 ? etd.r : new etd(i3, objArr);
+                whf.k = etdVar;
+            }
+        }
+        l6fVar.k = etdVar;
+        l6fVar.g = Boolean.TRUE;
+        l6fVar.d = str;
+        l6fVar.c = str2;
+        l6fVar.e = whfVar.f.isSuccessful() ? (String) whfVar.f.getResult() : whfVar.d.a();
+        l6fVar.i = 10;
+        l6fVar.j = Integer.valueOf(whfVar.h);
+        oyVar.d = l6fVar;
+        whfVar.c.a(oyVar);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0033, code lost:
+    
+        if (r7.isEmpty() == false) goto L11;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        Task task;
+        String str;
+        rrd rrdVar;
+        hia hiaVar = null;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                qe1 qe1Var = (qe1) ((fid) this.e).b;
+                c87 c87Var = (c87) this.c;
+                pe1 pe1Var = (pe1) this.b;
+                if (pe1Var != null) {
+                    qe1Var.Q = true;
+                    pe1Var.b.c(false);
+                    qe1Var.Q = false;
+                }
+                if (c87Var.isEnabled() && c87Var.hasSubMenu()) {
+                    ((y77) this.d).q(c87Var, null, 4);
+                    return;
+                }
+                return;
+            case 1:
+                zad.h((View) this.b, (dbd) this.c, (yxa) this.d);
+                ((ValueAnimator) this.e).start();
+                return;
+            case 2:
+                upd updVar = (upd) this.b;
+                b27 b27Var = (b27) this.c;
+                b27 b27Var2 = (b27) this.d;
+                eb1 eb1Var = (eb1) this.e;
+                vrd vrdVar = updVar.a;
+                vrdVar.getClass();
+                ek6 ek6Var = vrd.i;
+                Set set = vrdVar.b;
+                if (new HashSet(set).isEmpty()) {
+                    ek6Var.b("No need to prepare transfer without any callback", new Object[0]);
+                    eb1Var.a();
+                    return;
+                }
+                if (b27Var.l != 1) {
+                    ek6Var.b("No need to prepare transfer when transferring from local", new Object[0]);
+                    eb1Var.a();
+                    return;
+                }
+                yh9 a = vrdVar.a();
+                if (a == null || !a.h()) {
+                    ek6Var.b("No need to prepare transfer when there is no media session", new Object[0]);
+                    eb1Var.a();
+                    return;
+                }
+                ek6Var.b("Prepare route transfer for changing endpoint", new Object[0]);
+                byte b2 = 2;
+                if (b27Var2.l == 0) {
+                    ejf.a(gff.h0);
+                    b = 1;
                 } else {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
-                    vldVar = queryLocalInterface instanceof vld ? (vld) queryLocalInterface : new vld(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
+                    b = CastDevice.b(b27Var2.s) == null ? (byte) 3 : (byte) 2;
                 }
-                T.recycle();
-                this.d = new bjd(vldVar);
-                try {
-                    hkd hkdVar2 = (hkd) a;
-                    Parcel T2 = hkdVar2.T(hkdVar2.R(), 5);
-                    IBinder readStrongBinder2 = T2.readStrongBinder();
-                    if (readStrongBinder2 == null) {
-                        tndVar = null;
+                vrdVar.e = b;
+                vrdVar.g = eb1Var;
+                ek6Var.b("notify transferring with type = %d", Integer.valueOf(b));
+                Iterator it = new HashSet(set).iterator();
+                while (it.hasNext()) {
+                    u0f u0fVar = (u0f) it.next();
+                    byte b3 = vrdVar.e;
+                    switch (u0fVar.a) {
+                        case 0:
+                            a6f.j.b("onTransferring with type = %d", Integer.valueOf(b3));
+                            a6f a6fVar = (a6f) u0fVar.b;
+                            a6fVar.i = true;
+                            a6fVar.c();
+                            thf b4 = a6fVar.c.b(a6fVar.g);
+                            hhf m = ihf.m(b4.d());
+                            m.c();
+                            ihf.v((ihf) m.b, b3);
+                            b4.e((ihf) m.a());
+                            a6fVar.a.a((vhf) b4.a(), dv7.G3);
+                            break;
+                        default:
+                            qm8 qm8Var = new qm8(10);
+                            ao2 ao2Var = (ao2) u0fVar.b;
+                            qm8Var.c = Boolean.valueOf(((nkd) ao2Var.c).c == 2);
+                            ao2.L(ao2Var, new tvf(qm8Var));
+                            ivf M = ao2Var.M();
+                            mjd mjdVar = new mjd(new m10(b3));
+                            mjdVar.c = M.h;
+                            M.c.add(mjdVar);
+                            break;
+                    }
+                }
+                vrdVar.h = null;
+                o5f.e("Must be called from the main thread.");
+                if (a.w()) {
+                    a.g = new TaskCompletionSource();
+                    yh9.k.b("create SessionState with cached mediaInfo and mediaStatus", new Object[0]);
+                    MediaInfo d = a.d();
+                    b67 e = a.e();
+                    if (d != null && e != null) {
+                        Boolean bool = Boolean.TRUE;
+                        long a2 = a.a();
+                        wz6 wz6Var = e.M;
+                        double d2 = e.d;
+                        if (Double.compare(d2, 2.0d) > 0 || Double.compare(d2, 0.5d) < 0) {
+                            jh6.j("playbackRate must be between PLAYBACK_RATE_MIN and PLAYBACK_RATE_MAX");
+                            return;
+                        }
+                        hiaVar = new hia(new dz6(d, wz6Var, bool, a2, d2, e.w, e.F, null, null, null, null, 0L), null);
+                    }
+                    TaskCompletionSource taskCompletionSource = a.g;
+                    if (hiaVar != null) {
+                        taskCompletionSource.setResult(hiaVar);
                     } else {
-                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
-                        tndVar = queryLocalInterface2 instanceof tnd ? (tnd) queryLocalInterface2 : new tnd(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                        taskCompletionSource.setException(new kmd());
                     }
-                    T2.recycle();
-                    gha ghaVar = new gha(tndVar, context);
-                    this.c = ghaVar;
-                    r4f.g("PrecacheManager", "The log tag cannot be null or empty.");
-                    drd drdVar = this.j;
-                    if (drdVar != null) {
-                        drdVar.f = ghaVar;
-                        drdVar.c.post(new oqd(drdVar, b));
+                    task = a.g.getTask();
+                } else {
+                    task = Tasks.forException(new kmd());
+                }
+                task.addOnSuccessListener(new ehd(vrdVar, b2)).addOnFailureListener(new dk9((Object) vrdVar, (byte) 24));
+                vrdVar.c.postDelayed(vrdVar.d, 10000L);
+                return;
+            case 3:
+                a();
+                return;
+            case 4:
+                b();
+                return;
+            default:
+                nsf nsfVar = (nsf) this.b;
+                oy oyVar = (oy) this.c;
+                ljf ljfVar = (ljf) this.d;
+                String str2 = (String) this.e;
+                rg4 rg4Var = (rg4) oyVar.c;
+                rg4Var.b = ljfVar;
+                wqf wqfVar = (wqf) rg4Var.a;
+                if (wqfVar != null) {
+                    str = wqfVar.d;
+                    int i2 = aqe.a;
+                    if (str != null) {
+                        break;
                     }
-                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
-                    s1e s1eVar = new s1e(context, newFixedThreadPool instanceof ppf ? (ppf) newFixedThreadPool : newFixedThreadPool instanceof ScheduledExecutorService ? new cqf((ScheduledExecutorService) newFixedThreadPool) : new ppf(newFixedThreadPool));
-                    r4f.g("BaseNetUtils", "The log tag cannot be null or empty.");
-                    ConnectivityManager connectivityManager = s1eVar.c;
-                    s1e.j.b("Start monitoring connectivity changes", new Object[0]);
-                    if (!s1eVar.f && connectivityManager != null && js.b(s1eVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
-                        Network activeNetwork = connectivityManager.getActiveNetwork();
-                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
-                            s1eVar.a(activeNetwork, linkProperties);
-                        }
-                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), s1eVar.b);
-                        s1eVar.f = true;
-                    }
-                    ujd ujdVar = new ujd();
-                    this.g = ujdVar;
-                    try {
-                        hkd hkdVar3 = (hkd) a;
-                        Parcel R = hkdVar3.R();
-                        ntd.d(R, ujdVar);
-                        hkdVar3.V(R, 3);
-                        ujdVar.b.add(this.h.a);
-                        if (!DesugarCollections.unmodifiableList(re1Var.x).isEmpty()) {
-                            zi6 zi6Var = l;
-                            Log.i(zi6Var.a, zi6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
-                            xnd xndVar = this.h;
-                            List unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
-                            xndVar.getClass();
-                            xnd.f.b(xg4.n(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
-                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
-                            Iterator it2 = unmodifiableList.iterator();
-                            while (it2.hasNext()) {
-                                linkedHashSet.add(xef.a((String) it2.next()));
-                            }
-                            xnd.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(xndVar.c.keySet())), new Object[0]);
-                            HashMap hashMap2 = new HashMap();
-                            synchronized (xndVar.c) {
-                                for (String str2 : linkedHashSet) {
-                                    ond ondVar = (ond) xndVar.c.get(xef.a(str2));
-                                    if (ondVar != null) {
-                                        hashMap2.put(str2, ondVar);
-                                    }
+                }
+                str = "NA";
+                l6f l6fVar = new l6f();
+                l6fVar.a = nsfVar.a;
+                l6fVar.b = nsfVar.b;
+                synchronized (nsf.class) {
+                    rrdVar = nsf.k;
+                    if (rrdVar == null) {
+                        mh6 a3 = g8e.a(Resources.getSystem().getConfiguration());
+                        Object[] objArr = new Object[4];
+                        int i3 = 0;
+                        while (i < a3.a.size()) {
+                            Locale locale = a3.a.get(i);
+                            h33 h33Var = hp2.a;
+                            String languageTag = locale.toLanguageTag();
+                            languageTag.getClass();
+                            int i4 = i3 + 1;
+                            int length = objArr.length;
+                            if (length < i4) {
+                                int i5 = length + (length >> 1) + 1;
+                                if (i5 < i4) {
+                                    i5 = Integer.highestOneBit(i3) << 1;
                                 }
-                                xndVar.c.clear();
-                                xndVar.c.putAll(hashMap2);
+                                if (i5 < 0) {
+                                    i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                                }
+                                objArr = Arrays.copyOf(objArr, i5);
                             }
-                            xnd.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(xndVar.c.keySet())), new Object[0]);
-                            synchronized (xndVar.d) {
-                                xndVar.d.clear();
-                                xndVar.d.addAll(linkedHashSet);
-                            }
-                            xndVar.m();
+                            objArr[i3] = languageTag;
+                            i++;
+                            i3 = i4;
                         }
-                        wd4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new rgd((Object) this, (byte) 7));
-                        nrb b2 = orb.b();
-                        b2.a = new sg9((g45) wd4Var, (Object) new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, (byte) 28);
-                        b2.c = new eb4[]{qrd.d};
-                        b2.b = false;
-                        b2.d = (char) 8427;
-                        wd4Var.e(0, b2.a()).addOnSuccessListener(new eid(this));
-                    } catch (RemoteException e) {
-                        du3.e("Failed to call addAppVisibilityListener", e);
-                        throw null;
-                    }
-                } catch (RemoteException e2) {
-                    du3.e("Failed to call getSessionManagerImpl", e2);
-                    throw null;
-                }
-            } catch (RemoteException e3) {
-                du3.e("Failed to call getDiscoveryManagerImpl", e3);
-                throw null;
-            }
-        } catch (RemoteException e4) {
-            du3.e("Failed to call newCastContextImpl", e4);
-            throw null;
-        }
-    }
-
-    public static oe1 c(Context context) {
-        r4f.e("Must be called from the main thread.");
-        if (n == null) {
-            synchronized (m) {
-                if (n == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    ChromecastOptionsProvider d = d(applicationContext);
-                    re1 castOptions = d.getCastOptions(applicationContext);
-                    wd4 wd4Var = new wd4(applicationContext, wd4.u, po.g, f45.c);
-                    try {
-                        n = new oe1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new upd(applicationContext, z07.d(applicationContext), castOptions, wd4Var), wd4Var);
-                    } catch (vl7 e) {
-                        throw new RuntimeException(e);
+                        rrdVar = znd.m(i3, objArr);
+                        nsf.k = rrdVar;
                     }
                 }
-            }
-        }
-        return n;
-    }
-
-    public static ChromecastOptionsProvider d(Context context) {
-        try {
-            x73 a = ubd.a(context);
-            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-            if (bundle == null) {
-                l.c(new Object[0]);
-            }
-            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
-            if (string != null) {
-                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
-            }
-            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
-        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
-            du3.e("Failed to initialize CastContext.", e);
-            return null;
+                l6fVar.k = rrdVar;
+                l6fVar.g = Boolean.TRUE;
+                l6fVar.d = str;
+                l6fVar.c = str2;
+                l6fVar.e = nsfVar.f.isSuccessful() ? (String) nsfVar.f.getResult() : nsfVar.d.a();
+                l6fVar.i = 10;
+                l6fVar.j = Integer.valueOf(nsfVar.h);
+                oyVar.d = l6fVar;
+                nsfVar.c.a(oyVar);
+                return;
         }
     }
 
-    public final r07 a() {
-        r4f.e("Must be called from the main thread.");
-        try {
-            hkd hkdVar = (hkd) this.b;
-            Parcel T = hkdVar.T(hkdVar.R(), 1);
-            Bundle bundle = (Bundle) ntd.a(T, Bundle.CREATOR);
-            T.recycle();
-            return r07.b(bundle);
-        } catch (RemoteException e) {
-            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", rkd.class.getSimpleName());
-            return null;
-        }
-    }
-
-    public final gha b() {
-        r4f.e("Must be called from the main thread.");
-        return this.c;
+    public /* synthetic */ oe1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

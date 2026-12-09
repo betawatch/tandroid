@@ -1,9 +1,9 @@
 package com.google.android.recaptcha;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public interface RecaptchaClient {
-    Object execute-0E7RQCE(RecaptchaAction recaptchaAction, long j, bz2 bz2Var);
+    Object execute-0E7RQCE(RecaptchaAction recaptchaAction, long j, gz2 gz2Var);
 
-    Object execute-gIAlu-s(RecaptchaAction recaptchaAction, bz2 bz2Var);
+    Object execute-gIAlu-s(RecaptchaAction recaptchaAction, gz2 gz2Var);
 }

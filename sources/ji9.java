@@ -1,140 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.RenderNode;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ji9 extends FrameLayout {
-    public final zm a;
-    public float b;
-    private final Path c;
-    public Boolean d;
-    public final /* synthetic */ oi9 e;
+public final class ji9 {
+    public final RenderNode a;
+    public final w41 b;
+    public final enb c = new enb();
+    public long d = 0;
+    public int e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ji9(oi9 oi9Var, Context context) {
-        super(context);
-        this.e = oi9Var;
-        this.a = new zm(250L, this, n63.h);
-        this.c = new Path();
+    public ji9(RenderNode renderNode, w41 w41Var) {
+        this.a = renderNode;
+        this.b = w41Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hhc hhcVar;
-        View[] viewArr;
-        yfc G;
-        oi9 oi9Var = this.e;
-        View[] viewPages = oi9Var.h1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int length = viewPages.length;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a() {
+        RecordingCanvas recordingCanvas;
+        int width = this.a.getWidth();
+        int height = this.a.getHeight();
+        enb enbVar = this.c;
+        enbVar.a = 0L;
         int i = 0;
-        while (i < length) {
-            View view = viewPages[i];
-            if (view == null) {
-                viewArr = viewPages;
-            } else {
-                ni9 ni9Var = (ni9) view;
-                FrameLayout frameLayout = ni9Var.e;
-                mhc mhcVar = ni9Var.f;
-                float i2 = Utilities.i(1.0f - Math.abs(ni9Var.getTranslationX() / ni9Var.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                float paddingTop = frameLayout.getPaddingTop();
-                int i3 = 0;
-                while (true) {
-                    int childCount = mhcVar.getChildCount();
-                    hhcVar = mhcVar.h3;
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    View childAt = mhcVar.getChildAt(i3);
-                    mhcVar.g3.getClass();
-                    int G2 = pe9.G(childAt);
-                    View[] viewArr2 = viewPages;
-                    if (G2 >= 0 && G2 < hhcVar.E.size() && (G = hhcVar.G(G2)) != null && G.a == 28) {
-                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
-                    }
-                    i3++;
-                    viewPages = viewArr2;
-                }
-                viewArr = viewPages;
-                this.b = (paddingTop * i2) + f2;
-                if (ni9Var.getVisibility() == 0) {
-                    mp0 mp0Var = ni9Var.h;
-                    float f3 = -mp0Var.getHeight();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= mhcVar.getChildCount()) {
-                            break;
-                        }
-                        View childAt2 = mhcVar.getChildAt(i4);
-                        mhcVar.g3.getClass();
-                        if (hhcVar.G(pe9.G(childAt2)).a == 28) {
-                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
-                            break;
-                        }
-                        i4++;
-                    }
-                    mp0Var.setTranslationY(Math.max(ul.m, f3));
+        enbVar.b = false;
+        w41 w41Var = this.b;
+        boolean z = w41Var.b;
+        cp6 cp6Var = (cp6) w41Var.c;
+        int themedColor = cp6Var.getThemedColor(nwb.d6);
+        RectF rectF = cp6Var.Z;
+        enbVar.a(themedColor);
+        enbVar.b(bna.f());
+        SparseArray sparseArray = cp6Var.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            e eVar = ((xqc) sparseArray.valueAt(i2)).a;
+            View view = eVar.fragmentView;
+            if (view != null && prc.c(view, cp6Var.b, rectF) && rectF.right > 0.0f && rectF.left < cp6Var.fragmentView.getMeasuredWidth()) {
+                bp6 bp6Var = (bp6) eVar;
+                if ((z ? bp6Var.j() : bp6Var.B()) != null) {
+                    enbVar.c(rectF.left);
+                    enbVar.c(rectF.top);
+                    enbVar.a(eVar.getClassGuid());
                 }
             }
-            i++;
-            viewPages = viewArr;
-            f = 0.0f;
         }
-        float e = this.a.e(false, this.b <= ((float) ul.m) ? 1.0f : 0.0f);
-        float f4 = ul.m;
-        float f5 = f4 * e;
-        float max = Math.max(f4, this.b) - (ul.m * e);
-        this.b = max;
-        RectF rectF = ul.P;
-        rectF.set(oi9Var.s0, max, getWidth() - oi9Var.s0, ul.M(8.0f) + getHeight());
-        float W1 = ul.W1(e, ul.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, W1, W1, oi9Var.i1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        boolean z = f5 > ((float) ul.m) / 2.0f;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = ul.B(svb.w0(svb.h5, oi9Var.H0)) > 0.721f;
-            boolean z3 = ul.B(svb.v(svb.w0(svb.s8, oi9Var.H0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
+        long j = enbVar.b ? -1L : enbVar.a;
+        boolean z2 = (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) ? false : true;
+        this.e = width;
+        this.f = height;
+        this.d = j;
+        if (z2) {
+            RecordingCanvas beginRecording = this.a.beginRecording();
+            View view2 = cp6Var.fragmentView;
+            SparseArray sparseArray2 = cp6Var.a;
+            RectF rectF2 = cp6Var.Z;
+            int measuredWidth = view2.getMeasuredWidth();
+            int measuredHeight = cp6Var.fragmentView.getMeasuredHeight();
+            beginRecording.drawColor(cp6Var.getThemedColor(nwb.d6));
+            int size2 = sparseArray2.size();
+            while (i < size2) {
+                e eVar2 = ((xqc) sparseArray2.valueAt(i)).a;
+                View view3 = eVar2.fragmentView;
+                if (view3 != null && prc.c(view3, cp6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < cp6Var.fragmentView.getMeasuredWidth()) {
+                    bp6 bp6Var2 = (bp6) eVar2;
+                    v45 j2 = z ? bp6Var2.j() : bp6Var2.B();
+                    if (j2 != null) {
+                        beginRecording.save();
+                        beginRecording.translate(rectF2.left, rectF2.top);
+                        recordingCanvas = beginRecording;
+                        j2.J(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
+                        recordingCanvas.restore();
+                        i++;
+                        beginRecording = recordingCanvas;
+                    }
+                }
+                recordingCanvas = beginRecording;
+                i++;
+                beginRecording = recordingCanvas;
             }
-            ul.p3(oi9Var.getWindow(), z2);
+            this.a.endRecording();
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.e.dismiss();
-        return true;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

@@ -1,35 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ka0 {
-    public ma0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class ka0 extends u13 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final long d;
+    public final int e;
 
-    public final la0 a() {
-        ma0 ma0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (ma0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new la0(ma0Var, str, str2, this.d);
+    public ka0(String str, int i, String str2, long j, long j2) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (obj instanceof u13) {
+            ka0 ka0Var = (ka0) ((u13) obj);
+            if (this.a == ka0Var.a && this.b.equals(ka0Var.b)) {
+                String str = ka0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == ka0Var.d && this.e == ka0Var.e) {
+                        return true;
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
-        }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        int hashCode = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        long j2 = this.d;
+        return ((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return op9.l(sb, this.e, "}");
     }
 }

@@ -1,45 +1,84 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e61 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g61 b;
+public class e61 {
+    public View a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public byte e;
+    public Runnable f;
+    public ValueAnimator g;
+    public final float h;
+    public boolean i;
+    public float j;
 
-    public /* synthetic */ e61(g61 g61Var, byte b) {
-        this.a = b;
-        this.b = g61Var;
+    public e61(x48 x48Var) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = x48Var;
+        this.b = 1.5f;
+        this.c = 1.0f;
+        this.d = 2.0f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        g61 g61Var = this.b;
-        switch (b) {
-            case 0:
-                g61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                g61Var.invalidate();
-                break;
-            case 1:
-                g61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g61Var.invalidate();
-                break;
-            case 2:
-                g61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g61Var.invalidate();
-                break;
-            case 3:
-                g61Var.getClass();
-                g61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g61Var.invalidate();
-                break;
-            default:
-                g61Var.getClass();
-                g61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g61Var.invalidate();
-                break;
+    public final float a(float f) {
+        return bh4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+    }
+
+    public void b() {
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
         }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.i != z) {
+            this.i = z;
+            ValueAnimator valueAnimator = this.g;
+            this.g = null;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
+            this.g = ofFloat;
+            ofFloat.addUpdateListener(new g0(this, (byte) 24));
+            this.g.addListener(new a8((byte) 9, (Object) this, z));
+            boolean z2 = this.i;
+            ValueAnimator valueAnimator2 = this.g;
+            if (z2) {
+                valueAnimator2.setInterpolator(t63.f);
+                this.g.setDuration((long) (this.b * 60.0f));
+                this.g.setStartDelay(0L);
+            } else {
+                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
+                this.g.setDuration((long) (this.c * 350.0f));
+                this.g.setStartDelay(this.e);
+            }
+            this.g.start();
+        }
+    }
+
+    public e61(View view, float f, float f2) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = view;
+        this.c = f;
+        this.b = f;
+        this.d = f2;
+    }
+
+    public e61(View view) {
+        this(view, 1.0f, 5.0f);
     }
 }

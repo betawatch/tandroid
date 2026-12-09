@@ -1,95 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.os.Build;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jc3 {
-    public final Context a;
-    public Boolean b;
+public final /* synthetic */ class jc3 implements ud6 {
+    public final /* synthetic */ byte a;
 
-    public jc3(Context context) {
-        this.a = context == null ? null : context.getApplicationContext();
+    @Override // ud6
+    public final void invoke(Object obj) {
+        pk pkVar = (pk) obj;
+        switch (this.a) {
+            case 0:
+                pkVar.getClass();
+                break;
+            case 1:
+                pkVar.getClass();
+                break;
+            case 2:
+                pkVar.getClass();
+                break;
+            case 3:
+                pkVar.getClass();
+                break;
+            case 4:
+                pkVar.getClass();
+                break;
+            case 5:
+                pkVar.getClass();
+                break;
+            case 6:
+                pkVar.getClass();
+                break;
+            case 7:
+                pkVar.getClass();
+                break;
+            case 8:
+                pkVar.getClass();
+                break;
+            case 9:
+                pkVar.getClass();
+                break;
+            case 10:
+                pkVar.getClass();
+                break;
+            case 11:
+                pkVar.getClass();
+                break;
+            case 12:
+                pkVar.getClass();
+                break;
+            case 13:
+                pkVar.getClass();
+                break;
+            case 14:
+                pkVar.getClass();
+                break;
+            case 15:
+                pkVar.getClass();
+                break;
+            case 16:
+                pkVar.getClass();
+                break;
+            case 17:
+                pkVar.getClass();
+                break;
+            case 18:
+                pkVar.getClass();
+                break;
+            case 19:
+                pkVar.getClass();
+                break;
+            case 20:
+                pkVar.getClass();
+                break;
+            case 21:
+                pkVar.getClass();
+                break;
+            case 22:
+                pkVar.getClass();
+                break;
+            case 23:
+                pkVar.getClass();
+                break;
+            case 24:
+                pkVar.getClass();
+                break;
+            case 25:
+                pkVar.getClass();
+                break;
+            case 26:
+                pkVar.getClass();
+                break;
+            case 27:
+                pkVar.getClass();
+                break;
+            case 28:
+                pkVar.getClass();
+                break;
+            default:
+                pkVar.getClass();
+                break;
+        }
     }
 
-    public final o10 a(t00 t00Var, or4 or4Var) {
-        Boolean bool;
-        boolean booleanValue;
-        or4Var.getClass();
-        int i = or4Var.P;
-        t00Var.getClass();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 29 || i == -1) {
-            return o10.d;
-        }
-        Boolean bool2 = this.b;
-        if (bool2 != null) {
-            booleanValue = bool2.booleanValue();
-        } else {
-            Context context = this.a;
-            if (context != null) {
-                String parameters = m10.e(context).getParameters("offloadVariableRateSupported");
-                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
-                this.b = bool;
-            } else {
-                bool = Boolean.FALSE;
-                this.b = bool;
-            }
-            booleanValue = bool.booleanValue();
-        }
-        String str = or4Var.t;
-        str.getClass();
-        int c = al7.c(str, or4Var.l);
-        if (c == 0 || i2 < dkc.s(c)) {
-            return o10.d;
-        }
-        int i3 = or4Var.O;
-        if (i3 == -1) {
-            i3 = dkc.t(or4Var.N);
-        }
-        if (i3 == 0) {
-            return o10.d;
-        }
-        try {
-            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
-            if (i2 >= 33) {
-                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, t00Var.b());
-                if ((directPlaybackSupport & 1) == 0) {
-                    return o10.d;
-                }
-                r4 = (directPlaybackSupport & 3) == 3;
-                n10 n10Var = new n10();
-                n10Var.a = true;
-                n10Var.b = r4;
-                n10Var.c = booleanValue;
-                return n10Var.a();
-            }
-            if (i2 < 31) {
-                if (!AudioManager.isOffloadedPlaybackSupported(build, t00Var.b())) {
-                    return o10.d;
-                }
-                n10 n10Var2 = new n10();
-                n10Var2.a = true;
-                n10Var2.c = booleanValue;
-                return n10Var2.a();
-            }
-            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, t00Var.b());
-            if (playbackOffloadSupport == 0) {
-                return o10.d;
-            }
-            n10 n10Var3 = new n10();
-            if (i2 > 32 && playbackOffloadSupport == 2) {
-                r4 = true;
-            }
-            n10Var3.a = true;
-            n10Var3.b = r4;
-            n10Var3.c = booleanValue;
-            return n10Var3.a();
-        } catch (IllegalArgumentException unused) {
-            return o10.d;
-        }
+    public /* synthetic */ jc3(ok okVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ jc3(ok okVar, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ jc3(ok okVar, Object obj, Object obj2, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ jc3(ok okVar, String str, long j, long j2) {
+        this.a = (byte) 6;
     }
 }

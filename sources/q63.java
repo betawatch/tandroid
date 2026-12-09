@@ -1,27 +1,28 @@
 // default package
 
-import java.util.List;
+import android.security.keystore.KeyGenParameterSpec;
+import javax.crypto.KeyGenerator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class q63 {
-    public static final h61 c = new h61(new t41(2), jp7.b);
-    public static final q63 d;
-    public static final String e;
-    public static final String f;
-    public final ig9 a;
-    public final long b;
-
-    static {
-        ws5 ws5Var = ys5.b;
-        d = new q63(0L, ig9.e);
-        String str = dkc.a;
-        e = "0";
-        f = "1";
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public abstract class q63 {
+    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
+        return builder.build();
     }
 
-    public q63(long j, List list) {
-        this.a = ys5.w(c, list);
-        this.b = j;
+    public static KeyGenParameterSpec.Builder b(String str, int i) {
+        return new KeyGenParameterSpec.Builder(str, i);
+    }
+
+    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        keyGenerator.init(keyGenParameterSpec);
+    }
+
+    public static void d(KeyGenParameterSpec.Builder builder) {
+        builder.setBlockModes("CBC");
+    }
+
+    public static void e(KeyGenParameterSpec.Builder builder) {
+        builder.setEncryptionPaddings("PKCS7Padding");
     }
 }

@@ -1,30 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a13 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fe1 b;
-    public final /* synthetic */ md1 c;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
+import java.util.Collections;
+import java.util.List;
 
-    public /* synthetic */ a13(fe1 fe1Var, md1 md1Var, byte b) {
-        this.a = b;
-        this.b = fe1Var;
-        this.c = md1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class a13 {
+    public final y83 a;
+    public final j37 b;
+
+    public a13(y83 y83Var, rg4 rg4Var) {
+        this.a = y83Var;
+        this.b = new j37(rg4Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        md1 md1Var = this.c;
-        fe1 fe1Var = this.b;
-        switch (b) {
-            case 0:
-                fe1Var.a(md1Var);
-                break;
-            default:
-                fe1Var.a(md1Var);
-                break;
+    public final String a(String str) {
+        String substring;
+        j37 j37Var = this.b;
+        synchronized (j37Var) {
+            if (Objects.equals((String) j37Var.c, str)) {
+                return (String) j37Var.d;
+            }
+            rg4 rg4Var = (rg4) j37Var.b;
+            z03 z03Var = j37.n;
+            File file = new File((File) rg4Var.d, str);
+            file.mkdirs();
+            List g = rg4.g(file.listFiles(z03Var));
+            if (g.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(g, j37.r)).getName().substring(4);
+            }
+            return substring;
+        }
+    }
+
+    public final void b(String str) {
+        j37 j37Var = this.b;
+        synchronized (j37Var) {
+            if (!Objects.equals((String) j37Var.c, str)) {
+                j37.g0((rg4) j37Var.b, str, (String) j37Var.d);
+                j37Var.c = str;
+            }
         }
     }
 }

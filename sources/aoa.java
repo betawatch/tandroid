@@ -1,43 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class aoa extends ue9 {
-    public final /* synthetic */ qna a;
-    public final /* synthetic */ rna b;
-    public final /* synthetic */ oqa c;
+public final /* synthetic */ class aoa implements vd, kl7 {
+    public final /* synthetic */ kra a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public aoa(oqa oqaVar, qna qnaVar, rna rnaVar) {
-        this.c = oqaVar;
-        this.a = qnaVar;
-        this.b = rnaVar;
+    public /* synthetic */ aoa(kra kraVar, TL_stories.StoryItem storyItem) {
+        this.a = kraVar;
+        this.b = storyItem;
     }
 
-    @Override // ue9
-    public final void a(RecyclerView recyclerView, int i) {
-        this.c.e1 = i != 0;
+    @Override // kl7
+    public final void a(String str) {
+        this.a.C0(this.b, str);
     }
 
-    @Override // ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        oqa oqaVar = this.c;
-        dqa[] dqaVarArr = oqaVar.w1;
-        rna rnaVar = this.b;
-        qna qnaVar = this.a;
-        oqaVar.A(qnaVar, (ce9) recyclerView, rnaVar);
-        if (i2 != 0 && ((i4 = oqaVar.n0[0].F) == 0 || i4 == 5)) {
-            dqaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = qnaVar.F) == 0 || oqa.m0(i3))) {
-            oqa.q1(qnaVar, dqaVarArr, true);
-        }
-        qnaVar.h.Q0(true);
-        if (qnaVar.G != null) {
-            qnaVar.invalidate();
-        }
+    @Override // vd
+    public final void m(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        kra kraVar = this.a;
+        e eVar = kraVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, kraVar.m1);
+        m41.b0(eVar).Q(R.raw.ic_delete, 36, kh6.G(1, "StoriesDeleted", new Object[0])).j();
+        kraVar.F(false);
     }
 }

@@ -1,43 +1,55 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class soa implements jma {
-    public final /* synthetic */ oqa a;
+public final class soa extends sf9 {
+    public final /* synthetic */ loa a;
+    public final /* synthetic */ kra b;
 
-    public soa(oqa oqaVar) {
-        this.a = oqaVar;
+    public soa(kra kraVar, loa loaVar) {
+        this.b = kraVar;
+        this.a = loaVar;
     }
 
-    @Override // jma
-    public final void a(TLRPC.WebPage webPage, k97 k97Var) {
-        oqa oqaVar = this.a;
-        rx3.D0(oqaVar.y1, k97Var, oqaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // jma
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override // jma
-    public final void c(String str, boolean z) {
-        oqa oqaVar = this.a;
-        e eVar = oqaVar.y1;
-        if (!z) {
-            oqaVar.c1(str);
+    @Override // sf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, fg9 fg9Var) {
+        loa loaVar = this.a;
+        if (loaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            moa moaVar = loaVar.x;
+            moaVar.z1();
+            if (S <= moaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = bm.M(2.0f);
+            }
+            rect.right = loaVar.x.C1(S) ? 0 : bm.M(2.0f);
             return;
         }
-        qy0 i = er8.i(eVar.getParentActivity(), false, 1, null);
-        i.O = str;
-        i.P = false;
-        CharSequence[] charSequenceArr = {fg6.M0(2131747492, "Open"), fg6.M0(2131751725, "Copy")};
-        ci ciVar = new ci((Object) this, (Object) str, (byte) 13);
-        i.L = charSequenceArr;
-        i.K = ciVar;
-        eVar.showDialog(i);
+        if (!(view instanceof ora)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
+        }
+        ora oraVar = (ora) view;
+        loaVar.h.getClass();
+        int S2 = RecyclerView.S(oraVar);
+        int i = loaVar.x.J;
+        oraVar.b0 = S2 < i;
+        int i2 = S2 % i;
+        oraVar.W = i2 == 0;
+        oraVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

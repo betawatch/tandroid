@@ -1,237 +1,64 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class yua extends c99 {
-    public int c1;
-    public int d1;
-    public int e1;
-    public Bitmap f1;
-    public final RLottieNative[] g1;
-    public final int[] h1;
-    public final int[] i1;
-    public final RLottieNative[] j1;
-    public final int[] k1;
-    public final int[] l1;
-    public boolean m1;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class yua extends yh0 {
+    public final int F;
+    public final ur4 G;
+    public long H;
+    public boolean I;
 
-    public yua(String str, int i, int i2) {
-        super(str, i, i2);
-        this.g1 = new RLottieNative[5];
-        this.h1 = new int[5];
-        this.i1 = new int[5];
-        this.j1 = new RLottieNative[3];
-        this.k1 = new int[3];
-        this.l1 = new int[3];
+    public yua(q93 q93Var, w93 w93Var, ur4 ur4Var, int i, Object obj, long j, long j2, long j3, int i2, ur4 ur4Var2) {
+        super(q93Var, w93Var, ur4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.F = i2;
+        this.G = ur4Var2;
     }
 
-    public static int T(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i != 1) {
-            return i != 2 ? 4 : 3;
-        }
-        return 2;
-    }
-
-    public final void S(boolean z) {
+    @Override // jg6
+    public final void a() {
+        mab mabVar = this.r;
+        jj2 jj2Var = this.y;
+        jj2Var.getClass();
         int i = 0;
-        int i2 = 0;
-        while (true) {
-            RLottieNative[] rLottieNativeArr = this.g1;
-            if (i2 >= rLottieNativeArr.length) {
-                break;
-            }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.n0) {
-                    this.n0 = null;
-                }
-                this.g1[i2].d();
-                this.g1[i2] = null;
-            }
-            i2++;
-        }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.j1;
-            if (i >= rLottieNativeArr2.length) {
-                return;
-            }
-            RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-            if (rLottieNative2 != null) {
-                if (z && rLottieNative2 == this.V0) {
-                    this.V0 = null;
-                }
-                this.j1[i].d();
-                this.j1[i] = null;
-            }
-            i++;
-        }
-    }
-
-    @Override // c99, d99
-    public final int e() {
-        if (this.m0) {
-            return 3;
-        }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
-    }
-
-    @Override // c99, d99
-    public final void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null) {
-                S(false);
+        for (v0a v0aVar : (v0a[]) jj2Var.c) {
+            if (v0aVar.I != 0) {
+                v0aVar.I = 0L;
+                v0aVar.C = true;
             }
         }
-        if (this.n0 == null && this.V0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        E();
-    }
-
-    @Override // c99, d99
-    public final int x(Bitmap bitmap, boolean z) {
-        if (this.f1 == null) {
-            try {
-                this.f1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                if4.g(th, true);
-                return 2;
+        jac L = jj2Var.L(this.F);
+        L.g(this.G);
+        try {
+            long open = mabVar.open(this.b.b(this.H));
+            if (open != -1) {
+                open += this.H;
             }
-        }
-        int i = -1;
-        if (this.K == 1) {
-            int i2 = 0;
+            md3 md3Var = new md3(mabVar, this.H, open);
             while (true) {
-                RLottieNative[] rLottieNativeArr = this.g1;
-                if (i2 >= rLottieNativeArr.length) {
-                    break;
+                long j = this.H;
+                if (i == -1) {
+                    L.a(this.h, 1, (int) j, 0, null);
+                    pqe.a(mabVar);
+                    this.I = true;
+                    return;
                 }
-                i = rLottieNativeArr[i2].c(this.i1[i2], this.f1, i2 == 0);
-                if (i2 != 0) {
-                    int[] iArr = this.i1;
-                    int i3 = iArr[i2] + 1;
-                    if (i3 < this.h1[i2]) {
-                        iArr[i2] = i3;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.O = false;
-                        if (this.V0 != null) {
-                            this.K = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
+                this.H = j + i;
+                i = L.f(md3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
             }
-        } else {
-            if (this.Y0) {
-                int i4 = 0;
-                while (true) {
-                    int[] iArr2 = this.l1;
-                    if (i4 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i4] = this.k1[i4] - 1;
-                    i4++;
-                }
-            }
-            if (this.m1) {
-                int[] iArr3 = this.i1;
-                int i5 = iArr3[0] + 1;
-                if (i5 < this.h1[0]) {
-                    iArr3[0] = i5;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.g1[0].c(Math.max(this.i1[0], 0), this.f1, true);
-            int i6 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.j1;
-                if (i6 >= rLottieNativeArr2.length) {
-                    break;
-                }
-                RLottieNative rLottieNative = rLottieNativeArr2[i6];
-                int i7 = this.l1[i6];
-                if (i7 < 0) {
-                    i7 = this.k1[i6] - 1;
-                }
-                rLottieNative.c(i7, this.f1, false);
-                if (!this.O) {
-                    int[] iArr4 = this.l1;
-                    int i8 = iArr4[i6] + 1;
-                    if (i8 < this.k1[i6]) {
-                        iArr4[i6] = i8;
-                    } else {
-                        iArr4[i6] = -1;
-                    }
-                }
-                i6++;
-            }
-            int c = this.g1[4].c(this.i1[4], this.f1, false);
-            int[] iArr5 = this.i1;
-            int i9 = iArr5[4] + 1;
-            if (i9 < this.h1[4]) {
-                iArr5[4] = i9;
-            }
-            int[] iArr6 = this.l1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.O = true;
-                this.N++;
-            }
-            int i10 = this.c1;
-            int i11 = this.e1;
-            if (i10 != i11 || i11 != this.d1) {
-                this.i1[0] = -1;
-            } else if (this.l1[0] == this.k1[0] - 100) {
-                this.m1 = true;
-                if (i10 == 5) {
-                    WeakReference weakReference = this.I;
-                    Runnable runnable = weakReference == null ? null : (Runnable) weakReference.get();
-                    if (runnable != null) {
-                        ul.e3(runnable);
-                    }
-                }
-            }
-            i = c;
-        }
-        if (i < 0) {
-            return 2;
-        }
-        Utilities.copyBitmaps(this.f1, bitmap);
-        return 1;
-    }
-
-    @Override // c99, d99
-    public final void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-        } else if (this.Q != null) {
-            this.W = true;
-        } else {
-            S(true);
-            A();
+        } catch (Throwable th) {
+            pqe.a(mabVar);
+            throw th;
         }
     }
 
-    @Override // c99, d99
-    public final void d() {
+    @Override // bs6
+    public final boolean d() {
+        return this.I;
+    }
+
+    @Override // jg6
+    public final void c() {
     }
 }

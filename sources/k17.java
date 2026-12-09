@@ -1,23 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface k17 {
-    void a(int i, mga mgaVar);
+public final class k17 extends ig9 {
+    public final TextView v;
 
-    void b(int i);
-
-    void c(int i, int i2, int i3);
-
-    void d(int i, g76 g76Var);
-
-    void e();
-
-    void f(int i, tm8 tm8Var);
-
-    void g(int i, lha lhaVar);
-
-    void h(int i, en8 en8Var, tm8 tm8Var, boolean z, boolean z2);
-
-    void i(int i, iha ihaVar, boolean z, boolean z2, int i2);
+    public k17(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
+    }
 }

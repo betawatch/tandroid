@@ -1,15 +1,44 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class dm3 extends fn3 {
-    public final /* synthetic */ im3 f;
+public final class dm3 extends View {
+    public final Paint a;
+    public final Matrix b;
+    public LinearGradient c;
+    public int d;
+    public float e;
+    public float f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dm3(im3 im3Var, Context context) {
+    public dm3(Context context) {
         super(context);
-        this.f = im3Var;
+        this.a = new Paint(1);
+        this.b = new Matrix();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    }
+
+    public void setColor(int i) {
+        if (this.d != i) {
+            this.d = i;
+            int alpha = Color.alpha(i);
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, (alpha * dv7.H3) / dv7.d4), vo2.o(i, (alpha * dv7.V2) / dv7.d4), vo2.o(i, (alpha * dv7.Z1) / dv7.d4), vo2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
+            this.c = linearGradient;
+            this.a.setShader(linearGradient);
+            this.c.setLocalMatrix(this.b);
+            invalidate();
+        }
     }
 }

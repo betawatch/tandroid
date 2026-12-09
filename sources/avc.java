@@ -1,31 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class avc extends AnimatorListenerAdapter {
+public final /* synthetic */ class avc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cvc b;
+    public final /* synthetic */ bvc b;
 
-    public /* synthetic */ avc(cvc cvcVar, byte b) {
+    public /* synthetic */ avc(bvc bvcVar, byte b) {
         this.a = b;
-        this.b = cvcVar;
+        this.b = bvcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        cvc cvcVar = this.b;
+        bvc bvcVar = this.b;
         switch (b) {
             case 0:
-                cvcVar.r = 0;
-                cvcVar.invalidate();
+                bvcVar.getClass();
+                bvcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.a(bvcVar.S, bvcVar.T);
                 break;
             default:
-                cvcVar.s = 0;
-                cvcVar.invalidate();
+                bvcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.invalidate();
                 break;
         }
     }

@@ -1,121 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.widget.ImageView;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class wk4 extends FrameLayout implements kvb {
-    public final nvb a;
-    public final gf0 b;
-    public final TextView c;
-    public uo2 d;
-    public xk4 e;
+public final class wk4 extends FrameLayout implements fwb {
+    public qua a;
+    public ImageView b;
+    public zo2 c;
+    public int d;
+    public int e;
 
-    public wk4(Context context, nvb nvbVar) {
-        super(context);
-        this.a = nvbVar;
-        gf0 gf0Var = new gf0(context);
-        this.b = gf0Var;
-        addView(gf0Var, n0f.c(30.0f, 30));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        addView(textView, n0f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
-        updateColors();
-    }
-
-    public void setData(xk4 xk4Var) {
-        this.e = xk4Var;
-        gf0 gf0Var = this.b;
-        gf0Var.getImageReceiver().f();
-        byte b = xk4Var.d;
-        String str = xk4Var.c;
-        TextView textView = this.c;
-        nvb nvbVar = this.a;
-        if (b == 7) {
-            uo2 M = svb.M(ul.M(32.0f), R.drawable.chats_archive);
-            this.d = M;
-            int M2 = ul.M(16.0f);
-            int M3 = ul.M(16.0f);
-            M.e = M2;
-            M.f = M3;
-            svb.B1(this.d, svb.w0(svb.Di, nvbVar), false);
-            svb.B1(this.d, svb.w0(svb.Hi, nvbVar), true);
-            gf0Var.setImageDrawable(this.d);
-            textView.setText(str);
-            return;
-        }
-        uo2 M4 = svb.M(ul.M(32.0f), xk4Var.a);
-        this.d = M4;
-        int i = svb.Di;
-        svb.B1(M4, svb.w0(i, nvbVar), false);
-        uo2 uo2Var = this.d;
-        int i2 = svb.Hi;
-        svb.B1(uo2Var, svb.w0(i2, nvbVar), true);
-        if (xk4Var.d == 4) {
-            TLObject tLObject = xk4Var.f;
-            if (tLObject instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) tLObject;
-                if (uic.h(uic.t0).f().id == user.id) {
-                    uo2 M5 = svb.M(ul.M(32.0f), R.drawable.chats_saved);
-                    int M6 = ul.M(16.0f);
-                    int M7 = ul.M(16.0f);
-                    M5.e = M6;
-                    M5.f = M7;
-                    svb.B1(M5, svb.w0(i, nvbVar), false);
-                    svb.B1(M5, svb.w0(i2, nvbVar), true);
-                    gf0Var.setImageDrawable(M5);
-                } else {
-                    gf0Var.getImageReceiver().q0(ul.M(16.0f));
-                    gf0Var.getImageReceiver().U(user, this.d, null);
-                }
-            } else if (tLObject instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                gf0Var.getImageReceiver().q0(ul.M(se2.Y(chat) ? 10.0f : 16.0f));
-                gf0Var.getImageReceiver().U(chat, this.d, null);
-            }
-        } else {
-            gf0Var.setImageDrawable(this.d);
-        }
-        textView.setText(str);
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        xk4 xk4Var;
-        boolean z = getBackground() instanceof ShapeDrawable;
-        nvb nvbVar = this.a;
-        if (z) {
-            svb.C1(svb.w0(svb.Ri, nvbVar), getBackground());
-            invalidate();
-        } else {
-            setBackground(svb.b0(ul.M(28.0f), svb.w0(svb.Ri, nvbVar)));
-        }
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setTextColor(svb.w0(svb.G6, nvbVar));
-        }
-        uo2 uo2Var = this.d;
-        if (uo2Var == null || (xk4Var = this.e) == null) {
-            return;
-        }
-        if (xk4Var.d == 7) {
-            svb.B1(uo2Var, svb.w0(svb.Di, nvbVar), false);
-            svb.B1(this.d, svb.w0(svb.Hi, nvbVar), true);
-        } else {
-            svb.B1(uo2Var, svb.w0(svb.Di, nvbVar), false);
-            svb.B1(this.d, svb.w0(svb.Hi, nvbVar), true);
-        }
-    }
-
-    @Override // kvb
+    @Override // fwb
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.N6));
+        hashSet.add(Integer.valueOf(nwb.k7));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        qua quaVar = this.a;
+        int textHeight = ((i4 - i2) - quaVar.getTextHeight()) / 2;
+        if (kh6.a0) {
+            M = (getMeasuredWidth() - quaVar.getMeasuredWidth()) - bm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        } else {
+            M = bm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        }
+        quaVar.layout(M, textHeight, quaVar.getMeasuredWidth() + M, quaVar.getMeasuredHeight() + textHeight);
+        int M2 = !kh6.a0 ? bm.M(20.0f) : (i5 - imageView.getMeasuredWidth()) - bm.M(20.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(js8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, bm.M(50.0f));
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof zo2) {
+                    zo2 zo2Var = (zo2) imageView.getDrawable();
+                    int x0 = nwb.x0(null, nwb.N6, false);
+                    int x02 = nwb.x0(null, nwb.k7, false);
+                    if (zo2Var == this.c && x0 == this.d && x02 == this.e) {
+                        return;
+                    }
+                    this.c = zo2Var;
+                    this.d = x0;
+                    this.e = x02;
+                    Drawable drawable = zo2Var.a;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    Drawable drawable2 = zo2Var.b;
+                    if (drawable2 != null) {
+                        drawable2.setColorFilter(new PorterDuffColorFilter(x02, PorterDuff.Mode.MULTIPLY));
+                    }
+                    imageView.invalidate();
+                }
+            } catch (Exception e) {
+                mf4.g(e, true);
+            }
+        }
     }
 }

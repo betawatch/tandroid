@@ -1,26 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.view.ActionProvider;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class d87 extends um {
-    public final /* synthetic */ f87 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class d87 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public so4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d87(f87 f87Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = f87Var;
+    public d87(g87 g87Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
-    @Override // um, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        f87 f87Var = this.a;
-        int i6 = f87Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        f87Var.c.set((int) f, er8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    @Override // android.view.ActionProvider.VisibilityListener
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        so4 so4Var = this.b;
+        if (so4Var != null) {
+            y77 y77Var = ((c87) so4Var.b).n;
+            y77Var.h = true;
+            y77Var.p(true);
+        }
     }
 }

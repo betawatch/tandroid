@@ -1,24 +1,40 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public abstract class e1a {
-    public final String a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class e1a extends io {
+    public boolean s;
+    public final gn w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public e1a(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e1a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new gn(this);
+        getDrawable().K = true;
     }
 
-    public String a() {
-        return fg6.M0(2131743140, null);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        gn gnVar = this.w;
+        gnVar.e(false, f);
+        int i = nwb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(vo2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(nwb.n6)));
+        super.dispatchDraw(canvas);
     }
 
-    public abstract String b();
-
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
+        }
+    }
 }

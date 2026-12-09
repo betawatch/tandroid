@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public interface bo6 {
-    boolean c(co6 co6Var, boolean z);
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class bo6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
+    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
+        return bundle;
+    }
 }

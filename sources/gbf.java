@@ -1,11 +1,23 @@
 // default package
 
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class gbf {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(ul.M(f), ul.M(f2), ul.M(f3), ul.M(f4));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class gbf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof gbf) {
+            return m4f.a(null, null) && m4f.a(this.a, ((gbf) obj).a) && m4f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

@@ -1,38 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vn0 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ TLRPC.Chat b;
+public final /* synthetic */ class vn0 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ u11 c;
 
-    public /* synthetic */ vn0(m2b m2bVar, TLRPC.Chat chat) {
-        this.b = chat;
+    public /* synthetic */ vn0(AtomicBoolean atomicBoolean, u11 u11Var, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = u11Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // glc
+    public final void a(Object obj) {
         byte b = this.a;
-        TLRPC.Chat chat = this.b;
+        u11 u11Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                if (chat != null) {
-                    eh0 eh0Var = new eh0();
-                    eh0Var.a = true;
-                    LaunchActivity.Q().showAsSheet(new op0(-chat.id), eh0Var);
+                if (!atomicBoolean.get()) {
+                    u11Var.b();
                     break;
                 }
                 break;
             default:
-                m2b.b2(l9b.e0(chat, true));
+                if (!atomicBoolean.get() && u11Var != null) {
+                    u11Var.b();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ vn0(TLRPC.Chat chat) {
-        this.b = chat;
     }
 }

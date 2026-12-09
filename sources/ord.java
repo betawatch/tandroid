@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ord extends gnd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ord(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+public abstract class ord implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dgf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public boolean b() {
+        return false;
     }
 }

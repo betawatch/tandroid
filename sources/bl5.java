@@ -1,17 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bl5 {
-    public final ml5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+public final class bl5 extends ql0 {
+    public int g;
 
-    public bl5(ml5 ml5Var, long j, int i) {
-        this.a = ml5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (ml5Var instanceof jl5) && ((jl5) ml5Var).y;
+    @Override // vo6
+    public final void a(ozd ozdVar) {
+        ozdVar.g(this);
     }
 }

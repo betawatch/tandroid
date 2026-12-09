@@ -1,56 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class hjf {
-    public static String a(zqf zqfVar) {
-        StringBuilder sb = new StringBuilder(zqfVar.j());
-        for (int i = 0; i < zqfVar.j(); i++) {
-            byte h = zqfVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
+    public static tcf a;
+
+    public static synchronized whf a(dhf dhfVar) {
+        whf whfVar;
+        synchronized (hjf.class) {
+            tcf tcfVar = a;
+            if (tcfVar == null) {
+                tcfVar = new tcf((byte) 2);
+                a = tcfVar;
+            }
+            whfVar = (whf) tcfVar.c(dhfVar);
+        }
+        return whfVar;
+    }
+
+    public static /* synthetic */ boolean b(Unsafe unsafe, qpf qpfVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(qpfVar, j, obj, obj2)) {
+            if (unsafe.getObject(qpfVar, j) != obj && unsafe.getObject(qpfVar, j) != obj) {
+                return false;
             }
         }
-        return sb.toString();
+        return true;
+    }
+
+    public static synchronized whf c() {
+        whf a2;
+        synchronized (hjf.class) {
+            a2 = a(new dhf());
+        }
+        return a2;
     }
 }

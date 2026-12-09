@@ -1,38 +1,62 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.Base64;
+import j$.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class t50 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class t50 implements znb {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ t50(byte b) {
+        this.a = b;
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
+    @Override // znb
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(wkc.J("persist.audio.compressed_offload_implicit_aac"), "false"));
+            case 1:
+                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
+                if (newSingleThreadExecutor instanceof cn7) {
+                    return (cn7) newSingleThreadExecutor;
                 }
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
+                return newSingleThreadExecutor instanceof ScheduledExecutorService ? new fn7((ScheduledExecutorService) newSingleThreadExecutor) : new cn7(newSingleThreadExecutor);
+            case 2:
+                byte[] bArr = new byte[12];
+                xe3.i.nextBytes(bArr);
+                return Base64.encodeToString(bArr, 10);
+            case 3:
+                return new oe3(new kg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, rh9.h);
+            case 4:
+                String J = wkc.J("ro.vendor.api_level");
+                if (J == null) {
+                    J = "";
+                }
+                return jze.f(J);
+            case 5:
+                Resources system = Resources.getSystem();
+                int i = system.getDisplayMetrics().widthPixels;
+                try {
+                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
+                } catch (Resources.NotFoundException unused) {
+                }
+                return Integer.valueOf(i);
+            case 6:
+                try {
+                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
+                } catch (Exception e) {
+                    zma.k(e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException();
         }
-        return arrayList;
     }
 }

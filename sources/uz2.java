@@ -1,36 +1,83 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.util.Log;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class uz2 {
-    public static final uz2 a;
-    public static final uz2 b;
-    public static final uz2 c;
-    public static final uz2 d;
-    public static final uz2 e;
-    public static final /* synthetic */ uz2[] f;
+public final /* synthetic */ class uz2 implements fv4 {
+    public final /* synthetic */ byte a;
 
-    static {
-        uz2 uz2Var = new uz2("CPU_ACQUIRED", 0);
-        a = uz2Var;
-        uz2 uz2Var2 = new uz2("BLOCKING", 1);
-        b = uz2Var2;
-        uz2 uz2Var3 = new uz2("PARKING", 2);
-        c = uz2Var3;
-        uz2 uz2Var4 = new uz2("DORMANT", 3);
-        d = uz2Var4;
-        uz2 uz2Var5 = new uz2("TERMINATED", 4);
-        e = uz2Var5;
-        f = new uz2[]{uz2Var, uz2Var2, uz2Var3, uz2Var4, uz2Var5};
+    public /* synthetic */ uz2(hl5 hl5Var) {
+        this.a = (byte) 2;
     }
 
-    public static uz2 valueOf(String str) {
-        return (uz2) Enum.valueOf(uz2.class, str);
+    @Override // fv4
+    public final Object invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                rz2 rz2Var = (rz2) obj;
+                if (rz2Var instanceof wz2) {
+                    return (wz2) rz2Var;
+                }
+                return null;
+            case 1:
+                g03 g03Var = (g03) obj;
+                g03Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", g03Var);
+                return xsf.e;
+            default:
+                rp7 rp7Var = (rp7) obj;
+                Map a = rp7Var.a();
+                LinkedHashMap linkedHashMap = rp7Var.a;
+                Iterator it = a.entrySet().iterator();
+                long j = 0;
+                while (true) {
+                    if (it.hasNext()) {
+                        Map.Entry entry = (Map.Entry) it.next();
+                        if (entry.getValue() instanceof Set) {
+                            as8 as8Var = (as8) entry.getKey();
+                            Set set = (Set) entry.getValue();
+                            String c = hl5.c(System.currentTimeMillis());
+                            if (set.contains(c)) {
+                                Object[] objArr = {c};
+                                HashSet hashSet = new HashSet(1);
+                                Object obj2 = objArr[0];
+                                Objects.requireNonNull(obj2);
+                                if (hashSet.add(obj2)) {
+                                    rp7Var.c(as8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    j++;
+                                } else {
+                                    jh6.i(obj2, "duplicate element: ");
+                                }
+                            } else {
+                                as8Var.getClass();
+                                rp7Var.b();
+                                linkedHashMap.remove(as8Var);
+                            }
+                        }
+                    } else {
+                        as8 as8Var2 = hl5.c;
+                        if (j == 0) {
+                            as8Var2.getClass();
+                            rp7Var.b();
+                            linkedHashMap.remove(as8Var2);
+                        } else {
+                            rp7Var.c(as8Var2, Long.valueOf(j));
+                        }
+                    }
+                }
+                return null;
+        }
     }
 
-    public static uz2[] values() {
-        return (uz2[]) f.clone();
+    public /* synthetic */ uz2(byte b) {
+        this.a = b;
     }
 }

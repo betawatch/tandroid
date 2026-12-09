@@ -1,67 +1,58 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class m67 extends qj8 {
-    public final /* synthetic */ q67 a;
+public final class m67 extends x67 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ Object F;
 
-    public m67(q67 q67Var) {
-        this.a = q67Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m67(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
+        super(zv0Var2, frameLayout, j, true);
+        this.F = zv0Var;
     }
 
-    @Override // qj8, wj8
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            q67 q67Var = this.a;
-            if (i < q67Var.R.size()) {
-                q67Var.y.G((TLRPC.BotInlineResult) q67Var.R.get(i), z, i2);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
-    @Override // qj8, wj8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            q67 q67Var = this.a;
-            if (i < q67Var.R.size()) {
-                int childCount = q67Var.getListView().getChildCount();
-                Object obj = q67Var.R.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = q67Var.getListView().getChildAt(i2);
-                    if (childAt instanceof xy2) {
-                        xy2 xy2Var = (xy2) childAt;
-                        if (xy2Var.getResult() == obj) {
-                            imageReceiver = xy2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                xj8 xj8Var = new xj8();
-                                xj8Var.b = iArr[0];
-                                xj8Var.c = iArr[1];
-                                xj8Var.d = q67Var.getListView();
-                                xj8Var.a = imageReceiver;
-                                xj8Var.e = imageReceiver.p();
-                                xj8Var.h = imageReceiver.z();
-                                return xj8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+    @Override // x67
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((zv0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
                 }
-            }
+            default:
+                x02 x02Var = (x02) obj;
+                kbb kbbVar = x02Var.M1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        x02Var.r1.L.setText("");
+                        break;
+                    }
+                } else if (kbbVar.getVisibility() != 4) {
+                    kbbVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        return null;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m67(x02 x02Var, e eVar, my0 my0Var, long j) {
+        super(eVar, my0Var, j, false);
+        this.F = x02Var;
     }
 }

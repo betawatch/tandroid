@@ -1,31 +1,15 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ko0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mkc b;
-    public final /* synthetic */ mkc c;
+public final class ko0 {
+    public final /* synthetic */ ip0 a;
+    public final /* synthetic */ iwb b;
+    public final /* synthetic */ lo0 c;
 
-    public /* synthetic */ ko0(mkc mkcVar, mkc mkcVar2, byte b) {
-        this.a = b;
-        this.b = mkcVar;
-        this.c = mkcVar2;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                ul.e3(new rw6(tL_error, this.b, this.c));
-                break;
-            default:
-                ul.e3(new ie7(tL_error, this.b, tLObject, this.c, (byte) 9));
-                break;
-        }
+    public ko0(lo0 lo0Var, ip0 ip0Var, iwb iwbVar) {
+        this.c = lo0Var;
+        this.a = ip0Var;
+        this.b = iwbVar;
     }
 }

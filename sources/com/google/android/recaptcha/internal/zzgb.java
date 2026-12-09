@@ -4,12 +4,12 @@ import com.google.android.recaptcha.RecaptchaAction;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class zzgb implements zzdw {
     private final zzfp zza;
-    private pr2 zzb = a7e.a();
-    private final t66 zzc;
+    private ur2 zzb = t7e.a();
+    private final a86 zzc;
     private zzcg zzd;
     private zzxn zze;
     private zzdv zzf;
@@ -18,7 +18,7 @@ public final class zzgb implements zzdw {
         zzdu zzduVar;
         this.zza = zzfpVar;
         int i = zzby.zza;
-        this.zzc = q0f.b(zzfv.zza);
+        this.zzc = n1f.b(zzfv.zza);
         zzduVar = zzdv.zza;
         this.zzf = zzduVar;
     }
@@ -32,7 +32,7 @@ public final class zzgb implements zzdw {
             return true;
         }
         zzcg zzcgVar = (zzcg) exc;
-        return (dw5.a(zzcgVar.zzb(), zzce.zzd) || dw5.a(zzcgVar.zzb(), zzce.zze) || dw5.a(zzcgVar.zzb(), zzce.zzf)) ? false : true;
+        return (hx5.a(zzcgVar.zzb(), zzce.zzd) || hx5.a(zzcgVar.zzb(), zzce.zze) || hx5.a(zzcgVar.zzb(), zzce.zzf)) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -41,41 +41,41 @@ public final class zzgb implements zzdw {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzp(av4 av4Var, bz2 bz2Var) {
+    public final Object zzp(fv4 fv4Var, gz2 gz2Var) {
         zzfr zzfrVar;
         int i;
         zzcs zzcsVar;
-        if (bz2Var instanceof zzfr) {
-            zzfrVar = (zzfr) bz2Var;
+        if (gz2Var instanceof zzfr) {
+            zzfrVar = (zzfr) gz2Var;
             int i2 = zzfrVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzfrVar.zzc = i2 - TLObject.FLAG_31;
                 Object obj = zzfrVar.zza;
                 i = zzfrVar.zzc;
                 if (i != 0) {
-                    i6f.b(obj);
+                    f7f.b(obj);
                     zzcs zzcsVar2 = new zzcs();
                     zzfrVar.zzd = zzcsVar2;
                     zzfrVar.zzc = 1;
-                    Object invoke = av4Var.invoke(zzfrVar);
-                    Object obj2 = xz2.a;
+                    Object invoke = fv4Var.invoke(zzfrVar);
+                    Object obj2 = c03.a;
                     if (invoke == obj2) {
                         return obj2;
                     }
                     zzcsVar = zzcsVar2;
                 } else {
                     if (i != 1) {
-                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        bqb.d("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     zzcsVar = zzfrVar.zzd;
-                    i6f.b(obj);
+                    f7f.b(obj);
                 }
                 zzcsVar.zzc();
                 return new Long(zzcsVar.zza(TimeUnit.MILLISECONDS));
             }
         }
-        zzfrVar = new zzfr(this, bz2Var);
+        zzfrVar = new zzfr(this, gz2Var);
         Object obj3 = zzfrVar.zza;
         i = zzfrVar.zzc;
         if (i != 0) {
@@ -85,18 +85,18 @@ public final class zzgb implements zzdw {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final Object zzq(long j, bz2 bz2Var) {
+    public final Object zzq(long j, gz2 gz2Var) {
         return new zzhg(new zzga(this, j, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzdw
-    public final Object zza(String str, RecaptchaAction recaptchaAction, long j, bz2 bz2Var) {
+    public final Object zza(String str, RecaptchaAction recaptchaAction, long j, gz2 gz2Var) {
         return new zzhg(new zzfq(this, j, str, recaptchaAction, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzdw
-    public final Object zzb(long j, bz2 bz2Var) {
-        return zzq(j, bz2Var);
+    public final Object zzb(long j, gz2 gz2Var) {
+        return zzq(j, gz2Var);
     }
 
     public final zzdv zze() {

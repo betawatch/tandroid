@@ -1,15 +1,15 @@
 // default package
 
-import java.io.IOException;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface bf6 {
-    void K0(ef6 ef6Var, long j, long j2, int i);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class bf6 extends CharacterStyle {
+    public final float a = 0.75f;
 
-    cf6 b2(ef6 ef6Var, long j, long j2, IOException iOException, int i);
-
-    void e0(ef6 ef6Var, long j, long j2);
-
-    void w(ef6 ef6Var, long j, long j2, boolean z);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    }
 }

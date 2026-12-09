@@ -1,17 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jve {
-    public final d6f a;
-    public final lue b;
-    public final xte c;
-    public final j1f d;
-
-    public /* synthetic */ jve(zfa zfaVar) {
-        this.a = (d6f) zfaVar.a;
-        this.b = (lue) zfaVar.b;
-        this.c = (xte) zfaVar.c;
-        this.d = (j1f) zfaVar.d;
-    }
+public interface jve {
+    byte[] a(int i, int i2, byte[] bArr);
 }

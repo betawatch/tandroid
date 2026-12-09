@@ -2,29 +2,46 @@
 
 import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class it9 extends xfc {
+public final class it9 extends rgc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        xfc.h(new it9());
+        rgc.h(new it9());
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ((kt9) view).d((ql0) yfcVar.H, (ht9) yfcVar.I, yfcVar.s);
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        TL_iv.RichText richText;
+        jt9 jt9Var = (jt9) view;
+        vl0 vl0Var = (vl0) sgcVar.H;
+        ht9 ht9Var = (ht9) sgcVar.I;
+        yn9 yn9Var = jt9Var.r;
+        jt9Var.a = vl0Var;
+        jt9Var.s = ht9Var;
+        jt9Var.f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
+        jt9Var.c(vl0Var);
+        if (ht9Var != null) {
+            richText = (TL_iv.RichText) ((qp9) ht9Var).a.v3.get(Long.valueOf(vl0Var.t));
+        } else {
+            richText = null;
+        }
+        if (String.valueOf(yn9Var.getText()).equals(hu9.l(richText))) {
+            return;
+        }
+        yn9Var.setTextSilently(dy3.m(hu9.r(richText, null, true), yn9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        yn9Var.f();
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        kt9 kt9Var = new kt9(context, nvbVar);
-        kt9Var.setBackground(new vn9(svb.w0(svb.d6, nvbVar)));
-        return kt9Var;
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new jt9(context, iwbVar);
     }
 
-    @Override // xfc
+    @Override // rgc
     public final boolean f() {
         return false;
     }

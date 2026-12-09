@@ -1,426 +1,81 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fg8 extends kua {
-    public int T;
-    public boolean U;
-    public boolean V;
-    public int W;
-    public int a0;
-    public VelocityTracker b0;
-    public boolean c0;
-    public final /* synthetic */ hg8 d0;
+public final class fg8 extends FrameLayout {
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fg8(hg8 hg8Var, Context context) {
-        super(context, null);
-        this.d0 = hg8Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean R() {
-        AnimatorSet animatorSet;
-        hg8 hg8Var = this.d0;
-        gg8[] gg8VarArr = hg8Var.n;
-        if (!hg8Var.s) {
-            return false;
+    public fg8(Context context) {
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, k1f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(bm.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, k1f.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new sc7(this, (byte) 14));
         }
-        if (!hg8Var.x) {
-            if (Math.abs(gg8VarArr[1].getTranslationX()) < 1.0f) {
-                gg8VarArr[0].setTranslationX(r1.getMeasuredWidth() * (hg8Var.w ? -1 : 1));
-                gg8VarArr[1].setTranslationX(0.0f);
-                animatorSet = hg8Var.r;
-                if (animatorSet != null) {
-                }
-                hg8Var.s = false;
-            }
-            return hg8Var.s;
-        }
-        if (Math.abs(gg8VarArr[0].getTranslationX()) < 1.0f) {
-            gg8VarArr[0].setTranslationX(0.0f);
-            gg8VarArr[1].setTranslationX(gg8VarArr[0].getMeasuredWidth() * (hg8Var.w ? 1 : -1));
-            animatorSet = hg8Var.r;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                hg8Var.r = null;
-            }
-            hg8Var.s = false;
-        }
-        return hg8Var.s;
+        addView(this.b, k1f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
-    public final boolean S(MotionEvent motionEvent, boolean z) {
-        a aVar;
-        hg8 hg8Var = this.d0;
-        gg8[] gg8VarArr = hg8Var.n;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = hg8Var.h;
-        int i = scrollSlidingTextTabStrip.P.get(scrollSlidingTextTabStrip.n + (z ? 1 : -1), -1);
-        if (i < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.V = false;
-        this.U = true;
-        this.W = (int) motionEvent.getX();
-        aVar = ((e) hg8Var).actionBar;
-        aVar.setEnabled(false);
-        hg8Var.h.setEnabled(false);
-        gg8 gg8Var = gg8VarArr[1];
-        gg8Var.e = i;
-        gg8Var.setVisibility(0);
-        hg8Var.w = z;
-        hg8Var.o0(true);
-        if (z) {
-            gg8VarArr[1].setTranslationX(gg8VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        gg8VarArr[1].setTranslationX(-gg8VarArr[0].getMeasuredWidth());
-        return true;
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        hg8 hg8Var = this.d0;
-        aVar = ((e) hg8Var).actionBar;
-        int measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) hg8Var).actionBar;
-        float translationY = measuredHeight + ((int) aVar2.getTranslationY());
-        canvas.drawLine(0.0f, translationY, getWidth(), translationY, svb.j0);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        hg8 hg8Var = this.d0;
-        Paint paint = hg8Var.f;
-        paint.setColor(svb.x0(null, svb.a7, false));
-        aVar = ((e) hg8Var).actionBar;
-        float measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) hg8Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + measuredHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return R() || this.d0.h.I || onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0091  */
-    @Override // kua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        tw3 tw3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int childCount = getChildCount();
-        int M = ul.M(20.0f);
-        hg8 hg8Var = this.d0;
-        int emojiPadding = (M < 0 || ul.E || ul.Q1()) ? 0 : hg8Var.d.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i11 = 0; i11 < childCount; i11++) {
-            View childAt = getChildAt(i11);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i12 = layoutParams.gravity;
-                if (i12 == -1) {
-                    i12 = 51;
-                }
-                int i13 = i12 & yt7.w1;
-                int i14 = i12 & 7;
-                if (i14 == 1) {
-                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i14 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i13 == 16) {
-                        if (i13 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i13 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = xg4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        tw3Var = hg8Var.d;
-                        if (tw3Var != null && tw3Var.n(childAt)) {
-                            if (ul.Q1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    tw3Var = hg8Var.d;
-                    if (tw3Var != null) {
-                        if (ul.Q1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = ((i3 - i) - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
-                }
-                i7 = i5 - i6;
-                if (i13 == 16) {
-                }
-                i10 = i8 - i9;
-                tw3Var = hg8Var.d;
-                if (tw3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+    public final void b(boolean z) {
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                radioButton.a(this.d == iArr[intValue], z);
+                int i2 = intValue == 0 ? -1 : iArr[intValue];
+                radioButton.b(i2, i2);
             }
         }
-        K();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0073 A[EDGE_INSN: B:18:0x0073->B:19:0x0073 BREAK  A[LOOP:0: B:7:0x004d->B:15:0x0070], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0052  */
+    public int getCurrentColor() {
+        return this.d;
+    }
+
     @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void onMeasure(int i, int i2) {
-        a aVar;
-        int i3;
-        a aVar2;
-        int i4;
-        gg8[] gg8VarArr;
-        int childCount;
-        int i5;
-        a aVar3;
-        ce9 ce9Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        hg8 hg8Var = this.d0;
-        aVar = ((e) hg8Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        if (ul.M(20.0f) < 0) {
-            this.c0 = true;
-            hg8Var.d.k();
-            this.c0 = false;
-        } else if (!ul.E) {
-            size2 -= hg8Var.d.getEmojiPadding();
-            i3 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
-            aVar2 = ((e) hg8Var).actionBar;
-            int measuredHeight = aVar2.getMeasuredHeight();
-            this.c0 = true;
-            i4 = 0;
-            while (true) {
-                gg8VarArr = hg8Var.n;
-                if (i4 < gg8VarArr.length) {
-                    break;
-                }
-                gg8 gg8Var = gg8VarArr[i4];
-                if (gg8Var != null && (ce9Var = gg8Var.d) != null) {
-                    ce9Var.setPadding(ul.M(4.0f), ul.M(4.0f) + measuredHeight, ul.M(4.0f), ul.M(4.0f));
-                }
-                i4++;
-            }
-            this.c0 = false;
-            childCount = getChildCount();
-            for (i5 = 0; i5 < childCount; i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt != null && childAt.getVisibility() != 8) {
-                    aVar3 = ((e) hg8Var).actionBar;
-                    if (childAt != aVar3) {
-                        tw3 tw3Var = hg8Var.d;
-                        if (tw3Var == null || !tw3Var.n(childAt)) {
-                            measureChildWithMargins(childAt, i, 0, i3, 0);
-                        } else if (!ul.E && !ul.Q1()) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                        } else if (ul.Q1()) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(ul.M(ul.Q1() ? 200.0f : 320.0f), getPaddingTop() + (size2 - ul.m)), TLObject.FLAG_30));
-                        } else {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size2 - ul.m), TLObject.FLAG_30));
-                        }
-                    }
-                }
-            }
-        }
-        i3 = i2;
-        aVar2 = ((e) hg8Var).actionBar;
-        int measuredHeight2 = aVar2.getMeasuredHeight();
-        this.c0 = true;
-        i4 = 0;
-        while (true) {
-            gg8VarArr = hg8Var.n;
-            if (i4 < gg8VarArr.length) {
-            }
-            i4++;
-        }
-        this.c0 = false;
-        childCount = getChildCount();
-        while (i5 < childCount) {
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fp5 fp5Var;
-        float f;
-        float f2;
-        a aVar;
-        float measuredWidth;
-        hg8 hg8Var = this.d0;
-        gg8[] gg8VarArr = hg8Var.n;
-        fp5Var = ((e) hg8Var).parentLayout;
-        if (((ActionBarLayout) fp5Var).h() || R()) {
-            return false;
-        }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.b0;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.b0 = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.U && !this.V) {
-            this.T = motionEvent.getPointerId(0);
-            this.V = true;
-            this.W = (int) motionEvent.getX();
-            this.a0 = (int) motionEvent.getY();
-            this.b0.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.T) {
-            int x = (int) (motionEvent.getX() - this.W);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.a0);
-            if (this.U && (!hg8Var.w ? x < 0 : x > 0)) {
-                if (!S(motionEvent, x < 0)) {
-                    this.V = true;
-                    this.U = false;
-                    gg8VarArr[0].setTranslationX(0.0f);
-                    gg8VarArr[1].setTranslationX(hg8Var.w ? gg8VarArr[0].getMeasuredWidth() : -gg8VarArr[0].getMeasuredWidth());
-                    hg8Var.h.i(0.0f, gg8VarArr[1].e);
-                }
-            }
-            if (!this.V || this.U) {
-                if (this.U) {
-                    gg8VarArr[0].setTranslationX(x);
-                    if (hg8Var.w) {
-                        gg8VarArr[1].setTranslationX(gg8VarArr[0].getMeasuredWidth() + x);
-                    } else {
-                        gg8VarArr[1].setTranslationX(x - gg8VarArr[0].getMeasuredWidth());
-                    }
-                    hg8Var.h.i(Math.abs(x) / gg8VarArr[0].getMeasuredWidth(), gg8VarArr[1].e);
-                }
-            } else if (Math.abs(x) >= ul.b1(true, 0.3f) && Math.abs(x) > abs) {
-                S(motionEvent, x < 0);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.T && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.b0.computeCurrentVelocity(1000, hg8Var.y);
-            if (motionEvent == null || motionEvent.getAction() == 3) {
-                f = 0.0f;
-                f2 = 0.0f;
-            } else {
-                f = this.b0.getXVelocity();
-                f2 = this.b0.getYVelocity();
-                if (!this.U && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    S(motionEvent, f < 0.0f);
-                }
-            }
-            if (this.U) {
-                float x2 = gg8VarArr[0].getX();
-                hg8Var.r = new AnimatorSet();
-                boolean z = Math.abs(x2) < ((float) gg8VarArr[0].getMeasuredWidth()) / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2));
-                hg8Var.x = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z2 = hg8Var.w;
-                    AnimatorSet animatorSet = hg8Var.r;
-                    if (z2) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(gg8VarArr[0], (Property<gg8, Float>) property, 0.0f), ObjectAnimator.ofFloat(gg8VarArr[1], (Property<gg8, Float>) property, r1.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(gg8VarArr[0], (Property<gg8, Float>) property, 0.0f), ObjectAnimator.ofFloat(gg8VarArr[1], (Property<gg8, Float>) property, -r1.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = gg8VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z3 = hg8Var.w;
-                    AnimatorSet animatorSet2 = hg8Var.r;
-                    if (z3) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(gg8VarArr[0], (Property<gg8, Float>) property, -r7.getMeasuredWidth()), ObjectAnimator.ofFloat(gg8VarArr[1], (Property<gg8, Float>) property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(gg8VarArr[0], (Property<gg8, Float>) property, r7.getMeasuredWidth()), ObjectAnimator.ofFloat(gg8VarArr[1], (Property<gg8, Float>) property, 0.0f));
-                    }
-                }
-                hg8Var.r.setInterpolator(hg8.E);
-                int measuredWidth2 = getMeasuredWidth();
-                float f3 = measuredWidth2 / 2;
-                float J = (ul.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                hg8Var.r.setDuration(Math.max(yt7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
-                hg8Var.r.addListener(new m58(this, (byte) 8));
-                hg8Var.r.start();
-                hg8Var.s = true;
-                this.U = false;
-            } else {
-                this.V = false;
-                aVar = ((e) hg8Var).actionBar;
-                aVar.setEnabled(true);
-                hg8Var.h.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.b0;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.b0 = null;
-            }
-        }
-        return this.U;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.c0) {
-            return;
-        }
-        super.requestLayout();
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

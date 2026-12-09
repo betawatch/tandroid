@@ -1,29 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ho8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qo8 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ho8 implements Handler.Callback {
+    public final j37 a;
+    public final oo6 b;
+    public i83 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = wkc.q(this);
+    public final ps c = new ps((byte) 1);
 
-    public /* synthetic */ ho8(qo8 qo8Var, byte b) {
-        this.a = b;
-        this.b = qo8Var;
+    public ho8(i83 i83Var, oo6 oo6Var, j37 j37Var) {
+        this.f = i83Var;
+        this.b = oo6Var;
+        this.a = j37Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qo8 qo8Var = this.b;
-        switch (b) {
-            case 0:
-                qo8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                qo8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            fo8 fo8Var = (fo8) message.obj;
+            long j = fo8Var.a;
+            long j2 = fo8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
+        return true;
     }
 }

@@ -2,11 +2,11 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class zzhj {
-    public static final Object zza(zzhh zzhhVar, ov4 ov4Var, bz2 bz2Var) {
-        return ov4Var.invoke(new zzhk(zzhhVar), bz2Var);
+    public static final Object zza(zzhh zzhhVar, tv4 tv4Var, gz2 gz2Var) {
+        return tv4Var.invoke(new zzhk(zzhhVar), gz2Var);
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:3|(6:5|6|7|(1:(1:10)(2:15|16))(4:17|18|19|(1:21))|11|12))|23|6|7|(0)(0)|11|12) */
@@ -15,54 +15,54 @@ public final class zzhj {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object zzb(zzhk zzhkVar, zzhf zzhfVar, bz2 bz2Var) {
+    public static final Object zzb(zzhk zzhkVar, zzhf zzhfVar, gz2 gz2Var) {
         zzhi zzhiVar;
         int i;
-        if (bz2Var instanceof zzhi) {
-            zzhiVar = (zzhi) bz2Var;
+        if (gz2Var instanceof zzhi) {
+            zzhiVar = (zzhi) gz2Var;
             int i2 = zzhiVar.zzb;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzhiVar.zzb = i2 - TLObject.FLAG_31;
                 Object obj = zzhiVar.zza;
                 i = zzhiVar.zzb;
-                chc chcVar = chc.a;
+                whc whcVar = whc.a;
                 if (i != 0) {
-                    i6f.b(obj);
+                    f7f.b(obj);
                     zzhiVar.zzb = 1;
                     Object zza = zzhfVar.zza(zzhkVar, zzhiVar);
-                    Object obj2 = xz2.a;
+                    Object obj2 = c03.a;
                     if (zza == obj2) {
                         return obj2;
                     }
                 } else {
                     if (i != 1) {
-                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        bqb.d("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    i6f.b(obj);
+                    f7f.b(obj);
                 }
-                return chcVar;
+                return whcVar;
             }
         }
-        zzhiVar = new zzhi(bz2Var);
+        zzhiVar = new zzhi(gz2Var);
         Object obj3 = zzhiVar.zza;
         i = zzhiVar.zzb;
-        chc chcVar2 = chc.a;
+        whc whcVar2 = whc.a;
         if (i != 0) {
         }
-        return chcVar2;
+        return whcVar2;
     }
 
-    public static final Object zzc(zzgr zzgrVar, zzhg zzhgVar, bz2 bz2Var) {
-        Object zza = zzhgVar.zza(zzgrVar.zza(), bz2Var);
-        return zza == xz2.a ? zza : chc.a;
+    public static final Object zzc(zzgr zzgrVar, zzhg zzhgVar, gz2 gz2Var) {
+        Object zza = zzhgVar.zza(zzgrVar.zza(), gz2Var);
+        return zza == c03.a ? zza : whc.a;
     }
 
-    public static final Object zzd(int i, int i2, ov4 ov4Var, bz2 bz2Var) {
-        return new zzhf(i, ov4Var, new Integer(i2));
+    public static final Object zzd(int i, int i2, tv4 tv4Var, gz2 gz2Var) {
+        return new zzhf(i, tv4Var, new Integer(i2));
     }
 
-    public static final Object zze(zzhk zzhkVar, int i, ov4 ov4Var, bz2 bz2Var) {
-        return new zzhf(i, ov4Var, null).zza(zzhkVar, bz2Var);
+    public static final Object zze(zzhk zzhkVar, int i, tv4 tv4Var, gz2 gz2Var) {
+        return new zzhf(i, tv4Var, null).zza(zzhkVar, gz2Var);
     }
 }

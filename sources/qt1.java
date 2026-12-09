@@ -1,80 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qt1 extends ma7 {
-    public final /* synthetic */ gw1 I;
+public final class qt1 extends nc9 {
+    public final int[] n1;
+    public ValueAnimator o1;
+    public boolean p1;
+    public final /* synthetic */ kw1 q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qt1(gw1 gw1Var, Context context, gw1 gw1Var2, nm0 nm0Var, o97 o97Var, TLRPC.User user, TLRPC.Chat chat, int i, ia7 ia7Var, int i2, boolean z) {
-        super(context, gw1Var2, nm0Var, o97Var, user, chat, i, ia7Var, i2, z);
-        this.I = gw1Var;
+    public qt1(kw1 kw1Var, kw1 kw1Var2, Activity activity, int i, iwb iwbVar) {
+        super(3, i, iwbVar, activity, kw1Var2);
+        this.q1 = kw1Var;
+        this.n1 = new int[2];
+        this.p1 = true;
     }
 
-    @Override // ma7
-    public final void b() {
-        k97 k97Var;
-        vv1 vv1Var;
-        gw1 gw1Var = this.I;
-        vv1 vv1Var2 = gw1Var.D5;
-        if (vv1Var2 == null || (k97Var = vv1Var2.a) == null || !((vv1Var = gw1Var.x5.d) == null || vv1Var.a == null || k97Var.f1() == gw1Var.x5.d.a.f1())) {
-            gw1Var.D5 = gw1Var.x5.d;
-        }
-    }
-
-    @Override // ma7
-    public final void c(boolean z) {
-        int i;
-        boolean z2;
-        m97 m97Var;
-        a(false);
-        gw1 gw1Var = this.I;
-        o97 o97Var = gw1Var.x5;
-        if (o97Var != null) {
-            if (!z) {
-                gw1Var.E5 = true;
-            }
-            m97 m97Var2 = o97Var.b;
-            if (m97Var2 != null) {
-                int size = m97Var2.e.size();
-                i = 0;
-                z2 = false;
-                for (int i2 = 0; i2 < size; i2++) {
-                    k97 k97Var = (k97) gw1Var.x5.b.e.get(i2);
-                    if (k97Var.D4()) {
-                        i = 3;
-                    } else if (k97Var.T3()) {
-                        if (i != 2) {
-                            i = k97Var.Z3() ? 2 : 1;
-                        }
-                    } else if (k97Var.A3()) {
-                        z2 = true;
-                    }
-                    gw1Var.o6[0].put(k97Var.f1(), k97Var);
-                }
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.q1).actionBar;
+        t7 j = aVar.u(null).j(28);
+        if (j != null) {
+            int[] iArr = this.n1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            j.getLocationInWindow(iArr);
+            float width2 = (j.getWidth() / 2.0f) + iArr[0];
+            int M = bm.M(20.0f);
+            boolean z2 = kh6.a0;
+            float f = width2 + (M * (z2 ? -1 : 1));
+            boolean z3 = this.p1;
+            if (z2) {
+                q(!z3, f - x);
             } else {
-                i = 0;
-                z2 = false;
+                q(!z3, f - width);
             }
-            Bundle j = xg4.j(3, "onlySelect", "dialogsType", true);
-            j.putBoolean("quote", !z);
-            boolean z3 = (z || (m97Var = gw1Var.x5.a) == null || m97Var.e.isEmpty() || gw1Var.x5.d != null) ? false : true;
-            j.putBoolean("reply_to", z3);
-            if (z3) {
-                gw1Var.Wa(j, (k97) gw1Var.x5.a.e.get(0));
-            }
-            j.putInt("hasPoll", i);
-            j.putBoolean("hasInvoice", z2);
-            m97 m97Var3 = gw1Var.x5.b;
-            j.putInt("messagesCount", m97Var3 != null ? m97Var3.e.size() : 0);
-            j.putBoolean("canSelectTopics", true);
-            xl3 xl3Var = new xl3(j);
-            xl3Var.E2 = gw1Var;
-            gw1Var.presentFragment(xl3Var);
+            this.p1 = false;
         }
+    }
+
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.o1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o1 = null;
+        }
+        if (!z) {
+            setBubbleOffset(f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
+        this.o1 = ofFloat;
+        ofFloat.addUpdateListener(new eq1(this, (byte) 1));
+        this.o1.setInterpolator(t63.h);
+        this.o1.setDuration(420L);
+        this.o1.start();
     }
 }

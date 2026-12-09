@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zie extends c4 implements kl9 {
-    public static final Parcelable.Creator<zie> CREATOR = new tbe(20);
-    public final Status a;
+public final class zie implements sy7 {
+    public static final zie a = new zie();
 
-    public zie(Status status) {
-        this.a = status;
+    static {
+        kwb.y(kwb.n(eld.class, new bkd(1)));
     }
 
-    @Override // kl9
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.s(parcel, r);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

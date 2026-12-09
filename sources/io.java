@@ -1,189 +1,239 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class io {
-    public final /* synthetic */ byte a;
-    public int[] b;
-    public int c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class io extends View {
+    public boolean a;
+    public Drawable b;
+    public final ho c;
     public int d;
     public int e;
+    public CharSequence f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public io(byte b) {
-        this((int[]) null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.e = 7;
-                this.b = new int[8];
-                break;
-            case 2:
-            default:
-                break;
-            case 3:
-                break;
+    public io(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context);
+        this.n = true;
+        this.r = true;
+        ho hoVar = new ho(z, z2, z3, z4, z5);
+        this.c = hoVar;
+        hoVar.setCallback(this);
+        hoVar.J = new c1(this, (byte) 19);
+    }
+
+    public final void a() {
+        this.c.a();
+    }
+
+    public final void b(float f, long j, t63 t63Var) {
+        this.c.n(f, j, t63Var);
+    }
+
+    public final void c(CharSequence charSequence, boolean z, boolean z2) {
+        boolean z3 = !this.r && z;
+        this.r = false;
+        ho hoVar = this.c;
+        if (z3 && !TextUtils.equals(charSequence, hoVar.i)) {
+            if (hoVar.K) {
+                ValueAnimator valueAnimator = hoVar.t;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    hoVar.t = null;
+                }
+            } else if (hoVar.h()) {
+                this.f = charSequence;
+                this.h = z2;
+                return;
+            }
+        }
+        int e = (int) hoVar.e();
+        hoVar.setBounds(getPaddingLeft(), getPaddingTop(), this.d - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+        hoVar.t(charSequence, z3, z2);
+        float f = e;
+        if (f < hoVar.e() || !(z3 || f == hoVar.e())) {
+            requestLayout();
         }
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        int i2 = this.d;
-        iArr[i2] = i;
-        int i3 = (i2 + 1) & this.e;
-        this.d = i3;
-        int i4 = this.c;
-        if (i3 == i4) {
-            int length = iArr.length;
-            int i5 = length - i4;
-            int i6 = length << 1;
-            int[] iArr2 = new int[i6];
-            System.arraycopy(iArr, i4, iArr2, 0, i5);
-            System.arraycopy(this.b, 0, iArr2, i5, this.c);
-            this.b = iArr2;
-            this.c = 0;
-            this.d = length;
-            this.e = i6 - 1;
-        }
+    public final int d() {
+        return getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(this.c.c()));
     }
 
-    public final void b(int i, int i2) {
-        if (i < 0) {
-            eg6.i("Layout positions must be non-negative");
-            return;
+    public ho getDrawable() {
+        return this.c;
+    }
+
+    public TextPaint getPaint() {
+        return this.c.a;
+    }
+
+    public float getRightPadding() {
+        return this.c.O;
+    }
+
+    public Drawable getSizeableBackground() {
+        return this.b;
+    }
+
+    public CharSequence getText() {
+        return this.c.i;
+    }
+
+    public int getTextColor() {
+        return this.c.a.getColor();
+    }
+
+    public int getTextHeight() {
+        return getPaint().getFontMetricsInt().descent - getPaint().getFontMetricsInt().ascent;
+    }
+
+    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void onDraw(Canvas canvas) {
+        Drawable drawable = this.b;
+        ho hoVar = this.c;
+        if (drawable != null && (!this.a || hoVar.i() > 0.0f)) {
+            int c = (int) (hoVar.c() + getPaddingLeft() + getPaddingRight());
+            int i = hoVar.b & 7;
+            int width = i == 5 ? getWidth() - c : i == 1 ? (getWidth() - c) / 2 : 0;
+            this.b.setBounds(width, 0, c + width, getHeight());
+            this.b.draw(canvas);
         }
-        if (i2 < 0) {
-            eg6.i("Pixel distance must be non-negative");
-            return;
-        }
+        hoVar.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+        hoVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(getText());
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
         int i3 = this.e;
-        int i4 = i3 << 1;
-        int[] iArr = this.b;
-        if (iArr == null) {
-            int[] iArr2 = new int[4];
-            this.b = iArr2;
-            Arrays.fill(iArr2, -1);
-        } else if (i4 >= iArr.length) {
-            int[] iArr3 = new int[i3 << 2];
-            this.b = iArr3;
-            System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
+        if (i3 > 0) {
+            size = Math.min(size, i3);
         }
-        int[] iArr4 = this.b;
-        iArr4[i4] = i;
-        iArr4[i4 + 1] = i2;
-        this.e++;
+        int i4 = this.d;
+        ho hoVar = this.c;
+        if (i4 != size && getLayoutParams().width != 0) {
+            hoVar.setBounds(getPaddingLeft(), getPaddingTop(), size - getPaddingRight(), size2 - getPaddingBottom());
+            hoVar.t(hoVar.i, false, true);
+        }
+        this.d = size;
+        if (this.n && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(hoVar.e()));
+        }
+        setMeasuredDimension(size, size2);
     }
 
-    public final void c(RecyclerView recyclerView, boolean z) {
-        boolean z2;
-        int i;
-        this.e = 0;
-        int[] iArr = this.b;
-        if (iArr != null) {
-            Arrays.fill(iArr, -1);
-        }
-        pe9 pe9Var = recyclerView.y;
-        if (recyclerView.x == null || pe9Var == null || !pe9Var.h) {
-            return;
-        }
-        if (z) {
-            if (!recyclerView.d.g()) {
-                int b = recyclerView.x.b();
-                l96 l96Var = (l96) pe9Var;
-                k96 k96Var = l96Var.B;
-                if (k96Var == null || (i = k96Var.a) < 0) {
-                    l96Var.e1();
-                    z2 = l96Var.v;
-                    i = l96Var.y;
-                    if (i == -1) {
-                        i = z2 ? b - 1 : 0;
-                    }
-                } else {
-                    z2 = k96Var.c;
-                }
-                int i2 = z2 ? -1 : 1;
-                for (int i3 = 0; i3 < l96Var.E && i >= 0 && i < b; i3++) {
-                    b(i, 0);
-                    i += i2;
-                }
-            }
-        } else if (!recyclerView.b0()) {
-            int i4 = this.c;
-            int i5 = this.d;
-            bf9 bf9Var = recyclerView.v0;
-            l96 l96Var2 = (l96) pe9Var;
-            if (l96Var2.o) {
-                i4 = i5;
-            }
-            if (l96Var2.r() != 0 && i4 != 0) {
-                l96Var2.F0();
-                l96Var2.l1(i4 > 0 ? 1 : -1, Math.abs(i4), true, bf9Var);
-                l96Var2.z0(bf9Var, l96Var2.p, this);
-            }
-        }
-        int i6 = this.e;
-        if (i6 > pe9Var.i) {
-            pe9Var.i = i6;
-            pe9Var.j = z;
-            recyclerView.b.m();
-        }
+    public void setAllowCancel(boolean z) {
+        this.c.K = z;
     }
 
-    public final void d() {
-        int[] iArr = this.b;
-        int i = uic.t0;
-        if (this.c != i) {
-            yt7.f(i).j(this.d);
-            this.d = -1;
-            this.c = i;
+    public void setEllipsizeByGradient(boolean z) {
+        this.c.q(z);
+    }
+
+    public void setEmojiCacheType(int i) {
+        this.c.p = i;
+    }
+
+    public void setEmojiColor(int i) {
+        ho hoVar = this.c;
+        if (hoVar.a0 != i) {
+            hoVar.a0 = i;
+            hoVar.b0 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
         }
-        this.d = yt7.f(i).p(iArr, this.d, true);
-        this.e = yt7.e().p(iArr, this.e, true);
+        invalidate();
     }
 
-    public final void e() {
-        yt7.f(this.c).j(this.d);
-        yt7.e().j(this.e);
+    public void setEmojiColorFilter(ColorFilter colorFilter) {
+        this.c.b0 = colorFilter;
+        invalidate();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                int[] iArr = this.b;
-                StringBuilder sb = new StringBuilder("GalleryDiff[");
-                for (int i = 0; i < this.c; i++) {
-                    if (i > 0) {
-                        sb.append(", ");
-                    }
-                    int i2 = i * 3;
-                    sb.append("RIC".charAt(iArr[i2]));
-                    sb.append(iArr[i2 + 1]);
-                    sb.append('x');
-                    sb.append(iArr[i2 + 2]);
-                }
-                sb.append(']');
-                return sb.toString();
-            default:
-                return super.toString();
-        }
+    public void setGravity(int i) {
+        this.c.b = i;
     }
 
-    public io(int[] iArr) {
-        this.a = (byte) 0;
-        this.c = uic.t0;
-        this.d = -1;
-        this.e = -1;
-        this.b = iArr;
+    public void setHideBackgroundIfEmpty(boolean z) {
+        this.a = z;
     }
 
-    public io(int i, int i2, int i3, int[] iArr) {
-        this.a = (byte) 2;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public void setIgnoreRTL(boolean z) {
+        this.c.L = z;
+    }
+
+    public void setIncludeFontPadding(boolean z) {
+        this.c.T = z;
+    }
+
+    public void setMaxWidth(int i) {
+        this.e = i;
+    }
+
+    public void setOnWidthUpdatedListener(Runnable runnable) {
+        this.c.c0 = runnable;
+    }
+
+    public void setRightPadding(float f) {
+        ho hoVar = this.c;
+        hoVar.O = f;
+        hoVar.invalidateSelf();
+    }
+
+    public void setScaleProperty(float f) {
+        this.c.B = f;
+    }
+
+    public void setSizeableBackground(Drawable drawable) {
+        this.b = drawable;
+        invalidate();
+    }
+
+    public void setText(CharSequence charSequence) {
+        c(charSequence, true, true);
+    }
+
+    public void setTextColor(int i) {
+        this.c.u(i);
+        invalidate();
+    }
+
+    public void setTextSize(float f) {
+        this.c.w(f);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.c.x(typeface);
+    }
+
+    public io(Context context, boolean z, boolean z2, boolean z3) {
+        this(context, z, z2, z3, false, false);
     }
 }

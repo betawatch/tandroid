@@ -1,77 +1,43 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class o82 extends to8 {
-    public final /* synthetic */ int G;
-    public final /* synthetic */ v30 H;
+public final class o82 extends sa6 {
+    public final /* synthetic */ h42 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o82(v30 v30Var, Context context, int i, nvb nvbVar, int i2) {
-        super(context, i, null, nvbVar);
-        this.H = v30Var;
-        this.G = i2;
+    public o82(h42 h42Var, Context context) {
+        super(context);
+        this.r = h42Var;
     }
 
-    @Override // to8
-    public final void h(uz uzVar, ActionMode actionMode) {
-        t82 t82Var = (t82) this.H.e;
-        if (!t82Var.J && this.G == 11 && uzVar.isFocused() && uzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                gw1.E6(menu, ((gw1) t82Var.d.k1).h, false, true, true, true);
-            }
+    @Override // sa6
+    public final int k(int i, View view) {
+        int i2;
+        x82 x82Var = (x82) this.r.V;
+        if (x82Var.h1) {
+            i = -1;
         }
-    }
-
-    @Override // to8
-    public final void j(boolean z) {
-        t82 t82Var = (t82) this.H.e;
-        n63 n63Var = t82.E1;
-        t82Var.p0(this, z);
-    }
-
-    @Override // to8
-    public final void k(to8 to8Var) {
-        t82 t82Var = (t82) this.H.e;
-        n63 n63Var = t82.E1;
-        t82Var.q0(to8Var);
-    }
-
-    @Override // to8
-    public final void l(uz uzVar) {
-        ((t82) this.H.e).d.A0(uzVar, true);
-    }
-
-    @Override // to8
-    public final boolean m(ArrayList arrayList) {
-        t82 t82Var = (t82) this.H.e;
-        if (arrayList.isEmpty()) {
-            return false;
+        int k = super.k(i, view);
+        if (x82Var.h1) {
+            k += bm.M(160.0f);
         }
-        uz uzVar = this.d;
-        uzVar.getText().replace(uzVar.getSelectionStart(), uzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < t82Var.V) {
-            for (int length = t82Var.W.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = t82Var.W;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            t82Var.W[i] = (CharSequence) arrayList.remove(0);
-            t82Var.b0++;
-            i++;
+        if (!x82Var.h1) {
+            k = op9.f(7.0f, x82Var.d1 - x82Var.d.T.c, k);
         }
-        n63 n63Var = t82.E1;
-        t82Var.B0();
-        t82Var.w0 = (t82Var.F0 + i) - 1;
-        t82Var.L.setItemAnimator(t82Var.M);
-        t82Var.K.f();
-        return true;
+        if (x82Var.h1 && k == 0 && (i2 = x82Var.i1) >= 0) {
+            x82Var.y0(i2);
+            x82Var.i1 = -1;
+        }
+        x82Var.h1 = false;
+        return k;
+    }
+
+    @Override // sa6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

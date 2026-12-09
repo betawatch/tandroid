@@ -1,45 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class la0 extends x13 {
-    public final ma0 a;
-    public final String b;
-    public final String c;
-    public final long d;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public la0(ma0 ma0Var, String str, String str2, long j) {
-        this.a = ma0Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+    public la0(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof x13)) {
-            return false;
+        if (obj instanceof x13) {
+            la0 la0Var = (la0) ((x13) obj);
+            if (this.a.equals(la0Var.a) && this.b == la0Var.b && this.c == la0Var.c && this.d == la0Var.d) {
+                return true;
+            }
         }
-        la0 la0Var = (la0) ((x13) obj);
-        return this.a.equals(la0Var.a) && this.b.equals(la0Var.b) && this.c.equals(la0Var.c) && this.d == la0Var.d;
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
-        sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return ez6.p(sb, this.d, "}");
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

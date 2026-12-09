@@ -1,51 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k97 b;
+public final class iu1 extends yl5 {
+    public final /* synthetic */ kw1 l1;
 
-    public /* synthetic */ iu1(vea veaVar, k97 k97Var) {
-        this.a = (byte) 2;
-        this.b = k97Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iu1(kw1 kw1Var, Activity activity) {
+        super(activity, 3);
+        this.l1 = kw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        k97 k97Var = this.b;
-        switch (b) {
-            case 0:
-                k97Var.q = false;
-                break;
-            case 1:
-                mac.f(k97Var);
-                break;
-            case 2:
-                if (k97Var != null && (message = k97Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                r50 r50Var = (r50) svb.e5.remove(k97Var);
-                if (r50Var != null) {
-                    r50Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                yt7.f(k97Var.K1).k(yt7.C1, k97Var);
-                break;
-        }
-    }
-
-    public /* synthetic */ iu1(k97 k97Var, byte b) {
-        this.a = b;
-        this.b = k97Var;
+    @Override // yl5, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - bm.M(120.0f)) + this.l1.R1);
     }
 }

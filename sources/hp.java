@@ -1,29 +1,58 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class hp {
-    public static final int a = -100;
-    public static final kt b = new kt(0);
-    public static final Object c = new Object();
+public final class hp extends c4 {
+    public static final Parcelable.Creator<hp> CREATOR = p41.b;
+    public static final hp d;
+    public final cs2 a;
+    public final boolean b;
+    public boolean c;
 
-    public static void b(tp tpVar) {
-        synchronized (c) {
-            kt ktVar = b;
-            ktVar.getClass();
-            et etVar = new et(ktVar);
-            while (etVar.hasNext()) {
-                hp hpVar = (hp) ((WeakReference) etVar.next()).get();
-                if (hpVar == tpVar || hpVar == null) {
-                    etVar.remove();
-                }
-            }
-        }
+    static {
+        hp hpVar = new hp(null, false);
+        hpVar.c = false;
+        d = hpVar;
     }
 
-    public abstract void a();
+    public hp(cs2 cs2Var, boolean z) {
+        this.a = cs2Var;
+        this.b = z;
+    }
 
-    public abstract boolean c(int i);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hp)) {
+            return false;
+        }
+        hp hpVar = (hp) obj;
+        return m4f.a(this.a, hpVar.a) && this.c == hpVar.c && this.b == hpVar.b;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        return j07.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        if (this.c) {
+            parcel.setDataPosition(parcel.dataPosition() - 4);
+            parcel.setDataSize(parcel.dataSize() - 4);
+            return;
+        }
+        parcel.writeInt(-204102970);
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.s(parcel, r);
+    }
 }

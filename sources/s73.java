@@ -1,89 +1,60 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class s73 extends Binder implements IInterface {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class s73 extends View implements fwb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
 
-    public s73(lcf lcfVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    public s73(Context context, String str, String str2) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(bm.M(24.0f));
+        textPaint2.setTextSize(bm.M(14.0f));
+        textPaint.setColor(nwb.x0(null, nwb.G6, false));
+        textPaint2.setColor(nwb.x0(null, nwb.H6, false));
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        byte b = 4;
-        switch (this.a) {
-            case 0:
-                Handler handler = (Handler) this.b;
-                if (i == 2) {
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    handler.post(new kw(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
-                    parcel2.writeNoException();
-                    break;
-                } else {
-                    byte b2 = 3;
-                    if (i == 3) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new kw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
-                        parcel2.writeNoException();
-                        break;
-                    } else if (i == 4) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new kw(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
-                        parcel2.writeNoException();
-                        break;
-                    } else {
-                        byte b3 = 5;
-                        if (i == 5) {
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            handler.post(new kw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
-                            parcel2.writeNoException();
-                            break;
-                        } else if (i == 1598968902) {
-                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                            break;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            default:
-                if (i <= 16777215) {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                } else if (super.onTransact(i, parcel, parcel2, i2)) {
-                }
-                if (i == 1) {
-                    ((kmf) this.b).a((Status) ttd.a(parcel, Status.CREATOR));
-                    break;
-                } else if (i == 2) {
-                    break;
-                } else if (i == 4) {
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // fwb
+    public final void updateColors() {
+        this.a.setColor(nwb.x0(null, nwb.G6, false));
+        this.b.setColor(nwb.x0(null, nwb.H6, false));
+        invalidate();
     }
 
-    public s73(kmf kmfVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = kmfVar;
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ade implements nx7 {
-    public static final ade a = new ade();
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public final class ade extends AbstractList implements k0e, RandomAccess {
+    public final zzd a;
+
+    public ade(zzd zzdVar) {
+        this.a = zzdVar;
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // k0e
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        cqd cqdVar = new cqd((byte) 2);
+        cqdVar.b = this.a.iterator();
+        return cqdVar;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        bde bdeVar = new bde((byte) 0);
+        bdeVar.b = this.a.listIterator(i);
+        return bdeVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // k0e
+    public final k0e g() {
+        return this;
     }
 }

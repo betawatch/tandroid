@@ -1,43 +1,27 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class as8 {
+    public final String a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class as8 implements cb6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rz0 b;
-
-    public /* synthetic */ as8(rz0 rz0Var, byte b) {
-        this.a = b;
-        this.b = rz0Var;
+    public as8(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // cb6
-    public final void a(ClickableSpan clickableSpan) {
-        byte b = this.a;
-        rz0 rz0Var = this.b;
-        switch (b) {
-            case 0:
-                gs8 gs8Var = (gs8) rz0Var;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(gs8Var.t2);
-                uv0 uv0Var = new uv0(gs8Var, (byte) 10);
-                e eVar = gs8Var.k2;
-                if (eVar != null) {
-                    uv0Var.setParentFragment(eVar);
-                }
-                new ds8(gs8Var, uv0Var, gs8Var.getContext(), gs8Var.H0, arrayList).show();
-                break;
-            default:
-                tbc tbcVar = (tbc) rz0Var;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(tbcVar.b);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof as8)) {
+            return false;
         }
+        return hx5.a(this.a, ((as8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bd1 implements mkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ajb b;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ bd1(ajb ajbVar, byte b) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bd1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ed1 b;
+
+    public /* synthetic */ bd1(ed1 ed1Var, byte b) {
         this.a = b;
-        this.b = ajbVar;
+        this.b = ed1Var;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ajb ajbVar = this.b;
-        Integer num = (Integer) obj;
+        ed1 ed1Var = this.b;
         switch (b) {
             case 0:
-                ajbVar.setPeriod(num.intValue());
-                mkc mkcVar = ajbVar.B1;
-                if (mkcVar != null) {
-                    mkcVar.a(num);
+                if (ed1Var.o1) {
+                    ed1Var.o1 = false;
+                    ed1Var.invalidate();
                     break;
                 }
                 break;
             default:
-                mkc mkcVar2 = ajbVar.C1;
-                if (mkcVar2 != null) {
-                    mkcVar2.a(num);
-                    break;
-                }
+                Drawable[] drawableArr = PhotoViewer.f9;
+                ed1Var.setVisibility(8);
                 break;
         }
     }

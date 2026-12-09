@@ -1,193 +1,196 @@
 // default package
 
-import android.icu.util.ULocale;
-import android.os.Build;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.SpannedString;
 import android.text.TextUtils;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.Currency;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class v63 {
-    public final int a;
-    public final c b;
-    public boolean c;
-    public TL_wallet.currencyRates d;
-    public String e = "en";
-    public String f;
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public final CharSequence a;
+    public final Layout.Alignment b;
+    public final Layout.Alignment c;
+    public final Bitmap d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final int i;
+    public final float j;
+    public final float k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final float o;
+    public final int p;
+    public final float q;
+    public final int r;
 
-    public v63(c cVar) {
-        this.b = cVar;
-        this.a = cVar.a;
-        try {
-            this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
-        } catch (Exception e) {
-            if4.e("[gram-wallet] failed to load currency prefs", e);
-        }
-        if (TextUtils.equals(g(), "USD")) {
-            return;
-        }
-        f();
+    static {
+        new v63("", null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        String str = wkc.a;
+        s = "0";
+        t = "h";
+        u = "1";
+        v = "2";
+        w = "3";
+        x = "i";
+        y = "4";
+        z = "5";
+        A = "6";
+        B = "7";
+        C = "8";
+        D = "9";
+        E = "a";
+        F = "b";
+        G = "c";
+        H = "d";
+        I = "e";
+        J = "f";
+        K = "g";
+        L = "j";
     }
 
-    public static void a(LinkedHashSet linkedHashSet, String str) {
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        try {
-            Currency currency = Currency.getInstance(new Locale("", str.toUpperCase(Locale.US)));
-            if (currency != null) {
-                linkedHashSet.add(currency.getCurrencyCode());
-            }
-        } catch (IllegalArgumentException unused) {
-        }
-    }
-
-    public static void b(LinkedHashSet linkedHashSet, InputMethodSubtype inputMethodSubtype) {
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return;
-        }
-        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
-        if (TextUtils.isEmpty(languageTag)) {
-            languageTag = inputMethodSubtype.getLocale();
-        }
-        if (TextUtils.isEmpty(languageTag)) {
-            return;
-        }
-        c(linkedHashSet, Locale.forLanguageTag(languageTag.replace('_', '-')));
-    }
-
-    public static void c(LinkedHashSet linkedHashSet, Locale locale) {
-        if (locale == null) {
-            return;
-        }
-        String country = locale.getCountry();
-        if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-            country = ULocale.addLikelySubtags(ULocale.forLocale(locale)).getCountry();
-        }
-        a(linkedHashSet, country);
-    }
-
-    public static String d(String str, Locale locale) {
-        if (TextUtils.isEmpty(str)) {
-            return str;
-        }
-        int i = 0;
-        while (i < str.length()) {
-            int codePointAt = str.codePointAt(i);
-            int charCount = Character.charCount(codePointAt) + i;
-            if (Character.isLetter(codePointAt)) {
-                return str.substring(0, i) + str.substring(i, charCount).toUpperCase(locale) + str.substring(charCount);
-            }
-            i = charCount;
-        }
-        return str;
-    }
-
-    public static TL_wallet.currencyRate e() {
-        TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
-        currencyrate.currency = "USD";
-        currencyrate.rate = 1.0d;
-        currencyrate.title = fg6.M0(2131742740, null);
-        currencyrate.symbol = "$";
-        currencyrate.thousandsSeparator = ",";
-        currencyrate.decimalSeparator = ".";
-        currencyrate.symbolLeft = true;
-        currencyrate.spaceBetween = false;
-        currencyrate.dropZeros = false;
-        currencyrate.exp = 2;
-        return currencyrate;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final TL_wallet.currencyRates f() {
-        Object[] objArr = 0;
-        if (this.d != null) {
-            Locale locale = fg6.D0().y;
-            String language = (locale == null || TextUtils.isEmpty(locale.getLanguage())) ? "en" : locale.getLanguage();
-            if (!TextUtils.equals(this.e, language)) {
-                boolean equals = TextUtils.equals(language, "en");
-                for (int i = 0; i < this.d.rates.size(); i++) {
-                    TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-                    if (currencyrate != null) {
-                        currencyrate.translatedTitle = null;
-                        if (!equals && !TextUtils.isEmpty(currencyrate.currency)) {
-                            try {
-                                currencyrate.translatedTitle = d(Currency.getInstance(currencyrate.currency).getDisplayName(locale), locale);
-                            } catch (IllegalArgumentException unused) {
-                            }
-                        }
-                    }
-                }
-                this.e = language;
-            }
+    public v63(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
+        if (charSequence == null) {
+            bitmap.getClass();
         } else {
-            if (this.c) {
-                return null;
-            }
-            this.c = true;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getCurrencyRates(), new sc(objArr == true ? 1 : 0), new ga2(this, (byte) 16));
+            p5f.f(bitmap == null);
         }
-        return this.d;
+        if (charSequence instanceof Spanned) {
+            this.a = SpannedString.valueOf(charSequence);
+        } else if (charSequence != null) {
+            this.a = charSequence.toString();
+        } else {
+            this.a = null;
+        }
+        this.b = alignment;
+        this.c = alignment2;
+        this.d = bitmap;
+        this.e = f;
+        this.f = i;
+        this.g = i2;
+        this.h = f2;
+        this.i = i3;
+        this.j = f4;
+        this.k = f5;
+        this.l = z2;
+        this.m = i5;
+        this.n = i4;
+        this.o = f3;
+        this.p = i6;
+        this.q = f6;
+        this.r = i7;
     }
 
-    public final String g() {
-        String str = this.f;
-        return str == null ? "USD" : str;
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(s, charSequence);
+            if (charSequence instanceof Spanned) {
+                Spanned spanned = (Spanned) charSequence;
+                String str = x73.a;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (tz9 tz9Var : (tz9[]) spanned.getSpans(0, spanned.length(), tz9.class)) {
+                    tz9Var.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString(tz9.c, tz9Var.a);
+                    bundle2.putInt(tz9.d, tz9Var.b);
+                    arrayList.add(x73.a(spanned, tz9Var, 1, bundle2));
+                }
+                for (utb utbVar : (utb[]) spanned.getSpans(0, spanned.length(), utb.class)) {
+                    utbVar.getClass();
+                    Bundle bundle3 = new Bundle();
+                    bundle3.putInt(utb.d, utbVar.a);
+                    bundle3.putInt(utb.e, utbVar.b);
+                    bundle3.putInt(utb.f, utbVar.c);
+                    arrayList.add(x73.a(spanned, utbVar, 2, bundle3));
+                }
+                for (nn5 nn5Var : (nn5[]) spanned.getSpans(0, spanned.length(), nn5.class)) {
+                    arrayList.add(x73.a(spanned, nn5Var, 3, null));
+                }
+                for (uwc uwcVar : (uwc[]) spanned.getSpans(0, spanned.length(), uwc.class)) {
+                    uwcVar.getClass();
+                    Bundle bundle4 = new Bundle();
+                    bundle4.putString(uwc.b, uwcVar.a);
+                    arrayList.add(x73.a(spanned, uwcVar, 4, bundle4));
+                }
+                if (!arrayList.isEmpty()) {
+                    bundle.putParcelableArrayList(t, arrayList);
+                }
+            }
+        }
+        bundle.putSerializable(u, this.b);
+        bundle.putSerializable(v, this.c);
+        bundle.putFloat(y, this.e);
+        bundle.putInt(z, this.f);
+        bundle.putInt(A, this.g);
+        bundle.putFloat(B, this.h);
+        bundle.putInt(C, this.i);
+        bundle.putInt(D, this.n);
+        bundle.putFloat(E, this.o);
+        bundle.putFloat(F, this.j);
+        bundle.putFloat(G, this.k);
+        bundle.putBoolean(I, this.l);
+        bundle.putInt(H, this.m);
+        bundle.putInt(J, this.p);
+        bundle.putFloat(K, this.q);
+        bundle.putInt(L, this.r);
+        return bundle;
     }
 
-    public final double h() {
-        String g = g();
-        if (TextUtils.equals(g, "USD")) {
-            return 1.0d;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (this.d == null) {
-            return 0.0d;
+        if (obj == null || v63.class != obj.getClass()) {
+            return false;
         }
-        for (int i = 0; i < this.d.rates.size(); i++) {
-            TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-            if (TextUtils.equals(currencyrate.currency, g)) {
-                return currencyrate.rate;
+        v63 v63Var = (v63) obj;
+        if (!TextUtils.equals(this.a, v63Var.a) || this.b != v63Var.b || this.c != v63Var.c) {
+            return false;
+        }
+        Bitmap bitmap = v63Var.d;
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null) {
+            if (bitmap != null) {
+                return false;
             }
+        } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
+            return false;
         }
-        return 0.0d;
+        return this.e == v63Var.e && this.f == v63Var.f && this.g == v63Var.g && this.h == v63Var.h && this.i == v63Var.i && this.j == v63Var.j && this.k == v63Var.k && this.l == v63Var.l && this.m == v63Var.m && this.n == v63Var.n && this.o == v63Var.o && this.p == v63Var.p && this.q == v63Var.q && this.r == v63Var.r;
     }
 
-    public final String i() {
-        String g = g();
-        TL_wallet.currencyRates f = f();
-        if (f == null) {
-            return "";
-        }
-        for (int i = 0; i < f.rates.size(); i++) {
-            TL_wallet.currencyRate currencyrate = f.rates.get(i);
-            if (TextUtils.equals(currencyrate.currency, g)) {
-                return TextUtils.isEmpty(currencyrate.translatedTitle) ? currencyrate.title : currencyrate.translatedTitle;
-            }
-        }
-        return "";
-    }
-
-    public final TL_wallet.currencyRate j() {
-        String g = g();
-        if (this.d == null) {
-            if (TextUtils.equals(g, "USD")) {
-                return e();
-            }
-            return null;
-        }
-        for (int i = 0; i < this.d.rates.size(); i++) {
-            TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-            if (TextUtils.equals(currencyrate.currency, g)) {
-                return currencyrate;
-            }
-        }
-        return null;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

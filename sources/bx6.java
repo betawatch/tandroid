@@ -1,68 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bx6 implements Parcelable {
-    public static final Parcelable.Creator<bx6> CREATOR = new k41((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+public final /* synthetic */ class bx6 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dy6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    public bx6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
+    public /* synthetic */ bx6(dy6 dy6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = dy6Var;
+        this.c = stickerSet;
     }
 
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        dy6 dy6Var = this.b;
+        switch (b) {
+            case 0:
+                dy6Var.h1(stickerSet.id, false);
+                break;
+            default:
+                dy6Var.i1(stickerSet.id, false);
+                break;
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
     }
 }

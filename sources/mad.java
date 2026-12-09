@@ -1,52 +1,24 @@
 // default package
 
-import android.view.WindowInsets;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class mad {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public nad h;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class mad extends pad {
-    public final WindowInsets.Builder c;
-
-    public mad(zad zadVar) {
-        super(zadVar);
-        WindowInsets g = zadVar.g();
-        this.c = g != null ? cm1.i(g) : cm1.h();
-    }
-
-    @Override // pad
-    public zad b() {
-        a();
-        zad h = zad.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override // pad
-    public void d(uu5 uu5Var) {
-        this.c.setMandatorySystemGestureInsets(uu5Var.d());
-    }
-
-    @Override // pad
-    public void e(uu5 uu5Var) {
-        this.c.setStableInsets(uu5Var.d());
-    }
-
-    @Override // pad
-    public void f(uu5 uu5Var) {
-        this.c.setSystemGestureInsets(uu5Var.d());
-    }
-
-    @Override // pad
-    public void g(uu5 uu5Var) {
-        this.c.setSystemWindowInsets(uu5Var.d());
-    }
-
-    @Override // pad
-    public void h(uu5 uu5Var) {
-        this.c.setTappableElementInsets(uu5Var.d());
-    }
-
-    public mad() {
-        this.c = cm1.h();
+    public mad(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

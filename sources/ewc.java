@@ -1,31 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ewc extends AnimatorListenerAdapter {
-    public final /* synthetic */ fwc a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ewc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mwc b;
 
-    public ewc(fwc fwcVar) {
-        this.a = fwcVar;
+    public /* synthetic */ ewc(mwc mwcVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        fwc fwcVar = this.a;
-        fwcVar.e = fwcVar.c;
-        fwcVar.f = fwcVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        fwcVar.c = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-        fwcVar.d = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-        ValueAnimator valueAnimator = fwcVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                if (mwcVar.c == 2) {
+                    if (mwcVar.y != 0) {
+                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
+                        sb.append(mwcVar.y);
+                        sb.append(" in=");
+                        sb.append(mwcVar.w);
+                        sb.append("B out=");
+                        sb.append(mwcVar.x);
+                        sb.append("B (ratio ");
+                        sb.append(mwcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(mwcVar.w / mwcVar.x)) : "-");
+                        sb.append(", expect 3.00 at 48 kHz) source=");
+                        byte b3 = mwcVar.F;
+                        op9.s(b3 == 1 ? "MediaController" : b3 == 2 ? "AudioRecorderV2" : "none", sb);
+                        break;
+                    } else {
+                        mf4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (mwcVar.c == 2) {
+                    mwcVar.u();
+                    break;
+                }
+                break;
+            case 2:
+                mwcVar.t();
+                kw1 kw1Var = mwcVar.b.a.E3;
+                if (kw1Var != null) {
+                    kw1Var.presentFragment(new fxa());
+                    break;
+                }
+                break;
+            default:
+                boolean z = mwcVar.c == 4;
+                mwcVar.k("field send preview", false);
+                dwc dwcVar = mwcVar.L;
+                if (dwcVar != null) {
+                    bm.g3(new gwc(mwcVar, dwcVar, b2), z ? 470L : 60L);
+                    break;
+                }
+                break;
         }
     }
 }

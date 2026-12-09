@@ -1,35 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class s0b extends TextView {
-    public final /* synthetic */ float a;
+public final /* synthetic */ class s0b implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextView b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s0b(Context context, float f) {
-        super(context);
-        this.a = f;
+    public /* synthetic */ s0b(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f = this.a;
-            textPaint.setTextSize(f);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f = (float) Math.floor((f * r3) / r1);
-            }
-            if (getTextSize() != f) {
-                setTextSize(0, f);
-            }
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    bm.f3(new fqa((Object) textView, (Object) charSequence, (byte) 10));
+                    break;
+                }
+                break;
+            default:
+                ic6 ic6Var = (ic6) textView;
+                h61 h61Var = (h61) obj;
+                if (ic6Var.getLayout() != null && ic6Var.getLayout().getLineCount() > 0) {
+                    h61Var.setTranslationX(Math.min(0.0f, ((ic6Var.getLayout().getLineRight(0) + (ic6Var.getPaddingLeft() + ic6Var.getLeft())) + bm.M(6.0f)) - h61Var.getLeft()));
+                    break;
+                }
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

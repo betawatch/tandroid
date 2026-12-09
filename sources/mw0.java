@@ -1,66 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.webkit.GeolocationPermissions;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class mw0 extends WebViewClient {
-    public final /* synthetic */ WebView a;
-    public final /* synthetic */ nw0 b;
+public final /* synthetic */ class mw0 implements vv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sw0 b;
+    public final /* synthetic */ GeolocationPermissions.Callback c;
+    public final /* synthetic */ String d;
 
-    public mw0(nw0 nw0Var, WebView webView) {
-        this.b = nw0Var;
-        this.a = webView;
+    public /* synthetic */ mw0(sw0 sw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
+        this.a = b;
+        this.b = sw0Var;
+        this.c = callback;
+        this.d = str;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        int i = Build.VERSION.SDK_INT;
-        qw0 qw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
-            sb.append(" didCrash=");
-            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
-            qw0Var.b(sb.toString());
-        } else {
-            qw0Var.b("newWebView.onRenderProcessGone");
+    @Override // vv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        sw0 sw0Var = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                if (sw0Var.a != null) {
+                    sw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        callback.invoke(str, false, false);
+                        break;
+                    } else {
+                        mw0 mw0Var = new mw0(sw0Var, callback, str, b2);
+                        boolean z = zw0.R0;
+                        sw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, mw0Var);
+                        break;
+                    }
+                }
+                break;
+            default:
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    sw0Var.e.R.U = true;
+                    break;
+                }
+                break;
         }
-        try {
-            if (!ul.M1(qw0Var.getContext())) {
-                return true;
-            }
-            Context context = qw0Var.getContext();
-            uw0 uw0Var = qw0Var.R;
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uw0Var == null ? null : uw0Var.e, context);
-            wd wdVar = alertDialog$Builder.a;
-            wdVar.S = fg6.M0(2131752062, null);
-            wdVar.U = ul.P2(fg6.M0(2131752063, null), -1, 0, new ys0(this, (byte) 3), null);
-            alertDialog$Builder.j(fg6.M0(2131747506, null), null);
-            wdVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            if4.g(e, true);
-            return false;
-        }
-    }
-
-    @Override // android.webkit.WebViewClient
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        uw0 uw0Var = this.b.e.R;
-        if (uw0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = uw0.R0;
-            uw0Var.E(parse, null, !uw0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
     }
 }

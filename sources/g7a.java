@@ -1,27 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class g7a extends n8a {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ h7a T;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class g7a extends f7a {
+    public final ArrayList j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g7a(h7a h7aVar, Context context, g8a g8aVar, View view, a8a a8aVar, nvb nvbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(h7aVar.e, context, g8aVar, view, a8aVar, nvbVar);
-        this.T = h7aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public g7a(ua9 ua9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(ua9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
-    @Override // n8a, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    @Override // k7a
+    public final k7a a() {
+        return new g7a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override // f7a
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override // f7a
+    public final ua9 i(yj9 yj9Var, long j) {
+        return (ua9) this.j.get((int) (j - this.d));
+    }
+
+    @Override // f7a
+    public final boolean j() {
+        return true;
     }
 }

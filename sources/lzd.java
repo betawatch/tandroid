@@ -1,42 +1,53 @@
 // default package
 
-import java.io.Serializable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lzd extends oyd implements Serializable {
-    public final oyd a;
+public final class lzd extends tvd {
+    public static final lzd w = new lzd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public lzd(oyd oydVar) {
-        this.a = oydVar;
+    public lzd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // oyd
-    public final oyd a() {
-        return this.a;
+    @Override // java.util.List
+    public final Object get(int i) {
+        pef.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
+    @Override // tvd, gdd
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof lzd) {
-            return this.a.equals(((lzd) obj).a);
-        }
-        return false;
+    @Override // gdd
+    public final int q() {
+        return this.s;
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
+    @Override // gdd
+    public final int s() {
+        return 0;
     }
 
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // gdd
+    public final Object[] v() {
+        return this.r;
     }
 }

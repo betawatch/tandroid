@@ -1,24 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class rw7 extends v5a {
-    public final /* synthetic */ ww7 d;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
 
-    public rw7(ww7 ww7Var) {
-        this.d = ww7Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rw7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cx7 b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ rw7(cx7 cx7Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = cx7Var;
+        this.c = arrayList;
     }
 
-    @Override // v5a
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override // v5a
-    public final CharSequence d() {
-        ww7 ww7Var = this.d;
-        nkc nkcVar = ww7Var.v0;
-        int i = ww7Var.I;
-        return nkcVar != null ? (CharSequence) nkcVar.a(Integer.valueOf(i)) : ww7Var.d(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                cx7 cx7Var = this.b;
+                cx7Var.x = this.c;
+                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", cx7Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+                break;
+            case 1:
+                cx7 cx7Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    cx7Var2.w.remove(arrayList.get(i));
+                }
+                dv7.e().k(dv7.i4, new Object[0]);
+                break;
+            case 2:
+                cx7 cx7Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    cx7Var3.w.remove(arrayList2.get(i2));
+                }
+                dv7.e().k(dv7.i4, new Object[0]);
+                break;
+            case 3:
+                cx7 cx7Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    cx7Var4.w.remove(arrayList3.get(i3));
+                }
+                dv7.e().k(dv7.i4, new Object[0]);
+                break;
+            default:
+                cx7 cx7Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    cx7Var5.w.remove(arrayList4.get(i4));
+                }
+                dv7.e().k(dv7.i4, new Object[0]);
+                break;
+        }
     }
 }

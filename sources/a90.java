@@ -1,42 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class a90 {
-    public final int a;
-    public final long b;
+public final class a90 implements sy7 {
+    public static final a90 a = new a90();
+    public static final ce4 b = ce4.c("performance");
+    public static final ce4 c = ce4.c("crashlytics");
+    public static final ce4 d = ce4.c("sessionSamplingRate");
 
-    public a90(int i, long j) {
-        if (i == 0) {
-            i8d.i("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof a90)) {
-            return false;
-        }
-        a90 a90Var = (a90) obj;
-        return er8.c(this.a, a90Var.a) && this.b == a90Var.b;
-    }
-
-    public final int hashCode() {
-        int F = (er8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return ez6.p(sb, this.b, "}");
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        c93 c93Var = (c93) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, c93Var.a);
+        ty7Var.a(c, c93Var.b);
+        ty7Var.f(d, c93Var.c);
     }
 }

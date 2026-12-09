@@ -1,43 +1,49 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oc7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ TL_update.TL_updatePeerBlocked c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class oc7 extends vd2 {
+    public int Nd;
+    public int Od;
+    public int Pd;
+    public final /* synthetic */ pc7 Qd;
 
-    public /* synthetic */ oc7(qh7 qh7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = tL_updatePeerBlocked;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oc7(pc7 pc7Var, Context context, int i, iwb iwbVar) {
+        super(context, i, true, null, iwbVar);
+        this.Qd = pc7Var;
+        this.Nd = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Od = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Pd = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new oc7(qh7Var, tL_updatePeerBlocked, b2));
-                break;
-            default:
-                long C1 = k97.C1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = qh7Var.z0;
-                if (!z) {
-                    longSparseIntArray.delete(C1);
-                } else if (longSparseIntArray.indexOfKey(C1) < 0) {
-                    longSparseIntArray.put(C1, 1);
-                }
-                qh7Var.getNotificationCenter().k(46, new Object[0]);
-                qh7Var.O1().m0(C1, tL_updatePeerBlocked.blocked_my_stories_from, false);
-                break;
+    @Override // vd2
+    public final vxa W2() {
+        return vxa.d(1, this, this.Qd.F);
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override // vd2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.xb.x0 || i2 == 0 || this.Nd == Integer.MAX_VALUE || i4 == 0 || this.Od == Integer.MAX_VALUE) {
+            return;
+        }
+        if (this.Pd == (getMessageObject() == null ? 0 : getMessageObject().f1())) {
+            if (!this.Qd.A0) {
+                setTranslationY(-(i2 - this.Nd));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(t63.h).start();
+            }
+            this.Nd = getTop();
+            this.Od = getBottom();
+            this.Pd = getMessageObject() != null ? getMessageObject().f1() : 0;
         }
     }
 }

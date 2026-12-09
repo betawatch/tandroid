@@ -1,57 +1,34 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hrd extends bod {
-    public final transient kkd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final /* synthetic */ class hrd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vrd b;
 
-    public hrd(kkd kkdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = kkdVar;
-        this.n = objArr;
-        this.r = true;
+    public /* synthetic */ hrd(vrd vrdVar, byte b) {
+        this.a = b;
+        this.b = vrdVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vrd vrdVar = this.b;
+        switch (b) {
+            case 0:
+                ek6 ek6Var = vrd.i;
+                Log.i(ek6Var.a, ek6Var.d("transfer with type = %d has timed out", Integer.valueOf(vrdVar.e)));
+                vrdVar.b(101);
+                break;
+            default:
+                sm9 sm9Var = new sm9((Object) vrdVar, (byte) 26);
+                bia biaVar = vrdVar.f;
+                o5f.h(biaVar);
+                biaVar.a(sm9Var);
+                break;
         }
-        return false;
-    }
-
-    @Override // dmd
-    public final int h(Object[] objArr) {
-        gnd gndVar = this.f;
-        if (gndVar == null) {
-            gndVar = new brd(this);
-            this.f = gndVar;
-        }
-        return gndVar.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        gnd gndVar = this.f;
-        if (gndVar == null) {
-            gndVar = new brd(this);
-            this.f = gndVar;
-        }
-        return gndVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
     }
 }

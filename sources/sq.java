@@ -1,37 +1,30 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class sq implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class sq extends es4 {
+    public final /* synthetic */ br s;
+    public final /* synthetic */ er w;
 
-    public /* synthetic */ sq(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sq(er erVar, er erVar2, br brVar) {
+        super(erVar2);
+        this.w = erVar;
+        this.s = brVar;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                uq uqVar = (uq) obj;
-                xq xqVar = uqVar.X;
-                xqVar.setSelection(i);
-                if (xqVar.getOnItemClickListener() != null) {
-                    xqVar.performItemClick(view, i, uqVar.U.getItemId(i));
-                }
-                uqVar.dismiss();
-                break;
-            default:
-                ((SearchView) obj).m(i);
-                break;
+    @Override // es4
+    public final usa b() {
+        return this.s;
+    }
+
+    @Override // es4
+    public final boolean c() {
+        er erVar = this.w;
+        if (erVar.getInternalPopup().a()) {
+            return true;
         }
+        erVar.f.m(vq.b(erVar), vq.a(erVar));
+        return true;
     }
 }

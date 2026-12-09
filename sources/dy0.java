@@ -1,58 +1,18 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dy0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qy0 b;
-
-    public /* synthetic */ dy0(qy0 qy0Var, byte b) {
-        this.a = b;
-        this.b = qy0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qy0 qy0Var = this.b;
-        switch (b) {
-            case 0:
-                hy0 hy0Var = qy0Var.c;
-                ul.D2(hy0Var);
-                qy0Var.f1.getLayoutContainer().addView(hy0Var);
-                break;
-            case 1:
-                qy0Var.dismiss();
-                break;
-            case 2:
-                try {
-                    qy0Var.E();
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            case 3:
-                qy0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
-                break;
-            case 4:
-                qy0Var.dismiss();
-                yt7.f(uic.t0).k(yt7.W2, new Object[0]);
-                ul.f3(new hl6((byte) 18), 220L);
-                break;
-            default:
-                qy0Var.b0 = true;
-                qy0Var.c0 = true;
-                break;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class dy0 extends u32 {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (bm.R1() && !bm.E && !bm.Q1()) {
+            Point point = bm.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

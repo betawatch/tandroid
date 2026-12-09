@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class wkb {
-    public static void a(StringBuilder sb, Object obj, av4 av4Var) {
-        if (av4Var != null) {
-            sb.append((CharSequence) av4Var.invoke(obj));
-            return;
-        }
-        if (obj == null ? true : obj instanceof CharSequence) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
-        }
-    }
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class wkb {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public na9 d;
+    public ukb e;
+    public tkb f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public efb m;
+    public boolean n;
+    public int o;
 }

@@ -1,7 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface wx4 {
-    void a(tx4 tx4Var, int[] iArr);
+public final class wx4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final xi2 e;
+
+    public wx4(String str, String str2, String str3, String str4, xi2 xi2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = xi2Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wx4)) {
+            return false;
+        }
+        wx4 wx4Var = (wx4) obj;
+        return this.a.equals(wx4Var.a) && this.b.equals(wx4Var.b) && this.c.equals(wx4Var.c) && this.d.equals(wx4Var.d) && this.e == wx4Var.e;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
 }

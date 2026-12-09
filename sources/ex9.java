@@ -1,23 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ex9 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ex9 implements oy9 {
-    public final /* synthetic */ fx9 a;
-
-    public ex9(fx9 fx9Var) {
-        this.a = fx9Var;
-    }
-
-    @Override // oy9
-    public final void onRejoinRequested() {
-        ul.e3(new u79(this, (byte) 28));
-    }
-
-    @Override // oy9
-    public final void onStreamChannels(ArrayList arrayList) {
-        ul.e3(new si9(this, arrayList, (byte) 23));
+    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
+    public ex9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 }

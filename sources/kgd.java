@@ -1,42 +1,66 @@
 // default package
 
-import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kgd implements j45, k45 {
-    public final so a;
-    public final boolean b;
-    public ued c;
+public final class kgd extends tgd {
+    public final sh0 b;
 
-    public kgd(so soVar, boolean z) {
-        this.a = soVar;
-        this.b = z;
+    public kgd(int i, sh0 sh0Var) {
+        super(i);
+        this.b = sh0Var;
     }
 
-    @Override // j45
-    public final void onConnected(Bundle bundle) {
-        r4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // k45
-    public final void onConnectionFailed(wu2 wu2Var) {
-        so soVar = this.a;
-        boolean z = this.b;
-        r4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        ued uedVar = this.c;
-        uedVar.a.lock();
+    @Override // tgd
+    public final void a(Status status) {
         try {
-            uedVar.m.q1(wu2Var, soVar, z);
-        } finally {
-            uedVar.a.unlock();
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
     }
 
-    @Override // j45
-    public final void onConnectionSuspended(int i) {
-        r4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    @Override // tgd
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, j07.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // tgd
+    public final void c(vec vecVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) vecVar.b;
+        sh0 sh0Var = this.b;
+        map.put(sh0Var, valueOf);
+        sh0Var.b(new jhd(vecVar, sh0Var));
+    }
+
+    @Override // tgd
+    public final void d(qfd qfdVar) {
+        try {
+            sh0 sh0Var = this.b;
+            try {
+                try {
+                    sh0Var.n(qfdVar.b);
+                } catch (DeadObjectException e) {
+                    sh0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                sh0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

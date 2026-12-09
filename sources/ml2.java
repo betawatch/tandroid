@@ -1,219 +1,140 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class ml2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ml2 extends ocd {
+    public final ArrayList l;
+    public final n0c m;
+    public final ny6 n;
+    public kl2 o;
+    public ll2 p;
+    public long q;
+    public long r;
 
-    public ml2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = yt7.d4;
-        paint.setColor(-1);
-        paint.setStrokeWidth(ul.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = ul.M(8.0f);
+    public ml2(oy oyVar) {
+        super((ai0) oyVar.c);
+        this.n = new ny6((my6) oyVar.d);
+        this.l = new ArrayList();
+        this.m = new n0c();
     }
 
-    public int a() {
-        return svb.x0(null, svb.fg, false);
+    @Override // ocd
+    public final void A(o0c o0cVar) {
+        if (this.p != null) {
+            return;
+        }
+        C(o0cVar);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01b5  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01be  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0156  */
-    @Override // android.graphics.drawable.Drawable
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0056 A[LOOP:1: B:33:0x0054->B:34:0x0056, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x004b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float x;
-        Paint paint;
-        float f5;
-        long currentTimeMillis = System.currentTimeMillis();
-        int a = a();
-        Paint paint2 = this.a;
-        if (a != 0) {
-            this.g = Color.alpha(a);
-            paint2.setColor(qo2.o(a, yt7.d4));
-        }
-        long j = this.b;
-        if (j != 0) {
-            long j2 = currentTimeMillis - j;
-            boolean z = this.e;
-            if (z || this.d != 0.0f) {
-                float f6 = ((j2 * 360) / 500.0f) + this.d;
-                this.d = f6;
-                if (z || f6 < 720.0f) {
-                    this.d = f6 - (((int) (f6 / 720.0f)) * 720);
-                } else {
-                    this.d = 0.0f;
+    public final void C(o0c o0cVar) {
+        long j;
+        long j2;
+        long j3;
+        int size;
+        int i;
+        n0c n0cVar = this.m;
+        o0cVar.n(0, n0cVar);
+        long j4 = n0cVar.o;
+        ArrayList arrayList = this.l;
+        boolean isEmpty = arrayList.isEmpty();
+        ny6 ny6Var = this.n;
+        long j5 = Long.MIN_VALUE;
+        if (isEmpty || this.o == null || ny6Var.e) {
+            j = ny6Var.b;
+            long j6 = ny6Var.d;
+            if (ny6Var.f) {
+                long j7 = n0cVar.k;
+                j += j7;
+                if (j6 != Long.MIN_VALUE) {
+                    j3 = j7 + j6;
+                    j2 = Long.MIN_VALUE;
+                    this.q = j4 + j;
+                    this.r = j6 != j2 ? j2 : j4 + j3;
+                    size = arrayList.size();
+                    for (i = 0; i < size; i++) {
+                        jl2 jl2Var = (jl2) arrayList.get(i);
+                        long j8 = this.q;
+                        long j9 = this.r;
+                        jl2Var.n = j8;
+                        jl2Var.r = j9;
+                    }
+                    j5 = j3;
                 }
-                invalidateSelf();
             }
-        }
-        if (this.g == 255 || getBounds() == null || getBounds().isEmpty()) {
-            canvas2 = canvas;
-            canvas2.save();
+            j2 = Long.MIN_VALUE;
+            j3 = j6;
+            this.q = j4 + j;
+            this.r = j6 != j2 ? j2 : j4 + j3;
+            size = arrayList.size();
+            while (i < size) {
+            }
+            j5 = j3;
         } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
-        }
-        canvas2.translate(ul.M(24.0f) / 2, ul.M(24.0f) / 2);
-        canvas2.rotate(-45.0f);
-        float f7 = this.d;
-        if (f7 < 0.0f || f7 >= 90.0f) {
-            if (f7 >= 90.0f && f7 < 180.0f) {
-                f4 = xg4.x(f7, 90.0f, 90.0f, 1.0f);
-                f2 = 0.0f;
-                f = 0.0f;
-                f3 = 1.0f;
-            } else if (f7 < 180.0f || f7 >= 270.0f) {
-                if (f7 >= 270.0f && f7 < 360.0f) {
-                    x = (f7 - 270.0f) / 90.0f;
-                } else if (f7 >= 360.0f && f7 < 450.0f) {
-                    x = xg4.x(f7, 360.0f, 90.0f, 1.0f);
-                } else if (f7 >= 450.0f && f7 < 540.0f) {
-                    f2 = (f7 - 450.0f) / 90.0f;
-                    f4 = 0.0f;
-                    f3 = 0.0f;
-                    f = 0.0f;
-                } else if (f7 >= 540.0f && f7 < 630.0f) {
-                    f4 = (f7 - 540.0f) / 90.0f;
-                    f3 = 0.0f;
-                    f = 0.0f;
-                    f2 = 1.0f;
-                } else if (f7 < 630.0f || f7 >= 720.0f) {
-                    f = 0.0f;
-                    f2 = 1.0f;
-                    f4 = f2;
-                } else {
-                    f3 = (f7 - 630.0f) / 90.0f;
-                    f = 0.0f;
-                    f2 = 1.0f;
-                    f4 = 1.0f;
-                }
-                f = x;
-                f2 = 0.0f;
-                f4 = f2;
-            } else {
-                f3 = xg4.x(f7, 180.0f, 90.0f, 1.0f);
-                f2 = 0.0f;
-                f4 = 0.0f;
-                f = 0.0f;
+            j = this.q - j4;
+            long j10 = this.r;
+            if (j10 != Long.MIN_VALUE) {
+                j5 = j10 - j4;
             }
-            if (f2 == 0.0f) {
-                paint = paint2;
-                canvas2.drawLine(0.0f, 0.0f, 0.0f, this.f * f2, paint);
-            } else {
-                paint = paint2;
+        }
+        try {
+            kl2 kl2Var = new kl2(o0cVar, j, j5, ny6Var.h);
+            this.o = kl2Var;
+            n(kl2Var);
+        } catch (ll2 e) {
+            this.p = e;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ((jl2) arrayList.get(i2)).s = this.p;
             }
-            if (f4 != 0.0f) {
-                canvas.drawLine((-this.f) * f4, 0.0f, 0.0f, 0.0f, paint);
-            }
-            if (f3 != 0.0f) {
-                canvas.drawLine(0.0f, (-this.f) * f3, 0.0f, 0.0f, paint);
-            }
-            if (f != 1.0f) {
-                float f8 = this.f;
-                canvas.drawLine(f8 * f, 0.0f, f8, 0.0f, paint);
-            }
-            canvas.restore();
-            int centerX = getBounds().centerX();
-            int centerY = getBounds().centerY();
-            int i = this.f;
-            float f9 = centerX - i;
-            float f10 = centerY - i;
-            float f11 = centerX + i;
-            float f12 = centerY + i;
-            RectF rectF = this.c;
-            rectF.set(f9, f10, f11, f12);
-            f5 = this.d;
-            float f13 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
-            if (f5 >= 360.0f) {
-                f5 = 720.0f - f5;
-            }
-            canvas.drawArc(rectF, f13, f5, false, paint);
-            this.b = currentTimeMillis;
         }
-        f2 = 1.0f - (f7 / 90.0f);
-        f = 0.0f;
-        f4 = 1.0f;
-        f3 = f4;
-        if (f2 == 0.0f) {
-        }
-        if (f4 != 0.0f) {
-        }
-        if (f3 != 0.0f) {
-        }
-        if (f != 1.0f) {
-        }
-        canvas.restore();
-        int centerX2 = getBounds().centerX();
-        int centerY2 = getBounds().centerY();
-        int i2 = this.f;
-        float f92 = centerX2 - i2;
-        float f102 = centerY2 - i2;
-        float f112 = centerX2 + i2;
-        float f122 = centerY2 + i2;
-        RectF rectF2 = this.c;
-        rectF2.set(f92, f102, f112, f122);
-        f5 = this.d;
-        float f132 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
-        if (f5 >= 360.0f) {
-        }
-        canvas.drawArc(rectF2, f132, f5, false, paint);
-        this.b = currentTimeMillis;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ul.M(24.0f);
+    @Override // ocd, ai0
+    public final boolean a(yy6 yy6Var) {
+        ai0 ai0Var = this.k;
+        return ai0Var.a(yy6Var) && ai0Var.i().e.equals(yy6Var.e);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ul.M(24.0f);
+    @Override // ai0
+    public final qz6 c(n57 n57Var, j37 j37Var, long j) {
+        jl2 jl2Var = new jl2(this.k.c(n57Var, j37Var, j), !this.n.g, this.q, this.r, 0);
+        this.l.add(jl2Var);
+        return jl2Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // ht2, ai0
+    public final void k() {
+        ll2 ll2Var = this.p;
+        if (ll2Var != null) {
+            throw ll2Var;
+        }
+        super.k();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // ai0
+    public final void o(qz6 qz6Var) {
+        ArrayList arrayList = this.l;
+        p5f.p(arrayList.remove(qz6Var));
+        this.k.o(((jl2) qz6Var).a);
+        if (!arrayList.isEmpty() || this.n.e) {
+            return;
+        }
+        kl2 kl2Var = this.o;
+        kl2Var.getClass();
+        C(kl2Var.e);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public ml2() {
-        this(2.0f);
+    @Override // ht2, ai0
+    public final void q() {
+        super.q();
+        this.p = null;
+        this.o = null;
     }
 }

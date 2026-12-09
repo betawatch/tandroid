@@ -1,21 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class oua {
-    public int a;
-    public int b;
-    public int[] c = null;
-    public byte d = 1;
-    public gkc e;
+import java.util.ArrayList;
 
-    public final int a() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[iArr.length - 1] : this.b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class oua extends rf9 {
+    public boolean m;
+    public boolean n;
+
+    public oua() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
-    public final int b() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[0] : this.a;
+    @Override // rf9
+    public boolean a(ig9 ig9Var, t89 t89Var, t89 t89Var2) {
+        int i;
+        int i2;
+        if (t89Var != null && ((i = t89Var.b) != (i2 = t89Var2.b) || t89Var.c != t89Var2.c || this.n)) {
+            return r(ig9Var, t89Var, i, t89Var.c, i2, t89Var2.c);
+        }
+        p(ig9Var);
+        return true;
+    }
+
+    public abstract void p(ig9 ig9Var);
+
+    public abstract boolean q(ig9 ig9Var, ig9 ig9Var2, t89 t89Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(ig9 ig9Var, t89 t89Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(ig9 ig9Var, t89 t89Var);
+
+    public boolean t(ig9 ig9Var) {
+        return !this.m || ig9Var.h();
+    }
+
+    public final void u(ig9 ig9Var) {
+        w(ig9Var);
+        d(ig9Var);
+    }
+
+    public final void v(ig9 ig9Var) {
+        x(ig9Var);
+        d(ig9Var);
+    }
+
+    public abstract void y();
+
+    public void w(ig9 ig9Var) {
+    }
+
+    public void x(ig9 ig9Var) {
     }
 }

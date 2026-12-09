@@ -1,27 +1,52 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class r52 implements TextWatcher {
-    public final /* synthetic */ u52 a;
+public final /* synthetic */ class r52 implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y52 b;
 
-    public r52(u52 u52Var) {
-        this.a = u52Var;
+    public /* synthetic */ r52(y52 y52Var, byte b) {
+        this.a = b;
+        this.b = y52Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.w0();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        y52 y52Var = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = y52Var.K;
+                if (!y52Var.W) {
+                    y52Var.U = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        y52Var.V = true;
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        y52Var.S = walletuseraddress.address;
+                        y52Var.T = walletuseraddress.public_key;
+                    }
+                    y52Var.M.a(y52Var.S, user);
+                    y52Var.w0();
+                    y52Var.m0();
+                    break;
+                }
+                break;
+            default:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (!y52Var.W && wallettransaction != null) {
+                    y52Var.s0 = wallettransaction.fee;
+                    y52Var.x0();
+                    break;
+                }
+                break;
+        }
     }
 }

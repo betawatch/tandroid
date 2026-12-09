@@ -1,85 +1,95 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tv3 extends tw3 {
-    public final /* synthetic */ nvb d0;
-    public final /* synthetic */ boolean e0;
-    public final /* synthetic */ wv3 f0;
+public final class tv3 extends EdgeEffect {
+    public final byte a;
+    public final sv3 b;
+    public final RecyclerView c;
+    public final ed3 d;
+    public boolean e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tv3(wv3 wv3Var, Context context, kua kuaVar, nvb nvbVar, boolean z) {
-        super(context, kuaVar, null, 4, true, null);
-        this.f0 = wv3Var;
-        this.d0 = nvbVar;
-        this.e0 = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tv3(RecyclerView recyclerView, int i, sv3 sv3Var) {
+        super(recyclerView.getContext());
+        this.d = new ed3(this, (byte) 21);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = sv3Var;
     }
 
-    @Override // tw3
-    public final boolean a() {
-        return this.f0.r && super.a();
-    }
-
-    @Override // tw3
-    public final boolean b() {
-        return this.f0.s;
-    }
-
-    @Override // tw3
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override // tw3
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
+    public final void a() {
+        boolean b;
+        if (this.f || this.e == (b = b())) {
             return;
         }
-        menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, fg6.M0(2131744861, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fg6.M0(2131753657, null));
-        spannableStringBuilder.setSpan(new vfc(ul.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fg6.M0(2131748834, null));
-        spannableStringBuilder2.setSpan(new vfc(ul.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(fg6.M0(2131744032, null));
-        jub jubVar = new jub();
-        jubVar.a |= 8;
-        spannableStringBuilder3.setSpan(new kub(jubVar, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, fg6.M0(2131746012, null));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        wv3 wv3Var = this.f0;
-        zn znVar = wv3Var.y;
-        yl ylVar = wv3Var.w;
-        if (ylVar != null) {
-            znVar.u(ylVar.a(svb.w0(wv3Var.x <= 0 ? svb.p7 : svb.P5, this.d0), false));
+        this.e = b;
+        sv3 sv3Var = this.b;
+        if (sv3Var != null) {
+            sv3Var.a(this.a, b);
         }
-        int min = Math.min(ul.M(48.0f), getHeight());
-        boolean z = this.e0;
-        float f = z ? 0.0f : -ul.M(1.0f);
-        znVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - ul.M((z ? 0 : 44) + 12), f + getHeight());
-        znVar.draw(canvas);
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.f0.y || super.verifyDrawable(drawable);
+    public final boolean b() {
+        if (isFinished()) {
+            return false;
+        }
+        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

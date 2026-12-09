@@ -1,37 +1,28 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class da7 implements qd9 {
-    public final /* synthetic */ ga7 a;
-
-    public da7(ga7 ga7Var) {
-        this.a = ga7Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class da7 extends TLRPC.TL_messageMediaStory {
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = xi7.s1(njc.t0).y1(this.user_id);
     }
 
-    @Override // qd9
-    public final void d(int i, View view) {
-        ga7 ga7Var = this.a;
-        if (ga7Var.a != 1 || ga7Var.r.f.size() <= 1) {
-            return;
-        }
-        int f1 = ((k97) ga7Var.r.f.get(i)).f1();
-        boolean z = ga7Var.r.g.get(f1, false);
-        boolean z2 = !z;
-        if (ga7Var.r.g.size() == 1 && z) {
-            return;
-        }
-        m97 m97Var = ga7Var.r;
-        if (z) {
-            m97Var.g.delete(f1);
-        } else {
-            m97Var.g.put(f1, z2);
-        }
-        if (view instanceof qd2) {
-            ((qd2) view).l3(z2, z2, true);
-        }
-        ga7Var.l(true);
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

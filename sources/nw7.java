@@ -1,48 +1,21 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class nw7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+public final class nw7 extends Switch {
+    public final /* synthetic */ ow7 b0;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document == null) {
-            return null;
-        }
-        String str = document.file_name_fixed;
-        String B = df4.B(document);
-        if (B == null) {
-            return null;
-        }
-        String lowerCase = B.toLowerCase();
-        if (!str.endsWith(lowerCase)) {
-            str = xg4.y(str, ".", lowerCase);
-        }
-        File file = new File(ul.E0(), str);
-        if (!file.exists()) {
-            try {
-                df4.H(i);
-                ul.E(df4.K(this.e), file);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        return Uri.fromFile(file);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nw7(ow7 ow7Var, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.b0 = ow7Var;
+    }
+
+    @Override // org.telegram.ui.Components.Switch
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

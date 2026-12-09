@@ -1,35 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ub2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hc2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-    public /* synthetic */ ub2(hc2 hc2Var, byte b) {
-        this.a = b;
-        this.b = hc2Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ub2 extends TextView {
+    public n3b a;
+    private final Path b;
+
+    public ub2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hc2 hc2Var = this.b;
-        switch (b) {
-            case 0:
-                wd wdVar = hc2Var.r;
-                if (wdVar != null) {
-                    wdVar.setOnCancelListener(new gt0(hc2Var, (byte) 7));
-                    hc2Var.showDialog(hc2Var.r);
-                    break;
-                }
-                break;
-            case 1:
-                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
-                break;
-            default:
-                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        n3b n3bVar = new n3b(10);
+        this.a = n3bVar;
+        n3bVar.N = 100;
+        n3bVar.I = false;
+        n3bVar.L = true;
+        n3bVar.G = false;
+        n3bVar.J = true;
+        n3bVar.H = true;
+        n3bVar.r = (byte) 1;
+        n3bVar.w = 0.98f;
+        n3bVar.v = 0.98f;
+        n3bVar.u = 0.98f;
+        n3bVar.g = false;
+        n3bVar.o = 0.0f;
+        n3bVar.x = (short) 750;
+        n3bVar.y = (short) 750;
+        n3bVar.c();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

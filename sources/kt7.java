@@ -1,29 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kt7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nt7 b;
+    public final /* synthetic */ j2a c;
+    public final /* synthetic */ String d;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class kt7 extends c4 {
-    public static final Parcelable.Creator<kt7> CREATOR = new zsf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
-
-    public kt7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    public /* synthetic */ kt7(nt7 nt7Var, j2a j2aVar, String str, byte b) {
+        this.a = b;
+        this.b = nt7Var;
+        this.c = j2aVar;
+        this.d = str;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        j2a j2aVar = this.c;
+        nt7 nt7Var = this.b;
+        switch (b) {
+            case 0:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131742785, null)).j();
+                break;
+            case 1:
+                nt7Var.getClass();
+                j2aVar.dismiss();
+                bm.g("@".concat(str));
+                m41.b0(nt7Var.a).i(kh6.M0(2131743253, null)).j();
+                break;
+            case 2:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131752527, null)).j();
+                break;
+            default:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131746001, null)).j();
+                break;
+        }
     }
 }

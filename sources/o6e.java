@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class o6e extends g43 {
-    public final gl7 b;
+public final class o6e {
+    public final e6e a;
+    public final Integer b;
+    public final zgf c;
 
-    public o6e(gl7 gl7Var) {
-        super((byte) 4);
-        this.b = gl7Var;
-    }
-
-    @Override // g43
-    public final Object a(Object obj) {
-        urf b = csf.b();
-        gl7 gl7Var = this.b;
-        return new xze(gl7Var, (vlb) obj, b, new bec(gl7Var.b()));
+    public /* synthetic */ o6e(z0e z0eVar) {
+        this.a = (e6e) z0eVar.b;
+        this.b = (Integer) z0eVar.c;
+        this.c = (zgf) z0eVar.d;
     }
 }

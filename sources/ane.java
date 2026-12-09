@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ane {
-    public static jke a(int i) {
-        if (i == 0) {
-            return jke.b;
+public final class ane implements sy7 {
+    public static final ane a = new ane();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return jke.c;
-        }
-        if (i == 2) {
-            return jke.d;
-        }
-        if (i == 3) {
-            return jke.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return jke.f;
+        throw null;
     }
 }

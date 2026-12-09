@@ -1,68 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class doa extends wn4 {
-    public final /* synthetic */ qna V;
-    public final /* synthetic */ oqa W;
+public final /* synthetic */ class doa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ de[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public doa(oqa oqaVar, Context context, nvb nvbVar, qna qnaVar) {
-        super(context, nvbVar);
-        this.W = oqaVar;
-        this.V = qnaVar;
+    public /* synthetic */ doa(de[] deVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = deVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // wn4
-    public final int getColumnsCount() {
-        return this.W.p1[oqa.m0(this.V.F) ? 1 : 0];
-    }
-
-    @Override // wn4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.V.F;
-        if (i == 0 || i == 5) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.W.L0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (oqa.m0(i)) {
-                    return 27;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        de[] deVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ina
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    break;
                 }
-                return 1;
-            }
+                break;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    final byte b3 = 1;
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ina
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    break;
+                }
+                break;
         }
-        return 6;
-    }
-
-    @Override // wn4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        oqa oqaVar = this.W;
-        Paint paint = oqaVar.W0;
-        if (oqaVar.e2 == null) {
-            paint.setColor(oqaVar.e0(svb.d6));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
     }
 }

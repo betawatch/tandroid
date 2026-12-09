@@ -1,161 +1,430 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i31 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public abstract class i31 extends FrameLayout implements fwb {
+    public static final do4 IN_OUT_OFFSET_Y = new c31(0);
+    public static final Property<i31, Float> IN_OUT_OFFSET_Y2 = new pn("offsetY", 5);
+    Drawable background;
+    private Drawable backgroundBeforeGlass;
+    private int backgroundColor;
+    private hm0 blurVisibilityDrawable;
+    protected e41 bulletin;
+    private final List<d31> callbacks;
+    private LinearGradient clipGradient;
+    private Matrix clipMatrix;
+    private Paint clipPaint;
+    a31 delegate;
+    private Drawable glassBackground;
+    private boolean hasCustomBackground;
+    public float inOutOffset;
+    public View.OnClickListener onClickListener;
+    private Runnable onGlassBackgroundRemoved;
+    private boolean pillStyle;
+    private final iwb resourcesProvider;
+    private Drawable themeBackground;
+    public boolean top;
+    public boolean transitionRunningEnter;
+    public boolean transitionRunningExit;
+    private int wideScreenGravity;
+    private int wideScreenWidth;
 
-    public /* synthetic */ i31(j31 j31Var, wb9 wb9Var, boolean z, int i, int i2) {
-        this.e = j31Var;
-        this.f = wb9Var;
-        this.d = z;
-        this.b = i;
-        this.c = i2;
+    public i31(Context context, iwb iwbVar) {
+        super(context);
+        this.callbacks = new ArrayList();
+        this.wideScreenWidth = -2;
+        this.wideScreenGravity = 1;
+        this.resourcesProvider = iwbVar;
+        setMinimumHeight(bm.M(48.0f));
+        setBackground(getThemedColor(nwb.uj));
+        this.themeBackground = this.background;
+        f();
+        setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
+        setWillNotDraw(false);
+        w7f.b(this, 0.02f, 1.5f);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x00e7, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r0) != false) goto L19;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.Document e;
+    public static boolean d() {
+        if (bm.R1()) {
+            return true;
+        }
+        Point point = bm.q;
+        return point.x >= point.y;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setInOutOffset(float f) {
+        this.inOutOffset = f;
+        updatePosition();
+        e41 e41Var = this.bulletin;
+        if (e41Var == null || !e41Var.k) {
+            return;
+        }
+        invalidate();
+    }
+
+    public void addCallback(d31 d31Var) {
+        this.callbacks.add(d31Var);
+    }
+
+    public final boolean c(boolean z) {
+        if (!d() || this.wideScreenWidth == -1) {
+            return false;
+        }
+        int i = this.wideScreenGravity;
+        if (i != 1) {
+            if (z) {
+                if (i != 5) {
+                    return false;
+                }
+            } else if (i == 5) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean canHaveGlassBackground() {
+        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(nwb.uj);
+    }
+
+    public h31 createTransition() {
+        return new egf((byte) 14);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        e41 e41Var = this.bulletin;
+        if (e41Var == null || !e41Var.k) {
+            dispatchDrawImpl(canvas, false, dv7.d4);
+            return;
+        }
+        hm0 hm0Var = this.blurVisibilityDrawable;
+        if (hm0Var == null) {
+            hm0Var = new hm0(new lh0(this, (byte) 19));
+            this.blurVisibilityDrawable = hm0Var;
+        }
+        hm0 hm0Var2 = hm0Var;
+        if (hm0Var.c == null) {
+            hm0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, bm.M(10.0f));
+        }
+        this.blurVisibilityDrawable.i = r2f.b((int) op9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, dv7.d4);
+        this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        this.blurVisibilityDrawable.draw(canvas);
+    }
+
+    public void dispatchDrawImpl(Canvas canvas, boolean z, int i) {
+        a31 a31Var;
+        Canvas canvas2 = canvas;
+        if (this.bulletin == null || i == 0) {
+            return;
+        }
+        this.background.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredBackgroundHeight() - getPaddingBottom());
+        if (!isTransitionRunning() || (a31Var = this.delegate) == null) {
+            this.background.draw(canvas2);
+            super.dispatchDraw(canvas);
+            return;
+        }
+        float h = a31Var.h(this.bulletin.a) - getY();
+        float measuredHeight = (((View) getParent()).getMeasuredHeight() - getBottomOffset()) - getY();
+        boolean z2 = !z && this.delegate.f(this.bulletin.a);
+        canvas2.save();
+        if (!z) {
+            canvas2.clipRect(0.0f, h, getMeasuredWidth(), measuredHeight);
+        }
+        boolean z3 = z2 || i != 255;
+        if (z3) {
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        }
+        this.background.draw(canvas2);
+        super.dispatchDraw(canvas);
+        if (z2) {
+            if (this.clipPaint == null) {
+                Paint paint = new Paint(1);
+                this.clipPaint = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.clipGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), this.top ? new int[]{-16777216, 0} : new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                Matrix matrix = new Matrix();
+                this.clipMatrix = matrix;
+                this.clipGradient.setLocalMatrix(matrix);
+                this.clipPaint.setShader(this.clipGradient);
+            }
+            canvas2.save();
+            this.clipMatrix.reset();
+            this.clipMatrix.postTranslate(0.0f, this.top ? h : measuredHeight - bm.M(8.0f));
+            this.clipGradient.setLocalMatrix(this.clipMatrix);
+            if (this.top) {
+                canvas2.drawRect(0.0f, h, getWidth(), h + bm.M(8.0f), this.clipPaint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, measuredHeight - bm.M(8.0f), getWidth(), measuredHeight, this.clipPaint);
+            }
+            canvas2.restore();
+        }
+        if (z3) {
+            canvas2.restore();
+        }
+        canvas2.restore();
+        invalidate();
+    }
+
+    public void dispatchDrawImplBlur(Canvas canvas, int i) {
+        dispatchDrawImpl(canvas, true, i);
+    }
+
+    public final void e(int i, int i2) {
         boolean z;
-        byte b = this.a;
-        tt ttVar = null;
-        r2 = null;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        byte b2 = 22;
-        boolean z2 = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                j31 j31Var = (j31) obj2;
-                wb9 wb9Var = (wb9) obj;
-                e Q = LaunchActivity.Q();
-                long j = wb9Var.g;
-                int i3 = uic.t0;
-                if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(i3).r.get(wb9Var.f);
-                    if (tL_availableReaction != null) {
-                        e = tL_availableReaction.activate_animation;
-                    }
-                } else {
-                    e = jm.e(i3, j);
-                }
-                if (e != null && Q != null) {
-                    h41 b0 = h41.b0(Q);
-                    int i4 = j31Var.a.h;
-                    if (z2) {
-                        z = true;
-                        ttVar = new tt(i2, i, (Object) Q, (byte) (1 == true ? 1 : 0));
-                    } else {
-                        z = true;
-                    }
-                    b0.y(i4, e, ttVar).k(z);
-                    break;
-                }
-                break;
-            case 1:
-                gw1 gw1Var = (gw1) obj2;
-                ib9 ib9Var = (ib9) obj;
-                o8 o8Var = gw1Var.i9;
-                if (o8Var != null && gw1Var.fragmentView != null && !o8Var.isShowing()) {
-                    Activity parentActivity = gw1Var.getParentActivity();
-                    Typeface typeface = ul.a;
-                    if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
-                        gw1Var.i9.showAtLocation(gw1Var.A0, 51, i2, i);
-                        gw1Var.m8(gw1Var.i9);
-                        if (z2 && ib9Var != null) {
-                            ib9Var.p(true);
-                        }
-                        ul.f3(new no1(gw1Var, b2), 420L);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                TLObject tLObject = (TLObject) obj2;
-                String str = (String) obj;
-                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    qh7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    qh7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                    }
-                }
-                if (tL_starGiftUnique != null) {
-                    String str2 = tL_starGiftUnique.owner_address;
-                    if (!z2) {
-                        break;
-                    } else if (c.b(str2, c.D(i2).y())) {
-                        c.D(i2).B().i(tL_starGiftUnique);
-                        x4b.v(i2, false).b0(tL_starGiftUnique);
-                        x4b.v(i2, false).M(uic.h(i2).e());
-                        break;
-                    }
-                }
-                int i5 = i + 1;
-                if (i5 < wz7.c.length) {
-                    ul.f3(new tp1(i2, i5, str, z2), r0[i5]);
-                    break;
-                }
-                break;
-            default:
-                vea veaVar = (vea) obj2;
-                TLRPC.Message message = (TLRPC.Message) obj;
-                veaVar.getMediaDataController().x0(message.dialog_id);
-                veaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z2));
-                veaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z2));
-                veaVar.c0(i2);
-                veaVar.h0(i2, z2);
-                break;
+        boolean z2 = true;
+        if (this.wideScreenWidth != i) {
+            this.wideScreenWidth = i;
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.wideScreenGravity != i2) {
+            this.wideScreenGravity = i2;
+        } else {
+            z2 = z;
+        }
+        if (d() && z2) {
+            f();
         }
     }
 
-    public /* synthetic */ i31(gw1 gw1Var, int i, int i2, boolean z, ib9 ib9Var) {
-        this.e = gw1Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.f = ib9Var;
+    public final void f() {
+        if (this.pillStyle) {
+            setLayoutParams(k1f.e(-2, -2, (this.top ? 48 : 80) | 1));
+            return;
+        }
+        boolean d = d();
+        int i = d ? this.wideScreenWidth : -1;
+        boolean z = this.top;
+        if (d) {
+            r1 = (z ? 48 : 80) | this.wideScreenGravity;
+        } else if (z) {
+            r1 = 48;
+        }
+        setLayoutParams(k1f.e(i, -2, r1));
     }
 
-    public /* synthetic */ i31(vea veaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = veaVar;
-        this.f = message;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public CharSequence getAccessibilityText() {
+        return null;
     }
 
-    public /* synthetic */ i31(TLObject tLObject, int i, boolean z, int i2, String str) {
-        this.e = tLObject;
-        this.b = i;
-        this.d = z;
-        this.c = i2;
-        this.f = str;
+    public float getBottomOffset() {
+        int e;
+        a31 a31Var;
+        e41 e41Var;
+        fya fyaVar;
+        if (this.bulletin == null || !(((a31Var = this.delegate) == null || a31Var.d()) && (fyaVar = (e41Var = this.bulletin).d) != null && fyaVar.f)) {
+            a31 a31Var2 = this.delegate;
+            if (a31Var2 == null) {
+                return 0.0f;
+            }
+            e41 e41Var2 = this.bulletin;
+            e = a31Var2.e(e41Var2 != null ? e41Var2.a : 0);
+        } else {
+            e = e41Var.p;
+        }
+        return e;
+    }
+
+    public e41 getBulletin() {
+        return this.bulletin;
+    }
+
+    public int getMeasuredBackgroundHeight() {
+        return getMeasuredHeight();
+    }
+
+    public int getThemedColor(int i) {
+        return nwb.w0(i, this.resourcesProvider);
+    }
+
+    public float getTopOffset() {
+        if (this.delegate == null) {
+            return 0.0f;
+        }
+        return r0.h(this.bulletin != null ? r1.a : 0);
+    }
+
+    public boolean isAttachedToBulletin() {
+        return this.bulletin != null;
+    }
+
+    public boolean isTransitionRunning() {
+        return this.transitionRunningEnter || this.transitionRunningExit;
+    }
+
+    public void onAttach(e41 e41Var) {
+        this.bulletin = e41Var;
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).d(e41Var);
+        }
+    }
+
+    @Override // android.view.View
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        f();
+    }
+
+    public void onDetach() {
+        this.bulletin = null;
+        if (this.glassBackground != null) {
+            this.background = this.backgroundBeforeGlass;
+            this.backgroundBeforeGlass = null;
+            this.glassBackground = null;
+            Runnable runnable = this.onGlassBackgroundRemoved;
+            this.onGlassBackgroundRemoved = null;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).c();
+        }
+        hm0 hm0Var = this.blurVisibilityDrawable;
+        if (hm0Var != null) {
+            hm0Var.a();
+        }
+    }
+
+    public void onEnterTransitionEnd() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onEnterTransitionStart() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onExitTransitionEnd() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onExitTransitionStart() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onHide() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).b();
+        }
+    }
+
+    public void onShow() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).a();
+        }
+    }
+
+    public void removeCallback(d31 d31Var) {
+        this.callbacks.remove(d31Var);
+    }
+
+    public void setBackground(int i, int i2) {
+        if (this.hasCustomBackground) {
+            return;
+        }
+        this.background = nwb.b0(bm.M(i2), i);
+        this.backgroundColor = i;
+    }
+
+    public void setCustomBackground(Drawable drawable) {
+        this.background = drawable;
+        this.hasCustomBackground = true;
+    }
+
+    public void setGlassBackground(Drawable drawable, Runnable runnable) {
+        this.backgroundBeforeGlass = this.background;
+        this.background = drawable;
+        this.glassBackground = drawable;
+        this.onGlassBackgroundRemoved = runnable;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.onClickListener = onClickListener;
+    }
+
+    public void setTop(boolean z) {
+        if (this.top != z) {
+            this.top = z;
+            f();
+        }
+    }
+
+    public void updateColors() {
+        try {
+            Drawable drawable = this.background;
+            if (drawable != null && drawable == this.themeBackground && (drawable instanceof ShapeDrawable)) {
+                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(nwb.uj));
+                invalidate();
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    public void updatePosition() {
+        float f = 0.0f;
+        if (this.delegate != null) {
+            if (this.top) {
+                f = 0.0f - r0.h(this.bulletin != null ? r2.a : 0);
+            } else {
+                f = 0.0f + getBottomOffset();
+            }
+        }
+        setTranslationY((this.inOutOffset * (this.top ? -1 : 1)) + (-f));
+    }
+
+    @Override // android.view.View
+    public boolean verifyDrawable(Drawable drawable) {
+        return this.background == drawable || super.verifyDrawable(drawable);
+    }
+
+    public void setBackground(int i) {
+        setBackground(i, 16);
+    }
+
+    @Override // fwb
+    public void addColorKeys(HashSet hashSet) {
     }
 }

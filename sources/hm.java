@@ -1,439 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class hm extends Drawable implements rm {
-    public boolean E;
-    public n7b F;
-    public Integer G;
-    public int H;
-    public PorterDuffColorFilter I;
-    public int J;
-    public int K;
-    public final Rect L;
-    public final c1 M;
-    public boolean a;
-    public final byte b;
-    public final OvershootInterpolator c;
-    public final zm d;
-    public final zm e;
-    public final Drawable[] f;
-    public View h;
-    public r8a n;
-    public final boolean r;
-    public final int s;
-    public int w;
-    public boolean x;
-    public Integer y;
+public final class hm extends ImageReceiver {
+    public final /* synthetic */ byte K1;
+    public final /* synthetic */ Object L1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hm(int i, int i2, View view, boolean z) {
-        this.a = false;
-        this.c = new OvershootInterpolator(2.0f);
-        n63 n63Var = n63.g;
-        zm zmVar = new zm(300L, (View) null, n63Var);
-        this.d = zmVar;
-        zm zmVar2 = new zm(300L, (View) null, n63Var);
-        this.e = zmVar2;
-        this.f = new Drawable[2];
-        this.w = yt7.d4;
-        this.L = new Rect();
-        this.M = new c1(this, (byte) 15);
-        zmVar.a = view;
-        this.h = view;
-        zmVar2.a = view;
-        this.s = i;
-        this.b = i2;
-        this.r = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hm(Object obj, byte b) {
+        super(null);
+        this.K1 = b;
+        this.L1 = obj;
     }
 
-    public final void a() {
-        if (this.x) {
-            return;
-        }
-        this.x = true;
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if (drawable instanceof jm) {
-            ((jm) drawable).a(this);
-        }
-        Drawable drawable2 = drawableArr[1];
-        if (drawable2 instanceof jm) {
-            ((jm) drawable2).a(this);
-        }
-    }
-
-    public final void b() {
-        if (this.x) {
-            this.x = false;
-            Drawable[] drawableArr = this.f;
-            Drawable drawable = drawableArr[0];
-            if (drawable instanceof jm) {
-                ((jm) drawable).n(this);
-            }
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 instanceof jm) {
-                ((jm) drawable2).n(this);
-            }
-        }
-    }
-
-    public final Drawable c() {
-        return this.f[0];
-    }
-
-    public final boolean d() {
-        return this.f[0] == null;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.d.e(false, 1.0f);
-        Rect bounds = getBounds();
-        Rect rect = this.L;
-        rect.set(bounds);
-        rect.offset(this.J, this.K);
-        float d = this.e.d(this.E);
-        c1 c1Var = this.M;
-        if (d > 0.0f) {
-            n7b n7bVar = this.F;
-            n7bVar.c.set(rect);
-            n7bVar.e();
-            this.F.d();
-            n7b n7bVar2 = this.F;
-            Integer num = this.G;
-            n7bVar2.a(canvas, svb.r1(d, num == null ? -1 : num.intValue()));
-            dj2.d().a(15, c1Var);
-        } else {
-            dj2.d().g(c1Var);
-        }
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[1];
-        int i = this.s;
-        if (drawable != null && e < 1.0f) {
-            drawable.setAlpha((int) ((1.0f - e) * this.w));
-            int intrinsicWidth = drawableArr[1].getIntrinsicWidth() < 0 ? i : drawableArr[1].getIntrinsicWidth();
-            int intrinsicHeight = drawableArr[1].getIntrinsicHeight() < 0 ? i : drawableArr[1].getIntrinsicHeight();
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 instanceof jm) {
-                drawable2.setBounds(rect);
-            } else if (this.a) {
-                int i2 = intrinsicWidth / 2;
-                int i3 = intrinsicHeight / 2;
-                drawable2.setBounds(rect.centerX() - i2, rect.centerY() - i3, rect.centerX() + i2, rect.centerY() + i3);
-            } else {
-                int i4 = intrinsicHeight / 2;
-                drawable2.setBounds(rect.left, rect.centerY() - i4, rect.left + intrinsicWidth, rect.centerY() + i4);
-            }
-            drawableArr[1].setColorFilter(this.I);
-            drawableArr[1].draw(canvas);
-            drawableArr[1].setColorFilter(null);
-        }
-        if (drawableArr[0] != null) {
-            canvas.save();
-            int intrinsicWidth2 = drawableArr[0].getIntrinsicWidth() < 0 ? i : drawableArr[0].getIntrinsicWidth();
-            if (drawableArr[0].getIntrinsicHeight() >= 0) {
-                i = drawableArr[0].getIntrinsicHeight();
-            }
-            Drawable drawable3 = drawableArr[0];
-            boolean z = drawable3 instanceof jm;
-            OvershootInterpolator overshootInterpolator = this.c;
-            if (z) {
-                am amVar = ((jm) drawable3).k;
-                if (amVar != null) {
-                    amVar.q0(ul.M(4.0f));
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        Runnable runnable;
+        byte b = this.K1;
+        Object obj = this.L1;
+        switch (b) {
+            case 0:
+                qm qmVar = (qm) obj;
+                qmVar.j();
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (qmVar.m && C()) {
+                    qmVar.m = false;
+                    bm.f3(new c1(qmVar, (byte) 15));
                 }
-                if (e < 1.0f) {
-                    float interpolation = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation, interpolation, rect.centerX(), rect.centerY());
+                return h0;
+            case 1:
+                boolean h02 = super.h0(drawable, str, i, z, i2);
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
+                duration.addUpdateListener(new g0(this, (byte) 21));
+                duration.start();
+                return h02;
+            case 2:
+            case 3:
+            default:
+                return super.h0(drawable, str, i, z, i2);
+            case 4:
+                if (drawable != null && i != 1) {
+                    js8.t(((pi6) ((uc0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), t63.k, 250L);
                 }
-                drawableArr[0].setBounds(rect);
-            } else if (this.a) {
-                if (e < 1.0f) {
-                    float interpolation2 = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation2, interpolation2, rect.centerX(), rect.centerY());
+                return super.h0(drawable, str, i, z, i2);
+            case 5:
+                ie8 ie8Var = (ie8) obj;
+                boolean h03 = super.h0(drawable, str, i, z, i2);
+                if (i == 1 && (runnable = ie8Var.I0) != null) {
+                    runnable.run();
+                    ie8Var.I0 = null;
                 }
-                int i5 = intrinsicWidth2 / 2;
-                int i6 = i / 2;
-                drawableArr[0].setBounds(rect.centerX() - i5, rect.centerY() - i6, rect.centerX() + i5, rect.centerY() + i6);
-            } else {
-                if (e < 1.0f) {
-                    float interpolation3 = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation3, interpolation3, (intrinsicWidth2 / 2.0f) + rect.left, rect.centerY());
+                return h03;
+            case 6:
+                boolean h04 = super.h0(drawable, str, i, z, i2);
+                ((PhotoViewer) obj).u1();
+                return h04;
+        }
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver, ym
+    public final void invalidate() {
+        byte b = this.K1;
+        Object obj = this.L1;
+        switch (b) {
+            case 0:
+                ((qm) obj).j();
+                super.invalidate();
+                break;
+            case 2:
+                View view = ((da2) obj).b;
+                if (view != null) {
+                    view.invalidate();
+                    break;
                 }
-                int i7 = i / 2;
-                drawableArr[0].setBounds(rect.left, rect.centerY() - i7, rect.left + intrinsicWidth2, rect.centerY() + i7);
-            }
-            drawableArr[0].setAlpha(this.w);
-            drawableArr[0].setColorFilter(this.I);
-            drawableArr[0].draw(canvas);
-            drawableArr[0].setColorFilter(null);
-            canvas.restore();
+                break;
+            case 7:
+                super.invalidate();
+                t1d t1dVar = ((s1d) obj).d0;
+                int i = t1d.J1;
+                t1dVar.h0();
+                break;
+            default:
+                super.invalidate();
+                break;
         }
     }
 
-    public final float e() {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[1];
-        zm zmVar = this.d;
-        return (drawable != null ? 1.0f - zmVar.c : 0.0f) + (drawableArr[0] != null ? zmVar.c : 0.0f);
-    }
-
-    public final void f() {
-        jm jmVar;
-        am amVar;
-        Drawable drawable = this.f[0];
-        if (!(drawable instanceof jm) || (amVar = (jmVar = (jm) drawable).k) == null) {
-            return;
-        }
-        jmVar.v(amVar);
-        amVar.w0(false);
-    }
-
-    public final void g(Drawable drawable, boolean z) {
-        Drawable[] drawableArr = this.f;
-        if (drawableArr[0] == drawable) {
-            return;
-        }
-        zm zmVar = this.d;
-        if (z) {
-            zmVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (this.x && (drawable2 instanceof jm)) {
-                    ((jm) drawable2).n(this);
+    @Override // org.telegram.messenger.ImageReceiver
+    public final void s0(int[] iArr) {
+        np8 np8Var;
+        switch (this.K1) {
+            case 3:
+                super.s0(iArr);
+                vd2 vd2Var = (vd2) this.L1;
+                int[] iArr2 = vd2Var.S0;
+                iArr2[0] = iArr[0];
+                iArr2[1] = iArr[1];
+                int M = bm.M(6.0f);
+                iArr2[3] = M;
+                iArr2[2] = M;
+                be2 be2Var = vd2Var.w2;
+                if (be2Var != null && (np8Var = be2Var.m) != null) {
+                    np8Var.b.s0(iArr2);
+                    break;
                 }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            drawableArr[0] = drawable;
-        } else {
-            zmVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            drawableArr[0] = drawable;
-            if (z2) {
-                a();
-            }
+                break;
+            default:
+                super.s0(iArr);
+                break;
         }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(TLRPC.Document document, int i, boolean z) {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if ((drawable instanceof jm) && document != null && ((jm) drawable).h() == document.id) {
-            return;
-        }
-        zm zmVar = this.d;
-        if (z) {
-            zmVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (drawable2 instanceof jm) {
-                    ((jm) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            if (document != null) {
-                Integer num = this.y;
-                jm l = jm.l(num != null ? num.intValue() : uic.t0, i, document);
-                drawableArr[0] = l;
-                if (this.x) {
-                    l.a(this);
-                }
-            } else {
-                drawableArr[0] = null;
-            }
-        } else {
-            zmVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            if (document != null) {
-                Integer num2 = this.y;
-                drawableArr[0] = jm.l(num2 != null ? num2.intValue() : uic.t0, i, document);
-            } else {
-                drawableArr[0] = null;
-            }
-            if (z2) {
-                a();
-            }
-        }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
-    }
-
-    public final void i(TLRPC.Document document, boolean z) {
-        h(document, this.b, z);
-    }
-
-    @Override // rm
-    public void invalidate() {
-        View view = this.h;
-        if (view != null) {
-            if (this.r && (view.getParent() instanceof View)) {
-                ((View) this.h.getParent()).invalidate();
-            } else {
-                this.h.invalidate();
-            }
-        }
-        r8a r8aVar = this.n;
-        if (r8aVar != null) {
-            r8aVar.invalidate();
-        }
-        invalidateSelf();
-    }
-
-    public final boolean j(long j, boolean z) {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if ((drawable instanceof jm) && ((jm) drawable).h() == j) {
-            return false;
-        }
-        byte b = this.b;
-        zm zmVar = this.d;
-        if (z) {
-            zmVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (this.x && (drawable2 instanceof jm)) {
-                    ((jm) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            Integer num = this.y;
-            jm m = jm.m(num != null ? num.intValue() : uic.t0, j, null, b);
-            drawableArr[0] = m;
-            if (this.x) {
-                m.a(this);
-            }
-        } else {
-            zmVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            Integer num2 = this.y;
-            drawableArr[0] = jm.m(num2 != null ? num2.intValue() : uic.t0, j, null, b);
-            if (z2) {
-                a();
-            }
-        }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
-        return true;
-    }
-
-    public final void k(Integer num) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        Integer num2 = this.G;
-        if (num2 == null) {
-            if (num == null) {
-                return;
-            }
-        } else if (num2.equals(num)) {
-            return;
-        }
-        this.G = num;
-        if (num == null) {
-            porterDuffColorFilter = null;
-        } else {
-            if (this.H == num.intValue()) {
-                return;
-            }
-            int intValue = num.intValue();
-            this.H = intValue;
-            porterDuffColorFilter = new PorterDuffColorFilter(intValue, PorterDuff.Mode.SRC_IN);
-        }
-        this.I = porterDuffColorFilter;
-    }
-
-    public final void l(View view) {
-        this.d.a = view;
-        this.e.a = view;
-        this.h = view;
-    }
-
-    public final void m(boolean z, boolean z2) {
-        if (this.E == z) {
-            return;
-        }
-        if (z2) {
-            if (this.F == null) {
-                this.F = new n7b(1, 8);
-            }
-            this.E = z;
-            invalidate();
-            return;
-        }
-        this.E = z;
-        n7b n7bVar = this.F;
-        if (z) {
-            if (n7bVar == null) {
-                this.F = new n7b(1, 8);
-            }
-        } else if (n7bVar != null) {
-            this.F = null;
-        }
-        this.e.f(z, true);
-        invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.w = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public hm(int i, View view, boolean z) {
-        this(i, 7, view, z);
-    }
-
-    public hm(int i, View view) {
-        this(i, 7, view, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hm(Object obj, View view, byte b) {
+        super(view);
+        this.K1 = b;
+        this.L1 = obj;
     }
 }

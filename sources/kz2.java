@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface kz2 extends mz2 {
+public final class kz2 {
+    public final String a;
+    public final CarText b;
+    public final ve8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final jz2 g;
+    public final ArrayList h;
+
+    public kz2(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
+    }
 }

@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ho0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wo0 b;
+    public final /* synthetic */ lo0 b;
 
-    public /* synthetic */ ho0(wo0 wo0Var, byte b) {
+    public /* synthetic */ ho0(lo0 lo0Var, byte b) {
         this.a = b;
-        this.b = wo0Var;
+        this.b = lo0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wo0 wo0Var = this.b;
+        lo0 lo0Var = this.b;
         switch (b) {
             case 0:
-                wo0Var.a(null);
+                lo0Var.dismiss();
                 break;
             default:
-                ul.e3(new ho0(wo0Var, (byte) 0));
+                lo0Var.onBackPressed();
                 break;
         }
     }

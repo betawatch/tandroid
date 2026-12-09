@@ -1,36 +1,51 @@
 // default package
 
-import android.os.Message;
-import android.util.Log;
-import android.util.Pair;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class vh0 extends ag9 {
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            if (i == 2) {
-                ((BasePendingResult) message.obj).e(Status.n);
-                return;
-            }
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("BasePendingResult", sb.toString(), new Exception());
-            return;
-        }
-        Pair pair = (Pair) message.obj;
-        nif nifVar = (nif) pair.first;
-        kl9 kl9Var = (kl9) pair.second;
-        try {
-            nifVar.a(kl9Var);
-        } catch (RuntimeException e) {
-            BasePendingResult.m(kl9Var);
-            throw e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vh0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ si6 b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ vh0(si6 si6Var, String str, byte b) {
+        this.a = b;
+        this.b = si6Var;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                si6 si6Var = this.b;
+                String str = this.c;
+                si6Var.getClass();
+                bm.f3(new vh0(si6Var, str, b));
+                break;
+            default:
+                si6 si6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                si6Var2.r = null;
+                int i = si6Var2.s + 1;
+                si6Var2.s = i;
+                Locale locale3 = kh6.D0().y;
+                if (si6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new md7((Object) si6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                        break;
+                    } else {
+                        locale2 = Locale.US;
+                    }
+                }
+                locale = locale2;
+                Utilities.e.b(new md7((Object) si6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
         }
     }
 }

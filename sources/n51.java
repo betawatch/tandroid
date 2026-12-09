@@ -1,40 +1,63 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n51 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+public final class n51 extends lw3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ p51 G;
 
-    public /* synthetic */ n51(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
-    }
-
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n51(p51 p51Var, Context context, String str, int i, iwb iwbVar, byte b) {
+        super(context, str, false, false, i, iwbVar);
+        this.F = b;
         switch (b) {
-            case 0:
-                View view = (View) callback;
-                o51 o51Var = (o51) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                o51Var.requestFocus();
-                ul.G3(o51Var);
+            case 1:
+                this.G = p51Var;
+                super(context, str, true, false, i, iwbVar);
                 break;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((qy0) callback, (Integer) obj, dialogInterface);
+                this.G = p51Var;
+                break;
+        }
+    }
+
+    @Override // lw3
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.F;
+        p51 p51Var = this.G;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = p51Var.a) != null) {
+                    zaVar.C0(2);
+                    break;
+                }
+                break;
+            default:
+                if (z && (zaVar2 = p51Var.a) != null) {
+                    zaVar2.C0(3);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // lw3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        p51 p51Var = this.G;
+        switch (b) {
+            case 0:
+                p51Var.n.c(p51Var.s.getText().toString(), p51Var.w.getText().toString());
+                p51Var.g0(true);
+                break;
+            default:
+                p51Var.n.c(p51Var.s.getText().toString(), p51Var.w.getText().toString());
+                p51Var.g0(true);
                 break;
         }
     }

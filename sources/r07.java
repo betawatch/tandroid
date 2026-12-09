@@ -1,66 +1,109 @@
 // default package
 
 import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class r07 {
-    public static final r07 c = new r07(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class r07 implements IBinder.DeathRecipient {
+    public final pu6 a = new pu6(this);
+    public ad3 b;
+    public qu6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ cq e;
 
-    public r07(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public r07(cq cqVar, byte b) {
+        this.d = b;
+        this.e = cqVar;
     }
 
-    public static r07 b(Bundle bundle) {
-        if (bundle != null) {
-            return new r07(bundle, null);
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                u07 u07Var = (u07) cqVar;
+                u07Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                u07Var.r();
+                u07Var.q(false);
+                break;
+            default:
+                p17 p17Var = (p17) cqVar;
+                p17Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                p17Var.f();
+                p17Var.k();
+                break;
         }
-        return null;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                u07 u07Var = (u07) this.e;
+                u07Var.l0 = playbackStateCompat;
+                u07Var.q(false);
+                break;
+        }
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cq cqVar = this.e;
+        switch (b) {
+            case 0:
+                u07 u07Var = (u07) cqVar;
+                kt4 kt4Var = u07Var.j0;
+                if (kt4Var != null) {
+                    kt4Var.S(u07Var.k0);
+                    u07Var.j0 = null;
+                    break;
+                }
+                break;
+            default:
+                p17 p17Var = (p17) cqVar;
+                kt4 kt4Var2 = p17Var.a0;
+                if (kt4Var2 != null) {
+                    kt4Var2.S(p17Var.b0);
+                    p17Var.a0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        ad3 ad3Var = this.b;
+        if (ad3Var != null) {
+            Message obtainMessage = ad3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            ad3 ad3Var = new ad3(this, handler.getLooper());
+            this.b = ad3Var;
+            ad3Var.b = true;
+        } else {
+            ad3 ad3Var2 = this.b;
+            if (ad3Var2 != null) {
+                ad3Var2.b = false;
+                ad3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
             }
         }
     }
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof r07)) {
-            return false;
-        }
-        r07 r07Var = (r07) obj;
-        a();
-        r07Var.a();
-        return this.b.equals(r07Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

@@ -1,112 +1,19 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public abstract class pb3 {
-    public static final Object[] a = new Object[0];
+public @interface pb3 {
+    String c() default "";
 
-    public static final String a(Object obj) {
-        return Integer.toHexString(System.identityHashCode(obj));
-    }
+    String f() default "";
 
-    public static final Object[] b(Collection collection) {
-        int size = collection.size();
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                Object[] objArr = new Object[size];
-                int i = 0;
-                while (true) {
-                    int i2 = i + 1;
-                    objArr[i] = it.next();
-                    if (i2 >= objArr.length) {
-                        if (!it.hasNext()) {
-                            return objArr;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr = Arrays.copyOf(objArr, i3);
-                    } else if (!it.hasNext()) {
-                        return Arrays.copyOf(objArr, i2);
-                    }
-                    i = i2;
-                }
-            }
-        }
-        return a;
-    }
+    int[] l() default {};
 
-    public static final Object[] c(Collection collection, Object[] objArr) {
-        Object[] objArr2;
-        int size = collection.size();
-        int i = 0;
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                if (size <= objArr.length) {
-                    objArr2 = objArr;
-                } else {
-                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
-                    newInstance.getClass();
-                    objArr2 = (Object[]) newInstance;
-                }
-                while (true) {
-                    int i2 = i + 1;
-                    objArr2[i] = it.next();
-                    if (i2 >= objArr2.length) {
-                        if (!it.hasNext()) {
-                            return objArr2;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr2 = Arrays.copyOf(objArr2, i3);
-                    } else if (!it.hasNext()) {
-                        if (objArr2 != objArr) {
-                            return Arrays.copyOf(objArr2, i2);
-                        }
-                        objArr[i2] = null;
-                        return objArr;
-                    }
-                    i = i2;
-                }
-            } else if (objArr.length > 0) {
-                objArr[0] = null;
-            }
-        } else if (objArr.length > 0) {
-            objArr[0] = null;
-            return objArr;
-        }
-        return objArr;
-    }
+    String m() default "";
 
-    public static final String d(bz2 bz2Var) {
-        Object il9Var;
-        if (bz2Var instanceof fr3) {
-            return ((fr3) bz2Var).toString();
-        }
-        try {
-            il9Var = bz2Var + '@' + a(bz2Var);
-        } catch (Throwable th) {
-            il9Var = new il9(th);
-        }
-        if (jl9.a(il9Var) != null) {
-            il9Var = bz2Var.getClass().getName() + '@' + a(bz2Var);
-        }
-        return (String) il9Var;
-    }
+    int v() default 1;
 }

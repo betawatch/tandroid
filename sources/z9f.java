@@ -1,23 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public interface z9f {
-    boolean a(Object obj);
-
-    void b(Object obj);
-
-    void c(Object obj, byte[] bArr, int i, int i2, ynd yndVar);
-
-    void d(Object obj, sg9 sg9Var);
-
-    void e(p0f p0fVar, p0f p0fVar2);
-
-    boolean f(p0f p0fVar, p0f p0fVar2);
-
-    int g(p0f p0fVar);
-
-    Object zza();
-
-    int zzb(Object obj);
 }

@@ -1,302 +1,186 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.widget.ImageView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class a22 implements yv0 {
-    public ValueAnimator a;
-    public final /* synthetic */ w32 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ b32 e;
+public final class a22 extends hf9 {
+    public final nn0 g3;
+    public final nn0 h3;
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final /* synthetic */ f32 m3;
 
-    public a22(b32 b32Var, w32 w32Var, String str, long j) {
-        this.e = b32Var;
-        this.b = w32Var;
-        this.c = str;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a22(f32 f32Var, Context context) {
+        super(context, null);
+        this.m3 = f32Var;
+        t63 t63Var = t63.h;
+        this.g3 = new nn0(320L, this, t63Var);
+        this.h3 = new nn0(320L, this, t63Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, bm.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, bm.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override // yv0
-    public final at0 A() {
-        return null;
+    @Override // hf9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        this.l3 = false;
+        this.k3 = false;
+        super.dispatchDraw(canvas);
+        this.g3.a(this.k3, true);
+        this.h3.a(this.l3, true);
     }
 
-    @Override // yv0
-    public final void b() {
-        z();
-    }
-
-    @Override // yv0
-    public final String g(boolean z, boolean z2) {
-        return "UNSUPPORTED";
-    }
-
-    @Override // yv0
-    public final boolean h() {
-        int i = this.e.N2;
-        yw6 d0 = yw6.d0(i);
-        long j = this.d;
-        return d0.l(j) || qh7.s1(i).V3.contains(Long.valueOf(j));
-    }
-
-    @Override // yv0
-    public final void i(boolean z) {
-        ImageView backButton = this.e.g2.getBackButton();
-        int i = R.drawable.ic_close_white;
-        ul.N3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float x = view.getX();
+        float width = view.getWidth() + x;
+        boolean z = true;
+        boolean z2 = x < ((float) bm.M(10.0f));
+        boolean z3 = width > ((float) (getMeasuredWidth() - bm.M(10.0f)));
+        if (!z2 && !z3) {
+            z = false;
+        }
+        this.k3 |= z2;
+        this.l3 |= z3;
+        canvas.save();
         if (z) {
-            i = 0;
+            canvas.clipRect(bm.M(19.0f), 0, getMeasuredWidth() - bm.M(19.0f), getMeasuredHeight());
         }
-        this.b.setHeaderBackIcon(i);
-    }
-
-    @Override // yv0
-    public final void j() {
-        z();
-    }
-
-    @Override // yv0
-    public final void k(boolean z) {
-        this.b.setNeedCloseConfirmation(z);
-    }
-
-    @Override // yv0
-    public final void m(int i) {
-        this.b.setCustomBackground(i);
-    }
-
-    @Override // yv0
-    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
-        b32 b32Var = this.e;
-        int i = b32Var.N2;
-        e eVar = b32Var.k1;
-        boolean z = tLObject instanceof TLRPC.TL_payments_paymentFormStars;
-        w32 w32Var = this.b;
-        p pVar = null;
-        if (z) {
-            wd wdVar = new wd(3, null, b32Var.getContext());
-            wdVar.t(150L);
-            x4b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new ed(wdVar, (byte) 7), new yy1(w32Var, str, (byte) 3));
-            ul.v1(w32Var);
-            return;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        if (z2) {
+            float M = bm.M(11.0f);
+            canvas.saveLayer(M, getPaddingTop(), bm.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(j07.B(1.0f, this.g3.e, bm.M(8.0f), M), 0.0f);
+            canvas.drawPaint(this.i3);
+            canvas.restore();
+            canvas.restore();
         }
-        if (tLObject instanceof TLRPC.PaymentForm) {
-            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            qh7.s1(i).k4(paymentForm.users, false);
-            pVar = new p(paymentForm, null, str, eVar);
-        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
-            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        if (z3) {
+            float measuredWidth = getMeasuredWidth() - bm.M(19.0f);
+            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - bm.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(bh4.A(1.0f, this.h3.e, bm.M(8.0f), measuredWidth), 0.0f);
+            canvas.drawPaint(this.j3);
+            canvas.restore();
+            canvas.restore();
         }
-        if (pVar != null) {
-            w32Var.V();
-            ul.v1(w32Var);
-            y08 y08Var = new y08(eVar.getParentActivity());
-            y08Var.show();
-            pVar.a1 = new we((Object) y08Var, (Object) w32Var, (Object) str, (byte) 21);
-            pVar.Z0 = b32Var.a;
-            y08Var.c(pVar);
-        }
+        return drawChild;
     }
 
-    @Override // yv0
-    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
-        float f;
-        float f2;
-        b32 b32Var = this.e;
-        RadialProgressView radialProgressView = b32Var.G2;
-        ao aoVar = b32Var.I2;
-        p22 p22Var = b32Var.H1;
-        w32 w32Var = this.b;
-        if (p22Var == w32Var) {
-            if (w32Var.c0 || this.c != null) {
-                aoVar.setClickable(z2);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                byte b = 1;
-                byte b2 = 0;
-                if (j != 0) {
-                    spannableStringBuilder.append((CharSequence) "* ");
-                    spannableStringBuilder.append((CharSequence) str);
-                    spannableStringBuilder.setSpan(new um(j, 1.4f, aoVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-                    aoVar.setText(spannableStringBuilder);
-                } else {
-                    aoVar.setText(str);
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        y22 y22Var = this.m3.E2;
+        if (y22Var != null) {
+            int b = y22Var.b();
+            int i3 = 0;
+            for (int i4 = 0; i4 < b; i4++) {
+                f32 f32Var = y22Var.Q;
+                int i5 = f32Var.N2;
+                SparseIntArray sparseIntArray = y22Var.L;
+                int i6 = sparseIntArray.get(i4, -1);
+                if (i6 < 0) {
+                    v22 v22Var = y22Var.M;
+                    if (v22Var == null) {
+                        v22Var = new v22(f32Var, y22Var.c);
+                        y22Var.M = v22Var;
+                    }
+                    y45 y45Var = v22Var.a;
+                    String str = "";
+                    TLRPC.User user = null;
+                    if (y22Var.d(i4) == 1) {
+                        int i7 = y22Var.e;
+                        if (i4 < i7 || i4 >= y22Var.f) {
+                            int i8 = i4 - y22Var.K;
+                            ArrayList arrayList = dy6.d0(i5).k1;
+                            if (i8 >= 0 && i8 < arrayList.size()) {
+                                user = xi7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                            }
+                            if (user != null) {
+                                str = sx2.m(0, user.first_name, user.last_name);
+                            }
+                        } else {
+                            str = ((TLRPC.TL_attachMenuBot) y22Var.h.get(i4 - i7)).short_name;
+                        }
+                    } else if (i4 == y22Var.d) {
+                        str = kh6.M0(2131752196, null);
+                    } else if (i4 == y22Var.r) {
+                        str = kh6.M0(2131742778, null);
+                    } else if (i4 == y22Var.n) {
+                        str = kh6.M0(2131752198, null);
+                    } else if (i4 == y22Var.F) {
+                        str = kh6.M0(2131752178, null);
+                    } else if (i4 == y22Var.s) {
+                        str = kh6.M0(2131753937, null);
+                    } else if (i4 == y22Var.w) {
+                        str = kh6.M0(2131746851, null);
+                    } else if (i4 == y22Var.y) {
+                        str = kh6.M0(2131753964, null);
+                    } else if (i4 == y22Var.E) {
+                        str = kh6.M0(2131753927, null);
+                    } else if (i4 == y22Var.x) {
+                        str = kh6.M0(2131743695, null);
+                    } else if (i4 == y22Var.G) {
+                        str = kh6.M0(2131752167, null);
+                    } else if (i4 == y22Var.I) {
+                        str = kh6.M0(2131752184, null);
+                    } else if (i4 == y22Var.H) {
+                        str = kh6.M0(2131752197, null);
+                    } else if (i4 == y22Var.J) {
+                        str = kh6.M0(2131753968, null);
+                    }
+                    y45Var.setText(str);
+                    i6 = (int) y22Var.M.a.d();
+                    sparseIntArray.put(i4, i6);
                 }
-                aoVar.setTextColor(i2);
-                aoVar.setEmojiColor(i2);
-                boolean z5 = uw0.R0;
-                aoVar.setBackground(svb.g0(i, qo2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
-                if (b32Var.H2 != z) {
-                    b32Var.H2 = z;
-                    ValueAnimator valueAnimator = this.a;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    if (z) {
-                        f2 = 0.0f;
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                        f2 = 1.0f;
-                    }
-                    ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-                    this.a = duration;
-                    duration.addUpdateListener(new lt1(this, (byte) 2));
-                    this.a.addListener(new q12(this, z, b2));
-                    this.a.start();
-                }
-                radialProgressView.setProgressColor(i2);
-                if (b32Var.F2 != z3) {
-                    radialProgressView.animate().cancel();
-                    if (z3) {
-                        radialProgressView.setAlpha(0.0f);
-                        radialProgressView.setVisibility(0);
-                    }
-                    radialProgressView.animate().alpha(z3 ? 1.0f : 0.0f).scaleX(z3 ? 1.0f : 0.1f).scaleY(z3 ? 1.0f : 0.1f).setDuration(250L).setListener(new q12(this, z3, b)).start();
+                i3 += i6;
+            }
+            y22Var.P = b;
+            if (b <= 0 || i3 >= size) {
+                y22Var.N = 0;
+                y22Var.O = 0;
+            } else {
+                int i9 = size - i3;
+                int i10 = i9 / b;
+                y22Var.N = i10;
+                y22Var.O = i9 - (i10 * b);
+            }
+            int childCount = getChildCount();
+            for (int i11 = 0; i11 < childCount; i11++) {
+                View childAt = getChildAt(i11);
+                if (childAt instanceof w22) {
+                    ((w22) childAt).a.setAdditionalWidth(y22Var.E(RecyclerView.S(childAt)));
                 }
             }
         }
-    }
-
-    @Override // yv0
-    public final void s() {
-        p22 p22Var = this.e.H1;
-        w32 w32Var = this.b;
-        if (p22Var != w32Var || w32Var.U.c) {
-            return;
-        }
-        w32Var.V();
-    }
-
-    @Override // yv0
-    public final void t(boolean z) {
-        c8 c8Var = this.b.W;
-        if (c8Var != null) {
-            c8Var.setVisibility(z ? 0 : 8);
-        }
-    }
-
-    @Override // yv0
-    public final void u(int i, int i2, boolean z) {
-        b32 b32Var = this.e;
-        nvb nvbVar = b32Var.a;
-        if (z) {
-            i = -1;
-        }
-        w32 w32Var = this.b;
-        w32Var.setCustomActionBarColorKey(i);
-        if (b32Var.H1 != w32Var && b32Var.I1 != w32Var) {
-            w32Var.setCustomActionBarBackground(i2);
-            w32Var.setCustomActionBarColorsOverride(z);
-            return;
-        }
-        int i3 = b32Var.J4.b;
-        vw0 vw0Var = new vw0();
-        vw0Var.c(vw0Var.a, b32Var.b1 ? i3 : 0, nvbVar);
-        b32Var.b1 = z;
-        vw0Var.c(vw0Var.b, z ? i2 : 0, nvbVar);
-        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
-        duration.setInterpolator(n63.f);
-        duration.addUpdateListener(new p12(this, i3, i2, w32Var, z, vw0Var));
-        duration.start();
-    }
-
-    @Override // yv0
-    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
-        boolean isEmpty = arrayList.isEmpty();
-        b32 b32Var = this.e;
-        if (isEmpty) {
-            e eVar = b32Var.k1;
-            if (eVar instanceof gw1) {
-                ((gw1) eVar).a0.setFieldText("@" + ijc.p(user) + " " + str);
-            }
-            b32Var.W(true);
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putInt("dialogsType", 14);
-        bundle.putBoolean("onlySelect", true);
-        bundle.putBoolean("allowGroups", arrayList.contains("groups"));
-        bundle.putBoolean("allowLegacyGroups", arrayList.contains("groups"));
-        bundle.putBoolean("allowMegagroups", arrayList.contains("groups"));
-        bundle.putBoolean("allowUsers", arrayList.contains("users"));
-        bundle.putBoolean("allowChannels", arrayList.contains("channels"));
-        bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        xl3 xl3Var = new xl3(bundle);
-        y08 y08Var = new y08(b32Var.getContext());
-        xl3Var.E2 = new gu((Object) this, (Object) user, (Object) y08Var, str, (byte) 5);
-        y08Var.show();
-        y08Var.c(xl3Var);
-    }
-
-    @Override // yv0
-    public final void y(boolean z) {
-        this.b.setAllowSwipes(z);
-    }
-
-    @Override // yv0
-    public final void z() {
-        b32 b32Var = this.e;
-        if (b32Var.H1 != this.b) {
-            return;
-        }
-        b32Var.v(false, false);
-        b32Var.dismiss();
-        ul.f3(new uc((byte) 10), 150L);
-    }
-
-    @Override // yv0
-    public final void a() {
-    }
-
-    @Override // yv0
-    public final void c() {
-    }
-
-    @Override // yv0
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // yv0
-    public final void e(String str) {
-    }
-
-    @Override // yv0
-    public final void f(ArrayList arrayList) {
-    }
-
-    @Override // yv0
-    public final void p(boolean z) {
-    }
-
-    @Override // yv0
-    public final void r(int i) {
-    }
-
-    @Override // yv0
-    public final void w(boolean z) {
-    }
-
-    @Override // yv0
-    public final void x(int i) {
-    }
-
-    @Override // yv0
-    public final void o(int i, boolean z) {
-    }
-
-    @Override // yv0
-    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+        super.onMeasure(i, i2);
     }
 }

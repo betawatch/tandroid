@@ -1,40 +1,93 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class zbe extends c4 {
-    public static final Parcelable.Creator<zbe> CREATOR = new tbe((byte) 12);
-    public final sne a;
-    public final sne b;
+public final class zbe {
+    public static final zbe e = new zbe(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
 
-    public zbe(sne sneVar, sne sneVar2) {
-        this.a = sneVar;
-        this.b = sneVar2;
+    public zbe(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
+    }
+
+    public static zbe b() {
+        return new zbe(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        if (!this.d) {
+            c9d.b();
+            return;
+        }
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof zbe)) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof zbe)) {
             return false;
         }
         zbe zbeVar = (zbe) obj;
-        return o3f.a(this.a, zbeVar.a) && o3f.a(this.b, zbeVar.b);
+        int i = this.a;
+        if (i == zbeVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = zbeVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = zbeVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        sne sneVar = this.a;
-        u6f.c(parcel, 1, sneVar == null ? null : sneVar.p());
-        sne sneVar2 = this.b;
-        u6f.c(parcel, 2, sneVar2 != null ? sneVar2.p() : null);
-        u6f.s(parcel, r);
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

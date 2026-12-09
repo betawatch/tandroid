@@ -1,25 +1,40 @@
 // default package
 
-import org.xmlpull.v1.XmlPullParser;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public abstract class ccf {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
+    public static lqc a(View view, nqc nqcVar) {
+        lqc lqcVar = nqcVar.b;
+        if (lqcVar != null) {
+            return lqcVar;
         }
-        return null;
-    }
-
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            jh6.j("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        lqc lqcVar2 = (lqc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (lqcVar2 == null) {
+            ep4 ep4Var = new ep4(viewGroup.getContext());
+            lqc lqcVar3 = new lqc(ep4Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, lqcVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(ep4Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(ep4Var, new ViewGroup.LayoutParams(1, 1));
+            }
+            lqcVar2 = lqcVar3;
+        }
+        nqcVar.b = lqcVar2;
+        return lqcVar2;
     }
 }

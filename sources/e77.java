@@ -1,82 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class e77 implements yra, o77, AdapterView.OnItemClickListener {
-    public Rect a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class e77 implements Comparator {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
+    public e77(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
+    }
+
+    public final int a(j77 j77Var) {
+        TLRPC.Document document = j77Var.a;
+        int i = 0;
         int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i >= Math.min(20, arrayList2.size())) {
+                        return -1;
+                    }
+                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                        return (arrayList2.size() - i) + 1000000;
+                    }
+                    i++;
+                }
+            } else {
+                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                    return i2 + 2000000;
+                }
+                i2++;
             }
         }
-        return i2;
     }
 
-    @Override // o77
-    public final boolean f(y67 y67Var) {
-        return false;
-    }
-
-    @Override // o77
-    public final boolean i(y67 y67Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        (listAdapter instanceof HeaderViewListAdapter ? (r67) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (r67) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof le1) ? 0 : 4);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(u67 u67Var) {
-    }
-
-    @Override // o77
-    public final void k(Context context, u67 u67Var) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        j77 j77Var = (j77) obj;
+        j77 j77Var2 = (j77) obj2;
+        boolean L2 = pa7.L2(j77Var.a, true);
+        if (L2 == pa7.L2(j77Var2.a, true)) {
+            int a = a(j77Var);
+            int a2 = a(j77Var2);
+            if (a > a2) {
+                return -1;
+            }
+            if (a >= a2) {
+                return 0;
+            }
+        } else if (L2) {
+            return -1;
+        }
+        return 1;
     }
 }

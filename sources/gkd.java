@@ -1,49 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class gkd implements nld {
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public gkd(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return nld.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public final class gkd extends h55 {
+    @Override // qh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (!(obj instanceof nld)) {
-            return false;
-        }
-        nld nldVar = (nld) obj;
-        return this.a == nldVar.zza() && hld.a.equals(nldVar.zzb());
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof fjd ? (fjd) queryLocalInterface : new fjd(iBinder);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (hld.a.hashCode() ^ 2041407134);
+    @Override // qh0
+    public final int i() {
+        return 12600000;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hld.a + ')';
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    @Override // nld
-    public final int zza() {
-        return this.a;
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
-    @Override // nld
-    public final hld zzb() {
-        return hld.a;
+    @Override // qh0
+    public final boolean x() {
+        return true;
     }
 }

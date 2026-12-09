@@ -1,27 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public enum lvb {
-    h(svb.pg, svb.qg, svb.rg, svb.Eg, svb.Fg, svb.Gg),
-    n(svb.sg, svb.tg, svb.ug, svb.Hg, svb.Ig, svb.Jg),
-    r(svb.vg, svb.wg, svb.xg, svb.Kg, svb.Lg, svb.Mg),
-    s(svb.yg, svb.zg, svb.Ag, svb.Ng, svb.Og, svb.Pg),
-    w(svb.Bg, svb.Cg, svb.Dg, svb.Qg, svb.Rg, svb.Sg);
+public abstract class lvb extends TextView {
+    public boolean a;
+    public final gn b;
+    public final bk2 c;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    public lvb(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new gn(320L, this, t63.h);
+        this.c = new bk2(-1);
+    }
 
-    lvb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, bm.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = width - ((int) ((1.0f - d) * bm.M(6.0f)));
+            bk2 bk2Var = this.c;
+            bk2Var.setAlpha((int) (d * 255.0f));
+            bk2Var.setBounds(M - (bk2Var.getIntrinsicWidth() / 2), height - (bk2Var.getIntrinsicWidth() / 2), (bk2Var.getIntrinsicWidth() / 2) + M, (bk2Var.getIntrinsicHeight() / 2) + height);
+            bk2Var.draw(canvas2);
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

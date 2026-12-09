@@ -1,145 +1,70 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class tpd extends dmd implements List, RandomAccess {
-    public static final ipd f = new ipd(msd.r, 0);
+public final class tpd extends lrd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ yh9 t;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tpd(yh9 yh9Var, double d, byte b) {
+        super(yh9Var, false);
+        this.r = b;
+        this.t = yh9Var;
+        this.s = d;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (nhf.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
+    @Override // lrd
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        yh9 yh9Var = this.t;
+        switch (b) {
+            case 0:
+                xmd xmdVar = yh9Var.c;
+                end o = o();
+                xmdVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
                 }
-                ipd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !nhf.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
+                JSONObject jSONObject = new JSONObject();
+                long l = xmdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", xmdVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
                 }
-            }
+                xmdVar.n(l, jSONObject.toString());
+                xmdVar.n.a(l, o);
+                return;
+            default:
+                xmd xmdVar2 = yh9Var.c;
+                end o2 = o();
+                if (xmdVar2.f == null) {
+                    throw new kmd();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = xmdVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    o5f.i(xmdVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", xmdVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                xmdVar2.n(l2, jSONObject3.toString());
+                xmdVar2.u.a(l2, o2);
+                return;
         }
-        return false;
-    }
-
-    @Override // dmd
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public tpd subList(int i, int i2) {
-        oif.d(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? msd.r : new qpd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final ipd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? f : new ipd(this, i);
-        }
-        du3.g(oif.e(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

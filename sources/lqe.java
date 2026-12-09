@@ -1,18 +1,19 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class lqe implements sy7 {
+    public static final lqe a = new lqe();
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class lqe {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (lcf.G == null) {
-            lcf.G = new lcf((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", gu2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+        throw null;
     }
 }

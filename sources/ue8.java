@@ -1,182 +1,232 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.widget.FrameLayout;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ue8 extends FrameLayout {
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public final /* synthetic */ ve8 I;
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public float f;
-    public float h;
-    public byte n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public int y;
+public final class ue8 {
+    public static final List m;
+    public static final List n;
+    public static final int o;
+    public static final int p;
+    public static final int q;
+    public static final ue8[] r;
+    public final SharedPreferences a;
+    public final ArrayList b;
+    public final HashMap c;
+    public List d;
+    public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public float i;
+    public String j;
+    public boolean k;
+    public boolean l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ue8(ve8 ve8Var, Context context) {
-        super(context);
-        this.I = ve8Var;
-        this.a = null;
-        this.b = null;
-        this.c = null;
-        this.d = 600.0f;
-        this.e = 600.0f;
-        this.f = -1.0f;
-        this.h = -1.0f;
-        this.n = (byte) 0;
-        this.r = 0.0f;
-        this.s = 0.0f;
-        Paint paint = new Paint();
-        this.a = paint;
-        paint.setColor(1073412858);
-        this.a.setStrokeWidth(ul.M(2.0f));
-        this.a.setStyle(Paint.Style.STROKE);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setColor(-1);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(-939524096);
-        setBackgroundColor(-13421773);
-        setOnTouchListener(new c7(this, (byte) 13));
+    static {
+        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
+        m = asList;
+        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
+        n = asList2;
+        int size = asList.size();
+        o = size;
+        int size2 = asList2.size();
+        p = size2;
+        q = size + size2;
+        r = new ue8[4];
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ve8 ve8Var = this.I;
-        BitmapDrawable bitmapDrawable = ve8Var.b;
-        if (bitmapDrawable != null) {
-            try {
-                int i = this.y;
-                int i2 = this.E;
-                bitmapDrawable.setBounds(i, i2, this.w + i, this.x + i2);
-                ve8Var.b.draw(canvas);
-            } catch (Throwable th) {
-                if4.g(th, true);
+    public ue8(int i) {
+        int i2 = q;
+        this.b = new ArrayList(i2);
+        HashMap hashMap = new HashMap(e21.a.size());
+        this.c = hashMap;
+        this.d = new ArrayList(i2);
+        int i3 = 0;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
+        this.a = sharedPreferences;
+        this.f = sharedPreferences.getInt("brush", 0);
+        this.i = sharedPreferences.getFloat("weight", 0.5f);
+        this.j = sharedPreferences.getString("typeface", "roboto");
+        this.g = sharedPreferences.getInt("text_alignment", 0);
+        this.h = sharedPreferences.getInt("text_type", 0);
+        this.k = sharedPreferences.getBoolean("fill_shapes", false);
+        int i4 = 0;
+        while (i4 < o) {
+            i4 = bh4.g((int) sharedPreferences.getLong(op9.k(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
+        }
+        while (true) {
+            if (i3 >= e21.a.size()) {
+                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
+                return;
+            } else {
+                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(op9.k(i3, "brush_color_"), ((e21) r7.get(i3)).b())));
+                i3++;
             }
         }
-        canvas.drawRect(this.y, this.E, r0 + this.w, this.h, this.c);
-        float f = this.y;
-        float f2 = this.h;
-        canvas.drawRect(f, f2, this.f, f2 + this.e, this.c);
-        float f3 = this.f + this.d;
-        float f4 = this.h;
-        canvas.drawRect(f3, f4, this.y + this.w, f4 + this.e, this.c);
-        canvas.drawRect(this.y, this.h + this.e, r0 + this.w, this.E + this.x, this.c);
-        float f5 = this.f;
-        float f6 = this.h;
-        canvas.drawRect(f5, f6, f5 + this.d, f6 + this.e, this.a);
-        int M = ul.M(1.0f);
-        float f7 = M;
-        float f8 = this.f + f7;
-        float f9 = M * 3;
-        canvas.drawRect(f8, this.h + f7, f8 + ul.M(20.0f), this.h + f9, this.b);
-        float f10 = this.f;
-        float f11 = this.h + f7;
-        canvas.drawRect(f10 + f7, f11, f10 + f9, f11 + ul.M(20.0f), this.b);
-        float M2 = ((this.f + this.d) - f7) - ul.M(20.0f);
-        float f12 = this.h;
-        canvas.drawRect(M2, f12 + f7, (this.f + this.d) - f7, f12 + f9, this.b);
-        float f13 = this.f + this.d;
-        float f14 = this.h + f7;
-        canvas.drawRect(f13 - f9, f14, f13 - f7, f14 + ul.M(20.0f), this.b);
-        canvas.drawRect(this.f + f7, ((this.h + this.e) - f7) - ul.M(20.0f), this.f + f9, (this.h + this.e) - f7, this.b);
-        float f15 = this.f + f7;
-        canvas.drawRect(f15, (this.h + this.e) - f9, f15 + ul.M(20.0f), (this.h + this.e) - f7, this.b);
-        float M3 = ((this.f + this.d) - f7) - ul.M(20.0f);
-        float f16 = this.h + this.e;
-        canvas.drawRect(M3, f16 - f9, (this.f + this.d) - f7, f16 - f7, this.b);
-        canvas.drawRect((this.f + this.d) - f9, ((this.h + this.e) - f7) - ul.M(20.0f), (this.f + this.d) - f7, (this.h + this.e) - f7, this.b);
-        for (int i3 = 1; i3 < 3; i3++) {
-            float f17 = this.f;
-            float f18 = i3;
-            float f19 = (this.d / 3.0f) * f18;
-            float f20 = this.h;
-            canvas.drawRect(f19 + f17, f20 + f7, f17 + f7 + f19, (f20 + this.e) - f7, this.b);
-            float f21 = this.f;
-            float B = f10.B(this.e, 3.0f, f18, this.h);
-            canvas.drawRect(f21 + f7, B, (f21 - f7) + this.d, B + f7, this.b);
+    }
+
+    public static ue8 e(int i) {
+        ue8[] ue8VarArr = r;
+        if (ue8VarArr[i] == null) {
+            ue8VarArr[i] = new ue8(i);
+        }
+        return ue8VarArr[i];
+    }
+
+    public final void a() {
+        this.d.clear();
+        this.d.addAll(m);
+        SharedPreferences.Editor edit = this.a.edit();
+        for (int i = 0; i < e21.a.size(); i++) {
+            edit.remove("brush_color_" + i);
+        }
+        edit.remove("brush_color_-1");
+        this.c.clear();
+        edit.apply();
+        g();
+    }
+
+    public final int b(int i) {
+        int i2 = q;
+        if (i < 0 || i >= i2) {
+            hu3.g(op9.k(i2, "Color palette index should be in range 0 ... "));
+            return 0;
+        }
+        List list = n;
+        ArrayList arrayList = new ArrayList(list);
+        arrayList.addAll(this.b);
+        if (i < arrayList.size()) {
+            return ((Integer) arrayList.get(i)).intValue();
+        }
+        int i3 = p;
+        return i < i3 ? ((Integer) list.get(i)).intValue() : ((Integer) m.get(i - i3)).intValue();
+    }
+
+    public final int c() {
+        Integer valueOf = Integer.valueOf(this.f);
+        HashMap hashMap = this.c;
+        Integer num = (Integer) hashMap.get(valueOf);
+        if (num == null) {
+            num = Integer.valueOf((int) this.a.getLong("brush_color_" + this.f, this.f == -1 ? -1L : ((e21) e21.a.get(r2)).b()));
+            hashMap.put(Integer.valueOf(this.f), num);
+        }
+        return num.intValue();
+    }
+
+    public final int d() {
+        int c = c();
+        ArrayList arrayList = new ArrayList(n);
+        arrayList.addAll(this.b);
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((Integer) arrayList.get(i)).intValue() == c) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    public final float f(String str, float f) {
+        return this.a.getFloat("weight_" + str, f);
+    }
+
+    public final void g() {
+        if (!this.d.isEmpty() || this.e) {
+            SharedPreferences.Editor edit = this.a.edit();
+            if (!this.d.isEmpty()) {
+                int i = 0;
+                while (i < o) {
+                    edit.putLong(op9.k(i, "color_"), ((Integer) (i < this.d.size() ? this.d : m).get(i)).intValue());
+                    i++;
+                }
+                ArrayList arrayList = this.b;
+                arrayList.clear();
+                arrayList.addAll(this.d);
+                this.d.clear();
+            }
+            if (this.e) {
+                if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
+                    edit.putLong("brush_color_" + this.f, r1.intValue());
+                }
+                this.e = false;
+            }
+            edit.apply();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ve8 ve8Var;
-        Bitmap bitmap;
-        super.onLayout(z, i, i2, i3, i4);
-        this.F = (i3 - i) - ul.M(28.0f);
-        int M = (i4 - i2) - ul.M(28.0f);
-        this.G = M;
-        if (this.F == 0 || M == 0 || (bitmap = (ve8Var = this.I).a) == null) {
+    public final void h(int i, boolean z) {
+        List list;
+        ArrayList arrayList = new ArrayList(n);
+        Collection collection = this.b;
+        arrayList.addAll(collection);
+        int indexOf = arrayList.indexOf(Integer.valueOf(i));
+        HashMap hashMap = this.c;
+        if (indexOf != -1) {
+            if (z) {
+                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
+                this.e = true;
+                return;
+            }
             return;
         }
-        float f = this.f - this.y;
-        float f2 = this.w;
-        float f3 = f / f2;
-        float f4 = this.h - this.E;
-        float f5 = this.x;
-        float f6 = f4 / f5;
-        float f7 = this.d / f2;
-        float f8 = this.e / f5;
-        float width = bitmap.getWidth();
-        float height = ve8Var.a.getHeight();
-        int i5 = this.F;
-        float f9 = i5 / width;
-        int i6 = this.G;
-        if (f9 > i6 / height) {
-            this.x = i6;
-            this.w = (int) Math.ceil(width * r4);
-        } else {
-            this.w = i5;
-            this.x = (int) Math.ceil(height * f9);
+        if (!this.d.isEmpty()) {
+            collection = this.d;
         }
-        this.y = ul.M(14.0f) + ((this.F - this.w) / 2);
-        int M2 = ul.M(14.0f) + ((this.G - this.x) / 2);
-        this.E = M2;
-        if (this.f != -1.0f || this.h != -1.0f) {
-            float f10 = this.w;
-            this.f = (f3 * f10) + this.y;
-            float f11 = this.x;
-            this.h = (f6 * f11) + M2;
-            this.d = f7 * f10;
-            this.e = f8 * f11;
-        } else if (this.H) {
-            this.h = M2;
-            this.f = this.y;
-            this.d = this.w;
-            this.e = this.x;
-        } else {
-            if (this.w > this.x) {
-                this.h = M2;
-                this.f = ul.M(14.0f) + ((this.F - r9) / 2);
-                float f12 = this.x;
-                this.d = f12;
-                this.e = f12;
-            } else {
-                this.f = this.y;
-                this.h = ul.M(14.0f) + ((this.G - r7) / 2);
-                float f13 = this.w;
-                this.d = f13;
-                this.e = f13;
+        ArrayList arrayList2 = new ArrayList(collection);
+        this.d.clear();
+        this.d.add(Integer.valueOf(i));
+        int i2 = 0;
+        while (true) {
+            int size = arrayList2.size() - 1;
+            list = this.d;
+            if (i2 >= size) {
+                break;
             }
+            list.add((Integer) arrayList2.get(i2));
+            i2++;
         }
-        invalidate();
+        int size2 = list.size();
+        List list2 = m;
+        int size3 = list2.size();
+        List list3 = this.d;
+        if (size2 < size3) {
+            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
+                this.d.add((Integer) list2.get(size4));
+            }
+        } else if (list3.size() > list2.size()) {
+            this.d = this.d.subList(0, list2.size());
+        }
+        if (z) {
+            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
+            this.e = true;
+        }
+    }
+
+    public final void i(int i, boolean z) {
+        this.f = i;
+        if (z) {
+            this.a.edit().putInt("brush", i).apply();
+        }
+        Integer num = (Integer) this.c.get(Integer.valueOf(i));
+        if (num != null) {
+            h(num.intValue(), false);
+            g();
+        }
+    }
+
+    public final void j(float f) {
+        this.i = f;
+        this.a.edit().putFloat("weight", f).apply();
+    }
+
+    public final void k(String str, float f) {
+        this.a.edit().putFloat("weight_" + str, f).apply();
     }
 }

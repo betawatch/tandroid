@@ -1,21 +1,38 @@
 // default package
 
-import java.util.List;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface ia4 {
-    ia4 a();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ia4 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
 
-    int b(ja4 ja4Var, z21 z21Var);
+    public /* synthetic */ ia4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
+    }
 
-    boolean c(ja4 ja4Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(ka4 ka4Var);
-
-    void release();
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+            default:
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+        }
+    }
 }

@@ -1,78 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yc7 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class yc7 extends LinearLayout {
+    public static final /* synthetic */ int d = 0;
+    public final TextView[] a;
+    public final TextView[] b;
+    public final /* synthetic */ zc7 c;
 
-    public /* synthetic */ yc7(qh7 qh7Var, byte b) {
-        this.a = b;
-        this.b = qh7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc7(zc7 zc7Var, Context context) {
+        super(context);
+        this.c = zc7Var;
+        this.a = new TextView[4];
+        this.b = new TextView[4];
+        setOrientation(1);
+        setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
+        int i = 0;
+        while (i < 2) {
+            LinearLayout j = op9.j(context, 0);
+            for (int i2 = 0; i2 < 2; i2++) {
+                LinearLayout j2 = op9.j(context, 1);
+                LinearLayout j3 = op9.j(context, 0);
+                int i3 = (i << 1) + i2;
+                this.a[i3] = new TextView(context);
+                this.b[i3] = new TextView(context);
+                this.a[i3].setTypeface(bm.o());
+                this.a[i3].setTextSize(1, 17.0f);
+                this.b[i3].setTextSize(1, 13.0f);
+                this.b[i3].setGravity(3);
+                j3.addView(this.a[i3]);
+                j2.addView(j3);
+                j2.addView(this.b[i3]);
+                j.addView(j2, k1f.l(1.0f, -1, -2));
+            }
+            addView(j, k1f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
+            i++;
+        }
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new id7(qh7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
-                break;
-            case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    qh7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    qh7Var.Z3(updates, false);
-                }
-                ul.e3(new ed7(qh7Var, (byte) 29));
-                break;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    qh7Var.Z3(updates2, false);
-                }
-                ul.e3(new ef7(qh7Var, (byte) 2));
-                break;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    qh7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    break;
-                }
-                break;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    qh7Var.q5 = emojiGameInfo;
-                }
-                ArrayList arrayList = qh7Var.p5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((mkc) obj3).a(Boolean.valueOf(qh7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                qh7Var.p5 = null;
-                break;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    qh7Var.Z3(updates3, false);
-                    break;
-                }
-                break;
+    public final void a() {
+        for (int i = 0; i < 4; i++) {
+            TextView textView = this.a[i];
+            int i2 = nwb.G6;
+            zc7 zc7Var = this.c;
+            textView.setTextColor(nwb.w0(i2, zc7Var.getResourceProvider()));
+            this.b[i].setTextColor(nwb.w0(nwb.z6, zc7Var.getResourceProvider()));
         }
     }
 }

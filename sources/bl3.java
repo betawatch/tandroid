@@ -1,50 +1,81 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bl3 implements vj, vt4 {
-    public final /* synthetic */ xl3 a;
+public final class bl3 extends ScrollView {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ bl3(xl3 xl3Var) {
-        this.a = xl3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bl3(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // vj
-    public final void B(int i, int i2, boolean z) {
-        xl3 xl3Var = this.a;
-        ArrayList arrayList = xl3Var.K2;
-        xl3Var.M2 = i;
-        xl3Var.N2 = i2;
-        xl3Var.O2 = false;
-        if (xl3Var.E2 == null || arrayList.isEmpty()) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(fk7.a(((Long) xl3Var.K2.get(i3)).longValue(), 0L));
-        }
-        xl3Var.E2.s(xl3Var, arrayList2, xl3Var.D1.getFieldText(), false, z, i, i2, null);
     }
 
-    public final void a(xk4 xk4Var) {
-        xl3 xl3Var = this.a;
-        if (xl3Var.s3) {
-            el3 el3Var = xl3Var.D0;
-            if (el3Var != null) {
-                el3Var.D0.remove(xk4Var);
-                el3 el3Var2 = xl3Var.D0;
-                String obj = xl3Var.k0.getSearchField().getText().toString();
-                View currentView = el3Var2.getCurrentView();
-                boolean z = TextUtils.isEmpty(el3Var2.N0) ? true : !el3Var2.h0;
-                el3Var2.N0 = obj;
-                el3Var2.P(currentView, el3Var2.getCurrentPosition(), obj, z);
-            }
-            xl3Var.t5(true, null, null, false, true);
-            xl3Var.Z.a.l(xl3Var.Y.r);
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(bm.q.y * 0.35f, bm.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(320.0f)), TLObject.FLAG_31));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(360.0f)), TLObject.FLAG_31));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
         }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 5:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = bm.M(20.0f) + rect.top;
+                rect.bottom = bm.M(50.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

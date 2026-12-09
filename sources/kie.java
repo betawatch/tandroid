@@ -1,43 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kie extends c4 {
-    public static final Parcelable.Creator<kie> CREATOR = new tbe((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
+public final class kie implements sy7 {
+    public static final kie a = new kie();
+    public static final ce4 b = new ce4("maxMs", k10.n(kwb.q(hyd.class, new zwd(1))));
+    public static final ce4 c = new ce4("minMs", k10.n(kwb.q(hyd.class, new zwd(2))));
+    public static final ce4 d = new ce4("avgMs", k10.n(kwb.q(hyd.class, new zwd(3))));
+    public static final ce4 e = new ce4("firstQuartileMs", k10.n(kwb.q(hyd.class, new zwd(4))));
+    public static final ce4 f = new ce4("medianMs", k10.n(kwb.q(hyd.class, new zwd(5))));
+    public static final ce4 g = new ce4("thirdQuartileMs", k10.n(kwb.q(hyd.class, new zwd(6))));
 
-    public kie(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
-    }
-
-    public final String toString() {
-        byte[] bArr = this.c;
-        String obj = (bArr == null ? "null" : Integer.valueOf(bArr.length)).toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return f10.k(sb, obj, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.c(parcel, 4, this.c);
-        u6f.l(parcel, 5, this.d);
-        u6f.s(parcel, r);
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        p3f p3fVar = (p3f) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, p3fVar.a);
+        ty7Var.a(c, p3fVar.b);
+        ty7Var.a(d, p3fVar.c);
+        ty7Var.a(e, p3fVar.d);
+        ty7Var.a(f, p3fVar.e);
+        ty7Var.a(g, p3fVar.f);
     }
 }

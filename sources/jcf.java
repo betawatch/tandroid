@@ -1,38 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class jcf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ncf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    eg6.i(to9.k(i2, "negative size: "));
-                    return;
-                }
-                a = ncf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static boolean a(int i, byte[] bArr) {
+        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
+    }
+
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
             }
-            throw new IndexOutOfBoundsException(a);
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (a(i5, bArr)) {
+                    i5 = i6;
+                } else {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
         }
+        return -1;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ncf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return ncf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
         }
-        if (i2 >= 0) {
-            return ncf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        eg6.i(to9.k(i2, "negative size: "));
-        return null;
+        return j;
     }
 }

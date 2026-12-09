@@ -1,62 +1,44 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class u2b extends u99 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class u2b extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    static {
-        String str = dkc.a;
-        d = "1";
-        e = "2";
+    public u2b(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public u2b(int i, float f) {
-        boolean z = false;
-        u4f.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
-        }
-        u4f.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        bm.Q(canvas, rectF, f);
     }
 
-    @Override // u99
-    public final boolean b() {
-        return this.c != -1.0f;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // u99
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(u99.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof u2b)) {
-            return false;
-        }
-        u2b u2bVar = (u2b) obj;
-        return this.b == u2bVar.b && this.c == u2bVar.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public u2b(int i) {
-        u4f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

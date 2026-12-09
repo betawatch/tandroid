@@ -1,68 +1,63 @@
 // default package
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class o96 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o96 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fa6 b;
 
-    public o96(CharSequence charSequence) {
-        this.a = charSequence;
+    public /* synthetic */ o96(fa6 fa6Var, byte b) {
+        this.a = b;
+        this.b = fa6Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i;
-        int i2;
-        byte b = this.b;
-        if (b != 0) {
-            return b == 1;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        fa6 fa6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new g76(fa6Var, tLObject, (byte) 3));
+                break;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.f3(fa6Var.y2);
+                    break;
+                }
+                break;
+            default:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
+                    int i = 0;
+                    while (true) {
+                        fa6 fa6Var2 = this.b;
+                        if (i >= min) {
+                            bm.f3(new r96((Object) fa6Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
+                            break;
+                        } else {
+                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
+                            int currentTime = (ConnectionsManager.getInstance(fa6Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
+                            String G = currentTime < 30 ? kh6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? kh6.G(currentTime / 30, "Months", new Object[0]) : kh6.G(currentTime / 365, "Years", new Object[0]);
+                            if (we2.n0(chat)) {
+                                arrayList.add(kh6.a0("InactiveChatSignature", null, 2131748949, kh6.G(chat.participants_count, "Members", new Object[0]), G));
+                            } else if (we2.T(chat)) {
+                                arrayList.add(kh6.a0("InactiveChannelSignature", null, 2131748950, G));
+                            } else {
+                                arrayList.add(kh6.a0("InactiveChatSignature", null, 2131748949, kh6.G(chat.participants_count, "Members", new Object[0]), G));
+                            }
+                            i++;
+                        }
+                    }
+                }
+                break;
         }
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i;
-                this.d = length;
-                return true;
-            }
-        }
-        i = -1;
-        this.b = (byte) 1;
-        this.e = i;
-        this.d = length;
-        return true;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            ka5.n();
-            return null;
-        }
-        this.b = (byte) 0;
-        int i = this.d;
-        int i2 = this.c;
-        this.c = this.e + i;
-        return this.a.subSequence(i2, i).toString();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

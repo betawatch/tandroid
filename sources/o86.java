@@ -1,65 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class o86 extends View {
-    public final /* synthetic */ byte a = 1;
-    public final Paint b;
-    public final Drawable c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class o86 {
+    public static final h33 b = new h33("LibraryVersion", "", (byte) 1);
+    public static final o86 c = new o86();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    public o86(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
-        switch (b) {
-            case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                xr8.d().f(-ul.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - ul.M(2.0f), xr8.d().e());
-                float M = ul.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                break;
-            default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
-                }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                int min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float f = min;
-                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
-                drawable.draw(canvas);
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String a(String str) {
+        IOException e;
+        String str2;
+        InputStream inputStream;
+        h33 h33Var = b;
+        o5f.g(str, "Please provide a valid libraryName");
+        ConcurrentHashMap concurrentHashMap = this.a;
+        if (concurrentHashMap.containsKey(str)) {
+            return (String) concurrentHashMap.get(str);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o86(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
+        Properties properties = new Properties();
+        InputStream inputStream2 = null;
+        r6 = null;
+        String str3 = null;
+        inputStream2 = null;
+        try {
+            try {
+                inputStream = o86.class.getResourceAsStream("/" + str + ".properties");
+            } catch (IOException e2) {
+                e = e2;
+                str2 = null;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            if (inputStream != null) {
+                properties.load(inputStream);
+                str3 = properties.getProperty("version", null);
+                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
+                sb.append(str);
+                sb.append(" version is ");
+                sb.append(str3);
+                String sb2 = sb.toString();
+                if (Log.isLoggable(h33Var.a, 2)) {
+                    String str4 = h33Var.b;
+                    if (str4 != null) {
+                        sb2 = str4.concat(sb2);
+                    }
+                    Log.v("LibraryVersion", sb2);
+                }
+            } else {
+                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
+                sb3.append("Failed to get app version for libraryName: ");
+                sb3.append(str);
+                String sb4 = sb3.toString();
+                if (Log.isLoggable(h33Var.a, 5)) {
+                    String str5 = h33Var.b;
+                    if (str5 != null) {
+                        sb4 = str5.concat(sb4);
+                    }
+                    Log.w("LibraryVersion", sb4);
+                }
+            }
+        } catch (IOException e3) {
+            e = e3;
+            inputStream2 = inputStream;
+            str2 = null;
+            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
+            sb5.append("Failed to get app version for libraryName: ");
+            sb5.append(str);
+            String sb6 = sb5.toString();
+            if (Log.isLoggable(h33Var.a, 6)) {
+                String str6 = h33Var.b;
+                if (str6 != null) {
+                    sb6 = str6.concat(sb6);
+                }
+                Log.e("LibraryVersion", sb6, e);
+            }
+            InputStream inputStream3 = inputStream2;
+            str3 = str2;
+            inputStream = inputStream3;
+            if (inputStream != null) {
+            }
+            if (str3 == null) {
+            }
+            concurrentHashMap.put(str, str3);
+            return str3;
+        } catch (Throwable th2) {
+            th = th2;
+            inputStream2 = inputStream;
+            if (inputStream2 != null) {
+                uye.a(inputStream2);
+            }
+            throw th;
+        }
+        if (inputStream != null) {
+            uye.a(inputStream);
+        }
+        if (str3 == null) {
+            if (Log.isLoggable(h33Var.a, 3)) {
+                String str7 = h33Var.b;
+                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
+            }
+            str3 = "UNKNOWN";
+        }
+        concurrentHashMap.put(str, str3);
+        return str3;
     }
 }

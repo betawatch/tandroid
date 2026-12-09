@@ -1,28 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class ygb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+public final /* synthetic */ class ygb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ehb b;
 
-    public ygb(nvb nvbVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        xg4.w(textView, svb.j5, nvbVar, 1, 20.0f);
-        addView(textView, n0f.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        qwb.X(textView2, svb.q5, nvbVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, n0f.t(-1, -2, 55, 27, 0, 27, 13));
+    public /* synthetic */ ygb(ehb ehbVar, byte b) {
+        this.a = b;
+        this.b = ehbVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ehb ehbVar = this.b;
+        switch (b) {
+            case 0:
+                ehbVar.U0();
+                break;
+            default:
+                ehbVar.X0();
+                break;
         }
     }
 }

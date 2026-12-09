@@ -1,53 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class aa0 extends m13 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public final String d;
+public final class aa0 {
+    public long a;
+    public String b;
+    public da0 c;
+    public na0 d;
+    public oa0 e;
+    public sa0 f;
+    public byte g;
 
-    public aa0(String str, String str2, long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ba0 a() {
+        String str;
+        da0 da0Var;
+        na0 na0Var;
+        if (this.g == 1 && (str = this.b) != null && (da0Var = this.c) != null && (na0Var = this.d) != null) {
+            return new ba0(this.a, str, da0Var, na0Var, this.e, this.f);
         }
-        if (obj instanceof m13) {
-            aa0 aa0Var = (aa0) ((m13) obj);
-            if (this.a == aa0Var.a && this.b == aa0Var.b && this.c.equals(aa0Var.c)) {
-                String str = aa0Var.d;
-                String str2 = this.d;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    return true;
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" timestamp");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        String str = this.d;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
-        sb.append(this.a);
-        sb.append(", size=");
-        sb.append(this.b);
-        sb.append(", name=");
-        sb.append(this.c);
-        sb.append(", uuid=");
-        return f10.k(sb, this.d, "}");
+        if (this.b == null) {
+            sb.append(" type");
+        }
+        if (this.c == null) {
+            sb.append(" app");
+        }
+        if (this.d == null) {
+            sb.append(" device");
+        }
+        bqb.d(lu2.n("Missing required properties:", sb));
+        return null;
     }
 }

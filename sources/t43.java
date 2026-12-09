@@ -1,44 +1,40 @@
 // default package
 
-import org.json.JSONException;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x43 b;
-    public final /* synthetic */ JSONException c;
-
-    public /* synthetic */ t43(x43 x43Var, JSONException jSONException, byte b) {
-        this.a = b;
-        this.b = x43Var;
-        this.c = jSONException;
+public final class t43 {
+    public static d33 a(String str, String str2) {
+        return hx5.a(str, "CREATE_CANCELED") ? new b33(str2) : hx5.a(str, "CREATE_INTERRUPTED") ? new f33(str2) : new c33(str2, (byte) 2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        JSONException jSONException = this.c;
-        x43 x43Var = this.b;
-        switch (b) {
-            case 0:
-                j43 j43Var = x43Var.f;
-                if (j43Var != null) {
-                    j43Var.F(new u33(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    dw5.e("callback");
-                    throw null;
+    public static az4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new iu7(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new bz4(str2);
                 }
-            default:
-                j43 j43Var2 = x43Var.f;
-                if (j43Var2 == null) {
-                    dw5.e("callback");
-                    throw null;
-                }
-                String message = jSONException.getMessage();
-                j43Var2.F((message == null || message.length() <= 0) ? new u33(new i1((byte) 4), "Unknown error") : new u33(new i1((byte) 4), message));
-                return;
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new xy4(str2);
+            }
         }
+        return new zy4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
     }
 }

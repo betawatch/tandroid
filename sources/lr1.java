@@ -2,238 +2,89 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class lr1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ kw1 b;
 
-    public lr1(uc2 uc2Var, ef9 ef9Var, int i, View view) {
-        this.a = (byte) 1;
-        this.e = uc2Var;
-        this.c = ef9Var;
-        this.b = i;
-        this.d = view;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                if (this.b != 0) {
-                    ((View) this.d).setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    public /* synthetic */ lr1(kw1 kw1Var, byte b) {
+        this.a = b;
+        this.b = kw1Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
+        hs1 hs1Var;
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                gw1 gw1Var = (gw1) obj;
-                gw1Var.g6 = true;
-                ((e) gw1Var).fragmentBeginToShow = true;
-                gw1Var.ua = null;
-                ul.f3(new hp1(this, (byte) 4), 32L);
-                super.onAnimationEnd(animator);
-                gw1Var.m1.invalidate();
-                gw1Var.m1.setSkipBackgroundDrawing(false);
-                gw1Var.ra = false;
-                gw1 gw1Var2 = (gw1) obj2;
-                gw1Var2.ta = 0.0f;
-                gw1Var2.fragmentView.invalidate();
-                gw1Var2.A0.invalidate();
-                gw1Var2.sa = null;
-                gw1Var.fragmentView.setAlpha(1.0f);
-                ((Runnable) obj3).run();
-                gw1Var.p1.setTranslationY(0.0f);
-                gw1Var2.p1.setTranslationY(0.0f);
-                gw1Var2.p1.getAvatarImageView().setTranslationY(0.0f);
-                gw1Var.p1.getAvatarImageView().setScaleX(1.0f);
-                gw1Var.p1.getAvatarImageView().setScaleY(1.0f);
-                gw1Var.p1.getAvatarImageView().setAlpha(1.0f);
-                gw1Var2.p1.getAvatarImageView().setScaleX(1.0f);
-                gw1Var2.p1.getAvatarImageView().setScaleY(1.0f);
-                gw1Var2.p1.getAvatarImageView().setAlpha(1.0f);
-                c12 c12Var = gw1Var2.b1;
-                if (c12Var != null) {
-                    c12Var.setAlpha(1.0f);
+                r rVar = kw1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    kw1Var.q3.m();
+                    kw1Var.q3.setVisibility(4);
                     break;
                 }
                 break;
             case 1:
-                animator.removeAllListeners();
-                uc2 uc2Var = (uc2) obj3;
-                ef9 ef9Var = (ef9) obj2;
-                uc2Var.W(ef9Var.a);
-                View view = ef9Var.a;
-                if (view instanceof qd2) {
-                    qd2 qd2Var = (qd2) view;
-                    if (qd2Var.Db) {
-                        qd2Var.Db = false;
-                        qd2Var.setVisibility(0);
-                    }
-                    f97 currentMessagesGroup = qd2Var.getCurrentMessagesGroup();
-                    if (currentMessagesGroup != null) {
-                        e97 e97Var = currentMessagesGroup.m;
-                        e97Var.n = 1.0f;
-                        e97Var.h = 0.0f;
-                        e97Var.f = 0.0f;
-                        e97Var.g = 0.0f;
-                        e97Var.e = 0.0f;
-                        e97Var.j = false;
-                    }
-                }
-                if (uc2Var.z.remove(ef9Var)) {
-                    uc2Var.v(ef9Var);
-                    uc2Var.G();
-                    break;
-                }
+                kw1Var.Z9 = bm.M(30.0f);
+                kw1Var.N7();
                 break;
             case 2:
-                xz4 xz4Var = (xz4) obj3;
-                xz4Var.d0 = null;
-                LinearLayout linearLayout = (LinearLayout) obj2;
-                xz4Var.f.removeView(linearLayout);
-                linearLayout.setTranslationX(0.0f);
-                linearLayout.setAlpha(1.0f);
-                LinearLayout linearLayout2 = (LinearLayout) obj;
-                linearLayout2.setTranslationX(0.0f);
-                linearLayout2.setTranslationY(0.0f);
-                linearLayout2.setAlpha(1.0f);
-                xz4Var.h.scrollTo(0, this.b);
-                xz4Var.E.set(xz4Var.f0);
-                xz4Var.requestLayout();
-                xz4Var.invalidate();
+                if (kw1Var.fragmentView != null && (hs1Var = kw1Var.A0) != null) {
+                    hs1Var.invalidate();
+                    kw1Var.fragmentView.invalidate();
+                    break;
+                }
                 break;
             case 3:
-                i36 i36Var = (i36) obj3;
-                i36Var.G0 = i36Var.H0;
-                i36Var.H0 = -1;
-                i36Var.F0.invalidate();
-                ViewGroup viewGroup = (ViewGroup) obj2;
-                if (viewGroup != null && ((ViewGroup) obj) != null) {
-                    viewGroup.setVisibility(8);
-                }
-                if (animator == i36Var.J0) {
-                    i36Var.J0 = null;
-                    break;
-                }
-                break;
-            default:
-                q38 q38Var = (q38) obj3;
-                q38Var.y0 = q38Var.z0;
-                q38Var.z0 = -1;
-                q38Var.w0.invalidate();
-                ViewGroup viewGroup2 = (ViewGroup) obj2;
-                if (viewGroup2 != null && ((ViewGroup) obj) != null) {
-                    viewGroup2.setVisibility(8);
-                }
-                if (animator == q38Var.B0) {
-                    q38Var.B0 = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        ViewGroup viewGroup;
-        ViewGroup viewGroup2;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationStart(animator);
-                i = ((e) ((gw1) obj3)).currentAccount;
-                this.b = yt7.f(i).p(null, this.b, true);
-                break;
-            case 1:
-                break;
-            case 2:
-            default:
-                super.onAnimationStart(animator);
-                break;
-            case 3:
-                i36 i36Var = (i36) obj2;
-                t38 t38Var = i36Var.L0;
-                if (((ViewGroup) obj) != null && (viewGroup = (ViewGroup) obj3) != null) {
-                    viewGroup.setVisibility(0);
-                }
-                if (this.b != 2) {
-                    z11 currentBrush = i36Var.w0.getCurrentBrush();
-                    if (!(currentBrush instanceof t11) && !(currentBrush instanceof v11)) {
-                        t38Var.b(0.05f, 1.0f);
-                        break;
-                    } else {
-                        t38Var.b(0.4f, 1.75f);
-                        break;
-                    }
-                } else {
-                    i36Var.setTextWeightRange(i36Var.s0);
-                    break;
-                }
+                kw1Var.R.setVisibility(4);
                 break;
             case 4:
-                q38 q38Var = (q38) obj2;
-                t38 t38Var2 = q38Var.D0;
-                if (((ViewGroup) obj) != null && (viewGroup2 = (ViewGroup) obj3) != null) {
-                    viewGroup2.setVisibility(0);
-                }
-                if (this.b != 2) {
-                    z11 currentBrush2 = q38Var.o0.getCurrentBrush();
-                    if (!(currentBrush2 instanceof t11) && !(currentBrush2 instanceof v11)) {
-                        t38Var2.b(0.05f, 1.0f);
-                        break;
-                    } else {
-                        t38Var2.b(0.4f, 1.75f);
-                        break;
-                    }
-                } else {
-                    q38Var.setTextWeightRange(q38Var.j0);
+                if (animator.equals(kw1Var.v3)) {
+                    kw1Var.v3 = null;
                     break;
                 }
                 break;
+            case 5:
+                if (animator.equals(kw1Var.v3)) {
+                    kw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                if (animator.equals(kw1Var.w3)) {
+                    kw1Var.x3 = 1.0f;
+                    kw1Var.Vc();
+                    kw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 7:
+                if (animator.equals(kw1Var.w3)) {
+                    kw1Var.x3 = 0.0f;
+                    kw1Var.Vc();
+                    kw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 8:
+                kw1Var.h5 = null;
+                break;
+            case 9:
+                kw1Var.db = 1.0f;
+                kw1Var.a0.setVisibility(4);
+                kw1Var.d1.setVisibility(4);
+                kw1Var.N7();
+                break;
+            default:
+                kw1Var.db = 0.0f;
+                kw1Var.N7();
+                break;
         }
-    }
-
-    public /* synthetic */ lr1(FrameLayout frameLayout, ViewGroup viewGroup, ViewGroup viewGroup2, int i, byte b) {
-        this.a = b;
-        this.e = frameLayout;
-        this.c = viewGroup;
-        this.d = viewGroup2;
-        this.b = i;
-    }
-
-    public lr1(gw1 gw1Var, gw1 gw1Var2, Runnable runnable) {
-        this.a = (byte) 0;
-        this.d = gw1Var;
-        this.c = gw1Var2;
-        this.e = runnable;
-    }
-
-    private final void a(Animator animator) {
     }
 }

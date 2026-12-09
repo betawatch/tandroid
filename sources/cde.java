@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class cde extends dff {
-    public final /* synthetic */ byte b;
+public final class cde implements sy7 {
+    public static final cde a = new cde();
+    public static final ce4 b = new ce4("identifiedLanguage", k10.n(kwb.o(gmd.class, new zkd(1))));
 
-    @Override // dff
-    public final void b(Exception exc) {
-        switch (this.b) {
-            case 0:
-                exc.printStackTrace();
-                break;
-            default:
-                exc.printStackTrace();
-                break;
-        }
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        ((ty7) obj2).a(b, ((d1f) obj).a);
     }
 }

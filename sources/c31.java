@@ -1,9 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface c31 {
-    void c(d31 d31Var, n21 n21Var, ys0 ys0Var, o62 o62Var);
+public final class c31 extends do4 {
+    public final /* synthetic */ byte a;
 
-    void v(d31 d31Var, n21 n21Var, o21 o21Var, yw ywVar);
+    public /* synthetic */ c31(byte b) {
+        this.a = b;
+    }
+
+    @Override // do4
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((i31) obj).inOutOffset;
+            case 1:
+                return ((fp6) obj).O;
+            default:
+                return ((fp6) obj).N;
+        }
+    }
+
+    @Override // do4
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((i31) obj).setInOutOffset(f);
+                break;
+            case 1:
+                fp6 fp6Var = (fp6) obj;
+                fp6Var.O = f;
+                fp6Var.invalidate();
+                break;
+            default:
+                fp6 fp6Var2 = (fp6) obj;
+                fp6Var2.N = f;
+                fp6Var2.invalidate();
+                break;
+        }
+    }
 }

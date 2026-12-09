@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class p6 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -65,21 +65,21 @@ public final class p6 implements Runnable {
                     } else {
                         int i2 = 500;
                         if (intent.getExtras() != null) {
-                            ql2 ql2Var = new ql2(intent);
+                            ul2 ul2Var = new ul2(intent);
                             CountDownLatch countDownLatch = new CountDownLatch(1);
                             synchronized (FirebaseInstanceIdReceiver.class) {
                                 SoftReference softReference = FirebaseInstanceIdReceiver.b;
                                 executor = softReference != null ? (Executor) softReference.get() : null;
                                 if (executor == null) {
-                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new zw7("pscm-ack-executor"));
+                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ey7("pscm-ack-executor"));
                                     threadPoolExecutor.allowCoreThreadTimeOut(true);
                                     executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
                                     FirebaseInstanceIdReceiver.b = new SoftReference(executor);
                                 }
                             }
-                            executor.execute(new b02(context, ql2Var, countDownLatch, false, (byte) 8));
+                            executor.execute(new f02(context, ul2Var, countDownLatch, false, (byte) 8));
                             try {
-                                i2 = ((Integer) Tasks.await(new e27(context, (byte) 1).N(intent))).intValue();
+                                i2 = ((Integer) Tasks.await(new i37(context, (byte) 1).N(intent))).intValue();
                             } catch (InterruptedException | ExecutionException e) {
                                 Log.e("FirebaseMessaging", "Failed to send message to service.", e);
                             }

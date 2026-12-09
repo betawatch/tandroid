@@ -1,440 +1,147 @@
 // default package
 
-import android.content.SharedPreferences;
 import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.UnsupportedEncodingException;
-import java.net.IDN;
-import java.net.URLEncoder;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class k49 {
-    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
-    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
-    public static final k49 i = a().c();
-    public final int a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final String f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class k49 implements jg6 {
+    public final /* synthetic */ n49 E;
+    public final Uri b;
+    public final mab c;
+    public final j37 d;
+    public final n49 e;
+    public final tt2 f;
+    public volatile boolean n;
+    public long s;
+    public jac x;
+    public boolean y;
+    public final e31 h = new e31();
+    public boolean r = true;
+    public final long a = eg6.h.getAndIncrement();
+    public w93 w = b(0, null);
 
-    public k49(ab6 ab6Var) {
-        int i2 = ab6Var.a;
-        this.a = i2;
-        this.b = (String) ab6Var.c;
-        if (i2 == 3) {
-            this.f = (String) ab6Var.f;
-            this.c = 0;
-            this.d = "";
-            this.e = "";
-            return;
-        }
-        if (i2 == 2) {
-            this.f = (String) ab6Var.f;
-            this.c = ab6Var.b;
-            this.d = "";
-            this.e = "";
-            return;
-        }
-        if (i2 != 1) {
-            hb8.i();
-            throw null;
-        }
-        this.f = "";
-        this.c = ab6Var.b;
-        this.d = (String) ab6Var.d;
-        this.e = (String) ab6Var.e;
+    public k49(n49 n49Var, Uri uri, q93 q93Var, j37 j37Var, n49 n49Var2, tt2 tt2Var) {
+        this.E = n49Var;
+        this.b = uri;
+        this.c = new mab(q93Var);
+        this.d = j37Var;
+        this.e = n49Var2;
+        this.f = tt2Var;
     }
 
-    public static ab6 a() {
-        ab6 ab6Var = new ab6();
-        ab6Var.a = 1;
-        ab6Var.c = "";
-        ab6Var.d = "";
-        ab6Var.e = "";
-        ab6Var.f = "";
-        return ab6Var;
-    }
-
-    public static String b(String str) {
-        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
+    @Override // jg6
+    public final void a() {
+        i93 i93Var;
+        ma4 ma4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
             try {
-                byte[] decode = Base64.decode(str, 11);
-                if (decode.length >= 17 && (decode[0] & 255) == 112) {
-                    char[] cArr = new char[(decode.length - 1) << 1];
-                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-                    for (int i2 = 1; i2 < decode.length; i2++) {
-                        byte b = decode[i2];
-                        int i3 = (i2 - 1) << 1;
-                        cArr[i3] = cArr2[(b & 255) >>> 4];
-                        cArr[i3 + 1] = cArr2[b & 15];
+                long j = this.h.a;
+                w93 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    n49 n49Var = this.E;
+                    n49Var.I.post(new h49(n49Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = fr5.d(this.c.a.getResponseHeaders());
+                mab mabVar = this.c;
+                fr5 fr5Var = this.E.K;
+                if (fr5Var == null || (i = fr5Var.f) == -1) {
+                    i93Var = mabVar;
+                } else {
+                    i93Var = new dr5(mabVar, i, this);
+                    jac y = this.E.y(new m49(0, true));
+                    this.x = y;
+                    y.g(n49.m0);
+                }
+                this.d.Z(i93Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (ma4Var = (ma4) this.d.c) != null) {
+                    ma4 a = ma4Var.a();
+                    if (a instanceof qn7) {
+                        ((qn7) a).t = true;
                     }
-                    String str2 = new String(cArr);
-                    if (!h(str2)) {
-                        return null;
-                    }
-                    if (Base64.encodeToString(decode, 11).equals(str)) {
-                        return str2;
-                    }
                 }
-            } catch (IllegalArgumentException unused) {
-            }
-        }
-        return null;
-    }
-
-    public static k49 c(SharedPreferences sharedPreferences) {
-        String string = sharedPreferences.getString("proxy_ip", "");
-        String string2 = sharedPreferences.getString("proxy_user", "");
-        String string3 = sharedPreferences.getString("proxy_pass", "");
-        String string4 = sharedPreferences.getString("proxy_secret", "");
-        int i2 = sharedPreferences.getInt("proxy_port", 1080);
-        int i3 = 2;
-        int F = er8.F(TextUtils.isEmpty(string4) ? 1 : 2);
-        if (F == 1) {
-            i3 = 1;
-        } else if (F != 2) {
-            i3 = 0;
-        }
-        int f = f(sharedPreferences.getInt("proxy_type", i3));
-        ab6 a = a();
-        if (string == null) {
-            string = "";
-        }
-        a.c = string;
-        if (string2 == null) {
-            string2 = "";
-        }
-        a.d = string2;
-        if (string3 == null) {
-            string3 = "";
-        }
-        a.e = string3;
-        a.f = string4 != null ? string4 : "";
-        a.b = i2;
-        a.o(f);
-        return a.c();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00ea  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0127  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0135 A[Catch: Exception -> 0x013c, TRY_LEAVE, TryCatch #1 {Exception -> 0x013c, blocks: (B:4:0x0005, B:6:0x000b, B:8:0x0016, B:10:0x001e, B:12:0x0026, B:14:0x0032, B:16:0x003a, B:18:0x0042, B:20:0x004a, B:22:0x0052, B:27:0x005d, B:29:0x0065, B:30:0x00b5, B:32:0x00bd, B:34:0x00c5, B:36:0x00cb, B:37:0x00cf, B:77:0x00dc, B:41:0x00e2, B:44:0x00ec, B:47:0x00f7, B:51:0x00fe, B:55:0x0104, B:59:0x0110, B:62:0x011d, B:65:0x0128, B:68:0x012d, B:70:0x0135, B:83:0x0072, B:85:0x0078, B:87:0x0084, B:89:0x008c, B:92:0x0094, B:94:0x009a, B:97:0x00a4, B:99:0x00ac), top: B:3:0x0005 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static k49 d(Uri uri) {
-        String path;
-        int parseInt;
-        String queryParameter;
-        String queryParameter2;
-        String queryParameter3;
-        if (uri == null) {
-            return null;
-        }
-        try {
-            String scheme = uri.getScheme();
-            if (scheme == null) {
-                return null;
-            }
-            int i2 = 2;
-            if (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https")) {
-                String host = uri.getHost();
-                if (host == null) {
-                    return null;
+                if (this.r) {
+                    j37 j37Var = this.d;
+                    long j3 = this.s;
+                    ma4 ma4Var2 = (ma4) j37Var.c;
+                    ma4Var2.getClass();
+                    ma4Var2.d(j, j3);
+                    this.r = false;
                 }
-                String lowerCase = host.toLowerCase();
-                if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = uri.getPath()) == null) {
-                    return null;
-                }
-                if (path.startsWith("/socks")) {
-                    i2 = 1;
-                } else if (!path.startsWith("/proxy")) {
-                    if (!path.startsWith("/webproxy")) {
-                        return null;
-                    }
-                    i2 = 3;
-                }
-            } else {
-                if (!scheme.equalsIgnoreCase("tg")) {
-                    return null;
-                }
-                String uri2 = uri.toString();
-                if (uri2.startsWith("tg://socks") || uri2.startsWith("tg:socks")) {
-                    i2 = 1;
-                } else if (!uri2.startsWith("tg://proxy") && !uri2.startsWith("tg:proxy")) {
-                    if (!uri2.startsWith("tg://webproxy") && !uri2.startsWith("tg:webproxy")) {
-                        return null;
-                    }
-                    i2 = 3;
-                }
-                int indexOf = uri2.indexOf(63);
-                if (indexOf < 0) {
-                    return null;
-                }
-                uri = Uri.parse("tg://telegram.org/".concat(uri2.substring(indexOf)));
-            }
-            String queryParameter4 = uri.getQueryParameter("server");
-            if (queryParameter4 == null) {
-                queryParameter4 = uri.getQueryParameter("host");
-            }
-            if (i2 != 3 && ul.w(queryParameter4)) {
-                queryParameter4 = IDN.toASCII(queryParameter4, 1);
-            }
-            String queryParameter5 = uri.getQueryParameter("port");
-            if (!TextUtils.isEmpty(queryParameter5)) {
-                try {
-                    parseInt = Integer.parseInt(queryParameter5);
-                } catch (NumberFormatException unused) {
-                }
-                queryParameter = uri.getQueryParameter("secret");
-                if (i2 == 3) {
-                    if (queryParameter4 != null && queryParameter4.indexOf(47) >= 0) {
-                        queryParameter = b(queryParameter);
-                        if (queryParameter == null) {
-                            return null;
+                while (i2 == 0 && !this.n) {
+                    try {
+                        tt2 tt2Var = this.f;
+                        synchronized (tt2Var) {
+                            while (!tt2Var.b) {
+                                tt2Var.a.getClass();
+                                tt2Var.wait();
+                            }
                         }
-                    } else if (!h(queryParameter)) {
-                        return null;
-                    }
-                }
-                ab6 a = a();
-                a.o(i2);
-                if (queryParameter4 == null) {
-                    queryParameter4 = "";
-                }
-                a.c = queryParameter4;
-                a.b = parseInt;
-                queryParameter2 = uri.getQueryParameter("user");
-                if (queryParameter2 == null) {
-                    queryParameter2 = "";
-                }
-                a.d = queryParameter2;
-                queryParameter3 = uri.getQueryParameter("pass");
-                if (queryParameter3 == null) {
-                    queryParameter3 = "";
-                }
-                a.e = queryParameter3;
-                if (queryParameter == null) {
-                    queryParameter = "";
-                }
-                a.f = queryParameter;
-                k49 c = a.c();
-                if (i2 == 3) {
-                    if (!c.g()) {
-                        return null;
-                    }
-                }
-                return c;
-            }
-            parseInt = 0;
-            queryParameter = uri.getQueryParameter("secret");
-            if (i2 == 3) {
-            }
-            ab6 a2 = a();
-            a2.o(i2);
-            if (queryParameter4 == null) {
-            }
-            a2.c = queryParameter4;
-            a2.b = parseInt;
-            queryParameter2 = uri.getQueryParameter("user");
-            if (queryParameter2 == null) {
-            }
-            a2.d = queryParameter2;
-            queryParameter3 = uri.getQueryParameter("pass");
-            if (queryParameter3 == null) {
-            }
-            a2.e = queryParameter3;
-            if (queryParameter == null) {
-            }
-            a2.f = queryParameter;
-            k49 c2 = a2.c();
-            if (i2 == 3) {
-            }
-            return c2;
-        } catch (Exception unused2) {
-            return null;
-        }
-    }
-
-    public static int f(int i2) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return 2;
-            }
-            if (i2 == 2) {
-                return 3;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean h(String str) {
-        if (str != null) {
-            if (str.length() == 32) {
-                for (int i2 = 0; i2 < str.length(); i2++) {
-                    if (Character.digit(str.charAt(i2), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
-                for (int i3 = 2; i3 < str.length(); i3++) {
-                    if (Character.digit(str.charAt(i3), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String e() {
-        String str = this.e;
-        String str2 = this.d;
-        String str3 = this.b;
-        String str4 = this.f;
-        int i2 = this.a;
-        int F = er8.F(i2);
-        StringBuilder sb = F != 1 ? F != 2 ? new StringBuilder("https://t.me/socks?") : new StringBuilder("https://t.me/webproxy?") : new StringBuilder("https://t.me/proxy?");
-        try {
-            sb.append("server=");
-            sb.append(URLEncoder.encode(str3, "UTF-8"));
-            if (i2 != 3) {
-                sb.append("&port=");
-                sb.append(this.c);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                sb.append("&user=");
-                sb.append(URLEncoder.encode(str2, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str)) {
-                sb.append("&pass=");
-                sb.append(URLEncoder.encode(str, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str4)) {
-                if (i2 == 3) {
-                    if ((str3 != null && str3.indexOf(47) >= 0) && h(str4)) {
-                        int length = str4.length() / 2;
-                        byte[] bArr = new byte[length];
-                        for (int i3 = 0; i3 < length; i3++) {
-                            int i4 = i3 << 1;
-                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
+                        j37 j37Var2 = this.d;
+                        e31 e31Var = this.h;
+                        ma4 ma4Var3 = (ma4) j37Var2.c;
+                        ma4Var3.getClass();
+                        md3 md3Var = (md3) j37Var2.d;
+                        md3Var.getClass();
+                        i2 = ma4Var3.b(md3Var, e31Var);
+                        long R = this.d.R();
+                        if (R > this.E.s + j) {
+                            this.f.d();
+                            n49 n49Var2 = this.E;
+                            n49Var2.I.post(n49Var2.H);
+                            j = R;
                         }
-                        byte[] bArr2 = new byte[length + 1];
-                        bArr2[0] = 112;
-                        System.arraycopy(bArr, 0, bArr2, 1, length);
-                        str4 = Base64.encodeToString(bArr2, 11);
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
                     }
                 }
-                sb.append("&secret=");
-                sb.append(URLEncoder.encode(str4, "UTF-8"));
-            }
-        } catch (UnsupportedEncodingException unused) {
-        }
-        return sb.toString();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof k49)) {
-            return false;
-        }
-        k49 k49Var = (k49) obj;
-        return this.c == k49Var.c && this.a == k49Var.a && Objects.equals(this.b, k49Var.b) && Objects.equals(this.d, k49Var.d) && Objects.equals(this.e, k49Var.e) && Objects.equals(this.f, k49Var.f);
-    }
-
-    public final boolean g() {
-        boolean z;
-        String str;
-        String str2;
-        String str3 = this.b;
-        if (!TextUtils.isEmpty(str3)) {
-            if (this.a == 3) {
-                if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = str3.indexOf(47);
-                    if (indexOf >= 0) {
-                        str = str3.substring(0, indexOf);
-                        str2 = str3.substring(indexOf + 1);
-                    } else {
-                        str = str3;
-                        str2 = null;
-                    }
-                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
-                        try {
-                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
-                        } catch (IllegalArgumentException unused) {
-                        }
-                        return z && h(this.f);
-                    }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.R() != -1) {
+                    this.h.a = this.d.R();
                 }
-                z = false;
-                if (z) {
-                    return false;
+                pqe.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.R() != -1) {
+                    this.h.a = this.d.R();
                 }
-            }
-            if (this.c > 0) {
-                return true;
+                pqe.a(this.c);
             }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(er8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
+    public final w93 b(long j, String str) {
+        Map map = n49.l0;
+        if (str != null && !str.startsWith("W/")) {
+            jq jqVar = new jq(4);
+            jqVar.y(map.entrySet());
+            jqVar.x("If-Range", str);
+            map = jqVar.f();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        p5f.l(uri, "The uri must be set.");
+        return new w93(uri, 1, null, map, j, -1L, str2, 6);
     }
 
-    public final void i(SharedPreferences.Editor editor) {
-        int i2 = this.a;
-        int F = er8.F(i2);
-        editor.putInt("proxy_type", F != 1 ? F != 2 ? 0 : 2 : 1);
-        editor.putString("proxy_ip", this.b);
-        int F2 = er8.F(i2);
-        int i3 = this.c;
-        if (F2 == 0) {
-            editor.putInt("proxy_port", i3);
-            editor.remove("proxy_secret");
-            String str = this.e;
-            if (TextUtils.isEmpty(str)) {
-                editor.remove("proxy_pass");
-            } else {
-                editor.putString("proxy_pass", str);
-            }
-            String str2 = this.d;
-            if (TextUtils.isEmpty(str2)) {
-                editor.remove("proxy_user");
-                return;
-            } else {
-                editor.putString("proxy_user", str2);
-                return;
-            }
-        }
-        String str3 = this.f;
-        if (F2 == 1) {
-            editor.putString("proxy_secret", str3);
-            editor.putInt("proxy_port", i3);
-            editor.remove("proxy_pass");
-            editor.remove("proxy_user");
-            return;
-        }
-        if (F2 != 2) {
-            return;
-        }
-        editor.putString("proxy_secret", str3);
-        editor.remove("proxy_port");
-        editor.remove("proxy_pass");
-        editor.remove("proxy_user");
+    @Override // jg6
+    public final void c() {
+        this.n = true;
     }
 }

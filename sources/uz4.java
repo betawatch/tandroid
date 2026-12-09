@@ -1,27 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uz4 implements yu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xz4 b;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ uz4(xz4 xz4Var, byte b) {
-        this.a = b;
-        this.b = xz4Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class uz4 extends tz4 {
+    public final /* synthetic */ vz4 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uz4(vz4 vz4Var, iwb iwbVar) {
+        super(iwbVar);
+        this.r = vz4Var;
     }
 
-    @Override // yu3
-    public final void a(jxa jxaVar, float f, float f2) {
-        byte b = this.a;
-        xz4 xz4Var = this.b;
-        switch (b) {
-            case 0:
-                xz4Var.b(f / 1000.0f);
-                break;
-            default:
-                xz4Var.b(Math.max(0.0f, f / 1000.0f));
-                break;
+    @Override // tz4
+    public final void E() {
+        vz4 vz4Var = this.r;
+        String str = vz4Var.R1;
+        new m41(vz4Var.c, vz4Var.H0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && vz4Var.O1.to_id == -1) ? kh6.M0(2131753320, null) : kh6.M0(2131753319, null)).k(true);
+    }
+
+    @Override // tz4
+    public final void F(TLObject tLObject) {
+        vz4 vz4Var = this.r;
+        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = vz4Var.O1;
+        e eVar = vz4Var.n1;
+        vz4Var.dismiss();
+        if (tLObject instanceof TLRPC.Chat) {
+            eVar.presentFragment(kw1.ga(-((TLRPC.Chat) tLObject).id));
+            return;
         }
+        if (tLObject instanceof TLRPC.User) {
+            eVar.presentFragment(kw1.ga(((TLRPC.User) tLObject).id));
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", -gi3.n(tL_payments_checkedGiftCode.from_id));
+        bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
+        eVar.presentFragment(new kw1(bundle));
     }
 }

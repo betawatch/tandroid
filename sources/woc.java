@@ -1,21 +1,15 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class woc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = ipc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+public interface woc {
+    public static final xsf C = new xsf(28);
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
+    void D();
 
-    public static void c(View view) {
-        view.requestApplyInsets();
-    }
+    void E();
+
+    void b(zoc zocVar);
+
+    void onFirstFrameRendered();
 }

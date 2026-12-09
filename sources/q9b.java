@@ -1,67 +1,48 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class q9b implements l93 {
-    public final l93 a;
-    public long b;
-    public Uri c;
-    public Map d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class q9b {
+    public final ao4 a;
+    public ia6 b;
+    public final int c;
+    public final /* synthetic */ r9b d;
 
-    public q9b(l93 l93Var) {
-        l93Var.getClass();
-        this.a = l93Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
-    }
-
-    @Override // l93
-    public final void addTransferListener(nac nacVar) {
-        nacVar.getClass();
-        this.a.addTransferListener(nacVar);
-    }
-
-    @Override // l93
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // l93
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // l93
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // l93
-    public final long open(r93 r93Var) {
-        l93 l93Var = this.a;
-        this.c = r93Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return l93Var.open(r93Var);
-        } finally {
-            Uri uri = l93Var.getUri();
-            if (uri != null) {
-                this.c = uri;
-            }
-            this.d = l93Var.getResponseHeaders();
-        }
-    }
-
-    @Override // d93
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+    public q9b(r9b r9bVar, int i) {
+        this.d = r9bVar;
+        this.c = i;
+        ao4 ao4Var = new ao4(r9bVar.getContext());
+        ao4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        ao4Var.e = textPaint;
+        ao4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        ao4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        ao4Var.n = paint2;
+        ao4Var.x = bm.M(35.0f);
+        ao4Var.y = bm.M(22.0f);
+        ao4Var.E = bm.M(8.0f);
+        ao4Var.F = bm.M(3.5f);
+        ao4Var.G = new RectF();
+        ao4Var.H = 0.0f;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(bm.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        this.a = ao4Var;
+        ao4Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        r9bVar.h.addView(ao4Var);
+        r9bVar.n.add(this);
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import android.media.AudioAttributes;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ku7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+public final class ku7 extends rj6 implements uu5 {
+    @Override // rj6
+    public final boolean i() {
+        return false;
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
+    @Override // uu5
+    public final boolean isActive() {
+        return true;
     }
 
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
+    @Override // rj6
+    public final String toString() {
+        return super.toString();
     }
 
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    @Override // uu5
+    public final ku7 b() {
+        return this;
     }
 }

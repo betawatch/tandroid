@@ -1,37 +1,65 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
+import android.database.Cursor;
+import android.util.Log;
+import android.widget.Filter;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class f73 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h73 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class f73 extends Filter {
+    public e73 a;
 
-    public /* synthetic */ f73(h73 h73Var, byte b) {
-        this.a = b;
-        this.b = h73Var;
+    @Override // android.widget.Filter
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h73 h73Var = this.b;
-        switch (b) {
-            case 0:
-                h73Var.f();
-                break;
-            default:
-                h73Var.a(false);
-                h73Var.j = 0.0f;
-                ib9 ib9Var = h73Var.n;
-                ib9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                ib9Var.setSkipDraw(false);
-                h73Var.c.setVisibility(8);
-                h73Var.f();
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
+    @Override // android.widget.Filter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
+        Cursor cursor;
+        tnb tnbVar = (tnb) this.a;
+        SearchView searchView = tnbVar.w;
+        String charSequence2 = charSequence == null ? "" : charSequence.toString();
+        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
+            try {
+                cursor = tnbVar.f(tnbVar.x, charSequence2);
+            } catch (RuntimeException e) {
+                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
+            }
+            if (cursor != null) {
+                cursor.getCount();
+                Filter.FilterResults filterResults = new Filter.FilterResults();
+                if (cursor == null) {
+                    filterResults.count = cursor.getCount();
+                    filterResults.values = cursor;
+                } else {
+                    filterResults.count = 0;
+                    filterResults.values = null;
+                }
+                return filterResults;
+            }
         }
+        cursor = null;
+        Filter.FilterResults filterResults2 = new Filter.FilterResults();
+        if (cursor == null) {
+        }
+        return filterResults2;
+    }
+
+    @Override // android.widget.Filter
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        e73 e73Var = this.a;
+        Cursor cursor = e73Var.c;
+        Object obj = filterResults.values;
+        if (obj == null || obj == cursor) {
+            return;
+        }
+        e73Var.b((Cursor) obj);
     }
 }

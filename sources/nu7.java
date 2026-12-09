@@ -1,19 +1,17 @@
 // default package
 
-import android.app.Notification;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class nu7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+public final class nu7 extends gd9 {
+    public static final nu7 c;
+
+    static {
+        nu7 nu7Var = new nu7();
+        c = nu7Var;
+        nu7Var.setStackTrace(gd9.b);
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
-    }
-
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public static nu7 a() {
+        return gd9.a ? new nu7() : c;
     }
 }

@@ -1,78 +1,72 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class vm2 {
+    public int a;
+    public kg0 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class vm2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+    public abstract void a(int i);
 
-    public vm2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
-        }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new um2(this, i4, i3));
+    public abstract int b();
+
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract w61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
+                return;
             }
-        }
-    }
-
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new vm2("./."));
-            f.add(new vm2(".."));
-            f.add(new vm2("../."));
-            f.add(new vm2("./.."));
-            f.add(new vm2("././."));
-            f.add(new vm2("..."));
-            f.add(new vm2("../.."));
-            f.add(new vm2("./../.."));
-            f.add(new vm2("../../."));
-            f.add(new vm2("../../.."));
-            boolean z = j21.a;
-        }
-        return f;
-    }
-
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((vm2) obj).e.size());
-        }
-        return i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vm2)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((vm2) obj).a);
-    }
-
-    public final String toString() {
-        return this.a;
+            int i = this.a;
+            if (i >= 100) {
+                throw new px5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            }
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

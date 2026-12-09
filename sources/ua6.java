@@ -1,65 +1,68 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ua6 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ua6 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public ua6(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i = this.a;
-        this.a = webPage != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
         }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
         }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
+            }
         }
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            pb5.o();
+            return null;
+        }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

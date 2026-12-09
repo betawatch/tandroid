@@ -1,225 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.util.AttributeSet;
-import android.widget.CheckBox;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ep extends CheckBox implements t0c {
-    public final gp a;
-    public final yx4 b;
-    public final hr c;
-    public aq d;
+public final class ep extends c4 {
+    public static final Parcelable.Creator<ep> CREATOR = new xed((byte) 6);
+    public final ArrayList a;
+    public final boolean b;
+    public final String c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ep(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.checkboxStyle);
-        r0c.a(context);
-        wyb.a(getContext(), this);
-        gp gpVar = new gp(this);
-        this.a = gpVar;
-        gpVar.e(attributeSet, R.attr.checkboxStyle);
-        yx4 yx4Var = new yx4(this);
-        this.b = yx4Var;
-        yx4Var.h(attributeSet, R.attr.checkboxStyle);
-        hr hrVar = new hr(this);
-        this.c = hrVar;
-        hrVar.f(attributeSet, R.attr.checkboxStyle);
-        getEmojiTextViewHelper().a(attributeSet, R.attr.checkboxStyle);
+    public ep(ArrayList arrayList, boolean z, String str, String str2) {
+        o5f.h(arrayList);
+        this.a = arrayList;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
     }
 
-    private aq getEmojiTextViewHelper() {
-        aq aqVar = this.d;
-        if (aqVar != null) {
-            return aqVar;
+    public static ep b(List list, boolean z) {
+        TreeSet treeSet = new TreeSet(g07.h);
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Collections.addAll(treeSet, ((q18) it.next()).a());
         }
-        aq aqVar2 = new aq(this);
-        this.d = aqVar2;
-        return aqVar2;
+        return new ep(new ArrayList(treeSet), z, null, null);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.b();
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof ep)) {
+            return false;
         }
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
+        ep epVar = (ep) obj;
+        return this.b == epVar.b && m4f.a(this.a, epVar.a) && m4f.a(this.c, epVar.c) && m4f.a(this.d, epVar.d);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView
-    public int getCompoundPaddingLeft() {
-        int compoundPaddingLeft = super.getCompoundPaddingLeft();
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.getClass();
-        }
-        return compoundPaddingLeft;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
     }
 
-    public ColorStateList getSupportBackgroundTintList() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportButtonTintList() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (ColorStateList) gpVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportButtonTintMode() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (PorterDuff.Mode) gpVar.b;
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
-    }
-
-    @Override // android.widget.TextView
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(Drawable drawable) {
-        super.setButtonDrawable(drawable);
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            if (gpVar.e) {
-                gpVar.e = false;
-            } else {
-                gpVar.e = true;
-                gpVar.a();
-            }
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
-    }
-
-    @Override // android.widget.TextView
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((rse) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.q(mode);
-        }
-    }
-
-    public void setSupportButtonTintList(ColorStateList colorStateList) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.a = colorStateList;
-            gpVar.c = true;
-            gpVar.a();
-        }
-    }
-
-    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.b = mode;
-            gpVar.d = true;
-            gpVar.a();
-        }
-    }
-
-    @Override // t0c
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        hr hrVar = this.c;
-        hrVar.l(colorStateList);
-        hrVar.b();
-    }
-
-    @Override // t0c
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        hr hrVar = this.c;
-        hrVar.m(mode);
-        hrVar.b();
-    }
-
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(int i) {
-        setButtonDrawable(pzd.a(getContext(), i));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.p(parcel, 1, this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.l(parcel, 3, this.c);
+        r7f.l(parcel, 4, this.d);
+        r7f.s(parcel, r);
     }
 }

@@ -1,77 +1,90 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cf2 implements td, ch7, ak7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lf2 b;
+public final class cf2 extends mf9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ df2 d;
 
-    public /* synthetic */ cf2(lf2 lf2Var, byte b) {
-        this.a = b;
-        this.b = lf2Var;
+    public cf2(df2 df2Var, Context context) {
+        this.d = df2Var;
+        this.c = context;
     }
 
-    @Override // ch7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        lf2 lf2Var = this.b;
-        switch (b) {
-            case 2:
-                lf2Var.q0(false);
-                return true;
-            case 3:
-                lf2Var.q0(false);
-                return true;
-            default:
-                return lf2Var.n0(tL_error);
+    @Override // mf9
+    public final int b() {
+        df2 df2Var = this.d;
+        return (!df2Var.d.isEmpty() ? df2Var.n.size() + 1 : 0) + 2;
+    }
+
+    @Override // mf9
+    public final int d(int i) {
+        if (i == 0) {
+            return 3;
         }
+        if (i == 1) {
+            return 0;
+        }
+        return i == 2 ? 1 : 2;
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        byte b2 = 0;
-        lf2 lf2Var = this.b;
-        switch (b) {
-            case 0:
-                lf2Var.o0(true);
-                break;
-            case 1:
-                lf2 lf2Var2 = this.b;
-                lf2Var2.q0(true);
-                ef2 ef2Var = new ef2(lf2Var2, b2);
-                if (!lf2Var2.L && !lf2Var2.M) {
-                    lf2Var2.getMessagesController().k(lf2Var2.x.id, lf2Var2.w, lf2Var2.Z0, lf2Var2, true, ef2Var, new cf2(lf2Var2, (byte) 3));
-                    break;
-                } else {
-                    lf2Var2.getMessagesController().e5(lf2Var2.x.id, lf2Var2.w, lf2Var2.L ? lf2Var2.N : lf2.e0(false), lf2Var2.T, false, lf2Var2, lf2Var2.a1, lf2Var2.L, lf2Var2.Z0, ef2Var, new cf2(lf2Var2, (byte) 2));
-                    break;
+    @Override // mf9
+    public final void t(ig9 ig9Var, int i) {
+        int i2;
+        View view = ig9Var.a;
+        int d = d(i);
+        df2 df2Var = this.d;
+        if (d != 0) {
+            if (d == 1) {
+                ((zk5) view).setText(kh6.M0(2131747488, null));
+                return;
+            } else {
+                if (d == 2) {
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) df2Var.n.get(i - 3);
+                    boolean contains = df2Var.d.contains(tL_availableReaction.reaction);
+                    i2 = ((e) df2Var).currentAccount;
+                    ((fc0) view).a(tL_availableReaction, contains, i2);
+                    return;
                 }
-            case 2:
-            case 3:
-            default:
-                lf2Var.getClass();
-                lf2Var.presentFragment(new lfc(6, null));
-                break;
-            case 4:
-                lf2Var.finishFragment();
-                break;
-            case 5:
-                lf2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                j92 j92Var = new j92(lf2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.a0 = (byte) 0;
-                twoStepVerificationActivity.c0 = j92Var;
-                lf2Var.presentFragment(twoStepVerificationActivity);
-                break;
+                return;
+            }
+        }
+        wtb wtbVar = (wtb) view;
+        lxb.X(wtbVar.getTextView(), nwb.B6, null);
+        int i3 = df2Var.s;
+        if (i3 == 1) {
+            wtbVar.setText(kh6.M0(2131751105, null));
+        } else if (i3 == 0) {
+            wtbVar.setText(kh6.M0(2131751117, null));
+        } else if (i3 == 2) {
+            wtbVar.setText(kh6.M0(2131751387, null));
         }
     }
 
-    @Override // ak7
-    public final void run(long j) {
-        this.b.m0(j);
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        Context context = this.c;
+        if (i == 0) {
+            return new re9(new wtb(context));
+        }
+        if (i == 1) {
+            return new re9(new zk5(context, 23));
+        }
+        if (i != 3) {
+            return new re9(new fc0(context, false, false));
+        }
+        FrameLayout frameLayout = new FrameLayout(context);
+        df2 df2Var = this.d;
+        bm.E2(df2Var.r);
+        frameLayout.addView(df2Var.r);
+        frameLayout.setLayoutParams(new uf9(-1, -2));
+        return new re9(frameLayout);
     }
 }

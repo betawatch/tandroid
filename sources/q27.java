@@ -1,118 +1,32 @@
 // default package
 
-import android.os.Bundle;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q27 implements d37 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e37 b;
+public final class q27 {
+    public final cu5 a;
+    public final int b;
+    public final long c;
 
-    public /* synthetic */ q27(e37 e37Var, u99 u99Var) {
-        this.a = (byte) 1;
-        this.b = e37Var;
+    public q27(List list, int i, long j) {
+        this.a = cu5.q(list);
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // d37
-    public final void a(l17 l17Var) {
-        byte b = this.a;
-        e37 e37Var = this.b;
-        switch (b) {
-            case 0:
-                e37Var.j.m(l17Var);
-                break;
-            case 1:
-                m27 m27Var = e37Var.j;
-                m27Var.t();
-                if (m27Var.t.S0() != null) {
-                    esf esfVar = m27Var.e;
-                    m27Var.q(l17Var);
-                    esfVar.getClass();
-                    yve.c(new lha(-6));
-                    break;
-                }
-                break;
-            case 2:
-                m27 m27Var2 = e37Var.j;
-                m27Var2.t();
-                m27Var2.t.S();
-                break;
-            case 3:
-                m27 m27Var3 = e37Var.j;
-                m27Var3.t();
-                m27Var3.t.C();
-                break;
-            case 4:
-                m27 m27Var4 = e37Var.j;
-                m27Var4.t();
-                m27Var4.t.L0();
-                break;
-            case 5:
-                m27 m27Var5 = e37Var.j;
-                m27Var5.t();
-                m27Var5.t.K0();
-                break;
-            case 6:
-                m27 m27Var6 = e37Var.j;
-                m27Var6.getClass();
-                ms5 c = yve.c(Boolean.TRUE);
-                i27 i27Var = new i27(m27Var6, l17Var, true);
-                c.b(new dw4(c, i27Var, (byte) 0), new kg2(m27Var6, (byte) 3));
-                break;
-            case 7:
-                m27 m27Var7 = e37Var.j;
-                m27Var7.t();
-                m27Var7.t.a();
-                break;
-            case 8:
-                m27 m27Var8 = e37Var.j;
-                m27Var8.t();
-                m27Var8.t.stop();
-                break;
-            case 9:
-                m27 m27Var9 = e37Var.j;
-                m27Var9.t();
-                in8 in8Var = m27Var9.t;
-                if (!dkc.d0(in8Var, m27Var9.p)) {
-                    if (in8Var != null && in8Var.m0(1)) {
-                        in8Var.b();
-                        break;
-                    }
-                } else {
-                    dkc.L(in8Var);
-                    break;
-                }
-                break;
-            case 10:
-                m27 m27Var10 = e37Var.j;
-                m27Var10.t();
-                m27Var10.t.J0();
-                break;
-            case 11:
-                m27 m27Var11 = e37Var.j;
-                m27Var11.t();
-                m27Var11.t.d0();
-                break;
-            default:
-                m27 m27Var12 = e37Var.j;
-                m27Var12.t();
-                in8 in8Var2 = m27Var12.t;
-                String str = dkc.a;
-                if (in8Var2 != null && in8Var2.m0(1)) {
-                    in8Var2.b();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof q27)) {
+            return false;
+        }
+        q27 q27Var = (q27) obj;
+        return this.a.equals(q27Var.a) && this.b == q27Var.b && this.c == q27Var.c;
     }
 
-    public /* synthetic */ q27(e37 e37Var, byte b) {
-        this.a = b;
-        this.b = e37Var;
-    }
-
-    public /* synthetic */ q27(e37 e37Var, mga mgaVar, Bundle bundle) {
-        this.a = (byte) 0;
-        this.b = e37Var;
+    public final int hashCode() {
+        return i2f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

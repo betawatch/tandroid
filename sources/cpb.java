@@ -1,84 +1,49 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_keyboard;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cpb implements Vector.TLDeserializer {
-    public final /* synthetic */ byte a;
+public final class cpb extends h2 {
+    public static final /* synthetic */ so4 f;
+    public static final /* synthetic */ so4 h;
+    public long[] e;
 
-    public /* synthetic */ cpb(byte b) {
-        this.a = b;
+    static {
+        cb4 cb4Var = new cb4(cpb.class, "SyncSampleBox.java");
+        cb4Var.e(cb4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = cb4Var.e(cb4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = s4e.a(lze.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = lze.g(byteBuffer);
         }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        uga b = cb4.b(f, this, this);
+        gk9.a().getClass();
+        gk9.b(b);
+        return op9.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

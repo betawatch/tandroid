@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kk2 extends c4 {
-    public static final Parcelable.Creator<kk2> CREATOR = new k41((byte) 6);
-    public final boolean a;
+public final class kk2 {
+    public final byte a;
+    public final Method b;
 
-    public kk2(boolean z) {
-        this.a = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kk2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof kk2)) {
+            return false;
+        }
+        kk2 kk2Var = (kk2) obj;
+        return this.a == kk2Var.a && this.b.getName().equals(kk2Var.b.getName());
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

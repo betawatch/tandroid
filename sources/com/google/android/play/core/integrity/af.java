@@ -6,9 +6,9 @@ import android.os.Parcelable;
 import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class af extends vdd {
+final class af extends oed {
     final /* synthetic */ byte[] a;
     final /* synthetic */ Long b;
     final /* synthetic */ Parcelable c;
@@ -27,37 +27,37 @@ final class af extends vdd {
         this.f = ajVar;
     }
 
-    @Override // vdd
+    @Override // oed
     public final void a(Exception exc) {
-        if (exc instanceof lcd) {
+        if (exc instanceof edd) {
             super.a(new IntegrityServiceException(-9, exc));
         } else {
             super.a(exc);
         }
     }
 
-    @Override // vdd
+    @Override // oed
     public final void b() {
-        tdd tddVar;
+        med medVar;
         try {
             aj ajVar = this.f;
-            pdd pddVar = (pdd) ajVar.a.n;
+            ied iedVar = (ied) ajVar.a.n;
             Bundle a = aj.a(ajVar, this.a, this.b, this.c);
             ai aiVar = new ai(this.f, this.d);
-            ldd lddVar = (ldd) pddVar;
-            lddVar.getClass();
+            eed eedVar = (eed) iedVar;
+            eedVar.getClass();
             Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken(lddVar.c);
-            int i = bdd.a;
+            obtain.writeInterfaceToken(eedVar.c);
+            int i = udd.a;
             obtain.writeInt(1);
             a.writeToParcel(obtain, 0);
             obtain.writeStrongBinder(aiVar);
-            lddVar.b(obtain, 2);
+            eedVar.b(obtain, 2);
         } catch (RemoteException e) {
             aj ajVar2 = this.f;
             IntegrityTokenRequest integrityTokenRequest = this.e;
-            tddVar = ajVar2.b;
-            tddVar.a(e, "requestIntegrityToken(%s)", integrityTokenRequest);
+            medVar = ajVar2.b;
+            medVar.a(e, "requestIntegrityToken(%s)", integrityTokenRequest);
             this.d.trySetException(new IntegrityServiceException(-100, e));
         }
     }

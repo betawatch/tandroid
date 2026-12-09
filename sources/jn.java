@@ -1,90 +1,195 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
 import java.util.ArrayList;
-import java.util.Locale;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jn {
-    public static final in h = new in("progress", (byte) 0);
-    public final TextPaint c;
-    public ObjectAnimator d;
-    public final qd2 g;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public float e = 0.0f;
-    public int f = 1;
+public abstract class jn extends LinearLayout {
+    public static final Comparator r = Comparator$-EL.thenComparingInt(Comparator$-CC.comparingInt(new hn((byte) 0)), new hn((byte) 1));
+    public final HashMap a;
+    public final ArrayList b;
+    public final uc6 c;
+    public boolean d;
+    public int e;
+    public int f;
+    public Runnable h;
+    public float n;
 
-    public jn(qd2 qd2Var, TextPaint textPaint) {
-        this.c = textPaint;
-        this.g = qd2Var;
+    public jn(Context context) {
+        super(context);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new uc6(new m0(this, (byte) 18), t63.h, 420L);
     }
 
-    public final int a() {
-        ArrayList arrayList = this.a;
+    public final void a() {
+        this.f = 0;
+        this.e = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            in inVar = (in) this.a.get(childAt);
+            if (childAt.getVisibility() == 0 && inVar != null && inVar.b) {
+                this.e = childAt.getMeasuredWidth() + this.e;
+                this.f = childAt.getMeasuredHeight() + this.f;
+            }
+        }
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.c.b;
         int size = arrayList.size();
-        float f = 0.0f;
-        for (int i = 0; i < size; i++) {
-            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            rc6 rc6Var = (rc6) obj;
+            View view = ((in) rc6Var.a).a;
+            RectF b = rc6Var.b();
+            if (getOrientation() == 1) {
+                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
+            } else {
+                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
+            }
+            g(view, rc6Var.c());
         }
-        return (int) Math.ceil(f);
+        float f = getMetadata().g.a;
+        if (this.n != f) {
+            this.n = f;
+            Runnable runnable = this.h;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
     }
 
-    public final void b(int i, boolean z) {
-        float f;
-        ArrayList arrayList;
-        int i2 = this.f;
-        ArrayList arrayList2 = this.a;
-        if (i2 != i || arrayList2.isEmpty()) {
-            ObjectAnimator objectAnimator = this.d;
-            if (objectAnimator != null) {
-                objectAnimator.cancel();
-                this.d = null;
-            }
-            ArrayList arrayList3 = this.b;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            arrayList2.clear();
-            Locale locale = Locale.US;
-            String valueOf = String.valueOf(this.f);
-            String valueOf2 = String.valueOf(i);
-            boolean z2 = i > this.f;
-            this.f = i;
-            float f2 = 0.0f;
-            this.e = 0.0f;
-            int i3 = 0;
-            while (i3 < valueOf2.length()) {
-                int i4 = i3 + 1;
-                String substring = valueOf2.substring(i3, i4);
-                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
-                if (substring2 == null || !substring2.equals(substring)) {
-                    f = f2;
-                    arrayList = arrayList3;
-                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
-                } else {
-                    arrayList2.add((StaticLayout) arrayList3.get(i3));
-                    arrayList3.set(i3, null);
-                    f = f2;
-                    arrayList = arrayList3;
-                }
-                f2 = f;
-                i3 = i4;
-                arrayList3 = arrayList;
-            }
-            float f3 = f2;
-            ArrayList arrayList4 = arrayList3;
-            if (z && !arrayList4.isEmpty()) {
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
-                this.d = ofFloat;
-                ofFloat.setDuration(150L);
-                this.d.addListener(new h0(this, (byte) 7));
-                this.d.start();
-            }
-            this.g.invalidate();
+    public final float c(float f) {
+        return (f * getMetadata().c.a) + getMetadata().g.a;
+    }
+
+    public final boolean e(View view) {
+        in inVar = (in) this.a.get(view);
+        return inVar != null && inVar.b;
+    }
+
+    public abstract void f();
+
+    public void g(View view, float f) {
+        float U1 = bm.U1(0.95f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(U1);
+        view.setScaleY(U1);
+    }
+
+    public float getAnimatedHeightWithPadding() {
+        return c(getPaddingBottom() + getPaddingTop());
+    }
+
+    public int getEntriesCount() {
+        return this.c.b.size();
+    }
+
+    public tc6 getMetadata() {
+        return this.c.d;
+    }
+
+    public int getSumHeightOfAllVisibleChild() {
+        return this.f;
+    }
+
+    public int getSumWidthOfAllVisibleChild() {
+        return this.e;
+    }
+
+    public final void h(View view) {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i(int i, View view) {
+        in inVar = (in) this.a.get(view);
+        if (inVar != null) {
+            inVar.d = i;
         }
+    }
+
+    public final void j(View view, boolean z, boolean z2) {
+        in inVar;
+        if (view == null || (inVar = (in) this.a.get(view)) == null) {
+            return;
+        }
+        View view2 = inVar.a;
+        if (inVar.b != z) {
+            inVar.b = z;
+            if (z) {
+                view2.setVisibility(0);
+            } else if (!inVar.c) {
+                view2.setVisibility(8);
+            }
+            if (!z2) {
+                this.d = true;
+            }
+            requestLayout();
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            in inVar = (in) this.a.get(childAt);
+            if (inVar != null) {
+                inVar.e = i5;
+                if (childAt.getVisibility() == 0 && inVar.b) {
+                    arrayList.add(inVar);
+                }
+            }
+        }
+        Collections.sort(arrayList, r);
+        this.c.m(arrayList, !this.d);
+        int size = arrayList.size();
+        int i6 = 0;
+        while (i6 < size) {
+            Object obj = arrayList.get(i6);
+            i6++;
+            ((in) obj).c = true;
+        }
+        this.d = false;
+        b();
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        a();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        view.setVisibility(8);
+        this.a.put(view, new in(view));
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.a.remove(view);
+    }
+
+    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
+        this.h = runnable;
     }
 }

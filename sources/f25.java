@@ -1,109 +1,44 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class f25 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f25 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a35 b;
 
-    public f25(int i) {
-        cm1.n();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        cm1.n();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(az.o());
-        cm1.n();
-        this.g = new RenderNode("glass-frosted-" + i);
-        cm1.n();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(h25.v));
-        cm1.n();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public /* synthetic */ f25(a35 a35Var, byte b) {
+        this.a = b;
+        this.b = a35Var;
     }
 
-    public final RenderNode a(int i) {
-        int F = er8.F(i);
-        if (F == 0) {
-            return this.e;
-        }
-        if (F == 1) {
-            return this.f;
-        }
-        if (F == 2) {
-            return this.g;
-        }
-        if (F == 3) {
-            return this.i;
-        }
-        eg6.i("Unknown source index: ".concat(xg4.B(i)));
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, int i2, int i3) {
-        if (this.o != i) {
-            this.o = i;
-            float O = ul.O(7.0f);
-            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = ul.O(36.0f);
-            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
-            this.t = max2;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = h25.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        a35 a35Var = this.b;
+        switch (b) {
+            case 0:
+                a35Var.q2.setTitleMinSideInset(bm.M(6.0f) + ((Integer) obj).intValue());
+                break;
+            default:
+                List list = (List) obj;
+                if (a35Var.getContext() != null && !a35Var.I) {
+                    ArrayList c = wo0.c(1, list);
+                    a35Var.Q1 = c;
+                    List d = wo0.d(c);
+                    a35Var.Q1 = d;
+                    if (!((ArrayList) d).isEmpty()) {
+                        a35Var.W0();
+                        bic bicVar = a35Var.P1;
+                        if (bicVar != null) {
+                            bicVar.O(true);
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 }

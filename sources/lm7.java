@@ -1,40 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lm7 {
-    public final byte a;
-    public final byte b;
-    public final float c;
+public final class lm7 extends rga {
+    public final ArrayList a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lm7(float f, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-    }
-
-    public static lm7 a(int i) {
-        int i2 = (i >> 13) & 7;
-        if (i2 == 0) {
-            return null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lm7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
         }
-        return new lm7(((i & 511) * ((i & 512) != 0 ? -1 : 1)) / 10.0f, i2, (i >> 10) & 7);
+        this.a = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lm7)) {
-            return false;
-        }
-        lm7 lm7Var = (lm7) obj;
-        return this.a == lm7Var.a && this.b == lm7Var.b && Float.compare(this.c, lm7Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lm7(ArrayList arrayList, String str, lm7 lm7Var) {
+        super(str, lm7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

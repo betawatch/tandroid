@@ -1,81 +1,55 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qe implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ mkc e;
-    public final /* synthetic */ long f;
+    public final /* synthetic */ de b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ qe(int i, long j, long j2, mkc mkcVar, long j3, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = mkcVar;
-        this.f = j3;
+    public /* synthetic */ qe(de deVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = deVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        nvb b83Var;
-        switch (this.a) {
+        byte b = this.a;
+        de deVar = this.b;
+        Context context = this.c;
+        switch (b) {
             case 0:
-                int i = this.b;
-                long j = x4b.v(i, false).m().amount;
-                long j2 = this.c;
-                mkc mkcVar = this.e;
-                long j3 = this.f;
-                if (j >= j2) {
-                    mkcVar.a(Long.valueOf(j3));
-                    break;
-                } else {
-                    Activity v0 = ul.v0();
-                    e S = LaunchActivity.S();
-                    if (!PhotoViewer.r0().V0()) {
-                        if (S == null) {
-                            b83Var = null;
-                        } else if (!S.hasShownSheet()) {
-                            b83Var = S.getResourceProvider();
-                        }
-                        nvb nvbVar = b83Var;
-                        if (v0 == null) {
-                            long j4 = this.d;
-                            new q6b(v0, nvbVar, j2, 13, ai3.r(i, j4), new kf(mkcVar, j3, (byte) 0), j4).show();
-                            break;
-                        }
-                    }
-                    b83Var = new b83();
-                    nvb nvbVar2 = b83Var;
-                    if (v0 == null) {
+                if (deVar != null) {
+                    deVar.dismiss();
+                }
+                v11.u(context, kh6.M0(2131752869, null));
+                break;
+            case 1:
+                if (deVar != null) {
+                    deVar.dismiss();
+                }
+                v11.u(context, kh6.M0(2131752869, null));
+                break;
+            default:
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        deVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        mf4.g(e, true);
                     }
                 }
                 break;
-            default:
-                int i2 = this.b;
-                qe qeVar = new qe(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!x4b.v(i2, false).e) {
-                    x4b v = x4b.v(i2, false);
-                    v.e = false;
-                    v.n(qeVar, false, true);
-                    v.e = true;
-                    break;
-                } else {
-                    qeVar.run();
-                    break;
-                }
         }
+    }
+
+    public /* synthetic */ qe(de deVar, Context context, byte b) {
+        this.a = b;
+        this.b = deVar;
+        this.c = context;
     }
 }

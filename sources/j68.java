@@ -1,104 +1,123 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j68 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r78 b;
+public final class j68 extends hva {
+    public final /* synthetic */ byte T;
+    public final /* synthetic */ FrameLayout U;
+    public final /* synthetic */ e V;
 
-    public /* synthetic */ j68(r78 r78Var, byte b) {
-        this.a = b;
-        this.b = r78Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j68(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.T = b;
+        this.V = eVar;
+        this.U = frameLayout;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        r78 r78Var = this.b;
+    @Override // hva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        xta xtaVar;
+        int measuredHeight2;
+        byte b = this.T;
+        e eVar = this.V;
+        FrameLayout frameLayout = this.U;
         switch (b) {
             case 0:
-                r78Var.T0 = (byte) 2;
-                r78Var.G1();
-                break;
-            case 1:
-                r78Var.W0();
-                break;
-            case 2:
-                r78Var.T0 = (byte) 3;
-                r78Var.G1();
-                break;
-            case 3:
-                r78Var.T0 = (byte) 1;
-                r78Var.G1();
-                break;
-            case 4:
-                r78Var.T0 = (byte) 4;
-                r78Var.G1();
-                break;
-            case 5:
-                if (r78Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                    rb1 rb1Var = new rb1(0);
-                    rb1Var.O = new xu4(r78Var, (byte) 19);
-                    r78Var.presentFragment(rb1Var);
-                    break;
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() == 8 || J() < bm.M(20.0f)) {
+                    if (passcodeActivity.w.getVisibility() != 8) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight() - bm.M(230.0f);
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+                    } else {
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+                    }
+                } else if (passcodeActivity.o0()) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = J() + (getMeasuredHeight() - bm.M(230.0f));
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
                 } else {
-                    r78Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
-                    break;
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
                 }
-            case 6:
-                r78Var.f = true;
-                r78Var.M.callOnClick();
-                r78Var.f = false;
-                break;
-            case 7:
-                r78Var.T0 = (byte) 0;
-                r78Var.G1();
-                break;
-            case 8:
-                r78Var.T0 = (byte) 4;
-                r78Var.G1();
-                break;
-            case 9:
-                r78Var.W0();
-                break;
-            case 10:
-                r78Var.t1();
-                break;
-            case 11:
-                r78Var.s1();
-                break;
-            case 12:
-                r78Var.F1();
-                break;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(r78Var.getParentActivity());
-                String M0 = fg6.M0(2131743827, null);
-                wd wdVar = alertDialog$Builder.a;
-                wdVar.S = M0;
-                wdVar.U = fg6.M0(2131743828, null);
-                alertDialog$Builder.j(fg6.M0(2131751556, null), new l68(r78Var, (byte) 5));
-                alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-                r78Var.showDialog(wdVar);
-                TextView textView = (TextView) wdVar.f(-1);
-                if (textView != null) {
-                    qwb.X(textView, svb.q7, null);
-                    break;
+                xtaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = xtaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                 }
-                break;
-            case 14:
-                r78Var.F1();
-                break;
-            case 15:
-                r78Var.v1();
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), bm.M(230.0f) + measuredHeight);
+                K();
                 break;
             default:
-                r78Var.f = true;
-                r78Var.M.callOnClick();
-                r78Var.f = false;
+                rcb rcbVar = (rcb) frameLayout;
+                fgc fgcVar = (fgc) eVar;
+                if (fgcVar.f0.getVisibility() == 8 || J() < bm.M(20.0f)) {
+                    if (fgcVar.f0.getVisibility() != 8) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight() - bm.M(230.0f);
+                        rcbVar.layout(0, 0, measuredWidth5, measuredHeight2);
+                    } else {
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        rcbVar.layout(0, 0, measuredWidth6, measuredHeight2);
+                    }
+                } else if (fgcVar.m0()) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = J() + (getMeasuredHeight() - bm.M(230.0f));
+                    rcbVar.layout(0, 0, measuredWidth7, measuredHeight2);
+                } else {
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    rcbVar.layout(0, 0, measuredWidth8, measuredHeight2);
+                }
+                fgcVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), bm.M(230.0f) + measuredHeight2);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        xta xtaVar;
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        e eVar = this.V;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || J() >= bm.M(20.0f)) ? size2 : size2 - bm.M(230.0f), TLObject.FLAG_30));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), TLObject.FLAG_30));
+                xtaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = xtaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    break;
+                }
+                break;
+            default:
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                fgc fgcVar = (fgc) eVar;
+                if (fgcVar.f0.getVisibility() != 8 && J() < bm.M(20.0f)) {
+                    size4 -= bm.M(230.0f);
+                }
+                ((rcb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                fgcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), TLObject.FLAG_30));
                 break;
         }
     }

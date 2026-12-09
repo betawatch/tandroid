@@ -1,72 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class qm2 {
-    public int a;
-    public fg0 b;
+public final class qm2 {
+    public static final qm2 d = new qm2(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
+    public final int a;
+    public final int b;
+    public final boolean c;
 
-    public abstract void a(int i);
+    public /* synthetic */ qm2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
+    }
 
-    public abstract int b();
-
-    public abstract boolean c();
-
-    public abstract void d(int i);
-
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract r61 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u == 0) {
-                return;
-            }
-            int i = this.a;
-            if (i >= 100) {
-                throw new kw5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            }
-            this.a = i + 1;
-            this.a--;
-        } while (x(u));
+    public static qm2 a(int i) {
+        return new qm2(i, -1, false);
     }
 }

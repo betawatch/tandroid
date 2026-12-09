@@ -1,11 +1,63 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ck0 {
-    public static void a(BiometricPrompt.Builder builder, int i) {
-        builder.setAllowedAuthenticators(i);
+public final class ck0 implements vy7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kk0 b;
+
+    public /* synthetic */ ck0(kk0 kk0Var, byte b) {
+        this.a = b;
+        this.b = kk0Var;
+    }
+
+    @Override // vy7
+    public final void B(Object obj) {
+        byte b = this.a;
+        String str = null;
+        kk0 kk0Var = this.b;
+        switch (b) {
+            case 0:
+                pk0 pk0Var = (pk0) obj;
+                if (pk0Var != null) {
+                    kk0Var.W(pk0Var);
+                    vk0 vk0Var = kk0Var.m0;
+                    qp7 qp7Var = vk0Var.p;
+                    if (qp7Var == null) {
+                        qp7Var = new qp7();
+                        vk0Var.p = qp7Var;
+                    }
+                    vk0.f(qp7Var, null);
+                    break;
+                }
+                break;
+            default:
+                if (((Boolean) obj).booleanValue()) {
+                    if (kk0Var.R()) {
+                        kk0Var.T();
+                    } else {
+                        vk0 vk0Var2 = kk0Var.m0;
+                        String str2 = vk0Var2.i;
+                        if (str2 != null) {
+                            str = str2;
+                        } else {
+                            rk0 rk0Var = vk0Var2.d;
+                            if (rk0Var != null && (str = rk0Var.c) == null) {
+                                str = "";
+                            }
+                        }
+                        if (str == null) {
+                            str = kk0Var.q(R.string.default_error_msg);
+                        }
+                        kk0Var.U(13, str);
+                        kk0Var.O(2);
+                    }
+                    kk0Var.m0.e(false);
+                    break;
+                }
+                break;
+        }
     }
 }

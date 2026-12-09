@@ -1,45 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ia1 extends ah5 {
-    public final /* synthetic */ int w0;
-    public final /* synthetic */ e x0;
+public final class ia1 extends yf9 {
+    public boolean a;
+    public final /* synthetic */ ta1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public ia1(ta1 ta1Var) {
+        this.b = ta1Var;
     }
 
-    @Override // ah5
-    public final void r0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = qh7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = qh7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = qh7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new dg7((Object) this, i, (Object) X1, (byte) 2));
-                return;
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ta1 ta1Var = this.b;
+        ArrayList arrayList = ta1Var.x;
+        int K0 = ta1Var.b.K0();
+        int abs = K0 == -1 ? 0 : Math.abs(ta1Var.b.M0() - K0) + 1;
+        if (abs > 0) {
+            int size = ta1Var.c.h3.E.size();
+            if (!ta1Var.F && !ta1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                bm.f3(new i41(this, (qa1) k10.g(1, arrayList), (byte) 7));
             }
-            xsc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new dg7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
         }
-        finishFragment();
+        if (i2 != 0 && this.a) {
+            ta1Var.f.e(i2 < 0, true);
+        }
+        this.a = true;
     }
 }

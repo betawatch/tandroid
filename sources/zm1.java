@@ -1,28 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zm1 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class zm1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ pm1 c;
 
-    public /* synthetic */ zm1(gw1 gw1Var, byte b) {
+    public /* synthetic */ zm1(kw1 kw1Var, pm1 pm1Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = kw1Var;
+        this.c = pm1Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        gw1 gw1Var = this.b;
+        pm1 pm1Var = this.c;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                gw1Var.qc(false);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kw1Var.Z9 = bm.M(30.0f) * floatValue;
+                kw1Var.N7();
+                pm1Var.setAlpha(floatValue);
                 break;
             default:
-                gw1Var.qc(false);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kw1Var.Z9 = bm.M(30.0f) * floatValue2;
+                kw1Var.N7();
+                kw1Var.P7();
+                pm1Var.setAlpha(floatValue2);
                 break;
         }
     }

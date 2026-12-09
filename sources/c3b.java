@@ -1,49 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c3b implements fkc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ fkc c;
-    public final /* synthetic */ mkc d;
+public final class c3b extends AnimatorListenerAdapter {
+    public final /* synthetic */ d3b a;
 
-    public /* synthetic */ c3b(mkc mkcVar, boolean[] zArr, fkc fkcVar) {
-        this.d = mkcVar;
-        this.b = zArr;
-        this.c = fkcVar;
+    public c3b(d3b d3bVar) {
+        this.a = d3bVar;
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        mkc mkcVar = this.d;
-        fkc fkcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (mkcVar != null) {
-                    mkcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                fkcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                break;
-            default:
-                zArr[0] = true;
-                fkcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (mkcVar != null) {
-                    mkcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        d3b d3bVar = this.a;
+        jea jeaVar = d3bVar.q0;
+        d3bVar.A0 = d3bVar.z0;
+        d3bVar.d(d3bVar.c0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = d3bVar.e;
+        int i = 2 - d3bVar.z0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) d3bVar.e0.f;
+        y7b.e1(d3bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - d3bVar.z0].document, dv7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) d3bVar.f0.f;
+        if (stargiftattributepattern != null) {
+            qm l = qm.l(njc.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
         }
-    }
-
-    public /* synthetic */ c3b(boolean[] zArr, fkc fkcVar, mkc mkcVar) {
-        this.b = zArr;
-        this.c = fkcVar;
-        this.d = mkcVar;
+        bm.r(jeaVar);
+        bm.g3(jeaVar, 2500L);
     }
 }

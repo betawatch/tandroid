@@ -1,106 +1,156 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vj6 b;
+public final class pj6 extends r64 {
+    public final hj6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    public /* synthetic */ pj6(vj6 vj6Var, byte b) {
-        this.a = b;
-        this.b = vj6Var;
+    public pj6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        hj6 hj6Var = new hj6(context, f);
+        this.s0 = hj6Var;
+        hj6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        hj6Var.e(0, this.u0);
+        addView(hj6Var, k1f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 0;
-        r4 = false;
-        r4 = false;
-        boolean z = false;
-        vj6 vj6Var = this.b;
-        switch (b) {
-            case 0:
-                vj6Var.o();
-                break;
-            case 1:
-                vj6Var.postDelayed(new pj6(vj6Var, (byte) 2), 150L);
-                pj6 pj6Var = vj6Var.T;
-                vj6Var.removeCallbacks(pj6Var);
-                vj6Var.postDelayed(pj6Var, 3000L);
-                vj6Var.S = true;
-                break;
-            case 2:
-                tj6 tj6Var = vj6Var.a;
-                tj6Var.e = false;
-                tj6Var.f[0].requestFocus();
-                while (true) {
-                    jm2[] jm2VarArr = tj6Var.f;
-                    if (i >= jm2VarArr.length) {
-                        break;
-                    } else {
-                        jm2VarArr[i].B(0.0f);
-                        i++;
-                    }
-                }
-            case 3:
-                vj6Var.postDelayed(new pj6(vj6Var, (byte) 5), 150L);
-                break;
-            case 4:
-                uj6 uj6Var = vj6Var.R;
-                vj6Var.S = false;
-                int i3 = 0;
-                while (true) {
-                    jm2[] jm2VarArr2 = vj6Var.a.f;
-                    if (i3 >= jm2VarArr2.length) {
-                        if (uj6Var.getCurrentView() != vj6Var.e) {
-                            uj6Var.showNext();
-                            FrameLayout frameLayout = vj6Var.h;
-                            if (vj6Var.f.getVisibility() != 0 && vj6Var.a0.G != 3 && !vj6Var.Q) {
-                                z = true;
-                            }
-                            ul.V3(frameLayout, z, 1.0f, true, true);
-                            break;
-                        }
-                    } else {
-                        jm2VarArr2[i3].B(0.0f);
-                        i3++;
-                    }
-                }
-                break;
-            case 5:
-                tj6 tj6Var2 = vj6Var.a;
-                tj6Var2.e = false;
-                tj6Var2.f[0].requestFocus();
-                while (true) {
-                    jm2[] jm2VarArr3 = tj6Var2.f;
-                    if (i2 >= jm2VarArr3.length) {
-                        break;
-                    } else {
-                        jm2VarArr3[i2].B(0.0f);
-                        i2++;
-                    }
-                }
-            case 6:
-                vj6Var.p(true);
-                break;
-            case 7:
-                vj6Var.q();
-                break;
-            default:
-                g99 g99Var = vj6Var.x;
-                g99Var.getAnimatedDrawable().J(0, false, false);
-                g99Var.d();
-                tj6 tj6Var3 = vj6Var.a;
-                if (tj6Var3 != null && tj6Var3.f != null) {
-                    tj6Var3.setText("");
-                    tj6Var3.f[0].requestFocus();
-                    break;
-                }
-                break;
+    public static String q(double d) {
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String l = op9.l(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(l);
+        sb.append(floor2 <= 0.0d ? "0" : "");
+        sb.append(floor2 < 10.0d ? "0" : "");
+        String l2 = op9.l(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(l2);
+        sb2.append(floor3 <= 0.0d ? "0" : "");
+        sb2.append(floor3 < 10.0d ? "0" : "");
+        return op9.l(sb2, (int) floor3, "\"");
+    }
+
+    @Override // r64
+    public final q64 a() {
+        return new oj6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override // r64
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // r64
+    public ee9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ee9();
         }
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = op9.e(M, 2.0f, getPositionX(), scaleX);
+        return new ee9(e, op9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // r64
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override // r64
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override // r64
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override // r64
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str2 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            sb.append(d > 0.0d ? "N" : "S");
+            sb.append(" ");
+            sb.append(q(d2));
+            sb.append(d2 > 0.0d ? "E" : "W");
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
+        }
+        hj6 hj6Var = this.s0;
+        hj6Var.d(i, str2);
+        hj6Var.setText(str);
+        m();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

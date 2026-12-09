@@ -1,27 +1,32 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class pl extends CharacterStyle {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ nvb c;
+public final class pl extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public pl(boolean z, int i, nvb nvbVar) {
-        this.a = z;
-        this.b = i;
-        this.c = nvbVar;
+    public /* synthetic */ pl(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(ul.o());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                break;
+            case 1:
+                bm.E2(this.b);
+                break;
+            default:
+                bm.E2(this.b);
+                break;
         }
-        textPaint.setColor(svb.w0(this.b, this.c));
     }
 }

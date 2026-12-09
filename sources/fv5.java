@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class fv5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
+import android.content.Context;
+import java.util.List;
 
-    public fv5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public interface fv5 {
+    List a();
+
+    Object b(Context context);
 }

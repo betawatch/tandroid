@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class yx8 extends lh6 {
-    public final /* synthetic */ byte X0;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yx8(int i, byte b) {
-        super(i);
-        this.X0 = b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yx8 implements dl7, hw2 {
+    public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ TLRPC.User b;
+
+    public /* synthetic */ yx8(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
-    @Override // lh6
-    public final boolean j0() {
-        byte b = this.X0;
-        return true;
+    @Override // hw2
+    public final void a() {
+        RectF rectF = ProfileActivity.s7;
+        this.a.R2(this.b);
+    }
+
+    @Override // dl7
+    public final void g(boolean z) {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) nq1.o(2, fragmentStack)) instanceof kw1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
+        }
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(dv7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

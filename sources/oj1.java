@@ -1,126 +1,89 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class oj1 extends pnb implements ov4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class oj1 extends la9 {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ Object s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oj1(Object obj, Object obj2, bz2 bz2Var, byte b) {
-        super(2, bz2Var);
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
+    public /* synthetic */ oj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
         switch (b) {
             case 0:
-                oj1 oj1Var = new oj1((rp4) obj3, (qj1) obj2, bz2Var, (byte) 0);
-                oj1Var.c = obj;
-                return oj1Var;
+                super.invalidate();
+                ((rj1) obj).h.invalidate();
+                break;
+            case 1:
             default:
-                oj1 oj1Var2 = new oj1((sa3) obj3, (ov4) obj2, bz2Var, (byte) 1);
-                oj1Var2.c = obj;
-                return oj1Var2;
+                super.invalidate();
+                break;
+            case 2:
+                super.invalidate();
+                ((cf5) obj).invalidate();
+                break;
+            case 3:
+                super.invalidate();
+                ((ki5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate();
+                ((am6) obj).h.invalidate();
+                break;
         }
     }
 
-    @Override // ov4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        chc chcVar = chc.a;
-        wz2 wz2Var = (wz2) obj;
-        bz2 bz2Var = (bz2) obj2;
-        switch (b) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (!((ng2) this.s).C1) {
+                    accessibilityNodeInfo.setText(kh6.M0(2131754745, null));
+                    break;
+                } else {
+                    accessibilityNodeInfo.setText(kh6.M0(2131754746, null));
+                    break;
+                }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        return ((oj1) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
     }
 
-    @Override // tg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        xz2 xz2Var = xz2.a;
-        Object obj3 = this.d;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                chc chcVar = chc.a;
-                if (!z) {
-                    i6f.b(obj);
-                    wz2 wz2Var = (wz2) this.c;
-                    rp4 rp4Var = (rp4) obj3;
-                    qj1 qj1Var = (qj1) obj2;
-                    oz2 oz2Var = qj1Var.a;
-                    int i = qj1Var.b;
-                    if (i == -3) {
-                        i = -2;
-                    }
-                    b21 b21Var = qj1Var.c;
-                    ov4 pj1Var = new pj1(qj1Var, null, (byte) 0);
-                    ov8 ov8Var = new ov8(jme.b(wz2Var, oz2Var), h4e.a(i, b21Var, 4));
-                    ov8Var.R(zz2.b, ov8Var, pj1Var);
-                    this.b = true;
-                    Object a = bve.a(rp4Var, ov8Var, true, this);
-                    if (a != xz2Var) {
-                        a = chcVar;
-                    }
-                    if (a == xz2Var) {
-                        return xz2Var;
-                    }
-                } else {
-                    if (!z) {
-                        fpb.c("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    i6f.b(obj);
-                }
-                return chcVar;
+                super.invalidate(i, i2, i3, i4);
+                ((rj1) obj).h.invalidate();
+                break;
+            case 1:
+            case 2:
             default:
-                sa3 sa3Var = (sa3) obj3;
-                boolean z2 = this.b;
-                if (!z2) {
-                    i6f.b(obj);
-                    wz2 wz2Var2 = (wz2) this.c;
-                    qr2 a2 = a7e.a();
-                    z77 z77Var = new z77((ov4) obj2, a2, sa3Var.h.G(), wz2Var2.c());
-                    z6d z6dVar = sa3Var.l;
-                    Object d = ((d21) z6dVar.d).d(z77Var);
-                    if (d instanceof uk1) {
-                        Throwable th = ((uk1) d).a;
-                        if (th == null) {
-                            throw new pl2("Channel was closed normally");
-                        }
-                        throw th;
-                    }
-                    if (!(d instanceof vk1)) {
-                        if (((AtomicInteger) ((mhd) z6dVar.e).a).getAndIncrement() == 0) {
-                            e3e.b((wz2) z6dVar.b, new km4(z6dVar, null));
-                        }
-                        this.b = true;
-                        Object h = a2.h(this);
-                        return h == xz2Var ? xz2Var : h;
-                    }
-                    fpb.c("Check failed.");
-                } else {
-                    if (z2) {
-                        i6f.b(obj);
-                        return obj;
-                    }
-                    fpb.c("call to 'resume' before 'invoke' with coroutine");
-                }
-                return null;
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((ki5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((am6) obj).h.invalidate();
+                break;
         }
     }
 }

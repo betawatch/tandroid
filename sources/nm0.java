@@ -1,98 +1,78 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.NinePatchDrawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class nm0 {
-    public final l35 a;
-    public final l35 b;
-    public final l35 c;
-    public int d;
-    public int e;
-    public qf9 f;
-    public qf9 g;
-    public wqc h;
-    public ViewGroup i;
-    public t25 j;
-    public boolean k;
+public final class nm0 extends s2e {
+    public NinePatchDrawable d;
+    public long e;
+    public final /* synthetic */ qm0 g;
+    public final enb a = new enb();
+    public final Paint b = new Paint(1);
+    public final Rect c = new Rect();
+    public final Bitmap[] f = new Bitmap[1];
 
-    public nm0(l35 l35Var, l35 l35Var2, l35 l35Var3) {
-        this.a = l35Var;
-        this.b = l35Var2;
-        this.c = l35Var3;
+    public nm0(qm0 qm0Var) {
+        this.g = qm0Var;
     }
 
-    public final lm0 a(View view) {
-        return c(view, null, false);
+    @Override // s2e
+    public final void b(Canvas canvas, q45 q45Var) {
+        q45 w = qm0.w(q45Var);
+        qm0 qm0Var = this.g;
+        c(canvas, vo2.k(qm0Var.y, (Color.alpha(qm0Var.y) == 255 || !(w instanceof s45)) ? 0 : ((s45) w).b));
     }
 
-    public final lm0 b(View view, dm0 dm0Var) {
-        return c(view, dm0Var, false);
-    }
-
-    public lm0 c(View view, dm0 dm0Var, boolean z) {
-        lm0 lm0Var;
-        l35 l35Var = this.c;
-        l35 l35Var2 = this.a;
-        l35 l35Var3 = this.b;
-        if (l35Var2 == l35Var3 && l35Var3 == l35Var) {
-            lm0Var = l35Var2 instanceof mm0 ? ((mm0) l35Var2).b() : new lm0(l35Var2, l35Var2, l35Var2);
-        } else {
-            lm0 lm0Var2 = new lm0(l35Var2, l35Var3, l35Var);
-            if (l35Var2 instanceof mm0) {
-                ((mm0) l35Var2).c(lm0Var2);
+    public final void c(Canvas canvas, int i) {
+        qm0 qm0Var = this.g;
+        pm0 pm0Var = qm0Var.T;
+        if (Color.alpha(i) == 0 && Color.alpha(qm0Var.x) == 0) {
+            return;
+        }
+        if (pm0Var.e()) {
+            float f = qm0Var.c / 255.0f;
+            int r1 = nwb.r1(f, i);
+            Paint paint = this.b;
+            paint.setColor(r1);
+            int r12 = nwb.r1(f * qm0Var.Z, qm0Var.x);
+            if (Color.alpha(r12) != 0) {
+                paint.setShadowLayer(qm0Var.W, qm0Var.X, qm0Var.Y, r12);
+            } else {
+                paint.clearShadowLayer();
             }
-            if (l35Var3 != l35Var2 && (l35Var3 instanceof mm0)) {
-                ((mm0) l35Var3).c(lm0Var2);
-            }
-            if (l35Var != l35Var2 && l35Var != l35Var3 && (l35Var instanceof mm0)) {
-                ((mm0) l35Var).c(lm0Var2);
-            }
-            lm0Var = lm0Var2;
+            canvas.drawPath(pm0Var.k, paint);
+            return;
         }
-        if (this.k && !lm0Var.a0) {
-            lm0Var.a0 = true;
-            lm0Var.d0 = true;
+        enb enbVar = this.a;
+        enbVar.a = 0L;
+        enbVar.b = false;
+        enbVar.a(i);
+        enbVar.a(qm0Var.x);
+        for (float f2 : pm0Var.b) {
+            enbVar.c(f2);
         }
-        lm0Var.q(dm0Var);
-        int i = this.d;
-        int i2 = this.e;
-        lm0Var.M = i;
-        lm0Var.N = i2;
-        qf9 qf9Var = this.g;
-        if (qf9Var != null && view != null) {
-            qf9Var.add(view);
+        enbVar.c(qm0Var.W);
+        enbVar.c(qm0Var.X);
+        enbVar.c(qm0Var.Y);
+        long j = enbVar.b ? -1L : enbVar.a;
+        NinePatchDrawable ninePatchDrawable = this.d;
+        Rect rect = this.c;
+        if (ninePatchDrawable == null || this.e != j) {
+            this.e = j;
+            NinePatchDrawable b = a4f.b(this.f, i, pm0Var.b, qm0Var.W, qm0Var.x, qm0Var.X, qm0Var.Y, Color.alpha(i) == 255 ? i : 1);
+            this.d = b;
+            b.getPadding(rect);
         }
-        t25 t25Var = this.j;
-        if (t25Var != null && view != null) {
-            t25Var.c.add(new s25(view, lm0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new o(lm0Var, new WeakReference(view), (byte) 17), z);
-        }
-        qf9 qf9Var2 = this.f;
-        if (qf9Var2 != null) {
-            qf9Var2.add(lm0Var);
-        }
-        return lm0Var;
-    }
-
-    public final void d() {
-        qf9 qf9Var = this.g;
-        if (qf9Var != null) {
-            Iterator it = qf9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
-    }
-
-    public final void e(wqc wqcVar, ViewGroup viewGroup) {
-        this.h = wqcVar;
-        this.i = viewGroup;
+        NinePatchDrawable ninePatchDrawable2 = this.d;
+        Rect rect2 = pm0Var.m;
+        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
+        ninePatchDrawable2.setAlpha(qm0Var.c);
+        ninePatchDrawable2.draw(canvas);
     }
 }

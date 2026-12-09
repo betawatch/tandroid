@@ -1,158 +1,111 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.media.AudioRecord;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class tr6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public k01 c;
+    public long d;
 
-    public /* synthetic */ tr6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.b;
+        k01 k01Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(k01Var, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            k01Var.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    mediaController.B1 = (char) 48000;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 1280;
-                    }
-                    mediaController.A1 = minBufferSize;
-                    while (i < 5) {
-                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
-                        allocateDirect.order(ByteOrder.nativeOrder());
-                        mediaController.y1.add(allocateDirect);
-                        i++;
-                    }
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                try {
-                    mediaController.q0 = qh7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.r0 = qh7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.s0 = qh7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.t0 = qh7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (j21.a) {
-                            if4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                }
-                try {
-                    ps6 ps6Var = new ps6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(ps6Var, 32);
-                        break;
-                    }
-                } catch (Exception e3) {
-                    if4.g(e3, true);
-                    return;
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                while (i < 4) {
-                    yt7.f(i).a(mediaController, yt7.a2);
-                    yt7.f(i).a(mediaController, yt7.T1);
-                    yt7.f(i).a(mediaController, 1);
-                    yt7.f(i).a(mediaController, 7);
-                    yt7.f(i).a(mediaController, 44);
-                    yt7.f(i).a(mediaController, 76);
-                    yt7.f(i).a(mediaController, 35);
-                    yt7.f(i).a(mediaController, yt7.X3);
-                    yt7.e().a(mediaController, yt7.M4);
-                    i++;
-                }
-                break;
-            case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                break;
-            case 4:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
-                mediaController.Q();
-                break;
-            case 6:
-                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
-                mediaController.M1 = null;
-                yt7.f(mediaController.i1).k(yt7.o2, Integer.valueOf(mediaController.h1));
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
-                mediaController.b0(true);
-                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
-                System.currentTimeMillis();
-                mediaController.m1 = 0;
-                mediaController.w1 = 0L;
-                mediaController.z1.rewind();
-                mediaController.f1.startRecording();
-                mediaController.N1.b(mediaController.P1);
-                yt7.f(mediaController.i1).k(yt7.r2, new Object[0]);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return true;
+    }
+
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(kh6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - bm.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(k10.d(8.0f, measuredWidth - textView.getMeasuredWidth(), bm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+        this.c.measure(js8.f(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return true;
+    }
+
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(kh6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, bm.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
+            }
+        }
+        this.c.setProgress(Math.min(1.0f, f2));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

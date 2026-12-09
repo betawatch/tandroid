@@ -1,37 +1,57 @@
 // default package
 
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lrd extends bod {
-    public final transient rrd h;
-    public final transient ord n;
+public abstract class lrd extends BasePendingResult {
+    public n19 o;
+    public final boolean p;
+    public final /* synthetic */ yh9 q;
 
-    public lrd(rrd rrdVar, ord ordVar) {
-        super((byte) 0);
-        this.h = rrdVar;
-        this.n = ordVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lrd(yh9 yh9Var, boolean z) {
+        super(null);
+        this.q = yh9Var;
+        this.p = z;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ em9 d(Status status) {
+        return new uqd(status, (byte) 1);
     }
 
-    @Override // dmd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public abstract void n();
+
+    public final end o() {
+        n19 n19Var = this.o;
+        if (n19Var != null) {
+            return n19Var;
+        }
+        n19 n19Var2 = new n19(this, (byte) 29);
+        this.o = n19Var2;
+        return n19Var2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw j07.l(it);
+            }
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((xh9) it2.next()).f();
+            }
+        }
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (kmd unused) {
+            a(new uqd(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

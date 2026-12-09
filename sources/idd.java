@@ -1,25 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class idd extends c4 {
-    public static final Parcelable.Creator<idd> CREATOR = new a27((byte) 24);
-    public final ArrayList a;
+public final class idd extends jdd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ jdd w;
 
-    public idd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public idd(jdd jddVar, int i, int i2) {
+        super((byte) 0);
+        this.w = jddVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.p(parcel, 1, this.a);
-        u6f.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        ycf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // gdd
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override // gdd
+    public final int j() {
+        return this.w.j() + this.r;
+    }
+
+    @Override // gdd
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // jdd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final jdd subList(int i, int i2) {
+        ycf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,31 +1,42 @@
 // default package
 
-import android.view.View;
+import java.io.File;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class jo6 implements Runnable {
-    public final /* synthetic */ to6 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class jo6 extends FileInputStream {
+    public final long a;
 
-    public jo6(to6 to6Var) {
-        this.a = to6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        to6 to6Var = this.a;
-        if (to6Var.b == null) {
+    public jo6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j <= 0 || skip(j) == j) {
             return;
         }
-        for (int i = 0; i < to6Var.b.getChildCount(); i++) {
-            View childAt = to6Var.b.getChildAt(i);
-            if (childAt instanceof qo6) {
-                qo6 qo6Var = (qo6) childAt;
-                if (qo6Var.J) {
-                    qo6Var.b(qo6Var.n, qo6Var.r);
-                }
-            }
+        ul4.j("BoundedInputStream failed to skip");
+        throw null;
+    }
+
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        ul.f3(this, 500L);
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

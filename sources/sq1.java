@@ -1,68 +1,66 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class sq1 extends qj8 {
-    public final /* synthetic */ gw1 a;
+public final class sq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public sq1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public sq1(xe5 xe5Var, ve2 ve2Var, boolean z) {
+        this.d = xe5Var;
+        this.c = ve2Var;
+        this.b = z;
     }
 
-    @Override // qj8, wj8
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            gw1 gw1Var = this.a;
-            if (i < gw1Var.hb.size()) {
-                gw1Var.zb((TLRPC.BotInlineResult) gw1Var.hb.get(i), z, i2, 0L);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // qj8, wj8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ls1 ls1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            gw1 gw1Var = this.a;
-            if (i < gw1Var.hb.size() && (ls1Var = gw1Var.X1) != null && ls1Var.getListView() != null) {
-                int childCount = gw1Var.X1.getListView().getChildCount();
-                Object obj = gw1Var.hb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = gw1Var.X1.getListView().getChildAt(i2);
-                    if (childAt instanceof xy2) {
-                        xy2 xy2Var = (xy2) childAt;
-                        if (xy2Var.getResult() == obj) {
-                            imageReceiver = xy2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                xj8 xj8Var = new xj8();
-                                xj8Var.b = iArr[0];
-                                xj8Var.c = iArr[1];
-                                xj8Var.d = gw1Var.X1.getListView();
-                                xj8Var.a = imageReceiver;
-                                xj8Var.e = imageReceiver.p();
-                                xj8Var.h = imageReceiver.z();
-                                return xj8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                kw1 kw1Var = (kw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
                 }
-            }
+                cs1 cs1Var = kw1Var.p1;
+                if (cs1Var != null) {
+                    cs1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return kw1Var.O6();
+            default:
+                xe5 xe5Var = (xe5) obj2;
+                ge5 ge5Var = xe5Var.F1;
+                ge5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                xe5Var.e4 = null;
+                ve2 ve2Var = (ve2) obj;
+                xe5Var.P3.h(ve2Var);
+                if (xe5Var.h2) {
+                    xe5Var.h2 = false;
+                    xe5Var.y0(true);
+                    if (this.b && ve2Var != null) {
+                        ge5Var.z0(0);
+                    }
+                    xe5Var.h2 = true;
+                } else {
+                    xe5Var.y0(true);
+                }
+                xe5Var.b.requestLayout();
+                return false;
         }
-        return null;
+    }
+
+    public sq1(kw1 kw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = kw1Var;
+        this.c = viewTreeObserver;
     }
 }

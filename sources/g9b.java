@@ -1,74 +1,63 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class g9b {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+public final class g9b extends erc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ hab e;
 
-    public static z6d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        String str;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
-        String p0 = ul.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z = true;
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                str = ((i > 0 ? "+" : "") + ul.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + ul.p0(i, 0), Float.valueOf(abs), "%");
+    public g9b(hab habVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = habVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
+    }
+
+    @Override // erc
+    public final View d(int i) {
+        hab habVar = this.e;
+        if (habVar.o0) {
+            return habVar.j0;
+        }
+        if (this.a) {
+            if (i != 0) {
+                i--;
             }
+            return this.d;
         }
-        boolean z2 = i >= 0;
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z = false;
+        if (this.b) {
+            if (i == 0) {
+                return habVar.j0;
+            }
+            i--;
         }
-        Boolean valueOf = Boolean.valueOf(z2);
-        Boolean valueOf2 = Boolean.valueOf(z);
-        z6d z6dVar = new z6d((byte) 15, false);
-        z6dVar.b = p0;
-        z6dVar.c = str;
-        z6dVar.d = valueOf;
-        z6dVar.e = valueOf2;
-        return z6dVar;
+        if (this.c && i == 0) {
+            return habVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override // erc
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // erc
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // erc
+    public final void b(View view, int i, int i2) {
     }
 }

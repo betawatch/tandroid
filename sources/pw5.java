@@ -1,77 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pw5 extends FrameLayout {
-    public final lm0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final /* synthetic */ rw5 e;
+public abstract class pw5 extends FrameLayout {
+    public static final /* synthetic */ int e = 0;
+    public kw5 a;
+    public ow5 b;
+    public nw5 c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pw5(rw5 rw5Var, Context context) {
-        super(context);
-        this.e = rw5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        lm0 c = rw5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(c2e.l(rw5Var.getResourceProvider()));
-        c.r(ul.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(rw5Var.e, n0f.c(-1.0f, -1));
+    public abstract View getButtonsLayout();
+
+    public abstract mw5 getCameraContainer();
+
+    public abstract RectF getCameraRect();
+
+    public abstract View getMuteImageView();
+
+    public abstract Paint getPaint();
+
+    public abstract TextureView getTextureView();
+
+    public final void setAnimationCallback(kw5 kw5Var) {
+        this.a = kw5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    public abstract void setInternalPadding(int i);
+
+    public abstract void setIsMessageTransition(boolean z);
+
+    public final void setRecordingUiFrameCallback(nw5 nw5Var) {
+        this.c = nw5Var;
+        if (nw5Var != null) {
+            boolean z = this.d;
+            ys1 ys1Var = ((kw1) ((a55) nw5Var).b).a0;
+            if (ys1Var != null) {
+                ys1Var.setRoundVideoUiFrameClockActive(z);
+            }
         }
-        float min = Math.min(1.0f, f / ul.M(44.0f));
-        float M = (1.0f - min) * ul.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, ul.M(22.0f));
-        float abs = Math.abs(min2 - this.d);
-        lm0 lm0Var = this.a;
-        if (abs > 0.5f) {
-            this.d = min2;
-            lm0Var.s(min2);
-        }
-        int M2 = ul.M(6.0f);
-        lm0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        lm0Var.setAlpha((int) (min * 255.0f));
-        lm0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() <= this.e.a.f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, TLObject.FLAG_30));
+    public final void setTrimCallback(ow5 ow5Var) {
+        this.b = ow5Var;
     }
 }

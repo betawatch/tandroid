@@ -1,13 +1,10 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.SQLite.SQLiteCursor;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r2a implements Runnable {
+public final class r2a implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ u2a b;
 
@@ -16,37 +13,76 @@ public final /* synthetic */ class r2a implements Runnable {
         this.b = u2aVar;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
+    
+        if (r8.r0 != false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
+    
+        if (r8.r0 == false) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x0023, code lost:
+    
+        if (r8.r0 != false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:7:0x0049, code lost:
+    
+        r2 = -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x004a, code lost:
+    
+        r8.scrollBy(r0 * r2, 0);
+        bm.f3(r8.t0);
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        int tabSize;
+        int max;
         byte b = this.a;
         u2a u2aVar = this.b;
+        int i = 1;
         switch (b) {
             case 0:
-                try {
-                    SQLiteCursor queryFinalized = gk7.a0(u2aVar.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    HashMap hashMap = new HashMap();
-                    while (queryFinalized.next()) {
-                        s2a s2aVar = new s2a();
-                        s2aVar.a = queryFinalized.stringValue(0);
-                        s2aVar.b = queryFinalized.intValue(1);
-                        arrayList.add(s2aVar);
-                        hashMap.put(s2aVar.a, s2aVar);
+                bxb bxbVar = u2aVar.e;
+                u2aVar.c0 = false;
+                u2aVar.W = u2aVar.getScrollX() + u2aVar.a0;
+                tabSize = u2aVar.getTabSize();
+                int ceil = ((int) Math.ceil(r3 / tabSize)) - 1;
+                u2aVar.V = ceil;
+                u2aVar.U = ceil;
+                if (u2aVar.e(ceil) && ceil >= 0 && ceil < bxbVar.getChildCount()) {
+                    try {
+                        u2aVar.performHapticFeedback(0);
+                    } catch (Exception unused) {
                     }
-                    queryFinalized.dispose();
-                    Collections.sort(arrayList, new ir7((byte) 21));
-                    ul.e3(new et9(u2aVar, arrayList, hashMap, (byte) 9));
+                    u2aVar.e0 = 0.0f;
+                    u2aVar.w = 0.0f;
+                    View childAt = bxbVar.getChildAt(ceil);
+                    u2aVar.s = childAt;
+                    u2aVar.d0 = childAt.getX() - u2aVar.getScrollX();
+                    u2aVar.s.invalidate();
+                    bxbVar.invalidate();
+                    u2aVar.j();
+                    u2aVar.invalidate();
                     break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
                 }
+                break;
             default:
-                try {
-                    gk7.a0(u2aVar.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                long currentTimeMillis = System.currentTimeMillis() - u2aVar.s0;
+                if (currentTimeMillis >= 3000) {
+                    if (currentTimeMillis >= 5000) {
+                        max = Math.max(1, bm.M(4.0f));
+                        break;
+                    } else {
+                        max = Math.max(1, bm.M(2.0f));
+                        break;
+                    }
+                } else {
+                    max = Math.max(1, bm.M(1.0f));
                     break;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
                 }
         }
     }

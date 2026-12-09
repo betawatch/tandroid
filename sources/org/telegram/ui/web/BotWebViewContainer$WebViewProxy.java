@@ -2,15 +2,15 @@ package org.telegram.ui.web;
 
 import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
 public class BotWebViewContainer$WebViewProxy {
-    public uw0 a;
-    public final qw0 b;
+    public zw0 a;
+    public final vw0 b;
 
-    public BotWebViewContainer$WebViewProxy(qw0 qw0Var, uw0 uw0Var) {
-        this.b = qw0Var;
-        this.a = uw0Var;
+    public BotWebViewContainer$WebViewProxy(vw0 vw0Var, zw0 zw0Var) {
+        this.b = vw0Var;
+        this.a = zw0Var;
     }
 
     @JavascriptInterface
@@ -18,11 +18,11 @@ public class BotWebViewContainer$WebViewProxy {
         if (this.a == null) {
             return;
         }
-        ul.e3(new xv0(this, str, str2, (byte) 1));
+        bm.f3(new cw0(this, str, str2, (byte) 1));
     }
 
     @JavascriptInterface
     public void resolveShare(String str, byte[] bArr, String str2, String str3) {
-        ul.e3(new cf7((Object) this, (Object) str, (Object) bArr, (Object) str2, (Object) str3, (byte) 10));
+        bm.f3(new ig7((Object) this, (Object) str, (Object) bArr, (Object) str2, (Object) str3, (byte) 10));
     }
 }

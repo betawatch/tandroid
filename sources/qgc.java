@@ -1,85 +1,154 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qgc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ rgc i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qgc extends oab {
+    public final int a = njc.t0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public qgc(rgc rgcVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = rgcVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-            return;
-        }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-            return;
-        }
-        this.c = nativeByteBuffer.readInt64(true);
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
-    }
-
-    public final long a() {
-        return (qh7.s1(this.i.a).n4.t3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
+    public qgc(boolean z) {
         if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
+            this.j = new Paint(1);
         }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
     }
 
-    public qgc(rgc rgcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = rgcVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
+    @Override // oab
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
+        }
     }
 
-    public qgc(rgc rgcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = rgcVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    @Override // oab
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // oab
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = bm.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = bm.M(9.3f);
+            i = getBounds().top;
+        }
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = nwb.c2;
+            paint.setAlpha(dv7.d4);
+        }
+        float M2 = bm.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * bm.p, paint);
+        canvas.drawCircle(bm.M(9.0f) + i2, f, fArr[1] * bm.p, paint);
+        canvas.drawCircle(bm.M(15.0f) + i2, f, fArr[2] * bm.p, paint);
+        f();
+    }
+
+    @Override // oab
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (dv7.f(this.a).g() && !this.i) {
+                bm.g3(new psb(this, (byte) 23), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

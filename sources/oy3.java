@@ -1,203 +1,60 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class oy3 implements ry2 {
-    @Override // ry2
-    public final boolean A(TLRPC.Document document) {
-        return false;
+public final class oy3 extends ta6 {
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ Object r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oy3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
-    @Override // ry2
-    public final String D(boolean z) {
-        return null;
+    @Override // ta6, eg9
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((ry3) obj).k3 = true;
+                break;
+            case 1:
+                ((a54) obj).g0 = true;
+                break;
+            case 4:
+                ((m9a) obj).y1 = true;
+                break;
+        }
     }
 
-    @Override // ry2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // ry2
-    public final sy5 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ry2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // ry2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // ry2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // ry2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // ry2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // ry2
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // ry2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // ry2
-    public final k97 w() {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean x() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // ry2
-    public final void B(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void J(oea oeaVar) {
-    }
-
-    @Override // ry2
-    public final void N() {
-    }
-
-    @Override // ry2
-    public final void P() {
-    }
-
-    @Override // ry2
-    public final void S(String str) {
-    }
-
-    @Override // ry2
-    public final void l(String str) {
-    }
-
-    @Override // ry2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void p() {
-    }
-
-    @Override // ry2
-    public final void q() {
-    }
-
-    @Override // ry2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void v(String str) {
-    }
-
-    @Override // ry2
-    public final void y(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void K(Object obj, Object obj2) {
-    }
-
-    @Override // ry2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // ry2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ry2
-    public final void E(CharSequence charSequence, String str, yy1 yy1Var) {
-    }
-
-    @Override // ry2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // ry2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // ta6
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((ry3) obj).k3 = false;
+                break;
+            case 1:
+                ((a54) obj).g0 = false;
+                break;
+            case 2:
+                ((b34) obj).Q.g0 = false;
+                break;
+            case 3:
+                ((z7a) obj).R.y1 = false;
+                break;
+            case 4:
+                ((m9a) obj).y1 = false;
+                break;
+            default:
+                ((z7a) obj).R.y1 = false;
+                break;
+        }
     }
 }

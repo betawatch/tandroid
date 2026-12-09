@@ -1,265 +1,120 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class io0 extends mrc {
+    private final Path W;
+    public final Paint a0;
+    public boolean b0;
+    public boolean c0;
+    public final boolean d0;
+    public final /* synthetic */ raa e0;
+    public final /* synthetic */ iwb f0;
+    public final /* synthetic */ ip0 g0;
+    public final /* synthetic */ lo0 h0;
 
-    public /* synthetic */ io0(qh7 qh7Var, ov0 ov0Var, qn0 qn0Var) {
-        this.a = (byte) 3;
-        this.b = qh7Var;
-        this.c = ov0Var;
-        this.d = qn0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io0(lo0 lo0Var, Context context, raa raaVar, iwb iwbVar, ip0 ip0Var) {
+        super(context, null);
+        this.h0 = lo0Var;
+        this.e0 = raaVar;
+        this.f0 = iwbVar;
+        this.g0 = ip0Var;
+        this.W = new Path();
+        this.a0 = new Paint(1);
+        this.d0 = bm.R1();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 23;
-        final byte b4 = 1;
-        final byte b5 = 0;
-        Object obj = this.b;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                ul.e3(new cf7(tL_error, (mkc) obj3, tLObject, (qh7) obj, (mkc) obj2, (byte) 3));
-                break;
-            case 1:
-                ul.e3(new cf7(tL_error, (mkc) obj3, tLObject, (qh7) obj, (mkc) obj2, (byte) 2));
-                break;
-            case 2:
-                wo0 wo0Var = (wo0) obj3;
-                qh7 qh7Var = (qh7) obj;
-                zo0 zo0Var = (zo0) obj2;
-                if (tL_error == null) {
-                    if (tLObject != null) {
-                        qh7Var.Z3((TLRPC.Updates) tLObject, false);
-                        ul.e3(new k00(zo0Var, (byte) 18));
-                        break;
-                    }
-                } else {
-                    ul.e3(new c40(wo0Var, tL_error, (byte) 10));
-                    break;
-                }
-                break;
-            case 3:
-                ul.e3(new cf7(tLObject, (qh7) obj, (ov0) obj3, (qn0) obj2, tL_error));
-                break;
-            case 4:
-                ul.e3(new ie7((op0) obj3, (CountDownLatch) obj2, tLObject, (ep0) obj, (byte) 11));
-                break;
-            case 5:
-                ul.e3(new ie7((op0) obj3, (CountDownLatch) obj2, tLObject, (ep0) obj, (byte) 10));
-                break;
-            case 6:
-                ul.e3(new ie7((g61) obj3, tLObject, (qy0) obj2, (uu0) obj, (byte) 14));
-                break;
-            case 7:
-                ul.e3(new cf7(obj3, (Object) tL_error, obj2, obj, (Object) tLObject, (byte) 5));
-                break;
-            case 8:
-                ul.e3(new cf7((uw0) obj3, tLObject, (String[]) obj2, tL_error, (wd) obj));
-                break;
-            case 9:
-                ul.e3(new ie7((v51) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (mx1) obj, (byte) 16));
-                break;
-            case 10:
-                final cg1 cg1Var = (cg1) obj3;
-                final wd wdVar = (wd) obj2;
-                TL_account.updateUsername updateusername = (TL_account.updateUsername) obj;
-                cg1Var.getClass();
-                if (tL_error != null) {
-                    if (!"USERNAME_NOT_MODIFIED".equals(tL_error.text)) {
-                        if (!"USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text) && !"USERNAME_INVALID".equals(tL_error.text)) {
-                            ul.e3(new ie7(cg1Var, wdVar, tL_error, updateusername, (byte) 22));
-                            break;
-                        } else {
-                            ul.e3(new Runnable() { // from class: qf1
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b6 = b4;
-                                    wd wdVar2 = wdVar;
-                                    cg1 cg1Var2 = cg1Var;
-                                    cg1Var2.getClass();
-                                    switch (b6) {
-                                        case 0:
-                                            try {
-                                                wdVar2.dismiss();
-                                            } catch (Exception e) {
-                                                if4.g(e, true);
-                                            }
-                                            cg1Var2.finishFragment();
-                                            break;
-                                        default:
-                                            try {
-                                                wdVar2.dismiss();
-                                            } catch (Exception e2) {
-                                                if4.g(e2, true);
-                                            }
-                                            cg1Var2.m0();
-                                            break;
-                                    }
-                                }
-                            });
-                            break;
-                        }
-                    } else {
-                        ul.e3(new Runnable() { // from class: qf1
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b6 = b5;
-                                wd wdVar2 = wdVar;
-                                cg1 cg1Var2 = cg1Var;
-                                cg1Var2.getClass();
-                                switch (b6) {
-                                    case 0:
-                                        try {
-                                            wdVar2.dismiss();
-                                        } catch (Exception e) {
-                                            if4.g(e, true);
-                                        }
-                                        cg1Var2.finishFragment();
-                                        break;
-                                    default:
-                                        try {
-                                            wdVar2.dismiss();
-                                        } catch (Exception e2) {
-                                            if4.g(e2, true);
-                                        }
-                                        cg1Var2.m0();
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    }
-                } else {
-                    ul.e3(new xv0(cg1Var, wdVar, (TLRPC.User) tLObject, (byte) 15));
-                    break;
-                }
-                break;
-            case 11:
-                ul.e3(new cf7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 13));
-                break;
-            case 12:
-                ul.e3(new ie7((ai1) obj3, (CountDownLatch) obj2, tLObject, (xh1) obj, (byte) 26));
-                break;
-            case 13:
-                ul.e3(new ie7((ai1) obj3, (CountDownLatch) obj2, tLObject, (xh1) obj, (byte) 25));
-                break;
-            case 14:
-                ul.e3(new cf7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 16));
-                break;
-            case 15:
-                ul.e3(new ie7((gw1) obj3, (jr1) obj2, tLObject, (lv0) obj, (byte) 28));
-                break;
-            case 16:
-                gw1 gw1Var = (gw1) obj3;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
-                ul.e3(new aj0((wd[]) obj2, b2));
-                if (tL_error != null) {
-                    ul.e3(new to1(gw1Var, tL_error, tL_messages_editMessage, b2));
-                    break;
-                } else {
-                    gw1Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-            case 17:
-                gw1 gw1Var2 = (gw1) obj3;
-                long[] jArr = (long[]) obj;
-                ul.r((jp1) obj2);
-                gw1Var2.v5.k.voiceTranscriptionRated = true;
-                gk7 messagesStorage = gw1Var2.getMessagesStorage();
-                messagesStorage.a.b(new nc7(messagesStorage, gw1Var2.v5.f1(), k97.B0(gw1Var2.v5.k), (TLObject) gw1Var2.v5.k, (byte) 11));
-                ul.f3(new no1(gw1Var2, b3), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
-                break;
-            case 18:
-                ul.e3(new cf7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 22));
-                break;
-            case 19:
-                ul.e3(new to1((yh2) obj3, (TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj, b3));
-                break;
-            case 20:
-                ul.e3(new cf7(obj3, (Object) tL_error, (Object) tLObject, obj2, obj, (byte) 26));
-                break;
-            case 21:
-                xl3 xl3Var = (xl3) obj3;
-                xl3Var.getClass();
-                ul.e3(new cf7((byte) 27, (Object) xl3Var, (Object) tLObject, obj2, obj, tL_error));
-                break;
-            case 22:
-                ul.e3(new zi3((xl3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, b4));
-                break;
-            case 23:
-                ul.e3(new jp1((t34) obj3, (wd[]) obj2, tLObject, (in6) obj, false, (byte) 15));
-                break;
-            case 24:
-                ul.e3(new jp1((q44) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
-                break;
-            case 25:
-                ul.e3(new ei4((pk4) obj3, (wd) obj2, (wg7) obj, b2));
-                break;
-            case 26:
-                ul.e3(new ei4(obj3, obj2, obj, (byte) 4));
-                break;
-            case 27:
-                ul.e3(new r05(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
-                break;
-            case 28:
-                td5 td5Var = (td5) obj3;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                if (tLObject == null) {
-                    ul.e3(new zh4(td5Var, tL_error, b3));
-                    break;
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    int i = 0;
-                    while (true) {
-                        if (i < updates.updates.size()) {
-                            TLRPC.Update update = updates.updates.get(i);
-                            if (update instanceof TL_update.TL_updateGroupCall) {
-                                ul.e3(new oa5(td5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                    qh7.s1(td5Var.j1.a).Z3(updates, false);
-                    break;
-                }
-            default:
-                ul.e3(new r05(obj3, obj2, tLObject, (TLObject) obj, tL_error, (byte) 5));
-                break;
+    @Override // mrc
+    public final boolean c(MotionEvent motionEvent) {
+        return this.h0.h1.getCurrentPosition() == 1;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        lo0 lo0Var = this.h0;
+        io0 io0Var = lo0Var.h1;
+        int w0 = nwb.w0(nwb.h5, this.f0);
+        Paint paint = this.a0;
+        paint.setColor(w0);
+        if (!this.b0) {
+            if (this.d0 || lo0Var.j1) {
+                canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            }
+            super.dispatchDraw(canvas);
+            return;
+        }
+        int i = -bm.M(16.0f);
+        ip0 ip0Var = this.g0;
+        int M = bm.M(10.0f) + Math.max(i, ip0Var.j2 - (ip0Var.k1.getVisibility() == 0 ? bm.M(16.0f) + bm.m : 0));
+        raa raaVar = this.e0;
+        int max = Math.max(0, raaVar.k2 - (raaVar.d2.c == 1.0f ? bm.m : 0));
+        float abs = Math.abs(M - max);
+        if (io0Var.getCurrentPosition() == 0) {
+            float positionAnimated = io0Var.getPositionAnimated() * abs;
+            f = M < max ? M + positionAnimated : M - positionAnimated;
+        } else {
+            float positionAnimated2 = (1.0f - io0Var.getPositionAnimated()) * abs;
+            f = max < M ? max + positionAnimated2 : max - positionAnimated2;
+        }
+        int i2 = (int) f;
+        float M2 = bm.M(14.0f);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, i2, getWidth(), bm.M(8.0f) + getHeight());
+        canvas.drawRoundRect(rectF, M2, M2, paint);
+        canvas.save();
+        this.W.rewind();
+        this.W.addRoundRect(rectF, M2, M2, Path.Direction.CW);
+        canvas.clipPath(this.W);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // mrc
+    public final float getAvailableTranslationX() {
+        return (this.d0 || this.h0.j1) ? getMeasuredWidth() : super.getAvailableTranslationX();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = this.c0;
+        boolean z3 = this.h0.d;
+        if (z2 != z3) {
+            this.c0 = z3;
+            if (z3) {
+                this.e0.Z0(true);
+            }
         }
     }
 
-    public /* synthetic */ io0(mkc mkcVar, qh7 qh7Var, mkc mkcVar2, byte b) {
-        this.a = b;
-        this.c = mkcVar;
-        this.b = qh7Var;
-        this.d = mkcVar2;
+    @Override // mrc
+    public final void t() {
+        this.b0 = false;
+        this.h0.h1.invalidate();
     }
 
-    public /* synthetic */ io0(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
+    @Override // mrc
+    public final void v(boolean z) {
+        lo0 lo0Var = this.h0;
+        io0 io0Var = lo0Var.h1;
+        float positionAnimated = io0Var.getPositionAnimated();
+        if (positionAnimated <= 0.0f || positionAnimated >= 1.0f) {
+            this.b0 = false;
+        } else if (!this.b0) {
+            this.b0 = true;
+            if (lo0Var.d) {
+                bm.w1(lo0Var.i1.b);
+            }
+        }
+        io0Var.invalidate();
     }
 }

@@ -1,39 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qt1 b;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
 
-    public /* synthetic */ pt1(qt1 qt1Var, byte b) {
-        this.a = b;
-        this.b = qt1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class pt1 implements LayoutTransition.TransitionListener {
+    public nd a;
+    public int b;
+    public final /* synthetic */ s6 c;
+    public final /* synthetic */ kw1 d;
+
+    public pt1(kw1 kw1Var, s6 s6Var) {
+        this.d = kw1Var;
+        this.c = s6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qt1 qt1Var = this.b;
-        switch (b) {
-            case 0:
-                ts1 ts1Var = qt1Var.I.a0;
-                if (ts1Var != null) {
-                    ts1Var.n1();
-                    break;
-                }
-                break;
-            default:
-                ts1 ts1Var2 = qt1Var.I.a0;
-                if (ts1Var2 != null) {
-                    ts1Var2.U0 = false;
-                    tz1 tz1Var = ts1Var2.V0;
-                    if (tz1Var != null) {
-                        tz1Var.t(false);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 != 0 || this.a == null) {
+            return;
         }
+        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+        this.a = null;
+    }
+
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new nd(this, (byte) 2);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
+        }
+        this.b++;
     }
 }

@@ -1,37 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class gm9 {
+    public final float a;
+    public final float b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class gm9 extends xfc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xfc.h(new gm9());
+    public gm9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        hm9 hm9Var = (hm9) view;
-        ql0 ql0Var = (ql0) yfcVar.H;
-        fm9 fm9Var = (fm9) yfcVar.I;
-        hm9Var.a = ql0Var;
-        hm9Var.F = fm9Var;
-        hm9Var.c(ql0Var);
-        hm9Var.i();
+    public static float a(gm9 gm9Var, gm9 gm9Var2) {
+        return n2f.a(gm9Var.a, gm9Var.b, gm9Var2.a, gm9Var2.b);
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        hm9 hm9Var = new hm9(i, nvbVar, context);
-        hm9Var.setBackground(new vn9(svb.w0(svb.d6, nvbVar)));
-        return hm9Var;
-    }
-
-    @Override // xfc
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof gm9) {
+            gm9 gm9Var = (gm9) obj;
+            if (this.a == gm9Var.a && this.b == gm9Var.b) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

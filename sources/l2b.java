@@ -1,103 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class l2b extends View implements kvb {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+public final class l2b extends FrameLayout {
+    public final int[] a;
+    public final /* synthetic */ m2b b;
 
-    public l2b(Context context, TLObject tLObject, TLObject tLObject2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l2b(m2b m2bVar, Context context) {
         super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        pwb pwbVar = qwb.a;
-        uc0 uc0Var = new uc0((nvb) null);
-        uc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.q0(ul.M(30.0f));
-        imageReceiver.U(tLObject, uc0Var, null);
-        uc0 uc0Var2 = new uc0((nvb) null);
-        uc0Var2.k(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.q0(ul.M(30.0f));
-        imageReceiver2.U(tLObject2, uc0Var2, null);
-        paint.setColor(svb.x0(null, svb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(ul.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -ul.M(8.0f));
-        path.lineTo(ul.M(6.166f), 0.0f);
-        path.lineTo(0.0f, ul.M(8.0f));
+        this.b = m2bVar;
+        this.a = new int[2];
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (ul.M(156.0f) / 2);
-        float height = (getHeight() / 2) - ul.M(30.0f);
-        float M = ul.M(60.0f);
-        float M2 = ul.M(60.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(width, height, M, M2);
-        imageReceiver.h(canvas, null);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (ul.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = ul.M(96.0f) + width;
-        float M4 = ul.M(60.0f);
-        float M5 = ul.M(60.0f);
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.i0(M3, height, M4, M5);
-        imageReceiver2.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        try {
-            this.d.setColor(svb.x0(null, svb.E6, false));
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout;
+        super.onLayout(z, i, i2, i3, i4);
+        m2b m2bVar = this.b;
+        mn5 mn5Var = m2bVar.i;
+        if (mn5Var == null || mn5Var.d.getChildCount() < 2 || m2bVar.u == null || (frameLayout = m2bVar.n) == null) {
+            return;
         }
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
+        int[] iArr = this.a;
+        frameLayout.getLocationInWindow(iArr);
+        float translationX = iArr[0] - m2bVar.n.getTranslationX();
+        float translationY = iArr[1] - m2bVar.n.getTranslationY();
+        View childAt = mn5Var.d.getChildAt(1);
+        childAt.getLocationInWindow(iArr);
+        float translationX2 = iArr[0] - childAt.getTranslationX();
+        float translationY2 = iArr[1] - childAt.getTranslationY();
+        m2bVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - mn5Var.getMeasuredHeight());
+        m2bVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - bm.M(12.0f));
     }
 }

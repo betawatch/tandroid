@@ -1,22 +1,24 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class dsc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ msc a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class dsc implements EglBase14.Context {
+    public final EGLContext a;
 
-    public dsc(msc mscVar) {
-        this.a = mscVar;
+    public dsc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ul.e3(new unc(this, (byte) 4));
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

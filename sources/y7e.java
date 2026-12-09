@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface y7e {
-    Object a();
+public final class y7e implements sy7 {
+    public static final y7e a = new y7e();
 
-    void b(Object obj);
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, ynd yndVar);
-
-    void d(zvd zvdVar, zvd zvdVar2);
-
-    int e(zvd zvdVar);
-
-    boolean f(zvd zvdVar, zvd zvdVar2);
-
-    boolean g(Object obj);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

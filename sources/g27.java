@@ -1,65 +1,151 @@
 // default package
 
-import android.os.RemoteException;
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.view.Display;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m27 b;
+public final class g27 extends MediaRouter.Callback {
+    public final ln8 a;
 
-    public /* synthetic */ g27(m27 m27Var, byte b) {
-        this.a = b;
-        this.b = m27Var;
+    public g27(ln8 ln8Var) {
+        this.a = ln8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m27 m27Var = this.b;
-        switch (b) {
-            case 0:
-                m27Var.getClass();
-                return;
-            case 1:
-                synchronized (m27Var.a) {
-                    if (m27Var.v) {
-                        return;
-                    }
-                    final iha R0 = m27Var.t.R0();
-                    if (!m27Var.c.hasMessages(1)) {
-                        iha ihaVar = m27Var.s.c;
-                        wm8 wm8Var = R0.a;
-                        int i = wm8Var.b;
-                        wm8 wm8Var2 = ihaVar.a;
-                        if (i == wm8Var2.b && wm8Var.e == wm8Var2.e && wm8Var.h == wm8Var2.h && wm8Var.i == wm8Var2.i) {
-                            f27 f27Var = m27Var.g.b;
-                            ys5 M = f27Var.M();
-                            for (int i2 = 0; i2 < M.size(); i2++) {
-                                final l17 l17Var = (l17) M.get(i2);
-                                f27Var.E0();
-                                final boolean a0 = f27Var.a0(l17Var, 16);
-                                final boolean a02 = f27Var.a0(l17Var, 17);
-                                m27Var.c(l17Var, new l27() { // from class: h27
-                                    @Override // l27
-                                    public final void b(k17 k17Var, int i3) {
-                                        k17Var.i(i3, iha.this, a0, a02, l17Var.c);
-                                    }
-                                });
-                            }
-                            try {
-                                m27Var.h.l.i(0, R0, true, true, 0);
-                            } catch (RemoteException e) {
-                                vnd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                            }
-                        }
-                    }
-                    m27Var.r();
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        ln8 ln8Var = this.a;
+        if (ln8Var.n(routeInfo)) {
+            ln8Var.y();
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        ln8 ln8Var = this.a;
+        ln8Var.getClass();
+        if (ln8.s(routeInfo) != null || (o = ln8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        jn8 jn8Var = (jn8) ln8Var.H.get(o);
+        String str = jn8Var.b;
+        CharSequence name = jn8Var.a.getName(ln8Var.a);
+        w07 w07Var = new w07(str, name != null ? name.toString() : "");
+        ln8Var.u(jn8Var, w07Var);
+        jn8Var.c = w07Var.b();
+        ln8Var.y();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        ln8 ln8Var = this.a;
+        int o = ln8Var.o(routeInfo);
+        if (o >= 0) {
+            jn8 jn8Var = (jn8) ln8Var.H.get(o);
+            Display presentationDisplay = routeInfo.getPresentationDisplay();
+            int displayId = presentationDisplay != null ? presentationDisplay.getDisplayId() : -1;
+            if (displayId != jn8Var.c.a.getInt("presentationDisplayId", -1)) {
+                x07 x07Var = jn8Var.c;
+                if (x07Var == null) {
+                    jh6.j("descriptor must not be null");
                     return;
                 }
-            default:
-                m27Var.r();
+                Bundle bundle = new Bundle(x07Var.a);
+                ArrayList c = x07Var.c();
+                ArrayList b = x07Var.b();
+                HashSet a = x07Var.a();
+                bundle.putInt("presentationDisplayId", displayId);
+                bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                jn8Var.c = new x07(bundle);
+                ln8Var.y();
+            }
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        ln8 ln8Var = this.a;
+        ln8Var.getClass();
+        if (ln8.s(routeInfo) != null || (o = ln8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        ln8Var.H.remove(o);
+        ln8Var.y();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        b27 a;
+        ln8 ln8Var = this.a;
+        if (routeInfo == ln8Var.s.getSelectedRoute(8388611)) {
+            kn8 s = ln8.s(routeInfo);
+            if (s != null) {
+                s.a.l();
                 return;
+            }
+            int o = ln8Var.o(routeInfo);
+            if (o >= 0) {
+                jn8 jn8Var = (jn8) ln8Var.H.get(o);
+                e55 e55Var = ln8Var.r;
+                String str = jn8Var.b;
+                e55Var.a.removeMessages(dv7.k4);
+                a27 d = e55Var.d(e55Var.s);
+                if (d == null || (a = d.a(str)) == null) {
+                    return;
+                }
+                a.l();
+            }
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        ln8 ln8Var = this.a;
+        ln8Var.getClass();
+        if (ln8.s(routeInfo) != null || (o = ln8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        jn8 jn8Var = (jn8) ln8Var.H.get(o);
+        int volume = routeInfo.getVolume();
+        if (volume != jn8Var.c.a.getInt("volume")) {
+            x07 x07Var = jn8Var.c;
+            if (x07Var == null) {
+                jh6.j("descriptor must not be null");
+                return;
+            }
+            Bundle bundle = new Bundle(x07Var.a);
+            ArrayList c = x07Var.c();
+            ArrayList b = x07Var.b();
+            HashSet a = x07Var.a();
+            bundle.putInt("volume", volume);
+            bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+            bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+            bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+            jn8Var.c = new x07(bundle);
+            ln8Var.y();
         }
     }
 }

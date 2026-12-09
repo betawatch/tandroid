@@ -1,18 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class q0f {
-    public static t66 a(yu4 yu4Var) {
-        zj5 zj5Var = zj5.d;
-        tz9 tz9Var = new tz9();
-        tz9Var.a = yu4Var;
-        tz9Var.b = zj5Var;
-        return tz9Var;
-    }
-
-    public static kob b(yu4 yu4Var) {
-        yu4Var.getClass();
-        return new kob(yu4Var);
-    }
+public final class q0f extends add {
 }

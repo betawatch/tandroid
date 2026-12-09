@@ -1,29 +1,25 @@
 // default package
 
-import android.text.Editable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public interface dn9 {
-    boolean E(en9 en9Var);
+    pub F0();
 
-    void F();
+    void L0(CharSequence charSequence);
 
-    void J(CharSequence charSequence);
+    oub T0();
 
-    void M(Editable editable);
+    vl0 Y0();
 
-    void P(en9 en9Var);
+    void d(yn9 yn9Var);
 
-    boolean R(boolean z);
+    boolean d1();
 
-    void d(en9 en9Var);
+    void g2();
 
-    boolean i();
+    void k1(int i, int i2);
 
-    void m(int i, int i2);
+    void o();
 
-    void q(en9 en9Var, int i, int i2);
-
-    boolean w(en9 en9Var);
+    void z1();
 }

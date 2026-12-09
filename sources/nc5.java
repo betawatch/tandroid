@@ -1,93 +1,30 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nc5 implements td, l06 {
-    public final /* synthetic */ uc5 a;
+public final class nc5 extends TextView {
+    public final RectF a;
+    public final /* synthetic */ xe5 b;
 
-    public /* synthetic */ nc5(uc5 uc5Var) {
-        this.a = uc5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nc5(xe5 xe5Var, Context context) {
+        super(context);
+        this.b = xe5Var;
+        this.a = new RectF();
     }
 
-    @Override // l06
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        td5 td5Var = this.a.b;
-        qe2 qe2Var = td5Var.P2;
-        k5 k5Var = td5Var.j1;
-        if (qe2Var != null) {
-            boolean z4 = inputPeer instanceof TLRPC.TL_inputPeerUser;
-            TLObject X1 = z4 ? qh7.s1(k5Var.a).X1(Long.valueOf(inputPeer.user_id)) : inputPeer instanceof TLRPC.TL_inputPeerChat ? qh7.s1(k5Var.a).M0(Long.valueOf(inputPeer.chat_id)) : qh7.s1(k5Var.a).M0(Long.valueOf(inputPeer.channel_id));
-            if (!td5Var.P2.k()) {
-                if (VoIPService.getSharedInstance() == null || !z) {
-                    return;
-                }
-                VoIPService.getSharedInstance().setGroupCallPeer(inputPeer);
-                td5Var.r2 = X1;
-                return;
-            }
-            td5Var.X0().k(0L, 37, X1, td5Var.O2, null, null);
-            if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                td5Var.q2 = tL_peerChannel;
-                tL_peerChannel.channel_id = inputPeer.channel_id;
-            } else if (z4) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                td5Var.q2 = tL_peerUser;
-                tL_peerUser.user_id = inputPeer.user_id;
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                td5Var.q2 = tL_peerChat;
-                tL_peerChat.chat_id = inputPeer.chat_id;
-            }
-            td5Var.N2 = inputPeer;
-            TLRPC.ChatFull N0 = qh7.s1(k5Var.a).N0(td5Var.U0());
-            if (N0 != null) {
-                N0.groupcall_default_join_as = td5Var.q2;
-                boolean z5 = N0 instanceof TLRPC.TL_chatFull;
-                int i = N0.flags;
-                if (z5) {
-                    N0.flags = i | 32768;
-                } else {
-                    N0.flags = i | 67108864;
-                }
-            }
-            TL_phone.saveDefaultGroupCallJoinAs savedefaultgroupcalljoinas = new TL_phone.saveDefaultGroupCallJoinAs();
-            savedefaultgroupcalljoinas.peer = qh7.l1(td5Var.O2);
-            savedefaultgroupcalljoinas.join_as = inputPeer;
-            ConnectionsManager.getInstance(k5Var.a).sendRequest(savedefaultgroupcalljoinas, new sg2((byte) 0));
-            td5Var.z1();
-        }
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        uc5 uc5Var = this.a;
-        td5 td5Var = uc5Var.b;
-        qe2 qe2Var = td5Var.P2;
-        k5 k5Var = td5Var.j1;
-        if (qe2Var.k()) {
-            int i2 = k5Var.a;
-            int i3 = k5Var.a;
-            TLRPC.ChatFull N0 = qh7.s1(i2).N0(td5Var.U0());
-            if (N0 != null) {
-                N0.flags &= -2097153;
-                N0.call = null;
-                yt7.f(i3).k(yt7.x2, Long.valueOf(td5Var.U0()), Long.valueOf(td5Var.P2.b.id), Boolean.FALSE);
-            }
-            TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
-            qe2 qe2Var2 = td5Var.P2;
-            discardgroupcall.call = qe2Var2.h(qe2Var2.a);
-            ConnectionsManager.getInstance(i3).sendRequest(discardgroupcall, new v55(uc5Var, (byte) 2));
-        } else if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        td5Var.dismiss();
-        yt7.e().k(yt7.w2, new Object[0]);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
+        super.onDraw(canvas);
     }
 }

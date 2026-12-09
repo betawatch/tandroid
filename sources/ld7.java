@@ -1,46 +1,58 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ld7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ TLRPC.Chat c;
+    public final /* synthetic */ xi7 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ ld7(qh7 qh7Var, TLRPC.Chat chat, byte b) {
+    public /* synthetic */ ld7(xi7 xi7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = chat;
+        this.b = xi7Var;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        qh7 qh7Var = this.b;
+        ArrayList arrayList = this.c;
+        xi7 xi7Var = this.b;
         switch (b) {
             case 0:
-                qh7Var.getNotificationCenter().k(93, chat);
-                break;
+                bm.f3(new ld7(xi7Var, arrayList, (byte) 2));
+                return;
             case 1:
-                qh7Var.E(chat.id, true);
-                break;
+                bm.f3(new ld7(xi7Var, arrayList, (byte) 4));
+                return;
             case 2:
-                qh7Var.getNotificationCenter().k(93, chat);
-                break;
+                xi7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
             case 3:
-                qh7Var.getNotificationCenter().k(yt7.w5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
-                break;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    xi7Var.getNotificationCenter().k(82, arrayList.get(i));
+                }
+                return;
             case 4:
-                qh7Var.i5(null);
-                qh7Var.getNotificationCenter().k(yt7.Y5, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
-                qh7Var.getNotificationCenter().k(3, new Object[0]);
+                xi7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 5:
                 break;
+            case 6:
+                xi7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 7:
+                bm.f3(new ld7(xi7Var, arrayList, (byte) 8));
+                return;
             default:
-                qh7Var.g(chat);
-                break;
+                xi7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            xi7Var.o4(xi7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
         }
     }
 }

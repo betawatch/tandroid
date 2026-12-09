@@ -1,29 +1,36 @@
 // default package
 
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn0 implements td, by7, q25 {
-    public final /* synthetic */ qy0 a;
+public final /* synthetic */ class wn0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SpannableStringBuilder b;
 
-    public /* synthetic */ wn0(qy0 qy0Var) {
-        this.a = qy0Var;
+    public /* synthetic */ wn0(SpannableStringBuilder spannableStringBuilder, byte b) {
+        this.a = b;
+        this.b = spannableStringBuilder;
     }
 
-    @Override // q25
-    public final int i() {
-        return svb.w0(svb.h5, this.a.H0);
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        this.a.dismiss();
-        z05.a1(false, null);
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        return this.a.V(zadVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SpannableStringBuilder spannableStringBuilder = this.b;
+        switch (b) {
+            case 0:
+                m41 Y = m41.Y();
+                if (Y != null) {
+                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
+                    break;
+                }
+                break;
+            default:
+                e41 I = o08.h().I(R.raw.contact_check, kh6.M0(2131749511, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
+                break;
+        }
     }
 }

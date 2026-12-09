@@ -1,13 +1,22 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface td9 {
-    boolean c(float f, float f2, int i, View view);
+public final class td9 extends rgc {
+    public static final /* synthetic */ int b = 0;
 
-    void j();
+    static {
+        rgc.h(new td9());
+    }
 
-    void o(float f);
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        bo4 bo4Var = new bo4(context, null);
+        bo4Var.setViewType(16);
+        bo4Var.setMinimumHeight(bm.M(48.0f));
+        return bo4Var;
+    }
 }

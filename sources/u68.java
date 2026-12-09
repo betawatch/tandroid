@@ -1,83 +1,221 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class u68 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ut7 e;
+public final class u68 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ui5 c;
+    public final /* synthetic */ b78 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u68(icb icbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = icbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public u68(b78 b78Var, int i, int i2, ui5 ui5Var) {
+        this.d = b78Var;
+        this.a = i;
+        this.b = i2;
+        this.c = ui5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                r78 r78Var = (r78) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == r78Var.u1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                r78Var.P0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = r78Var.Z[intValue];
-                if (intValue == 6) {
-                    r78Var.R0(true);
-                    break;
-                }
-                break;
+    /* JADX WARN: Type inference failed for: r2v30 */
+    /* JADX WARN: Type inference failed for: r2v35 */
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        float f;
+        int M;
+        b6 b6Var;
+        la9 la9Var;
+        AnimatorSet animatorSet;
+        float f2;
+        float f3;
+        float f4;
+        ObjectAnimator objectAnimator;
+        int[] iArr;
+        int i;
+        b78 b78Var = this.d;
+        b6 b6Var2 = b78Var.e;
+        ArrayList arrayList = b78Var.a0;
+        int[] iArr2 = b78Var.i0;
+        la9 la9Var2 = b78Var.N;
+        b78Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        if (b78Var.Q || !b78Var.isAttachedToWindow()) {
+            return;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((icb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
-                }
-                break;
+        b78Var.setAlpha(1.0f);
+        byte b = 0;
+        la9Var2.getAnimatedDrawable().J(0, false, false);
+        la9Var2.getAnimatedDrawable().L(37);
+        la9Var2.d();
+        b78Var.o(true);
+        bm.g3(new o28(this, (byte) 4), 350L);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        b78Var.R = animatorSet2;
+        ArrayList arrayList2 = new ArrayList();
+        Point point = bm.q;
+        int i2 = point.x;
+        int i3 = point.y + bm.m;
+        int i4 = this.a;
+        int i5 = i2 - i4;
+        int i6 = i5 * i5;
+        int i7 = this.b;
+        int i8 = i3 - i7;
+        int i9 = i8 * i8;
+        double sqrt = Math.sqrt(i9 + i6);
+        int i10 = i4 * i4;
+        int i11 = 1;
+        double sqrt2 = Math.sqrt(i9 + i10);
+        int i12 = i7 * i7;
+        la9 la9Var3 = la9Var2;
+        final double max = Math.max(Math.max(Math.max(sqrt, sqrt2), Math.sqrt(i10 + i12)), Math.sqrt(i12 + i6));
+        arrayList.clear();
+        int childCount = b6Var2.getChildCount();
+        int i13 = 0;
+        while (i13 < childCount) {
+            View childAt = b6Var2.getChildAt(i13);
+            childAt.setScaleX(0.7f);
+            childAt.setScaleY(0.7f);
+            childAt.setAlpha(0.0f);
+            x68 x68Var = new x68();
+            childAt.getLocationInWindow(iArr2);
+            int measuredWidth = i4 - ((childAt.getMeasuredWidth() / 2) + iArr2[0]);
+            int measuredHeight = i7 - ((childAt.getMeasuredHeight() / 2) + iArr2[i11]);
+            int i14 = (measuredHeight * measuredHeight) + (measuredWidth * measuredWidth);
+            ArrayList arrayList3 = arrayList2;
+            x68Var.b = ((float) Math.sqrt(i14)) - bm.M(40.0f);
+            if (i13 != -1) {
+                animatorSet = new AnimatorSet();
+                Property property = View.SCALE_X;
+                b6Var = b6Var2;
+                int i15 = i11;
+                float[] fArr = new float[i15];
+                fArr[0] = 1.0f;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr);
+                Property property2 = View.SCALE_Y;
+                float[] fArr2 = new float[i15];
+                fArr2[0] = 1.0f;
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, fArr2);
+                Animator[] animatorArr = new Animator[2];
+                animatorArr[0] = ofFloat;
+                animatorArr[i15] = ofFloat2;
+                animatorSet.playTogether(animatorArr);
+                la9Var = la9Var3;
+                animatorSet.setDuration(140L);
+                animatorSet.setInterpolator(new DecelerateInterpolator());
+            } else {
+                b6Var = b6Var2;
+                la9Var = la9Var3;
+                animatorSet = null;
+            }
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            x68Var.a = animatorSet3;
+            Property property3 = View.SCALE_X;
+            float f5 = 0.6f;
+            if (i13 == -1) {
+                f3 = 1.0f;
+                f2 = 0.9f;
+            } else {
+                f2 = 0.6f;
+                f3 = 1.04f;
+            }
+            la9 la9Var4 = la9Var;
+            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property3, f2, f3);
+            Property property4 = View.SCALE_Y;
+            if (i13 == -1) {
+                f4 = 1.0f;
+                f5 = 0.9f;
+                objectAnimator = ofFloat3;
+                i = 2;
+                iArr = iArr2;
+            } else {
+                f4 = 1.04f;
+                objectAnimator = ofFloat3;
+                iArr = iArr2;
+                i = 2;
+            }
+            float[] fArr3 = new float[i];
+            fArr3[0] = f5;
+            fArr3[1] = f4;
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property4, fArr3);
+            float[] fArr4 = new float[i];
+            // fill-array-data instruction
+            fArr4[0] = 0.0f;
+            fArr4[1] = 1.0f;
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, fArr4);
+            Animator[] animatorArr2 = new Animator[3];
+            animatorArr2[0] = objectAnimator;
+            animatorArr2[1] = ofFloat4;
+            animatorArr2[i] = ofFloat5;
+            animatorSet3.playTogether(animatorArr2);
+            x68Var.a.addListener(new v48(animatorSet, i));
+            x68Var.a.setDuration(i13 == -1 ? 232L : 200L);
+            x68Var.a.setInterpolator(new DecelerateInterpolator());
+            arrayList.add(x68Var);
+            i13++;
+            arrayList2 = arrayList3;
+            b6Var2 = b6Var;
+            iArr2 = iArr;
+            la9Var3 = la9Var4;
+            i11 = 1;
         }
-    }
-
-    public u68(r78 r78Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = r78Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        ArrayList arrayList4 = arrayList2;
+        la9 la9Var5 = la9Var3;
+        arrayList4.add(ObjectAnimator.ofFloat(b78Var.w, (Property<pu, Float>) View.ALPHA, 0.0f, 1.0f));
+        ValueAnimator ofFloat6 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        arrayList4.add(ofFloat6);
+        ofFloat6.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: s68
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                b78 b78Var2 = u68.this.d;
+                double animatedFraction = max * valueAnimator.getAnimatedFraction();
+                int i16 = 0;
+                while (true) {
+                    ArrayList arrayList5 = b78Var2.a0;
+                    if (i16 >= arrayList5.size()) {
+                        return;
+                    }
+                    x68 x68Var2 = (x68) arrayList5.get(i16);
+                    if (x68Var2.b <= animatedFraction) {
+                        x68Var2.a.start();
+                        arrayList5.remove(i16);
+                        i16--;
+                    }
+                    i16++;
+                }
+            }
+        });
+        t63 t63Var = t63.h;
+        animatorSet2.setInterpolator(t63Var);
+        animatorSet2.setDuration(500L);
+        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(b78Var.b0, 1.0f);
+        ofFloat7.addUpdateListener(new oe6(this, (byte) 12));
+        ofFloat7.addListener(new t68(this, b));
+        ofFloat7.setDuration(420L);
+        ofFloat7.setInterpolator(t63Var);
+        arrayList4.add(ofFloat7);
+        animatorSet2.playTogether(arrayList4);
+        animatorSet2.addListener(new t68(this, (byte) 1));
+        animatorSet2.start();
+        AnimatorSet animatorSet4 = new AnimatorSet();
+        b78Var.S = animatorSet4;
+        animatorSet4.setDuration(332L);
+        if (bm.R1() || b78Var.getContext().getResources().getConfiguration().orientation != 2) {
+            f = i2 / 2.0f;
+            M = bm.M(29.0f);
+        } else {
+            f = (bna.q == 0 ? i2 / 2.0f : i2) / 2.0f;
+            M = bm.M(30.0f);
+        }
+        animatorSet4.playTogether(ObjectAnimator.ofFloat(la9Var5, (Property<la9, Float>) View.TRANSLATION_X, i4 - bm.M(29.0f), f - M), ObjectAnimator.ofFloat(la9Var5, (Property<la9, Float>) View.TRANSLATION_Y, i7 - bm.M(29.0f), b78Var.M), ObjectAnimator.ofFloat(la9Var5, (Property<la9, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(la9Var5, (Property<la9, Float>) View.SCALE_Y, 0.5f, 1.0f));
+        animatorSet4.setInterpolator(t63.g);
+        animatorSet4.start();
     }
 }

@@ -1,27 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g31 b;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.method.LinkMovementMethod;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    public /* synthetic */ a41(g31 g31Var, byte b) {
-        this.a = b;
-        this.b = g31Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class a41 extends z21 {
+    public final lf0 a;
+    public final TextView b;
+    public final TextView c;
+
+    public a41(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        int i = nwb.wj;
+        getThemedColor(i);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        addView(lf0Var, k1f.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, k1f.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine();
+        bh4.w(textView, i, iwbVar, 1, 14.0f);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setMaxLines(2);
+        lxb.X(textView2, i, iwbVar);
+        lxb.G(textView2, nwb.vj, iwbVar);
+        textView2.setMovementMethod(new LinkMovementMethod());
+        textView2.setTypeface(Typeface.SANS_SERIF);
+        textView2.setTextSize(1, 13.0f);
+        linearLayout.addView(textView2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g31 g31Var = this.b;
-        switch (b) {
-            case 0:
-                g31Var.performHapticFeedback(3, 2);
-                break;
-            default:
-                g31Var.performHapticFeedback(3, 2);
-                break;
-        }
+    @Override // i31
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

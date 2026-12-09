@@ -1,32 +1,11 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fw1 extends tta {
-    public boolean O0;
-    public final /* synthetic */ gw1 P0;
+public final class fw1 {
+    public final /* synthetic */ iw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fw1(gw1 gw1Var, Activity activity) {
-        super(activity);
-        this.P0 = gw1Var;
-        this.O0 = true;
-    }
-
-    @Override // tta
-    public final void d(int i) {
-        super.d(i);
-        if (this.O0 && getVisibility() == 0) {
-            int M = ul.M(4.0f) + getTextWidth();
-            gw1 gw1Var = this.P0;
-            gw1Var.V2 = M;
-            NumberTextView numberTextView = gw1Var.U2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(M);
-            }
-        }
+    public fw1(iw1 iw1Var) {
+        this.a = iw1Var;
     }
 }

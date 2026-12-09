@@ -1,40 +1,47 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ze6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final r93 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ze6 extends LinearLayout {
+    public j8b a;
+    Path b;
+    public final /* synthetic */ df6 c;
 
-    public ze6(ye6 ye6Var) {
-        this.a = ye6Var.a;
-        this.b = ye6Var.b;
-        this.c = ye6Var.d;
-        this.d = ye6Var.e;
-        this.e = ye6Var.c;
-        this.f = ye6Var.f;
-        this.g = ye6Var.g;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ze6(df6 df6Var, Context context) {
+        super(context);
+        this.c = df6Var;
+        this.b = new Path();
     }
 
-    public final ye6 a() {
-        ye6 ye6Var = new ye6();
-        ye6Var.a = this.a;
-        ye6Var.b = this.b;
-        ye6Var.d = this.c;
-        ye6Var.e = this.d;
-        ye6Var.c = this.e;
-        ye6Var.f = this.f;
-        ye6Var.g = this.g;
-        return ye6Var;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            j8b j8bVar = this.a;
+            if (j8bVar == null) {
+                j8bVar = new j8b(1, dv7.Y3);
+                this.a = j8bVar;
+            }
+            j8bVar.f(0, 0, getWidth(), getHeight());
+            j8b j8bVar2 = this.a;
+            j8bVar2.h = 30.0f;
+            j8bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
     }
 }

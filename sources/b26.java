@@ -1,39 +1,30 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b26 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d26 b;
+    public final /* synthetic */ boolean c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class b26 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ c26 c;
-
-    public b26(c26 c26Var, boolean z, View view) {
-        this.c = c26Var;
-        this.a = z;
-        this.b = view;
+    public /* synthetic */ b26(d26 d26Var, boolean z, byte b) {
+        this.a = b;
+        this.b = d26Var;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        c26 c26Var = this.c;
-        if (z) {
-            c26Var.b = view.getRootView();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        d26 d26Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new b26(d26Var, z, (byte) 1));
+                break;
+            default:
+                d26Var.setJoinRequest(z);
+                break;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(c26Var.j);
-        view2.addOnLayoutChangeListener(c26Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        c26 c26Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(c26Var.j);
-        view2.removeOnLayoutChangeListener(c26Var.i);
     }
 }

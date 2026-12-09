@@ -1,36 +1,14 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ft5 extends rhc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ rhc d;
+public final class ft5 {
+    public static final ft5 c = new ft5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-    public ft5(rhc rhcVar) {
-        super((byte) 0);
-        this.d = rhcVar;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            jx7 jx7Var = (jx7) this.d.next();
-            this.c = jx7Var.a;
-            i = jx7Var.a();
-            this.b = i;
-        }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+    public ft5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

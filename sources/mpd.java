@@ -1,52 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
+import java.util.ArrayList;
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mpd implements vpd, bsf, rg9 {
-    public static final tke a(Object obj, Object obj2) {
-        tke tkeVar = (tke) obj;
-        tke tkeVar2 = (tke) obj2;
-        if (!tkeVar2.isEmpty()) {
-            if (!tkeVar.a) {
-                if (tkeVar.isEmpty()) {
-                    tkeVar = new tke();
-                } else {
-                    tke tkeVar3 = new tke(tkeVar);
-                    tkeVar3.a = true;
-                    tkeVar = tkeVar3;
-                }
-            }
-            tkeVar.c();
-            if (!tkeVar2.isEmpty()) {
-                tkeVar.putAll(tkeVar2);
-            }
-        }
-        return tkeVar;
-    }
+public interface mpd {
+    ArrayList d(wv5 wv5Var);
 
-    @Override // rg9
-    public final void accept(Object obj, Object obj2) {
-        ope opeVar = (ope) ((cuf) obj).k();
-        ybe ybeVar = new ybe((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = nud.a;
-        obtain.writeStrongBinder(ybeVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            opeVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
-    }
+    void zzb();
 
-    @Override // vpd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
-    }
+    void zzc();
 }

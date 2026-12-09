@@ -1,40 +1,35 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v7c implements hkc {
-    public final /* synthetic */ f8c a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Boolean d;
+public final class v7c extends yf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f8c b;
 
-    public /* synthetic */ v7c(f8c f8cVar, String str, long j, Boolean bool) {
-        this.a = f8cVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public /* synthetic */ v7c(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
-    @Override // hkc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        k6c k6cVar = (k6c) obj2;
-        Integer num = (Integer) obj3;
-        f8c f8cVar = this.a;
-        ArrayList arrayList2 = f8cVar.N;
-        f8cVar.O = 0;
-        if (this.b.equals(f8cVar.M)) {
-            if (this.c == f8cVar.V) {
-                if (Objects.equals(this.d, f8cVar.W)) {
-                    arrayList2.addAll(arrayList);
-                    f8cVar.Q = k6cVar;
-                    f8cVar.R = k6cVar == null || arrayList2.size() >= num.intValue();
-                    f8cVar.n();
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        et3 et3Var;
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                f8cVar.z0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (et3Var = f8cVar.i1) != null) {
+                    et3Var.f(i, i2);
+                    f8cVar.y0();
+                    break;
                 }
-            }
+                break;
         }
     }
 }

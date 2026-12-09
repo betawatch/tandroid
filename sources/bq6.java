@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class bq6 extends uzb {
-    public final tx6 e;
+public final class bq6 implements ba7 {
+    public ba7[] a;
 
-    public bq6(tx6 tx6Var) {
-        this.e = tx6Var;
+    @Override // ba7
+    public final cb9 a(Class cls) {
+        for (ba7 ba7Var : this.a) {
+            if (ba7Var.b(cls)) {
+                return ba7Var.a(cls);
+            }
+        }
+        ffc.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    @Override // uzb
-    public final tzb m(int i, tzb tzbVar, long j) {
-        tzbVar.b(tzb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        tzbVar.j = true;
-        return tzbVar;
-    }
-
-    @Override // uzb
-    public final int o() {
-        return 1;
+    @Override // ba7
+    public final boolean b(Class cls) {
+        for (ba7 ba7Var : this.a) {
+            if (ba7Var.b(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

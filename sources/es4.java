@@ -1,100 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class es4 extends FrameLayout implements wa4, kvb {
-    public ShapeDrawable a;
-    public final nvb b;
-    public final nab c;
-    public final TextView d;
-    public final in0 e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class es4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public ds4 e;
+    public ds4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public es4(Context context, nvb nvbVar) {
-        super(context);
-        this.e = new in0(0, this, n63.h, 380L, false);
-        this.b = nvbVar;
-        nab nabVar = new nab(nvbVar, context, false);
-        this.c = nabVar;
-        addView(nabVar, n0f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, n0f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
+    public es4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = svb.b0(ul.M(10.0f), qo2.o(svb.w0(svb.Ll, this.b), 25));
+    public final void a() {
+        ds4 ds4Var = this.f;
+        View view = this.d;
+        if (ds4Var != null) {
+            view.removeCallbacks(ds4Var);
         }
-        in0 in0Var = this.e;
-        if (in0Var.f != z || z2) {
-            in0Var.a(z, z2);
+        ds4 ds4Var2 = this.e;
+        if (ds4Var2 != null) {
+            view.removeCallbacks(ds4Var2);
         }
     }
 
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.Ll));
+    public abstract usa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        usa b = b();
+        if (b == null || !b.a()) {
+            return true;
+        }
+        b.dismiss();
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            in0 in0Var = this.e;
-            if (in0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                it3.b(canvas, this.a, ul.T1(0.9f, 1.0f, in0Var.e));
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        gu3 d;
+        boolean z2 = this.h;
+        View view2 = this.d;
+        if (z2) {
+            usa b = b();
+            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                d.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = d.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
+                }
+            }
+            if (d()) {
+                z = false;
+            }
+            z = true;
+        } else {
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f = this.a;
+                                float f2 = -f;
+                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    ds4 ds4Var = this.e;
+                    if (ds4Var == null) {
+                        ds4Var = new ds4(this, (byte) 0);
+                        this.e = ds4Var;
+                    }
+                    view2.postDelayed(ds4Var, this.b);
+                    ds4 ds4Var2 = this.f;
+                    if (ds4Var2 == null) {
+                        ds4Var2 = new ds4(this, (byte) 1);
+                        this.f = ds4Var2;
+                    }
+                    view2.postDelayed(ds4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
             }
         }
-        super.dispatchDraw(canvas);
+        this.h = z;
+        return z || z2;
     }
 
-    @Override // android.view.View
-    public final boolean isSelected() {
-        return this.e.f;
-    }
-
-    @Override // wa4
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        ds4 ds4Var = this.e;
+        if (ds4Var != null) {
+            this.d.removeCallbacks(ds4Var);
         }
-        invalidate();
     }
 
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        this.c.d(!tL_messages_stickerSet.documents.isEmpty() ? tL_messages_stickerSet.documents.get(0) : null, null, null, null, false, false);
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        nvb nvbVar = this.b;
-        if (shapeDrawable != null) {
-            svb.C1(qo2.o(svb.w0(svb.Ll, nvbVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
-        }
-        this.d.setTextColor(qo2.o(svb.w0(svb.Ll, nvbVar), yt7.F3));
-    }
-
-    @Override // wa4
-    public final void J(float f, int i) {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

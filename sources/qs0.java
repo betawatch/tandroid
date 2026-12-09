@@ -1,35 +1,47 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qs0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ us0 b;
-    public final /* synthetic */ AnimatorSet c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class qs0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    public /* synthetic */ qs0(us0 us0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = us0Var;
-        this.c = animatorSet;
+    public qs0(Context context) {
+        super(context);
+        setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        lxb.X(textView, nwb.j5, null);
+        textView.setGravity(kh6.a0 ? 5 : 3);
+        addView(textView, k1f.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        lxb.X(textView2, nwb.q5, null);
+        textView2.setGravity(kh6.a0 ? 5 : 3);
+        addView(textView2, k1f.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        us0 us0Var = this.b;
-        switch (b) {
-            case 0:
-                us0Var.c.postOnAnimation(new qs0(us0Var, animatorSet, (byte) 1));
-                break;
-            default:
-                if (us0Var.y == animatorSet) {
-                    animatorSet.start();
-                    break;
-                }
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), nwb.j0);
         }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
     }
 }

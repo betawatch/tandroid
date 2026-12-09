@@ -1,34 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class v1d implements mkc {
+public final /* synthetic */ class v1d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e2d b;
+    public final /* synthetic */ w1d b;
 
-    public /* synthetic */ v1d(e2d e2dVar, byte b) {
+    public /* synthetic */ v1d(w1d w1dVar, byte b) {
         this.a = b;
-        this.b = e2dVar;
+        this.b = w1dVar;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        e2d e2dVar = this.b;
+        w1d w1dVar = this.b;
         switch (b) {
             case 0:
-                e2dVar.r0((String) obj);
-                break;
-            case 1:
-                e2dVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                e2dVar.r0 = (TL_wallet.walletTransaction) obj;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w1dVar.getResourceProvider(), w1dVar.getParentActivity());
+                alertDialog$Builder.a.U = kh6.M0(2131742708, null);
+                k10.u(null, 2131747497, alertDialog$Builder, null);
                 break;
             default:
-                e2dVar.r0 = (TL_wallet.walletTransaction) obj;
+                w1dVar.d0();
                 break;
         }
     }

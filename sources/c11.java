@@ -1,26 +1,22 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c11 implements BiFunction {
-    public final /* synthetic */ byte a;
+public final class c11 {
+    public final long a;
+    public final int b;
+    public final byte[] c;
+    public final int d;
+    public final int e;
+    public final ArrayList f = new ArrayList();
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
+    public c11(long j, int i, byte[] bArr, int i2, int i3) {
+        this.a = j;
+        this.b = i;
+        this.c = bArr;
+        this.d = i2;
+        this.e = i3;
     }
 }

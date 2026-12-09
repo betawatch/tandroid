@@ -1,12 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class tt5 extends ll0 {
-    public String g;
+import java.io.OutputStream;
+import java.util.Arrays;
 
-    @Override // pn6
-    public final void a(vyd vydVar) {
-        vydVar.j(this);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class tt5 extends OutputStream {
+    public byte[] a;
+    public int b;
+
+    public tt5(int i) {
+        this.a = new byte[i];
+    }
+
+    public final void a(int i) {
+        byte[] bArr = this.a;
+        if (i - bArr.length > 0) {
+            int length = bArr.length << 1;
+            if (length - i < 0) {
+                length = i;
+            }
+            if (length - 2147483639 > 0) {
+                if (i < 0) {
+                    throw new OutOfMemoryError();
+                }
+                length = i > 2147483639 ? Integer.MAX_VALUE : 2147483639;
+            }
+            this.a = Arrays.copyOf(bArr, length);
+        }
+    }
+
+    public final synchronized void b() {
+        this.b = 0;
+    }
+
+    public final void c(int i) {
+        a(this.b + 4);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) (i >>> 24);
+        bArr[i2 + 1] = (byte) (i >>> 16);
+        bArr[i2 + 2] = (byte) (i >>> 8);
+        bArr[i2 + 3] = (byte) i;
+        this.b = i2 + 4;
+    }
+
+    public final void d(long j) {
+        a(this.b + 8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        bArr[i] = (byte) (j >>> 56);
+        bArr[i + 1] = (byte) (j >>> 48);
+        bArr[i + 2] = (byte) (j >>> 40);
+        bArr[i + 3] = (byte) (j >>> 32);
+        bArr[i + 4] = (byte) (j >>> 24);
+        bArr[i + 5] = (byte) (j >>> 16);
+        bArr[i + 6] = (byte) (j >>> 8);
+        bArr[i + 7] = (byte) j;
+        this.b = i + 8;
+    }
+
+    @Override // java.io.OutputStream
+    public final synchronized void write(byte[] bArr, int i, int i2) {
+        if (i >= 0) {
+            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
+                a(this.b + i2);
+                System.arraycopy(bArr, i, this.a, this.b, i2);
+                this.b += i2;
+            }
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // java.io.OutputStream
+    public final synchronized void write(int i) {
+        a(this.b + 1);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) i;
+        this.b = i2 + 1;
     }
 }

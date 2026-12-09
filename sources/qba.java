@@ -1,29 +1,30 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qba extends k6a {
-    public final /* synthetic */ AtomicReferenceArray g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qba {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public qba(long j, qba qbaVar, int i) {
-        super(j, qbaVar, i);
-        this.g = new AtomicReferenceArray(pba.f);
+    public qba(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // k6a
-    public final int g() {
-        return pba.f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qba(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // k6a
-    public final void h(int i, oz2 oz2Var) {
-        this.g.set(i, pba.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public qba(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

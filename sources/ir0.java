@@ -1,38 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class ir0 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+    public final long a;
+    public final TLRPC.JoinChatBotResult b;
 
-    public final void a() {
-        this.a.add(new jr0[]{new lr0(4, 2131753051, 0)});
-    }
-
-    public final void b(rd rdVar) {
-        if (rdVar != null) {
-            jr0[][] jr0VarArr = (jr0[][]) rdVar.c;
-            int length = jr0VarArr.length;
-            for (int i = 0; i < length; i++) {
-                int length2 = jr0VarArr[i].length;
-                jr0[] jr0VarArr2 = new jr0[length2];
-                for (int i2 = 0; i2 < length2; i2++) {
-                    jr0VarArr2[i2] = jr0VarArr[i][i2];
-                }
-                ArrayList arrayList = this.a;
-                arrayList.add(jr0VarArr2);
-                if ((rdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
-                    this.b |= 1 << (arrayList.size() - 1);
-                }
-            }
-        }
-    }
-
-    public final rd c() {
-        ArrayList arrayList = this.a;
-        return new rd((jr0[][]) arrayList.toArray(new jr0[arrayList.size()][]), this.b, (byte) 2);
+    public ir0(long j, TLRPC.JoinChatBotResult joinChatBotResult) {
+        this.a = j;
+        this.b = joinChatBotResult;
     }
 }

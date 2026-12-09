@@ -1,135 +1,125 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.view.View;
 import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public final class wb9 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+    public final ImageReceiver a;
+    public qm b;
+    public bd9 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = njc.t0;
+    public float h = 1.0f;
 
-    public static wb9 b(String str) {
-        if (str == null) {
-            str = "";
+    public wb9(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
+    }
+
+    public final void a(Canvas canvas) {
+        qm qmVar = this.b;
+        Rect rect = this.c;
+        if (qmVar != null) {
+            hm hmVar = qmVar.k;
+            if (hmVar != null) {
+                hmVar.q0((int) (rect.width() * 0.1f));
+            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
-        wb9 wb9Var = new wb9();
-        if (!str.startsWith("animated_")) {
-            wb9Var.f = str;
-            wb9Var.h = str.hashCode();
-            return wb9Var;
+        float f = rect.left;
+        float f2 = rect.top;
+        float width = rect.width();
+        float height = rect.height();
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(f, f2, width, height);
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            qm qmVar = this.b;
+            if (qmVar != null) {
+                qmVar.b(this.f);
+                return;
+            }
+            return;
         }
-        try {
-            long parseLong = Long.parseLong(str.substring(9));
-            wb9Var.g = parseLong;
-            wb9Var.h = parseLong;
-            return wb9Var;
-        } catch (Exception unused) {
-            wb9Var.f = str;
-            wb9Var.h = str.hashCode();
-            return wb9Var;
+        imageReceiver.K();
+        qm qmVar2 = this.b;
+        if (qmVar2 != null) {
+            qmVar2.o(this.f);
         }
     }
 
-    public static wb9 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        wb9 wb9Var = new wb9();
-        wb9Var.f = tL_availableReaction.reaction;
-        wb9Var.h = r3.hashCode();
-        return wb9Var;
+    public final void c(Rect rect) {
+        this.c.set(rect);
     }
 
-    public static wb9 d(TLRPC.Reaction reaction) {
-        wb9 wb9Var = new wb9();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            wb9Var.a = true;
-            return wb9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            wb9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            wb9Var.h = r3.hashCode();
-            return wb9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-            wb9Var.g = j;
-            wb9Var.h = j;
-        }
-        return wb9Var;
-    }
-
-    public static wb9 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        wb9 wb9Var = new wb9();
-        wb9Var.b = true;
-        long j = tL_availableEffect.id;
-        wb9Var.c = j;
-        wb9Var.e = tL_availableEffect.effect_animation_id == 0;
-        wb9Var.g = tL_availableEffect.effect_sticker_id;
-        wb9Var.h = j;
-        wb9Var.d = tL_availableEffect.premium_required;
-        wb9Var.f = tL_availableEffect.emoticon;
-        return wb9Var;
-    }
-
-    public final wb9 a() {
-        String V;
-        long j = this.g;
-        return (j == 0 || (V = k97.V(jm.e(uic.t0, j), null, null)) == null) ? this : b(V);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && wb9.class == obj.getClass()) {
-            wb9 wb9Var = (wb9) obj;
-            if (this.g == wb9Var.g && Objects.equals(this.f, wb9Var.f)) {
-                return true;
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        return false;
     }
 
-    public final boolean f(TLRPC.Reaction reaction) {
-        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
-    }
-
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
+    public final void e(bd9 bd9Var) {
+        if (Objects.equals(this.e, bd9Var)) {
+            return;
         }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.f();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.o(this.f);
+            this.b = null;
         }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
-    }
-
-    public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
+        this.e = bd9Var;
+        boolean z = this.i;
+        String str = z ? "60_60_firstframe" : "60_60";
+        if (bd9Var.f != null) {
+            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(this.d).r.get(bd9Var.f);
+            if (tL_availableReaction != null) {
+                imageReceiver.Z(ws5.b(tL_availableReaction.select_animation), str, null, null, vr3.f(tL_availableReaction.select_animation, nwb.m6, 0.2f, null), 0L, "tgs", bd9Var, 0);
+                return;
+            }
+            return;
         }
-        long j = this.g;
-        if (j != 0 && (e = jm.e(uic.t0, j)) != null) {
-            return k97.V(e, null, null);
+        qm qmVar2 = new qm(z ? 13 : 1, njc.t0, bd9Var.g);
+        this.b = qmVar2;
+        if (this.g) {
+            qmVar2.b(this.f);
         }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return f10.k(sb, this.f, "}");
+        qm qmVar3 = this.b;
+        this.j = -16777216;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+        this.k = porterDuffColorFilter;
+        qmVar3.setColorFilter(porterDuffColorFilter);
     }
 }

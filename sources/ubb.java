@@ -1,87 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ubb implements o7, ek7 {
-    public final /* synthetic */ icb a;
+public final class ubb {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public xx1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public pa7 r;
+    public gnc s;
+    public float t;
+    public float u;
 
-    public /* synthetic */ ubb(icb icbVar) {
-        this.a = icbVar;
-    }
-
-    @Override // ek7
-    public final void a(String str) {
-        icb icbVar = this.a;
-        new nt5(icbVar.getContext(), icbVar.e2, null, icbVar.H0).show();
-    }
-
-    @Override // o7
-    public final void g(int i) {
-        String str;
-        icb icbVar = this.a;
-        e eVar = icbVar.B1;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = icbVar.I1;
-        if (tL_messages_stickerSet != null) {
-            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-            if (stickerSet == null || !stickerSet.emojis) {
-                str = "https://" + qh7.s1(icbVar.a).P2 + "/addstickers/" + icbVar.I1.set.short_name;
-            } else {
-                str = "https://" + qh7.s1(icbVar.a).P2 + "/addemoji/" + icbVar.I1.set.short_name;
-            }
-            String str2 = str;
-            byte b = 1;
-            if (i == 1) {
-                Context context = icbVar.D1;
-                if (context == null && eVar != null) {
-                    context = eVar.getParentActivity();
-                }
-                if (context == null) {
-                    context = icbVar.getContext();
-                }
-                wbb wbbVar = new wbb(icbVar, context, str2, str2, icbVar.H0);
-                if (eVar == null) {
-                    wbbVar.show();
-                    return;
-                }
-                eVar.showDialog(wbbVar);
-                if (eVar instanceof gw1) {
-                    boolean X7 = ((gw1) eVar).X7();
-                    wbbVar.g0 = X7;
-                    wbbVar.h = X7;
-                    return;
-                }
-                return;
-            }
-            byte b2 = 2;
-            if (i == 2) {
-                try {
-                    ul.g(str2);
-                    new h41((FrameLayout) icbVar.b, icbVar.H0).k(false).j();
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            }
-            if (i == 3) {
-                if (icbVar.H1) {
-                    icbVar.A0();
-                    return;
-                } else {
-                    icbVar.C0();
-                    return;
-                }
-            }
-            if (i == 4) {
-                ncb.c(icbVar.I1.set, icbVar.H0, icbVar.getContext(), new x6b(icbVar, b));
-            } else if (i == 5) {
-                ncb.b(icbVar.I1.set, icbVar.H0, icbVar.getContext(), new vbb(icbVar, b2));
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                mf4.g(e, true);
             }
         }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                mf4.g(e2, true);
+            }
+        }
+        arrayList.clear();
+    }
+
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return kwb.z(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

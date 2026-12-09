@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class ga {
     public static final ga c = new ga(new ea[0]);
@@ -12,7 +12,7 @@ public final class ga {
     public final ea[] b;
 
     static {
-        ea eaVar = new ea(-1, new int[0], new tx6[0], new long[0], new String[0], new fa[0]);
+        ea eaVar = new ea(-1, new int[0], new yy6[0], new long[0], new String[0], new fa[0]);
         int[] iArr = eaVar.d;
         int length = iArr.length;
         int max = Math.max(0, length);
@@ -23,11 +23,11 @@ public final class ga {
         int max2 = Math.max(0, length2);
         long[] copyOf2 = Arrays.copyOf(jArr, max2);
         Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
-        tx6[] tx6VarArr = (tx6[]) Arrays.copyOf(eaVar.c, 0);
+        yy6[] yy6VarArr = (yy6[]) Arrays.copyOf(eaVar.c, 0);
         String[] strArr = (String[]) Arrays.copyOf(eaVar.f, 0);
         fa[] faVarArr = eaVar.g;
-        d = new ea(0, copyOf, tx6VarArr, copyOf2, strArr, (fa[]) Arrays.copyOf(faVarArr, Math.max(0, faVarArr.length)));
-        String str = dkc.a;
+        d = new ea(0, copyOf, yy6VarArr, copyOf2, strArr, (fa[]) Arrays.copyOf(faVarArr, Math.max(0, faVarArr.length)));
+        String str = wkc.a;
         e = "1";
     }
 

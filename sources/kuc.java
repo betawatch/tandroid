@@ -1,22 +1,45 @@
 // default package
 
-import org.webrtc.VideoFrame;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class kuc {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kuc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ VoIPService a;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
+    public /* synthetic */ kuc(VoIPService voIPService) {
+        this.a = voIPService;
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

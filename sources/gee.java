@@ -1,22 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.lang.ref.WeakReference;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum gee implements d1f {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class gee extends WeakReference {
+    public final int a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    gee(int i) {
-        this.a = i;
+    public gee(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + gee.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == gee.class) {
+            if (this == obj) {
+                return true;
+            }
+            gee geeVar = (gee) obj;
+            if (this.a == geeVar.a && get() == geeVar.get()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

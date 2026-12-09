@@ -1,119 +1,103 @@
 // default package
 
-import android.app.Activity;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class xw2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ xw2(xl3 xl3Var, boolean z, boolean z2, boolean z3, Activity activity) {
-        this.a = (byte) 1;
-        this.e = xl3Var;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.f = activity;
+    public /* synthetic */ xw2(b9d b9dVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        String p;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nx2 nx2Var = (nx2) obj2;
-                HashMap hashMap = (HashMap) obj;
-                if (j21.a) {
-                    if4.b("sync contacts by alert");
-                }
-                nx2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
-                break;
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
+                return;
             case 1:
-                xl3 xl3Var = (xl3) obj2;
-                Activity activity = (Activity) obj;
-                if (xl3Var.getParentActivity() != null) {
-                    byte b2 = 0;
-                    xl3Var.v2 = false;
-                    boolean z2 = this.c;
-                    boolean z3 = this.d;
-                    if (z || z2 || z3) {
-                        xl3Var.B0 = true;
-                        if (!z || !hv7.z0(activity)) {
-                            if (!z2 || !xl3Var.W1 || !xl3Var.getUserConfig().V || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
-                                if (!z3 || !activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
-                                    xl3Var.B2(true);
-                                    break;
-                                } else if (activity instanceof xh0) {
-                                    wd x = ((xh0) activity).x(R.raw.permission_request_folder, fg6.M0(2131746974, null));
-                                    xl3Var.V1 = x;
-                                    xl3Var.showDialog(x);
-                                    break;
-                                }
-                            } else {
-                                wd wdVar = xj.v(activity, new ui3(xl3Var, b2)).a;
-                                xl3Var.V1 = wdVar;
-                                xl3Var.showDialog(wdVar);
-                                break;
-                            }
-                        } else {
-                            h4f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new f82(new yy1((Object) xl3Var, (Object) activity, (byte) 13), (byte) 3));
-                            break;
-                        }
-                    }
+                od4.h(this.b).d(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    mf4.j().a.write(mf4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    mf4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
                 }
-                break;
+            case 3:
+                String str2 = this.b;
+                try {
+                    mf4.j().a.write(mf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    mf4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    mf4.j().a.write(mf4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    mf4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (bm.G1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
+                    }
+                    return;
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (o21.a) {
+                    mf4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                c95 c95Var = mxe.b;
+                if (c95Var == null || !str5.equals(c95Var.d)) {
+                    return;
+                }
+                mxe.b.c("STORAGE_CANCELED");
+                mxe.b.e();
+                return;
+            case 7:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                dv7.e().k(dv7.l4, str6);
+                return;
+            case 8:
+                bm.g(this.b);
+                return;
             default:
-                c cVar = (c) obj2;
-                fkc fkcVar = (fkc) obj;
-                c.S("getSecretPhrase: ready!");
-                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
-                byte b3 = 2;
-                if (!cVar.c.f(tL_walletState.public_key)) {
-                    if (!tL_walletState.backup_enabled) {
-                        c.m("getSecretPhrase: no server backup!");
-                        fkcVar.a(null, "NO_LOCAL_BACKUP");
-                        break;
-                    } else {
-                        c.S("getSecretPhrase: exportSecretPhrase through password request");
-                        y78.a(cVar.a, new ub((byte) 5), null, null, null, new tp0(cVar, fkcVar, b3), this.c, this.d, new k54((sk4) null, !z ? null : new f65(cVar, fkcVar)));
-                        break;
-                    }
-                } else {
-                    c.S("getSecretPhrase: device has secured phrase, requesting");
-                    s75 s75Var = cVar.c;
-                    byte[] bArr = tL_walletState.public_key;
-                    t62 t62Var = new t62(cVar, fkcVar, z, b3);
-                    if (bArr == null) {
-                        p = "";
-                    } else {
-                        s75Var.getClass();
-                        p = s75.p(bArr);
-                    }
-                    s75.i.execute(new mg2(s75Var, s75Var.l(), p, true, (mkc) t62Var));
-                    break;
-                }
+                throw null;
         }
     }
 
-    public /* synthetic */ xw2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
+    public /* synthetic */ xw2(String str, byte b) {
         this.a = b;
-        this.e = obj;
-        this.f = obj2;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+        this.b = str;
     }
 }

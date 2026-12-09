@@ -1,70 +1,129 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ix8 extends xl {
-    public final /* synthetic */ ProfileActivity W0;
+public final /* synthetic */ class ix8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ix8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.W0 = profileActivity;
+    public /* synthetic */ ix8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.s7;
-        this.W0.N1();
-    }
-
-    @Override // tta
-    public final void setTextColor(int i) {
-        int r1;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.Y5 = i;
-        float f2 = profileActivity.f2() * profileActivity.K5;
-        if (f2 > 0.0f) {
-            i = qo2.f(f2, i, profileActivity.K0[0] ? -1 : -855638017);
-        }
-        int f = qo2.f(profileActivity.U5, i, profileActivity.i2(svb.y6));
-        super.setTextColor(f);
-        hz8 hz8Var = profileActivity.Y6;
-        if (hz8Var == null || hz8Var.c == (r1 = svb.r1(1.4f, svb.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        hz8Var.c = r1;
-        hz8Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.u2();
-        y2b y2bVar = profileActivity.T;
-        if (y2bVar != null) {
-            y2bVar.setTranslationX(f - profileActivity.u2());
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.W0;
-        if (profileActivity.T != null) {
-            ul.M(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        y2b y2bVar = profileActivity.T;
-        if (y2bVar != null) {
-            y2bVar.setTranslationY(f - ul.M(7.0f));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity.P3();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new d49(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
+                    break;
+                }
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.D2();
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.s7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.f1);
+                bundle.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new a89(bundle));
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.s7;
+                profileActivity.T2();
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.s7;
+                profileActivity.O3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.s7;
+                profileActivity.O3();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.s7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof bm3) {
+                            bm3 bm3Var = (bm3) eVar;
+                            tk3 tk3Var = bm3Var.H3;
+                            if (tk3Var != null) {
+                                e fragment = tk3Var.getFragment();
+                                if ((fragment instanceof f8c) && (-((f8c) fragment).a) == profileActivity.a()) {
+                                    bm3Var.H3.a();
+                                }
+                            }
+                        } else if (eVar instanceof kw1) {
+                            if (((kw1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof f8c) {
+                            if ((-((f8c) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.J1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                HashSet hashSet = f8c.s1;
+                profileActivity.presentFragment(f8c.F0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.s7;
+                profileActivity.K2();
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.s7;
+                profileActivity.N3();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.s7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.i3();
+                    break;
+                }
+                break;
+            default:
+                RectF rectF13 = ProfileActivity.s7;
+                profileActivity.h3(view);
+                break;
         }
     }
 }

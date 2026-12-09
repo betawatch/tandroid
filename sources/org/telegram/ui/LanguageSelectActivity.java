@@ -19,14 +19,14 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implements ut7 {
-    public z36 a;
+public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implements zu7 {
+    public f56 a;
     private int autoTranslationPosition;
-    public ce9 b;
-    public z36 c;
-    public j54 d;
+    public hf9 b;
+    public f56 c;
+    public n54 d;
     private int doNotTranslatePosition;
     public ArrayList e;
     public ArrayList f;
@@ -45,16 +45,16 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(svb.A6));
-        hashSet.add(Integer.valueOf(svb.G6));
-        hashSet.add(Integer.valueOf(svb.b7));
-        hashSet.add(Integer.valueOf(svb.d7));
-        hashSet.add(Integer.valueOf(svb.i6));
-        hashSet.add(Integer.valueOf(svb.t8));
-        hashSet.add(Integer.valueOf(svb.A8));
-        hashSet.add(Integer.valueOf(svb.v8));
-        hashSet.add(Integer.valueOf(svb.s8));
-        hashSet.add(Integer.valueOf(svb.d6));
+        hashSet.add(Integer.valueOf(nwb.A6));
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.b7));
+        hashSet.add(Integer.valueOf(nwb.d7));
+        hashSet.add(Integer.valueOf(nwb.i6));
+        hashSet.add(Integer.valueOf(nwb.t8));
+        hashSet.add(Integer.valueOf(nwb.A8));
+        hashSet.add(Integer.valueOf(nwb.v8));
+        hashSet.add(Integer.valueOf(nwb.s8));
+        hashSet.add(Integer.valueOf(nwb.d6));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -64,72 +64,72 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
         char c = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(fg6.M0(2131748801, null));
-        fp5 fp5Var = this.parentLayout;
-        if (fp5Var != null && ((ActionBarLayout) fp5Var).U0) {
+        this.simpleActionBar.setTitle(kh6.M0(2131748792, null));
+        jq5 jq5Var = this.parentLayout;
+        if (jq5Var != null && ((ActionBarLayout) jq5Var).U0) {
             this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mw5(this, b));
-        hta a = this.simpleActionBar.D().a(0, R.drawable.outline_header_search);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rx5(this, b));
+        eua a = this.simpleActionBar.E().a(0, R.drawable.outline_header_search);
         a.N();
-        a.E0 = new u20(this, (byte) 14);
-        a.setSearchFieldHint(fg6.M0(2131745509, null));
-        this.a = new z36(this, context, false, 0 == true ? 1 : 0);
-        this.c = new z36(this, context, c == true ? 1 : 0, 0 == true ? 1 : 0);
+        a.E0 = new z20(this, (byte) 14);
+        a.setSearchFieldHint(kh6.M0(2131745500, null));
+        this.a = new f56(this, context, false, 0 == true ? 1 : 0);
+        this.c = new f56(this, context, c == true ? 1 : 0, 0 == true ? 1 : 0);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        j54 j54Var = new j54(context, null);
-        this.d = j54Var;
-        j54Var.setText(fg6.M0(2131747846, null));
+        n54 n54Var = new n54(context, null);
+        this.d = n54Var;
+        n54Var.setText(kh6.M0(2131747837, null));
         this.d.c();
         this.d.setShowAtCenter(true);
-        ce9 ce9Var = new ce9(context, null);
-        this.b = ce9Var;
-        ce9Var.y1();
+        hf9 hf9Var = new hf9(context, null);
+        this.b = hf9Var;
+        hf9Var.y1();
         this.b.setEmptyView(this.d);
-        this.b.setLayoutManager(new l96(1, false));
+        this.b.setLayoutManager(new ra6(1, false));
         this.b.setSectionsDrawBackground(true);
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
-        y36 y36Var = new y36(this);
-        y36Var.n(400L);
-        y36Var.C = false;
-        y36Var.o(n63.h);
-        this.b.setItemAnimator(y36Var);
-        frameLayout.addView(this.b, n0f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n0f.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new hk4(this, (byte) 8));
-        this.b.setOnItemLongClickListener(new d45((Object) this, (byte) 22));
-        this.b.setOnScrollListener(new lq2(this, (byte) 23));
+        e56 e56Var = new e56(this);
+        e56Var.n(400L);
+        e56Var.C = false;
+        e56Var.o(t63.h);
+        this.b.setItemAnimator(e56Var);
+        frameLayout.addView(this.b, k1f.c(-1.0f, -1));
+        frameLayout.addView(this.d, k1f.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new lk4(this, (byte) 9));
+        this.b.setOnItemLongClickListener(new c35((Object) this, (byte) 23));
+        this.b.setOnScrollListener(new qq2(this, (byte) 24));
         return this.fragmentView;
     }
 
-    @Override // ut7
+    @Override // zu7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != yt7.D4 || this.a == null) {
+        if (i != dv7.D4 || this.a == null) {
             return;
         }
         e0();
-        ul.e3(new v36(this, (byte) 1));
+        bm.f3(new b56(this, (byte) 1));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void e0() {
-        w36 w36Var = new w36(fg6.D0().B, 0 == true ? 1 : 0);
+        c56 c56Var = new c56(kh6.D0().B, 0 == true ? 1 : 0);
         this.f = new ArrayList();
-        this.h = new ArrayList(fg6.D0().K);
-        ArrayList arrayList = fg6.D0().J;
+        this.h = new ArrayList(kh6.D0().K);
+        ArrayList arrayList = kh6.D0().J;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            cg6 cg6Var = (cg6) arrayList.get(i);
-            if (cg6Var.k != Integer.MAX_VALUE) {
-                this.f.add(cg6Var);
+            hh6 hh6Var = (hh6) arrayList.get(i);
+            if (hh6Var.k != Integer.MAX_VALUE) {
+                this.f.add(hh6Var);
             } else {
-                this.h.add(cg6Var);
+                this.h.add(hh6Var);
             }
         }
-        Collections.sort(this.f, w36Var);
-        Collections.sort(this.h, w36Var);
+        Collections.sort(this.f, c56Var);
+        Collections.sort(this.h, c56Var);
     }
 
     public final boolean f0() {
@@ -141,15 +141,15 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ce9 getListViewForSimpleGlass() {
+    public final hf9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new swb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (rwb) null, svb.c7));
-        arrayList.add(new swb(this.b, 0, new Class[]{o36.class}, new String[]{"checkImage"}, (Drawable[]) null, (rwb) null, svb.Bi));
+        arrayList.add(new nxb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.c7));
+        arrayList.add(new nxb(this.b, 0, new Class[]{u46.class}, new String[]{"checkImage"}, (Drawable[]) null, (mxb) null, nwb.Bi));
         return arrayList;
     }
 
@@ -160,36 +160,36 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void i0(int i, View view) {
-        cg6 cg6Var;
+        hh6 hh6Var;
         byte b = 1;
         try {
-            osb osbVar = null;
+            ktb ktbVar = null;
             Object[] objArr = 0;
-            if (view instanceof osb) {
+            if (view instanceof ktb) {
                 boolean z = g0() || f0();
                 int i2 = this.manualTranslationPosition;
-                int i3 = yt7.F1;
+                int i3 = dv7.F1;
                 if (i == i2) {
                     boolean z2 = !g0();
-                    tcc tccVar = getMessagesController().l4;
-                    SharedPreferences.Editor edit = tccVar.n.a4.edit();
-                    tccVar.s = Boolean.valueOf(z2);
+                    ndc ndcVar = getMessagesController().l4;
+                    SharedPreferences.Editor edit = ndcVar.n.a4.edit();
+                    ndcVar.s = Boolean.valueOf(z2);
                     edit.putBoolean("translate_button", z2).apply();
-                    ((osb) view).setChecked(z2);
-                    yt7.f(this.currentAccount).k(i3, new Object[0]);
+                    ((ktb) view).setChecked(z2);
+                    dv7.f(this.currentAccount).k(i3, new Object[0]);
                 } else if (i == this.autoTranslationPosition) {
                     boolean f0 = f0();
                     boolean z3 = !f0;
                     if (!f0 && !getUserConfig().p()) {
-                        showDialog(new tr8((org.telegram.ui.ActionBar.e) this, 13, false));
+                        showDialog(new ys8((org.telegram.ui.ActionBar.e) this, 13, false));
                         return;
                     }
-                    tcc tccVar2 = getMessagesController().l4;
-                    SharedPreferences.Editor edit2 = tccVar2.n.a4.edit();
-                    tccVar2.r = Boolean.valueOf(z3);
+                    ndc ndcVar2 = getMessagesController().l4;
+                    SharedPreferences.Editor edit2 = ndcVar2.n.a4.edit();
+                    ndcVar2.r = Boolean.valueOf(z3);
                     edit2.putBoolean("translate_chat_button", z3).apply();
-                    yt7.f(this.currentAccount).k(i3, new Object[0]);
-                    ((osb) view).setChecked(z3);
+                    dv7.f(this.currentAccount).k(i3, new Object[0]);
+                    ((ktb) view).setChecked(z3);
                 }
                 boolean z4 = g0() || f0();
                 if (z4 != z) {
@@ -200,30 +200,30 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                     for (int i5 = 0; i5 < this.b.getChildCount(); i5++) {
                         View childAt = this.b.getChildAt(i5);
                         this.b.getClass();
-                        if (RecyclerView.S(childAt) == i4 && (childAt instanceof osb)) {
-                            osbVar = (osb) childAt;
+                        if (RecyclerView.S(childAt) == i4 && (childAt instanceof ktb)) {
+                            ktbVar = (ktb) childAt;
                         }
                     }
-                    if (osbVar != null) {
-                        osbVar.setDivider(z4);
+                    if (ktbVar != null) {
+                        ktbVar.setDivider(z4);
                     }
-                    z36 z36Var = this.a;
+                    f56 f56Var = this.a;
                     int i6 = i4 + 1;
                     if (z4) {
-                        z36Var.i(i6);
+                        f56Var.i(i6);
                         return;
                     } else {
-                        z36Var.r(i6);
+                        f56Var.s(i6);
                         return;
                     }
                 }
                 return;
             }
-            if (view instanceof iub) {
-                presentFragment(new gl9());
+            if (view instanceof evb) {
+                presentFragment(new am9());
                 return;
             }
-            if (getParentActivity() == null || this.parentLayout == null || !(view instanceof ntb)) {
+            if (getParentActivity() == null || this.parentLayout == null || !(view instanceof jub)) {
                 return;
             }
             Object[] objArr2 = this.b.getAdapter() == this.c;
@@ -231,47 +231,47 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                 i -= this.r;
             }
             if (objArr2 == true) {
-                cg6Var = (cg6) this.e.get(i);
+                hh6Var = (hh6) this.e.get(i);
             } else if (this.h.isEmpty() || i < 0 || i >= this.h.size()) {
                 if (!this.h.isEmpty()) {
                     i -= this.h.size() + 1;
                 }
-                cg6Var = (cg6) this.f.get(i);
+                hh6Var = (hh6) this.f.get(i);
             } else {
-                cg6Var = (cg6) this.h.get(i);
+                hh6Var = (hh6) this.h.get(i);
             }
-            cg6 cg6Var2 = cg6Var;
-            if (cg6Var2 != null) {
-                cg6 cg6Var3 = fg6.D0().B;
-                boolean z5 = cg6Var3 == cg6Var2;
-                wd wdVar = new wd(3, null, getParentActivity());
+            hh6 hh6Var2 = hh6Var;
+            if (hh6Var2 != null) {
+                hh6 hh6Var3 = kh6.D0().B;
+                boolean z5 = hh6Var3 == hh6Var2;
+                de deVar = new de(3, null, getParentActivity());
                 if (!z5) {
-                    wdVar.t(500L);
+                    deVar.r(500L);
                 }
-                tcc tccVar3 = getMessagesController().l4;
-                tccVar3.c.clear();
-                tccVar3.e.clear();
-                int c = fg6.D0().c(cg6Var2, true, false, false, true, this.currentAccount, new we7((Object) this, (Object) wdVar, z5, (byte) 25));
+                ndc ndcVar3 = getMessagesController().l4;
+                ndcVar3.c.clear();
+                ndcVar3.e.clear();
+                int c = kh6.D0().c(hh6Var2, true, false, false, true, this.currentAccount, new bg7((Object) this, (Object) deVar, z5, (byte) 25));
                 if (c != 0) {
-                    wdVar.setOnCancelListener(new n11(c, b));
+                    deVar.setOnCancelListener(new s11(c, b));
                 }
-                String str = cg6Var2.f;
-                String str2 = cg6Var3.f;
-                HashSet c0 = gl9.c0();
+                String str = hh6Var2.f;
+                String str2 = hh6Var3.f;
+                HashSet c0 = am9.c0();
                 HashSet hashSet = new HashSet(c0);
                 if (c0.contains(str2) && !c0.contains(str)) {
-                    Collection.-EL.removeIf(hashSet, new x36(str2, objArr == true ? 1 : 0));
+                    Collection.-EL.removeIf(hashSet, new d56(str2, objArr == true ? 1 : 0));
                 }
                 if (str != null && !"null".equals(str)) {
                     hashSet.add(str);
                 }
-                gl9.f0(hashSet, Boolean.FALSE);
-                qh7.s1(this.currentAccount).l4.g();
-                qh7.s1(this.currentAccount).l4.i();
-                tcc.Q = null;
+                am9.f0(hashSet, Boolean.FALSE);
+                xi7.s1(this.currentAccount).l4.g();
+                xi7.s1(this.currentAccount).l4.i();
+                ndc.Q = null;
             }
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
         }
     }
 
@@ -280,82 +280,82 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
         return true;
     }
 
-    public final void j0(cg6 cg6Var) {
-        fg6 D0 = fg6.D0();
+    public final void j0(hh6 hh6Var) {
+        kh6 D0 = kh6.D0();
         int i = this.currentAccount;
-        if (cg6Var.d != null) {
-            if (!cg6Var.i() || cg6Var.k == Integer.MAX_VALUE) {
-                if (D0.B == cg6Var) {
-                    cg6 F0 = D0.z.getLanguage() != null ? D0.F0(D0.z.getLanguage()) : null;
+        if (hh6Var.d != null) {
+            if (!hh6Var.i() || hh6Var.k == Integer.MAX_VALUE) {
+                if (D0.B == hh6Var) {
+                    hh6 F0 = D0.z.getLanguage() != null ? D0.F0(D0.z.getLanguage()) : null;
                     if (F0 == null) {
-                        F0 = D0.F0(fg6.H0(D0.z));
+                        F0 = D0.F0(kh6.H0(D0.z));
                     }
                     if (F0 == null) {
                         F0 = D0.F0("en");
                     }
                     D0.d(F0, true, false, i);
                 }
-                D0.K.remove(cg6Var);
-                D0.L.remove(cg6Var);
-                D0.M.remove(cg6Var.b());
-                D0.O.remove(cg6Var);
-                D0.J.remove(cg6Var);
-                D0.N.remove(cg6Var.b());
-                new File(cg6Var.d).delete();
+                D0.K.remove(hh6Var);
+                D0.L.remove(hh6Var);
+                D0.M.remove(hh6Var.b());
+                D0.O.remove(hh6Var);
+                D0.J.remove(hh6Var);
+                D0.N.remove(hh6Var.b());
+                new File(hh6Var.d).delete();
                 D0.a1();
                 e0();
                 ArrayList arrayList = this.e;
                 if (arrayList != null) {
-                    arrayList.remove(cg6Var);
+                    arrayList.remove(hh6Var);
                 }
-                z36 z36Var = this.a;
-                if (z36Var != null) {
-                    z36Var.f();
+                f56 f56Var = this.a;
+                if (f56Var != null) {
+                    f56Var.f();
                 }
-                z36 z36Var2 = this.c;
-                if (z36Var2 != null) {
-                    z36Var2.f();
+                f56 f56Var2 = this.c;
+                if (f56Var2 != null) {
+                    f56Var2.f();
                 }
             }
         }
     }
 
     public final boolean k0(int i, View view) {
-        cg6 cg6Var;
+        hh6 hh6Var;
         try {
-            if (getParentActivity() != null && this.parentLayout != null && (view instanceof ntb)) {
+            if (getParentActivity() != null && this.parentLayout != null && (view instanceof jub)) {
                 boolean z = this.b.getAdapter() == this.c;
                 if (!z) {
                     i -= this.r;
                 }
                 if (z) {
-                    cg6Var = (cg6) this.e.get(i);
+                    hh6Var = (hh6) this.e.get(i);
                 } else if (this.h.isEmpty() || i < 0 || i >= this.h.size()) {
                     if (!this.h.isEmpty()) {
                         i -= this.h.size() + 1;
                     }
-                    cg6Var = (cg6) this.f.get(i);
+                    hh6Var = (hh6) this.f.get(i);
                 } else {
-                    cg6Var = (cg6) this.h.get(i);
+                    hh6Var = (hh6) this.h.get(i);
                 }
-                if (cg6Var != null && cg6Var.d != null && (!cg6Var.i() || cg6Var.k == Integer.MAX_VALUE)) {
+                if (hh6Var != null && hh6Var.d != null && (!hh6Var.i() || hh6Var.k == Integer.MAX_VALUE)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    wd wdVar = alertDialog$Builder.a;
-                    wdVar.S = fg6.M0(2131751489, null);
-                    wdVar.U = ul.U2(fg6.a0("DeleteLocalizationText", null, 2131751490, cg6Var.a));
-                    alertDialog$Builder.j(fg6.M0(2131751556, null), new c64(this, cg6Var, (byte) 10));
-                    alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-                    showDialog(wdVar);
-                    TextView textView = (TextView) wdVar.f(-1);
+                    de deVar = alertDialog$Builder.a;
+                    deVar.S = kh6.M0(2131751489, null);
+                    deVar.U = bm.V2(kh6.a0("DeleteLocalizationText", null, 2131751490, hh6Var.a));
+                    alertDialog$Builder.j(kh6.M0(2131751556, null), new g64(this, hh6Var, (byte) 10));
+                    alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                    showDialog(deVar);
+                    TextView textView = (TextView) deVar.d(-1);
                     if (textView != null) {
-                        qwb.X(textView, svb.q7, null);
+                        lxb.X(textView, nwb.q7, null);
                     }
                     return true;
                 }
             }
             return false;
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
             return true;
         }
     }
@@ -369,7 +369,7 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
 
     public final void m0(String str) {
         if (str != null) {
-            Utilities.g.b(new uh5(this, str, (byte) 19));
+            Utilities.g.b(new ui5(this, str, (byte) 22));
             return;
         }
         this.e = null;
@@ -381,60 +381,60 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
 
     public final void n0() {
         if (this.simpleActionBar != null) {
-            String M0 = fg6.M0(2131748801, null);
+            String M0 = kh6.M0(2131748792, null);
             if (!TextUtils.equals(this.simpleActionBar.getTitle(), M0)) {
-                ata ataVar = this.simpleActionBar;
-                n63 n63Var = n63.h;
-                if (ataVar.N()) {
-                    ataVar.c.e(M0, true, 350L, n63Var);
+                xta xtaVar = this.simpleActionBar;
+                t63 t63Var = t63.h;
+                if (xtaVar.N()) {
+                    xtaVar.c.e(M0, true, 350L, t63Var);
                 } else {
-                    ataVar.setTitle(M0);
+                    xtaVar.setTitle(M0);
                 }
             }
         }
-        z36 z36Var = this.a;
-        if (z36Var != null) {
-            z36Var.m(0, z36Var.b());
+        f56 f56Var = this.a;
+        if (f56Var != null) {
+            f56Var.m(0, f56Var.b());
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
-        fg6 D0 = fg6.D0();
+        kh6 D0 = kh6.D0();
         int i = this.currentAccount;
         byte b = 0;
-        v36 v36Var = new v36(this, b);
-        String j0 = fg6.j0();
-        if (qh7.s1(i).n4.E1.f() > 0) {
-            if (qh7.e1().getBoolean("langpack_patched" + j0, false) || D0.Q) {
+        b56 b56Var = new b56(this, b);
+        String j0 = kh6.j0();
+        if (xi7.s1(i).n4.E1.f() > 0) {
+            if (xi7.e1().getBoolean("langpack_patched" + j0, false) || D0.Q) {
                 return;
             }
             D0.Q = true;
-            D0.Z0(i, null, true, new vf6(D0, j0, v36Var, b));
+            D0.Z0(i, null, true, new ah6(D0, j0, b56Var, b));
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         e0();
-        fg6.D0().V0(this.currentAccount, false);
-        yt7.e().b(this, yt7.D4);
+        kh6.D0().V0(this.currentAccount, false);
+        dv7.e().b(this, dv7.D4);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        yt7.e().n(this, yt7.D4);
+        dv7.e().n(this, dv7.D4);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        z36 z36Var = this.a;
-        if (z36Var != null) {
-            z36Var.f();
+        f56 f56Var = this.a;
+        if (f56Var != null) {
+            f56Var.f();
         }
     }
 

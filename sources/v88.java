@@ -1,83 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class v88 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ int[] d;
+public final class v88 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v88(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = ul.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
-            }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
-        }
-        this.a = false;
-        super.onMeasure(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public void setChecked(boolean z) {
+        this.c.setVisibility(z ? 0 : 4);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

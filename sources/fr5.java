@@ -1,190 +1,206 @@
 // default package
 
-import android.graphics.drawable.Drawable;
 import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class fr5 {
-    public final /* synthetic */ rr5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public r5a h;
-    public sr5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public er5 s;
-    public mr5 t;
-    public gr5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+public final class fr5 implements vl7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+    public final int f;
 
-    public fr5(rr5 rr5Var) {
-        this.A = rr5Var;
+    public fr5(int i, String str, String str2, String str3, boolean z, int i2) {
+        p5f.f(i2 == -1 || i2 > 0);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
     }
 
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
-        }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.A(i), this);
-    }
-
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.A(i));
-                }
-                i2--;
-            }
-            i2++;
-        }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                sr5 sr5Var = this.i;
-                if (sr5Var.f != null) {
-                    df4.H(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (sr5Var.i != null) {
-                    df4.H(this.o).g(this.i.i);
-                } else if (sr5Var.h != null) {
-                    df4.H(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (sr5Var.v != null) {
-                    df4.H(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            gr5 gr5Var = this.u;
-            if (gr5Var != null) {
-                rr5 rr5Var = this.A;
-                if (i == 1) {
-                    rr5Var.q.a(gr5Var);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static fr5 d(Map map) {
+        boolean z;
+        int i;
+        List list;
+        String str;
+        List list2;
+        String str2;
+        List list3;
+        String str3;
+        List list4;
+        boolean z2;
+        List list5;
+        int i2;
+        List list6 = (List) map.get("icy-br");
+        boolean z3 = true;
+        int i3 = -1;
+        if (list6 != null) {
+            String str4 = (String) list6.get(0);
+            try {
+                i2 = Integer.parseInt(str4) * 1000;
+                if (i2 > 0) {
+                    z = true;
                 } else {
-                    ((dr3) rr5Var.p.b).remove(gr5Var);
-                    uy2 uy2Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        uy2Var.getClass();
-                    } else {
-                        ((dr3) uy2Var.b).remove(runnable);
-                    }
-                }
-                gr5 gr5Var2 = this.u;
-                synchronized (gr5Var2.b) {
                     try {
-                        gr5Var2.d = true;
-                        Thread thread = gr5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
+                        ood.f("IcyHeaders", "Invalid bitrate: " + str4);
+                        z = false;
+                        i2 = -1;
+                    } catch (NumberFormatException unused) {
+                        nq1.t("Invalid bitrate header: ", str4, "IcyHeaders");
+                        z = false;
+                        i = i2;
+                        list = (List) map.get("icy-genre");
+                        if (list == null) {
                         }
-                    } catch (Exception unused) {
+                        list2 = (List) map.get("icy-name");
+                        if (list2 == null) {
+                        }
+                        list3 = (List) map.get("icy-url");
+                        if (list3 == null) {
+                        }
+                        list4 = (List) map.get("icy-pub");
+                        if (list4 == null) {
+                        }
+                        list5 = (List) map.get("icy-metaint");
+                        if (list5 != null) {
+                        }
+                        int i4 = i3;
+                        if (z) {
+                        }
                     }
                 }
-                this.u = null;
+            } catch (NumberFormatException unused2) {
+                i2 = -1;
             }
-            mr5 mr5Var = this.t;
-            if (mr5Var != null) {
-                this.A.n.remove(mr5Var);
-                this.t.cancel(true);
-                this.t = null;
+            i = i2;
+        } else {
+            z = false;
+            i = -1;
+        }
+        list = (List) map.get("icy-genre");
+        if (list == null) {
+            str = (String) list.get(0);
+            z = true;
+        } else {
+            str = null;
+        }
+        list2 = (List) map.get("icy-name");
+        if (list2 == null) {
+            str2 = (String) list2.get(0);
+            z = true;
+        } else {
+            str2 = null;
+        }
+        list3 = (List) map.get("icy-url");
+        if (list3 == null) {
+            str3 = (String) list3.get(0);
+            z = true;
+        } else {
+            str3 = null;
+        }
+        list4 = (List) map.get("icy-pub");
+        if (list4 == null) {
+            z2 = ((String) list4.get(0)).equals("1");
+            z = true;
+        } else {
+            z2 = false;
+        }
+        list5 = (List) map.get("icy-metaint");
+        if (list5 != null) {
+            String str5 = (String) list5.get(0);
+            try {
+                int parseInt = Integer.parseInt(str5);
+                if (parseInt > 0) {
+                    i3 = parseInt;
+                } else {
+                    try {
+                        ood.f("IcyHeaders", "Invalid metadata interval: " + str5);
+                        z3 = z;
+                    } catch (NumberFormatException unused3) {
+                        i3 = parseInt;
+                        nq1.t("Invalid metadata interval: ", str5, "IcyHeaders");
+                        int i42 = i3;
+                        if (z) {
+                        }
+                    }
+                }
+                z = z3;
+            } catch (NumberFormatException unused4) {
             }
-            er5 er5Var = this.s;
-            if (er5Var != null) {
-                this.A.o.remove(er5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(rr5.j(this.d));
-            }
+        }
+        int i422 = i3;
+        if (z) {
+            return new fr5(i, str, str2, str3, z2, i422);
+        }
+        return null;
+    }
+
+    @Override // vl7
+    public final ur4 a() {
+        return null;
+    }
+
+    @Override // vl7
+    public final void b(ez6 ez6Var) {
+        String str = this.c;
+        if (str != null) {
+            ez6Var.H = str;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            ez6Var.F = str2;
         }
     }
 
-    public final void c(Drawable drawable, String str) {
-        fr5 fr5Var;
-        rr5 rr5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            fr5Var = this;
-            ul.e3(new r05((Object) fr5Var, (Object) drawable, (Object) new ArrayList(arrayList2), (Object) new ArrayList(arrayList), (Object) str, (byte) 8));
-        } else {
-            fr5Var = this;
+    @Override // vl7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            rr5Var = fr5Var.A;
-            if (i >= size) {
-                break;
+        if (obj != null && fr5.class == obj.getClass()) {
+            fr5 fr5Var = (fr5) obj;
+            if (this.a == fr5Var.a && Objects.equals(this.b, fr5Var.b) && Objects.equals(this.c, fr5Var.c) && Objects.equals(this.d, fr5Var.d) && this.e == fr5Var.e && this.f == fr5Var.f) {
+                return true;
             }
-            rr5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(fr5Var.m));
-            i++;
         }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = fr5Var.e;
-        if (str2 != null) {
-            rr5Var.g.remove(str2);
-        }
-        String str3 = fr5Var.e;
-        if (str3 != null) {
-            rr5Var.h.remove(str3);
-        }
-        String str4 = fr5Var.d;
-        if (str4 != null) {
-            rr5Var.i.remove(str4);
-            rr5Var.j.remove(rr5.j(fr5Var.d));
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = (527 + this.a) * 31;
+        String str = this.b;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.c;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.d;
+        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
+
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

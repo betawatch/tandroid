@@ -1,16 +1,20 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class he0 {
-    public Class a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class he0 extends hz2 {
+    public Object[] a;
     public int b;
-    public TLRPC.Chat c;
-    public TLRPC.User d;
-    public TLRPC.TL_forumTopic e;
-    public long f;
-    public int g;
-    public int h;
+    public int c;
+    public /* synthetic */ Object d;
+    public int e;
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.e |= TLObject.FLAG_31;
+        return r1e.c(null, this);
+    }
 }

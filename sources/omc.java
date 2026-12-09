@@ -1,285 +1,92 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class omc extends Drawable {
-    public static final int[] r = {10, 7, 26, 16, 10, 25};
-    public final Paint a;
-    public final TextPaint b;
-    private Path c;
-    public boolean d;
-    public final boolean e;
-    private Path f;
-    public int g;
-    public float h;
-    public float i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public long m;
-    public nmc n;
-    public long o;
-    public String p;
-    public float q;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class omc {
+    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
+    public static final omc[] f = a();
+    public final byte a;
+    public final int[] b;
+    public final nj0[] c;
+    public final int d;
 
-    public omc(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.c = new Path();
-        this.q = 1.0f;
-        this.e = z;
-        paint.setColor(-1);
-        textPaint.setColor(-1);
-        textPaint.setTextSize(ul.M(12.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.c.reset();
-        int i = 0;
-        while (true) {
-            Path path = this.c;
-            if (i >= 3) {
-                path.close();
-                return;
-            }
-            int[] iArr = r;
-            int i2 = i << 1;
-            if (i == 0) {
-                path.moveTo(ul.M(iArr[i2]), ul.M(iArr[i2 + 1]));
-            } else {
-                path.lineTo(ul.M(iArr[i2]), ul.M(iArr[i2 + 1]));
-            }
-            i++;
+    /* JADX WARN: Multi-variable type inference failed */
+    public omc(int i, int[] iArr, nj0... nj0VarArr) {
+        this.a = i;
+        this.b = iArr;
+        this.c = nj0VarArr;
+        nj0 nj0Var = nj0VarArr[0];
+        byte b = nj0Var.a;
+        int i2 = 0;
+        for (nmc nmcVar : (nmc[]) nj0Var.b) {
+            i2 += (nmcVar.b + b) * nmcVar.a;
         }
+        this.d = i2;
     }
 
-    public final void a() {
-        nmc nmcVar = this.n;
-        if (nmcVar != null) {
-            nmcVar.invalidate();
-        } else {
-            invalidateSelf();
-        }
+    public static omc[] a() {
+        int i = 10;
+        omc omcVar = new omc(1, new int[0], new nj0(7, new nmc[]{new nmc(1, 19)}), new nj0(i, new nmc[]{new nmc(1, 16)}), new nj0(13, new nmc[]{new nmc(1, 13)}), new nj0(17, new nmc[]{new nmc(1, 9)}));
+        int i2 = 22;
+        omc omcVar2 = new omc(2, new int[]{6, 18}, new nj0(i, new nmc[]{new nmc(1, 34)}), new nj0(16, new nmc[]{new nmc(1, 28)}), new nj0(i2, new nmc[]{new nmc(1, 22)}), new nj0(28, new nmc[]{new nmc(1, 16)}));
+        int i3 = 26;
+        omc omcVar3 = new omc(3, new int[]{6, 22}, new nj0(15, new nmc[]{new nmc(1, 55)}), new nj0(i3, new nmc[]{new nmc(1, 44)}), new nj0(18, new nmc[]{new nmc(2, 17)}), new nj0(i2, new nmc[]{new nmc(2, 13)}));
+        omc omcVar4 = new omc(4, new int[]{6, 26}, new nj0(20, new nmc[]{new nmc(1, 80)}), new nj0(18, new nmc[]{new nmc(2, 32)}), new nj0(i3, new nmc[]{new nmc(2, 24)}), new nj0(16, new nmc[]{new nmc(4, 9)}));
+        omc omcVar5 = new omc(5, new int[]{6, 30}, new nj0(i3, new nmc[]{new nmc(1, dv7.s1)}), new nj0(24, new nmc[]{new nmc(2, 43)}), new nj0(18, new nmc[]{new nmc(2, 15), new nmc(2, 16)}), new nj0(22, new nmc[]{new nmc(2, 11), new nmc(2, 12)}));
+        omc omcVar6 = new omc(6, new int[]{6, 34}, new nj0(18, new nmc[]{new nmc(2, 68)}), new nj0(16, new nmc[]{new nmc(4, 27)}), new nj0(24, new nmc[]{new nmc(4, 19)}), new nj0(28, new nmc[]{new nmc(4, 15)}));
+        omc omcVar7 = new omc(7, new int[]{6, 22, 38}, new nj0(20, new nmc[]{new nmc(2, 78)}), new nj0(18, new nmc[]{new nmc(4, 31)}), new nj0(18, new nmc[]{new nmc(2, 14), new nmc(4, 15)}), new nj0(26, new nmc[]{new nmc(4, 13), new nmc(1, 14)}));
+        int i4 = 22;
+        omc omcVar8 = new omc(8, new int[]{6, 24, 42}, new nj0(24, new nmc[]{new nmc(2, 97)}), new nj0(i4, new nmc[]{new nmc(2, 38), new nmc(2, 39)}), new nj0(i4, new nmc[]{new nmc(4, 18), new nmc(2, 19)}), new nj0(26, new nmc[]{new nmc(4, 14), new nmc(2, 15)}));
+        omc omcVar9 = new omc(9, new int[]{6, 26, 46}, new nj0(30, new nmc[]{new nmc(2, dv7.A1)}), new nj0(22, new nmc[]{new nmc(3, 36), new nmc(2, 37)}), new nj0(20, new nmc[]{new nmc(4, 16), new nmc(4, 17)}), new nj0(24, new nmc[]{new nmc(4, 12), new nmc(4, 13)}));
+        omc omcVar10 = new omc(10, new int[]{6, 28, 50}, new nj0(18, new nmc[]{new nmc(2, 68), new nmc(2, 69)}), new nj0(26, new nmc[]{new nmc(4, 43), new nmc(1, 44)}), new nj0(24, new nmc[]{new nmc(6, 19), new nmc(2, 20)}), new nj0(28, new nmc[]{new nmc(6, 15), new nmc(2, 16)}));
+        omc omcVar11 = new omc(11, new int[]{6, 30, 54}, new nj0(20, new nmc[]{new nmc(4, 81)}), new nj0(30, new nmc[]{new nmc(1, 50), new nmc(4, 51)}), new nj0(28, new nmc[]{new nmc(4, 22), new nmc(4, 23)}), new nj0(24, new nmc[]{new nmc(3, 12), new nmc(8, 13)}));
+        omc omcVar12 = new omc(12, new int[]{6, 32, 58}, new nj0(24, new nmc[]{new nmc(2, 92), new nmc(2, 93)}), new nj0(22, new nmc[]{new nmc(6, 36), new nmc(2, 37)}), new nj0(26, new nmc[]{new nmc(4, 20), new nmc(6, 21)}), new nj0(28, new nmc[]{new nmc(7, 14), new nmc(4, 15)}));
+        omc omcVar13 = new omc(13, new int[]{6, 34, 62}, new nj0(26, new nmc[]{new nmc(4, dv7.r1)}), new nj0(22, new nmc[]{new nmc(8, 37), new nmc(1, 38)}), new nj0(24, new nmc[]{new nmc(8, 20), new nmc(4, 21)}), new nj0(22, new nmc[]{new nmc(12, 11), new nmc(4, 12)}));
+        omc omcVar14 = new omc(14, new int[]{6, 26, 46, 66}, new nj0(30, new nmc[]{new nmc(3, dv7.z1), new nmc(1, dv7.A1)}), new nj0(24, new nmc[]{new nmc(4, 40), new nmc(5, 41)}), new nj0(20, new nmc[]{new nmc(11, 16), new nmc(5, 17)}), new nj0(24, new nmc[]{new nmc(11, 12), new nmc(5, 13)}));
+        omc omcVar15 = new omc(15, new int[]{6, 26, 48, 70}, new nj0(22, new nmc[]{new nmc(5, 87), new nmc(1, 88)}), new nj0(24, new nmc[]{new nmc(5, 41), new nmc(5, 42)}), new nj0(30, new nmc[]{new nmc(5, 24), new nmc(7, 25)}), new nj0(24, new nmc[]{new nmc(11, 12), new nmc(7, 13)}));
+        omc omcVar16 = new omc(16, new int[]{6, 26, 50, 74}, new nj0(24, new nmc[]{new nmc(5, 98), new nmc(1, 99)}), new nj0(28, new nmc[]{new nmc(7, 45), new nmc(3, 46)}), new nj0(24, new nmc[]{new nmc(15, 19), new nmc(2, 20)}), new nj0(30, new nmc[]{new nmc(3, 15), new nmc(13, 16)}));
+        omc omcVar17 = new omc(17, new int[]{6, 30, 54, 78}, new nj0(28, new nmc[]{new nmc(1, dv7.r1), new nmc(5, dv7.s1)}), new nj0(28, new nmc[]{new nmc(10, 46), new nmc(1, 47)}), new nj0(28, new nmc[]{new nmc(1, 22), new nmc(15, 23)}), new nj0(28, new nmc[]{new nmc(2, 14), new nmc(17, 15)}));
+        omc omcVar18 = new omc(18, new int[]{6, 30, 56, 82}, new nj0(30, new nmc[]{new nmc(5, dv7.E1), new nmc(1, dv7.F1)}), new nj0(26, new nmc[]{new nmc(9, 43), new nmc(4, 44)}), new nj0(28, new nmc[]{new nmc(17, 22), new nmc(1, 23)}), new nj0(28, new nmc[]{new nmc(2, 14), new nmc(19, 15)}));
+        omc omcVar19 = new omc(19, new int[]{6, 30, 58, 86}, new nj0(28, new nmc[]{new nmc(3, dv7.x1), new nmc(4, dv7.y1)}), new nj0(26, new nmc[]{new nmc(3, 44), new nmc(11, 45)}), new nj0(26, new nmc[]{new nmc(17, 21), new nmc(4, 22)}), new nj0(26, new nmc[]{new nmc(9, 13), new nmc(16, 14)}));
+        int i5 = 28;
+        omc omcVar20 = new omc(20, new int[]{6, 34, 62, 90}, new nj0(28, new nmc[]{new nmc(3, dv7.r1), new nmc(5, dv7.s1)}), new nj0(26, new nmc[]{new nmc(3, 41), new nmc(13, 42)}), new nj0(30, new nmc[]{new nmc(15, 24), new nmc(5, 25)}), new nj0(i5, new nmc[]{new nmc(15, 15), new nmc(10, 16)}));
+        omc omcVar21 = new omc(21, new int[]{6, 28, 50, 72, 94}, new nj0(i5, new nmc[]{new nmc(4, dv7.A1), new nmc(4, dv7.B1)}), new nj0(26, new nmc[]{new nmc(17, 42)}), new nj0(28, new nmc[]{new nmc(17, 22), new nmc(6, 23)}), new nj0(30, new nmc[]{new nmc(19, 16), new nmc(6, 17)}));
+        int i6 = 28;
+        int i7 = 28;
+        return new omc[]{omcVar, omcVar2, omcVar3, omcVar4, omcVar5, omcVar6, omcVar7, omcVar8, omcVar9, omcVar10, omcVar11, omcVar12, omcVar13, omcVar14, omcVar15, omcVar16, omcVar17, omcVar18, omcVar19, omcVar20, omcVar21, new omc(22, new int[]{6, 26, 50, 74, 98}, new nj0(i6, new nmc[]{new nmc(2, dv7.v1), new nmc(7, dv7.w1)}), new nj0(i6, new nmc[]{new nmc(17, 46)}), new nj0(30, new nmc[]{new nmc(7, 24), new nmc(16, 25)}), new nj0(24, new nmc[]{new nmc(34, 13)})), new omc(23, new int[]{6, 30, 54, 78, dv7.m1}, new nj0(30, new nmc[]{new nmc(4, dv7.F1), new nmc(5, dv7.G1)}), new nj0(28, new nmc[]{new nmc(4, 47), new nmc(14, 48)}), new nj0(30, new nmc[]{new nmc(11, 24), new nmc(14, 25)}), new nj0(30, new nmc[]{new nmc(16, 15), new nmc(14, 16)})), new omc(24, new int[]{6, 28, 54, 80, dv7.q1}, new nj0(30, new nmc[]{new nmc(6, dv7.B1), new nmc(4, dv7.C1)}), new nj0(28, new nmc[]{new nmc(6, 45), new nmc(14, 46)}), new nj0(30, new nmc[]{new nmc(11, 24), new nmc(16, 25)}), new nj0(30, new nmc[]{new nmc(30, 16), new nmc(2, 17)})), new omc(25, new int[]{6, 32, 58, 84, dv7.u1}, new nj0(26, new nmc[]{new nmc(8, dv7.q1), new nmc(4, dv7.r1)}), new nj0(28, new nmc[]{new nmc(8, 47), new nmc(13, 48)}), new nj0(30, new nmc[]{new nmc(7, 24), new nmc(22, 25)}), new nj0(30, new nmc[]{new nmc(22, 15), new nmc(13, 16)})), new omc(26, new int[]{6, 30, 58, 86, dv7.y1}, new nj0(i7, new nmc[]{new nmc(10, dv7.y1), new nmc(2, dv7.z1)}), new nj0(i7, new nmc[]{new nmc(19, 46), new nmc(4, 47)}), new nj0(28, new nmc[]{new nmc(28, 22), new nmc(6, 23)}), new nj0(30, new nmc[]{new nmc(33, 16), new nmc(4, 17)})), new omc(27, new int[]{6, 34, 62, 90, dv7.C1}, new nj0(30, new nmc[]{new nmc(8, dv7.G1), new nmc(4, 123)}), new nj0(28, new nmc[]{new nmc(22, 45), new nmc(3, 46)}), new nj0(30, new nmc[]{new nmc(8, 23), new nmc(26, 24)}), new nj0(30, new nmc[]{new nmc(12, 15), new nmc(28, 16)})), new omc(28, new int[]{6, 26, 50, 74, 98, dv7.G1}, new nj0(30, new nmc[]{new nmc(3, dv7.B1), new nmc(10, dv7.C1)}), new nj0(28, new nmc[]{new nmc(3, 45), new nmc(23, 46)}), new nj0(30, new nmc[]{new nmc(4, 24), new nmc(31, 25)}), new nj0(30, new nmc[]{new nmc(11, 15), new nmc(31, 16)})), new omc(29, new int[]{6, 30, 54, 78, dv7.m1, dv7.J1}, new nj0(30, new nmc[]{new nmc(7, dv7.A1), new nmc(7, dv7.B1)}), new nj0(28, new nmc[]{new nmc(21, 45), new nmc(7, 46)}), new nj0(30, new nmc[]{new nmc(1, 23), new nmc(37, 24)}), new nj0(30, new nmc[]{new nmc(19, 15), new nmc(26, 16)})), new omc(30, new int[]{6, 26, 52, 78, dv7.o1, dv7.N1}, new nj0(30, new nmc[]{new nmc(5, dv7.z1), new nmc(10, dv7.A1)}), new nj0(28, new nmc[]{new nmc(19, 47), new nmc(10, 48)}), new nj0(30, new nmc[]{new nmc(15, 24), new nmc(25, 25)}), new nj0(30, new nmc[]{new nmc(23, 15), new nmc(25, 16)})), new omc(31, new int[]{6, 30, 56, 82, dv7.s1, dv7.R1}, new nj0(30, new nmc[]{new nmc(13, dv7.z1), new nmc(3, dv7.A1)}), new nj0(28, new nmc[]{new nmc(2, 46), new nmc(29, 47)}), new nj0(30, new nmc[]{new nmc(42, 24), new nmc(1, 25)}), new nj0(30, new nmc[]{new nmc(23, 15), new nmc(28, 16)})), new omc(32, new int[]{6, 34, 60, 86, dv7.w1, dv7.T1}, new nj0(30, new nmc[]{new nmc(17, dv7.z1)}), new nj0(28, new nmc[]{new nmc(10, 46), new nmc(23, 47)}), new nj0(30, new nmc[]{new nmc(10, 24), new nmc(35, 25)}), new nj0(30, new nmc[]{new nmc(19, 15), new nmc(35, 16)})), new omc(33, new int[]{6, 30, 58, 86, dv7.y1, dv7.X1}, new nj0(30, new nmc[]{new nmc(17, dv7.z1), new nmc(1, dv7.A1)}), new nj0(28, new nmc[]{new nmc(14, 46), new nmc(21, 47)}), new nj0(30, new nmc[]{new nmc(29, 24), new nmc(19, 25)}), new nj0(30, new nmc[]{new nmc(11, 15), new nmc(46, 16)})), new omc(34, new int[]{6, 34, 62, 90, dv7.C1, dv7.b2}, new nj0(30, new nmc[]{new nmc(13, dv7.z1), new nmc(6, dv7.A1)}), new nj0(28, new nmc[]{new nmc(14, 46), new nmc(23, 47)}), new nj0(30, new nmc[]{new nmc(44, 24), new nmc(7, 25)}), new nj0(30, new nmc[]{new nmc(59, 16), new nmc(1, 17)})), new omc(35, new int[]{6, 30, 54, 78, dv7.m1, dv7.J1, dv7.f2}, new nj0(30, new nmc[]{new nmc(12, dv7.F1), new nmc(7, dv7.G1)}), new nj0(28, new nmc[]{new nmc(12, 47), new nmc(26, 48)}), new nj0(30, new nmc[]{new nmc(39, 24), new nmc(14, 25)}), new nj0(30, new nmc[]{new nmc(22, 15), new nmc(41, 16)})), new omc(36, new int[]{6, 24, 50, 76, dv7.m1, 128, dv7.j2}, new nj0(30, new nmc[]{new nmc(6, dv7.F1), new nmc(14, dv7.G1)}), new nj0(28, new nmc[]{new nmc(6, 47), new nmc(34, 48)}), new nj0(30, new nmc[]{new nmc(46, 24), new nmc(10, 25)}), new nj0(30, new nmc[]{new nmc(2, 15), new nmc(64, 16)})), new omc(37, new int[]{6, 28, 54, 80, dv7.q1, dv7.P1, dv7.n2}, new nj0(30, new nmc[]{new nmc(17, dv7.G1), new nmc(4, 123)}), new nj0(28, new nmc[]{new nmc(29, 46), new nmc(14, 47)}), new nj0(30, new nmc[]{new nmc(49, 24), new nmc(10, 25)}), new nj0(30, new nmc[]{new nmc(24, 15), new nmc(46, 16)})), new omc(38, new int[]{6, 32, 58, 84, dv7.u1, 136, dv7.r2}, new nj0(30, new nmc[]{new nmc(4, dv7.G1), new nmc(18, 123)}), new nj0(28, new nmc[]{new nmc(13, 46), new nmc(32, 47)}), new nj0(30, new nmc[]{new nmc(48, 24), new nmc(14, 25)}), new nj0(30, new nmc[]{new nmc(42, 15), new nmc(32, 16)})), new omc(39, new int[]{6, 26, 54, 82, dv7.u1, dv7.T1, dv7.v2}, new nj0(30, new nmc[]{new nmc(20, dv7.B1), new nmc(4, dv7.C1)}), new nj0(28, new nmc[]{new nmc(40, 47), new nmc(7, 48)}), new nj0(30, new nmc[]{new nmc(43, 24), new nmc(22, 25)}), new nj0(30, new nmc[]{new nmc(10, 15), new nmc(67, 16)})), new omc(40, new int[]{6, 30, 58, 86, dv7.y1, dv7.X1, dv7.z2}, new nj0(30, new nmc[]{new nmc(19, dv7.C1), new nmc(6, dv7.D1)}), new nj0(28, new nmc[]{new nmc(18, 47), new nmc(31, 48)}), new nj0(30, new nmc[]{new nmc(34, 24), new nmc(34, 25)}), new nj0(30, new nmc[]{new nmc(20, 15), new nmc(61, 16)}))};
     }
 
-    public final void b(boolean z) {
-        boolean z2 = this.d;
-        if (z2 == z && this.h >= 1.0f && this.k) {
-            return;
-        }
-        if (z2 != z) {
-            this.o = 0L;
-            this.p = null;
-        }
-        this.d = z;
-        this.j = true;
-        this.h = 0.0f;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z) {
-        if (this.k != z) {
-            this.k = z;
-            this.p = null;
-            this.o = 0L;
-            this.h = 0.0f;
-        }
-    }
-
-    public final void d(boolean z) {
-        this.l = z;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int width = ((bounds.width() - ul.M(32.0f)) / 2) + bounds.left;
-        int height = ((bounds.height() - ul.M(32.0f)) / 2) + bounds.top;
-        int f = this.d ? to9.f(16.0f, bounds.width() / 4, width) : to9.w(16.0f, bounds.width() / 4, width);
-        canvas.save();
-        if (this.e) {
-            Path path = this.f;
-            if (path == null) {
-                path = new Path();
-                this.f = path;
+    public static omc b(int i) {
+        int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i3 = 0;
+        for (int i4 = 0; i4 < 34; i4++) {
+            int i5 = e[i4];
+            if (i5 == i) {
+                return c(i4 + 7);
             }
-            int i = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
-            if (this.g != i) {
-                path.reset();
-                RectF rectF = ul.P;
-                rectF.set(bounds);
-                this.f.addOval(rectF, Path.Direction.CCW);
-                this.g = i;
-            }
-            canvas.clipPath(this.f);
-        } else {
-            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
-        }
-        boolean z = this.k;
-        TextPaint textPaint = this.b;
-        Paint paint = this.a;
-        if (z) {
-            float f2 = this.h;
-            if (f2 <= 0.7f) {
-                paint.setAlpha((int) (Math.min(1.0f, f2 / 0.3f) * 80.0f));
-                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
-            } else {
-                paint.setAlpha((int) ((1.0f - ((f2 - 0.7f) / 0.3f)) * 80.0f));
-                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
-            }
-        } else {
-            paint.setAlpha((int) (this.i * 80.0f));
-            textPaint.setAlpha((int) (this.i * 255.0f));
-        }
-        canvas.drawCircle(((Math.max(bounds.width(), bounds.height()) / 4) * (this.d ? -1 : 1)) + f, ul.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
-        canvas.restore();
-        String str = this.p;
-        if (str != null) {
-            canvas.drawText(str, (ul.M(32.0f) * (this.d ? -1 : 1)) + f, ul.M(15.0f) + ul.M(32.0f) + height, textPaint);
-        }
-        canvas.save();
-        float f3 = this.q;
-        float f4 = f;
-        float f5 = height;
-        canvas.scale(f3, f3, f4, (ul.M(32.0f) / 2.0f) + f5);
-        if (this.d) {
-            canvas.rotate(180.0f, f4, (ul.M(32.0f) / 2) + height);
-        }
-        canvas.translate(f4, f5);
-        float f6 = this.h;
-        if (f6 <= 0.6f) {
-            int min = f6 < 0.4f ? Math.min(yt7.d4, (int) ((f6 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f6 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min = (int) (min * this.i);
-            }
-            paint.setAlpha(min);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(ul.M(18.0f), 0.0f);
-        float f7 = this.h;
-        if (f7 >= 0.2f && f7 <= 0.8f) {
-            float f8 = f7 - 0.2f;
-            int min2 = f8 < 0.4f ? Math.min(yt7.d4, (int) ((f8 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f8 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min2 = (int) (min2 * this.i);
-            }
-            paint.setAlpha(min2);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(ul.M(18.0f), 0.0f);
-        float f9 = this.h;
-        if (f9 >= 0.4f && f9 <= 1.0f) {
-            float f10 = f9 - 0.4f;
-            int min3 = f10 < 0.4f ? Math.min(yt7.d4, (int) ((f10 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f10 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min3 = (int) (min3 * this.i);
-            }
-            paint.setAlpha(min3);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.restore();
-        if (this.j) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.m;
-            if (j > 17) {
-                j = 17;
-            }
-            this.m = currentTimeMillis;
-            float f11 = this.h;
-            if (f11 < 1.0f) {
-                float f12 = (j / 800.0f) + f11;
-                this.h = f12;
-                if (this.k) {
-                    if (f12 >= 1.0f) {
-                        this.h = 0.0f;
-                        this.j = false;
-                        this.o = 0L;
-                        this.p = null;
-                    }
-                } else if (f12 >= 1.0f) {
-                    if (this.l) {
-                        this.h = 0.0f;
-                    } else {
-                        this.h = 1.0f;
-                    }
-                }
-                a();
-            }
-            if (this.k) {
-                return;
-            }
-            boolean z2 = this.l;
-            float f13 = this.i;
-            if (z2) {
-                if (f13 != 1.0f) {
-                    this.i = f13 + 0.10666667f;
-                    a();
-                }
-            } else if (f13 != 0.0f) {
-                this.i = f13 - 0.10666667f;
-                a();
-            }
-            float f14 = this.i;
-            if (f14 < 0.0f) {
-                this.i = 0.0f;
-            } else if (f14 > 1.0f) {
-                this.i = 1.0f;
+            int bitCount = Integer.bitCount(i5 ^ i);
+            if (bitCount < i2) {
+                i3 = i4 + 7;
+                i2 = bitCount;
             }
         }
-    }
-
-    public final void e(long j) {
-        this.o = j;
-        if (j >= 1000) {
-            this.p = fg6.G((int) (j / 1000), "Seconds", new Object[0]);
-        } else {
-            this.p = null;
+        if (i2 <= 3) {
+            return c(i3);
         }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ul.M(32.0f);
+    public static omc c(int i) {
+        if (i >= 1 && i <= 40) {
+            return f[i - 1];
+        }
+        mc8.i();
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ul.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return ul.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return ul.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final String toString() {
+        return String.valueOf((int) this.a);
     }
 }

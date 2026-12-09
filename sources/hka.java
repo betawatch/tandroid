@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class hka {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
+import org.telegram.tgnet.TLRPC;
 
-    public hka(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hka implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hv0 b;
+    public final /* synthetic */ TLRPC.Document c;
+
+    public /* synthetic */ hka(hv0 hv0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = hv0Var;
+        this.c = document;
     }
 
-    public abstract void a();
-
-    public abstract void b(float f, float f2);
-
-    public hka() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        hv0 hv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                hv0Var.a(str, document);
+                break;
+            default:
+                hv0Var.a(str, document);
+                break;
+        }
     }
 }

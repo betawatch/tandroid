@@ -1,32 +1,109 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vv0 extends gw1 {
-    public boolean Vd;
-    public final /* synthetic */ TLRPC.User Wd;
-    public final /* synthetic */ long Xd;
-    public final /* synthetic */ uw0 Yd;
+public final /* synthetic */ class vv0 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vv0(uw0 uw0Var, Bundle bundle, TLRPC.User user, long j) {
-        super(bundle);
-        this.Yd = uw0Var;
-        this.Wd = user;
-        this.Xd = j;
+    public /* synthetic */ vv0(zw0 zw0Var, boolean[] zArr, xw0 xw0Var, String str) {
+        this.a = (byte) 0;
+        this.c = zw0Var;
+        this.b = zArr;
+        this.d = xw0Var;
+        this.e = str;
     }
 
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Vd) {
-            return;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        boolean[] zArr = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                zw0 zw0Var = (zw0) obj3;
+                xw0 xw0Var = (xw0) obj2;
+                String str = (String) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    zw0Var.u(xw0Var, "requested_chat_failed", zw0.x(str, "req_id"));
+                    break;
+                }
+                break;
+            case 1:
+                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj3;
+                vy0[] vy0VarArr = (vy0[]) obj2;
+                vy0[] vy0VarArr2 = (vy0[]) obj;
+                zArr[0] = true;
+                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
+                if (inputtonconnectoauthsession != null) {
+                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+                    inputtonconnectoauthsessionArr[0] = null;
+                }
+                vy0 vy0Var = vy0VarArr[0];
+                if (vy0Var != null) {
+                    vy0Var.dismiss();
+                    vy0VarArr[0] = null;
+                }
+                ny7.a = null;
+                vy0 vy0Var2 = vy0VarArr2[0];
+                if (vy0Var2 != null) {
+                    vy0Var2.dismiss();
+                    vy0VarArr2[0] = null;
+                    break;
+                }
+                break;
+            case 2:
+                glc glcVar = (glc) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                zkc zkcVar = (zkc) obj;
+                if (glcVar != null && !zArr[0]) {
+                    glcVar.a(Boolean.FALSE);
+                    if (!zArr2[0]) {
+                        zkcVar.a("cancelled", 0L);
+                        zArr2[0] = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                glc glcVar2 = (glc) obj3;
+                boolean[] zArr3 = (boolean[]) obj2;
+                glc glcVar3 = (glc) obj;
+                if (glcVar2 != null && !zArr[0]) {
+                    glcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && glcVar3 != null) {
+                        glcVar3.a("cancelled");
+                        zArr3[0] = true;
+                        break;
+                    }
+                }
+                break;
         }
-        this.Vd = true;
-        h41.b0(this).I(R.raw.contact_check, fg6.a0(null, null, 2131751697, ijc.r(this.Wd)), ul.P2(fg6.a0(null, null, 2131751698, ijc.r(this.Yd.V)), -1, 0, new bu(this, this.Xd, (byte) 3), null)).j();
+    }
+
+    public /* synthetic */ vv0(s5b s5bVar, glc glcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+        this.a = b;
+        this.c = glcVar;
+        this.b = zArr;
+        this.d = zArr2;
+        this.e = obj;
+    }
+
+    public /* synthetic */ vv0(boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, vy0[] vy0VarArr, vy0[] vy0VarArr2) {
+        this.a = (byte) 1;
+        this.b = zArr;
+        this.c = inputtonconnectoauthsessionArr;
+        this.d = vy0VarArr;
+        this.e = vy0VarArr2;
     }
 }

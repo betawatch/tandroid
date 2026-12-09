@@ -1,41 +1,89 @@
 // default package
 
-import android.database.Observable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class je9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class je9 extends gf9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
+
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
+        }
+        ((tu1) this).J(false);
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ke9) ((Observable) this).mObservers.get(size)).a();
+    @Override // mf9
+    public void f() {
+        if (this.c) {
+            this.d = true;
+        } else {
+            super.f();
         }
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ke9) ((Observable) this).mObservers.get(size)).e(i, i2);
+    @Override // mf9
+    public void g(int i) {
+        if (this.c) {
+            return;
+        }
+        super.g(i);
+    }
+
+    @Override // mf9
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
         }
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ke9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+    @Override // mf9
+    public void m(int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        super.m(i, i2);
+    }
+
+    @Override // mf9
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
         }
     }
 
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ke9) ((Observable) this).mObservers.get(size)).d(i, i2);
+    @Override // mf9
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
         }
     }
 
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ke9) ((Observable) this).mObservers.get(size)).f(i, i2);
+    @Override // mf9
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
         }
     }
 }

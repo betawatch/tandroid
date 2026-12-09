@@ -1,32 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a9c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c9c b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class a9c {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public kv9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public /* synthetic */ a9c(c9c c9cVar, byte b) {
-        this.a = b;
-        this.b = c9cVar;
+    public a9c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        c9c c9cVar = this.b;
-        switch (b) {
-            case 0:
-                c9cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c9cVar.h();
-                c9cVar.g();
-                break;
-            default:
-                c9cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                c9cVar.h.invalidate();
-                break;
+    public final synchronized n6c a() {
+        n6c n6cVar;
+        String w = this.b.w();
+        Pattern pattern = n6c.d;
+        n6cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                n6cVar = new n6c(split[0], split[1]);
+            }
         }
+        return n6cVar;
+    }
+
+    public final synchronized void b() {
+        this.b = kv9.j(this.a, this.c);
+    }
+
+    public final synchronized void c(n6c n6cVar) {
+        this.b.z(n6cVar.c);
     }
 }

@@ -1,259 +1,97 @@
 // default package
 
+import android.content.SharedPreferences;
+import android.graphics.Color;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qp3 implements Runnable {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public abstract class qp3 {
+    public static boolean d;
+    public static int e;
+    public static final String[] a = {"hue", "chroma", "light", "haloW", "haloS", "lift", "rimW", "rimB", "speed", "spread", "buttonLean", "iconTint"};
+    public static final float[] b = {150.0f, 0.26f, 0.82f, 1.0f, 1.1f, 0.6f, 1.0f, 1.15f, 1.0f, 40.0f, 0.0f, 0.25f};
+    public static int c = 1;
+    public static final float[] f = new float[12];
+    public static final ArrayList g = new ArrayList();
 
-    public /* synthetic */ qp3(rp3 rp3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = rp3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public static int a(float f2, float f3, float f4) {
+        float f5 = ((f4 % 360.0f) + 360.0f) % 360.0f;
+        float f6 = (f5 < 70.0f || f5 > 135.0f) ? 0.0f : f5 < 85.0f ? (f5 - 70.0f) / 15.0f : f5 > 120.0f ? (135.0f - f5) / 15.0f : 1.0f;
+        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), kwb.B(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00d9  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00e5  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ea  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TL_stories.StoryItem storyItem;
-        SQLiteDatabase sQLiteDatabase;
-        StringBuilder sb;
-        SQLiteCursor queryFinalized;
-        Throwable th;
-        byte b = this.a;
-        r3 = null;
-        r3 = null;
-        r3 = null;
-        r3 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        deb a = null;
-        long j = this.c;
-        int i = this.b;
-        boolean z = this.d;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                rp3 rp3Var = (rp3) obj2;
-                float[] fArr = (float[]) obj;
-                ExecutorService executorService = DictationLid.a;
-                rp3Var.a(z ? fArr : null, j, i);
-                return;
-            case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.C1;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= tL_stories_stories.stories.size()) {
-                            storyItem = null;
-                        } else if (tL_stories_stories.stories.get(i2).id == i) {
-                            storyItem = tL_stories_stories.stories.get(i2);
-                        } else {
-                            i2++;
-                        }
-                    }
-                    if (storyItem != null) {
-                        storyItem.dialogId = j;
-                        e Q = LaunchActivity.Q();
-                        if (Q != null) {
-                            if (Q instanceof xl3) {
-                                try {
-                                    a = deb.a(((xl3) Q).F0.h);
-                                } catch (Exception unused) {
-                                }
-                            }
-                            deb debVar = a;
-                            Q.getOrCreateStoryViewer().z();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(Long.valueOf(j));
-                            if (z) {
-                                Q.getOrCreateStoryViewer().w1 = true;
-                            }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, debVar, false);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                h41.Y().Q(R.raw.error, 36, fg6.M0(2131744202, null)).k(false);
-                return;
-            case 2:
-                gk7 gk7Var = (gk7) obj2;
-                String str2 = (String) obj;
-                if (z) {
-                    try {
-                        sQLiteDatabase = gk7Var.b;
-                        sb = new StringBuilder();
-                        Locale locale = Locale.US;
-                    } catch (SQLiteException e) {
-                        e = e;
-                        queryFinalized = null;
-                        e.printStackTrace();
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized == null) {
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        queryFinalized = null;
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized != null) {
-                        }
-                        throw th;
-                    }
-                    try {
-                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
-                        sb.append(j);
-                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                        try {
-                            try {
-                                r1 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
-                                queryFinalized.dispose();
-                            } catch (SQLiteException e2) {
-                                e = e2;
-                                e.printStackTrace();
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                if (queryFinalized == null) {
-                                    queryFinalized.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            if (queryFinalized != null) {
-                                queryFinalized.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (SQLiteException e3) {
-                        e = e3;
-                        queryFinalized = null;
-                        e.printStackTrace();
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized == null) {
-                        }
-                    } catch (Throwable th4) {
-                        th = th4;
-                        queryFinalized = null;
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized != null) {
-                        }
-                        throw th;
-                    }
-                }
-                int i3 = r1 + i;
-                SQLiteDatabase sQLiteDatabase2 = gk7Var.getMessagesStorage().b;
-                Locale locale2 = Locale.US;
-                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
-                try {
-                    executeFast.bindInteger(1, i3);
-                    executeFast.bindLong(2, j);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (SQLiteException e4) {
-                    e = e4;
-                    sQLitePreparedStatement = executeFast;
-                    queryFinalized = null;
-                    e.printStackTrace();
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized == null) {
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    sQLitePreparedStatement = executeFast;
-                    queryFinalized = null;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized != null) {
-                    }
-                    throw th;
-                }
-            case 3:
-                ((gk7) obj2).F1(this.c, (List) obj, this.d, true, this.b);
-                return;
-            default:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                mkc mkcVar = (mkc) obj;
-                if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
-                    ks7.e(i).g.remove(Long.valueOf(j));
-                }
-                mkcVar.a(tL_error);
-                return;
+    public static int b(double d2) {
+        double max = Math.max(0.0d, Math.min(1.0d, d2));
+        return (int) Math.round((max <= 0.0031308d ? max * 12.92d : (Math.pow(max, 0.4166666666666667d) * 1.055d) - 0.055d) * 255.0d);
+    }
+
+    public static float c(int i) {
+        f();
+        return f[i];
+    }
+
+    public static float d(float f2) {
+        float f3 = ((f2 % 360.0f) + 360.0f) % 360.0f;
+        return f2 - (((f3 < 145.0f || f3 > 205.0f) ? 0.0f : f3 < 160.0f ? (f3 - 145.0f) / 15.0f : f3 > 190.0f ? (205.0f - f3) / 15.0f : 1.0f) * 14.0f);
+    }
+
+    public static double e(double d2) {
+        return d2 <= 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+    }
+
+    public static void f() {
+        if (d) {
+            return;
+        }
+        d = true;
+        SharedPreferences e1 = xi7.e1();
+        e = e1.getInt("dict_glow_day2_preset", 0);
+        e1.getBoolean("dict_glow_day2_contrast", true);
+        c = e1.getInt("dict_glow_day2_rimMode", 1);
+        for (int i = 0; i < 12; i++) {
+            f[i] = e1.getFloat("dict_glow_day2_" + a[i], b[i]);
         }
     }
 
-    public /* synthetic */ qp3(gk7 gk7Var, long j, List list, boolean z, int i) {
-        this.e = gk7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
+    public static int g(float f2, float f3, float f4) {
+        double radians = Math.toRadians(((f4 % 360.0f) + 360.0f) % 360.0f);
+        double d2 = f3;
+        for (int i = 0; i < 24; i++) {
+            double cos = Math.cos(radians) * d2;
+            double sin = Math.sin(radians) * d2;
+            double d3 = f2;
+            double d4 = (0.2158037573d * sin) + (0.3963377774d * cos) + d3;
+            double d5 = (d3 - (0.1055613458d * cos)) - (0.0638541728d * sin);
+            double d6 = (d3 - (cos * 0.0894841775d)) - (sin * 1.291485548d);
+            double d7 = d4 * d4 * d4;
+            double d8 = d5 * d5 * d5;
+            double d9 = d6 * d6 * d6;
+            double d10 = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
+            double d11 = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
+            double d12 = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
+            if (d10 >= -0.001d && d10 <= 1.001d && d11 >= -0.001d && d11 <= 1.001d && d12 >= -0.001d && d12 <= 1.001d) {
+                return Color.rgb(b(d10), b(d11), b(d12));
+            }
+            d2 *= 0.9d;
+        }
+        int b2 = b(f2 * f2 * f2);
+        return Color.rgb(b2, b2, b2);
     }
 
-    public /* synthetic */ qp3(gk7 gk7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = gk7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
+    public static float h(int i) {
+        float[] i2 = i(i);
+        float degrees = (float) Math.toDegrees(Math.atan2(i2[2], i2[1]));
+        return degrees < 0.0f ? degrees + 360.0f : degrees;
     }
 
-    public /* synthetic */ qp3(TLRPC.TL_error tL_error, boolean z, int i, long j, mkc mkcVar) {
-        this.e = tL_error;
-        this.d = z;
-        this.b = i;
-        this.c = j;
-        this.f = mkcVar;
-    }
-
-    public /* synthetic */ qp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public static float[] i(int i) {
+        double e2 = e(Color.red(i) / 255.0d);
+        double e3 = e(Color.green(i) / 255.0d);
+        double e4 = e(Color.blue(i) / 255.0d);
+        double cbrt = Math.cbrt((0.0514459929d * e4) + (0.5363325363d * e3) + (0.4122214708d * e2));
+        double cbrt2 = Math.cbrt((0.1073969566d * e4) + (0.6806995451d * e3) + (0.2119034982d * e2));
+        double cbrt3 = Math.cbrt((e4 * 0.6299787005d) + (e3 * 0.2817188376d) + (e2 * 0.0883024619d));
+        return new float[]{(float) (((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3)), (float) ((0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2))), (float) (((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d))};
     }
 }

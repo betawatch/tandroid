@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jr extends in6 {
-    public final /* synthetic */ kr e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jr(kr krVar) {
-        super(krVar);
-        this.e = krVar;
+public abstract class jr {
+    public static Drawable[] a(TextView textView) {
+        return textView.getCompoundDrawablesRelative();
     }
 
-    @Override // in6, ir
-    public final void r(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // in6, ir
-    public final void s(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    public static void c(TextView textView, Locale locale) {
+        textView.setTextLocale(locale);
     }
 }

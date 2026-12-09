@@ -1,10 +1,118 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public final class x69 {
-    public TLRPC.ShareTheme a;
-    public long b;
+    public final gn2 a;
+    public boolean b;
+    public w69 c;
+    public final gn d;
+    public final gn e;
+    public final gn f;
+    public final gn[] g;
+    public final gn[] h;
+    public final Paint i;
+    private final Path j;
+
+    public x69(gn2 gn2Var) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-8697);
+        paint.setStrokeWidth(bm.M(6.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setShadowLayer(1.0804527E9f, 0.0f, bm.M(3.0f), bm.M(6.0f));
+        this.j = new Path();
+        this.a = gn2Var;
+        t63 t63Var = t63.g;
+        this.d = new gn(0.0f, gn2Var, 0L, 320L, t63Var);
+        this.e = new gn(0.0f, gn2Var, 0L, 160L, t63Var);
+        this.f = new gn(0.0f, gn2Var, 0L, 160L, t63Var);
+        this.g = new gn[]{new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var)};
+        this.h = new gn[]{new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var), new gn(0.0f, gn2Var, 0L, 160L, t63Var)};
+    }
+
+    public final void a(Canvas canvas, RectF rectF) {
+        w69 w69Var = this.c;
+        if (w69Var == null || w69Var.b.length <= 0) {
+            return;
+        }
+        float d = this.d.d(this.b);
+        int i = 0;
+        float e = this.e.e(false, this.c.c);
+        float width = (rectF.width() * e) + rectF.left;
+        float e2 = this.f.e(false, this.c.d);
+        float height = (rectF.height() * e2) + rectF.top;
+        float U1 = bm.U1(0.5f, 1.1f, d);
+        canvas.save();
+        canvas.scale(U1, U1, width, height);
+        if (d > 0.0f) {
+            this.j.rewind();
+            int min = Math.min(4, this.c.b.length);
+            int i2 = 0;
+            while (i2 < min) {
+                int i3 = i2 - 1;
+                if (i3 < 0) {
+                    i3 = min - 1;
+                }
+                int i4 = i2 + 1;
+                int i5 = i4 >= min ? i : i4;
+                w69 w69Var2 = this.c;
+                PointF[] pointFArr = w69Var2.b;
+                PointF pointF = pointFArr[i3];
+                PointF pointF2 = pointFArr[i2];
+                PointF pointF3 = pointFArr[i5];
+                float f = rectF.left;
+                float f2 = d;
+                gn[] gnVarArr = this.g;
+                float f3 = e;
+                float width2 = (rectF.width() * (gnVarArr[i3].e(false, pointF.x - w69Var2.c) + f3)) + f;
+                float f4 = rectF.top;
+                gn[] gnVarArr2 = this.h;
+                float height2 = (rectF.height() * (gnVarArr2[i3].e(false, pointF.y - this.c.d) + e2)) + f4;
+                float width3 = (rectF.width() * (gnVarArr[i2].e(false, pointF2.x - this.c.c) + f3)) + rectF.left;
+                float height3 = (rectF.height() * (gnVarArr2[i2].e(false, pointF2.y - this.c.d) + e2)) + rectF.top;
+                float width4 = (rectF.width() * (gnVarArr[i5].e(false, pointF3.x - this.c.c) + f3)) + rectF.left;
+                float height4 = (rectF.height() * (gnVarArr2[i5].e(false, pointF3.y - this.c.d) + e2)) + rectF.top;
+                this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
+                this.j.lineTo(width3, height3);
+                this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
+                i = 0;
+                i2 = i4;
+                d = f2;
+                e = f3;
+            }
+            int i6 = (int) (d * 255.0f);
+            Paint paint = this.i;
+            paint.setAlpha(i6);
+            canvas.drawPath(this.j, paint);
+        }
+        canvas.restore();
+    }
+
+    public final void b(w69 w69Var) {
+        if (w69Var != null) {
+            this.c = w69Var;
+            float f = w69Var.d;
+            float f2 = w69Var.c;
+            PointF[] pointFArr = w69Var.b;
+            if (!this.b) {
+                this.e.e(true, f2);
+                this.f.e(true, f);
+                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
+                    this.g[i].e(true, pointFArr[i].x - f2);
+                    this.h[i].e(true, pointFArr[i].y - f);
+                }
+            }
+        }
+        this.b = w69Var != null;
+        this.a.run();
+    }
 }

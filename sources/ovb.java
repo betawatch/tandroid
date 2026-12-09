@@ -1,60 +1,77 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ovb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ovb extends isc implements TextureView.SurfaceTextureListener {
+    public pvb M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    public ovb(float f, float f2, float f3, float f4) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = ul.M(f);
-        float M2 = ul.M(f2);
-        float M3 = ul.M(f3);
-        float M4 = ul.M(f4);
+    public ovb(String str) {
+        super(str);
+        this.N = new Object();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = ul.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    @Override // isc
+    public final void g(float f) {
+        synchronized (this.N) {
+            this.O = f == 0.0f;
         }
-        canvas.drawPath(this.a, svb.z);
+        super.g(f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    @Override // isc, org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    pvb pvbVar = this.M;
+                    if (pvbVar != null) {
+                        pvbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
+        }
+        super.onFrame(videoFrame);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new wp3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
     }
 
-    public ovb(float f, float f2) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = ul.M(f);
-        float M2 = ul.M(f2);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

@@ -1,9 +1,11 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class wr5 {
-    public abstract void a(ImageReceiver imageReceiver);
+public interface wr5 extends Closeable, a96, q18 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @xz7(r86.ON_DESTROY)
+    void close();
 }

@@ -1,73 +1,119 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class sbd {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
-    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
-    public static final /* synthetic */ long d;
-    public static final /* synthetic */ long e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
-    private volatile /* synthetic */ int consumerIndex$volatile;
-    private volatile /* synthetic */ Object lastScheduledTask$volatile;
-    private volatile /* synthetic */ int producerIndex$volatile;
+    public static final sbd b;
+    public final pbd a;
 
     static {
-        Unsafe unsafe = wx.a;
-        f = unsafe.objectFieldOffset(sbd.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(sbd.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(sbd.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(sbd.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(sbd.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(sbd.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            b = obd.s;
+        } else if (i >= 30) {
+            b = nbd.r;
+        } else {
+            b = pbd.b;
+        }
+    }
+
+    public sbd(WindowInsets windowInsets) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            this.a = new obd(this, windowInsets);
+            return;
+        }
+        if (i >= 30) {
+            this.a = new nbd(this, windowInsets);
+            return;
+        }
+        if (i >= 29) {
+            this.a = new mbd(this, windowInsets);
+        } else if (i >= 28) {
+            this.a = new lbd(this, windowInsets);
+        } else {
+            this.a = new kbd(this, windowInsets);
+        }
+    }
+
+    public static yv5 e(yv5 yv5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, yv5Var.a - i);
+        int max2 = Math.max(0, yv5Var.b - i2);
+        int max3 = Math.max(0, yv5Var.c - i3);
+        int max4 = Math.max(0, yv5Var.d - i4);
+        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? yv5Var : yv5.b(max, max2, max3, max4);
+    }
+
+    public static sbd h(View view, WindowInsets windowInsets) {
+        windowInsets.getClass();
+        sbd sbdVar = new sbd(windowInsets);
+        if (view != null && view.isAttachedToWindow()) {
+            WeakHashMap weakHashMap = aqc.a;
+            sbd a = tpc.a(view);
+            pbd pbdVar = sbdVar.a;
+            pbdVar.r(a);
+            pbdVar.d(view.getRootView());
+            pbdVar.t(view.getWindowSystemUiVisibility());
+        }
+        return sbdVar;
     }
 
     public final int a() {
-        return wx.a.getIntVolatile(this, g) - wx.a.getIntVolatile(this, e);
+        return this.a.k().d;
     }
 
-    public final mrb b() {
-        mrb mrbVar;
-        while (true) {
-            Unsafe unsafe = wx.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & yt7.K1;
-            sbd sbdVar = this;
-            if (unsafe.compareAndSwapInt(sbdVar, j, intVolatile, intVolatile + 1) && (mrbVar = (mrb) sbdVar.a.getAndSet(i, null)) != null) {
-                if (mrbVar.b) {
-                    c.decrementAndGet(sbdVar);
-                }
-                return mrbVar;
-            }
-            this = sbdVar;
+    public final int b() {
+        return this.a.k().a;
+    }
+
+    public final int c() {
+        return this.a.k().c;
+    }
+
+    public final int d() {
+        return this.a.k().b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof sbd) {
+            return Objects.equals(this.a, ((sbd) obj).a);
+        }
+        return false;
     }
 
-    public final mrb c(int i, boolean z) {
-        int i2 = i & yt7.K1;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        mrb mrbVar = (mrb) atomicReferenceArray.get(i2);
-        if (mrbVar != null && mrbVar.b == z) {
-            while (!atomicReferenceArray.compareAndSet(i2, mrbVar, null)) {
-                if (atomicReferenceArray.get(i2) != mrbVar) {
-                }
-            }
-            if (z) {
-                c.decrementAndGet(this);
-            }
-            return mrbVar;
+    public final sbd f(int i, int i2, int i3, int i4) {
+        int i5 = Build.VERSION.SDK_INT;
+        ibd hbdVar = i5 >= 34 ? new hbd(this) : i5 >= 30 ? new gbd(this) : i5 >= 29 ? new fbd(this) : new ebd(this);
+        hbdVar.g(yv5.b(i, i2, i3, i4));
+        return hbdVar.b();
+    }
+
+    public final WindowInsets g() {
+        pbd pbdVar = this.a;
+        if (pbdVar instanceof jbd) {
+            return ((jbd) pbdVar).c;
         }
         return null;
+    }
+
+    public final int hashCode() {
+        pbd pbdVar = this.a;
+        if (pbdVar == null) {
+            return 0;
+        }
+        return pbdVar.hashCode();
+    }
+
+    public sbd() {
+        this.a = new pbd(this);
     }
 }

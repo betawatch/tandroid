@@ -1,137 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class pm3 extends hhc {
-    public final int Q;
-    public final int R;
-    public final boolean S;
-    public final om3 T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public boolean X;
-    public boolean Y;
-    public final SpannableStringBuilder Z;
-    public int a0;
-    public int b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final km3 i0;
-    public boolean j0;
-    public final cm3 k0;
+public final /* synthetic */ class pm3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    public pm3(ce9 ce9Var, Context context, int i, int i2, boolean z, nvb nvbVar) {
-        super(ce9Var, context, i, 0, true, null, nvbVar);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.i0 = new km3(this, (byte) 0);
-        this.j0 = true;
-        this.k0 = new cm3(this, (byte) 1);
-        this.w = new ga2(this, (byte) 19);
-        this.Q = i;
-        this.R = i2;
-        this.S = z;
-        this.T = new om3(i, new km3(this, (byte) 1));
-        this.Z = ul.F2(ul.P2(fg6.M0(2131754162, null), -1, 0, new kf0(this, nvbVar, context), null), true);
-        O(false);
-        yw6.d0(i).P0(true);
+    public /* synthetic */ pm3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    public final void W() {
-        boolean isEmpty = TextUtils.isEmpty(this.h0);
-        ce9 ce9Var = this.d;
-        if (isEmpty) {
-            if (!this.j0) {
-                if (ce9Var != null) {
-                    for (int i = 0; i < ce9Var.getChildCount(); i++) {
-                        if (!(ce9Var.getChildAt(i) instanceof wn4)) {
-                        }
-                    }
-                }
-            }
-            this.T.a();
-            break;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                bm.f3(new nm3((tm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                bm.f3(new nm3((vm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                bm.f3(new nm3((qfa) obj2, tLObject, (cfa) obj, this.d, this.b));
+                break;
+            case 3:
+                bm.f3(new nm3((j5b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                break;
         }
-        if (this.e0 && !this.c0 && ce9Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= ce9Var.getChildCount()) {
-                    break;
-                }
-                if (!(ce9Var.getChildAt(i2) instanceof wn4)) {
-                    i2++;
-                } else if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
-                    X(true);
-                }
-            }
-        }
-        this.j0 = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void X(boolean z) {
-        this.c0 = true;
-        int i = this.g0 + 1;
-        this.g0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = false;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
-        }
-        tL_messages_searchGlobal.q = this.h0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
-        if (z) {
-            ArrayList arrayList = this.W;
-            if (!arrayList.isEmpty()) {
-                k97 k97Var = (k97) f10.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.f0;
-                tL_messages_searchGlobal.offset_id = k97Var.f1();
-                if (k97Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = qh7.s1(i3).m1(k97Var.k.peer_id);
-                }
-                ul.f3(new vt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-                if (z) {
-                    this.d0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 30;
-                    tL_contacts_search.bots = true;
-                    tL_contacts_search.q = this.h0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new sc((byte) 0), new lg2(this, tL_contacts_search, (byte) 11));
-                    return;
-                }
-                return;
-            }
-        }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        ul.f3(new vt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-        if (z) {
-        }
+    public /* synthetic */ pm3(qfa qfaVar, cfa cfaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = qfaVar;
+        this.c = cfaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ pm3(j5b j5bVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = j5bVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ pm3(bic bicVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = bicVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
     }
 }

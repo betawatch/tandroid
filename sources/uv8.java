@@ -1,38 +1,45 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public enum uv8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+public final /* synthetic */ class uv8 implements py4, xe9, zh5 {
+    public final /* synthetic */ xv8 a;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    public /* synthetic */ uv8(xv8 xv8Var) {
+        this.a = xv8Var;
+    }
 
-    uv8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // zh5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        this.a.a0();
+    }
+
+    @Override // xe9
+    public final boolean d(int i, View view) {
+        xv8 xv8Var = this.a;
+        if (i < xv8Var.r || i >= xv8Var.s) {
+            return false;
+        }
+        if (!xv8Var.E) {
+            throw null;
+        }
+        xv8Var.Z(Long.valueOf(xv8Var.getMessagesController().z0.keyAt(i - xv8Var.r)), view);
+        return true;
+    }
+
+    @Override // py4
+    public final Object h(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(nwb.r1(0.12f, nwb.x0(null, nwb.p7, false)));
+        }
+        return null;
     }
 }

@@ -1,17 +1,38 @@
 // default package
 
-import android.util.DisplayMetrics;
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ds extends m96 {
-    @Override // m96
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return ul.M(16.0f) + (i3 - i);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ds implements IntSupplier {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ds(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // m96
-    public final float l(DisplayMetrics displayMetrics) {
-        return super.l(displayMetrics) * 3.0f;
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((fs) obj).w3.f() << 1;
+            case 1:
+                return ((fs) obj).y3.f() << 1;
+            case 2:
+                return ConnectionsManager.getInstance(((fs) obj).b).isTestBackend() ? 5 : 20;
+            case 3:
+                return ConnectionsManager.getInstance(((fs) obj).b).isTestBackend() ? 5 : 20;
+            case 4:
+                return !ConnectionsManager.getInstance(((fs) obj).b).isTestBackend() ? 100 : 5;
+            case 5:
+                return ConnectionsManager.getInstance(((fs) obj).b).isTestBackend() ? 10 : 30;
+            default:
+                return vo2.f(((dz9) obj).U, -1290001879, 1375731712);
+        }
     }
 }

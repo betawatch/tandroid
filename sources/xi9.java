@@ -1,20 +1,37 @@
 // default package
 
-import android.os.Process;
+import android.app.Activity;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class xi9 extends Thread {
-    public final byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class xi9 extends w31 {
+    public final yi9 c;
 
-    public xi9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
+    public xi9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        yi9 yi9Var = new yi9();
+        this.c = yi9Var;
+        imageView.setImageDrawable(yi9Var);
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
+    @Override // i31
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        yi9 yi9Var = this.c;
+        yi9Var.getClass();
+        yi9Var.g = System.currentTimeMillis();
+        yi9Var.invalidateSelf();
+    }
+
+    @Override // i31
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        yi9 yi9Var = this.c;
+        yi9Var.g = -1L;
+        yi9Var.invalidateSelf();
     }
 }

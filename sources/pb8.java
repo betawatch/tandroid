@@ -1,36 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pb8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-    public /* synthetic */ pb8(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class pb8 extends gzb {
+    public final /* synthetic */ byte I = 1;
+
+    public /* synthetic */ pb8(Context context, jq5 jq5Var, int i) {
+        super(context, jq5Var, i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    public final /* synthetic */ void b(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
             case 0:
-                Runnable runnable = this.b;
-                ul.r(runnable);
-                ul.f3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            case 1:
-                Runnable runnable2 = this.b;
-                ul.r(runnable2);
-                ul.f3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
+                if (!canvas.isHardwareAccelerated()) {
+                    qqc.a(canvas, this, new io7(this, (byte) 10));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
             default:
-                Runnable runnable3 = this.b;
-                ul.r(runnable3);
-                ul.f3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                super.draw(canvas);
                 break;
         }
+    }
+
+    @Override // gzb, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ pb8(Context context, jq5 jq5Var, int i, long j, iwb iwbVar) {
+        super(context, jq5Var, i, j, iwbVar);
     }
 }

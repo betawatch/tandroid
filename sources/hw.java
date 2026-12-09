@@ -1,237 +1,106 @@
 // default package
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.k;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hw extends FrameLayout implements stb, kvb {
-    public final /* synthetic */ o E;
-    public int a;
-    public final k b;
-    public final fw c;
-    public final gw d;
-    public TL_iv.pageBlockSlideshow e;
-    public tw f;
-    public tw h;
-    public final int n;
-    public int r;
-    public int s;
-    public float w;
-    public int x;
-    public final vx y;
+public final class hw extends View implements fwb {
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Drawable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hw(o oVar, Activity activity, vx vxVar) {
+    public hw(Activity activity, ko5 ko5Var) {
         super(activity);
-        this.E = oVar;
-        this.n = ul.M(18.0f);
-        this.y = vxVar;
-        if (o.D1 == null) {
-            Paint paint = new Paint(1);
-            o.D1 = paint;
-            paint.setColor(-1);
-        }
-        k kVar = new k(this, activity);
-        this.b = kVar;
-        kVar.b(new dw(this, (byte) 0));
-        fw fwVar = new fw(this);
-        this.c = fwVar;
-        kVar.setAdapter(fwVar);
-        int x0 = svb.x0(null, svb.d6, false);
-        this.a = x0;
-        ul.y3(kVar, x0);
-        addView(kVar);
-        gw gwVar = new gw(this, activity);
-        this.d = gwVar;
-        addView(gwVar);
-        setWillNotDraw(false);
+        this.b = ko5Var;
+        zo2 zo2Var = new zo2(new ColorDrawable(nwb.x0(null, nwb.Fl, false)), nwb.W0(activity, R.drawable.greydivider_bottom, -16777216));
+        this.c = zo2Var;
+        zo2Var.x = true;
+        setBackgroundDrawable(zo2Var);
+        setImportantForAccessibility(2);
     }
 
-    @Override // kvb
+    @Override // fwb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.d6));
-    }
-
-    @Override // stb
-    public final void j(ArrayList arrayList) {
-        tw twVar = this.f;
-        if (twVar != null) {
-            arrayList.add(twVar);
-        }
-        tw twVar2 = this.h;
-        if (twVar2 != null) {
-            arrayList.add(twVar2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        tw twVar = this.f;
-        if (twVar != null) {
-            twVar.k(this);
-        }
-        tw twVar2 = this.h;
-        if (twVar2 != null) {
-            twVar2.k(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        tw twVar = this.f;
-        if (twVar != null) {
-            twVar.h(this);
-        }
-        tw twVar2 = this.h;
-        if (twVar2 != null) {
-            twVar2.h(this);
+        switch (this.a) {
+            case 0:
+                hashSet.add(Integer.valueOf(nwb.Fl));
+                break;
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.e != null) {
-            tw twVar = this.f;
-            o oVar = this.E;
-            int i = this.n;
-            int i2 = 0;
-            if (twVar != null) {
-                canvas.save();
-                canvas.translate(i, this.r);
-                o.s(oVar, canvas, this, 0);
-                this.f.d(canvas, this);
-                canvas.restore();
-                i2 = 1;
-            }
-            if (this.h != null) {
-                canvas.save();
-                canvas.translate(i, this.r + this.s);
-                o.s(oVar, canvas, this, i2);
-                this.h.d(canvas, this);
-                canvas.restore();
-            }
+        switch (this.a) {
+            case 1:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
+                ct8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), ct8.d().e());
+                float M = bm.M(18.0f) / 2.0f;
+                Drawable drawable = this.c;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(fg6.M0(2131754851, null));
-        if (this.f != null) {
-            sb.append(", ");
-            sb.append(this.f.d.getText());
-        }
-        if (this.h != null) {
-            sb.append(", ");
-            sb.append(this.h.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = ul.M(8.0f);
-        k kVar = this.b;
-        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + ul.M(8.0f));
-        int bottom = kVar.getBottom() - ul.M(23.0f);
-        gw gwVar = this.d;
-        gwVar.layout(0, bottom, gwVar.getMeasuredWidth(), gwVar.getMeasuredHeight() + bottom);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        hw hwVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        if (this.e != null) {
-            int M = ul.M(310.0f);
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
-            this.e.items.size();
-            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(10.0f), TLObject.FLAG_30));
-            int M2 = size - ul.M(36.0f);
-            int M3 = ul.M(16.0f) + M;
-            this.r = M3;
-            TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
-            TL_iv.RichText richText = pageblockslideshow.caption.text;
-            HashSet hashSet = o.d1;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            o oVar = this.E;
-            hwVar = this;
-            tw n = o.n(oVar, hwVar, null, richText, M2, M3, pageblockslideshow, alignment, 0, this.y);
-            hwVar.f = n;
-            int i4 = hwVar.n;
-            if (n != null) {
-                int height = hwVar.f.d.getHeight() + ul.M(4.0f);
-                hwVar.s = height;
-                M = to9.w(4.0f, height, M);
-                tw twVar = hwVar.f;
-                twVar.s = i4;
-                twVar.w = hwVar.r;
-            } else {
-                hwVar.s = 0;
-            }
-            TL_iv.pageBlockSlideshow pageblockslideshow2 = hwVar.e;
-            TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
-            if (hwVar.y.H) {
-                alignment = d8b.a();
-            }
-            tw n2 = o.n(oVar, hwVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, hwVar.y);
-            hwVar.h = n2;
-            if (n2 != null) {
-                M += hwVar.h.d.getHeight() + ul.M(4.0f);
-                tw twVar2 = hwVar.h;
-                twVar2.s = i4;
-                twVar2.w = hwVar.r + hwVar.s;
-            }
-            i3 = ul.M(16.0f) + M;
-        } else {
-            hwVar = this;
-            i3 = 1;
+        switch (this.a) {
+            case 0:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
+                zo2 zo2Var = (zo2) this.c;
+                ko5 ko5Var = (ko5) this.b;
+                int i3 = nwb.Fl;
+                ((o) ko5Var).getClass();
+                nwb.B1(zo2Var, nwb.v0(i3), false);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        hwVar.setMeasuredDimension(size, i3);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        tw twVar = this.f;
-        int i = this.n;
-        int i2 = this.r;
-        o oVar = this.E;
-        if (o.i(oVar, this.y, motionEvent, this, twVar, i, i2)) {
-            return true;
-        }
-        return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
-    }
-
-    @Override // kvb
+    @Override // fwb
     public final void updateColors() {
-        k kVar = this.b;
-        if (kVar != null) {
-            try {
-                int x0 = svb.x0(null, svb.d6, false);
-                if (x0 != this.a) {
-                    this.a = x0;
-                    ul.y3(kVar, x0);
+        switch (this.a) {
+            case 0:
+                try {
+                    zo2 zo2Var = (zo2) this.c;
+                    if (zo2Var != null && ((ko5) this.b) != null) {
+                        nwb.B1(zo2Var, nwb.x0(null, nwb.Fl, false), false);
+                        invalidate();
+                        break;
+                    }
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
                 }
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
+                break;
+            default:
+                ((Paint) this.b).setColor(nwb.x0(null, nwb.h5, false));
+                invalidate();
+                break;
         }
+    }
+
+    private final void a(HashSet hashSet) {
+    }
+
+    public /* synthetic */ hw(Context context) {
+        super(context);
     }
 }

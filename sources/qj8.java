@@ -1,270 +1,401 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.OvershootInterpolator;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SecretMediaViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class qj8 implements wj8 {
-    @Override // wj8
-    public CharSequence B(int i) {
-        return null;
+public final class qj8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public qj8(le9 le9Var, bo4 bo4Var, tf9 tf9Var) {
+        this.a = (byte) 8;
+        this.c = le9Var;
+        this.b = bo4Var;
     }
 
-    @Override // wj8
-    public int D(int i, lmc lmcVar) {
-        return -1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 22:
+                ((trc) this.b).a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
     }
 
-    @Override // wj8
-    public int G() {
-        return 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                eg8 eg8Var = photoViewer.D1;
+                Bitmap bitmap = (Bitmap) obj2;
+                ImageReceiver imageReceiver = eg8Var.e;
+                eg8Var.f = bitmap != null;
+                imageReceiver.f0(bitmap);
+                imageReceiver.o0(0, 0, false);
+                AnimatorSet animatorSet = eg8Var.s;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                AnimatorSet animatorSet2 = eg8Var.w;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                }
+                eg8Var.h = true;
+                eg8Var.n = 1.0f;
+                AnimatorSet animatorSet3 = new AnimatorSet();
+                eg8Var.s = animatorSet3;
+                animatorSet3.playTogether(ObjectAnimator.ofFloat(eg8Var, eg8Var.F, 0.0f, 1.0f));
+                eg8Var.s.setDuration(250L);
+                eg8Var.s.setInterpolator(new OvershootInterpolator(1.01f));
+                eg8Var.s.addListener(new cg8(eg8Var, (byte) 0));
+                eg8Var.s.start();
+                AnimatorSet animatorSet4 = new AnimatorSet();
+                photoViewer.B2 = animatorSet4;
+                animatorSet4.playTogether(ObjectAnimator.ofFloat(photoViewer.A2, photoViewer.d4, 0.0f));
+                photoViewer.B2.setDuration(85L);
+                photoViewer.B2.setInterpolator(t63.g);
+                photoViewer.B2.addListener(new v48(this, (byte) 11));
+                photoViewer.B2.start();
+                break;
+            case 1:
+                ((xl8) obj).h = null;
+                ((Runnable) obj2).run();
+                break;
+            case 2:
+                ((ys8) obj).r1 = false;
+                ((ms8) obj2).setOffset(0.0f);
+                super.onAnimationEnd(animator);
+                break;
+            case 3:
+                lt8 lt8Var = (lt8) obj;
+                lt8Var.y2 = false;
+                lt8Var.x2 = 1.0f;
+                lt8Var.j2.invalidate();
+                Drawable drawable = (Drawable) obj2;
+                if (drawable != null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(0, dv7.d4);
+                    ofInt.addUpdateListener(new fl(this, drawable, (byte) 23));
+                    ofInt.start();
+                }
+                super.onAnimationEnd(animator);
+                break;
+            case 4:
+                tt8 tt8Var = (tt8) obj;
+                PremiumPreviewFragment premiumPreviewFragment = tt8Var.n;
+                ((qt8) obj2).setVisibility(8);
+                for (int i = 0; i < premiumPreviewFragment.V.getChildCount(); i++) {
+                    View childAt = premiumPreviewFragment.V.getChildAt(i);
+                    if (childAt != tt8Var.e) {
+                        childAt.setTranslationY(0.0f);
+                    }
+                }
+                break;
+            case 5:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                boolean[] zArr = (boolean[]) obj2;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    int i2 = ProfileStoriesView.t0;
+                    if (bna.o() > 0) {
+                        bm.Z3(profileStoriesView);
+                        bm.g3(new o39(profileStoriesView, b2), 180L);
+                    }
+                }
+                profileStoriesView.a0 = 1.0f;
+                profileStoriesView.invalidate();
+                break;
+            case 6:
+                zb9 zb9Var = (zb9) obj;
+                boolean[] zArr2 = (boolean[]) obj2;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    zb9Var.t0.b(zb9Var.A0, false);
+                }
+                zb9Var.setRotationY(0.0f);
+                zb9Var.B0 = 1.0f;
+                break;
+            case 7:
+                ie9 ie9Var = (ie9) obj;
+                z17 z17Var = ie9Var.e;
+                if (((ValueAnimator) z17Var.h) != null) {
+                    ((hf9) z17Var.e).W1 = false;
+                    ArrayList arrayList = ie9Var.b;
+                    int size = arrayList.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj3 = arrayList.get(i3);
+                        i3++;
+                        View view = (View) obj3;
+                        if (view instanceof cq5) {
+                            ((cq5) view).b(false, true);
+                        }
+                        view.setTranslationY(0.0f);
+                        ((ra6) z17Var.f).getClass();
+                        tf9.w0(view);
+                        ((hf9) z17Var.e).removeView(view);
+                        t6f t6fVar = (t6f) z17Var.r;
+                        if (t6fVar != null) {
+                            t6fVar.d(view);
+                        }
+                    }
+                    ((hf9) z17Var.e).setScrollEnabled(true);
+                    ((hf9) z17Var.e).setVerticalScrollBarEnabled(true);
+                    boolean z = o21.a;
+                    int childCount = ((hf9) z17Var.e).getChildCount();
+                    for (int i4 = 0; i4 < childCount; i4++) {
+                        View childAt2 = ((hf9) z17Var.e).getChildAt(i4);
+                        if (childAt2 instanceof cq5) {
+                            ((cq5) childAt2).b(false, false);
+                        }
+                        childAt2.setTranslationY(0.0f);
+                    }
+                    ArrayList arrayList2 = (ArrayList) obj2;
+                    int size2 = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size2) {
+                        Object obj4 = arrayList2.get(i5);
+                        i5++;
+                        View view2 = (View) obj4;
+                        if (view2 instanceof cq5) {
+                            ((cq5) view2).b(false, false);
+                        }
+                        view2.setTranslationY(0.0f);
+                    }
+                    je9 je9Var = ie9Var.d;
+                    if (je9Var != null) {
+                        je9Var.E();
+                    }
+                    t6f t6fVar2 = (t6f) z17Var.r;
+                    if (t6fVar2 != null) {
+                        t6fVar2.a();
+                    }
+                    ((SparseArray) z17Var.s).clear();
+                    z17Var.h = null;
+                    break;
+                }
+                break;
+            case 8:
+                bo4 bo4Var = (bo4) obj2;
+                bo4Var.setAlpha(1.0f);
+                tf9.w0(bo4Var);
+                le9 le9Var = (le9) obj;
+                le9Var.c.remove(bo4Var);
+                le9Var.a.removeView(bo4Var);
+                break;
+            case 9:
+                super.onAnimationEnd(animator);
+                le9 le9Var2 = (le9) ((i52) obj).d;
+                le9Var2.g.remove((AnimatorSet) obj2);
+                if (le9Var2.g.isEmpty()) {
+                    le9Var2.b.clear();
+                    le9Var2.d = true;
+                    le9Var2.a.invalidate();
+                    break;
+                }
+                break;
+            case 10:
+                so9 so9Var = (so9) obj;
+                so9Var.F = false;
+                so9Var.w.setAlpha(1.0f);
+                so9Var.w.p2.setVisibility(0);
+                so9Var.y.s(bm.M(22.0f));
+                so9Var.y.setAlpha(dv7.d4);
+                yb2 yb2Var = so9Var.s;
+                yb2Var.e = true;
+                yb2Var.invalidate();
+                ((Runnable) obj2).run();
+                break;
+            case 11:
+                xs9 xs9Var = (xs9) obj;
+                xs9Var.b = true;
+                xs9Var.f = null;
+                View view3 = (View) obj2;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
+                break;
+            case 12:
+                tk3 tk3Var = (tk3) obj;
+                if (tk3Var.h != null) {
+                    tk3Var.h = null;
+                    tk3Var.n.e();
+                    ((al3) obj2).onTransitionAnimationEnd(true, false);
+                    tk3Var.e = 1.0f;
+                    tk3Var.g();
+                    tk3Var.d(false);
+                    break;
+                }
+                break;
+            case 13:
+                hd1 hd1Var = (hd1) obj;
+                ((nx9) obj2).setDraw(true);
+                if (hd1Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) hd1Var.getParent()).removeView(hd1Var);
+                    break;
+                }
+                break;
+            case 14:
+                el8 el8Var = (el8) obj2;
+                if (el8Var != null) {
+                    el8Var.a.v0(true, true);
+                }
+                ((SecretMediaViewer) obj).s = false;
+                bm.f3(new ku9(this, (byte) 16));
+                break;
+            case 15:
+                ((b9a) obj2).run();
+                m9a m9aVar = (m9a) obj;
+                a8a a8aVar = m9aVar.Y0;
+                if (a8aVar != null) {
+                    a8aVar.dismiss();
+                    m9aVar.Y0 = null;
+                    break;
+                }
+                break;
+            case 16:
+                yaa yaaVar = (yaa) obj;
+                yaaVar.removeView((mi5) obj2);
+                yaaVar.h.clear();
+                yaaVar.b = null;
+                yaaVar.c = false;
+                ((zaa) yaaVar.n).b.setAllowDrawCursor(true);
+                break;
+            case 17:
+                aga agaVar = (aga) obj;
+                try {
+                    ((WindowManager) obj2).removeViewImmediate(agaVar.C);
+                } catch (Exception unused) {
+                }
+                wx9 wx9Var = agaVar.D;
+                if (wx9Var != null) {
+                    bm.r(wx9Var);
+                    break;
+                }
+                break;
+            case 18:
+                gcb gcbVar = (gcb) obj;
+                gcbVar.b = 0.0f;
+                gcbVar.invalidate();
+                ((u2a) obj2).invalidate();
+                break;
+            case 19:
+                yaa yaaVar2 = (yaa) obj;
+                yaaVar2.removeView((mi5) obj2);
+                yaaVar2.h.clear();
+                yaaVar2.b = null;
+                yaaVar2.c = false;
+                hib hibVar = (hib) yaaVar2.n;
+                hibVar.b.setAllowDrawCursor(true);
+                vhb vhbVar = hibVar.h;
+                if (vhbVar != null) {
+                    vhbVar.run();
+                }
+                if (hibVar.M) {
+                    hibVar.fullScroll(dv7.N1);
+                    hibVar.M = false;
+                    break;
+                }
+                break;
+            case 20:
+                xnb xnbVar = (xnb) obj;
+                xnbVar.b.remove((wnb) obj2);
+                xnbVar.i();
+                break;
+            case 21:
+                skc skcVar = (skc) obj;
+                skcVar.removeView((mi5) obj2);
+                skcVar.e = null;
+                skcVar.a = null;
+                skcVar.b = false;
+                UsersSelectActivity usersSelectActivity = skcVar.f;
+                usersSelectActivity.c.setAllowDrawCursor(true);
+                if (usersSelectActivity.Q.isEmpty()) {
+                    usersSelectActivity.c.u(true, true);
+                    break;
+                }
+                break;
+            case 22:
+                ((trc) obj2).c();
+                break;
+            case 23:
+                ((Runnable) obj2).run();
+                etc etcVar = (etc) obj;
+                etcVar.f0.setScaleX(1.15f);
+                etcVar.f0.setScaleY(1.15f);
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) etcVar.f0.getLayoutParams();
+                marginLayoutParams.leftMargin = bm.M(10.0f);
+                marginLayoutParams.rightMargin = bm.M(10.0f);
+                etcVar.f0.setVisibility(8);
+                break;
+            case 24:
+                TextView textView = ((wvc) obj).d;
+                textView.setText((String) obj2);
+                textView.setTranslationY(0.0f);
+                textView.setAlpha(1.0f);
+                break;
+            case 25:
+                ((wvc) obj).removeView((vvc) obj2);
+                break;
+            default:
+                dbd dbdVar = (dbd) obj2;
+                dbdVar.a.d(1.0f);
+                zad.e((View) obj, dbdVar);
+                break;
+        }
     }
 
-    @Override // wj8
-    public boolean H() {
-        return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 22:
+                ((trc) this.b).b();
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 
-    @Override // wj8
-    public boolean J() {
-        return false;
+    public /* synthetic */ qj8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // wj8
-    public boolean K() {
-        return this instanceof fu1;
-    }
-
-    @Override // wj8
-    public xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override // wj8
-    public boolean N() {
-        return true;
-    }
-
-    @Override // wj8
-    public boolean O() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean P() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean Q() {
-        return this instanceof ybb;
-    }
-
-    @Override // wj8
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override // wj8
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override // wj8
-    public boolean T() {
-        return !(this instanceof au1);
-    }
-
-    @Override // wj8
-    public final boolean U() {
-        return !(this instanceof cu1);
-    }
-
-    @Override // wj8
-    public k97 V() {
-        return null;
-    }
-
-    @Override // wj8
-    public long a() {
-        return 0L;
-    }
-
-    @Override // wj8
-    public boolean a0() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean b() {
-        return false;
-    }
-
-    @Override // wj8
-    public String c0() {
-        return null;
-    }
-
-    @Override // wj8
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override // wj8
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override // wj8
-    public boolean h() {
-        return !(this instanceof au1);
-    }
-
-    @Override // wj8
-    public boolean i() {
-        return false;
-    }
-
-    @Override // wj8
-    public vr5 k(int i) {
-        return null;
-    }
-
-    @Override // wj8
-    public boolean l() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean o() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean p() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean q() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean s() {
-        return !(this instanceof wa2);
-    }
-
-    @Override // wj8
-    public boolean t() {
-        return !(this instanceof a72);
-    }
-
-    @Override // wj8
-    public HashMap u() {
-        return null;
-    }
-
-    @Override // wj8
-    public boolean v() {
-        return false;
-    }
-
-    @Override // wj8
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override // wj8
-    public int x() {
-        return -1;
-    }
-
-    @Override // wj8
-    public boolean y() {
-        return !(this instanceof s12);
-    }
-
-    @Override // wj8
-    public boolean z() {
-        return false;
-    }
-
-    @Override // wj8
-    public void A(int i) {
-    }
-
-    @Override // wj8
-    public void C() {
-    }
-
-    @Override // wj8
-    public void E(boolean z) {
-    }
-
-    @Override // wj8
-    public void F() {
-    }
-
-    @Override // wj8
-    public void I() {
-    }
-
-    @Override // wj8
-    public void W() {
-    }
-
-    @Override // wj8
-    public void X(int i) {
-    }
-
-    @Override // wj8
-    public void Y(gw1 gw1Var) {
-    }
-
-    @Override // wj8
-    public void Z(int i) {
-    }
-
-    @Override // wj8
-    public void b0(int i) {
-    }
-
-    @Override // wj8
-    public void c(lmc lmcVar) {
-    }
-
-    @Override // wj8
-    public void e() {
-    }
-
-    @Override // wj8
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override // wj8
-    public void j() {
-    }
-
-    @Override // wj8
-    public void m() {
-    }
-
-    @Override // wj8
-    public void n() {
-    }
-
-    @Override // wj8
-    public void r() {
-    }
-
-    @Override // wj8
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override // wj8
-    public void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
+    public /* synthetic */ qj8(Object obj, View view, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = view;
     }
 }

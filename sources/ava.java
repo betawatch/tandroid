@@ -1,63 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ava implements pk7 {
-    public final ArrayList a;
+public final class ava extends ou5 {
+    public final transient Object d;
 
-    public ava(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((zua) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((zua) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((zua) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        u4f.f(!z);
+    public ava(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // pk7
-    public final or4 a() {
-        return null;
+    @Override // wt5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    @Override // pk7
-    public final byte[] c() {
-        return null;
+    @Override // ou5, wt5
+    public final cu5 h() {
+        return cu5.u(this.d);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ava.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((ava) obj).a);
-    }
-
+    @Override // ou5, java.util.Collection, java.util.Set
     public final int hashCode() {
-        return this.a.hashCode();
+        return this.d.hashCode();
     }
 
+    @Override // wt5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // wt5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final lic iterator() {
+        return new h06(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
     public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // pk7
-    public final void b(zx6 zx6Var) {
+        return "[" + this.d.toString() + ']';
     }
 }

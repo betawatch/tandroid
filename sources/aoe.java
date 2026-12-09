@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class aoe implements nx7 {
-    public static final aoe a = new aoe();
+public abstract class aoe {
+    public static dsa a;
 
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
-    }
-
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final void a() {
+        try {
+            dsa dsaVar = a;
+            if (dsaVar == null) {
+                dsaVar = (dsa) ((c83) ((sm4) sl4.c().b(sm4.class))).o.get();
+                dsaVar.getClass();
+                a = dsaVar;
+            }
+            if (dsaVar == null) {
+                hx5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (dsaVar.i) {
+                if (dsaVar != null) {
+                    dsaVar.a();
+                } else {
+                    hx5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        throw null;
     }
 }

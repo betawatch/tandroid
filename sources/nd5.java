@@ -1,65 +1,43 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class nd5 extends ae5 {
-    public final /* synthetic */ byte h = 1;
-    public final /* synthetic */ be9 n;
+public final class nd5 extends em8 {
+    public final /* synthetic */ xe5 T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nd5(bg5 bg5Var, Context context) {
-        super(context, true);
-        this.n = bg5Var;
+    public nd5(xe5 xe5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = xe5Var;
     }
 
-    @Override // ae5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        be9 be9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                td5 td5Var = ((od5) be9Var).N;
-                if (td5Var.F1.getVisibility() == 0 && td5Var.B4) {
-                    td5Var.z0(this, true);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                bg5 bg5Var = (bg5) be9Var;
-                if (bg5Var.r && getParticipant() != null) {
-                    bg5Var.E(this, true);
-                    break;
-                }
-                break;
+    @Override // em8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        xe5 xe5Var = this.T;
+        vc5 vc5Var = xe5Var.h1;
+        xc5 xc5Var = xe5Var.o4;
+        if (f > 0.0f) {
+            float x = xe5Var.b.getX() + xc5Var.getX();
+            float y = xe5Var.b.getY() + xc5Var.getY();
+            RectF rectF = bm.P;
+            rectF.set(x, y, vc5Var.getMeasuredWidth() + x, vc5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            xc5Var.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // ae5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        be9 be9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                td5 td5Var = ((od5) be9Var).N;
-                td5 td5Var2 = td5.o5;
-                td5Var.z0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((bg5) be9Var).E(this, false);
-                break;
+    @Override // em8
+    public final void f() {
+        vc5 vc5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < vc5Var.getChildCount(); i++) {
+            vc5Var.getChildAt(i).invalidate();
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nd5(od5 od5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = od5Var;
     }
 }

@@ -1,34 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l28 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q38 b;
+public final class l28 extends gf9 {
+    public k77 c;
+    public Integer d;
+    public wb e;
+    public boolean f;
+    public int h;
 
-    public /* synthetic */ l28(q38 q38Var, byte b) {
-        this.a = b;
-        this.b = q38Var;
+    @Override // gf9
+    public final boolean D(ig9 ig9Var) {
+        if (ig9Var.b() == 0) {
+            return false;
+        }
+        return this.c.D(ig9Var);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q38 q38Var = this.b;
-        switch (b) {
-            case 0:
-                q38Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                q38Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q38Var.B1 = floatValue;
-                q38Var.z1.setTransitionProgress(floatValue);
-                break;
+    @Override // mf9
+    public final int b() {
+        k77 k77Var = this.c;
+        int K = k77Var.K();
+        k77Var.N0 = K;
+        return K + 1;
+    }
+
+    @Override // mf9
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
         }
+        return this.c.d(i - 1);
+    }
+
+    @Override // mf9
+    public final void t(ig9 ig9Var, int i) {
+        if (i > 0) {
+            this.c.t(ig9Var, i - 1);
+        }
+    }
+
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        if (i != -983904) {
+            return this.c.x(viewGroup, i);
+        }
+        wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
+        this.e = wbVar;
+        return new re9(wbVar);
     }
 }

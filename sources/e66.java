@@ -1,25 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e66 implements if2 {
-    public final /* synthetic */ xl3 a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class e66 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pca b;
 
-    public e66(xl3 xl3Var, int i) {
-        this.a = xl3Var;
-        this.b = i;
+    public /* synthetic */ e66(pca pcaVar, byte b) {
+        this.a = b;
+        this.b = pcaVar;
     }
 
-    @Override // if2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        yt7.f(this.b).k(yt7.s, new Object[0]);
-    }
-
-    @Override // if2
-    public final void a(TLRPC.User user) {
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        pca pcaVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.C1;
+                if (pcaVar != null && "paid".equals(str)) {
+                    pcaVar.run();
+                    break;
+                }
+                break;
+            default:
+                if (pcaVar != null && "paid".equals(str)) {
+                    pcaVar.run();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ot8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tt8 b;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    public /* synthetic */ ot8(tt8 tt8Var, byte b) {
-        this.a = b;
-        this.b = tt8Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ot8 extends m9a {
+    public final /* synthetic */ lg7 f2;
+    public final /* synthetic */ c9a[] g2;
+    public final /* synthetic */ PremiumPreviewFragment h2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ot8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, iwb iwbVar, int i2, lg7 lg7Var, c9a[] c9aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, iwbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = lg7Var;
+        this.g2 = c9aVarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tt8 tt8Var = this.b;
-        switch (b) {
-            case 0:
-                yl2 yl2Var = tt8Var.h;
-                if (yl2Var != null) {
-                    yl2Var.close();
-                    break;
-                }
-                break;
-            default:
-                tt8Var.a();
-                break;
+    @Override // m9a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override // m9a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        c9a c9aVar = this.g2[0];
+        if (c9aVar != null) {
+            this.h2.v0 = null;
+            c9aVar.dismiss();
         }
     }
 }

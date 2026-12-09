@@ -1,313 +1,148 @@
 // default package
 
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import org.telegram.messenger.beta.R;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class xh3 extends ks4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
-    public Handler l0;
-    public boolean u0;
-    public Dialog w0;
-    public boolean x0;
-    public boolean y0;
-    public boolean z0;
-    public final p1 m0 = new p1(this, 22);
-    public final uh3 n0 = new uh3(this);
-    public final vh3 o0 = new vh3(this, 0);
-    public int p0 = 0;
-    public int q0 = 0;
-    public boolean r0 = true;
-    public boolean s0 = true;
-    public int t0 = -1;
-    public final ad3 v0 = new ad3((Object) this, (byte) 1);
-    public boolean A0 = false;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class xh3 {
+    public final yh3 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public HashMap f;
+    public CharSequence g;
 
-    @Override // ks4
-    public final void B() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            this.x0 = true;
-            dialog.setOnDismissListener(null);
-            this.w0.dismiss();
-            if (!this.y0) {
-                onDismiss(this.w0);
-            }
-            this.w0 = null;
-            this.A0 = false;
-        }
+    public xh3(yh3 yh3Var) {
+        this.a = yh3Var;
     }
 
-    @Override // ks4
-    public final void C() {
-        this.V = true;
-        if (!this.z0 && !this.y0) {
-            this.y0 = true;
-        }
-        this.f0.h(this.v0);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0042 A[Catch: all -> 0x0067, TryCatch #0 {all -> 0x0067, blocks: (B:10:0x0017, B:12:0x0023, B:17:0x002c, B:19:0x0032, B:20:0x003a, B:22:0x0042, B:23:0x0049, B:25:0x0037, B:26:0x0061), top: B:9:0x0017 }] */
-    @Override // ks4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final LayoutInflater D(Bundle bundle) {
-        Context n;
-        LayoutInflater D = super.D(bundle);
-        boolean z = this.s0;
-        if (z && !this.u0) {
-            if (z && !this.A0) {
-                try {
-                    this.u0 = true;
-                    Dialog P = P();
-                    this.w0 = P;
-                    if (this.s0) {
-                        int i = this.p0;
-                        if (i != 1 && i != 2) {
-                            if (i == 3) {
-                                Window window = P.getWindow();
-                                if (window != null) {
-                                    window.addFlags(24);
+    public final void a(int i, pa7 pa7Var, TLRPC.Chat chat) {
+        int i2;
+        ArrayList arrayList;
+        long j;
+        boolean z;
+        int i3;
+        boolean z2;
+        int f1 = (pa7Var == null || chat == null) ? 0 : pa7Var.f1();
+        if (this.b != f1 || this.e) {
+            this.f = null;
+            this.c = 0;
+            this.d = false;
+            this.e = false;
+            this.b = f1;
+            TextPaint textPaint = nwb.E0[0];
+            if (chat != null) {
+                ArrayList l = xi7.s1(i).j4.l(chat.id);
+                if (l == null || l.isEmpty()) {
+                    if (xi7.s1(i).j4.e(chat.id)) {
+                        this.g = kh6.M0(we2.p0(chat) ? 2131747860 : 2131747807, null);
+                        return;
+                    }
+                    xi7.s1(i).j4.n(0, chat.id, true);
+                    this.g = kh6.M0(2131748514, null);
+                    this.e = true;
+                    return;
+                }
+                ArrayList arrayList2 = new ArrayList(l);
+                Collections.sort(arrayList2, Comparator$-CC.comparingInt(new hn((byte) 4)));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                if (pa7Var == null || we2.p0(chat)) {
+                    i2 = 1;
+                    arrayList = arrayList2;
+                    j = 0;
+                    z = false;
+                    i3 = 0;
+                } else {
+                    j = pa7.c2(i, pa7Var.k, true, false);
+                    i2 = 1;
+                    arrayList = arrayList2;
+                    TLRPC.TL_forumTopic f = xi7.s1(i).j4.f(chat.id, j);
+                    if (f != null) {
+                        CharSequence k = bs4.k(f, textPaint, null);
+                        spannableStringBuilder.append(k);
+                        i3 = f.unread_count > 0 ? k.length() : 0;
+                        this.c = k.length();
+                        if (pa7Var.P3()) {
+                            this.d = false;
+                            z2 = false;
+                        } else {
+                            z2 = f.unread_count > 0;
+                            this.d = z2;
+                        }
+                    } else {
+                        this.d = false;
+                        z2 = false;
+                        i3 = 0;
+                    }
+                    if (z2) {
+                        spannableStringBuilder.append((CharSequence) " ");
+                        spannableStringBuilder.setSpan(new wh3(bm.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                }
+                if (we2.p0(chat)) {
+                    this.f = new HashMap();
+                    int i4 = 0;
+                    while (i4 < Math.min(4, arrayList.size())) {
+                        if (spannableStringBuilder.length() != 0) {
+                            spannableStringBuilder.append((CharSequence) "  ");
+                        }
+                        ArrayList arrayList3 = arrayList;
+                        long n = gi3.n(((TLRPC.TL_forumTopic) arrayList3.get(i4)).from_id);
+                        od0 od0Var = new od0(i, this.a);
+                        od0Var.h = false;
+                        od0Var.c(n);
+                        this.f.put(Long.valueOf(n), od0Var);
+                        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(gi3.k(njc.t0, n));
+                        valueOf.insert(0, (CharSequence) "  ");
+                        valueOf.setSpan(od0Var, 0, i2, 33);
+                        spannableStringBuilder.append((CharSequence) valueOf);
+                        i4++;
+                        arrayList = arrayList3;
+                        i2 = 1;
+                    }
+                } else {
+                    ArrayList arrayList4 = arrayList;
+                    boolean z3 = true;
+                    for (int i5 = 0; i5 < Math.min(4, arrayList4.size()); i5++) {
+                        TextPaint textPaint2 = textPaint;
+                        if (((TLRPC.TL_forumTopic) arrayList4.get(i5)).id == j) {
+                            textPaint = textPaint2;
+                        } else {
+                            if (spannableStringBuilder.length() != 0) {
+                                if (z3 && z) {
+                                    spannableStringBuilder.append((CharSequence) " ");
+                                } else {
+                                    spannableStringBuilder.append((CharSequence) ", ");
                                 }
                             }
-                            n = n();
-                            if (n instanceof Activity) {
-                                this.w0.setOwnerActivity((Activity) n);
-                            }
-                            this.w0.setCancelable(this.r0);
-                            this.w0.setOnCancelListener(this.n0);
-                            this.w0.setOnDismissListener(this.o0);
-                            this.A0 = true;
+                            textPaint = textPaint2;
+                            spannableStringBuilder.append(bs4.k((TLRPC.ForumTopic) arrayList4.get(i5), textPaint, null));
+                            z3 = false;
                         }
-                        P.requestWindowFeature(1);
-                        n = n();
-                        if (n instanceof Activity) {
-                        }
-                        this.w0.setCancelable(this.r0);
-                        this.w0.setOnCancelListener(this.n0);
-                        this.w0.setOnDismissListener(this.o0);
-                        this.A0 = true;
-                    } else {
-                        this.w0 = null;
                     }
-                } finally {
-                    this.u0 = false;
                 }
-            }
-            if (pt4.K(2)) {
-                Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
-            }
-            Dialog dialog = this.w0;
-            if (dialog != null) {
-                return D.cloneInContext(dialog.getContext());
-            }
-        } else if (pt4.K(2)) {
-            String str = "getting layout inflater for DialogFragment " + this;
-            if (!this.s0) {
-                Log.d("FragmentManager", "mShowsDialog = false: ".concat(str));
-                return D;
-            }
-            Log.d("FragmentManager", "mCreatingDialog = true: ".concat(str));
-        }
-        return D;
-    }
-
-    @Override // ks4
-    public final void G(Bundle bundle) {
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            Bundle onSaveInstanceState = dialog.onSaveInstanceState();
-            onSaveInstanceState.putBoolean("android:dialogShowing", false);
-            bundle.putBundle("android:savedDialogState", onSaveInstanceState);
-        }
-        int i = this.p0;
-        if (i != 0) {
-            bundle.putInt("android:style", i);
-        }
-        int i2 = this.q0;
-        if (i2 != 0) {
-            bundle.putInt("android:theme", i2);
-        }
-        boolean z = this.r0;
-        if (!z) {
-            bundle.putBoolean("android:cancelable", z);
-        }
-        boolean z2 = this.s0;
-        if (!z2) {
-            bundle.putBoolean("android:showsDialog", z2);
-        }
-        int i3 = this.t0;
-        if (i3 != -1) {
-            bundle.putInt("android:backStackId", i3);
-        }
-    }
-
-    @Override // ks4
-    public final void H() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            this.x0 = false;
-            dialog.show();
-            View decorView = this.w0.getWindow().getDecorView();
-            decorView.getClass();
-            decorView.setTag(R.id.view_tree_lifecycle_owner, this);
-            decorView.setTag(R.id.view_tree_view_model_store_owner, this);
-            decorView.setTag(R.id.view_tree_saved_state_registry_owner, this);
-        }
-    }
-
-    @Override // ks4
-    public void I() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.hide();
-        }
-    }
-
-    @Override // ks4
-    public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        Bundle bundle2;
-        super.J(layoutInflater, viewGroup, bundle);
-        if (this.w0 == null || bundle == null || (bundle2 = bundle.getBundle("android:savedDialogState")) == null) {
-            return;
-        }
-        this.w0.onRestoreInstanceState(bundle2);
-    }
-
-    public final void O(boolean z) {
-        if (this.y0) {
-            return;
-        }
-        this.y0 = true;
-        this.z0 = false;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setOnDismissListener(null);
-            this.w0.dismiss();
-            if (!z) {
-                if (Looper.myLooper() == this.l0.getLooper()) {
-                    onDismiss(this.w0);
-                } else {
-                    this.l0.post(this.m0);
+                if (i3 > 0) {
+                    Typeface o = bm.o();
+                    int i6 = nwb.X8;
+                    pgc pgcVar = new pgc();
+                    pgcVar.a = o;
+                    pgcVar.c = i6;
+                    pgcVar.b = nwb.x0(null, i6, false);
+                    spannableStringBuilder.setSpan(pgcVar, 0, Math.min(spannableStringBuilder.length(), i3 + 2), 0);
                 }
+                this.g = spannableStringBuilder;
             }
         }
-        this.x0 = true;
-        if (this.t0 < 0) {
-            ne0 ne0Var = new ne0(p());
-            ne0Var.o = true;
-            ne0Var.h(this);
-            ne0Var.e(true, true);
-            return;
-        }
-        pt4 p = p();
-        int i = this.t0;
-        if (i < 0) {
-            eg6.i(to9.k(i, "Bad id: "));
-        } else {
-            p.y(new nt4(p, i), true);
-            this.t0 = -1;
-        }
-    }
-
-    public Dialog P() {
-        if (pt4.K(3)) {
-            Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
-        }
-        return new ms2(K(), this.q0);
-    }
-
-    @Override // ks4
-    public final vve h() {
-        return new wh3(this, new wh3(this));
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        if (this.x0) {
-            return;
-        }
-        if (pt4.K(3)) {
-            Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
-        }
-        O(true);
-    }
-
-    @Override // ks4
-    public final void w() {
-        this.V = true;
-    }
-
-    @Override // ks4
-    public final void y(Context context) {
-        Object obj;
-        super.y(context);
-        jo7 jo7Var = this.f0;
-        jo7Var.getClass();
-        jo7.a("observeForever");
-        ad3 ad3Var = this.v0;
-        ge6 ge6Var = new ge6(jo7Var, ad3Var);
-        qz9 qz9Var = jo7Var.b;
-        nz9 h = qz9Var.h(ad3Var);
-        if (h != null) {
-            obj = h.b;
-        } else {
-            nz9 nz9Var = new nz9(ad3Var, ge6Var);
-            qz9Var.d++;
-            nz9 nz9Var2 = qz9Var.b;
-            if (nz9Var2 == null) {
-                qz9Var.a = nz9Var;
-                qz9Var.b = nz9Var;
-            } else {
-                nz9Var2.c = nz9Var;
-                nz9Var.d = nz9Var2;
-                qz9Var.b = nz9Var;
-            }
-            obj = null;
-        }
-        ie6 ie6Var = (ie6) obj;
-        if (ie6Var instanceof he6) {
-            eg6.i("Cannot add the same observer with different lifecycles");
-            return;
-        }
-        if (ie6Var == null) {
-            ge6Var.a(true);
-        }
-        if (this.z0) {
-            return;
-        }
-        this.y0 = false;
-    }
-
-    @Override // ks4
-    public void z(Bundle bundle) {
-        super.z(bundle);
-        this.l0 = new Handler();
-        this.s0 = this.P == 0;
-        if (bundle != null) {
-            this.p0 = bundle.getInt("android:style", 0);
-            this.q0 = bundle.getInt("android:theme", 0);
-            this.r0 = bundle.getBoolean("android:cancelable", true);
-            this.s0 = bundle.getBoolean("android:showsDialog", this.s0);
-            this.t0 = bundle.getInt("android:backStackId", -1);
-        }
-    }
-
-    public void onCancel(DialogInterface dialogInterface) {
     }
 }

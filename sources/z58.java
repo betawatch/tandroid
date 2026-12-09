@@ -1,438 +1,599 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasskeysActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PopupNotificationActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ProxyListActivity;
-import org.webrtc.AudioSource;
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z58 implements kkc, NativeLifecycleLock.NativePointerCallable, v96, bg8, df8, OnSuccessListener, td, bm0, wa4, n8, by7, gkc, bo6, p36, r99, sd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class z58 {
+    public static final char[] d = {'\r', '\n'};
+    public static final char[] e = {'\n'};
+    public static final ou5 f = ou5.p(5, StandardCharsets.US_ASCII, StandardCharsets.UTF_8, StandardCharsets.UTF_16, StandardCharsets.UTF_16BE, StandardCharsets.UTF_16LE);
+    public static final AtomicReference g = new AtomicReference();
+    public byte[] a;
+    public int b;
+    public int c;
 
-    public /* synthetic */ z58(ch3 ch3Var, eg9 eg9Var) {
-        this.a = (byte) 28;
-        this.b = ch3Var;
+    public z58(int i) {
+        this.a = new byte[i];
+        this.c = i;
     }
 
-    @Override // n8
-    public final void b() {
-        ((fp8) this.b).e();
+    public static int b(int i, int i2, int i3, int i4) {
+        byte b = (byte) i3;
+        return jze.c((byte) 0, rbf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), rbf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), rbf.a(((b & 3) << 6) | (((byte) i4) & 63)));
     }
 
-    @Override // bo6
-    public final boolean c(co6 co6Var, boolean z) {
-        ru8 ru8Var = (ru8) this.b;
-        if (!z) {
-            return true;
+    public static int d(Charset charset) {
+        p5f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        return (charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) ? 1 : 2;
+    }
+
+    public static boolean e(byte b) {
+        return (b & 192) == 128;
+    }
+
+    public final int A() {
+        f(1);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        return bArr[i] & 255;
+    }
+
+    public final int B() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        int i4 = i3 | (bArr[i2] & 255);
+        this.b = i + 4;
+        return i4;
+    }
+
+    public final long C() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = ((bArr[i] & 255) << 24) | ((bArr[r3] & 255) << 16);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 8);
+        this.b = i + 4;
+        return j2 | (bArr[r3] & 255);
+    }
+
+    public final int D() {
+        f(3);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 16;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 8);
+        this.b = i + 3;
+        return i5 | (bArr[i4] & 255);
+    }
+
+    public final int E() {
+        int m = m();
+        if (m >= 0) {
+            return m;
         }
-        ru8Var.d.Z((Long) co6Var.getTag(), co6Var);
-        return true;
+        bqb.d(op9.k(m, "Top bit not zero: "));
+        return 0;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioSource lambda$createAudioSource$5;
-        lambda$createAudioSource$5 = PeerConnectionFactory.lambda$createAudioSource$5((MediaConstraints) this.b, j);
-        return lambda$createAudioSource$5;
-    }
-
-    @Override // sd9
-    public final boolean d(int i, View view) {
-        oa9 oa9Var;
-        pa9 pa9Var = (pa9) this.b;
-        ArrayList arrayList = pa9Var.n;
-        if (pa9Var.f.d(i) != 0 || (oa9Var = pa9Var.G) == null) {
-            return true;
-        }
-        oa9Var.h(k97.C1(((TLRPC.MessagePeerReaction) arrayList.get(i)).peer_id), (TLRPC.MessagePeerReaction) arrayList.get(i));
-        return true;
-    }
-
-    @Override // v96
-    public final void e() {
-        ((ld8) this.b).y0(true);
-    }
-
-    @Override // gkc
-    public final Object f(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        PrivacyControlActivity privacyControlActivity = ((ku8) this.b).d;
-        if (num.intValue() != 0) {
-            return fg6.E(num2.intValue(), ',');
-        }
-        if (privacyControlActivity.getUserConfig().p()) {
-            return fg6.H(',', "Stars", num2.intValue());
-        }
-        if (privacyControlActivity.B0 == null) {
-            SpannableString spannableString = new SpannableString("l");
-            ro2 ro2Var = new ro2(R.drawable.msg_mini_lock3, 0);
-            float M = ul.M(2.0f);
-            float M2 = ul.M(1.0f);
-            ro2Var.r = M;
-            ro2Var.s = M2;
-            spannableString.setSpan(ro2Var, 0, 1, 33);
-            privacyControlActivity.B0 = spannableString;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) privacyControlActivity.B0);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) fg6.H(',', "Stars", num2.intValue()));
-        return spannableStringBuilder;
-    }
-
-    @Override // df8
-    public final void i(int i, int i2) {
-        rf8 rf8Var = (rf8) ((v30) this.b).e;
-        if (i == rf8Var.b) {
-            rf8Var.H = i2;
-        } else if (i == rf8Var.r) {
-            rf8Var.Q = i2;
-        } else if (i == rf8Var.d) {
-            rf8Var.J = i2;
-        } else if (i == rf8Var.c) {
-            rf8Var.I = i2;
-        } else if (i == rf8Var.f) {
-            rf8Var.K = i2;
-        } else if (i == rf8Var.e) {
-            rf8Var.L = i2;
-        } else if (i == rf8Var.w) {
-            rf8Var.S = i2;
-        } else if (i == rf8Var.s) {
-            rf8Var.R = i2;
-        } else if (i == rf8Var.x) {
-            rf8Var.T = i2;
-        } else if (i == rf8Var.y) {
-            rf8Var.V = i2;
-        } else if (i == rf8Var.h) {
-            rf8Var.M = i2;
-        } else if (i == rf8Var.n) {
-            rf8Var.N = i2;
-        }
-        zi4 zi4Var = rf8Var.m0;
-        if (zi4Var != null) {
-            zi4Var.b(true, false, false);
-        }
-        rf8Var.d();
-    }
-
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((PasskeysActivity) obj3).d0((yfc) obj, (View) obj2);
+    public final int F() {
+        long j = 0;
+        for (int i = 0; i < 9; i++) {
+            if (this.b == this.c) {
+                bqb.d("Attempting to read a byte over the limit.");
+                return 0;
+            }
+            long A = A();
+            j |= (127 & A) << (i * 7);
+            if ((A & 128) == 0) {
                 break;
-            case 13:
-                iq8 iq8Var = (iq8) obj3;
-                Object obj4 = ((yfc) obj).H;
-                if (obj4 instanceof k97) {
-                    k97 k97Var = (k97) obj4;
-                    Bundle bundle = new Bundle();
-                    long B0 = k97.B0(k97Var.k);
-                    TLRPC.Message message = k97Var.k;
-                    if (B0 >= 0) {
-                        bundle.putLong("user_id", k97.B0(message));
-                    } else {
-                        bundle.putLong("chat_id", -k97.B0(message));
+            }
+        }
+        return jze.b(j);
+    }
+
+    public final long G() {
+        long u = u();
+        if (u >= 0) {
+            return u;
+        }
+        bqb.d(j07.n(u, "Top bit not zero: "));
+        return 0L;
+    }
+
+    public final int H() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        return i3 | (bArr[i2] & 255);
+    }
+
+    public final long I() {
+        int i;
+        f(1);
+        long j = this.a[this.b];
+        int i2 = 7;
+        while (true) {
+            if (i2 < 0) {
+                break;
+            }
+            if (((1 << i2) & j) != 0) {
+                i2--;
+            } else if (i2 < 6) {
+                j &= r6 - 1;
+                i = 7 - i2;
+            } else if (i2 == 7) {
+                i = 1;
+            }
+        }
+        i = 0;
+        if (i == 0) {
+            throw new NumberFormatException(j07.n(j, "Invalid UTF-8 sequence first byte: "));
+        }
+        f(i);
+        for (int i3 = 1; i3 < i; i3++) {
+            if ((this.a[this.b + i3] & 192) != 128) {
+                throw new NumberFormatException(j07.n(j, "Invalid UTF-8 sequence continuation byte: "));
+            }
+            j = (j << 6) | (r4 & 63);
+        }
+        this.b += i;
+        return j;
+    }
+
+    public final Charset J() {
+        if (a() >= 3) {
+            byte[] bArr = this.a;
+            int i = this.b;
+            if (bArr[i] == -17 && bArr[i + 1] == -69 && bArr[i + 2] == -65) {
+                this.b = i + 3;
+                return StandardCharsets.UTF_8;
+            }
+        }
+        if (a() < 2) {
+            return null;
+        }
+        byte[] bArr2 = this.a;
+        int i2 = this.b;
+        byte b = bArr2[i2];
+        if (b == -2 && bArr2[i2 + 1] == -1) {
+            this.b = i2 + 2;
+            return StandardCharsets.UTF_16BE;
+        }
+        if (b != -1 || bArr2[i2 + 1] != -2) {
+            return null;
+        }
+        this.b = i2 + 2;
+        return StandardCharsets.UTF_16LE;
+    }
+
+    public final void K(int i) {
+        byte[] bArr = this.a;
+        if (bArr.length < i) {
+            bArr = new byte[i];
+        }
+        L(i, bArr);
+    }
+
+    public final void L(int i, byte[] bArr) {
+        this.a = bArr;
+        this.c = i;
+        this.b = 0;
+    }
+
+    public final void M(int i) {
+        p5f.f(i >= 0 && i <= this.a.length);
+        this.c = i;
+    }
+
+    public final void N(int i) {
+        p5f.f(i >= 0 && i <= this.c);
+        this.b = i;
+    }
+
+    public final void O(int i) {
+        N(this.b + i);
+    }
+
+    public final int a() {
+        return Math.max(this.c - this.b, 0);
+    }
+
+    public final void c(int i) {
+        byte[] bArr = this.a;
+        if (i > bArr.length) {
+            this.a = Arrays.copyOf(bArr, i);
+        }
+    }
+
+    public final void f(int i) {
+        Boolean bool = (Boolean) g.get();
+        if (!(bool != null ? bool.booleanValue() : y58.a) || a() >= i) {
+            return;
+        }
+        jh6.g(a(), op9.m(i, "bytesNeeded= ", ", bytesLeft="));
+    }
+
+    public final char g(int i, ByteOrder byteOrder) {
+        byte b;
+        byte b2;
+        f(2);
+        ByteOrder byteOrder2 = ByteOrder.BIG_ENDIAN;
+        byte[] bArr = this.a;
+        int i2 = this.b + i;
+        if (byteOrder == byteOrder2) {
+            b = bArr[i2];
+            b2 = bArr[i2 + 1];
+        } else {
+            b = bArr[i2 + 1];
+            b2 = bArr[i2];
+        }
+        return (char) ((b << 8) | (b2 & 255));
+    }
+
+    public final int h(Charset charset) {
+        int i;
+        p5f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        if (a() < d(charset)) {
+            pb5.k("position=", this.b, ", limit=", this.c);
+            return 0;
+        }
+        int i2 = 1;
+        if (charset.equals(StandardCharsets.US_ASCII)) {
+            byte b = this.a[this.b];
+            if ((b & 128) == 0) {
+                i = b & 255;
+                return (i << 8) | i2;
+            }
+            return 0;
+        }
+        if (charset.equals(StandardCharsets.UTF_8)) {
+            byte b2 = this.a[this.b];
+            int i3 = (b2 & 128) == 0 ? 1 : ((b2 & 224) == 192 && a() >= 2 && e(this.a[this.b + 1])) ? 2 : ((this.a[this.b] & 240) == 224 && a() >= 3 && e(this.a[this.b + 1]) && e(this.a[this.b + 2])) ? 3 : ((this.a[this.b] & 248) == 240 && a() >= 4 && e(this.a[this.b + 1]) && e(this.a[this.b + 2]) && e(this.a[this.b + 3])) ? 4 : 0;
+            if (i3 == 1) {
+                i = this.a[this.b] & 255;
+            } else if (i3 == 2) {
+                byte[] bArr = this.a;
+                int i4 = this.b;
+                i = b(0, 0, bArr[i4], bArr[i4 + 1]);
+            } else {
+                if (i3 != 3) {
+                    if (i3 == 4) {
+                        byte[] bArr2 = this.a;
+                        int i5 = this.b;
+                        i = b(bArr2[i5], bArr2[i5 + 1], bArr2[i5 + 2], bArr2[i5 + 3]);
                     }
-                    bundle.putInt("message_id", k97Var.f1());
-                    gw1 gw1Var = new gw1(bundle);
-                    e eVar = iq8Var.a;
-                    xl3.B3(gw1Var, k97Var);
-                    eVar.presentFragment(gw1Var);
+                    return 0;
+                }
+                byte[] bArr3 = this.a;
+                int i6 = this.b;
+                i = b(0, bArr3[i6] & 15, bArr3[i6 + 1], bArr3[i6 + 2]);
+            }
+            i2 = i3;
+        } else {
+            ByteOrder byteOrder = charset.equals(StandardCharsets.UTF_16LE) ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
+            char g2 = g(0, byteOrder);
+            if (!Character.isHighSurrogate(g2) || a() < 4) {
+                i = g2;
+                i2 = 2;
+            } else {
+                i = Character.toCodePoint(g2, g(2, byteOrder));
+                i2 = 4;
+            }
+        }
+        return (i << 8) | i2;
+    }
+
+    public final int i() {
+        if (a() < 4) {
+            pb5.k("position=", this.b, ", limit=", this.c);
+            return 0;
+        }
+        int m = m();
+        this.b -= 4;
+        return m;
+    }
+
+    public final int j() {
+        f(1);
+        return this.a[this.b] & 255;
+    }
+
+    public final void k(int i, int i2, byte[] bArr) {
+        f(i2);
+        System.arraycopy(this.a, this.b, bArr, i, i2);
+        this.b += i2;
+    }
+
+    public final char l(Charset charset, char[] cArr) {
+        int h;
+        if (a() >= d(charset) && (h = h(charset)) != 0) {
+            long j = h >>> 8;
+            p5f.d(j, "out of range: %s", (j >> 32) == 0);
+            int i = (int) j;
+            if (!Character.isSupplementaryCodePoint(i)) {
+                long j2 = i;
+                char c = (char) j2;
+                p5f.d(j2, "Out of range: %s", ((long) c) == j2);
+                for (char c2 : cArr) {
+                    if (c2 == c) {
+                        this.b = jze.b(h & dv7.d4) + this.b;
+                        return c;
+                    }
+                }
+            }
+        }
+        return (char) 0;
+    }
+
+    public final int m() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 24;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 16);
+        int i6 = i + 3;
+        this.b = i6;
+        int i7 = i5 | ((bArr[i4] & 255) << 8);
+        this.b = i + 4;
+        return i7 | (bArr[i6] & 255);
+    }
+
+    public final String n(Charset charset) {
+        int i;
+        p5f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        if (a() == 0) {
+            return null;
+        }
+        Charset charset2 = StandardCharsets.US_ASCII;
+        if (!charset.equals(charset2)) {
+            J();
+        }
+        if (charset.equals(StandardCharsets.UTF_8) || charset.equals(charset2)) {
+            i = 1;
+        } else {
+            if (!charset.equals(StandardCharsets.UTF_16) && !charset.equals(StandardCharsets.UTF_16LE) && !charset.equals(StandardCharsets.UTF_16BE)) {
+                jh6.i(charset, "Unsupported charset: ");
+                return null;
+            }
+            i = 2;
+        }
+        int i2 = this.b;
+        while (true) {
+            int i3 = this.c;
+            if (i2 >= i3 - (i - 1)) {
+                i2 = i3;
+                break;
+            }
+            if ((charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) && wkc.P(this.a[i2])) {
+                break;
+            }
+            if (charset.equals(StandardCharsets.UTF_16) || charset.equals(StandardCharsets.UTF_16BE)) {
+                byte[] bArr = this.a;
+                if (bArr[i2] == 0 && wkc.P(bArr[i2 + 1])) {
                     break;
                 }
-                break;
-            case 27:
-                ce9.T0((Canvas) obj, (RectF) obj2, ((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), ((ce9) obj3).o2);
-                break;
-            default:
-                ni9 ni9Var = (ni9) obj3;
-                yfc yfcVar = (yfc) obj;
-                oi9 oi9Var = ni9Var.w;
-                if (yfcVar.a == 30) {
-                    TLRPC.TL_channels_sponsoredMessageReportResultChooseOption tL_channels_sponsoredMessageReportResultChooseOption = ni9Var.b;
-                    if (tL_channels_sponsoredMessageReportResultChooseOption == null) {
-                        TLRPC.TL_reportResultChooseOption tL_reportResultChooseOption = ni9Var.c;
-                        if (tL_reportResultChooseOption == null) {
-                            TLRPC.TL_reportResultAddComment tL_reportResultAddComment = ni9Var.d;
-                            if (tL_reportResultAddComment == null) {
-                                CharSequence charSequence = yfcVar.m;
-                                int i = oi9.r1;
-                                oi9Var.F0(charSequence, null, null);
-                                break;
-                            } else {
-                                byte[] bArr = tL_reportResultAddComment.option;
-                                if (bArr != null) {
-                                    int i2 = oi9.r1;
-                                    oi9Var.F0(null, bArr, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            TLRPC.TL_messageReportOption tL_messageReportOption = tL_reportResultChooseOption.options.get(yfcVar.d);
-                            if (tL_messageReportOption != null) {
-                                String str = tL_messageReportOption.text;
-                                byte[] bArr2 = tL_messageReportOption.option;
-                                int i3 = oi9.r1;
-                                oi9Var.F0(str, bArr2, null);
-                                break;
-                            }
-                        }
-                    } else {
-                        TLRPC.TL_sponsoredMessageReportOption tL_sponsoredMessageReportOption = tL_channels_sponsoredMessageReportResultChooseOption.options.get(yfcVar.d);
-                        if (tL_sponsoredMessageReportOption != null) {
-                            String str2 = tL_sponsoredMessageReportOption.text;
-                            byte[] bArr3 = tL_sponsoredMessageReportOption.option;
-                            int i4 = oi9.r1;
-                            oi9Var.F0(str2, bArr3, null);
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // bm0
-    public final void m(Canvas canvas, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 7:
-                ((qk8) obj).j(canvas, i);
-                break;
-            default:
-                k89 k89Var = (k89) obj;
-                canvas.save();
-                RectF rectF = k89Var.r;
-                canvas.translate(-rectF.left, (-rectF.top) + ul.M(30.0f));
-                k89Var.f(canvas, true, i);
-                canvas.restore();
-                break;
-        }
-    }
-
-    @Override // p36
-    public final void n(Exception exc) {
-        ju juVar = (ju) this.b;
-        RectF rectF = ProfileActivity.s7;
-        if4.e("mlkit: failed to detect language in selection", exc);
-        juVar.run();
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        lg8 lg8Var = (lg8) this.b;
-        lg8Var.E0 = true;
-        lg8Var.D0 = false;
-    }
-
-    @Override // wa4
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        rn8 rn8Var = (rn8) this.b;
-        tta ttaVar = rn8Var.f;
-        ct4.d(ttaVar, rn8Var.I.e);
-        int i2 = svb.A6;
-        gw1 gw1Var = rn8Var.d;
-        ttaVar.setTextColor(qo2.f(rn8Var.J.e, svb.w0(i2, gw1Var.getResourceProvider()), svb.w0(svb.p7, gw1Var.getResourceProvider())));
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        int i2;
-        int i3;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                PhotoViewer photoViewer = (PhotoViewer) ((r41) obj).c;
-                try {
-                    ul.t2(photoViewer.S4, photoViewer.E, photoViewer.w2, true);
-                    photoViewer.B(false, false);
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            case 9:
-                ((qo8) obj).finishFragment();
-                break;
-            case 10:
-                ((ko8) obj).a.S.p();
-                break;
-            case 12:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) obj;
-                int i4 = PopupNotificationActivity.c0;
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    popupNotificationActivity.startActivity(intent);
-                    break;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
-            case 18:
-                RectF rectF = ProfileActivity.s7;
-                ((yv8) obj).a(1);
-                break;
-            case 22:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) ((d58) obj).c;
-                ArrayList arrayList = proxyListActivity.F;
-                int size = arrayList.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    Object obj2 = arrayList.get(i5);
-                    i5++;
-                    fma.i((ema) obj2);
-                }
-                if (fma.w1 == null) {
-                    proxyListActivity.d = false;
-                }
-                yt7.e().n(proxyListActivity, yt7.F4);
-                yt7.e().k(yt7.F4, new Object[0]);
-                yt7.e().b(proxyListActivity, yt7.F4);
-                proxyListActivity.h0(true);
-                v30 v30Var = proxyListActivity.a;
-                if (v30Var != null) {
-                    if (fma.w1 == null) {
-                        i2 = proxyListActivity.useProxyRow;
-                        v30Var.h(i2, 0);
-                    }
-                    proxyListActivity.a.F();
+            }
+            if (charset.equals(StandardCharsets.UTF_16LE)) {
+                byte[] bArr2 = this.a;
+                if (bArr2[i2 + 1] == 0 && wkc.P(bArr2[i2])) {
                     break;
                 }
-                break;
-            default:
-                z79 z79Var = (z79) ((qu8) obj).b;
-                i3 = ((e) z79Var).currentAccount;
-                d89 f = d89.f(i3);
-                ArrayList arrayList2 = z79Var.b;
-                int i6 = f.a;
-                int i7 = 0;
-                while (i7 < arrayList2.size()) {
-                    if (f.c(((Integer) arrayList2.get(i7)).intValue()) == null) {
-                        arrayList2.remove(i7);
-                        i7--;
-                    }
-                    i7++;
-                }
-                if (!arrayList2.isEmpty()) {
-                    for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                        c89 c = f.c(((Integer) arrayList2.get(i8)).intValue());
-                        f.b.remove(c);
-                        f.a(c.b);
-                        TLRPC.TL_messages_deleteQuickReplyShortcut tL_messages_deleteQuickReplyShortcut = new TLRPC.TL_messages_deleteQuickReplyShortcut();
-                        tL_messages_deleteQuickReplyShortcut.shortcut_id = c.a;
-                        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_deleteQuickReplyShortcut, new sg2((byte) 6));
-                        if ("hello".equals(c.b)) {
-                            ConnectionsManager.getInstance(i6).sendRequest(new TL_account.updateBusinessGreetingMessage(), null);
-                            TLRPC.UserFull Y1 = qh7.s1(i6).Y1(uic.h(i6).e());
-                            if (Y1 != null) {
-                                Y1.flags2 &= -5;
-                                Y1.business_greeting_message = null;
-                                gk7.a0(i6).m2(Y1, true);
-                            }
-                        } else if ("away".equals(c.b)) {
-                            ConnectionsManager.getInstance(i6).sendRequest(new TL_account.updateBusinessAwayMessage(), null);
-                            TLRPC.UserFull Y12 = qh7.s1(i6).Y1(uic.h(i6).e());
-                            if (Y12 != null) {
-                                Y12.flags2 &= -9;
-                                Y12.business_away_message = null;
-                                gk7.a0(i6).m2(Y12, true);
-                            }
-                        }
-                    }
-                    f.l();
-                    gk7 a0 = gk7.a0(i6);
-                    a0.a.b(new u51(a0, arrayList2, (byte) 24));
-                    yt7.f(i6).k(yt7.H1, new Object[0]);
-                }
-                z79Var.e0();
-                break;
+            }
+            i2 += i;
         }
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 14:
-                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                uu5 I0 = ul.I0(zadVar, false);
-                premiumPreviewFragment.p0 = I0;
-                premiumPreviewFragment.a.setPadding(0, I0.b, 0, ul.M(48.0f) + premiumPreviewFragment.p0.d);
-                ce9 ce9Var = premiumPreviewFragment.a;
-                uu5 uu5Var = premiumPreviewFragment.p0;
-                ul.x3(ce9Var, uu5Var.a, 0, uu5Var.c, 0);
-                os8 os8Var = premiumPreviewFragment.V;
-                uu5 uu5Var2 = premiumPreviewFragment.p0;
-                os8Var.setPadding(uu5Var2.a, 0, uu5Var2.c, 0);
-                FrameLayout frameLayout = premiumPreviewFragment.K;
-                if (frameLayout != null) {
-                    int i = premiumPreviewFragment.p0.a;
-                    int M = ul.M(14.0f);
-                    uu5 uu5Var3 = premiumPreviewFragment.p0;
-                    frameLayout.setPadding(i, M, uu5Var3.c, uu5Var3.d);
-                }
-                break;
-            default:
-                s29 s29Var = (s29) obj;
-                s29Var.I = zadVar.a.f(647);
-                s29Var.h.requestLayout();
-                break;
+        String y = y(i2 - this.b, charset);
+        if (this.b != this.c && l(charset, d) == '\r') {
+            l(charset, e);
         }
-        return zad.b;
+        return y;
     }
 
-    public /* synthetic */ z58(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final int o() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 8);
+        int i6 = i + 3;
+        this.b = i6;
+        int i7 = i5 | ((bArr[i4] & 255) << 16);
+        this.b = i + 4;
+        return i7 | ((bArr[i6] & 255) << 24);
     }
 
-    @Override // v96
-    public final void a() {
+    public final long p() {
+        f(8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 16);
+        this.b = i + 4;
+        long j3 = j2 | ((bArr[r3] & 255) << 24);
+        this.b = i + 5;
+        long j4 = j3 | ((bArr[r8] & 255) << 32);
+        this.b = i + 6;
+        long j5 = j4 | ((bArr[r3] & 255) << 40);
+        this.b = i + 7;
+        long j6 = j5 | ((bArr[r8] & 255) << 48);
+        this.b = i + 8;
+        return j6 | ((bArr[r3] & 255) << 56);
     }
 
-    @Override // v96
-    public final void g() {
+    public final short q() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        this.b = i + 2;
+        return (short) (i3 | ((bArr[i2] & 255) << 8));
     }
 
-    @Override // v96
-    public final void h() {
+    public final long r() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 16);
+        this.b = i + 4;
+        return j2 | ((bArr[r3] & 255) << 24);
     }
 
-    @Override // wa4
-    public final void J(float f, int i) {
+    public final int s() {
+        int o = o();
+        if (o >= 0) {
+            return o;
+        }
+        bqb.d(op9.k(o, "Top bit not zero: "));
+        return 0;
+    }
+
+    public final int t() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        this.b = i + 2;
+        return i3 | ((bArr[i2] & 255) << 8);
+    }
+
+    public final long u() {
+        f(8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = ((bArr[i] & 255) << 56) | ((bArr[r3] & 255) << 48);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 40);
+        this.b = i + 4;
+        long j3 = j2 | ((bArr[r3] & 255) << 32);
+        this.b = i + 5;
+        long j4 = j3 | ((bArr[r8] & 255) << 24);
+        this.b = i + 6;
+        long j5 = j4 | ((bArr[r3] & 255) << 16);
+        this.b = i + 7;
+        long j6 = j5 | ((bArr[r8] & 255) << 8);
+        this.b = i + 8;
+        return j6 | (bArr[r3] & 255);
+    }
+
+    public final String v() {
+        if (a() == 0) {
+            return null;
+        }
+        int i = this.b;
+        while (i < this.c && this.a[i] != 0) {
+            i++;
+        }
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        String str = wkc.a;
+        String str2 = new String(bArr, i2, i - i2, StandardCharsets.UTF_8);
+        this.b = i;
+        if (i < this.c) {
+            this.b = i + 1;
+        }
+        return str2;
+    }
+
+    public final String w(int i) {
+        Boolean bool = (Boolean) g.get();
+        if ((bool != null ? bool.booleanValue() : y58.a) && a() < i) {
+            StringBuilder m = op9.m(i, "bytesNeeded= ", ", bytesLeft=");
+            m.append(a());
+            throw new StringIndexOutOfBoundsException(m.toString());
+        }
+        if (i == 0) {
+            return "";
+        }
+        int i2 = this.b;
+        int i3 = (i2 + i) - 1;
+        int i4 = (i3 >= this.c || this.a[i3] != 0) ? i : i - 1;
+        byte[] bArr = this.a;
+        String str = wkc.a;
+        String str2 = new String(bArr, i2, i4, StandardCharsets.UTF_8);
+        this.b += i;
+        return str2;
+    }
+
+    public final short x() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        return (short) (i3 | (bArr[i2] & 255));
+    }
+
+    public final String y(int i, Charset charset) {
+        Boolean bool = (Boolean) g.get();
+        if (!(bool != null ? bool.booleanValue() : y58.a) || a() >= i) {
+            String str = new String(this.a, this.b, i, charset);
+            this.b += i;
+            return str;
+        }
+        StringBuilder m = op9.m(i, "bytesNeeded= ", ", bytesLeft=");
+        m.append(a());
+        throw new StringIndexOutOfBoundsException(m.toString());
+    }
+
+    public final int z() {
+        return (A() << 21) | (A() << 14) | (A() << 7) | A();
+    }
+
+    public z58() {
+        this.a = wkc.b;
+    }
+
+    public z58(byte[] bArr) {
+        this.a = bArr;
+        this.c = bArr.length;
+    }
+
+    public z58(int i, byte[] bArr) {
+        this.a = bArr;
+        this.c = i;
     }
 }

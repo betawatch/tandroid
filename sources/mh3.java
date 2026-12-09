@@ -1,34 +1,57 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class mh3 implements Interpolator {
-    public final /* synthetic */ byte a;
+public final class mh3 extends pdb {
+    public final /* synthetic */ i37 J;
 
-    public /* synthetic */ mh3(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mh3(Context context, long j, i37 i37Var) {
+        super(context);
+        this.J = i37Var;
+        this.a = new RectF();
+        this.f = 0.0f;
+        ho hoVar = new ho(false, true, true);
+        this.r = hoVar;
+        ho hoVar2 = new ho(false, true, false);
+        this.s = hoVar2;
+        hoVar.setCallback(this);
+        hoVar2.setCallback(this);
+        this.n = Long.valueOf(j);
+        zc0 zc0Var = new zc0((iwb) null);
+        zc0Var.p = 1.5f;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.h = imageReceiver;
+        imageReceiver.p0(this);
+        if (j == Long.MAX_VALUE) {
+            this.w = kh6.M0(2131752621, null);
+            zc0Var.f(14);
+            imageReceiver.U(null, zc0Var, null);
+        } else {
+            String G = gi3.G(imageReceiver, zc0Var, xi7.s1(njc.t0).b2(j));
+            this.w = G;
+            this.w = dy3.m(G, null, false, null, 0);
+        }
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? to9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+    @Override // pdb
+    public final void b() {
+        i37 i37Var = this.J;
+        i81 i81Var = (i81) i37Var.c;
+        i81Var.a0.dismiss();
+        Bundle bundle = new Bundle();
+        long j = ((c81) i37Var.b).a;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
         }
+        i81Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

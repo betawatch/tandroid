@@ -1,74 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public abstract class q5d extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final zm c;
+public final /* synthetic */ class q5d implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l61 b;
 
-    public q5d() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new zm(new p5d(this, (byte) 0), 350L, n63.h, 0);
+    public /* synthetic */ q5d(l61 l61Var, byte b) {
+        this.a = b;
+        this.b = l61Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float d = this.c.d(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - ul.T1(f2, (-f) / 2.0f, d), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        float M = ul.M(2.0f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(M);
-        canvas.translate(0.0f, (-width) * 0.1f * d);
-        canvas.rotate(d * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ul.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ul.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        l61 l61Var = this.b;
+        switch (b) {
+            case 0:
+                mf4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                l61Var.setLoading(false);
+                break;
+            default:
+                mf4.d("wear-auth: /token send failed: " + exc.getMessage());
+                l61Var.setLoading(false);
+                break;
+        }
     }
 }

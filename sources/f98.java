@@ -1,63 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class f98 implements o98 {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ p b;
-
-    public f98(p pVar, Runnable runnable) {
-        this.b = pVar;
-        this.a = runnable;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class f98 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // o98
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
-        p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        vsb[] vsbVarArr = pVar.Z;
-        vsb vsbVar = vsbVarArr[0];
-        if (vsbVar != null) {
-            vsbVar.setVisibility(0);
-            vsb vsbVar2 = vsbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 == null || str4.length() <= 1) {
-                str3 = pVar.y0;
-            } else {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            }
-            vsbVar2.b(R.drawable.msg_payment_card, str3, fg6.M0(2131747089, null), true);
-            vsb vsbVar3 = vsbVarArr[1];
-            if (vsbVar3 != null) {
-                vsbVar3.setVisibility(0);
+    public static String a(zz0 zz0Var, String str) {
+        xx2 parent = zz0Var.getParent();
+        ArrayList arrayList = ((hi0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            zz0 zz0Var2 = (zz0) obj;
+            if (zz0Var2.getType().equals(zz0Var.getType())) {
+                if (zz0Var2 == zz0Var) {
+                    break;
+                }
+                i++;
             }
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-        }
-        return false;
-    }
-
-    @Override // o98
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override // o98
-    public final void b() {
-    }
-
-    @Override // o98
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        String concat = String.format("/%s[%d]", zz0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof zz0 ? a((zz0) parent, concat) : concat;
     }
 }

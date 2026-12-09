@@ -1,115 +1,174 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class of8 {
-    public float a = 0.0f;
-    public float b = 25.0f;
-    public float c = 50.0f;
-    public float d = 75.0f;
-    public float e = 100.0f;
-    public float[] f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class of8 extends hva {
+    public int T;
+    public boolean U;
+    public final /* synthetic */ qf8 V;
 
-    public final float[] a() {
-        float f = this.a;
-        float f2 = this.b / 100.0f;
-        float f3 = this.c / 100.0f;
-        float f4 = this.d / 100.0f;
-        float f5 = this.e;
-        char c = 2;
-        int i = 5;
-        char c2 = '\f';
-        char c3 = '\r';
-        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
-        int i2 = 100;
-        ArrayList arrayList = new ArrayList(100);
-        ArrayList arrayList2 = new ArrayList(100);
-        arrayList2.add(Float.valueOf(fArr[0]));
-        arrayList2.add(Float.valueOf(fArr[1]));
-        int i3 = 1;
-        while (i3 < i) {
-            int i4 = (i3 - 1) << 1;
-            float f6 = fArr[i4];
-            float f7 = fArr[i4 + 1];
-            int i5 = i3 << 1;
-            float f8 = fArr[i5];
-            float f9 = fArr[i5 + 1];
-            int i6 = i3 + 1;
-            int i7 = i6 << 1;
-            char c4 = c;
-            float f10 = fArr[i7];
-            char c5 = c2;
-            float f11 = fArr[i7 + 1];
-            int i8 = (i3 + 2) << 1;
-            float f12 = fArr[i8];
-            float f13 = fArr[i8 + 1];
-            char c6 = c3;
-            int i9 = 1;
-            while (i9 < i2) {
-                float f14 = i9 * 0.01f;
-                float f15 = f14 * f14;
-                float f16 = f15 * f14;
-                float A = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + xg4.A(f10, f6, f14, f8 * 2.0f)) * 0.5f;
-                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + xg4.A(f11, f7, f14, f9 * 2.0f)) * 0.5f));
-                if (A > f6) {
-                    arrayList2.add(Float.valueOf(A));
-                    arrayList2.add(Float.valueOf(max));
-                }
-                if ((i9 - 1) % 2 == 0) {
-                    arrayList.add(Float.valueOf(max));
-                }
-                i9++;
-                i2 = 100;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public of8(qf8 qf8Var, Context context) {
+        super(context, null);
+        this.V = qf8Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
+    @Override // hva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        xw3 xw3Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.T;
+        int i12 = i3 - i;
+        qf8 qf8Var = this.V;
+        if (i11 != i12) {
+            this.T = i12;
+            o8 o8Var = qf8Var.L;
+            if (o8Var != null && o8Var.isShowing()) {
+                qf8Var.L.d(true);
             }
-            arrayList2.add(Float.valueOf(f10));
-            arrayList2.add(Float.valueOf(f11));
-            i3 = i6;
-            c = c4;
-            c2 = c5;
-            c3 = c6;
-            i = 5;
-            i2 = 100;
         }
-        arrayList2.add(Float.valueOf(fArr[c2]));
-        arrayList2.add(Float.valueOf(fArr[c3]));
-        this.f = new float[arrayList.size()];
-        int i10 = 0;
-        while (true) {
-            float[] fArr2 = this.f;
-            if (i10 >= fArr2.length) {
-                break;
+        int childCount = getChildCount();
+        int emojiPadding = (bm.M(20.0f) < 0 || bm.E || bm.R1()) ? 0 : qf8Var.P.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & dv7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = bh4.f(i4, emojiPadding, i2, measuredHeight3);
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        xw3Var = qf8Var.P;
+                        if (xw3Var != null && xw3Var.n(childAt)) {
+                            if (bm.R1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    xw3Var = qf8Var.P;
+                    if (xw3Var != null) {
+                        if (bm.R1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
+                }
+                i7 = i5 - i6;
+                if (i15 == 16) {
+                }
+                i10 = i8 - i9;
+                xw3Var = qf8Var.P;
+                if (xw3Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
             }
-            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
-            i10++;
         }
-        int size = arrayList2.size();
-        float[] fArr3 = new float[size];
-        for (int i11 = 0; i11 < size; i11++) {
-            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
+        K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        of8 of8Var;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = bm.M(20.0f);
+        int i4 = 0;
+        qf8 qf8Var = this.V;
+        if (M < 0) {
+            this.U = true;
+            qf8Var.P.k();
+            this.U = false;
+        } else if (!bm.E) {
+            size2 -= qf8Var.P.getEmojiPadding();
+            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
         }
-        return fArr3;
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                xw3 xw3Var = qf8Var.P;
+                if (xw3Var == null || !xw3Var.n(childAt)) {
+                    of8Var = this;
+                    i3 = i;
+                    of8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = of8Var;
+                    i = i3;
+                } else if (!bm.E && !bm.R1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (bm.R1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(bm.R1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - bm.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), TLObject.FLAG_30));
+                }
+            }
+            of8Var = this;
+            i3 = i;
+            i4++;
+            this = of8Var;
+            i = i3;
+        }
     }
 
-    public final boolean b() {
-        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
-    }
-
-    public final void c(NativeByteBuffer nativeByteBuffer) {
-        this.a = nativeByteBuffer.readFloat(true);
-        this.b = nativeByteBuffer.readFloat(true);
-        this.c = nativeByteBuffer.readFloat(true);
-        this.d = nativeByteBuffer.readFloat(true);
-        this.e = nativeByteBuffer.readFloat(true);
-    }
-
-    public final void d(NativeByteBuffer nativeByteBuffer) {
-        nativeByteBuffer.writeFloat(this.a);
-        nativeByteBuffer.writeFloat(this.b);
-        nativeByteBuffer.writeFloat(this.c);
-        nativeByteBuffer.writeFloat(this.d);
-        nativeByteBuffer.writeFloat(this.e);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.U) {
+            return;
+        }
+        super.requestLayout();
     }
 }

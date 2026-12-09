@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class o1c extends vy5 {
-    public o1c() {
-        super(6, (byte) 2);
-    }
+public interface o1c {
+    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+
+    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
 }

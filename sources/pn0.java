@@ -1,104 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class pn0 implements x26 {
+    public static final pn0 a = new pn0();
+    public static final ru8 b = new ru8("kotlin.Boolean", qu8.b);
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class pn0 extends View {
-    public final zn a;
-    public float b;
-    public ValueAnimator c;
-    public int d;
-    public final Paint e;
-
-    public pn0(Context context) {
-        super(context);
-        this.b = 1.0f;
-        zn znVar = new zn(false, false, true);
-        this.a = znVar;
-        znVar.n(0.3f, 250L, n63.h);
-        znVar.setCallback(this);
-        znVar.w(ul.M(11.5f));
-        znVar.x(ul.o());
-        znVar.u(-1);
-        znVar.t("", true, true);
-        znVar.b = 17;
-        Paint paint = new Paint(1);
-        this.e = paint;
-        paint.setColor(-6915073);
-        setVisibility(8);
+    @Override // x26
+    public final void b(k40 k40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (k40Var.a) {
+            k40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((il1) ((w41) k40Var.b).c).c(String.valueOf(booleanValue));
+        }
     }
 
-    public final void a(int i, boolean z) {
-        if (!ro0.k()) {
-            i = 0;
+    @Override // x26
+    public final Object c(duf dufVar) {
+        boolean z;
+        boolean z2;
+        pac pacVar = (pac) dufVar.d;
+        int t = pacVar.t();
+        String str = (String) pacVar.f;
+        if (t == str.length()) {
+            pac.m(pacVar, "EOF", 0, 6);
+            throw null;
         }
-        if (i > 0) {
-            setVisibility(0);
+        if (str.charAt(t) == '\"') {
+            t++;
+            z = true;
+        } else {
+            z = false;
         }
-        zn znVar = this.a;
-        if (z) {
-            znVar.a();
-            if (i != this.d && i > 0) {
-                ValueAnimator valueAnimator = this.c;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.c = null;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.c = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 16));
-                this.c.addListener(new h0(this, (byte) 22));
-                f10.o(2.0f, this.c);
-                this.c.setDuration(200L);
-                this.c.start();
+        int r = pacVar.r(t);
+        if (r >= str.length() || r == -1) {
+            pac.m(pacVar, "EOF", 0, 6);
+            throw null;
+        }
+        int i = r + 1;
+        int charAt = str.charAt(r) | ' ';
+        if (charAt == 102) {
+            pacVar.f(i, "alse");
+            z2 = false;
+        } else {
+            if (charAt != 116) {
+                pac.m(pacVar, "Expected valid boolean literal prefix, but had '" + pacVar.k() + '\'', 0, 6);
+                throw null;
             }
+            pacVar.f(i, "rue");
+            z2 = true;
         }
-        this.d = i;
-        int length = znVar.i.length();
-        znVar.t("x" + i, z, true);
-        int length2 = znVar.i.length();
-        invalidate();
-        if (length != length2) {
-            requestLayout();
+        if (z) {
+            if (pacVar.b == str.length()) {
+                pac.m(pacVar, "EOF", 0, 6);
+                throw null;
+            }
+            if (str.charAt(pacVar.b) != '\"') {
+                pac.m(pacVar, "Expected closing quotation mark", 0, 6);
+                throw null;
+            }
+            pacVar.b++;
         }
+        return Boolean.valueOf(z2);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(ul.M(3.0f), ul.M(3.0f));
-        Rect rect = ul.Q;
-        int M = ul.M(8.0f);
-        zn znVar = this.a;
-        rect.set(0, 0, M + ((int) znVar.c()), ul.M(20.0f));
-        RectF rectF = ul.P;
-        rectF.set(rect);
-        if (this.b != 1.0f) {
-            canvas.save();
-            float f = this.b;
-            canvas.scale(f, f, rect.centerX(), rect.centerY());
-        }
-        canvas.drawRoundRect(rectF, ul.M(10.0f), ul.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), ul.M(19.0f));
-        znVar.setBounds(rect);
-        znVar.draw(canvas);
-        if (this.b != 1.0f) {
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + ul.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(26.0f), TLObject.FLAG_30));
+    @Override // x26
+    public final oga d() {
+        return b;
     }
 }

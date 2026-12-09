@@ -1,56 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class grc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class grc extends sa6 {
+    public final /* synthetic */ nh2 r;
 
-    public grc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public grc(nh2 nh2Var, Context context) {
+        super(context);
+        this.r = nh2Var;
     }
 
-    @Override // b2, uz0
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        rye.d(1, allocate);
-        rye.d(0, allocate);
-        rye.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        rye.d(this.f, allocate);
-        rye.d(this.h, allocate);
-        rye.b(allocate, 72.0d);
-        rye.b(allocate, 72.0d);
-        allocate.putInt(0);
-        rye.d(1, allocate);
-        allocate.put((byte) (dbf.b(this.n) & yt7.d4));
-        allocate.put(dbf.a(this.n));
-        int b = dbf.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((bm.M(21.0f) + r6.getRight()) > ((lrc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // sa6, eg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, dg9 dg9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
+            j += bm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= bm.M(60.0f);
         }
-        rye.d(24, allocate);
-        rye.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override // b2, uz0
-    public final long getSize() {
-        long b = b();
-        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
+        int k = k(p(), view);
+        int max = Math.max(dv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            dg9Var.b(-j, -k, max, this.j);
+        }
     }
 }

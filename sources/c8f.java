@@ -1,35 +1,19 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class c8f {
-    public static HashMap a(fe1 fe1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", d8f.e((String) fe1Var.a));
-        hashMap2.put("cvc", d8f.e((String) fe1Var.b));
-        hashMap2.put("exp_month", (Integer) fe1Var.m);
-        hashMap2.put("exp_year", (Integer) fe1Var.n);
-        hashMap2.put("name", d8f.e((String) fe1Var.c));
-        hashMap2.put("currency", d8f.e((String) fe1Var.l));
-        hashMap2.put("address_line1", d8f.e((String) fe1Var.d));
-        hashMap2.put("address_line2", d8f.e((String) fe1Var.e));
-        hashMap2.put("address_city", d8f.e((String) fe1Var.f));
-        hashMap2.put("address_zip", d8f.e((String) fe1Var.h));
-        hashMap2.put("address_state", d8f.e((String) fe1Var.g));
-        hashMap2.put("address_country", d8f.e((String) fe1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
+public final class c8f implements sy7 {
+    public static final c8f a = new c8f();
+
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        throw null;
     }
 }

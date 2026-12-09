@@ -1,80 +1,78 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ocd extends rhc implements ListIterator {
-    public final int b;
-    public int c;
-    public final qcd d;
+public abstract class ocd extends ht2 {
+    public final ai0 k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ocd(qcd qcdVar, int i) {
-        super((byte) 1);
-        int size = qcdVar.size();
-        if (i < 0 || i > size) {
-            du3.g(ecf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = qcdVar;
+    public ocd(ai0 ai0Var) {
+        this.k = ai0Var;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public void A(o0c o0cVar) {
+        n(new zn6(o0cVar, (byte) 0));
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public void B() {
+        y(null, this.k);
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // ai0
+    public boolean a(yy6 yy6Var) {
+        return this.k.a(yy6Var);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // ai0
+    public o0c h() {
+        return this.k.h();
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ka5.n();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // ai0
+    public final yy6 i() {
+        return this.k.i();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // ai0
+    public boolean j() {
+        return this.k.j();
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ka5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+    @Override // ai0
+    public final void m(hbc hbcVar) {
+        this.j = wkc.q(null);
+        B();
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // ai0
+    public void t(yy6 yy6Var) {
+        this.k.t(yy6Var);
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ht2
+    public final n57 u(Integer num, n57 n57Var) {
+        return z(n57Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ht2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ht2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ht2
+    public final void x(Integer num, ai0 ai0Var, o0c o0cVar) {
+        A(o0cVar);
+    }
+
+    public n57 z(n57 n57Var) {
+        return n57Var;
     }
 }

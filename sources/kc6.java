@@ -1,200 +1,92 @@
 // default package
 
-import android.content.res.Resources;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.AnimationUtils;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class kc6 implements View.OnTouchListener {
-    public static final int H = ViewConfiguration.getTapTimeout();
-    public boolean E;
-    public boolean F;
-    public final cu3 G;
-    public final s80 a;
-    public final AccelerateInterpolator b;
-    public final cu3 c;
-    public p1 d;
-    public final float[] e;
-    public final float[] f;
-    public final int h;
-    public final float[] n;
-    public final float[] r;
-    public final float[] s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class kc6 extends q64 {
+    public final Paint n;
+    private Path r;
 
-    public kc6(cu3 cu3Var) {
-        s80 s80Var = new s80();
-        s80Var.d = Long.MIN_VALUE;
-        s80Var.f = -1L;
-        s80Var.e = 0L;
-        this.a = s80Var;
-        this.b = new AccelerateInterpolator();
-        float[] fArr = {0.0f, 0.0f};
-        this.e = fArr;
-        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.f = fArr2;
-        float[] fArr3 = {0.0f, 0.0f};
-        this.n = fArr3;
-        float[] fArr4 = {0.0f, 0.0f};
-        this.r = fArr4;
-        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.s = fArr5;
-        this.c = cu3Var;
-        float f = Resources.getSystem().getDisplayMetrics().density;
-        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
-        fArr5[0] = f2;
-        fArr5[1] = f2;
-        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
-        fArr4[0] = f3;
-        fArr4[1] = f3;
-        fArr2[0] = Float.MAX_VALUE;
-        fArr2[1] = Float.MAX_VALUE;
-        fArr[0] = 0.2f;
-        fArr[1] = 0.2f;
-        fArr3[0] = 0.001f;
-        fArr3[1] = 0.001f;
-        this.h = H;
-        s80Var.a = (short) 500;
-        s80Var.b = (short) 500;
-        this.G = cu3Var;
+    public kc6(lc6 lc6Var, Context context) {
+        super(lc6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public static float b(float f, float f2, float f3) {
-        return f > f3 ? f3 : f < f2 ? f2 : f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x003b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final float a(float f, float f2, float f3, int i) {
-        float f4;
-        float interpolation;
-        float b = b(this.e[i] * f2, 0.0f, this.f[i]);
-        float c = c(f2 - f, b) - c(f, b);
-        AccelerateInterpolator accelerateInterpolator = this.b;
-        if (c < 0.0f) {
-            interpolation = -accelerateInterpolator.getInterpolation(-c);
-        } else {
-            if (c <= 0.0f) {
-                f4 = 0.0f;
-                if (f4 != 0.0f) {
-                    return 0.0f;
-                }
-                float f5 = this.n[i];
-                float f6 = this.r[i];
-                float f7 = this.s[i];
-                float f8 = f5 * f3;
-                return f4 > 0.0f ? b(f4 * f8, f6, f7) : -b((-f4) * f8, f6, f7);
-            }
-            interpolation = accelerateInterpolator.getInterpolation(c);
-        }
-        f4 = b(interpolation, -1.0f, 1.0f);
-        if (f4 != 0.0f) {
-        }
-    }
-
-    public final float c(float f, float f2) {
-        if (f2 != 0.0f && f < f2) {
-            if (f >= 0.0f) {
-                return 1.0f - (f / f2);
-            }
-            if (this.E) {
-                return 1.0f;
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void d() {
-        int i = 0;
-        if (this.x) {
-            this.E = false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
             return;
         }
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        s80 s80Var = this.a;
-        int i2 = (int) (currentAnimationTimeMillis - s80Var.d);
-        short s = s80Var.b;
-        if (i2 > s) {
-            i = s;
-        } else if (i2 >= 0) {
-            i = i2;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-        s80Var.h = i;
-        s80Var.g = s80Var.a(currentAnimationTimeMillis);
-        s80Var.f = currentAnimationTimeMillis;
-    }
-
-    public final boolean e() {
-        cu3 cu3Var;
-        int count;
-        float f = this.a.c;
-        int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (cu3Var = this.G).getCount()) != 0) {
-            int childCount = cu3Var.getChildCount();
-            int firstVisiblePosition = cu3Var.getFirstVisiblePosition();
-            int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && cu3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && cu3Var.getChildAt(childCount - 1).getBottom() <= cu3Var.getHeight())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0012, code lost:
-    
-        if (r0 == 3) goto L11;
-     */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        int i;
-        if (this.F) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if (actionMasked != 1) {
-                    if (actionMasked != 2) {
-                    }
-                }
-                d();
-                return false;
-            }
-            this.y = true;
-            this.w = false;
-            float x = motionEvent.getX();
-            float width = view.getWidth();
-            cu3 cu3Var = this.c;
-            a(x, width, cu3Var.getWidth(), 0);
-            this.a.c = a(motionEvent.getY(), view.getHeight(), cu3Var.getHeight(), 1);
-            if (!this.E && e()) {
-                p1 p1Var = this.d;
-                if (p1Var == null) {
-                    p1Var = new p1(this, (byte) 7);
-                    this.d = p1Var;
-                }
-                this.E = true;
-                this.x = true;
-                if (this.w || (i = this.h) <= 0) {
-                    p1Var.run();
-                } else {
-                    long j = i;
-                    WeakHashMap weakHashMap = gpc.a;
-                    cu3Var.postOnAnimationDelayed(p1Var, j);
-                }
-                this.w = true;
-            }
-        }
-        return false;
+        float M = bm.M(2.0f);
+        float O = bm.O(5.66f);
+        float M2 = M + O + bm.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = bm.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), dv7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

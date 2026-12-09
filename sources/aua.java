@@ -1,92 +1,253 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class aua implements ia4 {
-    public final int a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class aua extends View implements ab4 {
+    public final nn0 E;
+    public int F;
+    public int G;
+    public int H;
+    public final xta a;
     public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public ka4 f;
-    public p9c g;
+    public final zta c;
+    public final yta d;
+    public final Drawable e;
+    public final bk2 f;
+    public final TextPaint h;
+    public final Paint n;
+    public final RectF r;
+    public CharSequence s;
+    public float w;
+    public final nn0 x;
+    public final nn0 y;
 
-    public aua(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
+    public aua(Context context, xta xtaVar, int i, String str, zta ztaVar, yta ytaVar) {
+        super(context);
+        byte b = 1;
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        this.n = new Paint(1);
+        this.r = new RectF();
+        t63 t63Var = t63.h;
+        this.x = new nn0(0, this, t63Var, 380L, true);
+        this.y = new nn0(1, this, t63Var, 250L, false);
+        this.E = new nn0(2, this, t63Var, 380L, true);
+        this.a = xtaVar;
+        this.b = i;
+        this.c = ztaVar;
+        this.d = ytaVar;
+        this.s = str;
+        this.e = context.getDrawable(R.drawable.ic_ab_done).mutate();
+        bk2 bk2Var = new bk2(bm.M(18.0f), bm.M(2.0f), -1);
+        this.f = bk2Var;
+        bk2Var.setCallback(this);
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(15.0f));
+        d();
+        CharSequence charSequence = this.s;
+        this.w = charSequence != null ? textPaint.measureText(charSequence, 0, charSequence.length()) : 0.0f;
+        setContentDescription(str);
+        setOnClickListener(new lra(this, b));
     }
 
-    @Override // ia4
-    public final int b(ja4 ja4Var, z21 z21Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
+    public final void a(boolean z, boolean z2) {
+        bb4 bb4Var;
+        nn0 nn0Var = this.x;
+        if (nn0Var.f == z && (z2 || (bb4Var = nn0Var.h) == null || !bb4Var.h)) {
+            return;
+        }
+        xta xtaVar = this.a;
+        nn0Var.a(z, z2 && xtaVar.N());
+        t(0, nn0Var.e, 0.0f, null);
+        xtaVar.requestLayout();
+    }
+
+    public final void b(boolean z) {
+        this.y.a(z, this.a.N());
+        invalidate();
+    }
+
+    public final void c(boolean z, boolean z2) {
+        bb4 bb4Var;
+        nn0 nn0Var = this.E;
+        if (nn0Var.f == z && (z2 || (bb4Var = nn0Var.h) == null || !bb4Var.h)) {
+            return;
+        }
+        xta xtaVar = this.a;
+        nn0Var.a(z, z2 && xtaVar.N());
+        t(2, nn0Var.e, 0.0f, null);
+        xtaVar.requestLayout();
+    }
+
+    public final void d() {
+        xta xtaVar = this.a;
+        iwb iwbVar = xtaVar.a;
+        this.F = nwb.w0(nwb.Di, iwbVar);
+        this.G = vo2.f(0.5f, nwb.w0(nwb.a7, iwbVar), this.F);
+        int w0 = nwb.w0(nwb.Hi, iwbVar);
+        this.H = w0;
+        int i = xtaVar.r0;
+        zta ztaVar = this.c;
+        zta ztaVar2 = zta.b;
+        if (ztaVar != ztaVar2) {
+            w0 = i;
+        }
+        this.e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+        this.f.b(w0);
+        this.h.setColor(w0);
+        setBackground(nwb.Y(ztaVar == ztaVar2 ? nwb.r1(0.2f, this.H) : xtaVar.t0, bm.M(23.0f), bm.M(23.0f)));
+        invalidate();
+    }
+
+    public int getButtonId() {
+        return this.b;
+    }
+
+    public int getButtonWidth() {
+        if (this.d == yta.a || TextUtils.isEmpty(this.s)) {
+            return bm.M(46.0f);
+        }
+        return j07.e(32.0f, (int) Math.ceil(this.w), bm.M(46.0f));
+    }
+
+    public yta getShape() {
+        return this.d;
+    }
+
+    public float getShownFactor() {
+        return this.E.e;
+    }
+
+    public zta getStyle() {
+        return this.c;
+    }
+
+    public float getTargetVisibleFactor() {
+        if (this.E.f) {
+            return (this.c == zta.b || this.x.f) ? 1.0f : 0.0f;
+        }
+        return 0.0f;
+    }
+
+    public float getVisibleFactor() {
+        return this.E.e * (this.c == zta.b ? 1.0f : this.x.e);
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.E.f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float width = getWidth();
+        float height = getHeight();
+        if (this.c == zta.b) {
+            int f2 = vo2.f(this.x.e, this.G, this.F);
+            Paint paint = this.n;
+            paint.setColor(f2);
+            RectF rectF = this.r;
+            rectF.set(0.0f, 0.0f, width, height);
+            float f3 = height / 2.0f;
+            canvas.drawRoundRect(rectF, f3, f3, paint);
+        }
+        float f4 = this.y.e;
+        if (f4 < 1.0f) {
+            float U1 = bm.U1(1.0f, 0.6f, f4);
+            canvas.save();
+            canvas.scale(U1, U1, width / 2.0f, height / 2.0f);
+            float f5 = 1.0f - f4;
+            int i = (int) (f5 * 255.0f);
+            if (this.d == yta.a || TextUtils.isEmpty(this.s)) {
+                f = 0.0f;
+                Drawable drawable = this.e;
+                float intrinsicWidth = drawable.getIntrinsicWidth();
+                float intrinsicHeight = drawable.getIntrinsicHeight();
+                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
+                drawable.setAlpha(i);
+                drawable.draw(canvas);
+            } else {
+                TextPaint textPaint = this.h;
+                int alpha = textPaint.getAlpha();
+                textPaint.setAlpha((int) (alpha * f5));
+                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
+                CharSequence charSequence = this.s;
+                f = 0.0f;
+                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
+                textPaint.setAlpha(alpha);
             }
-            fpb.b();
-            return 0;
+            canvas.restore();
+        } else {
+            f = 0.0f;
         }
-        p9c p9cVar = this.g;
-        p9cVar.getClass();
-        int f = p9cVar.f(ja4Var, 1024, true);
-        if (f != -1) {
-            this.d += f;
-            return 0;
-        }
-        this.e = (byte) 2;
-        this.g.a(0L, 1, this.d, 0, null);
-        this.d = 0;
-        return 0;
-    }
-
-    @Override // ia4
-    public final boolean c(ja4 ja4Var) {
-        int i = this.b;
-        int i2 = this.a;
-        u4f.p((i2 == -1 || i == -1) ? false : true);
-        r48 r48Var = new r48(i);
-        ((hd3) ja4Var).d(r48Var.a, 0, i, false);
-        return r48Var.H() == i2;
-    }
-
-    @Override // ia4
-    public final void d(long j, long j2) {
-        if (j == 0 || this.e == 1) {
-            this.e = (byte) 1;
-            this.d = 0;
+        if (f4 > f) {
+            float U12 = bm.U1(0.6f, 1.0f, f4);
+            canvas.save();
+            canvas.scale(U12, U12, width / 2.0f, height / 2.0f);
+            bk2 bk2Var = this.f;
+            bk2Var.setBounds(0, 0, (int) width, (int) height);
+            bk2Var.setAlpha((int) (f4 * 255.0f));
+            bk2Var.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // ia4
-    public final List e() {
-        ws5 ws5Var = ys5.b;
-        return ig9.e;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(getButtonWidth(), bm.M(46.0f));
     }
 
-    @Override // ia4
-    public final void f(ka4 ka4Var) {
-        this.f = ka4Var;
-        p9c a0 = ka4Var.a0(1024, 4);
-        this.g = a0;
-        nr4 nr4Var = new nr4();
-        String str = this.c;
-        nr4Var.r = al7.n(str);
-        nr4Var.s = al7.n(str);
-        pvb.v(nr4Var, a0);
-        this.f.B();
-        this.f.l0(new cua());
-        this.e = (byte) 1;
+    public void setText(CharSequence charSequence) {
+        float f;
+        if (TextUtils.equals(this.s, charSequence)) {
+            return;
+        }
+        this.s = charSequence;
+        setContentDescription(charSequence);
+        CharSequence charSequence2 = this.s;
+        if (charSequence2 != null) {
+            f = this.h.measureText(charSequence2, 0, charSequence2.length());
+        } else {
+            f = 0.0f;
+        }
+        this.w = f;
+        requestLayout();
+        this.a.requestLayout();
     }
 
-    @Override // ia4
-    public final ia4 a() {
-        return this;
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        this.a.invalidate();
     }
 
-    @Override // ia4
-    public final void release() {
+    @Override // ab4
+    public final void t(int i, float f, float f2, bb4 bb4Var) {
+        if (i == 0 || i == 2) {
+            this.a.r();
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.f || super.verifyDrawable(drawable);
+    }
+
+    @Override // ab4
+    public final void D(float f, int i) {
     }
 }

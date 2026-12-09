@@ -1,18 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class tr2 {
-    public static final /* synthetic */ long b = wx.a.objectFieldOffset(tr2.class.getDeclaredField("_handled$volatile"));
-    private volatile /* synthetic */ int _handled$volatile;
-    public final Throwable a;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
 
-    public tr2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class tr2 {
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
     }
 
-    public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
+    }
+
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

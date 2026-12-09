@@ -1,29 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ga1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ db6 b;
-    public final /* synthetic */ String c;
+public final /* synthetic */ class ga1 implements elc, flc, gz7 {
+    public final /* synthetic */ ta1 a;
 
-    public ga1(AtomicBoolean atomicBoolean, db6 db6Var, String str) {
-        this.a = atomicBoolean;
-        this.b = db6Var;
-        this.c = str;
+    public /* synthetic */ ga1(ta1 ta1Var) {
+        this.a = ta1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (atomicBoolean.get()) {
-            return;
+    @Override // gz7
+    public final sbd f0(View view, sbd sbdVar) {
+        return this.a.onInsetsInternal(view, sbdVar);
+    }
+
+    @Override // elc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.j0((sgc) obj, (View) obj2);
+    }
+
+    @Override // flc
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = sgcVar.H;
+        if (obj instanceof qa1) {
+            this.a.a0(((qa1) obj).c, (pa1) view);
+            z = true;
+        } else {
+            z = false;
         }
-        atomicBoolean.set(true);
-        this.b.setText(this.c);
+        return Boolean.valueOf(z);
     }
 }

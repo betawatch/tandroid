@@ -1,52 +1,51 @@
 // default package
 
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class xvd implements Cloneable {
-    public final zvd a;
-    public zvd b;
-    public boolean c = false;
+public final class xvd extends ttd {
+    public final transient dld c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    public xvd(zvd zvdVar) {
-        this.a = zvdVar;
-        this.b = (zvd) zvdVar.a(4);
+    public xvd(dld dldVar, Object[] objArr, int i) {
+        this.c = dldVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public final void a(zvd zvdVar) {
-        b();
-        zvd zvdVar2 = this.b;
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        w6eVar.a(zvdVar2.getClass()).d(zvdVar2, zvdVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            zvd zvdVar = (zvd) this.b.a(4);
-            zvd zvdVar2 = this.b;
-            w6e w6eVar = w6e.c;
-            w6eVar.getClass();
-            w6eVar.a(zvdVar.getClass()).d(zvdVar, zvdVar2);
-            this.b = zvdVar;
-            this.c = false;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
-    public final zvd c() {
-        boolean z = this.c;
-        zvd zvdVar = this.b;
-        if (z) {
-            return zvdVar;
-        }
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        w6eVar.a(zvdVar.getClass()).b(zvdVar);
-        this.c = true;
-        return this.b;
+    @Override // ksd
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
     }
 
-    public final /* synthetic */ Object clone() {
-        xvd xvdVar = (xvd) this.a.a(5);
-        xvdVar.a(c());
-        return xvdVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // ttd
+    public final btd n() {
+        return new qvd(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

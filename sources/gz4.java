@@ -1,97 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class gz4 extends az4 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gz4 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ gz4(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-    }
-
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        TLRPC.Updates updates = null;
-        long j = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ((bh) obj3).a(((mz4) obj4).b(j), (TLRPC.TL_error) obj2);
-                break;
-            case 1:
-                v06 v06Var = (v06) obj4;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
-                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    qh7.s1(v06Var.a).Z3(updates, false);
-                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    ul.e3(new q06(v06Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
-                }
-                ul.e3(new oa5(v06Var, tL_error, updates, tL_messages_importChatInvite, (byte) 8));
-                break;
-            case 2:
-                qh7 qh7Var = (qh7) obj4;
-                xq2 xq2Var = (xq2) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (bool != null) {
-                    qh7Var.e3(0, j, true);
-                }
-                xq2Var.a(bool, tL_error2);
-                break;
-            case 3:
-                qh7 qh7Var2 = (qh7) obj4;
-                xq2 xq2Var2 = (xq2) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (bool2 != null) {
-                    qh7Var2.e3(0, j, true);
-                }
-                xq2Var2.a(bool2, tL_error3);
-                break;
-            case 4:
-                am6 am6Var = (am6) obj3;
-                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                ((wd) obj4).dismiss();
-                if (tL_error4 == null) {
-                    am6Var.a(Long.valueOf(j), auth_authorization, null);
-                    break;
-                } else {
-                    am6Var.a(Long.valueOf(j), null, tL_error4.text);
-                    break;
-                }
-            case 5:
-                ok9 ok9Var = (ok9) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                p1b p1bVar = (p1b) obj;
-                p11 p11Var = (p11) obj2;
-                p11Var.d();
-                x4b.u(ok9Var.a, p1bVar.a).f(p1bVar.b, tL_starGiftUnique, this.b, null, true, new p((Object) ok9Var, (Object) p11Var, (Object) tL_starGiftUnique, (byte) 26));
-                break;
-            default:
-                ((m6b) obj4).T0((yfc) obj3, this.b, (Boolean) obj, (String) obj2);
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gz4(i1 i1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
-    }
-
-    public /* synthetic */ gz4(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
+        jh6.j("type must not be empty");
+        throw null;
     }
 }

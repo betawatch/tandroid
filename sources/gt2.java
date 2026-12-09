@@ -1,43 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class gt2 extends h2 {
-    public static final /* synthetic */ xu4 f;
-    public List e;
+public final class gt2 {
+    public final ai0 a;
+    public final et2 b;
+    public final ft2 c;
 
-    static {
-        ya4 ya4Var = new ya4(gt2.class, "CompositionTimeToSample.java");
-        ya4Var.e(ya4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = ya4Var.e(ya4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = z3e.a(pye.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new ft2(z3e.a(pye.g(byteBuffer)), byteBuffer.getInt()));
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (ft2 ft2Var : this.e) {
-            byteBuffer.putInt(ft2Var.a);
-            byteBuffer.putInt(ft2Var.b);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+    public gt2(ai0 ai0Var, et2 et2Var, ft2 ft2Var) {
+        this.a = ai0Var;
+        this.b = et2Var;
+        this.c = ft2Var;
     }
 }

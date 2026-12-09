@@ -1,27 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r91 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oa1 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
 
-    public /* synthetic */ r91(oa1 oa1Var, byte b) {
-        this.a = b;
-        this.b = oa1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class r91 extends AnimatorListenerAdapter {
+    public final /* synthetic */ u91 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ s91 h;
+
+    public r91(s91 s91Var, u91 u91Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = s91Var;
+        this.a = u91Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oa1 oa1Var = this.b;
-        switch (b) {
-            case 0:
-                oa1Var.l0(false);
-                break;
-            default:
-                oa1Var.c0();
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        u91 u91Var = this.a;
+        u91Var.a = f;
+        u91Var.b = this.c;
+        u91Var.c = this.d;
+        this.h.invalidate();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        s91 s91Var = this.h;
+        SparseArray sparseArray = s91Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (this.f) {
+            return;
         }
+        s91Var.x.remove(i);
     }
 }

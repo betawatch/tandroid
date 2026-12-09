@@ -1,29 +1,42 @@
 // default package
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class sz0 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class sz0 extends a {
+    public final /* synthetic */ hva I1;
+    public final /* synthetic */ wz0 J1;
 
-    public sz0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sz0(wz0 wz0Var, Context context, hva hvaVar) {
+        super(context, null);
+        this.J1 = wz0Var;
+        this.I1 = hvaVar;
     }
 
-    @Override // java.lang.reflect.InvocationHandler
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            kw9.f("Reflection failed for method ", method, e2);
-            return null;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        wz0 wz0Var = this.J1;
+        if (wz0Var.B1 && wz0Var.C1) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.I1.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        super.setTag(obj);
+        this.J1.Q0();
     }
 }

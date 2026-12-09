@@ -1,29 +1,42 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class w17 extends s17 {
-    @Override // s17
-    public final g37 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        g37 g37Var = new g37();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            i8d.i("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            eg6.i("packageName should be nonempty");
-            return null;
-        }
-        g37Var.a = new j37(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return g37Var;
+public abstract class w17 {
+    public abstract void e(b27 b27Var);
+
+    public void h(d27 d27Var, b27 b27Var, int i) {
+        g(b27Var);
     }
 
-    @Override // s17
-    public final void e(g37 g37Var) {
+    public void j(d27 d27Var, b27 b27Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(b27 b27Var) {
+    }
+
+    public void f(b27 b27Var) {
+    }
+
+    public void g(b27 b27Var) {
+    }
+
+    public void k(b27 b27Var) {
+    }
+
+    public void l(f27 f27Var) {
     }
 }

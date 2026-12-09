@@ -5,7 +5,7 @@ import android.app.job.JobService;
 import android.util.Base64;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class JobInfoSchedulerService extends JobService {
     public static final /* synthetic */ int a = 0;
@@ -16,15 +16,15 @@ public class JobInfoSchedulerService extends JobService {
         String string2 = jobParameters.getExtras().getString("extras");
         int i = jobParameters.getExtras().getInt("priority");
         int i2 = jobParameters.getExtras().getInt("attemptNumber");
-        adc.b(getApplicationContext());
-        f27 a2 = wb0.a();
-        a2.n0(string);
-        a2.d = nt8.b(i);
+        udc.b(getApplicationContext());
+        j37 a2 = bc0.a();
+        a2.p0(string);
+        a2.d = tu8.b(i);
         if (string2 != null) {
             a2.c = Base64.decode(string2, 0);
         }
-        eb0 eb0Var = adc.a().d;
-        ((Executor) eb0Var.e).execute(new xla((Object) eb0Var, (Object) a2.m(), i2, (Object) new uh5(this, jobParameters, (byte) 15), (byte) 15));
+        jb0 jb0Var = udc.a().d;
+        ((Executor) jb0Var.e).execute(new wka((Object) jb0Var, (Object) a2.q(), i2, (Object) new ui5(this, jobParameters, (byte) 18), (byte) 16));
         return true;
     }
 

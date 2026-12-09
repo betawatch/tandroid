@@ -1,43 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ps7 implements mkc {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ xu4 d;
-    public final /* synthetic */ boolean e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-    public /* synthetic */ ps7(boolean[] zArr, int[] iArr, boolean z, xu4 xu4Var, boolean z2) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = z;
-        this.d = xu4Var;
-        this.e = z2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ps7 extends View implements uz5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ zs7 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ps7(zs7 zs7Var, Context context) {
+        super(context);
+        this.d = zs7Var;
+        this.a = new Paint();
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
-        xu4 xu4Var;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        boolean[] zArr = this.a;
-        if (!booleanValue) {
-            zArr[0] = true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(nwb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, k10.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{vo2.o(themedColor, (alpha * dv7.H3) / dv7.H4), vo2.o(themedColor, (alpha * dv7.F2) / dv7.H4), vo2.o(themedColor, (alpha * 96) / dv7.H4), vo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        int[] iArr = this.b;
-        int i = iArr[0] - 1;
-        iArr[0] = i;
-        if (i != 0 || zArr[0] || !this.c || (xu4Var = this.d) == null) {
-            return;
-        }
-        rr7 rr7Var = (rr7) xu4Var.b;
-        if (rr7Var.h) {
-            return;
-        }
-        if (this.e) {
-            rr7Var.q1(1, true);
-        }
-        ul.f3(new rq7(rr7Var, (byte) 5), 150L);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

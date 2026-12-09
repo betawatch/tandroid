@@ -1,19 +1,50 @@
 // default package
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class l45 {
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class l45 {
-    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
-
-    public boolean a(zgd zgdVar) {
-        throw new UnsupportedOperationException();
+    public l45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public void b() {
-        throw new UnsupportedOperationException();
+    public final boolean a() {
+        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
+            return false;
+        }
+        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
+    }
+
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        return f == f2 && this.h == f2;
+    }
+
+    public l45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

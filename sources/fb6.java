@@ -1,92 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fb6 extends m64 {
-    public final Paint n;
-    private Path r;
+public final /* synthetic */ class fb6 implements bk, vd, jva {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pb6 b;
 
-    public fb6(gb6 gb6Var, Context context) {
-        super(gb6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ fb6(pb6 pb6Var, byte b) {
+        this.a = b;
+        this.b = pb6Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    @Override // bk
+    public final void A(int i, int i2, boolean z) {
+        this.b.a0(i);
+    }
+
+    @Override // jva
+    public final void k(int i) {
+        byte b = this.a;
+        pb6 pb6Var = this.b;
+        switch (b) {
+            case 2:
+                if (i >= pb6Var.P.size()) {
+                    pb6Var.x.setText("");
+                    break;
+                } else {
+                    pb6Var.x.setText(kh6.s(pb6Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
+                    break;
+                }
+            default:
+                pb6Var.G.clearFocus();
+                pb6Var.O = true;
+                ArrayList arrayList = pb6Var.R;
+                int size = arrayList.size();
+                kb6 kb6Var = pb6Var.G;
+                if (i < size) {
+                    kb6Var.setText(((Integer) arrayList.get(i)).toString());
+                } else {
+                    kb6Var.setText("");
+                }
+                pb6Var.O = false;
+                break;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float M = ul.M(2.0f);
-        float O = ul.O(5.66f);
-        float M2 = M + O + ul.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = ul.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = ul.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - ul.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yt7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (ul.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + ul.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        pb6 pb6Var = this.b;
+        pb6Var.T.a(pb6Var.e);
+        pb6Var.finishFragment();
+    }
+
+    @Override // jva
+    public final void n() {
+        byte b = this.a;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

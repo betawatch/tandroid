@@ -1,34 +1,33 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ccb extends FrameLayout implements kvb {
-    public nvb a;
-    public ShapeDrawable b;
-    public View c;
+public final class ccb extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
-    @Override // kvb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.b;
-            if (shapeDrawable != null) {
-                svb.C1(svb.r1(0.12f, svb.w0(svb.Ef, this.a)), shapeDrawable);
-                View view = this.c;
-                if (view != null) {
-                    view.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - bm.M(24.0f))) {
+            return;
         }
+        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
     }
 
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
+    }
+
+    public void setIsLast(boolean z) {
+        this.b = z;
+        requestLayout();
     }
 }

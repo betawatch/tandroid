@@ -1,37 +1,67 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ba1 implements kkc, lkc, by7 {
-    public final /* synthetic */ oa1 a;
+public final /* synthetic */ class ba1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ ba1(oa1 oa1Var) {
-        this.a = oa1Var;
+    public /* synthetic */ ba1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
-    @Override // lkc
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = yfcVar.H;
-        if (obj instanceof la1) {
-            this.a.a0(((la1) obj).c, (ka1) view);
-            z = true;
-        } else {
-            z = false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = (FrameLayout) view;
+                ic6 ic6Var = (ic6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    ic6Var.setText(str);
+                    break;
+                }
+                break;
+            default:
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                iwb iwbVar = (iwb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    lxb.s(imageView, zArr[0] ? nwb.Di : nwb.z6, iwbVar, PorterDuff.Mode.SRC_IN);
+                    imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
+                    break;
+                }
+                break;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((yfc) obj, (View) obj2);
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        return this.a.onInsetsInternal(view, zadVar);
     }
 }

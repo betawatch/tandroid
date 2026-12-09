@@ -1,15 +1,22 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class zx9 extends nm0 {
-    @Override // nm0
-    public final lm0 c(View view, dm0 dm0Var, boolean z) {
-        lm0 c = super.c(view, dm0Var, z);
-        c.Q = new g35(ul.O(1.1f), (Math.round(68.85f) << 24) | 16777215, ul.O(1.05f), (Math.round(58.65f) << 24) | 16777215, ul.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zx9 extends VoIPService.ProxyVideoSink {
+    public final /* synthetic */ cy9 a;
+
+    public zx9(cy9 cy9Var) {
+        this.a = cy9Var;
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            bm.f3(new ku9(this, (byte) 3));
+        }
     }
 }

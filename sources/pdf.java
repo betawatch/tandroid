@@ -1,44 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class pdf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = qdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    eg6.i(to9.k(i2, "negative size: "));
-                    return;
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = rdf.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !qff.a(obj, objArr[i2]) || (objArr2 != null && !qff.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
+                        break;
+                    }
+                    i7 = i2;
+                    b = i3;
                 }
-                a = qdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            throw new IndexOutOfBoundsException(a);
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
+        return -1;
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            du3.g(d(i, i2, "index"));
-        }
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : qdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return qdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return qdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        eg6.i(to9.k(i2, "negative size: "));
+        jh6.j(op9.k(i, "must be power of 2 between 2^1 and 2^30: "));
         return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

@@ -1,61 +1,80 @@
 // default package
 
-import android.view.View;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gi1 implements hkc {
-    public final /* synthetic */ dj1 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gi1 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ glc d;
 
-    public /* synthetic */ gi1(dj1 dj1Var, int i, View view) {
-        this.a = dj1Var;
-        this.b = i;
-        this.c = view;
+    public /* synthetic */ gi1(s5b s5bVar, TLObject tLObject, TLRPC.TL_error tL_error, glc glcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = glcVar;
     }
 
-    @Override // hkc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        dj1 dj1Var = this.a;
-        int i = dj1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            dj1Var.n = l.longValue();
-            dj1Var.h1(true);
-        } else if (i2 == dj1Var.d0) {
-            dj1Var.x = l.longValue();
-            dj1Var.i1();
-        } else if (i2 == dj1Var.g0) {
-            if (l.longValue() == 0) {
-                dj1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = qh7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        glc glcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject == null) {
+                    e Q = LaunchActivity.Q();
+                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        m41.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.H1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                            String M0 = kh6.M0(R.string.AppName, null);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = nwb.L5;
+                            hashMap.put("info1", Integer.valueOf(nwb.x0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(nwb.x0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, nwb.x0(null, i, false), hashMap);
+                            deVar.X = true;
+                            deVar.S = kh6.M0(2131752292, null);
+                            deVar.U = kh6.M0(2131752408, null);
+                            k10.u(null, 2131751999, alertDialog$Builder, null);
+                        }
+                    }
+                    glcVar.a(null);
+                    break;
+                } else {
+                    glcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    break;
                 }
-                dj1Var.E = p0;
-                dj1Var.s = -1;
-                dj1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
+                break;
+            default:
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    s5b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    glcVar.a(null);
+                    break;
+                } else {
+                    glcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    break;
                 }
-                dj1Var.E = tL_emojiStatus;
-            }
-            dj1Var.i1();
         }
-        dj1Var.e1(true);
-        ((ri1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        dj1Var.g1(true);
+    }
+
+    public /* synthetic */ gi1(TLObject tLObject, glc glcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = glcVar;
+        this.c = tL_error;
     }
 }

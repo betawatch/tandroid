@@ -1,320 +1,278 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gn0 extends jhc {
-    public fb f;
-    public final qt h;
-    public final nt n;
-    public t7 r;
-    public t7 s;
-    public String w;
-    public NumberTextView x;
-    public final fb e = new fb(null, this.currentAccount, new k00(this, 15));
-    public final HashSet y = new HashSet();
-    public final HashSet E = new HashSet();
+public final class gn0 {
+    public FloatBuffer e;
+    public FloatBuffer f;
+    public FloatBuffer g;
+    public boolean h;
+    public int l;
+    public int m;
+    public ByteBuffer o;
+    public Bitmap p;
+    public boolean q;
+    public bn0 t;
+    public int a = 1;
+    public int b = 1;
+    public boolean c = false;
+    public final cn0[] d = new cn0[2];
+    public final float[] i = new float[9];
+    public final float[] j = new float[16];
+    public final Object k = new Object();
+    public final Object n = new Object();
+    public final int[] r = new int[3];
+    public final int[] s = new int[3];
+    public final bz u = new bz(this, 15);
+    public final Matrix v = new Matrix();
 
-    public gn0(qt qtVar, nt ntVar) {
-        this.h = qtVar;
-        this.n = ntVar;
-    }
-
-    public static boolean k0(String str, String str2) {
-        if (str == null || str2 == null) {
-            return false;
-        }
-        String lowerCase = str.toLowerCase();
-        String lowerCase2 = str2.toLowerCase();
-        if (!lowerCase.startsWith(lowerCase2) && !to9.t(" ", lowerCase2, lowerCase) && !to9.t(".", lowerCase2, lowerCase)) {
-            String K3 = ul.K3(lowerCase);
-            String K32 = ul.K3(lowerCase2);
-            if (!K3.startsWith(K32) && !K3.contains(" ".concat(K32)) && !K3.contains(".".concat(K32))) {
-                return false;
+    public final void a(int i, int i2, int i3, float[] fArr) {
+        char c = fArr != null ? (char) 1 : (char) 0;
+        cn0 cn0Var = this.d[c];
+        if (cn0Var != null) {
+            GLES20.glBindFramebuffer(36160, this.r[0]);
+            GLES20.glViewport(0, 0, this.a, this.b);
+            GLES20.glClear(TLObject.FLAG_14);
+            GLES20.glUseProgram(cn0Var.a);
+            GLES20.glUniform1i(cn0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            if (c != 0) {
+                GLES20.glBindTexture(36197, i);
+            } else {
+                GLES20.glBindTexture(3553, i);
             }
-        }
-        return true;
-    }
-
-    @Override // jhc
-    public final void Z(ArrayList arrayList, hhc hhcVar) {
-        CharSequence charSequence;
-        TLRPC.MessageMedia messageMedia;
-        HashSet hashSet = this.E;
-        hashSet.clear();
-        boolean isEmpty = TextUtils.isEmpty(this.w);
-        fb fbVar = this.e;
-        if (isEmpty) {
-            ArrayList arrayList2 = fbVar.a;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                k97 k97Var = (k97) obj;
-                String a = hb.a(k97Var);
-                if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
-                    hashSet.add(a);
-                    int i2 = db.b;
-                    yfc L = yfc.L(db.class);
-                    L.A = 3;
-                    L.r = false;
-                    L.I = k97Var;
-                    L.M(i0(k97Var));
-                    arrayList.add(L);
+            GLES20.glEnableVertexAttribArray(cn0Var.c);
+            GLES20.glVertexAttribPointer(cn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+            GLES20.glEnableVertexAttribArray(cn0Var.b);
+            GLES20.glVertexAttribPointer(cn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+            GLES20.glUniform2f(cn0Var.f, this.a, this.b);
+            float f = i2;
+            float f2 = i3;
+            GLES20.glUniform2f(cn0Var.g, f, f2);
+            GLES20.glUniform1i(cn0Var.j, 0);
+            GLES20.glUniform1f(cn0Var.k, c != 0 ? 1.0f : 0.0f);
+            if (c != 0) {
+                GLES20.glUniformMatrix4fv(cn0Var.l, 1, false, fArr, 0);
+            }
+            GLES20.glUniform1f(cn0Var.m, c == 0 ? 0.0f : 1.0f);
+            pka.a(cn0Var.h, this.l);
+            pka.a(cn0Var.i, this.m);
+            synchronized (this.k) {
+                GLES20.glUniformMatrix4fv(cn0Var.d, 1, false, this.j, 0);
+            }
+            GLES20.glDrawArrays(5, 0, 4);
+            if (c != 0) {
+                cn0Var = this.d[0];
+                if (cn0Var == null) {
+                    return;
+                }
+                GLES20.glUseProgram(cn0Var.a);
+                GLES20.glEnableVertexAttribArray(cn0Var.c);
+                GLES20.glVertexAttribPointer(cn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+                GLES20.glEnableVertexAttribArray(cn0Var.b);
+                GLES20.glVertexAttribPointer(cn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+                GLES20.glUniform2f(cn0Var.f, this.a, this.b);
+                GLES20.glUniform2f(cn0Var.g, f, f2);
+                GLES20.glUniform1i(cn0Var.j, 0);
+                pka.a(cn0Var.h, this.l);
+                pka.a(cn0Var.i, this.m);
+                GLES20.glUniform1f(cn0Var.k, 0.0f);
+                synchronized (this.k) {
+                    GLES20.glUniformMatrix4fv(cn0Var.d, 1, false, this.j, 0);
                 }
             }
-            charSequence = null;
-            if (!fbVar.f) {
-                arrayList.add(yfc.q(arrayList.size(), 32));
-                arrayList.add(yfc.q(arrayList.size(), 32));
-                arrayList.add(yfc.q(arrayList.size(), 32));
-            }
-        } else {
-            charSequence = null;
-            ArrayList arrayList3 = fbVar.a;
-            int size2 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList3.get(i3);
-                i3++;
-                k97 k97Var2 = (k97) obj2;
-                String a2 = hb.a(k97Var2);
-                if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
-                    hashSet.add(a2);
-                    String K0 = ul.K0(a2, true);
-                    k6d b = na4.c().b(K0);
-                    TLRPC.Message message = k97Var2.k;
-                    TLRPC.WebPage webPage = (message == null || (messageMedia = message.media) == null) ? null : messageMedia.webpage;
-                    String str = (webPage == null || TextUtils.isEmpty(webPage.site_name)) ? (b == null || TextUtils.isEmpty(b.d)) ? null : b.d : webPage.site_name;
-                    String str2 = (webPage == null || TextUtils.isEmpty(webPage.title)) ? null : webPage.title;
-                    if (k0(K0, this.w) || k0(str, this.w) || k0(str2, this.w)) {
-                        String str3 = this.w;
-                        int i4 = db.b;
-                        yfc L2 = yfc.L(db.class);
-                        L2.A = 3;
-                        L2.r = false;
-                        L2.I = k97Var2;
-                        L2.n = str3;
-                        L2.M(i0(k97Var2));
-                        arrayList.add(L2);
-                    }
+            GLES20.glBindFramebuffer(36160, this.r[1]);
+            GLES20.glUniform1i(cn0Var.j, 1);
+            GLES20.glUniform1i(cn0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[0]);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.r[2]);
+            int i4 = this.a;
+            int i5 = (this.c ? 1 : 0) << 1;
+            GLES20.glViewport(0, 0, i4 + i5, this.b + i5);
+            GLES20.glClear(TLObject.FLAG_14);
+            GLES20.glEnableVertexAttribArray(cn0Var.b);
+            GLES20.glVertexAttribPointer(cn0Var.b, 2, 5126, false, 8, (Buffer) this.f);
+            GLES20.glUniform1i(cn0Var.j, 2);
+            GLES20.glUniform1i(cn0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[1]);
+            bn0 bn0Var = this.t;
+            Object obj = bn0Var != null ? bn0Var.h : null;
+            if (obj != null) {
+                synchronized (obj) {
+                    GLES20.glDrawArrays(5, 0, 4);
                 }
+            } else {
+                GLES20.glDrawArrays(5, 0, 4);
             }
-            ArrayList arrayList4 = this.f.a;
-            int size3 = arrayList4.size();
+            ByteBuffer byteBuffer = this.o;
+            if (byteBuffer != null) {
+                byteBuffer.rewind();
+                int i6 = this.a;
+                int i7 = (this.c ? 1 : 0) << 1;
+                GLES20.glReadPixels(0, 0, i6 + i7, this.b + i7, 6408, 5121, this.o);
+                synchronized (this.n) {
+                    this.p.copyPixelsFromBuffer(this.o);
+                    this.q = true;
+                }
+                GLES20.glBindFramebuffer(36160, 0);
+            }
+            bm.r(this.u);
+            bm.f3(this.u);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean b(float f, int i) {
+        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
+        this.b = (int) Math.round(Math.sqrt(324.0f / f));
+        this.c = i;
+        if (!this.h) {
+            Matrix matrix = new Matrix();
+            Matrix matrix2 = this.v;
+            matrix.invert(matrix2);
+            matrix2.preScale(1.0f, 1.0f);
+            matrix2.postScale(1.0f, 1.0f);
+            c(matrix2);
+        }
+        float[] fArr = new float[8];
+        fArr[0] = -1.0f;
+        fArr[1] = 1.0f;
+        fArr[2] = 1.0f;
+        fArr[3] = 1.0f;
+        fArr[4] = -1.0f;
+        fArr[5] = -1.0f;
+        fArr[6] = 1.0f;
+        fArr[7] = -1.0f;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.e = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        this.e.position(0);
+        for (int i2 = 0; i2 < 4; i2++) {
+            int i3 = i2 << 1;
+            fArr[i3] = ((r13 - i) / this.a) * fArr[i3];
+            int i4 = i3 + 1;
+            fArr[i4] = ((r13 - i) / this.b) * fArr[i4];
+        }
+        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
+        allocateDirect2.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.f = asFloatBuffer2;
+        asFloatBuffer2.put(fArr);
+        this.f.position(0);
+        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
+        allocateDirect3.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
+        this.g = asFloatBuffer3;
+        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+        this.g.position(0);
+        String y2 = bm.y2(null, R.raw.blur_vrt);
+        String y22 = bm.y2(null, R.raw.blur_frg);
+        if (y2 != null && y22 != null) {
             int i5 = 0;
-            while (i5 < size3) {
-                Object obj3 = arrayList4.get(i5);
-                i5++;
-                k97 k97Var3 = (k97) obj3;
-                String a3 = hb.a(k97Var3);
-                if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
-                    hashSet.add(a3);
-                    String str4 = this.w;
-                    int i6 = db.b;
-                    yfc L3 = yfc.L(db.class);
-                    L3.A = 3;
-                    L3.r = false;
-                    L3.I = k97Var3;
-                    L3.n = str4;
-                    L3.M(i0(k97Var3));
-                    arrayList.add(L3);
+            while (true) {
+                if (i5 >= 2) {
+                    int[] iArr = this.r;
+                    GLES20.glGenFramebuffers(3, iArr, 0);
+                    int[] iArr2 = this.s;
+                    GLES20.glGenTextures(3, iArr2, 0);
+                    int i6 = 0;
+                    while (i6 < 3) {
+                        GLES20.glBindTexture(3553, iArr2[i6]);
+                        GLES20.glTexImage2D(3553, 0, 6408, this.a + (i6 == 2 ? i << 1 : 0), this.b + (i6 == 2 ? i << 1 : 0), 0, 6408, 5121, null);
+                        GLES20.glTexParameteri(3553, 10242, 33071);
+                        GLES20.glTexParameteri(3553, 10243, 33071);
+                        GLES20.glTexParameteri(3553, 10241, 9729);
+                        GLES20.glTexParameteri(3553, 10240, 9729);
+                        GLES20.glBindFramebuffer(36160, iArr[i6]);
+                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[i6], 0);
+                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
+                            i6++;
+                        }
+                    }
+                    GLES20.glBindFramebuffer(36160, 0);
+                    int i7 = i << 1;
+                    this.p = Bitmap.createBitmap(this.a + i7, this.b + i7, Bitmap.Config.ARGB_8888);
+                    this.o = ByteBuffer.allocateDirect(((i7 + this.b) * (this.a + i7)) << 2);
+                    return true;
                 }
+                if (i5 == 1) {
+                    y22 = "#extension GL_OES_EGL_image_external : require\n" + y22.replace("sampler2D tex", "samplerExternalOES tex");
+                }
+                int h = gj4.h(35633, y2);
+                int h2 = gj4.h(35632, y22);
+                if (h == 0 || h2 == 0) {
+                    break;
+                }
+                int glCreateProgram = GLES20.glCreateProgram();
+                GLES20.glAttachShader(glCreateProgram, h);
+                GLES20.glAttachShader(glCreateProgram, h2);
+                GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
+                GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
+                GLES20.glLinkProgram(glCreateProgram);
+                int[] iArr3 = new int[1];
+                GLES20.glGetProgramiv(glCreateProgram, 35714, iArr3, 0);
+                if (iArr3[0] == 0) {
+                    GLES20.glDeleteProgram(glCreateProgram);
+                    return false;
+                }
+                cn0 cn0Var = new cn0();
+                cn0Var.a = glCreateProgram;
+                cn0Var.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
+                cn0Var.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
+                cn0Var.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
+                cn0Var.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
+                cn0Var.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
+                cn0Var.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
+                cn0Var.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
+                cn0Var.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
+                cn0Var.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
+                cn0Var.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
+                cn0Var.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
+                cn0Var.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
+                this.d[i5] = cn0Var;
+                i5++;
             }
-            if (!this.f.f) {
-                arrayList.add(yfc.q(arrayList.size(), 32));
-                arrayList.add(yfc.q(arrayList.size(), 32));
-                arrayList.add(yfc.q(arrayList.size(), 32));
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        arrayList.add(yfc.D(charSequence));
-    }
-
-    @Override // jhc
-    public final CharSequence a0() {
-        return fg6.M0(2131742439, null);
-    }
-
-    @Override // jhc
-    public final void b0(yfc yfcVar, View view) {
-        if (yfcVar.I(db.class)) {
-            if (this.actionBar.C()) {
-                g0(yfcVar, view);
-                return;
-            }
-            finishFragment();
-            this.n.a(hb.a((k97) yfcVar.I));
-        }
-    }
-
-    @Override // jhc
-    public final boolean c0(yfc yfcVar, View view) {
-        if (!yfcVar.I(db.class)) {
-            return false;
-        }
-        g0(yfcVar, view);
-        return true;
-    }
-
-    @Override // jhc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        a aVar = this.actionBar;
-        int i = svb.d6;
-        qwb.h(i, getResourceProvider(), aVar);
-        this.actionBar.setActionModeColor(svb.x0(null, i, false));
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        a aVar2 = this.actionBar;
-        int i2 = svb.G6;
-        qwb.l(aVar2, 5, i2, getResourceProvider());
-        qwb.l(this.actionBar, 3, svb.z8, getResourceProvider());
-        qwb.l(this.actionBar, 1, i2, getResourceProvider());
-        qwb.b(this.actionBar, i2, getResourceProvider(), true);
-        this.actionBar.setCastShadows(true);
-        this.actionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 7));
-        s6 u = this.actionBar.u(null);
-        NumberTextView numberTextView = new NumberTextView(u.getContext());
-        this.x = numberTextView;
-        numberTextView.setTextSize(18);
-        this.x.setTypeface(ul.o());
-        this.x.setTextColor(getThemedColor(svb.y8));
-        this.x.setOnTouchListener(new r8((byte) 16));
-        u.addView(this.x, n0f.m(1.0f, 0, -1, 65, 0, 0));
-        this.s = u.h(R.id.menu_link, R.drawable.msg_message, ul.M(54.0f), fg6.M0(2131754873, null));
-        u.h(R.id.menu_delete, R.drawable.msg_delete, ul.M(54.0f), fg6.M0(2131751556, null));
-        t7 b = this.actionBar.x().b(0, R.drawable.outline_header_search, getResourceProvider());
-        b.N();
-        b.I = new fn0(this);
-        this.r = b;
-        b.setSearchFieldHint(fg6.M0(2131745509, null));
-        this.r.setContentDescription(fg6.M0(2131745509, null));
-        EditTextBoldCursor searchField = this.r.getSearchField();
-        qwb.X(searchField, i2, getResourceProvider());
-        qwb.D(searchField, svb.Hj, getResourceProvider());
-        qwb.v(searchField, i2, getResourceProvider());
-        this.a.j(new y(this, (byte) 6));
-        pab pabVar = new pab(context, null, 1, null);
-        pabVar.d.setText(fg6.M0(2131742419, null));
-        pabVar.e.setVisibility(8);
-        pabVar.e(false, false);
-        pabVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(pabVar, n0f.c(-1.0f, -1));
-        this.a.setEmptyView(pabVar);
-        return this.fragmentView;
-    }
-
-    public final void g0(yfc yfcVar, View view) {
-        eb ebVar = (eb) view;
-        k97 k97Var = (k97) yfcVar.I;
-        boolean i0 = i0(k97Var);
-        HashSet hashSet = this.y;
-        if (i0) {
-            if (k97Var != null) {
-                hashSet.remove(Integer.valueOf(k97Var.f1()));
-            }
-            ebVar.setChecked(false);
-        } else {
-            if (k97Var != null) {
-                hashSet.add(Integer.valueOf(k97Var.f1()));
-            }
-            ebVar.setChecked(true);
-        }
-        this.x.a(hashSet.size(), true);
-        boolean isEmpty = hashSet.isEmpty();
-        a aVar = this.actionBar;
-        if (isEmpty) {
-            aVar.B();
-        } else {
-            aVar.V(null, null);
-        }
-        ul.R3(this.s, hashSet.size() == 1, true);
-    }
-
-    public final void h0() {
-        HashSet hashSet = this.y;
-        if (hashSet.size() != 1) {
-            return;
-        }
-        long e = uic.h(this.currentAccount).e();
-        int intValue = ((Integer) hashSet.iterator().next()).intValue();
-        finishFragment();
-        qt qtVar = this.h;
-        if (qtVar != null) {
-            qtVar.run();
-        }
-        ul.f3(new dn0(e, intValue, (byte) 0), 80L);
-    }
-
-    public final boolean i0(k97 k97Var) {
-        if (k97Var != null) {
-            return this.y.contains(Integer.valueOf(k97Var.f1()));
         }
         return false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return ul.B(getThemedColor(svb.d6)) > 0.721f;
-    }
-
-    public final /* synthetic */ void j0(HashSet hashSet) {
-        qh7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, uic.h(this.currentAccount).e(), 0, true, 0);
-        this.e.b(new ArrayList(hashSet));
-        fb fbVar = this.f;
-        if (fbVar != null) {
-            fbVar.b(new ArrayList(hashSet));
-        }
-        this.y.clear();
-        this.actionBar.B();
-        this.a.h3.O(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.e.a();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        this.e.c();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.setActionModeColor(svb.x0(null, svb.d6, false));
-            }
-            NumberTextView numberTextView = this.x;
-            if (numberTextView != null) {
-                numberTextView.setTextColor(getThemedColor(svb.y8));
-            }
-            t7 t7Var = this.r;
-            if (t7Var == null || t7Var.getSearchField() == null) {
-                return;
-            }
-            this.r.getSearchField().setCursorColor(getThemedColor(svb.G6));
-        } catch (Exception e) {
-            if4.g(e, true);
+    public final void c(Matrix matrix) {
+        this.h = true;
+        matrix.getValues(this.i);
+        synchronized (this.k) {
+            float[] fArr = this.j;
+            float[] fArr2 = this.i;
+            fArr[0] = fArr2[0];
+            fArr[1] = fArr2[3];
+            fArr[2] = 0.0f;
+            fArr[3] = fArr2[6];
+            fArr[4] = fArr2[1];
+            fArr[5] = fArr2[4];
+            fArr[6] = 0.0f;
+            fArr[7] = fArr2[7];
+            fArr[8] = 0.0f;
+            fArr[9] = 0.0f;
+            fArr[10] = 1.0f;
+            fArr[11] = 0.0f;
+            fArr[12] = fArr2[2];
+            fArr[13] = fArr2[5];
+            fArr[14] = 0.0f;
+            fArr[15] = fArr2[8];
         }
     }
 }

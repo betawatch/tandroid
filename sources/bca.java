@@ -2,28 +2,47 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class bca extends View {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ float b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class bca extends m28 {
+    public final /* synthetic */ zkb c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ eca e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bca(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    public bca(eca ecaVar, zkb zkbVar, Context context) {
+        this.e = ecaVar;
+        this.c = zkbVar;
+        this.d = context;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
-        }
+    @Override // m28
+    public final void a(wqc wqcVar, Object obj) {
+        wqcVar.removeView((View) obj);
+        this.e.H.remove(obj);
+    }
+
+    @Override // m28
+    public final int b() {
+        return this.e.G.size();
+    }
+
+    @Override // m28
+    public final Object e(wqc wqcVar, int i) {
+        eca ecaVar = this.e;
+        aca acaVar = new aca(this, this.c, this.d, ecaVar.I, new xx9(this, (byte) 4));
+        acaVar.setTag(Integer.valueOf(i));
+        acaVar.setShadowDrawable(ecaVar.s);
+        acaVar.setPadding(0, bm.M(16.0f), 0, 0);
+        acaVar.f(ecaVar.E, (dca) ecaVar.G.get(i));
+        acaVar.setListBottomPadding(ecaVar.d);
+        wqcVar.addView(acaVar);
+        ecaVar.H.add(acaVar);
+        return acaVar;
+    }
+
+    @Override // m28
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

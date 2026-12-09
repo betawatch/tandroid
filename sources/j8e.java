@@ -1,62 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class j8e {
-    public static final Class a;
-    public static final mbe b;
-    public static final mbe c;
-    public static final mbe d;
+public final class j8e implements sy7 {
+    public static final j8e a = new j8e();
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        b = b(false);
-        c = b(true);
-        d = new mbe();
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
     }
 
-    public static void a(mbe mbeVar, zvd zvdVar, zvd zvdVar2) {
-        mbeVar.getClass();
-        gbe gbeVar = zvdVar.zzjp;
-        gbe gbeVar2 = zvdVar2.zzjp;
-        if (!gbeVar2.equals(gbe.e)) {
-            int i = gbeVar.a + gbeVar2.a;
-            int[] copyOf = Arrays.copyOf(gbeVar.b, i);
-            System.arraycopy(gbeVar2.b, 0, copyOf, gbeVar.a, gbeVar2.a);
-            Object[] copyOf2 = Arrays.copyOf(gbeVar.c, i);
-            System.arraycopy(gbeVar2.c, 0, copyOf2, gbeVar.a, gbeVar2.a);
-            gbeVar = new gbe(i, copyOf, copyOf2, true);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        zvdVar.zzjp = gbeVar;
-    }
-
-    public static mbe b(boolean z) {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        if (cls != null) {
-            try {
-                return (mbe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
-            } catch (Throwable unused2) {
-            }
-        }
-        return null;
-    }
-
-    public static boolean c(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
-        }
-        return true;
+        throw null;
     }
 }

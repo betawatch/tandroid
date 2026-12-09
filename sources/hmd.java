@@ -1,23 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class hmd {
-    public static final /* synthetic */ int a = 0;
+public final class hmd extends jr2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ lr2 h;
 
-    static {
-        hmd.class.getClassLoader();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hmd(lr2 lr2Var, byte b) {
+        super(lr2Var, (char) 0);
+        this.f = b;
+        this.h = lr2Var;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override // jr2
+    public final Object b(int i) {
+        byte b = this.f;
+        lr2 lr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = lr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new hnd(lr2Var, i);
+            default:
+                Object[] objArr2 = lr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

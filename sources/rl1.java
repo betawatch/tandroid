@@ -1,20 +1,39 @@
 // default package
 
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class rl1 {
-    public static final Charset a;
+public abstract class rl1 implements qr8 {
+    public static rl1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            return length != 1 ? length != 2 ? new ml1(str) : new pl1(str.charAt(0), str.charAt(1)) : new ol1(str.charAt(0), (byte) 0);
+        }
+        return ll1.f;
+    }
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
+        }
+        return String.copyValueOf(cArr);
+    }
+
+    @Override // qr8
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public rl1 c() {
+        return new ml1(this);
     }
 }

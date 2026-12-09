@@ -1,39 +1,51 @@
 // default package
 
 import android.view.View;
-import android.view.WindowInsets;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class uad extends tad {
-    public static final zad r;
+public final class uad extends urc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wad b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = zad.h(null, windowInsets);
+    public /* synthetic */ uad(wad wadVar, byte b) {
+        this.a = b;
+        this.b = wadVar;
     }
 
-    public uad(zad zadVar, WindowInsets windowInsets) {
-        super(zadVar, windowInsets);
-    }
-
-    @Override // qad, wad
-    public uu5 f(int i) {
-        return uu5.c(this.c.getInsets(xad.a(i)));
-    }
-
-    @Override // qad, wad
-    public uu5 g(int i) {
-        return uu5.c(this.c.getInsetsIgnoringVisibility(xad.a(i)));
-    }
-
-    @Override // qad, wad
-    public boolean p(int i) {
-        return this.c.isVisible(xad.a(i));
-    }
-
-    @Override // qad, wad
-    public final void d(View view) {
+    @Override // trc
+    public final void c() {
+        View view;
+        byte b = this.a;
+        wad wadVar = this.b;
+        switch (b) {
+            case 0:
+                if (wadVar.o && (view = wadVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    wadVar.d.setTranslationY(0.0f);
+                }
+                wadVar.d.setVisibility(8);
+                wadVar.d.setTransitioning(false);
+                wadVar.s = null;
+                jj2 jj2Var = wadVar.k;
+                if (jj2Var != null) {
+                    jj2Var.w(wadVar.j);
+                    wadVar.j = null;
+                    wadVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = wadVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = aqc.a;
+                    qpc.c(actionBarOverlayLayout);
+                    break;
+                }
+                break;
+            default:
+                wadVar.s = null;
+                wadVar.d.requestLayout();
+                break;
+        }
     }
 }

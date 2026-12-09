@@ -1,27 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum n2c extends m4c {
-    public n2c() {
-        super("ScriptDataEscapedLessthanSign", 24);
+public enum n2c implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<n2c> CREATOR = new ind((byte) 8);
+    public final String a;
+
+    n2c(String str) {
+        this.a = str;
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        if (pl1Var.o()) {
-            w1cVar.e();
-            w1cVar.h.append(pl1Var.i());
-            w1cVar.h("<" + pl1Var.i());
-            w1cVar.a(m4c.R);
-            return;
+    public static n2c a(String str) {
+        for (n2c n2cVar : values()) {
+            if (str.equals(n2cVar.a)) {
+                return n2cVar;
+            }
         }
-        if (pl1Var.m('/')) {
-            w1cVar.e();
-            w1cVar.a(m4c.P);
-        } else {
-            w1cVar.f('<');
-            w1cVar.c = m4c.L;
-        }
+        throw new o2c(bh4.y("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

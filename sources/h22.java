@@ -1,99 +1,31 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class h22 extends ko {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ b32 c;
+public final class h22 extends l02 {
+    public final /* synthetic */ f32 z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h22(b32 b32Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = b32Var;
-                super("openProgress", (byte) 0);
-                break;
-            default:
-                this.c = b32Var;
-                break;
-        }
+    public h22(f32 f32Var, iwb iwbVar, Context context) {
+        super(R.drawable.send_plane_24, iwbVar, context, false);
+        this.z0 = f32Var;
     }
 
-    @Override // ko
-    public final void b(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        b32 b32Var = this.c;
-        switch (b) {
-            case 0:
-                b32Var.i1 = f;
-                p22 p22Var = b32Var.I1;
-                if (p22Var != null) {
-                    if ((p22Var instanceof u72) || (b32Var.H1 instanceof u72)) {
-                        int max = Math.max(p22Var.getWidth(), b32Var.H1.getWidth());
-                        boolean z = b32Var.I1 instanceof u72;
-                        p22 p22Var2 = b32Var.H1;
-                        if (z) {
-                            p22Var2.setTranslationX((-max) * f);
-                            b32Var.I1.setTranslationX((1.0f - f) * max);
-                        } else {
-                            p22Var2.setTranslationX(max * f);
-                            b32Var.I1.setTranslationX((1.0f - f) * (-max));
-                        }
-                    } else {
-                        p22Var.setAlpha(f);
-                        b32Var.H1.setAlpha(1.0f - f);
-                        b32Var.I1.D(f);
-                        b32Var.H1.D(1.0f - Math.min(1.0f, f / 0.7f));
-                        dz dzVar = b32Var.f3;
-                        if (dzVar.m) {
-                            dzVar.n = f;
-                            dzVar.o = f;
-                        }
-                    }
-                    b32Var.d.invalidate();
-                    break;
-                }
-                break;
-            default:
-                w12 w12Var = b32Var.C2;
-                int childCount = w12Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    float f3 = (3 - i) * 32.0f;
-                    View childAt = w12Var.getChildAt(i);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = n63.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(n63.j.getInterpolation(f5));
-                        } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (n63.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
-                        }
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    if (childAt instanceof s22) {
-                        ((s22) childAt).a.setAttachScale(f2);
-                    }
-                }
-                break;
-        }
+    @Override // l02
+    public final boolean b() {
+        return false;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.i1);
-            default:
-                return Float.valueOf(0.0f);
-        }
+    @Override // l02
+    public final boolean c() {
+        return !this.z0.d2;
+    }
+
+    @Override // l02
+    public final int getFillColor() {
+        return nwb.w0(nwb.S5, this.z0.a);
     }
 }

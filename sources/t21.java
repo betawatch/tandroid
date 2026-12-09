@@ -2,14 +2,50 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class t21 extends FrameLayout implements y21 {
-    @Override // y21
-    public final void a() {
+public final /* synthetic */ class t21 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e41 b;
+
+    public /* synthetic */ t21(e41 e41Var, byte b) {
+        this.a = b;
+        this.b = e41Var;
     }
 
-    @Override // y21
-    public final void b() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e41 e41Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = e41Var.h;
+                i31 i31Var = e41Var.e;
+                a31 a31Var = e41Var.q;
+                if (a31Var != null && !i31Var.top) {
+                    a31Var.b(0.0f);
+                    e41Var.q.c(e41Var);
+                }
+                i31Var.transitionRunningExit = false;
+                i31Var.onExitTransitionEnd();
+                i31Var.onHide();
+                frameLayout.removeView(e41Var.f);
+                frameLayout.removeOnLayoutChangeListener(e41Var.c);
+                i31Var.onDetach();
+                Runnable runnable = e41Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                FrameLayout frameLayout2 = e41Var.h;
+                frameLayout2.removeView(e41Var.f);
+                frameLayout2.removeOnLayoutChangeListener(e41Var.c);
+                break;
+            default:
+                e41Var.b();
+                break;
+        }
     }
 }

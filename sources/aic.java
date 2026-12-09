@@ -1,16 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class aic extends UnsupportedOperationException {
-    public final eb4 a;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-    public aic(eb4 eb4Var) {
-        this.a = eb4Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class aic extends ColorDrawable {
+    public final int a;
+    public final iwb b;
+
+    public aic(int i, iwb iwbVar) {
+        super(nwb.w0(i, iwbVar));
+        this.a = i;
+        this.b = iwbVar;
     }
 
-    @Override // java.lang.Throwable
-    public final String getMessage() {
-        return "Missing ".concat(String.valueOf(this.a));
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int w0 = nwb.w0(this.a, this.b);
+        if (getColor() != w0) {
+            setColor(w0);
+        }
+        super.draw(canvas);
     }
 }

@@ -1,114 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class j24 extends e34 {
-    public final /* synthetic */ e F0;
-    public final /* synthetic */ boolean G0;
-    public final /* synthetic */ w44 H0;
+public final class j24 extends jf9 {
+    public boolean h3;
+    public final /* synthetic */ a54 i3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j24(w44 w44Var, Context context, nvb nvbVar, e eVar, boolean z) {
-        super(w44Var, context, nvbVar);
-        this.H0 = w44Var;
-        this.F0 = eVar;
-        this.G0 = z;
+    public j24(a54 a54Var, Context context) {
+        super(context, null);
+        this.i3 = a54Var;
     }
 
-    @Override // z1a
-    public final void j() {
-        k24 k24Var = this.H0.D0;
-        if (k24Var != null) {
-            k24Var.invalidate();
-        }
+    @Override // jf9, hf9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.i3.n2.g();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // z1a
-    public final void o(int i, int i2) {
-        byte b;
-        w44 w44Var = this.H0;
-        lw3 lw3Var = w44Var.g2;
-        int i3 = w44Var.F1;
-        int i4 = i - i3;
-        int i5 = i2 - i3;
-        int i6 = w44Var.d1;
-        yw6 d0 = yw6.d0(i6);
-        ArrayList arrayList = w44Var.e1;
-        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        byte b2 = 0;
-        Collections.sort(d0.t0(0), new n01(this, (byte) 4));
-        ArrayList arrayList2 = w44Var.F2;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-            w44Var.F2.addAll(arrayList);
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        a54 a54Var = this.i3;
+        v44 v44Var = a54Var.A0;
+        byte b = 0;
+        if (a54Var.D0 != null) {
+            a54Var.C0.setUnderlineHeight(a54Var.E0.canScrollVertically(-1) ? bm.h1() : 0);
         }
-        w44Var.C();
-        ul.r(lw3Var);
-        ul.f3(lw3Var, 1500L);
-        yw6 d02 = yw6.d0(i6);
-        d02.Y[0] = yw6.s(d02.H[0]);
-        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
-        tL_messages_reorderStickerSets.masks = false;
-        tL_messages_reorderStickerSets.emojis = false;
-        int i7 = w44Var.f0;
-        while (true) {
-            b = 1;
-            if (i7 >= arrayList.size()) {
-                break;
-            } else {
-                i7 = o7f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order);
-            }
-        }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new sg2(b2));
-        yt7.f(i6).k(yt7.z0, 0, Boolean.TRUE);
-        w44Var.Y(true);
-        if (fma.W) {
-            fma.N();
-            e eVar = this.F0;
-            if (eVar != null) {
-                h41.b0(eVar).L(R.raw.filter_reorder, fg6.M0(2131751295, null), fg6.M0(2131751294, null), fg6.N0("Settings"), new fx1(eVar, b)).j();
+        if (v44Var != null && getAdapter() == v44Var && v44Var.d == 0) {
+            v44 v44Var2 = v44Var.P.x;
+            if (v44Var2.R.H0.G || v44Var2.E) {
                 return;
             }
-            FrameLayout frameLayout = w44Var.r;
-            if (frameLayout != null) {
-                new h41(frameLayout, w44Var.a2).I(R.raw.filter_reorder, fg6.M0(2131751295, null), fg6.M0(2131751294, null)).j();
+            if (a54Var.F0.M0() + 50 > v44Var.b()) {
+                u44 u44Var = v44Var.P;
+                Objects.requireNonNull(u44Var);
+                bm.f3(new i24(u44Var, b));
             }
         }
     }
 
-    @Override // z1a
-    public final void p() {
-        w44 w44Var = this.H0;
-        w44Var.Z();
-        k24 k24Var = w44Var.D0;
-        if (k24Var != null) {
-            k24Var.invalidate();
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a54 a54Var = this.i3;
+        if (a54Var.f) {
+            return false;
         }
-        invalidate();
-        x34 x34Var = w44Var.u1;
-        if (x34Var != null) {
-            x34Var.t();
-        }
+        yy2 e = yy2.e();
+        j24 j24Var = a54Var.E0;
+        a54Var.getMeasuredHeight();
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, j24Var, a54Var.h2, this.o2);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            if (this.G0) {
-                return;
-            }
-            this.H0.y0.invalidate();
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a54 a54Var = this.i3;
+        if (a54Var.J0 && a54Var.z0.b() > 0) {
+            this.h3 = true;
+            a54Var.F0.g1(0, 0);
+            a54Var.J0 = false;
+            this.h3 = false;
         }
+        super.onLayout(z, i, i2, i3, i4);
+        a54Var.n(true);
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

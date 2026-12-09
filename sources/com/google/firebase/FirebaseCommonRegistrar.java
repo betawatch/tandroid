@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class FirebaseCommonRegistrar implements ComponentRegistrar {
     public static /* synthetic */ String a(Context context) {
@@ -24,36 +24,36 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
     public final List getComponents() {
         String str;
         ArrayList arrayList = new ArrayList();
-        zr2 b = as2.b(sf3.class);
-        b.a(new vg3(2, 0, db0.class));
-        b.f = new hc3((byte) 16);
+        es2 b = fs2.b(wf3.class);
+        b.a(new ah3(2, 0, ib0.class));
+        b.f = new mc3((byte) 16);
         arrayList.add(b.b());
-        l79 l79Var = new l79(re0.class, Executor.class);
-        zr2 zr2Var = new zr2(md3.class, ak5.class, bk5.class);
-        zr2Var.a(vg3.b(Context.class));
-        zr2Var.a(vg3.b(ol4.class));
-        zr2Var.a(new vg3(2, 0, zj5.class));
-        zr2Var.a(new vg3(1, 1, sf3.class));
-        zr2Var.a(new vg3(l79Var, 1, 0));
-        zr2Var.f = new kd3(l79Var, (byte) 0);
-        arrayList.add(zr2Var.b());
-        arrayList.add(z0f.a("fire-android", String.valueOf(Build.VERSION.SDK_INT)));
-        arrayList.add(z0f.a("fire-core", "22.2.1"));
-        arrayList.add(z0f.a("device-name", b(Build.PRODUCT)));
-        arrayList.add(z0f.a("device-model", b(Build.DEVICE)));
-        arrayList.add(z0f.a("device-brand", b(Build.BRAND)));
-        arrayList.add(z0f.b("android-target-sdk", new du3((byte) 26)));
-        arrayList.add(z0f.b("android-min-sdk", new du3((byte) 27)));
-        arrayList.add(z0f.b("android-platform", new du3((byte) 28)));
-        arrayList.add(z0f.b("android-installer", new du3((byte) 29)));
+        r89 r89Var = new r89(we0.class, Executor.class);
+        es2 es2Var = new es2(rd3.class, el5.class, fl5.class);
+        es2Var.a(ah3.b(Context.class));
+        es2Var.a(ah3.b(sl4.class));
+        es2Var.a(new ah3(2, 0, dl5.class));
+        es2Var.a(new ah3(1, 1, wf3.class));
+        es2Var.a(new ah3(r89Var, 1, 0));
+        es2Var.f = new pd3(r89Var, (byte) 0);
+        arrayList.add(es2Var.b());
+        arrayList.add(u1f.a("fire-android", String.valueOf(Build.VERSION.SDK_INT)));
+        arrayList.add(u1f.a("fire-core", "22.2.1"));
+        arrayList.add(u1f.a("device-name", b(Build.PRODUCT)));
+        arrayList.add(u1f.a("device-model", b(Build.DEVICE)));
+        arrayList.add(u1f.a("device-brand", b(Build.BRAND)));
+        arrayList.add(u1f.b("android-target-sdk", new hu3((byte) 26)));
+        arrayList.add(u1f.b("android-min-sdk", new hu3((byte) 27)));
+        arrayList.add(u1f.b("android-platform", new hu3((byte) 28)));
+        arrayList.add(u1f.b("android-installer", new hu3((byte) 29)));
         try {
-            h26.b.getClass();
+            m36.b.getClass();
             str = "2.2.10";
         } catch (NoClassDefFoundError unused) {
             str = null;
         }
         if (str != null) {
-            arrayList.add(z0f.a("kotlin", str));
+            arrayList.add(u1f.a("kotlin", str));
         }
         return arrayList;
     }

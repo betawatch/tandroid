@@ -1,20 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ce0 extends cz2 {
-    public Object[] a;
-    public int b;
-    public int c;
-    public /* synthetic */ Object d;
-    public int e;
+public final class ce0 implements xd0 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    @Override // tg0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.e |= TLObject.FLAG_31;
-        return y0e.c(null, this);
+    public ce0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+    }
+
+    public final int a() {
+        int i = this.a;
+        if (i == 1935960438) {
+            return 2;
+        }
+        if (i == 1935963489) {
+            return 1;
+        }
+        if (i == 1937012852) {
+            return 3;
+        }
+        ood.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+        return -1;
+    }
+
+    @Override // xd0
+    public final int getType() {
+        return 1752331379;
     }
 }

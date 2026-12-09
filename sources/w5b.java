@@ -1,43 +1,49 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w5b implements View.OnClickListener {
+public final /* synthetic */ class w5b implements ab4, ysa {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p6b b;
+    public final /* synthetic */ y7b b;
 
-    public /* synthetic */ w5b(p6b p6bVar, byte b) {
+    public /* synthetic */ w5b(y7b y7bVar, byte b) {
         this.a = b;
-        this.b = p6bVar;
+        this.b = y7bVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
+    @Override // ab4
+    public final void D(float f, int i) {
         byte b = this.a;
-        p6b p6bVar = this.b;
+    }
+
+    @Override // ysa
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override // ab4
+    public final void t(int i, float f, float f2, bb4 bb4Var) {
+        byte b = this.a;
+        y7b y7bVar = this.b;
         switch (b) {
             case 0:
-                if (p6bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    eh0 eh0Var = new eh0();
-                    eh0Var.a = true;
-                    Q.showAsSheet(new c7b(), eh0Var);
-                    break;
-                }
+                y7bVar.s1();
+                break;
+            case 1:
+                y7bVar.s1();
                 break;
             default:
-                if (p6bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    eh0 eh0Var2 = new eh0();
-                    eh0Var2.a = true;
-                    Q2.showAsSheet(new c7b(), eh0Var2);
-                    break;
-                }
+                y7bVar.X.setAlpha(f);
                 break;
         }
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

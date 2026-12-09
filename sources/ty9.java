@@ -1,13 +1,20 @@
 // default package
 
-import android.view.Surface;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public interface ty9 {
-    void a(int i, int i2);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ty9 extends ViewOutlineProvider {
+    public final /* synthetic */ dz9 a;
 
-    boolean b();
+    public ty9(dz9 dz9Var) {
+        this.a = dz9Var;
+    }
 
-    Surface getSurface();
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
+    }
 }

@@ -1,38 +1,38 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class u40 {
-    public final or4 a;
-    public final us5 b;
-    public final uzb c;
-    public final j47 d;
+public final /* synthetic */ class u40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jj2 b;
+    public final /* synthetic */ dl5 c;
 
-    public u40(zfa zfaVar) {
-        this.a = (or4) zfaVar.a;
-        this.b = (us5) zfaVar.b;
-        this.c = (uzb) zfaVar.c;
-        this.d = (j47) zfaVar.d;
+    public /* synthetic */ u40(jj2 jj2Var, dl5 dl5Var, byte b) {
+        this.a = b;
+        this.b = jj2Var;
+        this.c = dl5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dl5 dl5Var = this.c;
+        jj2 jj2Var = this.b;
+        switch (b) {
+            case 0:
+                w40 w40Var = (w40) jj2Var.c;
+                String str = wkc.a;
+                nc3 nc3Var = ((w84) w40Var).a.s;
+                ok U = nc3Var.U();
+                nc3Var.V(U, 1032, new mc3(U, dl5Var, (byte) 7));
+                break;
+            default:
+                w40 w40Var2 = (w40) jj2Var.c;
+                String str2 = wkc.a;
+                nc3 nc3Var2 = ((w84) w40Var2).a.s;
+                ok U2 = nc3Var2.U();
+                nc3Var2.V(U2, 1031, new jc3(U2, dl5Var, (byte) 20));
+                break;
         }
-        if (!(obj instanceof u40)) {
-            return false;
-        }
-        u40 u40Var = (u40) obj;
-        return this.a.equals(u40Var.a) && Objects.equals(this.b, u40Var.b) && this.c.equals(u40Var.c) && Objects.equals(this.d, u40Var.d);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 961;
-        us5 us5Var = this.b;
-        int hashCode2 = (this.c.hashCode() + ((hashCode + (us5Var == null ? 0 : us5Var.hashCode())) * 31)) * 31;
-        j47 j47Var = this.d;
-        return hashCode2 + (j47Var != null ? j47Var.hashCode() : 0);
     }
 }

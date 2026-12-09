@@ -1,34 +1,17 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class m0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+public final class m0d {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    public /* synthetic */ m0d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
-                break;
-        }
+    public m0d(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

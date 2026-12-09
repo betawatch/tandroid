@@ -1,29 +1,28 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g42 implements m42 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kx2 b;
+public final class g42 extends sa6 {
+    public final /* synthetic */ h42 r;
 
-    public /* synthetic */ g42(kx2 kx2Var, byte b) {
-        this.a = b;
-        this.b = kx2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g42(h42 h42Var, Context context) {
+        super(context);
+        this.r = h42Var;
     }
 
-    @Override // m42
-    public final String run() {
-        byte b = this.a;
-        kx2 kx2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = kx2Var.e;
-                return !arrayList.isEmpty() ? ud8.g().f((String) arrayList.get(0)) : "";
-            default:
-                ArrayList arrayList2 = kx2Var.e;
-                return !arrayList2.isEmpty() ? ud8.g().f((String) arrayList2.get(0)) : "";
-        }
+    @Override // sa6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        s42 s42Var = (s42) this.r.V;
+        return op9.f(8.0f, s42Var.L.getPaddingTop() - s42Var.d.T.c, k);
+    }
+
+    @Override // sa6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

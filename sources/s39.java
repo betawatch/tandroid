@@ -1,102 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class s39 implements wkc {
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s39 implements Runnable {
     public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public yd4 d;
-    public final ox7 e;
+    public final /* synthetic */ py8 b;
 
-    public /* synthetic */ s39(ox7 ox7Var, byte b) {
+    public /* synthetic */ s39(py8 py8Var, byte b) {
         this.a = b;
-        this.e = ox7Var;
+        this.b = py8Var;
     }
 
-    @Override // wkc
-    public final wkc b(String str) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ox7 ox7Var = this.e;
+        py8 py8Var = this.b;
         switch (b) {
             case 0:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((q39) ox7Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((dld) ox7Var).c(this.d, str, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((tld) ox7Var).c(this.d, str, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((tvd) ox7Var).c(this.d, str, this.c);
-                return this;
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = py8Var.v0;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.k3(false);
+                break;
             default:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((xxd) ox7Var).c(this.d, str, this.c);
-                return this;
-        }
-    }
-
-    @Override // wkc
-    public final wkc c(boolean z) {
-        byte b = this.a;
-        ox7 ox7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((q39) ox7Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((dld) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((tld) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((tvd) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new w54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((xxd) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
+                py8Var.invalidate();
+                break;
         }
     }
 }

@@ -19,15 +19,15 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements kvb {
+public class Switch extends View implements fwb {
     public int E;
     public int F;
     public Drawable G;
     public int H;
     public boolean I;
-    public kg0 J;
+    public pg0 J;
     public final int[] K;
     public byte L;
     public boolean M;
@@ -40,8 +40,8 @@ public class Switch extends View implements kvb {
     public float T;
     public Paint U;
     public Paint V;
-    public final nvb W;
-    public final in0 a;
+    public final iwb W;
+    public final nn0 a;
     public int a0;
     public final RectF b;
     public float c;
@@ -56,24 +56,24 @@ public class Switch extends View implements kvb {
     public int x;
     public int y;
 
-    public Switch(Context context, nvb nvbVar) {
+    public Switch(Context context, iwb iwbVar) {
         super(context);
-        this.a = new in0(0, new wh0(this, (byte) 2), n63.h, 380L, true);
+        this.a = new nn0(0, new lh0(this, (byte) 3), t63.h, 380L, true);
         this.w = 1.0f;
-        this.x = svb.r7;
-        this.y = svb.V6;
-        int i = svb.d6;
+        this.x = nwb.r7;
+        this.y = nwb.V6;
+        int i = nwb.d6;
         this.E = i;
         this.F = i;
         this.K = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.W = nvbVar;
+        this.W = iwbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
         this.r = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ul.M(2.0f));
+        paint.setStrokeWidth(bm.M(2.0f));
         setHapticFeedbackEnabled(true);
     }
 
@@ -84,7 +84,7 @@ public class Switch extends View implements kvb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new dob(this, (byte) 0));
+                this.d.addListener(new zob(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements kvb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new dob(this, (byte) 1));
+                this.e.addListener(new zob(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements kvb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        nvb nvbVar;
+        iwb iwbVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -193,22 +193,22 @@ public class Switch extends View implements kvb {
         int i2;
         int i3;
         Paint paint5;
-        kg0 kg0Var;
+        pg0 pg0Var;
         Drawable drawable;
         if (getVisibility() == 0) {
-            int M = ul.M(31.0f);
+            int M = bm.M(31.0f);
             int i4 = 2;
             int measuredWidth = (getMeasuredWidth() - M) / 2;
             float f4 = 14.0f;
             float f5 = 2.0f;
-            float measuredHeight = (getMeasuredHeight() - ul.O(14.0f)) / 2.0f;
+            float measuredHeight = (getMeasuredHeight() - bm.O(14.0f)) / 2.0f;
             float f6 = 7.0f;
-            int M2 = ul.M(7.0f) + measuredWidth + ((int) (ul.M(17.0f) * this.c));
+            int M2 = bm.M(7.0f) + measuredWidth + ((int) (bm.M(17.0f) * this.c));
             int measuredHeight2 = getMeasuredHeight() / 2;
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                nvbVar = this.W;
+                iwbVar = this.W;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements kvb {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(svb.w0(this.x, nvbVar));
-                        int a2 = a(svb.w0(this.y, nvbVar));
+                        int a = a(nwb.w0(this.x, iwbVar));
+                        int a2 = a(nwb.w0(this.y, iwbVar));
                         if (i6 == 0 && (drawable = this.G) != null) {
                             if (this.H != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,16 +256,16 @@ public class Switch extends View implements kvb {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & yt7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & yt7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & yt7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & yt7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & dv7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & dv7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & dv7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & dv7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
-                        float O = ul.O(f8) + measuredHeight;
+                        float O = bm.O(f8) + measuredHeight;
                         RectF rectF = this.b;
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
-                        canvas3.drawRoundRect(rectF, ul.O(f2), ul.O(f2), paint5);
-                        canvas3.drawCircle(M2, measuredHeight2, ul.O(10.0f), paint5);
-                        if (i6 == 0 && (kg0Var = this.J) != null) {
-                            kg0Var.setBounds(M2 - ul.M(18.0f), measuredHeight2 - ul.M(18.0f), ul.M(18.0f) + M2, ul.M(18.0f) + measuredHeight2);
+                        canvas3.drawRoundRect(rectF, bm.O(f2), bm.O(f2), paint5);
+                        canvas3.drawCircle(M2, measuredHeight2, bm.O(10.0f), paint5);
+                        if (i6 == 0 && (pg0Var = this.J) != null) {
+                            pg0Var.setBounds(M2 - bm.M(18.0f), measuredHeight2 - bm.M(18.0f), bm.M(18.0f) + M2, bm.M(18.0f) + measuredHeight2);
                             this.J.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.P, 0.0f, 0.0f, this.V);
@@ -303,8 +303,8 @@ public class Switch extends View implements kvb {
                             f3 = this.c;
                         }
                     }
-                    int w0 = svb.w0(this.E, nvbVar);
-                    int a3 = a(svb.w0(this.F, nvbVar));
+                    int w0 = nwb.w0(this.E, iwbVar);
+                    int a3 = a(nwb.w0(this.F, iwbVar));
                     int red3 = Color.red(w0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(w0);
@@ -312,10 +312,10 @@ public class Switch extends View implements kvb {
                     int blue3 = Color.blue(w0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(w0))) & yt7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & yt7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & yt7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & yt7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(w0))) & dv7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & dv7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & dv7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & dv7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
-                    canvas4.drawCircle(f10, f11, ul.M(8.0f), paint6);
+                    canvas4.drawCircle(f10, f11, bm.M(8.0f), paint6);
                     if (i10 == 0) {
                         if (this.G != null) {
                             float f12 = this.a.e;
@@ -326,7 +326,7 @@ public class Switch extends View implements kvb {
                                     canvas.scale(f12, f12, f10, f11);
                                 }
                                 Drawable drawable2 = this.G;
-                                drawable2.setBounds(iq1.A(2, M2, drawable2), iq1.z(2, measuredHeight2, this.G), iq1.x(2, M2, this.G), iq1.k(2, measuredHeight2, this.G));
+                                drawable2.setBounds(nq1.A(2, M2, drawable2), nq1.z(2, measuredHeight2, this.G), nq1.x(2, M2, this.G), nq1.k(2, measuredHeight2, this.G));
                                 this.G.draw(canvas4);
                                 if (z) {
                                     canvas.restore();
@@ -335,22 +335,22 @@ public class Switch extends View implements kvb {
                         } else {
                             int i13 = this.s;
                             if (i13 == 1) {
-                                M2 = (int) (f10 - (ul.M(10.8f) - (ul.M(1.3f) * this.c)));
-                                measuredHeight2 = (int) (f11 - (ul.M(8.5f) - (ul.M(0.5f) * this.c)));
-                                int O2 = ((int) ul.O(4.6f)) + M2;
-                                int O3 = (int) (ul.O(9.5f) + measuredHeight2);
-                                int M3 = ul.M(f) + O2;
-                                int M4 = ul.M(f) + O3;
-                                int O4 = ((int) ul.O(7.5f)) + M2;
-                                int O5 = ((int) ul.O(5.4f)) + measuredHeight2;
-                                int M5 = ul.M(f2) + O4;
-                                int M6 = ul.M(f2) + O5;
+                                M2 = (int) (f10 - (bm.M(10.8f) - (bm.M(1.3f) * this.c)));
+                                measuredHeight2 = (int) (f11 - (bm.M(8.5f) - (bm.M(0.5f) * this.c)));
+                                int O2 = ((int) bm.O(4.6f)) + M2;
+                                int O3 = (int) (bm.O(9.5f) + measuredHeight2);
+                                int M3 = bm.M(f) + O2;
+                                int M4 = bm.M(f) + O3;
+                                int O4 = ((int) bm.O(7.5f)) + M2;
+                                int O5 = ((int) bm.O(5.4f)) + measuredHeight2;
+                                int M5 = bm.M(f2) + O4;
+                                int M6 = bm.M(f2) + O5;
                                 paint3 = paint6;
                                 float f13 = this.c;
                                 paint4 = paint;
                                 canvas2 = canvas4;
                                 canvas2.drawLine((int) (((O2 - O4) * f13) + O4), (int) (((O3 - O5) * f13) + O5), (int) (((M3 - M5) * f13) + M5), (int) (((M4 - M6) * f13) + M6), paint4);
-                                canvas2.drawLine(((int) ul.O(7.5f)) + M2, ((int) ul.O(12.5f)) + measuredHeight2, ul.M(f2) + r3, r4 - ul.M(f2), paint4);
+                                canvas2.drawLine(((int) bm.O(7.5f)) + M2, ((int) bm.O(12.5f)) + measuredHeight2, bm.M(f2) + r3, r4 - bm.M(f2), paint4);
                                 i = 2;
                                 if (i10 == 1) {
                                     canvas2.drawBitmap(this.P, 0.0f, 0.0f, this.V);
@@ -363,10 +363,10 @@ public class Switch extends View implements kvb {
                                 if (i13 == 2 || this.e != null) {
                                     paint7.setAlpha((int) ((1.0f - this.w) * 255.0f));
                                     paint4 = paint7;
-                                    canvas2.drawLine(f10, f11, f10, measuredHeight2 - ul.M(5.0f), paint4);
+                                    canvas2.drawLine(f10, f11, f10, measuredHeight2 - bm.M(5.0f), paint4);
                                     canvas2.save();
                                     canvas2.rotate(this.w * (-90.0f), f10, f11);
-                                    canvas2.drawLine(f10, f11, ul.M(4.0f) + M2, f11, paint4);
+                                    canvas2.drawLine(f10, f11, bm.M(4.0f) + M2, f11, paint4);
                                     canvas2.restore();
                                 } else {
                                     paint4 = paint7;
@@ -423,34 +423,34 @@ public class Switch extends View implements kvb {
         this.I = z;
         if (this.J == null) {
             new Paint(1).setColor(-1);
-            kg0 kg0Var = new kg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
-            this.J = kg0Var;
-            kg0Var.setRadius(ul.M(18.0f));
+            pg0 pg0Var = new pg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
+            this.J = pg0Var;
+            pg0Var.setRadius(bm.M(18.0f));
             this.J.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.L;
         if (!z2) {
             if (b != 1) {
-                i = svb.S6;
-                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(svb.w0(i, this.W))}));
+                i = nwb.S6;
+                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(nwb.w0(i, this.W))}));
                 z2 = this.h;
                 this.L = z2 ? (byte) 2 : (byte) 1;
             }
             if (Build.VERSION.SDK_INT >= 28) {
-                this.J.setHotspot(!z2 ? 0.0f : ul.M(100.0f), ul.M(18.0f));
+                this.J.setHotspot(!z2 ? 0.0f : bm.M(100.0f), bm.M(18.0f));
             }
             this.J.setState(!z ? this.K : StateSet.NOTHING);
             invalidate();
         }
         if (b != 2) {
-            i = svb.T6;
-            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(svb.w0(i, this.W))}));
+            i = nwb.T6;
+            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(nwb.w0(i, this.W))}));
             z2 = this.h;
             this.L = z2 ? (byte) 2 : (byte) 1;
         }
         if (Build.VERSION.SDK_INT >= 28 && z) {
-            this.J.setHotspot(!z2 ? 0.0f : ul.M(100.0f), ul.M(18.0f));
+            this.J.setHotspot(!z2 ? 0.0f : bm.M(100.0f), bm.M(18.0f));
         }
         this.J.setState(!z ? this.K : StateSet.NOTHING);
         invalidate();
@@ -461,7 +461,7 @@ public class Switch extends View implements kvb {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.G = mutate;
             if (mutate != null) {
-                int w0 = svb.w0(this.h ? this.y : this.x, this.W);
+                int w0 = nwb.w0(this.h ? this.y : this.x, this.W);
                 this.H = w0;
                 mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements kvb {
         invalidate();
     }
 
-    @Override // kvb
+    @Override // fwb
     public final void updateColors() {
         this.L = (byte) 0;
     }
@@ -530,18 +530,18 @@ public class Switch extends View implements kvb {
         if (super.verifyDrawable(drawable)) {
             return true;
         }
-        kg0 kg0Var = this.J;
-        return kg0Var != null && drawable == kg0Var;
+        pg0 pg0Var = this.J;
+        return pg0Var != null && drawable == pg0Var;
     }
 
     public int a(int i) {
         return i;
     }
 
-    @Override // kvb
+    @Override // fwb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(eob eobVar) {
+    public void setOnCheckedChangeListener(apb apbVar) {
     }
 }

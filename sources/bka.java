@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class bka {
-    public double a;
-    public double b;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final mr5 e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final byte i;
 
-    public bka(double d, double d2) {
-        this.a = d;
-        this.b = d2;
-    }
-
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    /* JADX WARN: Multi-variable type inference failed */
+    public bka(String str, String str2, String str3, String str4, mr5 mr5Var, String str5, String str6, String str7, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = mr5Var;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = i;
     }
 }

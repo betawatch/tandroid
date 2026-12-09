@@ -1,52 +1,32 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class lv5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public gv5 a;
-    public kv5 b;
-    public jv5 c;
-    public boolean d;
+public final /* synthetic */ class lv5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov5 b;
 
-    public abstract View getButtonsLayout();
-
-    public abstract iv5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(gv5 gv5Var) {
-        this.a = gv5Var;
+    public /* synthetic */ lv5(ov5 ov5Var, byte b) {
+        this.a = b;
+        this.b = ov5Var;
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(jv5 jv5Var) {
-        this.c = jv5Var;
-        if (jv5Var != null) {
-            boolean z = this.d;
-            ts1 ts1Var = ((gw1) ((v35) jv5Var).b).a0;
-            if (ts1Var != null) {
-                ts1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ov5 ov5Var = this.b;
+        switch (b) {
+            case 0:
+                e21 e21Var = ov5Var.A;
+                if (e21Var != null) {
+                    ov5Var.a.g(e21Var);
+                    ov5Var.A = null;
+                    break;
+                }
+                break;
+            default:
+                ov5Var.a(null, true, null);
+                break;
         }
-    }
-
-    public final void setTrimCallback(kv5 kv5Var) {
-        this.b = kv5Var;
     }
 }

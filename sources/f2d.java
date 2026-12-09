@@ -1,18 +1,160 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class f2d {
-    public float a;
-    public float b;
+public final class f2d extends FrameLayout {
+    public final ImageView a;
+    public final sxc b;
     public float c;
     public float d;
     public float e;
     public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public int k;
-    public float l;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public fya x;
+
+    public f2d(Context context) {
+        super(context);
+        this.e = 1.0f;
+        this.h = -1;
+        setClipChildren(false);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.mini_gram_72);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, k1f.c(-1.0f, -1));
+        sxc sxcVar = new sxc(this, context, new e2d(this, (byte) 0));
+        this.b = sxcVar;
+        addView(sxcVar, k1f.c(-1.0f, -1));
+    }
+
+    public final void a(float f) {
+        if (this.x == null) {
+            fya fyaVar = new fya(new fo4(this.e));
+            this.x = fyaVar;
+            gya gyaVar = new gya(f);
+            gyaVar.a(0.55f);
+            gyaVar.b(280.0f);
+            fyaVar.m = gyaVar;
+            this.x.f(0.001f);
+            this.x.b(new q20(this, (byte) 19));
+        }
+        this.x.c(f);
+    }
+
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        float IEEEremainder = (float) Math.IEEEremainder(this.d, 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(t63.h);
+        this.w.addUpdateListener(new co1(this, IEEEremainder, (byte) 9));
+        this.w.start();
+        a(1.0f);
+    }
+
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        fya fyaVar = this.x;
+        if (fyaVar != null) {
+            fyaVar.d();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        sxc sxcVar = this.b;
+        if (sxcVar.n && sxcVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (!this.s && this.e <= 1.001f) {
+                    this.c = c();
+                    this.d = 0.0f;
+                }
+                ValueAnimator valueAnimator = this.w;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.w = null;
+                }
+                this.s = false;
+                this.h = motionEvent.getPointerId(0);
+                this.n = motionEvent.getX();
+                this.r = motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                a(3.0f);
+                return true;
+            }
+            if (actionMasked != 1) {
+                if (actionMasked == 2) {
+                    int i = this.h;
+                    if (i != -1) {
+                        int findPointerIndex = motionEvent.findPointerIndex(i);
+                        if (findPointerIndex < 0) {
+                            b();
+                            return true;
+                        }
+                        float f = 0.013962634f / bm.p;
+                        this.c = bh4.A(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                        this.d = bh4.A(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                        this.n = motionEvent.getX(findPointerIndex);
+                        this.r = motionEvent.getY(findPointerIndex);
+                        return true;
+                    }
+                } else if (actionMasked != 3) {
+                    if (actionMasked != 6) {
+                        if (this.h != -1) {
+                        }
+                    } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                        int i2 = motionEvent.getActionIndex() == 0 ? 1 : 0;
+                        this.h = motionEvent.getPointerId(i2);
+                        this.n = motionEvent.getX(i2);
+                        this.r = motionEvent.getY(i2);
+                        return true;
+                    }
+                    return true;
+                }
+            }
+            if (this.h != -1) {
+                b();
+            }
+            return true;
+        }
+        return false;
+    }
 }

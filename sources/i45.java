@@ -1,77 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class i45 {
-    public static final int a;
-    public static final i45 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class i45 {
+    public final ArrayList a = new ArrayList();
+    public int b;
 
-    static {
-        int i = b55.e;
-        a = 12451000;
-        b = new i45();
+    public final RectF a(float f, float f2, float f3, float f4) {
+        RectF rectF;
+        int i = this.b;
+        ArrayList arrayList = this.a;
+        if (i < arrayList.size()) {
+            rectF = (RectF) arrayList.get(this.b);
+            rectF.set(f, f2, f3, f4);
+        } else {
+            rectF = new RectF(f, f2, f3, f4);
+            arrayList.add(rectF);
+        }
+        this.b++;
+        return rectF;
     }
 
-    public Intent a(int i, Context context, String str) {
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                return null;
+    public final void b(float f, float f2, float f3) {
+        int i = 0;
+        while (i < this.b) {
+            RectF rectF = (RectF) this.a.get(i);
+            float f4 = rectF.right;
+            if (f4 > 0.0f) {
+                float f5 = rectF.bottom;
+                if (f5 > f) {
+                    float f6 = rectF.left;
+                    if (f6 < f2) {
+                        float f7 = rectF.top;
+                        if (f7 < f3) {
+                            if (f6 < 0.0f) {
+                                rectF.left = 0.0f;
+                            }
+                            if (f7 < f) {
+                                rectF.top = f;
+                            }
+                            if (f4 > f2) {
+                                rectF.right = f2;
+                            }
+                            if (f5 > f3) {
+                                rectF.bottom = f3;
+                            }
+                            i++;
+                        }
+                    }
+                }
             }
-            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(fromParts);
-            return intent;
+            d(i);
         }
-        if (context != null && uqe.a(context)) {
-            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
-            intent2.setPackage("com.google.android.wearable.app");
-            return intent2;
+    }
+
+    public final RectF c(int i) {
+        if (i >= 0 && i < this.b) {
+            return (RectF) this.a.get(i);
         }
-        StringBuilder sb = new StringBuilder("gcore_");
-        sb.append(a);
-        sb.append("-");
-        if (!TextUtils.isEmpty(str)) {
-            sb.append(str);
+        jh6.g(this.b, op9.m(i, "index=", ", size="));
+        return null;
+    }
+
+    public final void d(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.b)) {
+            jh6.g(this.b, op9.m(i, "index=", ", size="));
+            return;
         }
-        sb.append("-");
-        if (context != null) {
-            sb.append(context.getPackageName());
+        int i3 = i2 - 1;
+        ArrayList arrayList = this.a;
+        RectF rectF = (RectF) arrayList.get(i);
+        if (i != i3) {
+            arrayList.set(i, (RectF) arrayList.get(i3));
+            arrayList.set(i3, rectF);
         }
-        sb.append("-");
-        if (context != null) {
-            try {
-                sb.append(ubd.a(context).b(0, context.getPackageName()).versionCode);
-            } catch (PackageManager.NameNotFoundException unused) {
+        this.b = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof i45) {
+            i45 i45Var = (i45) obj;
+            if (this.b == i45Var.b) {
+                for (int i = 0; i < this.b; i++) {
+                    if (((RectF) this.a.get(i)).equals(i45Var.a.get(i))) {
+                    }
+                }
+                return true;
             }
         }
-        String sb2 = sb.toString();
-        Intent intent3 = new Intent("android.intent.action.VIEW");
-        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
-        if (!TextUtils.isEmpty(sb2)) {
-            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
-        }
-        intent3.setData(appendQueryParameter.build());
-        intent3.setPackage("com.android.vending");
-        intent3.addFlags(TLObject.FLAG_19);
-        return intent3;
+        return false;
     }
 
-    public int b(Context context) {
-        return c(context, a);
-    }
-
-    public final int c(Context context, int i) {
-        int c = b55.c(context, i);
-        if (c != 18 ? c == 1 ? b55.d(context) : false : true) {
-            return 18;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
         }
-        return c;
+        return i;
     }
 }

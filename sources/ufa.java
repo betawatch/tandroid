@@ -1,108 +1,30 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ufa implements tfa, b91 {
-    public final tfa a;
-    public final String b;
-    public final Set c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ufa extends LinearLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    public ufa(tfa tfaVar) {
-        Set set;
-        tfaVar.getClass();
-        this.a = tfaVar;
-        this.b = tfaVar.a() + '?';
-        if (tfaVar instanceof b91) {
-            set = ((b91) tfaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(tfaVar.f());
-            int f = tfaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(tfaVar.g(i));
-            }
-            set = hashSet;
-        }
-        this.c = set;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ufa(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // tfa
-    public final String a() {
-        return this.b;
+    @Override // android.view.View
+    public final int getSuggestedMinimumWidth() {
+        return bm.M(260.0f);
     }
 
-    @Override // b91
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // tfa
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // tfa
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // tfa
-    public final g7f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ufa) {
-            return dw5.a(this.a, ((ufa) obj).a);
-        }
-        return false;
-    }
-
-    @Override // tfa
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override // tfa
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override // tfa
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override // tfa
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // tfa
-    public final tfa i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // tfa
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

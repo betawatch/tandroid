@@ -1,61 +1,158 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class o51 extends EditTextBoldCursor {
-    public final yl N1;
-    public int O1;
-    public final zn P1;
-    public final /* synthetic */ nvb Q1;
+public final class o51 extends f32 {
+    public final /* synthetic */ byte N4;
+    public final /* synthetic */ Object O4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o51(Activity activity, nvb nvbVar) {
-        super(activity);
-        this.Q1 = nvbVar;
-        this.N1 = new yl(this);
-        zn znVar = new zn(false, true, true);
-        this.P1 = znVar;
-        znVar.n(0.2f, 160L, n63.h);
-        znVar.w(ul.M(15.33f));
-        znVar.setCallback(this);
-        znVar.b = 5;
+    public o51(Context context, e eVar, iwb iwbVar, wj1 wj1Var) {
+        super(context, eVar, false, false, true, iwbVar);
+        this.N4 = (byte) 2;
+        this.O4 = wj1Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(svb.w0(this.O1 < 0 ? svb.p7 : svb.P5, this.Q1), false);
-        zn znVar = this.P1;
-        znVar.u(a);
-        znVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        znVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, jw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        zn znVar = this.P1;
-        if (znVar != null) {
-            this.O1 = 32 - charSequence.length();
-            znVar.a();
-            znVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    @Override // f32, iz
+    public final void d() {
+        int i;
+        int i2;
+        byte b = this.N4;
+        Object obj = this.O4;
+        switch (b) {
+            case 0:
+                p51 p51Var = (p51) obj;
+                o51 o51Var = p51Var.M;
+                if (o51Var != null && o51Var.isShowing()) {
+                    Activity parentActivity = p51Var.getParentActivity();
+                    i = ((e) p51Var).classGuid;
+                    bm.Y2(parentActivity, i);
+                }
+                super.d();
+                break;
+            case 1:
+                kw1 kw1Var = (kw1) obj;
+                o51 o51Var2 = kw1Var.Y1;
+                if (o51Var2 != null && (o51Var2.isShowing() || this.D1)) {
+                    Activity parentActivity2 = kw1Var.getParentActivity();
+                    i2 = ((e) kw1Var).classGuid;
+                    bm.Y2(parentActivity2, i2);
+                }
+                super.d();
+                kw1Var.ia(false, true);
+                yu1 yu1Var = kw1Var.m1;
+                if (yu1Var != null) {
+                    WeakHashMap weakHashMap = aqc.a;
+                    qpc.c(yu1Var);
+                    break;
+                }
+                break;
+            case 2:
+                super.d();
+                wj1 wj1Var = (wj1) obj;
+                if (wj1Var != null) {
+                    wj1Var.run();
+                    break;
+                }
+                break;
+            default:
+                super.d();
+                break;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // iz
+    public final void p() {
+        int i;
+        int i2;
+        ys1 ys1Var;
+        byte b = this.N4;
+        Object obj = this.O4;
+        switch (b) {
+            case 0:
+                p51 p51Var = (p51) obj;
+                o51 o51Var = p51Var.M;
+                if (o51Var != null) {
+                    o51Var.v(false, false);
+                }
+                o51 o51Var2 = p51Var.M;
+                if (o51Var2 != null && o51Var2.isShowing()) {
+                    Activity parentActivity = p51Var.getParentActivity();
+                    i = ((e) p51Var).classGuid;
+                    bm.Y2(parentActivity, i);
+                    break;
+                }
+                break;
+            case 1:
+                kw1 kw1Var = (kw1) obj;
+                boolean z = this.D1;
+                boolean Y = this.H1.Y();
+                if (!Y) {
+                    kw1Var.S3 = false;
+                    ys1 ys1Var2 = kw1Var.a0;
+                    if (ys1Var2 != null) {
+                        if (!z) {
+                            ys1Var2.V();
+                        }
+                        if (kw1Var.a0.getEditField() != null) {
+                            kw1Var.a0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    o51 o51Var3 = kw1Var.Y1;
+                    if (o51Var3 != null) {
+                        o51Var3.v(false, false);
+                    }
+                    if (Y && (ys1Var = kw1Var.a0) != null && ys1Var.getEditField() != null) {
+                        kw1Var.a0.getEditField().requestFocus();
+                    }
+                    o51 o51Var4 = kw1Var.Y1;
+                    if (o51Var4 != null && o51Var4.isShowing()) {
+                        Activity parentActivity2 = kw1Var.getParentActivity();
+                        i2 = ((e) kw1Var).classGuid;
+                        bm.Y2(parentActivity2, i2);
+                    }
+                    kw1Var.ia(false, false);
+                    yu1 yu1Var = kw1Var.m1;
+                    if (yu1Var != null) {
+                        WeakHashMap weakHashMap = aqc.a;
+                        qpc.c(yu1Var);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ie8 ie8Var = (ie8) obj;
+                o51 o51Var5 = ie8Var.i2;
+                if (o51Var5 != null) {
+                    o51Var5.v(false, false);
+                }
+                bd8 bd8Var = ie8Var.B1;
+                if (bd8Var != null && bd8Var.getEditField() != null) {
+                    ie8Var.B1.getEditField().requestFocus();
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o51(e eVar, Activity activity, e eVar2, iwb iwbVar, byte b) {
+        super(activity, eVar2, false, false, true, iwbVar);
+        this.N4 = b;
+        this.O4 = eVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o51(ie8 ie8Var, Context context, g83 g83Var) {
+        super(context, null, false, false, true, g83Var);
+        this.N4 = (byte) 3;
+        this.O4 = ie8Var;
     }
 }

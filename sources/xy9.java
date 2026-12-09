@@ -1,29 +1,33 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtcError;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xy9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ List a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class xy9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dz9 b;
 
-    public /* synthetic */ xy9(List list) {
-        this.a = list;
+    public /* synthetic */ xy9(dz9 dz9Var, byte b) {
+        this.a = b;
+        this.b = dz9Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtcError lambda$setCodecPreferences$7;
-        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
-        return lambda$setCodecPreferences$7;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        RtpSender.lambda$setStreams$2(this.a, j);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dz9 dz9Var = this.b;
+        switch (b) {
+            case 0:
+                dz9Var.Y = null;
+                break;
+            case 1:
+                dz9Var.V = null;
+                break;
+            default:
+                dz9Var.p0 = null;
+                break;
+        }
     }
 }

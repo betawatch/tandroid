@@ -1,363 +1,356 @@
 // default package
 
-import android.util.Log;
-import java.util.Collection;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import android.util.Base64;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
+import java.util.List;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class km4 extends pnb implements ov4 {
-    public final /* synthetic */ byte a;
-    public byte b;
-    public Object c;
+public final /* synthetic */ class km4 implements zkc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ km4(Object obj, Object obj2, bz2 bz2Var, byte b) {
-        super(2, bz2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public /* synthetic */ km4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, za5 za5Var) {
+        this.b = i;
+        this.c = cVar;
+        this.d = str;
+        this.e = bArr;
+        this.f = bArr2;
+        this.g = sendtransfer;
+        this.h = za5Var;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        String str;
+        TL_update.TL_updateSentWalletTransaction tL_updateSentWalletTransaction;
+        String str2;
+        int i;
+        f85 f85Var;
+        f85 f85Var2;
+        switch (this.a) {
             case 0:
-                return new km4((lm4) this.c, (eia) obj2, bz2Var, (byte) 0);
-            case 1:
-                return new km4((hra) this.c, (tga) obj2, bz2Var, (byte) 1);
-            default:
-                return new km4((z6d) obj2, bz2Var);
-        }
-    }
-
-    @Override // ov4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        chc chcVar = chc.a;
-        wz2 wz2Var = (wz2) obj;
-        bz2 bz2Var = (bz2) obj2;
-        switch (b) {
-        }
-        return ((km4) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x01d9, code lost:
-    
-        if (r0.a(r6, r20) == r7) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:?, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x0222, code lost:
-    
-        if (r5.e(r0, era.b, r20) == r7) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:171:0x028d, code lost:
-    
-        if (r4.b(r20) == r7) goto L136;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:173:?, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:177:0x0257, code lost:
-    
-        if (r5 != r7) goto L125;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x017c, code lost:
-    
-        if (r2.invoke(r0, r20) != r7) goto L85;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0078  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:48:0x017c -> B:8:0x0180). Please report as a decompilation issue!!! */
-    @Override // tg0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Object b;
-        chc chcVar;
-        pj1 pj1Var;
-        Object obj2;
-        d21 d21Var;
-        d21 d21Var2;
-        bc1 bc1Var;
-        xk1 xk1Var;
-        byte b2 = this.a;
-        Object obj3 = this.d;
-        chc chcVar2 = chc.a;
-        xz2 xz2Var = xz2.a;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                lm4 lm4Var = (lm4) this.c;
-                gia giaVar = lm4Var.b;
-                byte b4 = this.b;
-                if (b4 == 0) {
-                    i6f.b(obj);
-                    sm4 sm4Var = sm4.a;
-                    this.b = (byte) 1;
-                    b = sm4Var.b(this);
-                    break;
-                } else {
-                    if (b4 != 1) {
-                        if (b4 != 2) {
-                            fpb.c("call to 'resume' before 'invoke' with coroutine");
-                            return null;
+                CancellationToken cancellationToken = (CancellationToken) this.c;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
+                Runnable[] runnableArr = (Runnable[]) this.e;
+                nk0 nk0Var = (nk0) this.f;
+                Context context = (Context) this.g;
+                g76 g76Var = (g76) this.h;
+                int i2 = this.b;
+                TLRPC.TL_auth_firebasePnvIntent tL_auth_firebasePnvIntent = (TLRPC.TL_auth_firebasePnvIntent) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (!cancellationToken.isCancellationRequested()) {
+                    if (tL_auth_firebasePnvIntent == null || tL_error != null) {
+                        taskCompletionSource.trySetException(new ConnectionsManager.RequestException(tL_error));
+                        break;
+                    } else {
+                        try {
+                            str = zw0.x(new JSONArray().put(zw0.y("protocol", "openid4vp-v1-unsigned", "data", zw0.z("response_type", "vp_token", "response_mode", "dc_api", "nonce", tL_auth_firebasePnvIntent.nonce, "dcql_query", zw0.x(new JSONArray().put(new JSONObject(tL_auth_firebasePnvIntent.digital_credential_payload)), "credentials")))), "requests").toString();
+                        } catch (Exception unused) {
+                            str = null;
                         }
-                        i6f.b(obj);
-                        Boolean b5 = giaVar.a.b();
-                        if ((b5 == null && (b5 = giaVar.b.b()) == null) ? true : b5.booleanValue()) {
-                            ol4 ol4Var = lm4Var.a;
-                            ql4 ql4Var = new ql4((byte) 4);
-                            ol4Var.a();
-                            ol4Var.j.add(ql4Var);
-                        } else {
-                            l2e.a(Log.d("FirebaseSessions", "Sessions SDK disabled. Not listening to lifecycle events."));
-                        }
-                        return chcVar2;
-                    }
-                    i6f.b(obj);
-                    b = obj;
-                }
-                Collection values = ((Map) b).values();
-                if (!(values instanceof Collection) || !values.isEmpty()) {
-                    Iterator it = values.iterator();
-                    while (it.hasNext()) {
-                        if (((v03) it.next()).a.a()) {
-                            this.b = (byte) 2;
+                        if (str == null) {
+                            taskCompletionSource.trySetException(new Exception("Failed to create Firebase PNV payload"));
                             break;
+                        } else {
+                            ez4 ez4Var = new ez4(str);
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(ez4Var);
+                            cz4 cz4Var = new cz4(sn2.k(arrayList), false);
+                            CancellationSignal cancellationSignal = new CancellationSignal();
+                            runnableArr[0] = new ok4(cancellationSignal, (byte) 3);
+                            if (cancellationToken.isCancellationRequested()) {
+                                cancellationSignal.cancel();
+                                break;
+                            } else {
+                                nk0Var.e(context, cz4Var, cancellationSignal, new tc((byte) 0), new lm4(cancellationToken, taskCompletionSource, g76Var, i2, runnableArr));
+                                break;
+                            }
                         }
                     }
                 }
-                l2e.a(Log.d("FirebaseSessions", "No Sessions subscribers. Not listening to lifecycle events."));
-                return chcVar2;
+                break;
             case 1:
-                tga tgaVar = (tga) obj3;
-                hra hraVar = (hra) this.c;
-                byte b6 = this.b;
-                try {
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App foregrounded, failed to update data. Message: " + e.getMessage());
-                    if (hraVar.d(tgaVar)) {
-                        xga a = hraVar.b.a(tgaVar.a);
-                        hraVar.h = tga.a(tgaVar, a, null, null, 4);
-                        dha dhaVar = hraVar.c;
-                        e3e.b(cne.a(dhaVar.e), new bha(dhaVar, a, null));
-                        String str = a.a;
-                        this.b = (byte) 2;
+                int i3 = this.b;
+                c cVar = (c) this.c;
+                String str3 = (String) this.d;
+                byte[] bArr = (byte[]) this.e;
+                byte[] bArr2 = (byte[]) this.f;
+                TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) this.g;
+                za5 za5Var = (za5) this.h;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                byte b = 2;
+                if (updates != null) {
+                    TLRPC.Update update = updates.update;
+                    tL_updateSentWalletTransaction = update instanceof TL_update.TL_updateSentWalletTransaction ? (TL_update.TL_updateSentWalletTransaction) update : null;
+                    ArrayList<TLRPC.Update> arrayList2 = updates.updates;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.Update update2 = arrayList2.get(i4);
+                        i4++;
+                        TLRPC.Update update3 = update2;
+                        if (update3 instanceof TL_update.TL_updateSentWalletTransaction) {
+                            tL_updateSentWalletTransaction = (TL_update.TL_updateSentWalletTransaction) update3;
+                        }
+                    }
+                    Utilities.d.b(new hf(i3, updates, b));
+                } else {
+                    tL_updateSentWalletTransaction = null;
+                }
+                if (tL_error2 != null && "WALLET_KEY_MISMATCH".equals(tL_error2.text)) {
+                    cVar.M();
+                }
+                if (tL_updateSentWalletTransaction != null && !TextUtils.isEmpty(tL_updateSentWalletTransaction.msg_hash)) {
+                    TLRPC.TL_widgetQueryTypeSentTransaction tL_widgetQueryTypeSentTransaction = new TLRPC.TL_widgetQueryTypeSentTransaction();
+                    TLRPC.TL_userWallet tL_userWallet = new TLRPC.TL_userWallet();
+                    tL_userWallet.address = str3;
+                    tL_userWallet.balance = cVar.A();
+                    if (bArr2 != null) {
+                        tL_userWallet.public_key = bArr;
+                        tL_userWallet.state_init = bArr2;
+                    }
+                    tL_widgetQueryTypeSentTransaction.wallet = tL_userWallet;
+                    String str4 = tL_updateSentWalletTransaction.msg_hash;
+                    byte[] bArr3 = sendtransfer.data_normal;
+                    try {
+                        ByteBuffer wrap = ByteBuffer.wrap(bArr3);
+                        if (wrap.getInt() == -1242653582) {
+                            byte b2 = wrap.get();
+                            int i5 = b2 & 7;
+                            int i6 = wrap.get() & 255;
+                            if (i5 >= 1) {
+                                int i7 = 4;
+                                if (i5 <= 4 && i6 >= 1) {
+                                    char c = '\b';
+                                    if (i6 <= 8) {
+                                        int d = (int) jcf.d(i5, wrap);
+                                        long d2 = jcf.d(i5, wrap);
+                                        jcf.d(i5, wrap);
+                                        jcf.d(i6, wrap);
+                                        if (d2 == 1 && d >= 1 && d <= bArr3.length) {
+                                            int d3 = (int) jcf.d(i5, wrap);
+                                            if ((b2 & 128) != 0) {
+                                                wrap.position((i6 * d) + wrap.position());
+                                            }
+                                            byte[][] bArr4 = new byte[d][];
+                                            int[][] iArr = new int[d][];
+                                            int[] iArr2 = new int[d];
+                                            int i8 = 0;
+                                            while (true) {
+                                                if (i8 < d) {
+                                                    int i9 = wrap.get() & 255;
+                                                    char c2 = c;
+                                                    int i10 = wrap.get() & 255;
+                                                    if (i9 <= i7) {
+                                                        iArr2[i8] = i10;
+                                                        byte[] bArr5 = new byte[(i10 + 1) / 2];
+                                                        bArr4[i8] = bArr5;
+                                                        wrap.get(bArr5);
+                                                        iArr[i8] = new int[i9];
+                                                        while (i < i9) {
+                                                            int i11 = i;
+                                                            iArr[i8][i11] = (int) jcf.d(i5, wrap);
+                                                            int i12 = iArr[i8][i11];
+                                                            i = (i12 > i8 && i12 < d) ? i11 + 1 : 0;
+                                                        }
+                                                        i8++;
+                                                        i7 = 4;
+                                                        c = c2;
+                                                    }
+                                                } else {
+                                                    int[] iArr3 = new int[d];
+                                                    byte[][] bArr6 = new byte[d][];
+                                                    for (int i13 = d - 1; i13 >= 0; i13--) {
+                                                        MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                                                        messageDigest.update((byte) iArr[i13].length);
+                                                        messageDigest.update((byte) iArr2[i13]);
+                                                        messageDigest.update(bArr4[i13]);
+                                                        for (int i14 : iArr[i13]) {
+                                                            iArr3[i13] = Math.max(iArr3[i13], iArr3[i14] + 1);
+                                                            messageDigest.update((byte) (iArr3[i14] >> 8));
+                                                            messageDigest.update((byte) iArr3[i14]);
+                                                        }
+                                                        for (int i15 : iArr[i13]) {
+                                                            messageDigest.update(bArr6[i15]);
+                                                        }
+                                                        bArr6[i13] = messageDigest.digest();
+                                                    }
+                                                    int b3 = jcf.b(bArr4[d3], iArr[d3]);
+                                                    if (b3 >= 0) {
+                                                        byte[] bArr7 = new byte[35];
+                                                        jcf.c(0, bArr7);
+                                                        for (int i16 = 0; i16 < 267; i16++) {
+                                                            int i17 = i16 + 4;
+                                                            if (jcf.a(i17, bArr4[d3])) {
+                                                                jcf.c(i17, bArr7);
+                                                            }
+                                                        }
+                                                        jcf.c(dv7.y4, bArr7);
+                                                        jcf.c(dv7.z4, bArr7);
+                                                        MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
+                                                        messageDigest2.update((byte) 1);
+                                                        messageDigest2.update((byte) 69);
+                                                        messageDigest2.update(bArr7);
+                                                        messageDigest2.update((byte) (iArr3[b3] >> 8));
+                                                        messageDigest2.update((byte) iArr3[b3]);
+                                                        messageDigest2.update(bArr6[b3]);
+                                                        str2 = Utilities.f(messageDigest2.digest()).toLowerCase(Locale.ROOT);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } catch (RuntimeException | NoSuchAlgorithmException unused2) {
+                    }
+                    str2 = null;
+                    if (str2 != null) {
+                        str4 = Base64.encodeToString(Utilities.v(str2), 2);
+                    }
+                    tL_widgetQueryTypeSentTransaction.msg_hash = str4;
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        za5Var.b.d(tL_widgetQueryTypeSentTransaction);
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
+                        break;
+                    }
+                } else {
+                    m41.c0(ma5.z(tL_error2, "widget sendTransfer"));
+                    jn0 jn0Var = (tL_error2 == null || tL_error2.code != 400) ? new jn0((byte) 14) : new jn0((byte) 13);
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        jn0Var.a(za5Var.b);
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
                         break;
                     }
                 }
-                if (b6 == 0) {
-                    i6f.b(obj);
-                    s93 s93Var = hraVar.e;
-                    fra fraVar = new fra(hraVar, null, (byte) 1);
-                    this.b = (byte) 1;
-                    break;
-                } else {
-                    if (b6 != 1) {
-                        if (b6 == 2) {
-                            i6f.b(obj);
-                            return chcVar2;
-                        }
-                        fpb.c("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    i6f.b(obj);
-                }
-                return chcVar2;
+                break;
             default:
-                z6d z6dVar = (z6d) obj3;
-                byte b7 = this.b;
-                if (b7 == 0) {
-                    i6f.b(obj);
-                    if (((AtomicInteger) ((mhd) z6dVar.e).a).get() <= 0) {
-                        fpb.c("Check failed.");
-                    }
-                    xye.a(((wz2) z6dVar.b).c());
-                    pj1 pj1Var2 = (pj1) z6dVar.c;
-                    d21Var = (d21) z6dVar.d;
-                    this.c = pj1Var2;
-                    this.b = b3;
-                    d21Var.getClass();
-                    AtomicLongFieldUpdater atomicLongFieldUpdater = d21.c;
-                    Unsafe unsafe = wx.a;
-                    long j = d21.x;
-                    xk1 xk1Var2 = (xk1) unsafe.getObjectVolatile(d21Var, j);
-                    while (!d21Var.s()) {
-                    }
-                    Throwable l = d21Var.l();
-                    int i = zxa.a;
-                    throw l;
-                }
-                if (b7 == 1) {
-                    pj1 pj1Var3 = (pj1) this.c;
-                    i6f.b(obj);
-                    pj1Var = pj1Var3;
-                    chcVar = chcVar2;
-                    obj2 = obj;
-                    this.c = null;
-                    this.b = (byte) 2;
-                } else {
-                    if (b7 == 2) {
-                        i6f.b(obj);
-                        chcVar = chcVar2;
-                        chcVar2 = chcVar;
-                        if (((AtomicInteger) ((mhd) z6dVar.e).a).decrementAndGet() == 0) {
-                            return chcVar2;
-                        }
-                        b3 = 1;
-                        xye.a(((wz2) z6dVar.b).c());
-                        pj1 pj1Var22 = (pj1) z6dVar.c;
-                        d21Var = (d21) z6dVar.d;
-                        this.c = pj1Var22;
-                        this.b = b3;
-                        d21Var.getClass();
-                        AtomicLongFieldUpdater atomicLongFieldUpdater2 = d21.c;
-                        Unsafe unsafe2 = wx.a;
-                        long j2 = d21.x;
-                        xk1 xk1Var22 = (xk1) unsafe2.getObjectVolatile(d21Var, j2);
-                        while (!d21Var.s()) {
-                            long andIncrement = atomicLongFieldUpdater2.getAndIncrement(d21Var);
-                            long j3 = f21.b;
-                            d21 d21Var3 = d21Var;
-                            long j4 = andIncrement / j3;
-                            int i2 = (int) (andIncrement % j3);
-                            if (xk1Var22.d == j4) {
-                                d21Var2 = d21Var3;
-                            } else {
-                                d21Var2 = d21Var3;
-                                xk1 h = d21Var2.h(j4, xk1Var22);
-                                if (h == null) {
-                                    d21Var = d21Var2;
-                                } else {
-                                    xk1Var22 = h;
+                glc glcVar = (glc) this.c;
+                Context context2 = (Context) this.g;
+                int i18 = this.b;
+                iwb iwbVar = (iwb) this.d;
+                m41 m41Var = (m41) this.e;
+                Boolean bool = (Boolean) this.f;
+                zkc zkcVar = (zkc) this.h;
+                TL_stars.StarGiftOnchainSalePayload starGiftOnchainSalePayload = (TL_stars.StarGiftOnchainSalePayload) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                glcVar.a(Boolean.FALSE);
+                boolean z = starGiftOnchainSalePayload instanceof TL_stars.TL_payments_starGiftOnchainFixedSalePayload;
+                try {
+                    if (z) {
+                        TL_stars.TL_payments_starGiftOnchainFixedSalePayload tL_payments_starGiftOnchainFixedSalePayload = (TL_stars.TL_payments_starGiftOnchainFixedSalePayload) starGiftOnchainSalePayload;
+                        ArrayList<TL_stars.TL_payments_starGiftOnchainOfferTxMessage> arrayList3 = tL_payments_starGiftOnchainFixedSalePayload.messages;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            f85 a = f85.a(tL_payments_starGiftOnchainFixedSalePayload.messages);
+                            ArrayList<TL_stars.TL_payments_starGiftOnchainOfferTxMessage> arrayList4 = tL_payments_starGiftOnchainFixedSalePayload.gasless_messages;
+                            if (arrayList4 != null && !arrayList4.isEmpty()) {
+                                f85 a2 = f85.a(tL_payments_starGiftOnchainFixedSalePayload.gasless_messages);
+                                List list = a2.g;
+                                if (list == null) {
+                                    list = Collections.singletonList(a2);
                                 }
+                                Iterator it = list.iterator();
+                                while (true) {
+                                    if (!it.hasNext()) {
+                                        f85Var2 = a2;
+                                    } else if (((f85) it.next()).e != 3) {
+                                        f85Var2 = null;
+                                    }
+                                }
+                                a.f = f85Var2;
                             }
-                            d21Var = d21Var2;
-                            long j5 = j2;
-                            xk1 xk1Var3 = xk1Var22;
-                            Object C = d21Var.C(xk1Var3, i2, andIncrement, null);
-                            xu5 xu5Var = f21.m;
-                            if (C != xu5Var) {
-                                pj1 pj1Var4 = pj1Var22;
-                                xu5 xu5Var2 = f21.o;
-                                if (C != xu5Var2) {
-                                    chcVar = chcVar2;
-                                    if (C == f21.n) {
-                                        bc1 a2 = v3e.a(lye.a(this));
-                                        try {
-                                            Object C2 = d21Var.C(xk1Var3, i2, andIncrement, a2);
-                                            bc1Var = a2;
-                                            if (C2 != xu5Var) {
-                                                if (C2 != xu5Var2) {
-                                                    xk1Var3.b();
-                                                    bc1Var.A(C2, null);
-                                                } else {
-                                                    if (andIncrement < d21Var.o()) {
-                                                        xk1Var3.b();
-                                                    }
-                                                    xk1 xk1Var4 = (xk1) wx.a.getObjectVolatile(d21Var, j5);
-                                                    while (true) {
-                                                        if (d21Var.s()) {
-                                                            bc1Var.resumeWith(new il9(d21Var.l()));
-                                                        } else {
-                                                            long andIncrement2 = atomicLongFieldUpdater2.getAndIncrement(d21Var);
-                                                            long j6 = f21.b;
-                                                            long j7 = andIncrement2 / j6;
-                                                            int i3 = (int) (andIncrement2 % j6);
-                                                            if (xk1Var4.d == j7) {
-                                                                xk1Var = xk1Var4;
-                                                            } else {
-                                                                xk1 h2 = d21Var.h(j7, xk1Var4);
-                                                                if (h2 != null) {
-                                                                    xk1Var = h2;
-                                                                } else {
-                                                                    continue;
-                                                                }
-                                                            }
-                                                            bc1 bc1Var2 = bc1Var;
-                                                            Object C3 = d21Var.C(xk1Var, i3, andIncrement2, bc1Var2);
-                                                            xk1 xk1Var5 = xk1Var;
-                                                            bc1Var = bc1Var2;
-                                                            if (C3 == f21.m) {
-                                                                bc1Var.a(xk1Var5, i3);
-                                                            } else if (C3 == f21.o) {
-                                                                if (andIncrement2 < d21Var.o()) {
-                                                                    xk1Var5.b();
-                                                                }
-                                                                xk1Var4 = xk1Var5;
-                                                            } else {
-                                                                if (C3 == f21.n) {
-                                                                    throw new IllegalStateException("unexpected");
-                                                                }
-                                                                xk1Var5.b();
-                                                                bc1Var.A(C3, null);
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                obj2 = bc1Var.q();
-                                            } else {
-                                                try {
-                                                    bc1Var.a(xk1Var3, i2);
-                                                    obj2 = bc1Var.q();
-                                                } catch (Throwable th) {
-                                                    th = th;
-                                                    bc1Var.z();
-                                                    throw th;
-                                                }
-                                            }
-                                        } catch (Throwable th2) {
-                                            th = th2;
-                                            bc1Var = a2;
-                                        }
-                                    } else {
-                                        xk1Var3.b();
-                                        obj2 = C;
-                                    }
-                                    if (obj2 != xz2Var) {
-                                        pj1Var = pj1Var4;
-                                        this.c = null;
-                                        this.b = (byte) 2;
-                                        break;
-                                    }
-                                    return xz2Var;
-                                }
-                                if (andIncrement < d21Var.o()) {
-                                    xk1Var3.b();
-                                }
-                                pj1Var22 = pj1Var4;
-                                xk1Var22 = xk1Var3;
-                                j2 = j5;
-                            } else {
-                                fpb.c("unexpected");
+                            f85Var = a;
+                        }
+                        f85Var = null;
+                    } else {
+                        if (starGiftOnchainSalePayload instanceof TL_stars.TL_payments_starGiftOnchainSalePayload) {
+                            TL_stars.TL_payments_starGiftOnchainSalePayload tL_payments_starGiftOnchainSalePayload = (TL_stars.TL_payments_starGiftOnchainSalePayload) starGiftOnchainSalePayload;
+                            if (!TextUtils.isEmpty(tL_payments_starGiftOnchainSalePayload.nft_address)) {
+                                f85Var = new f85(tL_payments_starGiftOnchainSalePayload.nft_address, tL_payments_starGiftOnchainSalePayload.amount, tL_payments_starGiftOnchainSalePayload.payload, null, 3);
                             }
                         }
-                        Throwable l2 = d21Var.l();
-                        int i4 = zxa.a;
-                        throw l2;
+                        f85Var = null;
                     }
-                    fpb.c("call to 'resume' before 'invoke' with coroutine");
+                    if (f85Var == null) {
+                        b18.v(context2, i18, iwbVar, m41Var, tL_error3, bool);
+                        break;
+                    } else {
+                        List list2 = f85Var.g;
+                        if (list2 == null) {
+                            list2 = Collections.singletonList(f85Var);
+                        }
+                        Iterator it2 = list2.iterator();
+                        while (it2.hasNext()) {
+                            if (((f85) it2.next()).e != 3) {
+                                b18.u(context2, i18, iwbVar, m41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
+                                break;
+                            }
+                        }
+                        zkcVar.a(f85Var, Boolean.valueOf(z));
+                        break;
+                    }
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    b18.u(context2, i18, iwbVar, m41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
                 }
-                return null;
+                break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public km4(z6d z6dVar, bz2 bz2Var) {
-        super(2, bz2Var);
-        this.a = (byte) 2;
-        this.d = z6dVar;
+    public /* synthetic */ km4(glc glcVar, Context context, int i, iwb iwbVar, m41 m41Var, Boolean bool, zkc zkcVar) {
+        this.c = glcVar;
+        this.g = context;
+        this.b = i;
+        this.d = iwbVar;
+        this.e = m41Var;
+        this.f = bool;
+        this.h = zkcVar;
+    }
+
+    public /* synthetic */ km4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, nk0 nk0Var, Context context, g76 g76Var, int i) {
+        this.c = cancellationToken;
+        this.d = taskCompletionSource;
+        this.e = runnableArr;
+        this.f = nk0Var;
+        this.g = context;
+        this.h = g76Var;
+        this.b = i;
     }
 }

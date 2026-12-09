@@ -1,34 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class m6a extends l6a {
-    public final ArrayList j;
+public final class m6a {
+    public final byte[] a;
+    public final byte[] b;
 
-    public m6a(p99 p99Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(p99Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
-    }
-
-    @Override // q6a
-    public final q6a a() {
-        return new m6a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // l6a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // l6a
-    public final p99 i(ui9 ui9Var, long j) {
-        return (p99) this.j.get((int) (j - this.d));
-    }
-
-    @Override // l6a
-    public final boolean j() {
-        return true;
+    public m6a(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

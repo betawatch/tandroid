@@ -1,44 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class zn8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ImageReceiver b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zn8 {
+    public static final tn4 b;
+    public static final tn4 c;
+    public final w41 a;
 
-    public /* synthetic */ zn8(ImageReceiver imageReceiver, byte b) {
-        this.a = b;
-        this.b = imageReceiver;
+    static {
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            p5f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        p5f.p(!false);
+        b = new tn4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            p5f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        p5f.p(!false);
+        c = new tn4(sparseBooleanArray2);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.I();
-                break;
-            default:
-                imageReceiver.I();
-                break;
+    public zn8(ao8 ao8Var) {
+        w41 w41Var = new w41();
+        this.a = w41Var;
+        w41Var.e(ao8Var.a);
+    }
+
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.K();
-                break;
-            default:
-                imageReceiver.K();
-                break;
-        }
+    public final ao8 b() {
+        return new ao8(this.a.g());
+    }
+
+    public zn8() {
+        this.a = new w41();
     }
 }

@@ -1,56 +1,55 @@
 // default package
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ze9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ze9 implements Runnable {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ af9 e;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-            return;
-        }
-        if (!this.f) {
-            this.g = 0;
-            return;
-        }
-        Interpolator interpolator = this.e;
-        if (interpolator != null && this.c < 1) {
-            fpb.c("If you provide an interpolator, you must set a positive duration");
-            return;
-        }
-        int i2 = this.c;
-        if (i2 < 1) {
-            fpb.c("Scroll duration must be a positive number");
-            return;
-        }
-        recyclerView.s0.b(this.a, this.b, i2, interpolator);
-        int i3 = this.g + 1;
-        this.g = i3;
-        if (i3 > 10) {
-            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-        }
-        this.f = false;
+    public ze9(af9 af9Var, View view, int i, float f, float f2) {
+        this.e = af9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        xz5 xz5Var = this.e.b;
+        hf9 hf9Var = (hf9) xz5Var.b;
+        if (this == hf9Var.R1) {
+            hf9Var.R1 = null;
+        }
+        View view = this.a;
+        if (view != null) {
+            hf9Var.r1(view, 0.0f, 0.0f, false);
+            if (((hf9) xz5Var.b).Q1) {
+                return;
+            }
+            try {
+                view.playSoundEffect(0);
+            } catch (Exception unused) {
+            }
+            view.sendAccessibilityEvent(1);
+            int i = this.b;
+            if (i != -1) {
+                hf9 hf9Var2 = (hf9) xz5Var.b;
+                ve9 ve9Var = hf9Var2.U0;
+                if (ve9Var != null) {
+                    ve9Var.d(i, view);
+                    return;
+                }
+                we9 we9Var = hf9Var2.V0;
+                if (we9Var != null) {
+                    we9Var.c(this.c - view.getX(), this.d - view.getY(), i, view);
+                }
+            }
+        }
     }
 }

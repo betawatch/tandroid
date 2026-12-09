@@ -2,163 +2,163 @@ package com.google.android.recaptcha.internal;
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zzde implements xf3 {
-    private final /* synthetic */ pr2 zza;
+public final class zzde implements bg3 {
+    private final /* synthetic */ ur2 zza;
 
-    public zzde(pr2 pr2Var) {
-        this.zza = pr2Var;
+    public zzde(ur2 ur2Var) {
+        this.zza = ur2Var;
     }
 
-    @Override // rz5
-    public final ri2 attachChild(ui2 ui2Var) {
-        return ((f06) this.zza).attachChild(ui2Var);
+    @Override // v06
+    public final vi2 attachChild(yi2 yi2Var) {
+        return ((j16) this.zza).attachChild(yi2Var);
     }
 
-    @Override // xf3
-    public final Object await(bz2 bz2Var) {
-        return ((qr2) this.zza).h(bz2Var);
+    @Override // bg3
+    public final Object await(gz2 gz2Var) {
+        return ((vr2) this.zza).h(gz2Var);
     }
 
     public final /* synthetic */ boolean cancel(Throwable th) {
-        CancellationException sz5Var;
-        f06 f06Var = (f06) this.zza;
+        CancellationException w06Var;
+        j16 j16Var = (j16) this.zza;
         if (th != null) {
-            f06Var.getClass();
-            sz5Var = f06.M(f06Var, th);
+            j16Var.getClass();
+            w06Var = j16.M(j16Var, th);
         } else {
-            sz5Var = new sz5(f06Var.l(), null, f06Var);
+            w06Var = new w06(j16Var.l(), null, j16Var);
         }
-        f06Var.j(sz5Var);
+        j16Var.j(w06Var);
         return true;
     }
 
-    @Override // oz2
-    public final Object fold(Object obj, ov4 ov4Var) {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        ov4Var.getClass();
-        return ov4Var.invoke(obj, f06Var);
+    @Override // tz2
+    public final Object fold(Object obj, tv4 tv4Var) {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        tv4Var.getClass();
+        return tv4Var.invoke(obj, j16Var);
     }
 
-    @Override // oz2
-    public final mz2 get(nz2 nz2Var) {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        return eme.a(f06Var, nz2Var);
+    @Override // tz2
+    public final rz2 get(sz2 sz2Var) {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        return xme.a(j16Var, sz2Var);
     }
 
-    @Override // rz5
+    @Override // v06
     public final CancellationException getCancellationException() {
-        return ((f06) this.zza).getCancellationException();
+        return ((j16) this.zza).getCancellationException();
     }
 
-    @Override // rz5
-    public final kfa getChildren() {
-        return ((f06) this.zza).getChildren();
+    @Override // v06
+    public final fga getChildren() {
+        return ((j16) this.zza).getChildren();
     }
 
-    @Override // xf3
+    @Override // bg3
     public final Object getCompleted() {
-        return ((qr2) this.zza).q();
+        return ((vr2) this.zza).q();
     }
 
-    @Override // xf3
+    @Override // bg3
     public final Throwable getCompletionExceptionOrNull() {
-        return ((f06) this.zza).getCompletionExceptionOrNull();
+        return ((j16) this.zza).getCompletionExceptionOrNull();
     }
 
-    @Override // mz2
-    public final nz2 getKey() {
+    @Override // rz2
+    public final sz2 getKey() {
         this.zza.getClass();
-        return zj5.c;
+        return dl5.c;
     }
 
-    public final h9a getOnAwait() {
-        qr2 qr2Var = (qr2) this.zza;
-        qr2Var.getClass();
-        nfc.a(3, c06.a);
-        nfc.a(3, d06.a);
-        return new u9(qr2Var);
+    public final caa getOnAwait() {
+        vr2 vr2Var = (vr2) this.zza;
+        vr2Var.getClass();
+        hgc.a(3, g16.a);
+        hgc.a(3, h16.a);
+        return new bw5(vr2Var);
     }
 
-    public final g9a getOnJoin() {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        nfc.a(3, e06.a);
-        return new he9(f06Var, (byte) 7);
+    public final baa getOnJoin() {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        hgc.a(3, i16.a);
+        return new n19(j16Var, (byte) 10);
     }
 
-    public final rz5 getParent() {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        ri2 ri2Var = (ri2) wx.a.getObjectVolatile(f06Var, f06.a);
-        if (ri2Var != null) {
-            return ri2Var.getParent();
+    public final v06 getParent() {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        vi2 vi2Var = (vi2) cy.a.getObjectVolatile(j16Var, j16.a);
+        if (vi2Var != null) {
+            return vi2Var.getParent();
         }
         return null;
     }
 
-    @Override // rz5
-    public final lr3 invokeOnCompletion(av4 av4Var) {
-        return ((f06) this.zza).invokeOnCompletion(av4Var);
+    @Override // v06
+    public final or3 invokeOnCompletion(fv4 fv4Var) {
+        return ((j16) this.zza).invokeOnCompletion(fv4Var);
     }
 
-    @Override // rz5
+    @Override // v06
     public final boolean isActive() {
-        return ((f06) this.zza).isActive();
+        return ((j16) this.zza).isActive();
     }
 
-    @Override // rz5
+    @Override // v06
     public final boolean isCancelled() {
-        return ((f06) this.zza).isCancelled();
+        return ((j16) this.zza).isCancelled();
     }
 
     public final boolean isCompleted() {
-        return !(((f06) this.zza).v() instanceof qt5);
+        return !(((j16) this.zza).v() instanceof uu5);
     }
 
-    @Override // rz5
-    public final Object join(bz2 bz2Var) {
-        return ((f06) this.zza).join(bz2Var);
+    @Override // v06
+    public final Object join(gz2 gz2Var) {
+        return ((j16) this.zza).join(gz2Var);
     }
 
-    @Override // oz2
-    public final oz2 minusKey(nz2 nz2Var) {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        return eme.b(f06Var, nz2Var);
+    @Override // tz2
+    public final tz2 minusKey(sz2 sz2Var) {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        return xme.b(j16Var, sz2Var);
     }
 
-    @Override // oz2
-    public final oz2 plus(oz2 oz2Var) {
-        f06 f06Var = (f06) this.zza;
-        f06Var.getClass();
-        return eme.c(f06Var, oz2Var);
+    @Override // tz2
+    public final tz2 plus(tz2 tz2Var) {
+        j16 j16Var = (j16) this.zza;
+        j16Var.getClass();
+        return xme.c(j16Var, tz2Var);
     }
 
-    @Override // rz5
+    @Override // v06
     public final boolean start() {
-        return ((f06) this.zza).start();
+        return ((j16) this.zza).start();
     }
 
-    @Override // rz5
-    public final lr3 invokeOnCompletion(boolean z, boolean z2, av4 av4Var) {
-        return ((f06) this.zza).invokeOnCompletion(z, z2, av4Var);
+    @Override // v06
+    public final or3 invokeOnCompletion(boolean z, boolean z2, fv4 fv4Var) {
+        return ((j16) this.zza).invokeOnCompletion(z, z2, fv4Var);
     }
 
-    public final rz5 plus(rz5 rz5Var) {
-        ((f06) this.zza).getClass();
-        return rz5Var;
+    public final v06 plus(v06 v06Var) {
+        ((j16) this.zza).getClass();
+        return v06Var;
     }
 
-    @Override // rz5
+    @Override // v06
     public final void cancel(CancellationException cancellationException) {
-        ((f06) this.zza).cancel(cancellationException);
+        ((j16) this.zza).cancel(cancellationException);
     }
 
     public final /* synthetic */ void cancel() {
-        ((f06) this.zza).cancel(null);
+        ((j16) this.zza).cancel(null);
     }
 }

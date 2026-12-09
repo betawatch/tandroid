@@ -1,69 +1,69 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class cb5 extends g99 {
-    public final /* synthetic */ td5 r;
+public final /* synthetic */ class cb5 implements vd, elc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cb5(td5 td5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.r = td5Var;
+    public /* synthetic */ cb5(db5 db5Var, byte b) {
+        this.a = b;
+        this.b = db5Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        td5 td5Var = this.r;
-        byte b = td5Var.v3;
-        accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
-        if (td5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fg6.M0(2131742887, null)));
+    @Override // elc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        sgc sgcVar = (sgc) obj;
+        db5 db5Var = this.b;
+        if (db5Var.c.h(sgcVar)) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        td5 td5Var = this.r;
-        ga5 ga5Var = td5Var.m4;
-        ArrayList arrayList = td5Var.O3;
-        if (motionEvent.getAction() == 0 && td5Var.v3 == 0 && td5Var.P2 != null) {
-            ul.f3(ga5Var, 300L);
-            td5Var.G3 = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (td5Var.G3) {
-                ul.r(ga5Var);
-                td5Var.G3 = false;
-            } else if (td5Var.H3) {
-                ul.r(td5Var.l4);
-                td5Var.C1(0, true);
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        td5Var.r1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                arrayList.clear();
-                arrayList.addAll(td5Var.N3);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((te5) arrayList.get(i)).j(true);
-                }
-                td5Var.H3 = false;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
+        int i = sgcVar.d;
+        if (i == 2 || sgcVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", db5Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            db5Var.presentFragment(new kw1(bundle));
+            return;
+        }
+        if (i == 1) {
+            db5Var.r = !db5Var.r;
+            db5Var.b.h3.O(true);
+            db5Var.Z(true);
+        } else {
+            if (i == 3) {
+                d61 d61Var = db5Var.c;
+                db5Var.s = true;
+                d61Var.h = true;
+                db5Var.b.h3.O(true);
+                db5Var.Z(true);
+                return;
+            }
+            if (i == 4) {
+                d61 d61Var2 = db5Var.c;
+                db5Var.s = false;
+                d61Var2.h = false;
+                db5Var.b.h3.O(true);
+                db5Var.Z(true);
             }
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        db5 db5Var = this.b;
+        switch (b) {
+            case 0:
+                db5Var.c0();
+                break;
+            default:
+                db5Var.finishFragment();
+                break;
+        }
     }
 }

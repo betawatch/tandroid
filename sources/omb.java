@@ -1,43 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class omb extends ce9 {
-    public boolean g3;
-    public boolean h3;
-    public final /* synthetic */ rmb i3;
+public final class omb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public omb(rmb rmbVar, Context context) {
-        super(context, null);
-        this.i3 = rmbVar;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.g3 == canScrollHorizontally && this.h3 == canScrollHorizontally2) {
-            return;
-        }
-        zfb zfbVar = this.i3.d;
-        if (zfbVar != null) {
-            zfbVar.invalidate();
-        }
-        this.g3 = canScrollHorizontally;
-        this.h3 = canScrollHorizontally2;
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ry2 previewDelegate;
-        ty2 e = ty2.e();
-        rmb rmbVar = this.i3;
-        omb ombVar = rmbVar.e;
-        previewDelegate = rmbVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, ombVar, previewDelegate, this.o2);
+    public omb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

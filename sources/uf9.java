@@ -1,16 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.AttributeSet;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class uf9 extends c4 {
-    public static final Parcelable.Creator<uf9> CREATOR = new a27((byte) 14);
+public class uf9 extends ViewGroup.MarginLayoutParams {
+    public ig9 a;
+    public final Rect b;
+    public boolean c;
+    public boolean d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        u6f.s(parcel, u6f.r(parcel, 20293));
+    public uf9(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public final int a() {
+        ig9 ig9Var = this.a;
+        if (ig9Var == null) {
+            return -1;
+        }
+        return ig9Var.b();
+    }
+
+    public final int b() {
+        ig9 ig9Var = this.a;
+        if (ig9Var == null) {
+            return -1;
+        }
+        return ig9Var.c();
+    }
+
+    public uf9(int i, int i2) {
+        super(i, i2);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public uf9(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        super(marginLayoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public uf9(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public uf9(uf9 uf9Var) {
+        super((ViewGroup.LayoutParams) uf9Var);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 }

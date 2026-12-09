@@ -1,90 +1,112 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class mg0 extends ViewGroup {
-    public boolean a;
-    public jg0 b;
-    public int c;
-    public p1 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class mg0 implements x30 {
+    public t30 b;
+    public t30 c;
+    public t30 d;
+    public t30 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    public mg0(Context context) {
-        super(context);
-        this.a = false;
-        this.b = null;
-        this.c = 0;
-        this.d = null;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setHapticFeedbackEnabled(true);
+    public mg0() {
+        ByteBuffer byteBuffer = x30.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        t30 t30Var = t30.e;
+        this.d = t30Var;
+        this.e = t30Var;
+        this.b = t30Var;
+        this.c = t30Var;
     }
 
-    public static float r(Drawable drawable, float f, float f2, float f3) {
-        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
-        return intrinsicWidth;
+    @Override // x30
+    public boolean a() {
+        return this.h && this.g == x30.a;
     }
 
-    public static void s(int i, int i2, Drawable drawable) {
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    @Override // x30
+    public ByteBuffer b() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = x30.a;
+        return byteBuffer;
     }
 
-    public static void u(Drawable drawable, float f, float f2) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    @Override // x30
+    public final void c(v30 v30Var) {
+        this.g = x30.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        i();
     }
 
-    public int getBoundsLeft() {
-        return 0;
+    @Override // x30
+    public final t30 e(t30 t30Var) {
+        this.d = t30Var;
+        this.e = h(t30Var);
+        return isActive() ? this.e : t30.e;
     }
 
-    public int getBoundsRight() {
-        return getWidth();
+    @Override // x30
+    public final void f() {
+        this.h = true;
+        j();
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    public final void n() {
-        this.a = false;
-        jg0 jg0Var = this.b;
-        if (jg0Var != null) {
-            removeCallbacks(jg0Var);
+    public t30 h(t30 t30Var) {
+        if (t30Var.c == 2) {
+            return t30Var.a == -1 ? t30.e : t30Var;
         }
-        p1 p1Var = this.d;
-        if (p1Var != null) {
-            removeCallbacks(p1Var);
-        }
+        throw new w30(t30Var);
     }
 
-    public void o() {
-        super.invalidate();
+    @Override // x30
+    public boolean isActive() {
+        return this.e != t30.e;
     }
 
-    public boolean p() {
-        return true;
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
     }
 
-    public final void v() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        p1 p1Var = this.d;
-        if (p1Var == null) {
-            p1Var = new p1(this, (byte) 8);
-            this.d = p1Var;
-        }
-        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
+    @Override // x30
+    public final void reset() {
+        ByteBuffer byteBuffer = x30.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        t30 t30Var = t30.e;
+        this.d = t30Var;
+        this.e = t30Var;
+        this.b = t30Var;
+        this.c = t30Var;
+        k();
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k() {
+    }
+
+    @Override // x30
+    public long g(long j) {
+        return j;
     }
 }

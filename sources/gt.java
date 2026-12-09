@@ -1,108 +1,28 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class gt implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final /* synthetic */ ht d;
+public final class gt implements TypeEvaluator {
+    public static final gt a = new gt();
 
-    public gt(ht htVar) {
-        this.d = htVar;
-        this.a = htVar.c - 1;
-    }
-
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (!this.c) {
-            fpb.c("This container does not support retaining Map.Entry objects");
-            return false;
-        }
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            int i = this.b;
-            ht htVar = this.d;
-            if (dw5.a(key, htVar.f(i)) && dw5.a(entry.getValue(), htVar.i(this.b))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        if (!this.c) {
-            fpb.c("This container does not support retaining Map.Entry objects");
-            return 0;
-        }
-        int i = this.b;
-        ht htVar = this.d;
-        Object f = htVar.f(i);
-        Object i2 = htVar.i(this.b);
-        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            ka5.n();
-            return null;
-        }
-        this.b++;
-        this.c = true;
-        return this;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            fpb.b();
-            return;
-        }
-        this.d.g(this.b);
-        this.b--;
-        this.a--;
-        this.c = false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & dv7.d4) / 255.0f;
+        float f3 = ((intValue >> 16) & dv7.d4) / 255.0f;
+        float f4 = ((intValue >> 8) & dv7.d4) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float f5 = ((intValue2 >> 24) & dv7.d4) / 255.0f;
+        float f6 = ((intValue2 >> 16) & dv7.d4) / 255.0f;
+        float f7 = ((intValue2 >> 8) & dv7.d4) / 255.0f;
+        float pow = (float) Math.pow(f3, 2.2d);
+        float pow2 = (float) Math.pow(f4, 2.2d);
+        float pow3 = (float) Math.pow((intValue & dv7.d4) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(f6, 2.2d);
+        float pow5 = (float) Math.pow(f7, 2.2d);
+        float pow6 = (float) Math.pow((intValue2 & dv7.d4) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(bh4.A(f5, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(bh4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(bh4.A(pow5, pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(bh4.A(pow6, pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

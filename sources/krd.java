@@ -1,8 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.Collection;
+import java.util.Set;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class krd {
-    public static final eb4 a = new eb4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final eb4 b = new eb4("is_user_verifying_platform_authenticator_available", 1);
+public interface krd extends Collection {
+    Set zza();
 }

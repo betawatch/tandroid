@@ -1,41 +1,96 @@
 // default package
 
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class nz8 implements xr5 {
-    public final /* synthetic */ Runnable[] a;
+public final class nz8 implements iwb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public nz8(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public nz8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // xr5
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                d99 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.u()) {
-                    y.B0 = new dk8(runnableArr, (byte) 22);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
+    @Override // iwb
+    public final boolean b() {
+        iwb iwbVar = this.a.A0;
+        return iwbVar != null ? iwbVar.b() : nwb.I.o();
+    }
+
+    @Override // iwb
+    public final void c(float f, float f2, int i, int i2) {
+        iwb iwbVar = this.a.A0;
+        if (iwbVar != null) {
+            iwbVar.c(f, f2, i, i2);
+        } else {
+            nwb.q(f, f2, i, i2);
         }
     }
 
-    @Override // xr5
-    public final void t(ImageReceiver imageReceiver) {
+    @Override // iwb
+    public final ColorFilter d() {
+        iwb iwbVar = this.a.A0;
+        return iwbVar != null ? iwbVar.d() : nwb.v3;
     }
 
-    @Override // xr5
-    public final void D(int i, Drawable drawable) {
+    @Override // iwb
+    public final Paint e(String str) {
+        ProfileActivity profileActivity = this.a;
+        Paint paint = profileActivity.N5;
+        if (profileActivity.K5 <= 0.0f || !"paintDivider".equals(str)) {
+            iwb iwbVar = profileActivity.A0;
+            return iwbVar != null ? iwbVar.e(str) : nwb.U0(str);
+        }
+        paint.setColor(profileActivity.i2(nwb.d7));
+        return paint;
+    }
+
+    @Override // iwb
+    public final boolean f() {
+        return bna.C0;
+    }
+
+    @Override // iwb
+    public final int g(int i) {
+        return j(i);
+    }
+
+    @Override // iwb
+    public final Drawable getDrawable(String str) {
+        iwb iwbVar = this.a.A0;
+        if (iwbVar != null) {
+            return iwbVar.getDrawable(str);
+        }
+        return null;
+    }
+
+    @Override // iwb
+    public final boolean h() {
+        iwb iwbVar = this.a.A0;
+        return iwbVar != null && iwbVar.h();
+    }
+
+    @Override // iwb
+    public final iwb i() {
+        return this.a.A0;
+    }
+
+    @Override // iwb
+    public final int j(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return this.a.i2(i);
+    }
+
+    @Override // iwb
+    public final int l(int i) {
+        return j(i);
+    }
+
+    @Override // iwb
+    public final void k(int i, int i2) {
     }
 }

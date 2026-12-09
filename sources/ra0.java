@@ -1,46 +1,23 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ra0 extends c43 {
-    public final Context a;
-    public final jl2 b;
-    public final jl2 c;
-    public final String d;
+public final class ra0 extends b23 {
+    public final String a;
+    public final String b;
 
-    public ra0(Context context, jl2 jl2Var, jl2 jl2Var2, String str) {
-        if (context == null) {
-            i8d.i("Null applicationContext");
-            throw null;
-        }
-        this.a = context;
-        if (jl2Var == null) {
-            i8d.i("Null wallClock");
-            throw null;
-        }
-        this.b = jl2Var;
-        if (jl2Var2 == null) {
-            i8d.i("Null monotonicClock");
-            throw null;
-        }
-        this.c = jl2Var2;
-        if (str != null) {
-            this.d = str;
-        } else {
-            i8d.i("Null backendName");
-            throw null;
-        }
+    public ra0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof c43) {
-            ra0 ra0Var = (ra0) ((c43) obj);
-            if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b) && this.c.equals(ra0Var.c) && this.d.equals(ra0Var.d)) {
+        if (obj instanceof b23) {
+            ra0 ra0Var = (ra0) ((b23) obj);
+            if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b)) {
                 return true;
             }
         }
@@ -48,17 +25,13 @@ public final class ra0 extends c43 {
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
         sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return f10.k(sb, this.d, "}");
+        sb.append(", variantId=");
+        return k10.k(sb, this.b, "}");
     }
 }

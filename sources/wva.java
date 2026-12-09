@@ -1,69 +1,46 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class wva implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+public final class wva {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public wva(Object obj) {
-        this.a = obj;
+    public wva(long j, int i, long j2) {
+        p5f.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof ufc)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof ufc)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
-                }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-                }
+        if (obj != null && wva.class == obj.getClass()) {
+            wva wvaVar = (wva) obj;
+            if (this.a == wvaVar.a && this.b == wvaVar.b && this.c == wvaVar.c) {
+                return true;
             }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
         }
+        return false;
     }
 
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof ufc)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-        }
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+    public final String toString() {
+        String str = wkc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = js8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

@@ -1,40 +1,67 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class mab extends ImageReceiver {
-    public final /* synthetic */ nvb K1;
-    public final /* synthetic */ nab L1;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class mab implements q93 {
+    public final q93 a;
+    public long b;
+    public Uri c;
+    public Map d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mab(nab nabVar, nvb nvbVar) {
-        super(null);
-        this.L1 = nabVar;
-        this.K1 = nvbVar;
+    public mab(q93 q93Var) {
+        q93Var.getClass();
+        this.a = q93Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        nab nabVar = this.L1;
-        ImageView imageView = nabVar.K;
-        if ((drawable instanceof BitmapDrawable) && nabVar.L == 0) {
-            int J0 = ul.J0(((BitmapDrawable) drawable).getBitmap());
-            nabVar.L = J0;
-            if (J0 == -1 || J0 == 0) {
-                int i3 = svb.q5;
-                nvb nvbVar = this.K1;
-                nabVar.L = svb.w0(i3, nvbVar);
-                qwb.B(imageView, svb.b0(ul.M(12.0f), nabVar.L), qwb.M(i3), nvbVar);
-            } else {
-                imageView.setBackground(svb.b0(ul.M(12.0f), nabVar.L));
+    @Override // q93
+    public final void addTransferListener(hbc hbcVar) {
+        hbcVar.getClass();
+        this.a.addTransferListener(hbcVar);
+    }
+
+    @Override // q93
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // q93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // q93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // q93
+    public final long open(w93 w93Var) {
+        q93 q93Var = this.a;
+        this.c = w93Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return q93Var.open(w93Var);
+        } finally {
+            Uri uri = q93Var.getUri();
+            if (uri != null) {
+                this.c = uri;
             }
-            invalidate();
+            this.d = q93Var.getResponseHeaders();
         }
-        return super.h0(drawable, str, i, z, i2);
+    }
+
+    @Override // i93
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

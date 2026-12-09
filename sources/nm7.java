@@ -1,40 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nm7 implements pk7 {
-    public final int a;
+public final class nm7 extends Exception {
+    public final byte a;
 
-    public nm7(int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nm7(String str, Throwable th) {
+        super(str, th);
+        o5f.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public nm7(String str, int i) {
+        super(str);
+        o5f.g(str, "Provided message must not be empty.");
         this.a = i;
-    }
-
-    @Override // pk7
-    public final or4 a() {
-        return null;
-    }
-
-    @Override // pk7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof nm7) && this.a == ((nm7) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // pk7
-    public final void b(zx6 zx6Var) {
     }
 }

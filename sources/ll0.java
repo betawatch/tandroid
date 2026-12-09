@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ll0 extends pn6 {
-    @Override // pn6
-    public final void e(pn6 pn6Var) {
-        if (pn6Var instanceof ll0) {
-            this.b = pn6Var;
-        } else {
-            eg6.i("Parent of block must also be block (can not be inline)");
-        }
-    }
+public interface ll0 {
+    int a(Bitmap bitmap);
+
+    void b();
+
+    void c();
 }

@@ -1,53 +1,53 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zi6 {
-    public final String a;
-    public final boolean b;
-    public final String c;
+public final /* synthetic */ class zi6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ej6 b;
+    public final /* synthetic */ dj6 c;
 
-    public zi6(String str, String str2) {
-        r4f.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        this.b = str.length() <= 23;
-        this.c = TextUtils.isEmpty(str2) ? null : xg4.y("[", str2, "] ");
+    public /* synthetic */ zi6(ej6 ej6Var, dj6 dj6Var, byte b) {
+        this.a = b;
+        this.b = ej6Var;
+        this.c = dj6Var;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dj6 dj6Var = this.c;
+        ej6 ej6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ej6Var.J;
+                arrayList.remove(dj6Var);
+                ej6Var.K.l(dj6Var.a);
+                if (arrayList.isEmpty()) {
+                    ej6.s();
+                }
+                dv7.e().k(dv7.I4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = ej6Var.J;
+                arrayList2.remove(dj6Var);
+                ej6Var.K.l(dj6Var.a);
+                if (arrayList2.isEmpty()) {
+                    ej6.s();
+                }
+                dv7.e().k(dv7.I4, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = ej6Var.J;
+                arrayList3.remove(dj6Var);
+                ej6Var.K.l(dj6Var.a);
+                if (arrayList3.isEmpty()) {
+                    ej6.s();
+                }
+                dv7.e().k(dv7.I4, new Object[0]);
+                break;
         }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr), exc);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr));
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

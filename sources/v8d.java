@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class v8d implements t95 {
-    public final /* synthetic */ w8d a;
-    public final /* synthetic */ f9d b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ byte[] d;
+import java.util.Set;
 
-    public v8d(w8d w8dVar, f9d f9dVar, long j, byte[] bArr) {
-        this.a = w8dVar;
-        this.b = f9dVar;
-        this.c = j;
-        this.d = bArr;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class v8d {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Set d;
 
-    @Override // t95
-    public final void a() {
-        this.b.b(5, null, this.c);
-    }
-
-    @Override // t95
-    public final void b() {
-        this.b.b(3, null, this.c);
+    public v8d(String str, int i, String str2, Set set) {
+        this.b = i;
+        this.a = str;
+        this.c = str2;
+        this.d = set;
     }
 }

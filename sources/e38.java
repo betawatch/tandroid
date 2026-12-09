@@ -1,38 +1,62 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e38 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q38 b;
+public final class e38 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public /* synthetic */ e38(q38 q38Var, byte b) {
-        this.a = b;
-        this.b = q38Var;
+    public e38(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q38 q38Var = this.b;
-        switch (b) {
-            case 0:
-                q38Var.B1 = 0.0f;
-                q38Var.z1.setAlpha(1.0f);
-                q38Var.z1.setVisibility(8);
-                q38Var.z1.k();
-                break;
-            case 1:
-                q38Var.T1.setTranslationY(0.0f);
-                break;
-            default:
-                q38Var.W1 = false;
-                q38Var.T1.setTranslationY(0.0f);
-                q38Var.n0();
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, bm.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = js8.E(16.0f, getHeight(), 2);
+            boolean z = kh6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(bm.M(7.0f), E, bm.M(23.0f), bm.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - bm.M(23.0f), E, getWidth() - bm.M(7.0f), bm.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
         }
+    }
+
+    public void setCurrent(boolean z) {
+        this.a = z;
+        if (z) {
+            setPadding(bm.M(kh6.a0 ? 27.0f : 12.0f), bm.M(6.0f), bm.M(kh6.a0 ? 12.0f : 27.0f), bm.M(6.0f));
+            setBackground(ewb.d(0, ewb.b(1090519039), bm.M(32.0f)));
+        } else {
+            setPadding(bm.M(24.0f), bm.M(14.0f), bm.M(24.0f), bm.M(14.0f));
+            setBackground(ewb.d(0, ewb.b(-14145495), 0.0f));
+        }
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

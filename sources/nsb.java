@@ -1,219 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Switch;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class nsb extends FrameLayout {
-    public int a;
-    public final TextView b;
-    public final TextView c;
-    public final Switch d;
-    public boolean e;
-    public LinearLayout f;
-    public ao h;
-    public View n;
-    public m82 r;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nsb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public nsb(Context context) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        qwb.X(textView, svb.G6, null);
-        er8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((fg6.a0 ? 5 : 3) | 16);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        boolean z = fg6.a0;
-        addView(textView, n0f.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 64.0f : 21.0f, 0.0f, z ? 21.0f : 64.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        qwb.X(textView2, svb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(fg6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setEllipsize(truncateAt);
-        boolean z2 = fg6.a0;
-        addView(textView2, n0f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 64.0f : 21.0f, 35.0f, z2 ? 21.0f : 64.0f, 0.0f));
-        Switch r2 = new Switch(context, null);
-        this.d = r2;
-        r2.setDrawIconType(1);
-        addView(r2, n0f.d(37, 40.0f, (fg6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+    public /* synthetic */ nsb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.c = voIPService;
+        this.d = tLObject;
+        this.b = i;
+        this.e = str;
+        this.f = tL_error;
     }
 
-    public final void a(Runnable runnable, String str, boolean z) {
-        if (this.f == null) {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            ao aoVar = new ao(getContext(), false, true, true);
-            this.h = aoVar;
-            aoVar.setTextSize(ul.M(14.0f));
-            this.h.getDrawable().K = true;
-            ao aoVar2 = this.h;
-            int i = svb.G6;
-            qwb.U(aoVar2, i, null);
-            this.h.setTypeface(ul.o());
-            this.h.b(0.4f, 320L, n63.h);
-            this.f.addView(this.h, n0f.c(20.0f, -2));
-            this.n = new View(getContext());
-            Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-            qwb.x(this, mutate, i, null, PorterDuff.Mode.MULTIPLY);
-            this.n.setBackground(mutate);
-            this.f.addView(this.n, n0f.r(16, 16, 16));
-            this.f.setClipChildren(false);
-            setClipChildren(false);
-            addView(this.f, n0f.e(-2, -2, 16));
-            m82 m82Var = new m82(getContext(), (byte) 27);
-            this.r = m82Var;
-            m82Var.setBackground(svb.f0(svb.x0(null, svb.i6, false), 2, -1));
-            addView(this.r, n0f.e(76, -1, fg6.a0 ? 3 : 5));
-        }
-        this.h.setText(str);
-        this.n.animate().cancel();
-        this.n.animate().rotation(z ? 0.0f : 180.0f).setDuration(340L).setInterpolator(n63.h).start();
-        this.r.setOnClickListener(new hn3(runnable, (byte) 9));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        Switch r0 = this.d;
-        TextView textView = this.c;
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.clearAnimation();
-            textView.clearAnimation();
-            r0.clearAnimation();
-            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
-            textView.animate().alpha(z ? 1.0f : 0.5f).start();
-            r0.animate().alpha(z ? 1.0f : 0.5f).start();
-            return;
-        }
-        if (z) {
-            textView2.setAlpha(1.0f);
-            textView.setAlpha(1.0f);
-            r0.setAlpha(1.0f);
-        } else {
-            r0.setAlpha(0.5f);
-            textView2.setAlpha(0.5f);
-            textView.setAlpha(0.5f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        int i = this.b;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                rsb rsbVar = (rsb) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                wn6 wn6Var = (wn6) obj2;
+                wn6 wn6Var2 = (wn6) obj;
+                ArrayList arrayList2 = rsbVar.o;
+                wn6 wn6Var3 = rsbVar.i;
+                wn6 wn6Var4 = rsbVar.h;
+                ArrayList arrayList3 = rsbVar.g;
+                if (i == rsbVar.c) {
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
+                    wn6Var4.b();
+                    for (int i2 = 0; i2 < wn6Var.m(); i2++) {
+                        wn6Var4.k(wn6Var.j(i2), (TLRPC.User) wn6Var.n(i2));
+                    }
+                    wn6Var3.b();
+                    for (int i3 = 0; i3 < wn6Var2.m(); i3++) {
+                        wn6Var3.k(wn6Var2.j(i3), (TLRPC.Chat) wn6Var2.n(i3));
+                    }
+                    rsbVar.e = true;
+                    rsbVar.f = false;
+                    if (rsbVar.d == 0 && !arrayList3.isEmpty()) {
+                        rsbVar.d = ((Long) arrayList3.get(0)).longValue();
+                    }
+                    ArrayList arrayList4 = new ArrayList(arrayList2);
+                    arrayList2.clear();
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        osb osbVar = (osb) arrayList4.get(i4);
+                        rsbVar.c(osbVar.a, osbVar.b);
+                    }
+                    break;
+                }
+                break;
+            case 1:
+                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
+                break;
+            default:
+                zc0 zc0Var = (zc0) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                ((int[]) obj4)[0] = i;
+                zc0Var.q(user);
+                ((lf0) obj).g(user, zc0Var);
+                break;
         }
     }
 
-    public final void c(String str, boolean z, boolean z2) {
-        d(str, z, z2, false);
-    }
-
-    public final void d(String str, boolean z, boolean z2, boolean z3) {
-        TextView textView = this.b;
-        textView.setText(str);
-        this.d.c(z, z3);
-        this.e = z2;
-        this.c.setVisibility(8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -1;
-        layoutParams.topMargin = 0;
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z2);
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e) {
-            canvas.drawLine(fg6.a0 ? 0.0f : ul.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fg6.a0 ? ul.M(20.0f) : 0), getMeasuredHeight() - 1, svb.j0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        LinearLayout linearLayout = this.f;
-        if (linearLayout != null) {
-            boolean z2 = fg6.a0;
-            TextView textView = this.b;
-            if (z2) {
-                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - ul.M(8.0f));
-            } else {
-                linearLayout.setTranslationX(ul.M(8.0f) + textView.getRight());
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(this.c.getVisibility() == 0 ? 64.0f : 50.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.d.c(z, true);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        TextView textView = this.b;
-        textView.clearAnimation();
-        TextView textView2 = this.c;
-        textView2.clearAnimation();
-        Switch r2 = this.d;
-        r2.clearAnimation();
-        if (z) {
-            textView.setAlpha(1.0f);
-            textView2.setAlpha(1.0f);
-            r2.setAlpha(1.0f);
-            ao aoVar = this.h;
-            if (aoVar != null) {
-                aoVar.setAlpha(1.0f);
-            }
-            View view = this.n;
-            if (view != null) {
-                view.setAlpha(1.0f);
-                return;
-            }
-            return;
-        }
-        r2.setAlpha(0.5f);
-        textView.setAlpha(0.5f);
-        textView2.setAlpha(0.5f);
-        ao aoVar2 = this.h;
-        if (aoVar2 != null) {
-            aoVar2.setAlpha(0.6f);
-        }
-        View view2 = this.n;
-        if (view2 != null) {
-            view2.setAlpha(0.6f);
-        }
-    }
-
-    public void setIcon(int i) {
-        this.d.setIcon(i);
+    public /* synthetic */ nsb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
     }
 }

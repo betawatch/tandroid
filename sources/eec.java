@@ -1,39 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class eec {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class eec extends a4a {
+    public final /* synthetic */ pec f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public eec(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? iq1.p(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eec(pec pecVar, Context context, iwb iwbVar) {
+        super(context, 14.0f, iwbVar);
+        this.f = pecVar;
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // a4a
+    public final void a(String str) {
+        mdb mdbVar = this.f.w;
+        ldb ldbVar = mdbVar.T;
+        int i = mdbVar.c;
+        if (mdbVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.O, true);
+            mdbVar.O = 0;
         }
-        fpb.c("generateNewId() must be called before retrieving ids.");
-    }
-
-    public eec(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+        if (mdbVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(mdbVar.P, true);
+            mdbVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            mdbVar.S = null;
+            mdbVar.G.clear();
+            mdbVar.J.clear();
+            mdbVar.F.clear();
+            mdbVar.e.b(false);
+            mdbVar.f();
+        } else {
+            mdbVar.S = str.toLowerCase();
+        }
+        bm.r(ldbVar);
+        bm.g3(ldbVar, 300L);
     }
 }

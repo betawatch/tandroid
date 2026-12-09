@@ -1,94 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class z6b extends FrameLayout implements ut7 {
-    public final mhc a;
-    public final nvb b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final long f;
-    public final w6b h;
-    public cac n;
-    public String r;
+public final class z6b extends u11 {
+    public final /* synthetic */ l61 d;
 
-    public z6b(Context context, boolean z, long j, int i, int i2, int i3, nvb nvbVar) {
-        super(context);
-        this.d = i;
-        this.e = z;
-        this.c = i2;
-        this.f = j;
-        this.b = nvbVar;
-        this.h = new w6b(i2, i, j, z);
-        byte b = 0;
-        mhc mhcVar = new mhc(context, i2, i3, true, new x6b(this, b), new rqa(this, (byte) 10), null, nvbVar);
-        this.a = mhcVar;
-        addView(mhcVar, n0f.c(-1.0f, -1));
-        mhcVar.setOnScrollListener(new y6b(this, b));
+    public z6b(l61 l61Var) {
+        this.d = l61Var;
     }
 
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = yt7.C3;
-        mhc mhcVar = this.a;
-        if (i == i3) {
-            mhcVar.h3.O(true);
-            if (mhcVar.canScrollVertically(1)) {
-                for (int i4 = 0; i4 < mhcVar.getChildCount(); i4++) {
-                    if (!(mhcVar.getChildAt(i4) instanceof wn4)) {
-                    }
-                }
-                return;
-            }
-            this.h.run();
-            return;
-        }
-        if (i == yt7.G3) {
-            if (((Long) objArr[0]).longValue() == this.f) {
-                mhcVar.h3.O(true);
-            }
-        } else {
-            if (i != yt7.e4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
-                return;
-            }
-            mhcVar.h3.O(true);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            yt7.f(i).b(this, yt7.G3);
-        } else {
-            yt7.f(i).b(this, yt7.C3);
-            if (this.e) {
-                yt7.f(i).b(this, yt7.e4);
-            }
-        }
-        this.a.h3.O(false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            yt7.f(i).n(this, yt7.G3);
-            return;
-        }
-        yt7.f(i).n(this, yt7.C3);
-        if (this.e) {
-            yt7.f(i).n(this, yt7.e4);
-        }
+    @Override // u11
+    public final void b() {
+        this.d.setLoading(false);
     }
 }

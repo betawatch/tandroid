@@ -1,189 +1,108 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class ro2 extends ReplacementSpan {
-    public int E;
-    public int F;
-    public final byte G;
-    public float H;
-    public float I;
-    public float J;
-    public boolean K;
-    public Paint.FontMetricsInt L;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+public final class ro2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public Object c;
+    public final /* synthetic */ ViewGroup d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ro2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.H = 1.0f;
-        this.I = 1.0f;
-        this.J = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        }
-        this.G = i;
+    public ro2(so2 so2Var) {
+        this.a = (byte) 0;
+        this.d = so2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    public final void a(int i) {
-        this.h = i;
-        this.e = i < 0;
-    }
-
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.K = true;
-        this.L = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.E == 0) {
-                c(ul.M(20.0f));
-            }
-        }
-    }
-
-    public final void c(int i) {
-        this.E = i;
-        this.c.setBounds(0, 0, i, i);
-    }
-
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
-    @Override // android.text.style.ReplacementSpan
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
+    @Override // android.text.TextWatcher
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        if (this.a) {
-            if (this.d) {
-                int i6 = this.y;
-                if (i6 == 0) {
-                    if (this.f && (paint instanceof TextPaint)) {
-                        i6 = ((TextPaint) paint).linkColor;
-                    } else if (this.e) {
-                        i6 = paint.getColor();
-                        z = true;
-                        if (this.b != i6) {
-                            this.b = i6;
-                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
+        byte b = this.a;
+        ViewGroup viewGroup = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                so2 so2Var = (so2) viewGroup;
+                to2 to2Var = so2Var.f;
+                EditTextBoldCursor editTextBoldCursor = so2Var.d;
+                if (!so2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
+                    String obj2 = editable.toString();
+                    if (obj2.length() > 8) {
+                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
+                        editTextBoldCursor.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj2.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = to2Var.l1;
+                            } else {
+                                parseLong = Long.parseLong(obj2, 16);
+                            }
+                            if (i == to2Var.l1) {
+                                to2Var.z0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
                         }
-                    } else {
-                        i6 = svb.x0(null, this.h, false);
+                        i = (int) parseLong;
+                        if (i == to2Var.l1) {
+                        }
                     }
                 }
-                z = false;
-                if (this.b != i6) {
-                }
-            } else {
-                z = false;
-            }
-            canvas.save();
-            Drawable drawable = this.c;
-            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
-            byte b = this.G;
-            if (b != 1) {
-                if (b == 2) {
-                    int g = er8.g(i5, i3, 2, i3);
-                    Drawable drawable2 = this.c;
-                    i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
-                } else if (b == 0) {
-                    int i8 = i5 - i3;
-                    int i9 = this.E;
-                    if (i9 == 0) {
-                        i9 = this.c.getIntrinsicHeight();
-                    }
-                    i7 = er8.g(i8, i9, 2, i3) + ul.M(this.n);
-                }
-            }
-            canvas.translate(f + this.r, i7 + this.s);
-            if (this.c != null) {
-                float f2 = this.I;
-                if (f2 != 1.0f || this.J != 1.0f) {
-                    canvas.scale(f2, this.J, 0.0f, r5.getBounds().centerY());
-                }
-                float f3 = this.w;
-                if (f3 != 1.0f) {
-                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
-                }
-                Drawable drawable3 = this.c;
-                if (z) {
-                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
-                } else {
-                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
-                }
-                this.c.draw(canvas);
-            }
-            canvas.restore();
+                break;
+            default:
+                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
+                ((hw6) this.c).run();
+                ((bl3) viewGroup).scrollTo(0, 0);
+                break;
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.K && this.L != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.L;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                break;
         }
-        int i3 = this.F;
-        float f = this.I;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.F);
-        }
-        float abs = Math.abs(this.H) * Math.abs(f);
-        int i4 = this.E;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
     }
 
-    public ro2(Drawable drawable) {
-        this(0, drawable);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public ro2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
+    public ro2(ImageView imageView, hw6 hw6Var, bl3 bl3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = hw6Var;
+        this.d = bl3Var;
     }
 
-    public ro2(int i) {
-        this(i, 0);
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

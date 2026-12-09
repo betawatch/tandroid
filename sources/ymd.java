@@ -1,21 +1,8 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ymd extends c4 {
-    public static final Parcelable.Creator<ymd> CREATOR = new pmd((byte) 4);
-    public String a;
-    public Bundle b;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.b(parcel, 3, this.b);
-        u6f.s(parcel, r);
-    }
+public abstract class ymd {
+    public static final sv2 a = new sv2("REMOVED_TASK", (byte) 3);
+    public static final sv2 b = new sv2("CLOSED_EMPTY", (byte) 3);
 }

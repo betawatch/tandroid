@@ -1,117 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class nd4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final ld4 f;
-    public String g;
-    public String h;
-    public Integer i;
-    public final int j;
-    public long k;
-    public int l;
+    public final vd4 a;
+    public final int b;
+    public final String c;
+    public final ArrayList d = new ArrayList();
+    public final ux3 e = new ux3((Object) this, (byte) 19);
 
-    public nd4(long j, long j2, int i, String str, String str2, String str3, ld4 ld4Var, int i2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.d = i;
-        this.g = str;
-        this.h = str2;
-        this.e = str3;
-        this.f = ld4Var;
-        this.j = i2;
-        this.c = j3;
+    public nd4(int i, String str) {
+        this.b = i;
+        this.c = od4.i(i);
+        this.a = new vd4(new hu3((byte) 23), str, this);
     }
 
-    public static nd4 a(String str) {
-        ld4 ld4Var;
-        String[] split = str.split("\t");
-        Long valueOf = split[6].equals("null") ? null : Long.valueOf(split[6]);
-        long parseLong = Long.parseLong(split[0]);
-        long parseLong2 = Long.parseLong(split[1]);
-        int parseInt = Integer.parseInt(split[2]);
-        String str2 = split[3];
-        String str3 = split[4];
-        String str4 = str3.equals("null") ? null : str3;
-        String str5 = split[5];
-        if (valueOf == null && split[8].equals("null")) {
-            ld4Var = null;
-        } else {
-            int parseInt2 = Integer.parseInt(split[7]);
-            String str6 = split[8];
-            if (str6.equals("null")) {
-                str6 = null;
+    public final void a() {
+        LinkedHashMap linkedHashMap;
+        HashMap hashMap;
+        bm.r(this.e);
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        int i = 0;
+        od4.a(od4.j.f(0, 0, elapsedRealtime, true));
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+        HashMap hashMap2 = new HashMap();
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            sd4 sd4Var = (sd4) obj;
+            TLRPC.InputPeer j = od4.j(this.b, sd4Var.c, 0L, sd4Var.a, sd4Var.b);
+            if (j != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(sd4Var.c);
+                sb.append(j instanceof TLRPC.TL_inputPeerChannelFromMessage ? "/" + sd4Var.a + ":" + sd4Var.b : "");
+                String sb2 = sb.toString();
+                if (!linkedHashMap2.containsKey(sb2)) {
+                    linkedHashMap2.put(sb2, new ArrayList());
+                }
+                ((ArrayList) linkedHashMap2.get(sb2)).add(sd4Var);
+                hashMap2.put(sb2, j);
             }
-            ld4Var = new ld4(valueOf, parseInt2, str6);
         }
-        nd4 nd4Var = new nd4(parseLong, parseLong2, parseInt, str2, str4, str5, ld4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
-        nd4Var.i = split[9].equals("null") ? null : Integer.valueOf(split[9]);
-        nd4Var.k = Long.parseLong(split[12]);
-        nd4Var.l = Integer.parseInt(split[13]);
-        return nd4Var;
-    }
-
-    public final String b() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append("\t");
-        sb.append(this.b);
-        sb.append("\t");
-        sb.append(this.d);
-        sb.append("\t");
-        sb.append(this.g);
-        sb.append("\t");
-        sb.append(this.h);
-        sb.append("\t");
-        sb.append(this.e);
-        sb.append("\t");
-        ld4 ld4Var = this.f;
-        if (ld4Var == null) {
-            str = "null\t0\tnull";
-        } else {
-            str = ld4Var.a + "\t" + ld4Var.b + "\t" + ld4Var.c;
+        arrayList.clear();
+        Iterator it = linkedHashMap2.keySet().iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            List list = (List) linkedHashMap2.get(str);
+            ArrayList arrayList2 = new ArrayList();
+            int i3 = i;
+            while (i3 < list.size()) {
+                int i4 = i3 + 100;
+                arrayList2.add(list.subList(i3, Math.min(list.size(), i4)));
+                i3 = i4;
+            }
+            int size2 = arrayList2.size();
+            int i5 = i;
+            while (i5 < size2) {
+                Object obj2 = arrayList2.get(i5);
+                i5++;
+                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
+                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str);
+                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
+                for (sd4 sd4Var2 : (List) obj2) {
+                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
+                    int i6 = sd4Var2.e;
+                    pd4 pd4Var = sd4Var2.j;
+                    tL_inputMessageReadMetric.msg_id = i6;
+                    Iterator it2 = it;
+                    tL_inputMessageReadMetric.view_id = sd4Var2.d;
+                    tL_inputMessageReadMetric.time_in_view_ms = sd4Var2.f;
+                    tL_inputMessageReadMetric.active_time_in_view_ms = sd4Var2.g;
+                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = sd4Var2.h;
+                    tL_inputMessageReadMetric.seen_range_ratio_permille = sd4Var2.i;
+                    tL_inputMessageReadMetric.flags = 24;
+                    tL_inputMessageReadMetric.surface = sd4Var2.k;
+                    tL_inputMessageReadMetric.event_time = sd4Var2.l;
+                    if (pd4Var != null) {
+                        String str2 = pd4Var.c;
+                        int i7 = str2 != null ? 4 : 0;
+                        Long l = pd4Var.a;
+                        tL_inputMessageReadMetric.flags = 24 | i7 | (l != null ? 3 : 0);
+                        long longValue = l != null ? l.longValue() : 0L;
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                        tL_inputMessageReadMetric.recommendation_id = longValue;
+                        tL_inputMessageReadMetric.recommendation_rank = pd4Var.b;
+                        tL_inputMessageReadMetric.recommendation_role = str2;
+                    } else {
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                    }
+                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
+                    linkedHashMap2 = linkedHashMap;
+                    hashMap2 = hashMap;
+                    it = it2;
+                }
+                od4.k(this.c, this.b, tL_messages_reportReadMetrics, new wg2((byte) 0), elapsedRealtime + 3600);
+                linkedHashMap2 = linkedHashMap2;
+                hashMap2 = hashMap2;
+                i = 0;
+                it = it;
+            }
         }
-        sb.append(str);
-        sb.append("\t");
-        sb.append(this.i);
-        sb.append("\t");
-        sb.append(this.j);
-        sb.append("\t");
-        sb.append(this.c);
-        sb.append("\t");
-        sb.append(this.k);
-        sb.append("\t");
-        sb.append(this.l);
-        return sb.toString();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.g);
-        String str = "";
-        sb.append(this.h != null ? f10.k(new StringBuilder("("), this.h, ")") : "");
-        sb.append(" ");
-        sb.append(-this.a);
-        sb.append(":");
-        sb.append(this.d);
-        sb.append(" ");
-        sb.append(this.e);
-        sb.append(" ");
-        Object obj = this.f;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
-        if (this.i != null) {
-            str = " " + this.i + "ms";
-        }
-        sb.append(str);
-        return sb.toString();
     }
 }

@@ -1,37 +1,29 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j0b implements td {
+public final /* synthetic */ class j0b implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m2b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ h3b b;
 
-    public /* synthetic */ j0b(m2b m2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ j0b(h3b h3bVar, byte b) {
         this.a = b;
-        this.b = m2bVar;
-        this.c = tL_starGiftUnique;
+        this.b = h3bVar;
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
+    @Override // vd
+    public final void m(de deVar, int i) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        m2b m2bVar = this.b;
+        h3b h3bVar = this.b;
         switch (b) {
             case 0:
-                p11 j = wdVar.j(-1, true, true);
-                j.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = m2bVar.p1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(m2bVar.a).sendRequest(updatestargiftprice, new ju8(m2bVar, j, tL_starGiftUnique, (byte) 17));
+                h3bVar.S1();
+                break;
+            case 1:
+                ozc.O0(h3bVar.a, h3bVar.H0, h3bVar.getContext());
                 break;
             default:
-                q11.w(m2bVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
+                h3bVar.S1();
                 break;
         }
     }

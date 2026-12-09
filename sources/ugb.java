@@ -1,85 +1,46 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ugb extends be9 {
-    public final /* synthetic */ vgb c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class ugb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final /* synthetic */ xgb c;
 
-    public ugb(vgb vgbVar) {
-        this.c = vgbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ugb(xgb xgbVar, Context context) {
+        super(context);
+        this.c = xgbVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
-    @Override // be9
-    public final boolean D(ef9 ef9Var) {
-        return ef9Var.f == 2;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // ie9
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override // ie9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        vgb vgbVar = this.c.f;
+        if (vgbVar != null) {
+            vgbVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
         }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // ie9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(ef9 ef9Var, int i) {
-        boolean z;
-        vgb vgbVar = this.c;
-        int i2 = vgbVar.h1;
-        if (ef9Var.f == 2) {
-            nhb nhbVar = (nhb) ef9Var.a;
-            nhbVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) vgbVar.i1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                nhbVar.setUser(uic.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                nhbVar.setUser(qh7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                nhbVar.a(0, qh7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                nhbVar.a(0, qh7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
-            }
-            nhbVar.f.setVisibility(8);
-            nhbVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = vgbVar.j1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? uic.h(vgbVar.h1).e() : ai3.m(inputPeer2)) != (z2 ? uic.h(vgbVar.h1).e() : ai3.m(inputPeer))) {
-                    z = false;
-                    nhbVar.c(z, false);
-                    nhbVar.setDivider(i != b() - 1);
-                }
-            }
-            z = true;
-            nhbVar.c(z, false);
-            nhbVar.setDivider(i != b() - 1);
-        }
-    }
-
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View view;
-        vgb vgbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(vgbVar.getContext());
-            view.setLayoutParams(new qe9(-1, i == 0 ? (ul.q.y + ul.m) - ul.M(306.0f) : ul.M(54.0f)));
-        } else {
-            view = new nhb(vgbVar.getContext(), vgbVar.H0);
-        }
-        return new md9(view);
     }
 }

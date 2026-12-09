@@ -1,58 +1,44 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gc7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class gc7 extends l02 {
+    public final /* synthetic */ boolean A0;
+    public final /* synthetic */ pc7 B0;
+    public final /* synthetic */ l02 z0;
 
-    public /* synthetic */ gc7(qh7 qh7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gc7(pc7 pc7Var, Context context, int i, iwb iwbVar, l02 l02Var, boolean z) {
+        super(i, iwbVar, context, false);
+        this.B0 = pc7Var;
+        this.z0 = l02Var;
+        this.A0 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new gc7(qh7Var, arrayList, (byte) 2));
-                return;
-            case 1:
-                ul.e3(new gc7(qh7Var, arrayList, (byte) 4));
-                return;
-            case 2:
-                qh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 3:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    qh7Var.getNotificationCenter().k(82, arrayList.get(i));
-                }
-                return;
-            case 4:
-                qh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 5:
-                break;
-            case 6:
-                qh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 7:
-                ul.e3(new gc7(qh7Var, arrayList, (byte) 8));
-                return;
-            default:
-                qh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            qh7Var.o4(qh7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
-        }
+    @Override // l02
+    public final boolean b() {
+        return this.z0.b();
+    }
+
+    @Override // l02
+    public final boolean c() {
+        return this.z0.c();
+    }
+
+    @Override // l02
+    public final boolean f() {
+        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // l02
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override // l02
+    public final boolean j() {
+        return this.z0.j();
     }
 }

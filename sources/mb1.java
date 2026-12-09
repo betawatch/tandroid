@@ -1,24 +1,178 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class mb1 extends rb1 {
-    public final /* synthetic */ nb1 i0;
+import android.os.Handler;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mb1(nb1 nb1Var, int i) {
-        super(i);
-        this.i0 = nb1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mb1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ mb1(az2 az2Var, String str, File file, boolean z, boolean z2) {
+        this.a = (byte) 1;
+        this.d = az2Var;
+        this.e = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void finishFragment() {
-        setFinishing(true);
-        this.i0.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        yg4 yg4Var;
+        yg4 yg4Var2;
+        NativeInstance nativeInstance;
+        switch (this.a) {
+            case 0:
+                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
+                break;
+            case 1:
+                az2 az2Var = (az2) this.d;
+                String str = (String) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                cz2 cz2Var = az2Var.b;
+                cz2Var.f0 = false;
+                cz2Var.g0 = str;
+                if (str == null) {
+                    cz2Var.g0 = "";
+                }
+                cz2Var.h0 = z;
+                cz2Var.f(z2, true);
+                break;
+            case 2:
+                ef4 ef4Var = (ef4) this.d;
+                boolean z3 = this.b;
+                String str2 = (String) this.e;
+                boolean z4 = this.c;
+                hf4 hf4Var = ef4Var.d;
+                if (z3) {
+                    hf4Var.n.remove(str2);
+                } else {
+                    hf4Var.h.remove(str2);
+                }
+                fs5 fs5Var = ef4Var.d.F;
+                if (fs5Var != null) {
+                    Utilities.d.b(new zt1((Object) fs5Var, fs5Var.a, (Object) str2, z3, (byte) 6));
+                }
+                hf4 hf4Var2 = ef4Var.d;
+                if (!z4) {
+                    int i = hf4Var2.r - 1;
+                    hf4Var2.r = i;
+                    if (i < 1 && (yg4Var = (yg4) hf4Var2.e.poll()) != null) {
+                        ef4Var.d.r++;
+                        yg4Var.c();
+                        break;
+                    }
+                } else {
+                    int i2 = hf4Var2.s - 1;
+                    hf4Var2.s = i2;
+                    if (i2 < 1 && (yg4Var2 = (yg4) hf4Var2.f.poll()) != null) {
+                        ef4Var.d.s++;
+                        yg4Var2.c();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                c cVar = (c) this.d;
+                glc glcVar = (glc) this.e;
+                boolean z5 = this.b;
+                boolean z6 = this.c;
+                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
+                x85 x85Var = cVar.c;
+                if (x85Var == null || !TextUtils.equals(x85Var.c, tL_walletState.address) || !cVar.c.f(tL_walletState.public_key)) {
+                    cVar.F(z5, z6, false, new p((Object) cVar, (Object) glcVar, (Object) tL_walletState, (byte) 14));
+                    break;
+                } else {
+                    glcVar.a(null);
+                    break;
+                }
+                break;
+            case 4:
+                nt7 nt7Var = (nt7) this.d;
+                boolean z7 = this.b;
+                String str3 = (String) this.e;
+                boolean z8 = this.c;
+                zs7 zs7Var = nt7Var.a;
+                bm.g(z7 ? str3.substring(7) : str3);
+                if (!str3.startsWith("@")) {
+                    if (!z8) {
+                        m41.b0(zs7Var).k(false).j();
+                        break;
+                    } else {
+                        m41.b0(zs7Var).i(kh6.M0(2131749100, null)).j();
+                        break;
+                    }
+                } else {
+                    m41.b0(zs7Var).i(kh6.M0(2131743253, null)).j();
+                    break;
+                }
+            case 5:
+                cy9 cy9Var = (cy9) this.d;
+                NativeInstance nativeInstance2 = (NativeInstance) this.e;
+                boolean z9 = this.b;
+                boolean z10 = this.c;
+                boolean z11 = cy9Var.w;
+                if (!z11 && (nativeInstance = cy9Var.P) == nativeInstance2 && !z9 && !cy9Var.h) {
+                    if (!z10) {
+                        p11 p11Var = cy9Var.Y;
+                        if (p11Var != null) {
+                            p11Var.k();
+                            cy9Var.Y = null;
+                        }
+                        cy9Var.Z = false;
+                        break;
+                    } else if (!z11 && nativeInstance != null && cy9Var.Y == null) {
+                        p11 p11Var2 = new p11(cy9Var.e, cy9Var.f, cy9Var.k(), cy9Var.P, new ux9(cy9Var, nativeInstance));
+                        cy9Var.Y = p11Var2;
+                        p11Var2.b.post(new mjc((byte) 6, p11Var2, a.o()));
+                        cy9Var.N();
+                        p11 p11Var3 = cy9Var.Y;
+                        Handler handler = p11Var3.b;
+                        g11 g11Var = p11Var3.d;
+                        Objects.requireNonNull(g11Var);
+                        handler.post(new p01(g11Var, (byte) 6));
+                        break;
+                    }
+                }
+                break;
+            default:
+                kxc kxcVar = (kxc) this.d;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) this.e;
+                boolean z12 = this.b;
+                boolean z13 = this.c;
+                atomicBoolean.set(false);
+                ((yxa) kxcVar.c).i(z12, z13);
+                break;
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void removeSelfFromStack() {
-        this.i0.dismiss();
+    public /* synthetic */ mb1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = z2;
+    }
+
+    public /* synthetic */ mb1(Object obj, boolean z, String str, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.e = str;
+        this.c = z2;
     }
 }

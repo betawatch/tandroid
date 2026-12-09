@@ -1,89 +1,231 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class bd8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final wp g = new wp((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final d99 t;
-    public final d99 u;
+public final class bd8 extends ChatActivityEnterView {
+    public ValueAnimator X7;
+    public int Y7;
+    public int Z7;
+    public int a8;
+    public final /* synthetic */ ie8 b8;
 
-    public bd8(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new d99(R.raw.media_mute_unmute, ul.M(28.0f), ul.M(28.0f), true, null);
-        d99 d99Var = new d99(R.raw.media_mute_unmute, ul.M(28.0f), ul.M(28.0f), true, null);
-        this.t = d99Var;
-        d99Var.J(20, false, true);
-        d99Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = qo2.o(-16777216, yt7.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(qo2.f(0.1f, -16777216, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bd8(ie8 ie8Var, Activity activity, ie8 ie8Var2, yv0 yv0Var) {
+        super(activity, ie8Var2, null, true, yv0Var);
+        this.b8 = ie8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        d99 d99Var = this.u;
-        if (!z2) {
-            d99Var.J(z ? 20 : 0, false, false);
-            d99Var.L(z ? 20 : 0);
-            return;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void B2(int i, boolean z) {
+        super.B2(i, z);
+        U2();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean D1() {
+        long messageMinPrice;
+        int i;
+        if (this.p2.getAlpha() < 0.5f) {
+            n1();
+            return false;
         }
-        if (z) {
-            if (d99Var.b0 > 20) {
-                d99Var.J(0, false, false);
+        ie8 ie8Var = this.b8;
+        if (!ie8Var.o1.f) {
+            return super.D1();
+        }
+        long j = ie8Var.k3;
+        messageMinPrice = ie8Var.getMessageMinPrice();
+        long max = Math.max(j, messageMinPrice);
+        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+        CharSequence j0 = pa7.j0(textWithEntities, false, false, new TextPaint());
+        int length = j0.length();
+        int[] iArr = xi7.s1(ie8Var.c2).W3;
+        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
+            NumberTextView numberTextView = this.c0;
+            if (numberTextView != null) {
+                bm.D3(3.5f, numberTextView, null);
+                try {
+                    this.c0.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
             }
-            d99Var.L(20);
-            d99Var.start();
-            return;
+            return false;
         }
-        int i = d99Var.b0;
-        if (i == 0 || i >= 43) {
-            return;
+        if (!ie8Var.p0(true)) {
+            if (j0 instanceof Spannable) {
+                Spannable spannable = (Spannable) j0;
+                i = ((bn[]) spannable.getSpans(0, j0.length(), bn.class)).length + ((ay3[]) spannable.getSpans(0, j0.length(), ay3.class)).length;
+            } else {
+                i = 0;
+            }
+            int i2 = (int) max;
+            if (i > rl5.b(ie8Var.c2, i2, 2) || j0.length() > rl5.b(ie8Var.c2, i2, 1)) {
+                ie8Var.B0();
+                return false;
+            }
         }
-        d99Var.L(43);
-        d99Var.start();
+        ie8Var.l0.n(textWithEntities, max);
+        this.F0.setText("");
+        bm.w1(this);
+        ie8Var.k3 = 0L;
+        ie8Var.b0(true);
+        Q(true);
+        return true;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void E0(Menu menu) {
+        kw1.E6(menu, null, false, !this.b8.o1.f, true, true);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean E1(boolean z, int i, int i2, long j, boolean z2) {
+        ie8 ie8Var = this.b8;
+        if (!xi7.s1(ie8Var.c2).x2()) {
+            return super.E1(z, i, i2, j, z2);
+        }
+        i5.b(ie8Var.c2);
+        return false;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F2(boolean z) {
+        ie8 ie8Var = this.b8;
+        G2(ie8Var.f1 || ie8Var.g1, z);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void R1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.b8.G1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.R1(f, f2, f3, z);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void U2() {
+        boolean z;
+        dy1 dy1Var;
+        ie8 ie8Var = this.b8;
+        boolean z2 = ie8Var.g2;
+        if (!ie8Var.B1.W0()) {
+            bd8 bd8Var = ie8Var.B1;
+            if ((bd8Var.Z2 || bd8Var.d5 <= 0.0f) && ((dy1Var = this.f1) == null || dy1Var.getVisibility() != 0)) {
+                z = false;
+                ie8Var.g2 = z;
+                if (z2 == z) {
+                    if (ie8Var.k1) {
+                        zkb zkbVar = ((qkb) ie8Var.q1).d;
+                        zkbVar.I0 = z;
+                        zkbVar.U();
+                    }
+                    invalidate();
+                    ie8Var.C0.invalidate();
+                    return;
+                }
+                return;
+            }
+        }
+        z = true;
+        ie8Var.g2 = z;
+        if (z2 == z) {
+        }
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void X0() {
+        U2();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        TextView textView;
+        TextView textView2;
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        RectF rectF = bm.P;
+        float width = getWidth();
+        ie8 ie8Var = this.b8;
+        rectF.set(0.0f, 0.0f, width + (ie8Var.I1 != null ? this.E * 1.5f : 0.0f), getHeight());
+        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+        if (motionEvent.getAction() == 0) {
+            if (contains && (textView2 = ie8Var.I1) != null) {
+                textView2.setPressed(true);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            TextView textView3 = ie8Var.I1;
+            if (textView3 != null) {
+                if (contains && textView3.isPressed()) {
+                    ie8Var.S0();
+                }
+                ie8Var.I1.setPressed(false);
+            }
+        } else if (motionEvent.getAction() == 3 && (textView = ie8Var.I1) != null) {
+            textView.setPressed(false);
+        }
+        TextView textView4 = ie8Var.I1;
+        return textView4 != null && textView4.isPressed();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean f2(Runnable runnable) {
+        this.b8.X(runnable);
+        return true;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void g1(int i, int i2) {
+        ie8 ie8Var = this.b8;
+        if (ie8Var.B1 != null) {
+            this.c4 = true;
+            this.Z7 = this.F0.getMeasuredHeight();
+            this.a8 = this.F0.getScrollY();
+            invalidate();
+            ie8Var.invalidate();
+            this.Y7 = ie8Var.B1.getBackgroundTop();
+        }
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        if (this.b8.o1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        ie8 ie8Var = this.b8;
+        if (!ie8Var.o1.f) {
+            return super.getStarsPrice();
+        }
+        messageMinPrice = ie8Var.getMessageMinPrice();
+        return Math.max(messageMinPrice, ie8Var.k3);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean w() {
+        return this.b8.p0(true);
     }
 }

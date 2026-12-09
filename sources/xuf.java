@@ -1,59 +1,31 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class xuf {
-    public final /* synthetic */ se1 a;
+    public static final xuf e = new xuf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
 
-    public xuf(se1 se1Var) {
-        this.a = se1Var;
+    public xuf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || !(obj instanceof xuf)) {
+            return false;
+        }
+        return true;
     }
 
-    public final void b(int i) {
-        se1 se1Var = this.a;
-        se1.g(se1Var, i);
-        se1Var.d(i);
-        Iterator it = new HashSet(se1Var.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).b(i);
-        }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).c();
-        }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((xuf) it.next()).f();
-        }
+    public final int hashCode() {
+        return 506991;
     }
 }

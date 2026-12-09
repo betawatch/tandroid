@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class cle implements nx7 {
-    public static final cle a = new cle();
+public enum cle {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
 
-    static {
-        pvb.y(pvb.q(oxd.class, new gwd(1)));
-    }
+    public final byte a;
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    cle(int i) {
+        this.a = i;
     }
 }

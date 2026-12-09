@@ -1,64 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class c30 extends f30 {
-    public final /* synthetic */ byte E;
-    public final /* synthetic */ Context F;
-    public final /* synthetic */ KeyEvent.Callback G;
+public final class c30 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q30 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c30(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = callback;
-        this.F = context2;
+    public /* synthetic */ c30(q30 q30Var, byte b) {
+        this.a = b;
+        this.b = q30Var;
     }
 
-    @Override // f30
-    public final TextView a() {
-        byte b = this.E;
-        KeyEvent.Callback callback = this.G;
-        Context context = this.F;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b.r2 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        q30 q30Var = this.b;
         switch (b) {
             case 0:
-                xp6 xp6Var = new xp6((Activity) context);
-                qwb.X(xp6Var, svb.Dj, ((l30) callback).H0);
-                xp6Var.setTextSize(1, 17.0f);
-                xp6Var.setTypeface(ul.o());
-                xp6Var.setEllipsize(TextUtils.TruncateAt.END);
-                xp6Var.setSingleLine(true);
-                return xp6Var;
+                q30Var.b2 = false;
+                break;
             case 1:
-                xp6 xp6Var2 = new xp6((Activity) context);
-                l30 l30Var = (l30) callback;
-                qwb.X(xp6Var2, svb.Hj, l30Var.H0);
-                xp6Var2.setTextSize(1, 13.0f);
-                xp6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                xp6Var2.setSingleLine(true);
-                xp6Var2.setPadding(ul.M(6.0f), 0, ul.M(6.0f), ul.M(1.0f));
-                int i = svb.i6;
-                kg0 Y = svb.Y(svb.w0(i, l30Var.H0), ul.M(4.0f), ul.M(4.0f));
-                mwb M = qwb.M(i);
-                nvb nvbVar = l30Var.H0;
-                xp6Var2.setBackground(Y);
-                qwb.j(xp6Var2, Y, null, M, nvbVar);
-                xp6Var2.setOnClickListener(new t(this, xp6Var2, (byte) 21));
-                return xp6Var2;
-            default:
-                xp6 xp6Var3 = new xp6(context);
-                qwb.X(xp6Var3, svb.Hj, ((x5a) callback).O);
-                xp6Var3.setTextSize(1, 12.0f);
-                xp6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                xp6Var3.setSingleLine(true);
-                xp6Var3.setPadding(ul.M(0.0f), 0, ul.M(0.0f), ul.M(0.0f));
-                return xp6Var3;
+                q30Var.X1.setVisibility(4);
+                q30Var.Y1.setImageBitmap(null);
+                q30Var.b2 = false;
+                break;
         }
+    }
+
+    private final void a(Animator animator) {
     }
 }

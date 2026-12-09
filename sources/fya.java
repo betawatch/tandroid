@@ -1,101 +1,249 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Looper;
+import android.util.AndroidRuntimeException;
+import android.view.Choreographer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fya implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ x08 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fya {
+    public static final av3 o = new av3((byte) 1);
+    public static final av3 p = new av3((byte) 2);
+    public static final av3 q = new av3((byte) 3);
+    public static final av3 r = new av3((byte) 4);
+    public static final av3 s = new av3((byte) 5);
+    public static final av3 t = new av3((byte) 6);
+    public static final av3 u = new av3((byte) 7);
+    public static final av3 v = new av3((byte) 0);
+    public float a;
+    public float b;
+    public boolean c;
+    public final Object d;
+    public final do4 e;
+    public boolean f;
+    public float g;
+    public float h;
+    public long i;
+    public float j;
+    public final ArrayList k;
+    public final ArrayList l;
+    public gya m;
+    public float n;
 
-    public fya(int i, EditTextBoldCursor editTextBoldCursor, x08 x08Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = x08Var;
-        this.e = iArr;
-        this.f = textView;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
+    public fya(Object obj, do4 do4Var, int i) {
+        this.a = 0.0f;
+        this.b = Float.MAX_VALUE;
+        this.c = false;
+        this.f = false;
+        this.g = Float.MAX_VALUE;
+        this.h = -3.4028235E38f;
+        this.i = 0L;
+        this.k = new ArrayList();
+        this.l = new ArrayList();
+        this.d = obj;
+        this.e = do4Var;
+        if (do4Var == s || do4Var == t || do4Var == u) {
+            this.j = 0.1f;
             return;
         }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > qh7.s1(this.b).n4.Y2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = qh7.s1(this.b).n4.Y2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    x08 x08Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    ul.C3(i, x08Var, null);
-                } else if (d > 0.0d && d < qh7.s1(this.b).n4.X2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = qh7.s1(this.b).n4.X2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    x08 x08Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    ul.C3(i2, x08Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
-                }
+        if (do4Var == v) {
+            this.j = 0.00390625f;
+        } else if (do4Var == q || do4Var == r) {
+            this.j = 0.00390625f;
+        } else {
+            this.j = 1.0f;
+        }
+    }
+
+    public final void a(bv3 bv3Var) {
+        ArrayList arrayList = this.k;
+        if (arrayList.contains(bv3Var)) {
+            return;
+        }
+        arrayList.add(bv3Var);
+    }
+
+    public final void b(cv3 cv3Var) {
+        if (this.f) {
+            ffc.f("Error: Update listeners must be added beforethe animation.");
+            return;
+        }
+        ArrayList arrayList = this.l;
+        if (arrayList.contains(cv3Var)) {
+            return;
+        }
+        arrayList.add(cv3Var);
+    }
+
+    public final void c(float f) {
+        if (this.f) {
+            this.n = f;
+            return;
+        }
+        gya gyaVar = this.m;
+        if (gyaVar == null) {
+            gyaVar = new gya(f);
+            this.m = gyaVar;
+        }
+        gyaVar.i = f;
+        h();
+    }
+
+    public final void d() {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
+        }
+        if (this.f) {
+            e(true);
+        }
+    }
+
+    public final void e(boolean z) {
+        ArrayList arrayList;
+        int i = 0;
+        this.f = false;
+        ThreadLocal threadLocal = oo.f;
+        if (threadLocal.get() == null) {
+            threadLocal.set(new oo());
+        }
+        oo ooVar = (oo) threadLocal.get();
+        ooVar.a.remove(this);
+        ArrayList arrayList2 = ooVar.b;
+        int indexOf = arrayList2.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList2.set(indexOf, null);
+            ooVar.e = true;
+        }
+        this.i = 0L;
+        this.c = false;
+        while (true) {
+            arrayList = this.k;
+            if (i >= arrayList.size()) {
+                break;
             }
-        } catch (Exception unused2) {
-            d = 0.0d;
+            if (arrayList.get(i) != null) {
+                ((bv3) arrayList.get(i)).a(this, z, this.b, this.a);
+            }
+            i++;
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (arrayList.get(size) == null) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    public final void f(float f) {
+        if (f > 0.0f) {
+            this.j = f;
+        } else {
+            jh6.j("Minimum visible change must be positive.");
+        }
+    }
+
+    public final void g(float f) {
+        ArrayList arrayList;
+        this.e.b(this.d, f);
+        int i = 0;
+        while (true) {
+            arrayList = this.l;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((cv3) arrayList.get(i)).a(this, this.b, this.a);
+            }
+            i++;
+        }
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (arrayList.get(size) == null) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    public final void h() {
+        gya gyaVar = this.m;
+        if (gyaVar == null) {
+            ffc.f("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
             return;
         }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        gj0.h();
-        sb.append(gj0.f("USD", 2, (long) (d * qh7.s1(this.b).n4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
+        double d = (float) gyaVar.i;
+        if (d > this.g) {
+            ffc.f("Final position of the spring cannot be greater than the max value.");
+            return;
+        }
+        if (d < this.h) {
+            ffc.f("Final position of the spring cannot be less than the min value.");
+            return;
+        }
+        double abs = Math.abs(this.j * 0.75f);
+        gyaVar.d = abs;
+        gyaVar.e = abs * 62.5d;
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            throw new AndroidRuntimeException("Animations may only be started on the main thread");
+        }
+        boolean z = this.f;
+        if (z || z) {
+            return;
+        }
+        this.f = true;
+        if (!this.c) {
+            this.b = this.e.a(this.d);
+        }
+        float f = this.b;
+        if (f > this.g || f < this.h) {
+            jh6.j("Starting value need to be in between min value and max value");
+            return;
+        }
+        ThreadLocal threadLocal = oo.f;
+        if (threadLocal.get() == null) {
+            threadLocal.set(new oo());
+        }
+        oo ooVar = (oo) threadLocal.get();
+        ArrayList arrayList = ooVar.b;
+        if (arrayList.size() == 0) {
+            j37 j37Var = ooVar.d;
+            if (j37Var == null) {
+                j37Var = new j37(ooVar.c);
+                ooVar.d = j37Var;
+            }
+            ((Choreographer) j37Var.c).postFrameCallback((no) j37Var.d);
+        }
+        if (arrayList.contains(this)) {
+            return;
+        }
+        arrayList.add(this);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public fya(Object obj, do4 do4Var, float f) {
+        this(obj, do4Var, 0);
+        this.m = null;
+        this.n = Float.MAX_VALUE;
+        this.m = new gya(f);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public fya(fo4 fo4Var) {
+        this.a = 0.0f;
+        this.b = Float.MAX_VALUE;
+        this.c = false;
+        this.f = false;
+        this.g = Float.MAX_VALUE;
+        this.h = -3.4028235E38f;
+        this.i = 0L;
+        this.k = new ArrayList();
+        this.l = new ArrayList();
+        this.d = null;
+        this.e = new sn(fo4Var, (byte) 1);
+        this.j = 1.0f;
+        this.m = null;
+        this.n = Float.MAX_VALUE;
+    }
+
+    public fya(Object obj, do4 do4Var) {
+        this(obj, do4Var, 0);
+        this.m = null;
+        this.n = Float.MAX_VALUE;
     }
 }

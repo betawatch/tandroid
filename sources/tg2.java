@@ -1,45 +1,322 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tg2 implements ResultCallback {
-    public final /* synthetic */ vwb a;
-    public final /* synthetic */ nm1 b;
+public final /* synthetic */ class tg2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public tg2(vwb vwbVar, nm1 nm1Var) {
-        this.a = vwbVar;
-        this.b = nm1Var;
+    public /* synthetic */ tg2(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        nm1 nm1Var;
-        m14 m14Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            nm1Var = this.b;
-            if (!hasNext) {
-                nm1Var.onComplete(null);
-                return;
+    private final void a() {
+        int i;
+        uv1 uv1Var = (uv1) this.c;
+        ArrayList arrayList = (ArrayList) this.d;
+        kw1 kw1Var = uv1Var.a;
+        i = ((e) kw1Var).currentAccount;
+        dk.q0(qfa.B(i).p0(arrayList, this.b, false, false, true, 0, 0, null, -1, 0L, kw1Var.j7(), kw1Var.y5), null, kw1Var);
+    }
+
+    private final void b() {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        vz1 vz1Var = (vz1) this.d;
+        int i = ChatActivityEnterView.W7;
+        vz1Var.run();
+        j8f.c(chatActivityEnterView.R, this.b);
+    }
+
+    private final void c() {
+        f32 f32Var = (f32) this.c;
+        oo6 I = dk.I(f32Var.getContext(), this.b, new h12(f32Var, (byte) 17), (iwb) this.d);
+        f32Var.n1 = I != null ? (vy0) I.a : null;
+    }
+
+    private final void d() {
+        v72 v72Var;
+        x72 x72Var = (x72) this.c;
+        v72 v72Var2 = (v72) this.d;
+        y72 y72Var = x72Var.Q;
+        if (!y72Var.K.J1 && x72Var.E == this.b && (v72Var = x72Var.G) == v72Var2) {
+            y72Var.V = v72Var;
+            y72Var.b0 = v72Var.a.a;
+            y72Var.W = false;
+            x72Var.H = 0.0f;
+            x72Var.invalidate();
+            ValueAnimator valueAnimator = y72Var.a0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            m14Var = (m14) it.next();
-        } while (!this.a.equals(m14Var.c));
-        m14Var.k();
-        nm1Var.onComplete(m14Var);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            y72Var.a0 = ofFloat;
+            ofFloat.addUpdateListener(new t72(x72Var, (byte) 1));
+            y72Var.a0.setDuration(200L);
+            y72Var.a0.start();
+            v72 v72Var3 = y72Var.V;
+            RectF e = v72Var3.e(v72Var3.c());
+            RectF b = y72Var.V.b();
+            y72Var.S = (((y72Var.P - e.left) / e.width()) + 0.5f) / 2.0f;
+            y72Var.R = (y72Var.Q - e.top) / e.height();
+            y72Var.T = b.width();
+            y72Var.U = b.height();
+            try {
+                y72Var.performHapticFeedback(0, 2);
+            } catch (Exception unused) {
+            }
+        }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
+    private final void e() {
+        ai2 ai2Var = (ai2) this.c;
+        TLRPC.User user = (TLRPC.User) this.d;
+        ai2Var.getMessagesController().d0(ai2Var.N, user);
+        ai2Var.z0(this.b);
+        if (ai2Var.n == null || user == null || !m41.a(ai2Var)) {
+            return;
+        }
+        m41.D(ai2Var, user, ai2Var.n.title).j();
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    private final void f() {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        zi3 zi3Var = (zi3) this.c;
+        yi3 yi3Var = (yi3) this.d;
+        reb rebVar = zi3Var.s;
+        ArrayList arrayList = zi3Var.y;
+        bm3 bm3Var = zi3Var.f0;
+        if (bm3Var == null || bm3Var.getParentActivity() == null) {
+            return;
+        }
+        int i = yi3Var.b;
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= arrayList.size()) {
+                z = true;
+                break;
+            }
+            long j = ((wi3) arrayList.get(i2)).c;
+            if (j != njc.h(zi3Var.f).n && rebVar.K(j)) {
+                z = false;
+                break;
+            }
+            i2++;
+        }
+        if (yi3Var.G && (!z || arrayList.size() == 1)) {
+            arrayList2.add(Long.valueOf(yi3Var.F));
+            z3 = false;
+            z2 = true;
+        } else if (yi3Var.G || !rebVar.K(yi3Var.F)) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (rebVar.J(((wi3) arrayList.get(i3)).c)) {
+                    arrayList2.add(Long.valueOf(((wi3) arrayList.get(i3)).c));
+                } else if (i3 <= i) {
+                    i--;
+                }
+            }
+            z2 = false;
+            z3 = false;
+        } else {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                long j2 = ((wi3) arrayList.get(i4)).c;
+                if (!yi3Var.G && rebVar.K(j2)) {
+                    arrayList2.add(Long.valueOf(j2));
+                }
+                if (j2 == yi3Var.F) {
+                    i = arrayList2.size() - 1;
+                }
+            }
+            z2 = false;
+            z3 = true;
+        }
+        zkb orCreateStoryViewer = bm3Var.getOrCreateStoryViewer();
+        orCreateStoryViewer.t(new gu((Object) zi3Var, this.b, (byte) 13));
+        Context context = zi3Var.getContext();
+        zeb a = zeb.a(zi3Var.h);
+        a.e = new c61((byte) 4, zi3Var, z2);
+        a.f = zi3Var.b == 1;
+        a.h = z3;
+        a.n = z2;
+        a.r = true;
+        orCreateStoryViewer.K(context, null, arrayList2, i, null, null, a, false);
+    }
+
+    private final void g() {
+        bm3 bm3Var = (bm3) this.c;
+        v40 v40Var = (v40) this.d;
+        if (bm3Var.H.bot_admin_rights == null) {
+            v40Var.run();
+        } else {
+            bm3Var.getMessagesController().e5(-this.b, bm3Var.getMessagesController().X1(Long.valueOf(bm3Var.I)), bm3Var.H.bot_admin_rights, null, false, bm3Var, true, true, null, v40Var, new nv2(v40Var, (byte) 24));
+        }
+    }
+
+    private final void h() {
+        a35 a35Var = (a35) this.c;
+        glc glcVar = (glc) this.d;
+        e S = LaunchActivity.S();
+        if (S == null) {
+            return;
+        }
+        a35Var.dismiss();
+        if (glcVar != null) {
+            glcVar.a(Boolean.FALSE);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.b);
+        bundle.putBoolean("open_gifts", true);
+        S.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    private final void i() {
+        xe5 xe5Var = (xe5) this.c;
+        TLRPC.Updates updates = (TLRPC.Updates) this.d;
+        xe5Var.getClass();
+        TLRPC.Update update = updates.update;
+        int i = 0;
+        if (update instanceof TL_update.TL_updateNewMessage) {
+            TLRPC.Message message = ((TL_update.TL_updateNewMessage) update).message;
+            if (message != null && (message.action instanceof TLRPC.TL_messageActionConferenceCall)) {
+                i = message.id;
+            }
+        } else if (update instanceof TL_update.TL_updateMessageID) {
+            i = ((TL_update.TL_updateMessageID) update).id;
+        } else if (updates.updates != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= updates.updates.size()) {
+                    break;
+                }
+                TLRPC.Update update2 = updates.updates.get(i2);
+                if (update2 instanceof TL_update.TL_updateNewMessage) {
+                    TLRPC.Message message2 = ((TL_update.TL_updateNewMessage) update2).message;
+                    if (message2 != null && (message2.action instanceof TLRPC.TL_messageActionConferenceCall)) {
+                        i = message2.id;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    if (update2 instanceof TL_update.TL_updateMessageID) {
+                        i = ((TL_update.TL_updateMessageID) update2).id;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+        }
+        ue2 ue2Var = xe5Var.P2;
+        if (ue2Var == null || i == 0) {
+            return;
+        }
+        HashMap hashMap = ue2Var.k;
+        Long valueOf = Long.valueOf(this.b);
+        te2 te2Var = new te2();
+        te2Var.a = i;
+        te2Var.b = true;
+        te2Var.c = System.currentTimeMillis();
+        hashMap.put(valueOf, te2Var);
+        xe5Var.y0(true);
+    }
+
+    private final void j() {
+        ((y16) this.c).Jd(this.b, (TLRPC.Chat) this.d);
+    }
+
+    private final void k() {
+        LaunchActivity launchActivity = (LaunchActivity) this.c;
+        Long l = (Long) this.d;
+        e S = LaunchActivity.S();
+        if (S != null) {
+            kw1 ga = kw1.ga(l.longValue());
+            S.presentFragment(ga);
+            TLRPC.Chat M0 = xi7.s1(launchActivity.P).M0(Long.valueOf(-l.longValue()));
+            if (M0 != null) {
+                bm.g3(new r66(ga, this.b, M0, (byte) 0), 250L);
+            }
+        }
+    }
+
+    private final void l() {
+        LaunchActivity launchActivity = (LaunchActivity) this.c;
+        c76 c76Var = (c76) this.d;
+        String str = LaunchActivity.C1;
+        bm.f3(new ry5(launchActivity, ml7.a0(launchActivity.P).i0(this.b), c76Var, (byte) 9));
+    }
+
+    private final void m() {
+        qi6 qi6Var = (qi6) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        if (qi6Var.F != null) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            byte b = 0;
+            int i = 0;
+            while (i < messages_messages.messages.size()) {
+                if (!(messages_messages.messages.get(i).media instanceof TLRPC.TL_messageMediaGeoLive)) {
+                    messages_messages.messages.remove(i);
+                    i--;
+                }
+                i++;
+            }
+            qi6Var.getMessagesStorage().o1(messages_messages.users, messages_messages.chats, true, true);
+            qi6Var.getMessagesController().k4(messages_messages.users, false);
+            qi6Var.getMessagesController().d4(messages_messages.chats, false);
+            wn6 wn6Var = qi6Var.getLocationController().c;
+            ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+            long j = this.b;
+            wn6Var.k(j, arrayList);
+            qi6Var.getNotificationCenter().k(dv7.K4, Long.valueOf(j));
+            qi6Var.k0(messages_messages.messages);
+            qi6Var.getLocationController().j(qi6Var.m0);
+            if (qi6Var.Q0 == null) {
+                zh6 zh6Var = new zh6(qi6Var, b);
+                qi6Var.Q0 = zh6Var;
+                bm.g3(zh6Var, 5000L);
+            }
+        }
+    }
+
+    /*  JADX ERROR: Type inference failed
+        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
+        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
+        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
+        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
+        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
+        */
+    @Override // java.lang.Runnable
+    public final void run() {
+        /*
+            Method dump skipped, instructions count: 1950
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: tg2.run():void");
+    }
+
+    public /* synthetic */ tg2(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

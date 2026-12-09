@@ -1,102 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class hef {
-    public static Context a;
-    public static l6e b;
-
-    public static l6e a(Context context) {
-        l6e l6eVar;
-        r4f.h(context);
-        Log.d("hef", "preferredRenderer: null");
-        l6e l6eVar2 = b;
-        if (l6eVar2 != null) {
-            return l6eVar2;
+    public static int a(int i, byte[] bArr, int i2, int i3, rod rodVar) {
+        if ((i >>> 3) == 0) {
+            throw new syd("Protocol message contained an invalid tag (zero).");
         }
-        int i = b55.e;
-        int c = b55.c(context, 13400000);
-        if (c != 0) {
-            throw new a55(c);
+        int i4 = i & 7;
+        if (i4 == 0) {
+            return e(bArr, i2, rodVar);
         }
-        Log.i("hef", "Making Creator dynamically");
-        ClassLoader classLoader = b(context).getClassLoader();
-        try {
-            r4f.h(classLoader);
-            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
-            try {
-                try {
-                    IBinder iBinder = (IBinder) loadClass.newInstance();
-                    if (iBinder == null) {
-                        l6eVar = null;
-                    } else {
-                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
-                        l6eVar = queryLocalInterface instanceof l6e ? (l6e) queryLocalInterface : new l6e(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
-                    }
-                    b = l6eVar;
-                    try {
-                        Context b2 = b(context);
-                        b2.getClass();
-                        px7 px7Var = new px7(b2.getResources());
-                        Parcel R = l6eVar.R();
-                        wtd.c(R, px7Var);
-                        R.writeInt(12451000);
-                        l6eVar.V(R, 6);
-                        return b;
-                    } catch (RemoteException e) {
-                        i8d.j(e);
-                        return null;
-                    }
-                } catch (InstantiationException unused) {
-                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
-                }
-            } catch (IllegalAccessException unused2) {
-                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
+        if (i4 == 1) {
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            return d(bArr, i2, rodVar) + rodVar.a;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                return i2 + 4;
             }
-        } catch (ClassNotFoundException unused3) {
-            fpb.c("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
-            return null;
+            throw new syd("Protocol message contained an invalid tag (zero).");
         }
+        int i5 = (i & (-8)) | 4;
+        int i6 = 0;
+        while (i2 < i3) {
+            i2 = d(bArr, i2, rodVar);
+            i6 = rodVar.a;
+            if (i6 == i5) {
+                break;
+            }
+            i2 = a(i6, bArr, i2, i3, rodVar);
+        }
+        if (i2 > i3 || i6 != i5) {
+            throw syd.b();
+        }
+        return i2;
     }
 
-    public static Context b(Context context) {
-        Context context2;
-        Context context3 = a;
-        if (context3 != null) {
-            return context3;
+    public static int b(int i, byte[] bArr, int i2, int i3, zbe zbeVar, rod rodVar) {
+        if ((i >>> 3) == 0) {
+            throw new syd("Protocol message contained an invalid tag (zero).");
         }
-        context.getApplicationContext();
-        try {
-            context2 = dv3.c(context, dv3.b, "com.google.android.gms.maps_dynamite").a;
-        } catch (Exception e) {
-            try {
-                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
-                    Log.e("hef", "Failed to load maps module, use pre-Chimera", e);
-                    int i = b55.e;
-                    context2 = context.createPackageContext("com.google.android.gms", 3);
-                } else {
-                    try {
-                        Log.d("hef", "Attempting to load maps_dynamite again.");
-                        context2 = dv3.c(context, dv3.b, "com.google.android.gms.maps_dynamite").a;
-                    } catch (Exception e2) {
-                        Log.e("hef", "Failed to load maps module, use pre-Chimera", e2);
-                        int i2 = b55.e;
-                        context2 = context.createPackageContext("com.google.android.gms", 3);
-                    }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int e = e(bArr, i2, rodVar);
+            zbeVar.a(i, Long.valueOf(rodVar.b));
+            return e;
+        }
+        if (i4 == 1) {
+            zbeVar.a(i, Long.valueOf(h(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int d = d(bArr, i2, rodVar);
+            int i5 = rodVar.a;
+            zbeVar.a(i, i5 == 0 ? brd.c : brd.i(d, i5, bArr));
+            return d + i5;
+        }
+        if (i4 != 3) {
+            if (i4 != 5) {
+                throw new syd("Protocol message contained an invalid tag (zero).");
+            }
+            zbeVar.a(i, Integer.valueOf(f(i2, bArr)));
+            return i2 + 4;
+        }
+        zbe b = zbe.b();
+        int i6 = (i & (-8)) | 4;
+        int i7 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int d2 = d(bArr, i2, rodVar);
+            int i8 = rodVar.a;
+            if (i8 == i6) {
+                i7 = i8;
+                i2 = d2;
+                break;
+            }
+            i2 = b(i8, bArr, d2, i3, b, rodVar);
+            i7 = i8;
+        }
+        if (i2 > i3 || i7 != i6) {
+            throw syd.b();
+        }
+        zbeVar.a(i, b);
+        return i2;
+    }
+
+    public static int c(int i, byte[] bArr, int i2, rod rodVar) {
+        int i3;
+        int i4 = i & dv7.K1;
+        int i5 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            i3 = b << 7;
+        } else {
+            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
+            int i7 = i2 + 2;
+            byte b2 = bArr[i5];
+            if (b2 >= 0) {
+                rodVar.a = i6 | (b2 << 14);
+                return i7;
+            }
+            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
+            i5 = i2 + 3;
+            byte b3 = bArr[i7];
+            if (b3 >= 0) {
+                i3 = b3 << 21;
+            } else {
+                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
+                int i9 = i2 + 4;
+                byte b4 = bArr[i5];
+                if (b4 >= 0) {
+                    rodVar.a = i8 | (b4 << 28);
+                    return i9;
                 }
-            } catch (PackageManager.NameNotFoundException unused) {
-                context2 = null;
+                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
+                while (true) {
+                    int i11 = i9 + 1;
+                    if (bArr[i9] >= 0) {
+                        rodVar.a = i10;
+                        return i11;
+                    }
+                    i9 = i11;
+                }
             }
         }
-        a = context2;
-        return context2;
+        rodVar.a = i4 | i3;
+        return i5;
+    }
+
+    public static int d(byte[] bArr, int i, rod rodVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return c(b, bArr, i2, rodVar);
+        }
+        rodVar.a = b;
+        return i2;
+    }
+
+    public static int e(byte[] bArr, int i, rod rodVar) {
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            rodVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        rodVar.b = j2;
+        return i3;
+    }
+
+    public static int f(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int g(byte[] bArr, int i, rod rodVar) {
+        int d = d(bArr, i, rodVar);
+        int i2 = rodVar.a;
+        if (i2 == 0) {
+            rodVar.c = "";
+            return d;
+        }
+        int i3 = d + i2;
+        if (!hee.a.b(bArr, d, i3)) {
+            throw new syd("Protocol message had invalid UTF-8.");
+        }
+        rodVar.c = new String(bArr, d, i2, bxd.a);
+        return i3;
+    }
+
+    public static long h(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int i(byte[] bArr, int i, rod rodVar) {
+        int d = d(bArr, i, rodVar);
+        int i2 = rodVar.a;
+        if (i2 == 0) {
+            rodVar.c = brd.c;
+            return d;
+        }
+        rodVar.c = brd.i(d, i2, bArr);
+        return d + i2;
     }
 }

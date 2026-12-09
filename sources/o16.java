@@ -1,26 +1,18 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface o16 extends n16 {
-    Object call(Object... objArr);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class o16 extends yf9 {
+    public final /* synthetic */ r16 a;
 
-    Object callBy(Map map);
+    public o16(r16 r16Var) {
+        this.a = r16Var;
+    }
 
-    List getParameters();
-
-    t16 getReturnType();
-
-    List getTypeParameters();
-
-    u16 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.C0();
+    }
 }

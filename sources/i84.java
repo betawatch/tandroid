@@ -1,37 +1,20 @@
 // default package
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import android.system.Os;
+import java.io.FileDescriptor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface i84 {
-    Map c(byte[] bArr);
+public abstract class i84 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
+    }
 
-    h84 e();
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
+    }
 
-    void f(in6 in6Var);
-
-    tu4 g(byte[] bArr);
-
-    byte[] i();
-
-    void k(byte[] bArr, byte[] bArr2);
-
-    void m(byte[] bArr);
-
-    byte[] o(byte[] bArr, byte[] bArr2);
-
-    void q(byte[] bArr);
-
-    void release();
-
-    g84 s(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int t();
-
-    void u(byte[] bArr, cn8 cn8Var);
-
-    boolean z(String str, byte[] bArr);
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
+    }
 }

@@ -1,42 +1,84 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface hm1 {
-    void D(long j);
+public abstract /* synthetic */ class hm1 {
+    public static void a(enb enbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            enbVar.a(view.getUniqueDrawingId());
+        } else {
+            enbVar.b = true;
+        }
+    }
 
-    void I(km1 km1Var);
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
 
-    void W(km1 km1Var);
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
 
-    long a();
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
+    }
 
-    long c();
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
 
-    void e0(km1 km1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
 
-    boolean f();
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
 
-    void h(km1 km1Var);
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
 
-    boolean h0(km1 km1Var, float f, float f2);
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
 
-    void j(km1 km1Var, String str);
+    public static /* synthetic */ void j() {
+    }
 
-    void l(km1 km1Var, int i, int i2);
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
 
-    void n(km1 km1Var);
+    public static /* synthetic */ void l() {
+    }
 
-    void p(km1 km1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("debug");
+    }
 
-    e v();
+    public static /* synthetic */ void n() {
+    }
 
-    void w(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
 
-    void x(km1 km1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    public static /* synthetic */ void p() {
+    }
 
-    void y(km1 km1Var, int i);
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("glass-fade-content");
+    }
 }

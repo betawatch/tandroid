@@ -1,38 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class e6a {
-    public static final e6a c = new e6a(0, 0);
-    public final long a;
-    public final long b;
+import android.view.View;
 
-    public e6a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e6a implements gz7, vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h6a b;
+
+    public /* synthetic */ e6a(h6a h6aVar, byte b) {
+        this.a = b;
+        this.b = h6aVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // gz7
+    public final sbd f0(View view, sbd sbdVar) {
+        yv5 I0 = bm.I0(sbdVar, false);
+        h6a h6aVar = this.b;
+        h6aVar.e = I0;
+        h6aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
+        h6aVar.b.requestLayout();
+        return sbd.b;
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        h6a h6aVar = this.b;
+        switch (b) {
+            case 1:
+                de deVar2 = h6aVar.d0;
+                if (deVar2 != null) {
+                    deVar2.dismiss();
+                    break;
+                }
+                break;
+            default:
+                de deVar3 = h6aVar.d0;
+                if (deVar3 != null) {
+                    deVar3.dismiss();
+                    h6aVar.d0 = null;
+                }
+                h6aVar.dismiss();
+                break;
         }
-        if (obj != null && e6a.class == obj.getClass()) {
-            e6a e6aVar = (e6a) obj;
-            if (this.a == e6aVar.a && this.b == e6aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return ez6.p(sb, this.b, "]");
     }
 }

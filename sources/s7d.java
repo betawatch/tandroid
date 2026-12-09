@@ -1,15 +1,18 @@
 // default package
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface s7d {
-    String[] P0();
+public final class s7d {
+    public final nv2 a;
+    public final u59 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public s7d(nv2 nv2Var, u59 u59Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = nv2Var;
+        this.b = u59Var;
+        this.c = requestTimeDelegate;
+    }
 }

@@ -1,53 +1,47 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ksc implements n4 {
-    public final /* synthetic */ msc a;
+public final class ksc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ msc c;
 
-    public ksc(msc mscVar) {
-        this.a = mscVar;
+    public ksc(msc mscVar, float f, float f2) {
+        this.c = mscVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    public final void a() {
-        msc mscVar = this.a;
-        if (mscVar.p0 != 17) {
-            if (mscVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                mscVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    mscVar.i(new unc(this, (byte) 7));
-                    return;
-                }
-                return;
-            }
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        msc mscVar = this.c;
+        if (mscVar.Q) {
+            mscVar.N = false;
+            mscVar.requestLayout();
+            return false;
         }
-        Intent intent = new Intent(mscVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", mscVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", mscVar.U0);
-        intent.putExtra("can_video_call", mscVar.U0);
-        intent.putExtra("account", mscVar.a);
-        try {
-            mscVar.b.startService(intent);
-        } catch (Throwable th) {
-            if4.g(th, true);
+        ValueAnimator valueAnimator = mscVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    public final void b() {
-        msc mscVar = this.a;
-        if (mscVar.p0 == 17) {
-            mscVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            mscVar.u0.b();
-        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(mscVar.K, 0.0f);
+        mscVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(mscVar.f0);
+        mscVar.e0.setDuration(300L);
+        mscVar.e0.start();
+        float measuredWidth = this.a - ((mscVar.getMeasuredWidth() - (mscVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((mscVar.getMeasuredHeight() - (mscVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        mscVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        mscVar.setTranslationX(measuredWidth);
+        mscVar.setTranslationY(measuredHeight);
+        mscVar.setScaleX(0.23f);
+        mscVar.setScaleY(0.23f);
+        mscVar.animate().setListener(null).cancel();
+        mscVar.animate().setListener(new tcb(this, (byte) 26)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(t63.f).start();
+        return false;
     }
 }

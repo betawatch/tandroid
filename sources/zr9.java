@@ -1,210 +1,236 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.Shader;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zr9 extends cr9 {
-    public final fs9 Z;
-    public final fs9[] a0;
+public final class zr9 extends xr9 {
+    public final yr9[] Z;
+    public final int a0;
     public int b0;
-    public LinearGradient c0;
-    public final Matrix d0;
-    public final Paint e0;
+    public yr9 c0;
+    public yr9 d0;
+    public final bl2 e0;
 
-    public zr9(gs9 gs9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(gs9Var, rect, i);
-        this.d0 = new Matrix();
-        this.e0 = new Paint(1);
-        fs9 fs9Var = new fs9(gs9Var, spannableStringBuilder, this.c);
-        this.Z = fs9Var;
-        this.a0 = new fs9[]{fs9Var};
+    public zr9(bt9 bt9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(bt9Var, rect, i);
+        this.b0 = -1;
+        this.e0 = new bl2(new n19(this, (byte) 7));
+        this.Z = new yr9[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            yr9[] yr9VarArr = this.Z;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            yr9VarArr[i2] = new yr9(bt9Var, i, bt9Var.l(pageButton.text, bt9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, rpb.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new o39(this, (byte) 25));
+        }
+        if (pageblockbuttonrow.align_left) {
+            this.a0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.a0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.a0 = 2;
+        } else {
+            this.a0 = 4;
+        }
+        l0(k0());
     }
 
-    @Override // cr9
+    @Override // xr9
     public final int J() {
+        yr9[] yr9VarArr = this.Z;
+        int M = yr9VarArr.length == 0 ? bm.M(this.a.M + 18) : yr9VarArr[0].d();
         Rect rect = this.b;
-        return this.Z.b.getHeight() + rect.top + rect.bottom;
+        return bm.M(4.333f) + rect.top + M + rect.bottom;
     }
 
-    @Override // cr9
-    public final int K() {
-        Rect rect = this.b;
-        return this.Z.q() + rect.left + rect.right;
-    }
-
-    @Override // cr9
+    @Override // xr9
     public final int L() {
         Rect rect = this.b;
-        return this.Z.r() + rect.left + rect.right;
+        return k0() + rect.left + rect.right;
     }
 
-    @Override // cr9
-    public final dub[] M() {
-        return this.a0;
+    @Override // xr9
+    public final boolean R() {
+        return this.d0 != null;
     }
 
-    @Override // cr9
+    @Override // xr9
     public final void U() {
-        this.Z.k(this.Y);
+        for (yr9 yr9Var : this.Z) {
+            yr9Var.a(this.Y);
+        }
     }
 
-    @Override // cr9
+    @Override // xr9
     public final void W() {
-        this.Z.h(this.Y);
-    }
-
-    @Override // cr9
-    public final void X(Canvas canvas) {
-        fs9 fs9Var = this.Z;
-        int i = fs9Var.f;
-        gs9 gs9Var = this.a;
-        canvas.saveLayerAlpha(0.0f, 0.0f, gs9Var.C, J(), yt7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            fs9Var.c = (this.b.left + j0) - i;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-        }
-        fs9Var.d(canvas, fs9Var.T);
-        if (gs9Var.E()) {
-            canvas.save();
-            canvas.translate(-i, 0.0f);
-            um.drawAnimatedEmojis(canvas, fs9Var.b, fs9Var.F, 0.0f, fs9Var.x, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-        }
-        if (j0 != 0) {
-            canvas.restore();
-        }
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, gs9Var.C, J(), this.e0);
-        canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
+        for (yr9 yr9Var : this.Z) {
+            yr9Var.a.h(this.Y);
         }
     }
 
-    @Override // cr9
-    public final void Y(Canvas canvas, int i, float f) {
-        fs9 fs9Var = this.Z;
-        int i2 = fs9Var.f;
-        gs9 gs9Var = this.a;
-        int i3 = gs9Var.C;
-        TextPaint textPaint = gs9Var.w;
-        canvas.saveLayerAlpha(0.0f, 0.0f, i3, J(), yt7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            fs9Var.c = (this.b.left + j0) - i2;
-        }
-        canvas.save();
-        canvas.translate(j0 - i2, 0.0f);
-        int color = textPaint.getColor();
-        textPaint.setColor(-1);
-        textPaint.linkColor = svb.w0(gs9Var.D() ? svb.Yc : svb.Xc, gs9Var.D);
-        nn7.b(canvas, fs9Var.b, i, f, new bf8((Object) this, (Object) this.Y, (byte) 23));
-        canvas.restore();
-        textPaint.setColor(color);
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, gs9Var.C, J(), this.e0);
-        canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // cr9
+    @Override // xr9
     public final boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        fs9 fs9Var = this.Z;
-        if (j0 == 0) {
-            return fs9Var.t(motionEvent);
-        }
-        motionEvent.offsetLocation(-j0, 0.0f);
-        boolean t = fs9Var.t(motionEvent);
-        motionEvent.offsetLocation(j0, 0.0f);
-        return t;
-    }
-
-    @Override // cr9, ln7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // cr9
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            fs9 fs9Var = this.Z;
-            fs9Var.c = (i + j0) - fs9Var.f;
-        }
-    }
-
-    public final int j0() {
-        gs9 gs9Var = this.a;
-        if (!gs9Var.H()) {
-            return 0;
-        }
-        int M = (gs9Var.C + gs9Var.T) - ul.M(14.0f);
-        Rect rect = this.b;
-        return ((M - rect.right) - rect.left) - this.Z.r();
-    }
-
-    public final void k0() {
-        gs9 gs9Var = this.a;
-        int w0 = svb.w0(gs9Var.D() ? svb.Wc : svb.Vc, gs9Var.D);
-        if (this.c0 == null || this.b0 != w0) {
-            this.b0 = w0;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{svb.r1(0.7f, w0), svb.r1(0.25f, w0), svb.r1(0.7f, w0)}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.REPEAT);
-            this.c0 = linearGradient;
-            Paint paint = this.e0;
-            paint.setShader(linearGradient);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // cr9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        cr9.n(spannableStringBuilder, this.Z, this.a0);
-    }
-
-    @Override // cr9
-    public final boolean t(Canvas canvas, ColorFilter colorFilter) {
-        return false;
-    }
-
-    @Override // cr9
-    public final boolean v(CharacterStyle characterStyle, int i, uq9 uq9Var) {
-        if (!this.Z.o(characterStyle, uq9Var)) {
+        View view = this.Y;
+        if (view == null) {
             return false;
         }
+        return this.e0.a(view, motionEvent);
+    }
+
+    public final yr9 j0(float f, float f2) {
+        n0();
+        yr9[] yr9VarArr = this.Z;
+        int M = yr9VarArr.length == 0 ? bm.M(this.a.M + 18) : yr9VarArr[0].d();
+        float J = (J() - M) / 2.0f;
+        if (f2 < J || f2 > J + M) {
+            return null;
+        }
+        for (yr9 yr9Var : yr9VarArr) {
+            if (f >= yr9Var.d && f <= r1 + yr9Var.e) {
+                return yr9Var;
+            }
+        }
+        return null;
+    }
+
+    public final int k0() {
+        yr9[] yr9VarArr = this.Z;
+        int length = yr9VarArr.length;
+        if (length == 0) {
+            return 0;
+        }
+        int M = (length - 1) * bm.M(7.0f);
+        for (yr9 yr9Var : yr9VarArr) {
+            M += yr9Var.i();
+        }
+        return Math.min(this.c, M);
+    }
+
+    public final void l0(int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        this.b0 = i;
+        yr9[] yr9VarArr = this.Z;
+        int length = yr9VarArr.length;
+        if (length != 0) {
+            int M = bm.M(7.0f);
+            int i5 = (length - 1) * M;
+            int max = Math.max(0, i - i5);
+            int i6 = 0;
+            for (yr9 yr9Var : yr9VarArr) {
+                int i7 = yr9Var.i();
+                yr9Var.e = i7;
+                i6 += i7;
+            }
+            int i8 = this.a0;
+            if (i6 > max) {
+                int i9 = 0;
+                for (yr9 yr9Var2 : yr9VarArr) {
+                    i9 += yr9Var2.e - yr9Var2.f();
+                }
+                if (i9 <= 0) {
+                    for (yr9 yr9Var3 : yr9VarArr) {
+                        yr9Var3.e = yr9Var3.f();
+                    }
+                } else {
+                    int min = Math.min(i6 - max, i9);
+                    int i10 = 0;
+                    int i11 = 0;
+                    while (i10 < yr9VarArr.length) {
+                        yr9 yr9Var4 = yr9VarArr[i10];
+                        int f = yr9Var4.e - yr9Var4.f();
+                        if (i10 == yr9VarArr.length - 1) {
+                            i4 = min - i11;
+                            i3 = i10;
+                        } else {
+                            i3 = i10;
+                            i4 = (int) ((min * f) / i9);
+                        }
+                        int min2 = Math.min(i4, f);
+                        yr9Var4.e -= min2;
+                        i11 += min2;
+                        i10 = i3 + 1;
+                    }
+                }
+            } else if (i8 == 4) {
+                boolean[] zArr = new boolean[yr9VarArr.length];
+                int length2 = yr9VarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i12 = max / length2;
+                    z = false;
+                    for (int i13 = 0; i13 < yr9VarArr.length; i13++) {
+                        if (!zArr[i13] && (i2 = yr9VarArr[i13].e) > i12) {
+                            zArr[i13] = true;
+                            max -= i2;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i14 = max / length2;
+                    int i15 = max - (length2 * i14);
+                    for (int i16 = 0; i16 < yr9VarArr.length; i16++) {
+                        if (!zArr[i16]) {
+                            int i17 = i15 - 1;
+                            yr9VarArr[i16].e = (i15 > 0 ? 1 : 0) + i14;
+                            i15 = i17;
+                        }
+                    }
+                }
+            }
+            for (yr9 yr9Var5 : yr9VarArr) {
+                i5 += yr9Var5.e;
+            }
+            int F = js8.F(i8);
+            int i18 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
+            for (yr9 yr9Var6 : yr9VarArr) {
+                yr9Var6.d = i18;
+                i18 += yr9Var6.e + M;
+            }
+        }
+    }
+
+    public final void m0(yr9 yr9Var) {
+        yr9 yr9Var2 = this.c0;
+        if (yr9Var2 != yr9Var) {
+            if (yr9Var2 != null) {
+                yr9Var2.n(false);
+            }
+            this.c0 = yr9Var;
+            if (yr9Var != null) {
+                yr9Var.n(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        bt9 bt9Var = this.a;
+        int i = bt9Var.C;
+        int i2 = bt9Var.S;
+        int i3 = ((i + i2) + bt9Var.T) - (i2 << 1);
         Rect rect = this.b;
-        uq9Var.e = (j0() + rect.left) - r0.f;
-        uq9Var.f = i + rect.top;
-        return true;
+        int max = Math.max(0, (i3 - rect.left) - rect.right);
+        if (this.b0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override // xr9
+    public final void r(Canvas canvas) {
+        n0();
+        for (yr9 yr9Var : this.Z) {
+            canvas.save();
+            canvas.translate(yr9Var.d, Math.round((J() - yr9Var.d()) / 2.0f));
+            yr9Var.b(canvas);
+            canvas.restore();
+        }
     }
 }

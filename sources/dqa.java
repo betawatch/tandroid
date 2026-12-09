@@ -1,146 +1,29 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class dqa {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public int t;
-    public int u;
-    public boolean v;
-    public boolean w;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final ArrayList s = new ArrayList();
-    public final we9 x = new we9();
+public class dqa extends hf9 implements xeb {
+    public int g3;
+    public int h3;
+    public int i3;
+    public int j3;
+    public boolean k3;
 
-    public final boolean a(k97 k97Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int f1 = k97Var.f1();
-        String str = k97Var.Y;
-        if (sparseArray.indexOfKey(f1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
-            }
-        }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, k97Var);
-            arrayList3.add(0, k97Var);
+    @Override // xeb
+    public final void b(int[] iArr) {
+        if (this.k3) {
+            iArr[0] = getPaddingTop() - bm.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
         } else {
-            arrayList.add(k97Var);
-            arrayList3.add(k97Var);
-        }
-        sparseArrayArr[i].put(k97Var.f1(), k97Var);
-        int[] iArr = this.j;
-        if (z2) {
-            iArr[i] = Math.max(k97Var.f1(), iArr[i]);
-            this.k = Math.min(k97Var.f1(), this.k);
-        } else if (k97Var.f1() > 0) {
-            iArr[i] = Math.min(k97Var.f1(), iArr[i]);
-            this.k = Math.max(k97Var.f1(), this.k);
-        }
-        if (!this.v && k97.L4(k97Var.k)) {
-            this.v = true;
-        }
-        if (!this.w && k97.S3(k97Var.k)) {
-            this.w = true;
-        }
-        return true;
-    }
-
-    public final k97 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        k97 k97Var = (k97) sparseArrayArr[i2].get(i);
-        if (k97Var == null) {
-            return null;
-        }
-        String str = k97Var.Y;
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            return null;
-        }
-        arrayList.remove(k97Var);
-        this.a.remove(k97Var);
-        sparseArrayArr[i2].remove(k97Var.f1());
-        if (arrayList.isEmpty()) {
-            hashMap.remove(str);
-            this.c.remove(str);
-        }
-        int[] iArr = this.f;
-        int i3 = iArr[i2] - 1;
-        iArr[i2] = i3;
-        if (i3 < 0) {
-            iArr[i2] = 0;
-        }
-        return k97Var;
-    }
-
-    public final ArrayList c() {
-        return this.r ? this.s : this.a;
-    }
-
-    public final int d() {
-        return this.r ? this.t : this.m;
-    }
-
-    public final int e() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
-    }
-
-    public final void f(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        k97 k97Var = (k97) sparseArrayArr[i].get(i2);
-        if (k97Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, k97Var);
-            k97Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
+            iArr[0] = (getPaddingTop() - bm.M(2.0f)) - this.i3;
+            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.j3;
         }
     }
 
-    public final void g(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            if (z) {
-                this.t = this.m;
-                this.u = this.n;
-                ArrayList arrayList = this.s;
-                arrayList.clear();
-                arrayList.addAll(this.a);
-            }
-        }
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.g3 = i2;
+        this.h3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

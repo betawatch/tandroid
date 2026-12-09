@@ -1,286 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.LinkedHashMap;
-import java.util.concurrent.Executor;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class q43 extends s43 {
-    public final Context e;
-    public j43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final s33 i;
+public final class q43 extends c4 {
+    public static final Parcelable.Creator<q43> CREATOR = new p41((byte) 13);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public q43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new s33(this, new Handler(Looper.getMainLooper()), (byte) 1);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x016f A[Catch: JSONException -> 0x0190, all -> 0x0199, TryCatch #2 {JSONException -> 0x0190, blocks: (B:62:0x00fe, B:64:0x0105, B:66:0x010c, B:67:0x0119, B:69:0x011d, B:70:0x0122, B:73:0x0128, B:74:0x012d, B:76:0x0131, B:79:0x013b, B:82:0x016f, B:83:0x0172, B:85:0x0176, B:88:0x0180, B:90:0x0142, B:99:0x0165, B:100:0x016c), top: B:61:0x00fe, outer: #1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0176 A[Catch: JSONException -> 0x0190, all -> 0x0199, TryCatch #2 {JSONException -> 0x0190, blocks: (B:62:0x00fe, B:64:0x0105, B:66:0x010c, B:67:0x0119, B:69:0x011d, B:70:0x0122, B:73:0x0128, B:74:0x012d, B:76:0x0131, B:79:0x013b, B:82:0x016f, B:83:0x0172, B:85:0x0176, B:88:0x0180, B:90:0x0142, B:99:0x0165, B:100:0x016c), top: B:61:0x00fe, outer: #1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x017e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zy4 d(isa isaVar) {
-        a73 a73Var;
-        f60 f60Var;
-        b60 b60Var;
-        String jSONObject;
-        v49 v49Var = isaVar.r;
-        String str = isaVar.h;
-        String str2 = isaVar.a;
-        String str3 = isaVar.f;
-        if (str3 != null) {
-            str2.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_ID", str2);
-            bundle.putString("androidx.credentials.BUNDLE_KEY_PASSWORD", str3);
-            a73Var = new a73(str3, bundle, (byte) 2);
-        } else {
-            boolean z = false;
-            JSONObject jSONObject2 = null;
-            if (str != null) {
-                str2.getClass();
-                String str4 = isaVar.b;
-                if (str4 == null) {
-                    str4 = null;
-                }
-                String str5 = isaVar.c;
-                if (str5 == null) {
-                    str5 = null;
-                }
-                String str6 = isaVar.d;
-                if (str6 == null) {
-                    str6 = null;
-                }
-                String str7 = isaVar.n;
-                if (str7 == null) {
-                    str7 = null;
-                }
-                Uri uri = isaVar.e;
-                if (uri == null) {
-                    uri = null;
-                }
-                str2.getClass();
-                str.getClass();
-                Bundle bundle2 = new Bundle();
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID", str2);
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN", str);
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_DISPLAY_NAME", str4);
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_FAMILY_NAME", str6);
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_GIVEN_NAME", str5);
-                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PHONE_NUMBER", str7);
-                bundle2.putParcelable("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PROFILE_PICTURE_URI", uri);
-                n45 n45Var = new n45("com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL", bundle2, (byte) 0);
-                if (str2.length() <= 0) {
-                    eg6.i("id should not be empty");
-                    throw null;
-                }
-                if (str.length() <= 0) {
-                    eg6.i("idToken should not be empty");
-                    throw null;
-                }
-                a73Var = n45Var;
-            } else if (v49Var != null) {
-                f60 f60Var2 = v49Var.f;
-                d60 d60Var = v49Var.e;
-                e60 e60Var = v49Var.d;
-                LinkedHashMap linkedHashMap = w49.a;
-                JSONObject jSONObject3 = new JSONObject();
-                if (e60Var != 0) {
-                    f60Var = e60Var;
-                } else if (d60Var != 0) {
-                    f60Var = d60Var;
-                } else {
-                    if (f60Var2 == null) {
-                        fpb.c("No response set.");
-                        return null;
-                    }
-                    f60Var = f60Var2;
-                }
-                if (f60Var instanceof f60) {
-                    f60 f60Var3 = f60Var;
-                    w64 w64Var = f60Var3.a;
-                    w64Var.getClass();
-                    String str8 = f60Var3.b;
-                    i1 i1Var = (i1) w49.a.get(w64Var);
-                    if (i1Var == null) {
-                        throw new cz4(new i1((byte) 26), f10.i("unknown fido gms exception - ", str8));
-                    }
-                    if (w64Var != w64.x || str8 == null || vkb.f(0, 2, str8, "Unable to get sync account") < 0) {
-                        throw new cz4(i1Var, str8);
-                    }
-                    throw new ty4("Passkey retrieval was cancelled by the user.");
-                }
-                if (f60Var instanceof d60) {
-                    try {
-                        sne sneVar = v49Var.c;
-                        try {
-                            JSONObject jSONObject4 = new JSONObject();
-                            if (sneVar != null && sneVar.p().length > 0) {
-                                jSONObject4.put("rawId", e1e.b(sneVar.p()));
-                            }
-                            String str9 = v49Var.n;
-                            if (str9 != null) {
-                                jSONObject4.put("authenticatorAttachment", str9);
-                            }
-                            String str10 = v49Var.b;
-                            if (str10 != null && f60Var2 == null) {
-                                jSONObject4.put(TeXSymbolParser.TYPE_ATTR, str10);
-                            }
-                            String str11 = v49Var.a;
-                            if (str11 != null) {
-                                jSONObject4.put("id", str11);
-                            }
-                            String str12 = "response";
-                            if (d60Var != 0) {
-                                jSONObject2 = d60Var.b();
-                            } else if (e60Var != 0) {
-                                jSONObject2 = e60Var.b();
-                            } else {
-                                if (f60Var2 != null) {
-                                    try {
-                                        jSONObject2 = new JSONObject();
-                                        jSONObject2.put("code", (int) f60Var2.a.a);
-                                        String str13 = f60Var2.b;
-                                        if (str13 != null) {
-                                            jSONObject2.put("message", str13);
-                                        }
-                                        str12 = "error";
-                                    } catch (JSONException e) {
-                                        throw new RuntimeException("Error encoding AuthenticatorErrorResponse to JSON object", e);
-                                    }
-                                }
-                                if (jSONObject2 != null) {
-                                    jSONObject4.put(str12, jSONObject2);
-                                }
-                                b60Var = v49Var.h;
-                                if (b60Var == null) {
-                                    jSONObject4.put("clientExtensionResults", b60Var.b());
-                                } else if (z) {
-                                    jSONObject4.put("clientExtensionResults", new JSONObject());
-                                }
-                                jSONObject = jSONObject4.toString();
-                                jSONObject.getClass();
-                            }
-                            z = true;
-                            if (jSONObject2 != null) {
-                            }
-                            b60Var = v49Var.h;
-                            if (b60Var == null) {
-                            }
-                            jSONObject = jSONObject4.toString();
-                            jSONObject.getClass();
-                        } catch (JSONException e2) {
-                            throw new RuntimeException("Error encoding PublicKeyCredential to JSON object", e2);
-                        }
-                    } catch (Throwable th) {
-                        throw new vy4("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
-                    }
-                } else {
-                    Log.e("PublicKeyUtility", "AuthenticatorResponse expected assertion response but got: ".concat(f60Var.getClass().getName()));
-                    jSONObject = jSONObject3.toString();
-                    jSONObject.getClass();
-                }
-                Bundle bundle3 = new Bundle();
-                bundle3.putString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON", jSONObject);
-                a73Var = new a73(jSONObject, bundle3, (byte) 3);
-            } else {
-                Log.w("BeginSignIn", "Credential returned but no google Id or password or passkey found");
-                a73Var = null;
-            }
-        }
-        if (a73Var != null) {
-            return new zy4(a73Var);
-        }
-        throw new vy4("When attempting to convert get response, null credential found", (byte) 2);
-    }
-
-    public final j43 e() {
-        j43 j43Var = this.f;
-        if (j43Var != null) {
-            return j43Var;
-        }
-        dw5.e("callback");
-        throw null;
-    }
-
-    public final Executor f() {
-        Executor executor = this.g;
-        if (executor != null) {
-            return executor;
-        }
-        dw5.e("executor");
-        throw null;
-    }
-
-    public final void g(yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var) {
-        yy4Var.getClass();
-        j43Var.getClass();
-        executor.getClass();
-        this.h = cancellationSignal;
-        this.f = j43Var;
-        this.g = executor;
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (g53.a(cancellationSignal)) {
+    public q43(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        boolean z = (rlb.h(str3) || rlb.h(str4)) ? false : true;
+        boolean z2 = !rlb.h(str) && str3.length() == 0 && str4.length() == 0;
+        if (z || z2) {
             return;
         }
-        Context context = this.e;
-        context.getClass();
-        byte b = 0;
-        ki0 ki0Var = new ki0(false);
-        hi0 hi0Var = new hi0(false, null, null, true, null, null, false);
-        ji0 ji0Var = new ji0(false, null, null);
-        ii0 ii0Var = new ii0(null, false);
-        PackageManager packageManager = context.getPackageManager();
-        packageManager.getClass();
-        long j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
-        ji0 ji0Var2 = ji0Var;
-        ii0 ii0Var2 = ii0Var;
-        boolean z = false;
-        for (l43 l43Var : yy4Var.a) {
-            if ((l43Var instanceof dz4) && !z) {
-                if (j >= 231815000) {
-                    LinkedHashMap linkedHashMap = w49.a;
-                    ii0Var2 = new ii0(((dz4) l43Var).e, true);
-                } else {
-                    LinkedHashMap linkedHashMap2 = w49.a;
-                    JSONObject jSONObject = new JSONObject(((dz4) l43Var).e);
-                    String optString = jSONObject.optString("rpId", "");
-                    optString.getClass();
-                    if (optString.length() == 0) {
-                        throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
-                    }
-                    ji0Var2 = new ji0(true, o5f.a(jSONObject), optString);
-                }
-                z = true;
-            }
-        }
-        boolean z2 = j > 241217000 ? yy4Var.b : false;
-        ugd a = eye.a(context);
-        new hi0(false, null, null, true, null, null, false);
-        li0 li0Var = new li0(ki0Var, hi0Var, a.l, false, 0, ji0Var2, ii0Var2, z2);
-        nrb b2 = orb.b();
-        b2.c = new eb4[]{new eb4("auth_api_credentials_begin_sign_in", 8L)};
-        b2.a = new n59(a, li0Var);
-        b2.b = false;
-        b2.d = (char) 1553;
-        a.e(0, b2.a()).addOnSuccessListener(new yv2(new o43(cancellationSignal, this, b), (byte) 7)).addOnFailureListener(new j92((Object) this, (Object) cancellationSignal, (byte) 13));
+        StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
+        j07.u(sb, "Either type: ", str, ", or requestType: ", str3);
+        jh6.j(j07.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+        throw null;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.b(parcel, 2, this.b);
+        r7f.b(parcel, 3, this.c);
+        r7f.l(parcel, 4, this.d);
+        r7f.l(parcel, 5, this.e);
+        r7f.l(parcel, 6, this.f);
+        r7f.s(parcel, r);
     }
 }

@@ -1,47 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class foc {
-    public static final foc d = new foc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public final /* synthetic */ class foc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    static {
-        String str = dkc.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    public /* synthetic */ foc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public foc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
+                break;
+            default:
+                videoPlayerHolderBase.lambda$loopBack$9();
+                break;
         }
-        if (obj instanceof foc) {
-            foc focVar = (foc) obj;
-            if (this.a == focVar.a && this.b == focVar.b && this.c == focVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((yt7.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public foc(int i, int i2) {
-        this(1.0f, i, i2);
     }
 }

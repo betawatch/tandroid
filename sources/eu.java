@@ -1,46 +1,32 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eu implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ut7 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eu implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ eu(qh7 qh7Var, long j, int i) {
-        this.d = qh7Var;
-        this.b = j;
-        this.c = i;
+    public /* synthetic */ eu(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ut7 ut7Var = this.d;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ul.e3(new nc7((o) ut7Var, tLObject, this.c, this.b, (byte) 2));
+                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             default:
-                qh7 qh7Var = (qh7) ut7Var;
-                qh7Var.m5.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oVar.a1 = floatValue;
+                oVar.r0.setTranslationY(((1.0f - floatValue) * bm.M(51.0f)) + oVar.q0);
                 break;
         }
-    }
-
-    public /* synthetic */ eu(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
     }
 }

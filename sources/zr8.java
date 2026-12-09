@@ -1,34 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zr8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gs8 b;
+import android.content.Context;
+import android.content.SharedPreferences;
 
-    public /* synthetic */ zr8(gs8 gs8Var, byte b) {
-        this.a = b;
-        this.b = gs8Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class zr8 extends s46 implements dv4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zr8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gs8 gs8Var = this.b;
+    @Override // dv4
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
         switch (b) {
             case 0:
-                q11.u(gs8Var.getContext(), "https://" + qh7.s1(gs8Var.P1).P2 + "/nft/" + gs8Var.u2.slug);
-                break;
-            case 1:
-                try {
-                    gs8Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                gs8Var.f2.c(gs8Var.B2);
-                break;
+                return vqe.a(context, ((String) ((c86) obj).a).concat(".preferences_pb"));
             default:
-                gs8Var.F2[0].setVisibility(8);
-                break;
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
     }
 }

@@ -1,21 +1,34 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class st implements Runnable {
+public final /* synthetic */ class st implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AnimatorSet b;
 
-    public /* synthetic */ st(AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = animatorSet;
+    public /* synthetic */ st(a8a a8aVar) {
+        this.a = (byte) 3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.start();
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        switch (this.a) {
+            case 0:
+                return o.J(windowInsets);
+            case 1:
+                return bz0.c(view, windowInsets);
+            case 2:
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
+            default:
+                return i9a.e(view, windowInsets);
+        }
+    }
+
+    public /* synthetic */ st(byte b) {
+        this.a = b;
     }
 }

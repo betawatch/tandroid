@@ -1,14 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class x17 extends v17 {
-    @Override // u17
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return cm1.f(context, str, bundle);
+public final class x17 {
+    public final d27 a;
+    public final w17 b;
+    public v17 c = v17.c;
+    public int d;
+    public long e;
+
+    public x17(d27 d27Var, w17 w17Var) {
+        this.a = d27Var;
+        this.b = w17Var;
     }
 }

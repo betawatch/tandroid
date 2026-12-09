@@ -1,34 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ksf extends c4 {
-    public static final Parcelable.Creator<ksf> CREATOR = new zsf((byte) 5);
-    public final boolean a;
+public abstract class ksf {
+    public static final jsf a = new jsf();
+    public static final jsf b;
 
-    public ksf(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        jsf jsfVar = null;
+        try {
+            jsfVar = (jsf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        return (obj instanceof ksf) && this.a == ((ksf) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a ? 1 : 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+        b = jsfVar;
     }
 }

@@ -1,20 +1,36 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class u16 {
-    public static final /* synthetic */ u16[] a = {new u16("PUBLIC", 0), new u16("PROTECTED", 1), new u16("INTERNAL", 2), new u16("PRIVATE", 3)};
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    u16 EF5;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z16 b;
+    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
+    public final /* synthetic */ long d;
 
-    public static u16 valueOf(String str) {
-        return (u16) Enum.valueOf(u16.class, str);
+    public /* synthetic */ u16(z16 z16Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
+        this.a = b;
+        this.b = z16Var;
+        this.c = tL_chatInviteJoinResultWebView;
+        this.d = j;
     }
 
-    public static u16[] values() {
-        return (u16[]) a.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
+        z16 z16Var = this.b;
+        switch (b) {
+            case 0:
+                xi7.s1(z16Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                jr0.b(z16Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
+            default:
+                xi7.s1(z16Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                jr0.b(z16Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
+        }
     }
 }

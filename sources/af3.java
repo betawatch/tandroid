@@ -1,13 +1,33 @@
 // default package
 
-import android.media.RouteDiscoveryPreference;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class af3 {
+public final class af3 extends x74 {
+    public static final af3 d;
+    public a03 c;
+
     static {
-        ze3.c();
-        ws5 ws5Var = ys5.b;
-        new RouteDiscoveryPreference.Builder(ig9.e, false).build();
+        int i = lsb.c;
+        int i2 = lsb.d;
+        long j = lsb.e;
+        String str = lsb.a;
+        af3 af3Var = new af3();
+        af3Var.c = new a03(i, j, str, i2);
+        d = af3Var;
+    }
+
+    @Override // wz2
+    public final void c(tz2 tz2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override // wz2
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

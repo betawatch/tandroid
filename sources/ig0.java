@@ -1,54 +1,90 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ig0 extends tta {
-    public final /* synthetic */ byte O0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ig0 extends m43 {
+    public final ipd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ig0(Context context, byte b) {
-        super(context);
-        this.O0 = b;
+    public ig0(ipd ipdVar) {
+        super((byte) 2);
+        this.b = ipdVar;
     }
 
-    @Override // tta
-    public final boolean k(CharSequence charSequence) {
-        switch (this.O0) {
-            case 0:
-                return l(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
+    @Override // m43
+    public final void d() {
+        super.d();
+        this.b.l();
     }
 
-    @Override // tta
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.O0) {
-            case 1:
-                return super.l(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
+    public final SparseArray h(xo3 xo3Var) {
+        hg0[] hg0VarArr;
+        if (xo3Var == null) {
+            jh6.j("No frame supplied.");
+            return null;
         }
-    }
-
-    @Override // tta, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.O0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        qqf b = qqf.b(xo3Var);
+        Bitmap bitmap = (Bitmap) xo3Var.d;
+        ipd ipdVar = this.b;
+        if (bitmap != null) {
+            if (ipdVar.k()) {
+                try {
+                    uy7 uy7Var = new uy7(bitmap);
+                    vif vifVar = (vif) ipdVar.m();
+                    o5f.h(vifVar);
+                    Parcel a = vifVar.a();
+                    int i = a1e.a;
+                    a.writeStrongBinder(uy7Var);
+                    a1e.a(a, b);
+                    Parcel S = vifVar.S(a, 2);
+                    hg0[] hg0VarArr2 = (hg0[]) S.createTypedArray(hg0.CREATOR);
+                    S.recycle();
+                    hg0VarArr = hg0VarArr2;
+                } catch (RemoteException e) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                    hg0VarArr = new hg0[0];
+                }
+            } else {
+                hg0VarArr = new hg0[0];
+            }
+            if (hg0VarArr == null) {
+                jh6.j("Internal barcode detector error; check logcat output.");
+                return null;
+            }
+        } else {
+            ByteBuffer v = xo3Var.v();
+            o5f.h(v);
+            if (ipdVar.k()) {
+                try {
+                    uy7 uy7Var2 = new uy7(v);
+                    vif vifVar2 = (vif) ipdVar.m();
+                    o5f.h(vifVar2);
+                    Parcel a2 = vifVar2.a();
+                    int i2 = a1e.a;
+                    a2.writeStrongBinder(uy7Var2);
+                    a1e.a(a2, b);
+                    Parcel S2 = vifVar2.S(a2, 1);
+                    hg0[] hg0VarArr3 = (hg0[]) S2.createTypedArray(hg0.CREATOR);
+                    S2.recycle();
+                    hg0VarArr = hg0VarArr3;
+                } catch (RemoteException e2) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                    hg0VarArr = new hg0[0];
+                }
+            } else {
+                hg0VarArr = new hg0[0];
+            }
         }
+        SparseArray sparseArray = new SparseArray(hg0VarArr.length);
+        for (hg0 hg0Var : hg0VarArr) {
+            sparseArray.append(hg0Var.b.hashCode(), hg0Var);
+        }
+        return sparseArray;
     }
 }

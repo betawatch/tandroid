@@ -1,16 +1,45 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ci3 implements Interpolator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ci3 extends owe {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qs4 b;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
+    public ci3(di3 di3Var, ci3 ci3Var) {
+        this.b = di3Var;
+    }
+
+    @Override // owe
+    public final View b(int i) {
         byte b = this.a;
-        float f2 = f - 1.0f;
-        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
+        qs4 qs4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((di3) qs4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + qs4Var + " does not have a view");
+        }
+    }
+
+    @Override // owe
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((di3) this.b).A0;
+            default:
+                return false;
+        }
+    }
+
+    public ci3(qs4 qs4Var) {
+        this.b = qs4Var;
     }
 }

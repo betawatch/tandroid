@@ -1,27 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq7 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class eq7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public /* synthetic */ eq7(kq7 kq7Var, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.v1(kq7Var.h1);
-                break;
-            default:
-                ul.G3(kq7Var.i1.getEditText());
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public eq7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

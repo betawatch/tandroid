@@ -1,23 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jbb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final nvb b;
+public final class jbb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kbb b;
 
-    public jbb(int i, nvb nvbVar) {
-        this.a = i;
-        this.b = nvbVar;
+    public /* synthetic */ jbb(kbb kbbVar, byte b) {
+        this.a = b;
+        this.b = kbbVar;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(svb.w0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kbb kbbVar = this.b;
+        switch (b) {
+            case 0:
+                kbbVar.s.setVisibility(8);
+                break;
+            case 1:
+                kbbVar.s.setVisibility(8);
+                break;
+            default:
+                kbbVar.s.setVisibility(8);
+                break;
+        }
     }
 }

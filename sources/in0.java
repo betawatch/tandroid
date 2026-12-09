@@ -1,77 +1,83 @@
 // default package
 
-import android.view.View;
-import android.view.animation.Interpolator;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class in0 implements wa4 {
-    public final int a;
-    public final wa4 b;
-    public Interpolator c;
-    public long d;
-    public float e;
-    public boolean f;
-    public xa4 h;
+public final /* synthetic */ class in0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
 
-    public in0(int i, wa4 wa4Var, Interpolator interpolator, long j, boolean z) {
-        this.a = i;
-        this.b = wa4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = z;
-        this.e = z ? 1.0f : 0.0f;
+    public /* synthetic */ in0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // wa4
-    public final void J(float f, int i) {
-        this.b.J(f, this.a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(kw1.fa(i, j));
+                    break;
+                }
+                break;
+            case 1:
+                qfa.B(i).q0(ofa.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = ml7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    break;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j < 0) {
+                        long j2 = -j;
+                        if (!we2.V(xi7.s1(i).M0(Long.valueOf(j2)))) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", j2);
+                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
+                            ai2 ai2Var = new ai2(bundle);
+                            ai2Var.B0(xi7.s1(i).N0(j2));
+                            S2.presentFragment(ai2Var);
+                            break;
+                        } else {
+                            S2.presentFragment(new jr8(j2));
+                            break;
+                        }
+                    } else {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.f == z && z2) {
-            return;
-        }
-        this.f = z;
-        float f = z ? 1.0f : 0.0f;
-        xa4 xa4Var = this.h;
-        if (z2) {
-            if (xa4Var == null) {
-                xa4 xa4Var2 = new xa4(0, this, this.c, this.d, this.e);
-                this.h = xa4Var2;
-                xa4Var = xa4Var2;
-            }
-            xa4Var.a(f);
-            return;
-        }
-        if (xa4Var != null) {
-            xa4Var.c(f);
-        }
-        float f2 = this.e;
-        if (f2 != f) {
-            int i = this.a;
-            wa4 wa4Var = this.b;
-            if (f2 != f) {
-                this.e = f;
-                wa4Var.q(i, f, -1.0f, null);
-            }
-            wa4Var.J(f, i);
-        }
-    }
-
-    @Override // wa4
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        if (this.e != f) {
-            this.e = f;
-            this.b.q(this.a, f, -1.0f, null);
-        }
-    }
-
-    public in0(int i, wa4 wa4Var, n63 n63Var, long j) {
-        this(i, wa4Var, n63Var, j, false);
-    }
-
-    public in0(long j, View view, Interpolator interpolator) {
-        this(0, new hn0(view), interpolator, j, false);
+    public /* synthetic */ in0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

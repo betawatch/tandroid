@@ -1,178 +1,399 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class bh4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public hsb[] f;
-    public RectF[] h;
-    public float n;
-    public t98 r;
-    public int s;
-
-    public bh4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class bh4 {
+    public static float A(float f, float f2, float f3, float f4) {
+        return ((f - f2) * f3) + f4;
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        hsb[] hsbVarArr = this.f;
-        int length = hsbVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            hsb hsbVar = hsbVarArr[i3];
-            int i4 = i2;
-            hsbVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += hsbVar.j() + ul.M(24.0f);
-            i3++;
-            i2 = i4;
+    public static /* synthetic */ String B(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "FROSTED_FILTERED" : "FROSTED_GLASS" : "GLASS" : "BLURRED";
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(vz5 vz5Var, boolean z) {
+        ((View) vz5Var).setVisibility(z ? 4 : 0);
+    }
+
+    public static int b(int i) {
+        int[] G = js8.G(dv7.J1);
+        if (i < 0 || i >= G.length) {
+            return 0;
+        }
+        return G[i];
+    }
+
+    public static final boolean c(int i) {
+        return i == 3 || i == 4;
+    }
+
+    public static /* synthetic */ String d(int i) {
+        switch (i) {
+            case 1:
+                return "Blues";
+            case 2:
+                return "Classic Rock";
+            case 3:
+                return "Country";
+            case 4:
+                return "Dance";
+            case 5:
+                return "Disco";
+            case 6:
+                return "Funk";
+            case 7:
+                return "Grunge";
+            case 8:
+                return "Hip-Hop";
+            case 9:
+                return "Jazz";
+            case 10:
+                return "Metal";
+            case 11:
+                return "New Age";
+            case 12:
+                return "Oldies";
+            case 13:
+                return "Other";
+            case 14:
+                return "Pop";
+            case 15:
+                return "R&B";
+            case 16:
+                return "Rap";
+            case 17:
+                return "Reggae";
+            case 18:
+                return "Rock";
+            case 19:
+                return "Techno";
+            case 20:
+                return "Industrial";
+            case 21:
+                return "Alternative";
+            case 22:
+                return "Ska";
+            case 23:
+                return "Death Metal";
+            case 24:
+                return "Pranks";
+            case 25:
+                return "Soundtrack";
+            case 26:
+                return "Euro-Techno";
+            case 27:
+                return "Ambient";
+            case 28:
+                return "Trip-Hop";
+            case 29:
+                return "Vocal";
+            case dv7.S /* 30 */:
+                return "Jazz+Funk";
+            case 31:
+                return "Fusion";
+            case 32:
+                return "Trance";
+            case 33:
+                return "Classical";
+            case 34:
+                return "Instrumental";
+            case 35:
+                return "Acid";
+            case 36:
+                return "House";
+            case 37:
+                return "Game";
+            case 38:
+                return "Sound Clip";
+            case 39:
+                return "Gospel";
+            case 40:
+                return "Noise";
+            case 41:
+                return "AlternRock";
+            case 42:
+                return "Bass";
+            case 43:
+                return "Soul";
+            case 44:
+                return "Punk";
+            case 45:
+                return "Space";
+            case 46:
+                return "Meditative";
+            case 47:
+                return "Instrumental Pop";
+            case 48:
+                return "Instrumental Rock";
+            case 49:
+                return "Ethnic";
+            case 50:
+                return "Gothic";
+            case dv7.n0 /* 51 */:
+                return "Darkwave";
+            case dv7.o0 /* 52 */:
+                return "Techno-Industrial";
+            case dv7.p0 /* 53 */:
+                return "Electronic";
+            case dv7.q0 /* 54 */:
+                return "Pop-Folk";
+            case dv7.r0 /* 55 */:
+                return "Eurodance";
+            case 56:
+                return "Dream";
+            case dv7.t0 /* 57 */:
+                return "Southern Rock";
+            case dv7.u0 /* 58 */:
+                return "Comedy";
+            case dv7.v0 /* 59 */:
+                return "Cult";
+            case dv7.w0 /* 60 */:
+                return "Gangsta";
+            case dv7.x0 /* 61 */:
+                return "Top 40";
+            case dv7.y0 /* 62 */:
+                return "Christian Rap";
+            case dv7.z0 /* 63 */:
+                return "Pop/Funk";
+            case 64:
+                return "Jungle";
+            case 65:
+                return "Native American";
+            case dv7.C0 /* 66 */:
+                return "Cabaret";
+            case dv7.D0 /* 67 */:
+                return "New Wave";
+            case dv7.E0 /* 68 */:
+                return "Psychadelic";
+            case dv7.F0 /* 69 */:
+                return "Rave";
+            case dv7.G0 /* 70 */:
+                return "Showtunes";
+            case dv7.H0 /* 71 */:
+                return "Trailer";
+            case dv7.I0 /* 72 */:
+                return "Lo-Fi";
+            case dv7.J0 /* 73 */:
+                return "Tribal";
+            case dv7.K0 /* 74 */:
+                return "Acid Punk";
+            case dv7.L0 /* 75 */:
+                return "Acid Jazz";
+            case dv7.M0 /* 76 */:
+                return "Polka";
+            case dv7.N0 /* 77 */:
+                return "Retro";
+            case dv7.O0 /* 78 */:
+                return "Musical";
+            case dv7.P0 /* 79 */:
+                return "Rock & Roll";
+            case 80:
+                return "Hard Rock";
+            case dv7.R0 /* 81 */:
+                return "Folk";
+            case dv7.S0 /* 82 */:
+                return "Folk-Rock";
+            case dv7.T0 /* 83 */:
+                return "National Folk";
+            case dv7.U0 /* 84 */:
+                return "Swing";
+            case dv7.V0 /* 85 */:
+                return "Fast Fusion";
+            case dv7.W0 /* 86 */:
+                return "Bebop";
+            case dv7.X0 /* 87 */:
+                return "Latin";
+            case dv7.Y0 /* 88 */:
+                return "Revival";
+            case dv7.Z0 /* 89 */:
+                return "Celtic";
+            case dv7.a1 /* 90 */:
+                return "Bluegrass";
+            case dv7.b1 /* 91 */:
+                return "Avantgarde";
+            case dv7.c1 /* 92 */:
+                return "Gothic Rock";
+            case dv7.d1 /* 93 */:
+                return "Progressive Rock";
+            case dv7.e1 /* 94 */:
+                return "Psychedelic Rock";
+            case dv7.f1 /* 95 */:
+                return "Symphonic Rock";
+            case 96:
+                return "Slow Rock";
+            case dv7.h1 /* 97 */:
+                return "Big Band";
+            case dv7.i1 /* 98 */:
+                return "Chorus";
+            case dv7.j1 /* 99 */:
+                return "Easy Listening";
+            case dv7.k1 /* 100 */:
+                return "Acoustic";
+            case 101:
+                return "Humour";
+            case dv7.m1 /* 102 */:
+                return "Speech";
+            case dv7.n1 /* 103 */:
+                return "Chanson";
+            case dv7.o1 /* 104 */:
+                return "Opera";
+            case dv7.p1 /* 105 */:
+                return "Chamber Music";
+            case dv7.q1 /* 106 */:
+                return "Sonata";
+            case dv7.r1 /* 107 */:
+                return "Symphony";
+            case dv7.s1 /* 108 */:
+                return "Booty Bass";
+            case dv7.t1 /* 109 */:
+                return "Primus";
+            case dv7.u1 /* 110 */:
+                return "Porn Groove";
+            case dv7.v1 /* 111 */:
+                return "Satire";
+            case dv7.w1 /* 112 */:
+                return "Slow Jam";
+            case dv7.x1 /* 113 */:
+                return "Club";
+            case dv7.y1 /* 114 */:
+                return "Tango";
+            case dv7.z1 /* 115 */:
+                return "Samba";
+            case dv7.A1 /* 116 */:
+                return "Folklore";
+            case dv7.B1 /* 117 */:
+                return "Ballad";
+            case dv7.C1 /* 118 */:
+                return "Power Ballad";
+            case dv7.D1 /* 119 */:
+                return "Rhythmic Soul";
+            case dv7.E1 /* 120 */:
+                return "Freestyle";
+            case dv7.F1 /* 121 */:
+                return "Duet";
+            case dv7.G1 /* 122 */:
+                return "Punk Rock";
+            case 123:
+                return "Drum Solo";
+            case dv7.H1 /* 124 */:
+                return "A capella";
+            case dv7.I1 /* 125 */:
+                return "Euro-House";
+            case dv7.J1 /* 126 */:
+                return "Dance Hall";
+            default:
+                throw null;
         }
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = ul.M(4.0f) + to9.y(24.0f, this.f.length, ul.M(4.0f));
-        int i = 0;
-        while (true) {
-            hsb[] hsbVarArr = this.f;
-            if (i >= hsbVarArr.length) {
-                break;
-            }
-            M = (int) (hsbVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - ul.M(36.0f)) / 2.0f;
-        float M3 = (ul.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = ul.M(16.0f) + f2;
-        RectF rectF = ul.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, ul.M(18.0f), ul.M(18.0f), this.a);
-        float M5 = f2 + ul.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - ul.M(16.0f), M2, this.f[i2].j() + M5 + ul.M(16.0f), M3);
-            M5 += this.f[i2].j() + ul.M(24.0f);
-            i2++;
-            f = f;
-        }
-        ul.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + ul.M(r16);
-        float M7 = this.h[j2].left + ul.M(r16);
-        float f3 = this.n;
-        float T1 = ul.T1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - ul.M(r16);
-        float M9 = this.h[j2].right - ul.M(r16);
-        float f4 = this.n;
-        float T12 = ul.T1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = ul.P;
-        rectF2.set(T1, (height - ul.M(28.0f)) / 2.0f, T12, (ul.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, ul.M(15.0f), ul.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, ul.M(15.0f), ul.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
+    public static float e(float f, float f2, float f3, float f4) {
+        return ((f + f2) / f3) + f4;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        os1 os1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
-            }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            t98 t98Var = this.r;
-            if (t98Var != null && (os1Var = t98Var.b.J) != null) {
-                os1Var.E(i);
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
+    public static int f(int i, int i2, int i3, int i4) {
+        return ((i - i2) - i3) - i4;
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
+    public static int g(int i, int i2, int i3, ArrayList arrayList) {
+        arrayList.add(Integer.valueOf(i));
+        return i2 + i3;
     }
 
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
+    public static int h(bo4 bo4Var, int i) {
+        return bo4Var.c(bo4Var.getMeasuredWidth()) + i;
     }
 
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
+    public static int i(Float f, float f2) {
+        return bm.M(f.floatValue() * f2);
     }
 
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
+    public static Bundle j(int i, String str, String str2, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        bundle.putInt(str2, i);
+        return bundle;
     }
 
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new hsb[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new hsb(charSequenceArr[i], 14.0f, ul.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
+    public static ImageView k(Context context, int i) {
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(i);
+        return imageView;
     }
 
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+    public static Object l(int i, ArrayList arrayList) {
+        return arrayList.remove(arrayList.size() - i);
+    }
+
+    public static String m(int i, int i2, String str) {
+        return i + str + i2;
+    }
+
+    public static String n(int i, String str, String str2) {
+        return str + i + str2;
+    }
+
+    public static String o(String str, String str2) {
+        return str + str2;
+    }
+
+    public static String p(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static String q(String str, String str2, String str3, String str4) {
+        return str + str2 + str3 + str4;
+    }
+
+    public static StringBuilder r(String str) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(str);
+        return sb;
+    }
+
+    public static ArrayList s(wn6 wn6Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        wn6Var.k(j, arrayList);
+        return arrayList;
+    }
+
+    public static ArrayList t(pa7 pa7Var) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(pa7Var);
+        return arrayList;
+    }
+
+    public static void u(float f, int i, int i2, TextView textView, String str) {
+        textView.setText(kh6.M0(i, str));
+        textView.setTextSize(i2, f);
+    }
+
+    public static void v(int i, ArrayList arrayList) {
+        arrayList.remove(arrayList.size() - i);
+    }
+
+    public static void w(TextView textView, int i, iwb iwbVar, int i2, float f) {
+        lxb.X(textView, i, iwbVar);
+        textView.setTextSize(i2, f);
+        textView.setTypeface(bm.o());
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) / f3);
+    }
+
+    public static String y(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return (f - f2) * f3 * f4;
     }
 }

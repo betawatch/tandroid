@@ -1,43 +1,130 @@
 // default package
 
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dy8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ey8 b;
+public final class dy8 extends hf9 implements xeb {
+    public final /* synthetic */ ProfileActivity g3;
+    public VelocityTracker h3;
+    public final /* synthetic */ ProfileActivity i3;
 
-    public /* synthetic */ dy8(ey8 ey8Var, byte b) {
-        this.a = b;
-        this.b = ey8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy8(ProfileActivity profileActivity, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.i3 = profileActivity;
+        this.g3 = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ey8 ey8Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = ey8Var.d0;
-                rx8 rx8Var = profileActivity.k6;
-                if (rx8Var != null) {
-                    rx8Var.dismiss();
-                    profileActivity.k6 = null;
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ce9 currentListView = ey8Var.U.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
+    @Override // hf9
+    public final boolean K0(View view) {
+        return view != this.i3.O;
+    }
+
+    @Override // hf9
+    public final boolean M0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override // xeb
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.g3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.i3.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        by8 by8Var = this.i3.O;
+        if (by8Var == null || !by8Var.r0()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.s7;
+        this.i3.T3();
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int d2;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.i3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.h3;
+            if (velocityTracker2 == null) {
+                this.h3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
+            }
+            this.h3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.h3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.h3.recycle();
+            this.h3 = null;
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? bm.m : 0);
+            if (!profileActivity.o2 || profileActivity.J0) {
+                i = profileActivity.a.getMeasuredWidth();
+                d2 = profileActivity.d2();
+            } else {
+                d2 = profileActivity.n2();
+            }
+            if (profileActivity.Q1 >= (d2 + i) - 1.0f) {
+                profileActivity.k3(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.K3(m, profileActivity.j2);
+        }
+        return onTouchEvent;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void v0(View view, View view2) {
     }
 }

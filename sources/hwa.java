@@ -1,71 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hwa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jwa b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class hwa {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    public /* synthetic */ hwa(jwa jwaVar, byte b) {
-        this.a = b;
-        this.b = jwaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hwa(SocketFactory socketFactory, ua uaVar, int i, g6f g6fVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.n0(!DictationAsr.A());
-                jwaVar.i0();
-                break;
-            default:
-                Activity parentActivity = jwaVar.getParentActivity();
-                nvb resourceProvider = jwaVar.getResourceProvider();
-                int i = svb.N6;
-                u1 u1Var = new u1((byte) 10, parentActivity, false);
-                u1Var.setOrientation(1);
-                u1Var.addView(new ewa(i, resourceProvider, parentActivity), n0f.t(-1, yt7.E1, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = svb.j5;
-                textView.setTextColor(svb.w0(i2, resourceProvider));
-                textView.setTypeface(ul.o());
-                textView.setGravity(1);
-                textView.setText(fg6.M0(2131744885, null));
-                u1Var.addView(textView, n0f.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(svb.w0(svb.z6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(fg6.M0(2131744886, null));
-                u1Var.addView(textView2, n0f.t(-1, -2, 1, 32, 0, 32, 25));
-                int w0 = svb.w0(i2, resourceProvider);
-                u1Var.addView(v7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, w0, fg6.M0(2131744896, null), fg6.M0(2131744895, null)), n0f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(v7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, w0, fg6.M0(2131744892, null), fg6.M0(2131744891, null)), n0f.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(v7f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, w0, fg6.M0(2131744894, null), fg6.M0(2131744893, null)), n0f.t(-1, -2, 7, 32, 0, 32, 16));
-                g61 g61Var = new g61(resourceProvider, parentActivity, true);
-                g61Var.setRoundRadius(24);
-                g61Var.i(m2b.f2(fg6.M0(2131743485, null)), false, true);
-                g61Var.setOnClickListener(new g5(r1, (byte) 3));
-                u1Var.addView(g61Var, n0f.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(u1Var, n0f.e(-1, -2, 1));
-                qy0 i3 = er8.i(parentActivity, false, 1, resourceProvider);
-                i3.N = frameLayout;
-                i3.S0 = (byte) 49;
-                i3.show();
-                qy0[] qy0VarArr = {i3};
-                i3.H(svb.h5);
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ua uaVar = this.b;
+        jwa jwaVar = new jwa(socketFactory, uaVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(uaVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new g07((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
+                }
+                if (unknownHostException == null) {
+                }
+                throw new z7d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
+            }
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
+        }
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new z7d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
+        }
+        try {
+            Socket a = jwaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = uaVar.a;
+                if (!this.f || fz7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new pn5(49, k10.j("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new z7d(44, "Failed to connect to '" + uaVar + "': " + e3.getMessage(), e3);
         }
     }
 }

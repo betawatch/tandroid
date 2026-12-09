@@ -3,50 +3,45 @@
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class ml extends CharacterStyle {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public int b;
 
-    public ml(t89 t89Var) {
-        this.a = (byte) 1;
-        this.b = t89Var;
+    public ml() {
+        this.a = (byte) 2;
+        this.b = 0;
     }
 
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                textPaint.setTypeface(ul.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(svb.w0(svb.n6, (nvb) obj));
-                textPaint.setAlpha(alpha);
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(bm.o());
+                textPaint.setColor(this.b);
                 break;
             case 1:
-                textPaint.setColor(svb.v(svb.r1(0.55f, textPaint.getColor()), svb.r1(0.4f, ((t89) obj).J)));
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
                 break;
             case 2:
-                textPaint.setColor(svb.v(svb.r1(0.55f, textPaint.getColor()), svb.r1(0.4f, svb.w0(svb.Di, ((kt9) obj).a))));
-                break;
-            case 3:
-                textPaint.setColor(((axc) obj).t0);
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 break;
             default:
-                float[] fArr = ((jzc) obj).b0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = qo2.f(fArr[8], p0d.p(-9577217, 0, fArr), p0d.p(-9577217, 3, fArr));
-                }
-                textPaint.setColor(i);
+                textPaint.setColor(nwb.r1(textPaint.getAlpha() / 255.0f, this.b));
                 break;
         }
     }
 
-    public /* synthetic */ ml(Object obj, byte b) {
+    public /* synthetic */ ml(int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = i;
+    }
+
+    public /* synthetic */ ml(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

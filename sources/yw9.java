@@ -1,25 +1,27 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class yw9 {
+    public static final yw9 a;
+    public static final yw9 b;
+    public static final /* synthetic */ yw9[] c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yw9 implements j11, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ fx9 a;
-    public final /* synthetic */ NativeInstance b;
-
-    public /* synthetic */ yw9(fx9 fx9Var, NativeInstance nativeInstance) {
-        this.a = fx9Var;
-        this.b = nativeInstance;
+    static {
+        yw9 yw9Var = new yw9("FRONT", 0);
+        a = yw9Var;
+        yw9 yw9Var2 = new yw9("BACK", 1);
+        b = yw9Var2;
+        c = new yw9[]{yw9Var, yw9Var2};
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        ul.e3(new hb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    public static yw9 valueOf(String str) {
+        return (yw9) Enum.valueOf(yw9.class, str);
     }
 
-    @Override // j11
-    public final void onRejoinRequested() {
-        ul.e3(new si9(this.a, this.b, (byte) 21));
+    public static yw9[] values() {
+        return (yw9[]) c.clone();
     }
 }

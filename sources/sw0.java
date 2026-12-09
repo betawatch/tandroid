@@ -1,16 +1,384 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class sw0 {
-    public long a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Message;
+import android.text.TextUtils;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
+import android.widget.LinearLayout;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-    public final void a() {
-        this.b = true;
-        ((vdb) this.c).g0(this.a, false);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class sw0 extends WebChromeClient {
+    public de a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ vw0 e;
+
+    public sw0(vw0 vw0Var, Context context, boolean z, long j) {
+        this.e = vw0Var;
+        this.b = context;
+        this.c = z;
+        this.d = j;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final Bitmap getDefaultVideoPoster() {
+        return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onCloseWindow(WebView webView) {
+        dw0 dw0Var;
+        vw0 vw0Var = this.e;
+        vw0Var.b("onCloseWindow " + webView);
+        zw0 zw0Var = vw0Var.R;
+        if (zw0Var == null || (dw0Var = zw0Var.c) == null) {
+            Runnable runnable = vw0Var.V;
+            if (runnable != null) {
+                runnable.run();
+                vw0Var.V = null;
+            }
+        } else {
+            dw0Var.z();
+        }
+        super.onCloseWindow(webView);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onCreateWindow(WebView webView, boolean z, boolean z2, Message message) {
+        e S;
+        String str = "onCreateWindow isDialog=" + z + " isUserGesture=" + z2 + " resultMsg=" + message;
+        vw0 vw0Var = this.e;
+        vw0Var.b(str);
+        String url = vw0Var.getUrl();
+        if (!xi7.s1(njc.t0).S2()) {
+            WebView webView2 = new WebView(webView.getContext());
+            webView2.setWebViewClient(new rw0(this, webView2));
+            ((WebView.WebViewTransport) message.obj).setWebView(webView2);
+            message.sendToTarget();
+            return true;
+        }
+        if (vw0Var.R == null || (S = LaunchActivity.S()) == null) {
+            return false;
+        }
+        if (S.getParentLayout() instanceof ActionBarLayout) {
+            S = ((ActionBarLayout) S.getParentLayout()).getSheetFragment();
+        }
+        o createArticleViewer = S.createArticleViewer(true);
+        if (createArticleViewer.v0 != null) {
+            int i = 0;
+            while (true) {
+                m[] mVarArr = createArticleViewer.v0;
+                if (i >= mVarArr.length) {
+                    break;
+                }
+                m mVar = mVarArr[i];
+                if (mVar != null) {
+                    mVar.f.setOpener(vw0Var);
+                }
+                i++;
+            }
+        }
+        vw0 vw0Var2 = null;
+        createArticleViewer.L(null, null, null, null);
+        m mVar2 = createArticleViewer.v0[0];
+        if (mVar2 != null && mVar2.e()) {
+            if (createArticleViewer.v0[0].getWebView() == null) {
+                createArticleViewer.v0[0].f.a();
+            }
+            vw0Var2 = createArticleViewer.v0[0].getWebView();
+        }
+        if (!TextUtils.isEmpty(url)) {
+            vw0Var2.E = url;
+        }
+        vw0Var.b("onCreateWindow: newWebView=" + vw0Var2);
+        if (vw0Var2 == null) {
+            createArticleViewer.l(true, true);
+            return false;
+        }
+        ((WebView.WebViewTransport) message.obj).setWebView(vw0Var2);
+        message.sendToTarget();
+        return true;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onGeolocationPermissionsHidePrompt() {
+        de deVar = this.a;
+        vw0 vw0Var = this.e;
+        if (deVar == null) {
+            vw0Var.b("onGeolocationPermissionsHidePrompt: no dialog");
+            return;
+        }
+        vw0Var.b("onGeolocationPermissionsHidePrompt: dialog.dismiss");
+        this.a.dismiss();
+        this.a = null;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onGeolocationPermissionsShowPrompt(String str, GeolocationPermissions.Callback callback) {
+        vw0 vw0Var = this.e;
+        zw0 zw0Var = vw0Var.R;
+        byte b = 0;
+        if (zw0Var == null || zw0Var.a0 == null) {
+            vw0Var.b("onGeolocationPermissionsShowPrompt: no container");
+            callback.invoke(str, false, false);
+            return;
+        }
+        vw0Var.b("onGeolocationPermissionsShowPrompt " + str);
+        boolean z = this.c;
+        String r = z ? bkc.r(vw0Var.R.V) : bm.K0(vw0Var.getUrl(), false);
+        zw0 zw0Var2 = vw0Var.R;
+        de W = dk.W(zw0Var2.a0, zw0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, kh6.a0(null, null, z ? 2131752877 : 2131742397, r), kh6.a0(null, null, z ? 2131752876 : 2131742396, r), new mw0(this, callback, str, b));
+        this.a = W;
+        W.show();
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsAlert(WebView webView, String str, String str2, JsResult jsResult) {
+        boolean[] zArr = {false};
+        zw0 zw0Var = this.e.R;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zw0Var == null ? null : zw0Var.e, this.b);
+        String k = this.c ? gi3.k(njc.t0, this.d) : kh6.a0(null, null, 2131742393, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        alertDialog$Builder.j(kh6.M0(2131747497, null), new ow0(zArr, jsResult, (byte) 2));
+        deVar.setOnDismissListener(new pw0(zArr, jsResult, (byte) 1));
+        alertDialog$Builder.o();
+        return true;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsConfirm(WebView webView, String str, String str2, JsResult jsResult) {
+        byte b = 1;
+        byte b2 = 0;
+        boolean[] zArr = {false};
+        zw0 zw0Var = this.e.R;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zw0Var == null ? null : zw0Var.e, this.b);
+        String k = this.c ? gi3.k(njc.t0, this.d) : kh6.a0(null, null, 2131742393, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        alertDialog$Builder.g(kh6.M0(2131752563, null), new ow0(zArr, jsResult, b2));
+        alertDialog$Builder.j(kh6.M0(2131747497, null), new ow0(zArr, jsResult, b));
+        deVar.setOnDismissListener(new pw0(zArr, jsResult, (byte) 0));
+        alertDialog$Builder.o();
+        return true;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsPrompt(WebView webView, String str, String str2, String str3, JsPromptResult jsPromptResult) {
+        zw0 zw0Var = this.e.R;
+        iwb iwbVar = zw0Var == null ? null : zw0Var.e;
+        byte b = 0;
+        boolean[] zArr = {false};
+        Context context = this.b;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        String k = this.c ? gi3.k(njc.t0, this.d) : kh6.a0(null, null, 2131742393, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        jw3 jw3Var = new jw3(context, iwbVar);
+        jw3Var.s0 = true;
+        jw3Var.setTextSize(1, 18.0f);
+        lxb.X(jw3Var, nwb.j5, iwbVar);
+        lxb.l(jw3Var, 34, nwb.Mi, iwbVar);
+        jw3Var.setFocusable(true);
+        jw3Var.setInputType(147457);
+        lxb.F(jw3Var, nwb.k6, nwb.l6, nwb.p7, iwbVar);
+        jw3Var.setImeOptions(6);
+        jw3Var.setBackgroundDrawable(null);
+        jw3Var.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
+        jw3Var.setText(str3);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(jw3Var, k1f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        deVar.a = bm.M(292.0f);
+        alertDialog$Builder.g(kh6.M0(2131752563, null), new o(zArr, jsPromptResult, (byte) 26));
+        alertDialog$Builder.j(kh6.M0(2131747497, null), new cf(zArr, (Object) jsPromptResult, (Object) jw3Var, (byte) 6));
+        alertDialog$Builder.i(new bg(zArr, jsPromptResult, (byte) 8));
+        deVar.P = new nw0(jw3Var, b);
+        jw3Var.setOnEditorActionListener(new qw0(zArr, jsPromptResult, jw3Var, alertDialog$Builder.o()));
+        bm.f3(new ct0(jw3Var, (byte) 4));
+        return true;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onPermissionRequest(PermissionRequest permissionRequest) {
+        de deVar = this.a;
+        if (deVar != null) {
+            deVar.dismiss();
+            this.a = null;
+        }
+        vw0 vw0Var = this.e;
+        if (vw0Var.R == null) {
+            vw0Var.b("onPermissionRequest: no container");
+            permissionRequest.deny();
+            return;
+        }
+        vw0Var.b("onPermissionRequest " + permissionRequest);
+        byte b = 0;
+        boolean z = this.c;
+        String r = z ? bkc.r(vw0Var.R.V) : bm.K0(vw0Var.getUrl(), false);
+        String[] resources = permissionRequest.getResources();
+        byte b2 = 1;
+        if (resources.length != 1) {
+            if (resources.length == 2) {
+                if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
+                    if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
+                        zw0 zw0Var = vw0Var.R;
+                        de W = dk.W(zw0Var.a0, zw0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, kh6.a0(null, null, z ? 2131752882 : 2131742401, r), kh6.a0(null, null, z ? 2131752881 : 2131742400, r), new lw0(this, permissionRequest, resources, b));
+                        this.a = W;
+                        W.show();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        String str = resources[0];
+        zw0 zw0Var2 = vw0Var.R;
+        if (zw0Var2.a0 == null) {
+            permissionRequest.deny();
+            return;
+        }
+        if (zw0Var2.Q0 != null) {
+            permissionRequest.grant(resources);
+            return;
+        }
+        str.getClass();
+        if (str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
+            zw0 zw0Var3 = vw0Var.R;
+            de W2 = dk.W(zw0Var3.a0, zw0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, kh6.a0(null, null, z ? 2131752880 : 2131742399, r), kh6.a0(null, null, z ? 2131752879 : 2131742398, r), new kw0(this, permissionRequest, str, b2));
+            this.a = W2;
+            W2.show();
+            return;
+        }
+        if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
+            zw0 zw0Var4 = vw0Var.R;
+            de W3 = dk.W(zw0Var4.a0, zw0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, kh6.a0(null, null, z ? 2131752875 : 2131742395, r), kh6.a0(null, null, z ? 2131752874 : 2131742394, r), new kw0(this, permissionRequest, str, b));
+            this.a = W3;
+            W3.show();
+        }
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onPermissionRequestCanceled(PermissionRequest permissionRequest) {
+        de deVar = this.a;
+        vw0 vw0Var = this.e;
+        if (deVar == null) {
+            vw0Var.b("onPermissionRequestCanceled: no dialog");
+            return;
+        }
+        vw0Var.b("onPermissionRequestCanceled: dialog.dismiss");
+        this.a.dismiss();
+        this.a = null;
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onProgressChanged(WebView webView, int i) {
+        vw0 vw0Var = this.e;
+        zw0 zw0Var = vw0Var.R;
+        if (zw0Var == null || zw0Var.x == null) {
+            vw0Var.b("onProgressChanged " + i + "%: no container");
+            return;
+        }
+        vw0Var.b("onProgressChanged " + i + "%");
+        vw0Var.R.x.accept(Float.valueOf(((float) i) / 100.0f));
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedIcon(WebView webView, Bitmap bitmap) {
+        String str;
+        vw0 vw0Var = this.e;
+        HashMap hashMap = vw0Var.Q;
+        if (bitmap == null) {
+            str = "null";
+        } else {
+            str = bitmap.getWidth() + "x" + bitmap.getHeight();
+        }
+        vw0Var.b("onReceivedIcon favicon=".concat(str));
+        if (bitmap != null && (!TextUtils.equals(vw0Var.getUrl(), vw0Var.M) || vw0Var.P == null || bitmap.getWidth() > vw0Var.P.getWidth())) {
+            vw0Var.P = bitmap;
+            vw0Var.M = vw0Var.getUrl();
+            vw0Var.N = true;
+            vw0Var.e();
+        }
+        Bitmap bitmap2 = (Bitmap) hashMap.get(vw0Var.getUrl());
+        if (bitmap != null && (bitmap2 == null || bitmap2.getWidth() < bitmap.getWidth())) {
+            hashMap.put(vw0Var.getUrl(), bitmap);
+        }
+        super.onReceivedIcon(webView, bitmap);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedTitle(WebView webView, String str) {
+        vw0 vw0Var = this.e;
+        vw0Var.b("onReceivedTitle title=" + str);
+        if (!vw0Var.h) {
+            vw0Var.K = true;
+            vw0Var.L = str;
+        }
+        zw0 zw0Var = vw0Var.R;
+        if (zw0Var != null) {
+            zw0Var.F();
+        }
+        super.onReceivedTitle(webView, str);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedTouchIconUrl(WebView webView, String str, boolean z) {
+        this.e.b("onReceivedTouchIconUrl url=" + str + " precomposed=" + z);
+        super.onReceivedTouchIconUrl(webView, str, z);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onShowFileChooser(WebView webView, ValueCallback valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
+        vw0 vw0Var = this.e;
+        Activity X = bm.X(vw0Var.getContext());
+        if (X == null) {
+            vw0Var.b("onShowFileChooser: no activity, false");
+            return false;
+        }
+        zw0 zw0Var = vw0Var.R;
+        if (zw0Var == null) {
+            vw0Var.b("onShowFileChooser: no container, false");
+            return false;
+        }
+        ValueCallback valueCallback2 = zw0Var.y;
+        if (valueCallback2 != null) {
+            valueCallback2.onReceiveValue(null);
+        }
+        vw0Var.R.y = valueCallback;
+        boolean z = fileChooserParams.getMode() == 1;
+        Intent createIntent = fileChooserParams.createIntent();
+        if (z) {
+            createIntent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+        }
+        X.startActivityForResult(createIntent, 3000);
+        vw0Var.b("onShowFileChooser: true");
+        return true;
     }
 }

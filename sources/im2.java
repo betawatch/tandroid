@@ -1,91 +1,33 @@
 // default package
 
-import android.R;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class im2 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class im2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
 
-    public /* synthetic */ im2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public im2(String str, String str2, boolean z) {
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        int length = str2 == null ? 0 : str2.length();
+        zu8 zu8Var = lm2.a;
+        this.c = length > 120 ? 5 : length > 50 ? 3 : 2;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                jm2 jm2Var = (jm2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    vl2 vl2Var = jm2Var.getParent() instanceof vl2 ? (vl2) jm2Var.getParent() : null;
-                    if (vl2Var != null && (clipboardManager = (ClipboardManager) jm2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            vl2Var.c(charSequence, true);
-                        }
-                    }
-                    jm2Var.m();
-                }
-                return true;
-            default:
-                return false;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(bm.M(bna.R0 - this.c));
         }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, R.id.paste, 0, R.string.paste);
-                break;
-        }
-        return true;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((en9) this.b).length() == 0) {
-                    for (int size = menu.size() - 1; size >= 0; size--) {
-                        int itemId = menu.getItem(size).getItemId();
-                        if (itemId != 16908322 && itemId != 16908337) {
-                            menu.removeItem(itemId);
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
+        textPaint.setColor(nwb.x0(null, nwb.Vc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

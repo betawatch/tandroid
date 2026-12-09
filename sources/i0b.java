@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i0b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m2b b;
+    public final /* synthetic */ k5b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public /* synthetic */ i0b(m2b m2bVar, byte b) {
+    public /* synthetic */ i0b(k5b k5bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = m2bVar;
+        this.b = k5bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        m2b m2bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        k5b k5bVar = this.b;
         switch (b) {
             case 0:
-                m2bVar.V1();
-                break;
-            case 1:
-                m2bVar.onBackPressed();
+                if (k5bVar instanceof al9) {
+                    ((al9) k5bVar).t(tL_starGiftUnique);
+                    break;
+                }
                 break;
             default:
-                new gi5(m2bVar.getContext()).show();
+                if (k5bVar instanceof al9) {
+                    ((al9) k5bVar).t(tL_starGiftUnique);
+                    break;
+                }
                 break;
         }
     }

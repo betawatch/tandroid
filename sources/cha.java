@@ -1,24 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class cha extends cz2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ dha b;
-    public int c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class cha implements View.OnClickListener {
+    public final /* synthetic */ m02 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ fha c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cha(dha dhaVar, cz2 cz2Var) {
-        super(cz2Var);
-        this.b = dhaVar;
+    public cha(fha fhaVar, m02 m02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = fhaVar;
+        this.a = m02Var;
+        this.b = tL_authorization;
     }
 
-    @Override // tg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.a(this);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

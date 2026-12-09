@@ -1,36 +1,32 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class uj0 {
-    public final int a;
-    public final CharSequence b;
+    public final long a;
+    public final long b;
+    public final long c;
+    public long d = 0;
+    public long e;
+    public long f;
+    public long g;
+    public long h;
 
-    public uj0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+    public uj0(long j, long j2, long j3, long j4, long j5, long j6) {
+        this.a = j;
+        this.b = j2;
+        this.e = j3;
+        this.f = j4;
+        this.g = j5;
+        this.c = j6;
+        this.h = a(j2, 0L, j3, j4, j5, j6);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uj0)) {
-            return false;
+    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
+        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
+            return j4;
         }
-        uj0 uj0Var = (uj0) obj;
-        if (this.a != uj0Var.a) {
-            return false;
-        }
-        CharSequence charSequence = uj0Var.b;
-        CharSequence charSequence2 = this.b;
-        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
-        String charSequence4 = charSequence != null ? charSequence.toString() : null;
-        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
-    }
-
-    public final int hashCode() {
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
+        return wkc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

@@ -1,55 +1,48 @@
 // default package
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class ijb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ jjb a;
+public final class ijb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gkb b;
 
-    public ijb(jjb jjbVar) {
-        this.a = jjbVar;
+    public /* synthetic */ ijb(gkb gkbVar, byte b) {
+        this.a = b;
+        this.b = gkbVar;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        pib pibVar;
-        jjb jjbVar = this.a;
-        kjb kjbVar = jjbVar.e0;
-        if (!jjbVar.a0 || (pibVar = kjbVar.C0) == null || kjbVar.g0 != 0 || pibVar.s || kjbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gkb gkbVar = this.b;
+        switch (b) {
+            case 0:
+                gkbVar.k2 = null;
+                gkbVar.r.setTranslationY(0.0f);
+                gkbVar.r.b(0.0f);
+                break;
+            case 1:
+                gkbVar.n.removeView(gkbVar.N0);
+                gkbVar.N0 = null;
+                gkbVar.o2 = null;
+                gkbVar.q2 = null;
+                gkbVar.d1.M.b(gkbVar.g0 != 1);
+                break;
+            default:
+                qjb qjbVar = gkbVar.E2;
+                if (qjbVar != null) {
+                    if (qjbVar.getParent() != null) {
+                        ((ViewGroup) gkbVar.E2.getParent()).removeView(gkbVar.E2);
+                    }
+                    gkbVar.E2 = null;
+                }
+                gkbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                break;
         }
-        float scaleFactor = kjbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        kjbVar.U1 = scaleFactor;
-        kjbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        kjbVar.C0.setZoom(kjbVar.U1);
-        dcd dcdVar = kjbVar.W0;
-        if (dcdVar != null) {
-            dcdVar.b(false, kjbVar.U1);
-        }
-        kjbVar.j0(true);
-        return true;
-    }
-
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        jjb jjbVar = this.a;
-        kjb kjbVar = jjbVar.e0;
-        if (kjbVar.C0 == null || kjbVar.g0 != 0 || kjbVar.L0) {
-            return false;
-        }
-        jjbVar.a0 = true;
-        return super.onScaleBegin(scaleGestureDetector);
-    }
-
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        jjb jjbVar = this.a;
-        jjbVar.a0 = false;
-        kjb kjbVar = jjbVar.e0;
-        kjbVar.d(false);
-        kjbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
     }
 }

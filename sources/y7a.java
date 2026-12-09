@@ -1,39 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class y7a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a8a b;
+public final class y7a extends n8a {
+    public final /* synthetic */ m9a o3;
 
-    public /* synthetic */ y7a(a8a a8aVar, byte b) {
-        this.a = b;
-        this.b = a8aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y7a(m9a m9aVar, Context context) {
+        super(m9aVar, context);
+        this.o3 = m9aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a8a a8aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                a8aVar.J = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                a8aVar.J = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                a8aVar.O = 0.0f;
-                a8aVar.J = null;
-                a8aVar.N = false;
-                a8aVar.d(true, false);
-                break;
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        this.o3.f();
     }
 }

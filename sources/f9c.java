@@ -1,27 +1,63 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class f9c {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f9c implements ab4, elc, flc {
+    public final /* synthetic */ x9c a;
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+    public /* synthetic */ f9c(x9c x9cVar) {
+        this.a = x9cVar;
+    }
+
+    @Override // elc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        sgc sgcVar = (sgc) obj;
+        x9c x9cVar = this.a;
+        if (x9cVar.n) {
+            zkc zkcVar = x9cVar.j0;
+            if (zkcVar != null) {
+                zkcVar.a(Long.valueOf(sgcVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (sgcVar.C == -2) {
+            Runnable runnable = x9cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        zkc zkcVar2 = x9cVar.h0;
+        if (zkcVar2 != null) {
+            zkcVar2.a(Integer.valueOf(sgcVar.d), Boolean.FALSE);
+        }
+    }
+
+    @Override // flc
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        x9c x9cVar = this.a;
+        boolean z = false;
+        if (!x9cVar.K.l3 && !x9cVar.y.l3) {
+            Object obj = sgcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = x9cVar.l((TLRPC.TL_forumTopic) obj, view, false);
             }
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // ab4
+    public final void t(int i, float f, float f2, bb4 bb4Var) {
+        this.a.e();
+    }
+
+    @Override // ab4
+    public final void D(float f, int i) {
     }
 }

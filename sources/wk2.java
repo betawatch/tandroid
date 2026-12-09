@@ -1,31 +1,51 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface wk2 {
-    void I(float f, float f2);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class wk2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    boolean Q0(float f, float f2);
+    public wk2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int M = bm.M(4.0f);
+        int i = nwb.Di;
+        int x0 = nwb.x0(null, i, false);
+        int i2 = nwb.Fi;
+        int x02 = nwb.x0(null, i2, false);
+        Drawable i0 = nwb.i0(M, M, M, M, x0, x02, x02);
+        hxb M2 = lxb.M(i);
+        hxb M3 = lxb.M(i2);
+        view.setBackground(i0);
+        lxb.j(view, i0, M2, M3, null);
+        addView(view, k1f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        bh4.w(textView, nwb.Hi, null, 1, 14.0f);
+        addView(textView, k1f.e(-2, -2, 17));
+    }
 
-    boolean T0(View view, float f, float f2);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+    }
 
-    boolean X1();
-
-    boolean d0();
-
-    long getLongPressDuration();
-
-    void i(View view, float f, float f2);
-
-    void l(float f, float f2);
-
-    void o0();
-
-    void r(View view, float f, float f2);
-
-    void w0();
-
-    void z1(View view, float f, float f2);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

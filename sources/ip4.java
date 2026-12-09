@@ -1,25 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.graphics.Rect;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ip4 extends ImageButton {
-    public final /* synthetic */ np4 a;
+public final class ip4 implements View.OnLayoutChangeListener {
+    public final Rect a = new Rect();
+    public final Rect b = new Rect();
+    public final /* synthetic */ vp4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ip4(np4 np4Var, Context context) {
-        super(context);
-        this.a = np4Var;
+    public ip4(vp4 vp4Var) {
+        this.c = vp4Var;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Rect rect = this.a;
+        rect.set(i, i2, i3, i4);
+        Rect rect2 = this.b;
+        rect2.set(i5, i6, i7, i8);
+        vp4 vp4Var = this.c;
+        tp4 tp4Var = vp4Var.b;
+        if (!tp4Var.e() || rect.equals(rect2)) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        vp4Var.h = true;
+        if (tp4Var.e()) {
+            vp4Var.c();
+        }
     }
 }

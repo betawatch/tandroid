@@ -1,13 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class i6a {
-    public final long a;
-    public final int b;
+public interface i6a {
+    void b(z58 z58Var);
 
-    public i6a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    void c(i1c i1cVar, oa4 oa4Var, yec yecVar);
 }

@@ -1,189 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pz8 extends View {
-    public static final String[] s = {"🎉", "🎆", "🎈"};
-    public final ProfileActivity a;
-    public mz8 b;
-    public mz8 c;
-    public final PointF d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public long n;
-    public boolean r;
+public final /* synthetic */ class pz8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d09 b;
 
-    public pz8(ProfileActivity profileActivity, mz8 mz8Var) {
-        super(profileActivity.getParentActivity());
-        this.d = new PointF();
-        this.h = 1.0f;
-        this.r = false;
-        this.a = profileActivity;
-        this.b = mz8Var;
+    public /* synthetic */ pz8(d09 d09Var, byte b) {
+        this.a = b;
+        this.b = d09Var;
     }
 
-    public final boolean a() {
-        mz8 mz8Var = this.b;
-        if (!mz8Var.b || this.h < 1.0f) {
-            return false;
-        }
-        if (mz8Var.c.y() != null) {
-            this.b.c.y().J(0, false, false);
-            this.b.c.y().D(true);
-        }
-        this.r = true;
-        this.h = 0.0f;
-        invalidate();
-        return true;
-    }
-
-    public final void b(mz8 mz8Var) {
-        if (this.b == mz8Var || mz8Var == null) {
-            return;
-        }
-        ArrayList arrayList = mz8Var.e;
-        if (this.r) {
-            this.c = mz8Var;
-            return;
-        }
-        if (this.f) {
-            for (int i = 0; i < this.b.e.size(); i++) {
-                ((oz8) this.b.e.get(i)).p0(null);
-            }
-            this.f = false;
-        }
-        mz8 mz8Var2 = this.b;
-        ArrayList arrayList2 = mz8Var2.j;
-        arrayList2.remove(this);
-        if (arrayList2.isEmpty() && mz8Var2.i) {
-            mz8Var2.b(true);
-            mz8Var2.i = false;
-        }
-        this.b = mz8Var;
-        if (this.f) {
-            return;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((oz8) arrayList.get(i2)).p0(this);
-        }
-        this.f = true;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.j.add(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.f) {
-            for (int i = 0; i < this.b.e.size(); i++) {
-                ((oz8) this.b.e.get(i)).p0(null);
-            }
-            this.f = false;
-        }
-        mz8 mz8Var = this.b;
-        ArrayList arrayList = mz8Var.j;
-        arrayList.remove(this);
-        if (arrayList.isEmpty() && mz8Var.i) {
-            mz8Var.b(true);
-            mz8Var.i = false;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b.b) {
-            boolean z = true;
-            if (!this.f) {
-                for (int i = 0; i < this.b.e.size(); i++) {
-                    ((oz8) this.b.e.get(i)).p0(this);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        d09 d09Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = d09Var.f;
+                profileActivity.getMessagesController().H3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                break;
+            default:
+                ProfileActivity profileActivity2 = d09Var.f;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
                 }
-                this.f = true;
-                if (!this.e) {
-                    this.e = true;
-                    post(new dk8(this, (byte) 20));
+                profileActivity2.t3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.J6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.K6 - profileActivity2.a.getPaddingTop());
+                    break;
                 }
-            }
-            if (this.r) {
-                long currentTimeMillis = System.currentTimeMillis();
-                this.h = Utilities.i(this.h + (Utilities.k(currentTimeMillis - this.n, 20L, 0L) / 4200.0f), 1.0f, 0.0f);
-                this.n = currentTimeMillis;
-                ProfileActivity profileActivity = this.a;
-                xw8 xw8Var = profileActivity.a;
-                int i2 = profileActivity.V2;
-                PointF pointF = this.d;
-                float f = 2.0f;
-                if (i2 >= 0) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= xw8Var.getChildCount()) {
-                            break;
-                        }
-                        View childAt = xw8Var.getChildAt(i3);
-                        if (i2 == RecyclerView.S(childAt) && (childAt instanceof usb)) {
-                            hxa hxaVar = ((usb) childAt).a;
-                            pointF.set(hxaVar.getX() + childAt.getX() + xw8Var.getX() + ul.M(12.0f), (hxaVar.getMeasuredHeight() / 2.0f) + hxaVar.getY() + childAt.getY() + xw8Var.getY());
-                            break;
-                        }
-                        i3++;
-                    }
-                }
-                float f2 = cy3.f();
-                this.b.c.i0((getWidth() - ul.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (ul.M(f2) * 0.5f)), ul.M(f2), ul.M(f2));
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
-                mz8 mz8Var = null;
-                this.b.c.h(canvas, null);
-                this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
-                canvas.restore();
-                int M = ul.M(110.0f);
-                int size = this.b.d.size() - 1;
-                while (size >= 0) {
-                    oz8 oz8Var = (oz8) this.b.d.get(size);
-                    float f3 = size;
-                    float s2 = ul.s(this.h, f3, this.b.d.size(), 1.8f);
-                    float f4 = M;
-                    boolean z2 = z;
-                    float f5 = f4 * 0.88f;
-                    float c = f10.c(f5, this.b.d.size() - 1, getWidth(), f);
-                    float f6 = pointF.x;
-                    float f7 = f;
-                    float f8 = pointF.y;
-                    float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
-                    PointF pointF2 = pointF;
-                    float pow = f8 - ((f8 + f4) * ((float) Math.pow(this.h, 2.0d)));
-                    float interpolation = n63.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
-                    float f10 = (f4 / f7) * interpolation;
-                    float f11 = f4 * interpolation;
-                    oz8Var.i0(f9 - f10, pow - f10, f11, f11);
-                    oz8Var.h(canvas, null);
-                    size--;
-                    mz8Var = null;
-                    pointF = pointF2;
-                    z = z2;
-                    f = f7;
-                }
-                mz8 mz8Var2 = mz8Var;
-                if (this.h < 1.0f) {
-                    invalidate();
-                    return;
-                }
-                this.r = false;
-                b(this.c);
-                this.c = mz8Var2;
-            }
+                break;
         }
     }
 }

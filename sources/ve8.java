@@ -1,89 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ve8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public is5 c;
-    public ue8 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ve8 {
+    public CharSequence a;
+    public IconCompat b;
+    public String c;
+    public String d;
     public boolean e;
     public boolean f;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(fg6.M0(2131751656, null));
-        this.actionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 19));
-        this.actionBar.x().h(1, R.drawable.ic_ab_done, ul.M(56.0f), fg6.M0(2131751312, null));
-        ue8 ue8Var = new ue8(this, context);
-        this.d = ue8Var;
-        this.fragmentView = ue8Var;
-        ue8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    public static ve8 a(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("icon");
+        CharSequence charSequence = bundle.getCharSequence("name");
+        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
+        String string = bundle.getString("uri");
+        String string2 = bundle.getString("key");
+        boolean z = bundle.getBoolean("isBot");
+        boolean z2 = bundle.getBoolean("isImportant");
+        ve8 ve8Var = new ve8();
+        ve8Var.a = charSequence;
+        ve8Var.b = a;
+        ve8Var.c = string;
+        ve8Var.d = string2;
+        ve8Var.e = z;
+        ve8Var.f = z2;
+        return ve8Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        bundle.putCharSequence("name", this.a);
+        IconCompat iconCompat = this.b;
+        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
+        bundle.putString("uri", this.c);
+        bundle.putString("key", this.d);
+        bundle.putBoolean("isBot", this.e);
+        bundle.putBoolean("isImportant", this.f);
+        return bundle;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!iq1.u(string)) {
-                return false;
-            }
-            if (ul.Q1()) {
-                max = ul.M(520.0f);
-            } else {
-                Point point = ul.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = rr5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof ve8)) {
+            return false;
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        ve8 ve8Var = (ve8) obj;
+        String str = this.d;
+        String str2 = ve8Var.d;
+        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(ve8Var.a)) && Objects.equals(this.c, ve8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(ve8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(ve8Var.f)) : Objects.equals(str, str2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+    public final int hashCode() {
+        String str = this.d;
+        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

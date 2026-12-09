@@ -1,81 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ed5 implements hs5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public sr5 d;
-    public final long e;
-    public final /* synthetic */ td5 f;
+public final class ed5 implements TextWatcher {
+    public final /* synthetic */ xe5 a;
 
-    public ed5(td5 td5Var, long j) {
-        this.f = td5Var;
-        this.e = j;
+    public ed5(xe5 xe5Var) {
+        this.a = xe5Var;
     }
 
-    @Override // hs5
-    public final void I(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override // hs5
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        ul.e3(new fj1((hs5) this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        bd5 bd5Var = this.f.F1;
-        if (bd5Var != null) {
-            for (int i = 0; i < bd5Var.getChildCount(); i++) {
-                View childAt = bd5Var.getChildAt(i);
-                if (childAt instanceof ig5) {
-                    ig5 ig5Var = (ig5) childAt;
-                    if (ig5Var.c()) {
-                        eg5 eg5Var = ig5Var.y;
-                        eg5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            ul.V3(eg5Var, true, 1.0f, true, true);
-                        } else {
-                            ul.V3(eg5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
-            }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        xe5 xe5Var = this.a;
+        io ioVar = xe5Var.B1;
+        xe5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i = xe5Var.S1;
+        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
+        ioVar.a();
+        ioVar.setText(valueOf);
+        ioVar.setTextColor(codePointCount >= i ? -1280137 : -1);
+        if (codePointCount > i) {
+            gy0.E.a();
         }
     }
 
-    @Override // hs5
-    public final boolean e() {
-        return true;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // hs5
-    public final xj8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // hs5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // hs5
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // hs5
-    public final void U() {
-    }
-
-    @Override // hs5
-    public final void P(boolean z, boolean z2) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

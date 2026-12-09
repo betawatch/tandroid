@@ -1,31 +1,28 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d81 b;
-    public final /* synthetic */ p c;
-    public final /* synthetic */ t71 d;
+public final class l71 extends na {
+    public final d71 c;
 
-    public /* synthetic */ l71(d81 d81Var, p pVar, t71 t71Var, byte b) {
-        this.a = b;
-        this.b = d81Var;
-        this.c = pVar;
-        this.d = t71Var;
+    public l71(int i, d71 d71Var) {
+        super(i, false);
+        this.c = d71Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new l71(this.b, this.c, this.d, (byte) 1));
-                break;
-            default:
-                this.b.g0(this.c, this.d);
-                break;
+    public final boolean equals(Object obj) {
+        d71 d71Var;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || l71.class != obj.getClass()) {
+            return false;
+        }
+        l71 l71Var = (l71) obj;
+        if (this.a != l71Var.a) {
+            return false;
+        }
+        d71 d71Var2 = this.c;
+        return d71Var2 == null || (d71Var = l71Var.c) == null || d71Var2.a == d71Var.a;
     }
 }

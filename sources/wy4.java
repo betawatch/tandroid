@@ -1,11 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class wy4 extends Exception {
-    public static final /* synthetic */ int a = 0;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public wy4(CharSequence charSequence, String str) {
-        super(charSequence != null ? charSequence.toString() : null);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class wy4 implements x8b {
+    public final klc a;
+    public final TaskCompletionSource b;
+
+    public wy4(klc klcVar, TaskCompletionSource taskCompletionSource) {
+        this.a = klcVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override // x8b
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // x8b
+    public final boolean b(qb0 qb0Var) {
+        if (qb0Var.b == 4 && !this.a.a(qb0Var)) {
+            String str = qb0Var.c;
+            if (str != null) {
+                this.b.setResult(new hb0(qb0Var.e, qb0Var.f, str));
+                return true;
+            }
+            c9d.i("Null token");
+        }
+        return false;
     }
 }

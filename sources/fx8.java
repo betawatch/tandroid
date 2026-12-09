@@ -1,48 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fx8 implements if2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ lf2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final /* synthetic */ class fx8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public fx8(ProfileActivity profileActivity, TLRPC.Chat chat, lf2 lf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = lf2Var;
+    public /* synthetic */ fx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // if2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
-    }
-
-    @Override // if2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
-            return;
-        }
-        lf2 lf2Var = this.b;
-        if (!lf2Var.R || lf2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : lf2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof dh1) {
-                dh1 dh1Var = (dh1) eVar;
-                dh1Var.Z0();
-                ul.e3(new ic8(dh1Var, X1, chat, (byte) 15));
-                return;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.y3(valueAnimator.getAnimatedFraction());
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.s4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                profileActivity.s4(true);
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.K5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileActivity.D1();
+                break;
+            default:
+                RectF rectF5 = ProfileActivity.s7;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                break;
         }
     }
 }

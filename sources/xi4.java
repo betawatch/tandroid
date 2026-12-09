@@ -1,125 +1,93 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.os.Looper;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.FloatBuffer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xi4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zi4 b;
+public class xi4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public iwb s;
+    public String w;
 
-    public /* synthetic */ xi4(zi4 zi4Var, byte b) {
-        this.a = b;
-        this.b = zi4Var;
+    public xi4(int i) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(bm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(bm.M(i < 0 ? 12.0f : i));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        bj4 bj4Var;
-        byte b = this.a;
-        zi4 zi4Var = this.b;
-        switch (b) {
-            case 0:
-                zi4Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            case 1:
-                if (zi4Var.f) {
-                    zi4Var.a();
-                    if (zi4Var.y) {
-                        zi4Var.x.updateTexImage();
-                        zi4Var.x.getTransformMatrix(zi4Var.E);
-                        zi4Var.d();
-                        zi4Var.y = false;
-                        cj4 cj4Var = zi4Var.K;
-                        cj4Var.P0 = zi4Var.E;
-                        cj4Var.W0 = false;
-                        zi4Var.G = true;
-                    }
-                    if (zi4Var.a0) {
-                        if (!zi4Var.h || ((bj4Var = zi4Var.K.f1) != null && !bj4Var.D())) {
-                            if (zi4Var.c0 == null || zi4Var.G) {
-                                GLES20.glViewport(0, 0, zi4Var.V, zi4Var.W);
-                                zi4Var.K.f();
-                                zi4Var.K.d();
-                                if (zi4Var.c0 == null) {
-                                    zi4Var.K.e();
-                                }
-                                zi4Var.K.c();
-                                zi4Var.U = zi4Var.K.b();
-                                zi4Var.d0 = true;
-                            }
-                            if (zi4Var.d0) {
-                                GLES20.glViewport(0, 0, zi4Var.n, zi4Var.r);
-                                GLES20.glBindFramebuffer(36160, 0);
-                                int g = zi4Var.K.g(!zi4Var.U ? 1 : 0);
-                                GLES20.glUseProgram(zi4Var.L);
-                                GLES20.glActiveTexture(33984);
-                                GLES20.glBindTexture(3553, g);
-                                GLES20.glUniform1i(zi4Var.O, 0);
-                                GLES20.glEnableVertexAttribArray(zi4Var.N);
-                                int i = zi4Var.N;
-                                FloatBuffer floatBuffer = zi4Var.Z;
-                                if (floatBuffer == null) {
-                                    floatBuffer = zi4Var.K.a1;
-                                }
-                                GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
-                                GLES20.glEnableVertexAttribArray(zi4Var.M);
-                                GLES20.glVertexAttribPointer(zi4Var.M, 2, 5126, false, 8, (Buffer) zi4Var.K.Z0);
-                                GLES20.glDrawArrays(5, 0, 4);
-                                zi4Var.b.eglSwapBuffers(zi4Var.c, zi4Var.e);
-                                bn0 bn0Var = zi4Var.J;
-                                if (bn0Var != null) {
-                                    bn0Var.a(g, zi4Var.V, zi4Var.W, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            GLES20.glViewport(0, 0, zi4Var.n, zi4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glUseProgram(zi4Var.P);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(36197, zi4Var.F[0]);
-                            GLES20.glUniform1i(zi4Var.T, 0);
-                            GLES20.glEnableVertexAttribArray(zi4Var.S);
-                            int i2 = zi4Var.S;
-                            FloatBuffer floatBuffer2 = zi4Var.Z;
-                            if (floatBuffer2 == null) {
-                                floatBuffer2 = zi4Var.K.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
-                            GLES20.glEnableVertexAttribArray(zi4Var.Q);
-                            GLES20.glVertexAttribPointer(zi4Var.Q, 2, 5126, false, 8, (Buffer) zi4Var.K.b1);
-                            GLES20.glUniformMatrix4fv(zi4Var.R, 1, false, zi4Var.E, 0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            zi4Var.b.eglSwapBuffers(zi4Var.c, zi4Var.e);
-                            bn0 bn0Var2 = zi4Var.J;
-                            if (bn0Var2 != null) {
-                                bn0Var2.a(zi4Var.F[0], zi4Var.X, zi4Var.Y, zi4Var.E);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            default:
-                a1c a1cVar = zi4Var.c0;
-                SurfaceTexture surfaceTexture = zi4Var.x;
-                hmc hmcVar = (hmc) a1cVar.b;
-                if (hmcVar.a != null) {
-                    hmcVar.a.x0(new Surface(surfaceTexture));
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        if (this.n) {
+            this.f = nwb.w0(this.r, this.s);
+        }
+        int i6 = this.f;
+        if (i6 == 0) {
+            i6 = paint.getColor();
+        }
+        Paint paint2 = this.b;
+        paint2.setColor(i6);
+        int i7 = bm.B(i6) > 0.721f ? -16777216 : -1;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i7);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + bm.M(2.0f);
+        float M2 = (i4 - this.e) + bm.M(1.0f);
+        RectF rectF = bm.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = bm.M(4.4f);
+        rectF.inset(bm.M(-4.0f), bm.M(this.h == 8 ? -3.66f : -2.33f));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (bm.M(10.0f) + this.d);
+    }
+
+    public xi4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(bm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(bm.M(10.0f));
     }
 }

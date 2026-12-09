@@ -1,252 +1,154 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tf8 extends qj8 {
-    public final /* synthetic */ zf8 a;
+public final class tf8 extends lf0 {
+    public final Paint H;
+    public long I;
+    public Drawable J;
+    public Drawable K;
+    public final /* synthetic */ xf8 L;
 
-    public tf8(zf8 zf8Var) {
-        this.a = zf8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tf8(xf8 xf8Var, Context context) {
+        super(context);
+        this.L = xf8Var;
+        this.H = new Paint(1);
     }
 
-    @Override // qj8, wj8
-    public final int D(int i, lmc lmcVar) {
-        int b0;
-        boolean z;
-        zf8 zf8Var = this.a;
-        ArrayList arrayList = zf8Var.f;
-        ArrayList arrayList2 = zf8Var.c;
-        ss6 ss6Var = zf8Var.K;
-        if (ss6Var != null) {
-            if (i >= 0 && i < ss6Var.e.size()) {
-                ct6 ct6Var = (ct6) ss6Var.e.get(i);
-                b0 = zf8Var.b0(-1, ct6Var);
-                if (b0 == -1) {
-                    ct6Var.s = lmcVar;
-                    b0 = arrayList2.indexOf(Integer.valueOf(ct6Var.C));
-                    z = true;
-                } else {
-                    ct6Var.s = null;
-                    z = false;
-                }
-            }
-            return -1;
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0105  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0151  */
+    @Override // lf0, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        hu6 hu6Var;
+        Drawable drawable;
+        int k;
+        xf8 xf8Var = this.L;
+        Paint paint = xf8Var.K;
+        qm qmVar = this.e;
+        ImageReceiver imageReceiver = qmVar != null ? qmVar.k : this.a;
+        if (imageReceiver == null) {
+            return;
         }
-        if (i >= 0 && i < arrayList.size()) {
-            gt6 gt6Var = (gt6) arrayList.get(i);
-            b0 = zf8Var.b0(-1, gt6Var);
-            if (b0 == -1) {
-                gt6Var.s = lmcVar;
-                b0 = arrayList2.indexOf(gt6Var.B);
-                z = true;
+        if (this.c == -1 || this.d == -1) {
+            imageReceiver.i0(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.i0(0.0f, 0.0f, getWidth(), getHeight());
+        } else {
+            float width = (getWidth() - this.c) / 2;
+            int height = getHeight();
+            imageReceiver.i0(width, (height - r3) / 2, this.c, this.d);
+            ImageReceiver imageReceiver2 = this.b;
+            float width2 = (getWidth() - this.c) / 2;
+            int height2 = getHeight();
+            imageReceiver2.i0(width2, (height2 - r4) / 2, this.c, this.d);
+        }
+        if (!xf8Var.e0) {
+            ImageReceiver imageReceiver3 = xf8Var.a.getImageReceiver();
+            if (imageReceiver3.E() && imageReceiver3.i1 == 1.0f && imageReceiver3.R0) {
+                Bitmap n = imageReceiver3.n();
+                k = (n == null || n.hasAlpha()) ? xf8Var.d0 : 0;
             } else {
-                gt6Var.s = null;
-                z = false;
+                k = vo2.k(nwb.w0(nwb.X9, xf8Var.M), xf8Var.d0);
             }
-        }
-        return -1;
-        int childCount = zf8Var.L.getChildCount();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= childCount) {
-                break;
-            }
-            View childAt = zf8Var.L.getChildAt(i2);
-            if (((Integer) childAt.getTag()).intValue() == i) {
-                ((se8) childAt).c(zf8Var.e ? b0 : -1, z, false);
-            } else {
-                i2++;
-            }
-        }
-        zf8Var.n0(z ? 1 : 2);
-        zf8Var.t0.g();
-        return b0;
-    }
-
-    @Override // qj8, wj8
-    public final void F() {
-        zf8 zf8Var = this.a;
-        int childCount = zf8Var.L.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = zf8Var.L.getChildAt(i);
-            if (childAt instanceof se8) {
-                ((se8) childAt).h(true);
-            }
-        }
-    }
-
-    @Override // qj8, wj8
-    public final int G() {
-        return this.a.b.size();
-    }
-
-    @Override // qj8, wj8
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        zf8 zf8Var = this.a;
-        ArrayList arrayList = zf8Var.f;
-        ss6 ss6Var = zf8Var.K;
-        if (zf8Var.b.isEmpty()) {
-            if (ss6Var != null) {
-                if (i < 0 || i >= ss6Var.e.size()) {
-                    return;
-                }
-                ct6 ct6Var = (ct6) ss6Var.e.get(i);
-                ct6Var.s = lmcVar;
-                zf8Var.b0(-1, ct6Var);
-            } else {
-                if (i < 0 || i >= arrayList.size()) {
-                    return;
-                }
-                gt6 gt6Var = (gt6) arrayList.get(i);
-                gt6Var.s = lmcVar;
-                zf8Var.b0(-1, gt6Var);
-            }
-        }
-        zf8Var.j0(i2, z);
-    }
-
-    @Override // qj8, wj8
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        zf8 zf8Var = this.a;
-        se8 d0 = zf8Var.d0(i);
-        if (d0 == null) {
-            return null;
-        }
-        gf0 imageView = d0.getImageView();
-        int[] iArr = new int[2];
-        imageView.getLocationInWindow(iArr);
-        xj8 xj8Var = new xj8();
-        xj8Var.b = iArr[0];
-        xj8Var.c = iArr[1];
-        xj8Var.d = zf8Var.L;
-        ImageReceiver imageReceiver = imageView.getImageReceiver();
-        xj8Var.a = imageReceiver;
-        xj8Var.e = imageReceiver.p();
-        xj8Var.k = d0.getScale();
-        d0.h(false);
-        return xj8Var;
-    }
-
-    @Override // qj8, wj8
-    public final int R(Object obj) {
-        zf8 zf8Var = this.a;
-        ArrayList arrayList = zf8Var.c;
-        HashMap hashMap = zf8Var.b;
-        Object valueOf = obj instanceof ct6 ? Integer.valueOf(((ct6) obj).C) : obj instanceof gt6 ? ((gt6) obj).B : null;
-        if (valueOf == null || !hashMap.containsKey(valueOf)) {
-            return -1;
-        }
-        hashMap.remove(valueOf);
-        int indexOf = arrayList.indexOf(valueOf);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-        }
-        if (zf8Var.e) {
-            zf8Var.m0();
-        }
-        return indexOf;
-    }
-
-    @Override // qj8, wj8
-    public final void X(int i) {
-        zf8 zf8Var = this.a;
-        ss6 ss6Var = zf8Var.K;
-        se8 d0 = zf8Var.d0(i);
-        if (d0 != null) {
-            if (ss6Var == null) {
-                d0.f((gt6) zf8Var.f.get(i));
-                return;
-            }
-            gf0 imageView = d0.getImageView();
-            imageView.r();
-            ct6 ct6Var = (ct6) ss6Var.e.get(i);
-            String str = ct6Var.c;
-            int i2 = ct6Var.C;
-            if (str != null) {
-                imageView.p(str, null, svb.R4);
-                return;
-            }
-            if (ct6Var.I == null) {
-                imageView.setImageDrawable(svb.R4);
-                return;
-            }
-            imageView.s(ct6Var.J, ct6Var.K, true);
-            if (!ct6Var.b || ct6Var.d()) {
-                StringBuilder m = to9.m(i2, "thumb://", ":");
-                m.append(ct6Var.I);
-                imageView.p(m.toString(), null, svb.R4);
-            } else {
-                StringBuilder m2 = to9.m(i2, "vthumb://", ":");
-                m2.append(ct6Var.I);
-                imageView.p(m2.toString(), null, svb.R4);
-            }
-        }
-    }
-
-    @Override // qj8, wj8
-    public final void b0(int i) {
-        zf8 zf8Var = this.a;
-        int childCount = zf8Var.L.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = zf8Var.L.getChildAt(i2);
-            if (childAt.getTag() != null) {
-                se8 se8Var = (se8) childAt;
-                int intValue = ((Integer) childAt.getTag()).intValue();
-                ss6 ss6Var = zf8Var.K;
-                if (ss6Var == null ? !(intValue < 0 || intValue >= zf8Var.f.size()) : !(intValue < 0 || intValue >= ss6Var.e.size())) {
-                    if (intValue == i) {
-                        se8Var.h(true);
-                        return;
+            if (k != 0) {
+                paint.setColor(k);
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                imageReceiver.h(canvas2, null);
+                if (xf8Var.P) {
+                    this.b.h(canvas2, null);
+                    if (xf8Var.O == null) {
+                        if (xf8Var.N == null) {
+                            wxa wxaVar = new wxa();
+                            xf8Var.N = wxaVar;
+                            wxaVar.h(vo2.o(-1, 82));
+                        }
+                        xf8Var.N.setBounds(0, 0, getWidth(), getHeight());
+                        xf8Var.N.draw(canvas2);
                     }
+                    invalidate();
                 }
+                f = xf8Var.W;
+                Bitmap bitmap = xf8Var.U;
+                if (f == 1.0f) {
+                    if (bitmap != null) {
+                        int interpolation = (int) (t63.f.getInterpolation(1.0f - f) * 255.0f);
+                        Paint paint2 = this.H;
+                        paint2.setAlpha(interpolation);
+                        canvas2.drawBitmap(xf8Var.U, 0.0f, 0.0f, paint2);
+                        long min = Math.min(16L, System.currentTimeMillis() - this.I);
+                        Float f2 = xf8Var.V;
+                        xf8Var.W = j07.z(min, f2 == null ? 250.0f : f2.floatValue(), xf8Var.W, 1.0f);
+                        this.I = System.currentTimeMillis();
+                        invalidate();
+                        if (xf8Var.O != null) {
+                            xf8Var.b.invalidate();
+                        }
+                    }
+                } else if (bitmap != null) {
+                    bitmap.recycle();
+                    xf8Var.U = null;
+                    xf8Var.V = null;
+                    invalidate();
+                }
+                if (xf8Var.s) {
+                    return;
+                }
+                vf8 vf8Var = xf8Var.a0;
+                if ((vf8Var == null || !((q72) ((cf1) vf8Var).b).s) && (hu6Var = xf8Var.I) != null && hu6Var.h() && xf8Var.I.d()) {
+                    if (xf8Var.I.i()) {
+                        drawable = this.K;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_off).mutate();
+                            this.K = drawable;
+                        }
+                    } else {
+                        drawable = this.J;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_on).mutate();
+                            this.J = drawable;
+                        }
+                    }
+                    drawable.setBounds((int) (imageReceiver.L0 + bm.M(8.0f)), (int) (imageReceiver.M0 + bm.M(8.0f)), (int) (imageReceiver.L0 + bm.M(30.0f)), (int) (imageReceiver.M0 + bm.M(26.0f)));
+                    drawable.draw(canvas2);
+                    return;
+                }
+                return;
             }
         }
-    }
-
-    @Override // qj8, wj8
-    public final ArrayList d() {
-        return this.a.c;
-    }
-
-    @Override // qj8, wj8
-    public final vr5 k(int i) {
-        se8 d0 = this.a.d0(i);
-        if (d0 != null) {
-            return d0.getImageView().getImageReceiver().p();
+        canvas2 = canvas;
+        imageReceiver.h(canvas2, null);
+        if (xf8Var.P) {
         }
-        return null;
+        f = xf8Var.W;
+        Bitmap bitmap2 = xf8Var.U;
+        if (f == 1.0f) {
+        }
+        if (xf8Var.s) {
+        }
     }
 
-    @Override // qj8, wj8
-    public final boolean t() {
-        zf8 zf8Var = this.a;
-        zf8Var.t0.q(0, true, true);
-        zf8Var.finishFragment();
-        return true;
-    }
-
-    @Override // qj8, wj8
-    public final HashMap u() {
-        return this.a.b;
-    }
-
-    @Override // qj8, wj8
-    public final boolean w(int i) {
-        zf8 zf8Var = this.a;
-        ArrayList arrayList = zf8Var.f;
-        HashMap hashMap = zf8Var.b;
-        ss6 ss6Var = zf8Var.K;
-        return ss6Var != null ? i >= 0 && i < ss6Var.e.size() && hashMap.containsKey(Integer.valueOf(((ct6) ss6Var.e.get(i)).C)) : i >= 0 && i < arrayList.size() && hashMap.containsKey(((gt6) arrayList.get(i)).B);
-    }
-
-    @Override // qj8, wj8
-    public final boolean y() {
-        return this.a.F;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        xf8 xf8Var = this.L;
+        hu6 hu6Var = xf8Var.I;
+        xf8Var.i(hu6Var != null && hu6Var.M);
     }
 }

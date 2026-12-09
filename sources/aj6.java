@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ im6 b;
+    public final /* synthetic */ ej6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ aj6(im6 im6Var, byte b) {
+    public /* synthetic */ aj6(ej6 ej6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = im6Var;
+        this.b = ej6Var;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        im6 im6Var = this.b;
+        ArrayList arrayList = this.c;
+        ej6 ej6Var = this.b;
         switch (b) {
             case 0:
-                im6Var.d0 = false;
-                break;
-            case 1:
-                im6Var.y0 = false;
-                im6Var.N1(true, true);
+                ArrayList arrayList2 = ej6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    dj6 dj6Var = (dj6) arrayList2.get(i);
+                    ej6Var.a.k(dj6Var.a, dj6Var);
+                }
+                bm.f3(new aj6(ej6Var, arrayList, (byte) 1));
                 break;
             default:
-                if (im6Var.getParentActivity() != null && !im6Var.getParentActivity().isFinishing() && im6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(im6Var.getParentActivity());
-                    String M0 = fg6.M0(2131745743, null);
-                    wd wdVar = alertDialog$Builder.a;
-                    wdVar.S = M0;
-                    wdVar.U = fg6.M0(2131745622, null);
-                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cj6(im6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
+                ej6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    dj6 dj6Var2 = (dj6) arrayList.get(i2);
+                    ej6Var.K.k(dj6Var2.a, dj6Var2);
                 }
+                ej6.q();
+                dv7.e().k(dv7.I4, new Object[0]);
                 break;
         }
     }

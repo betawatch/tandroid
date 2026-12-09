@@ -1,49 +1,70 @@
 // default package
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ns2 implements v39 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ns2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
+    public Runnable b;
+    public final /* synthetic */ ps2 d;
+    public final long a = SystemClock.uptimeMillis() + 10000;
+    public boolean c = false;
 
-    public /* synthetic */ ns2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ns2(ps2 ps2Var) {
+        this.d = ps2Var;
     }
 
-    @Override // v39
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new lw5("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new lw5(xg4.y("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new lw5(xg4.y("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new lw5(f10.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new lw5(f10.i("Could not instantiate ", str), e4);
-                }
-            case 1:
-                return (ComponentRegistrar) obj;
-            default:
-                return new mq5((ol4) obj);
+    public final void a(View view) {
+        if (this.c) {
+            return;
         }
+        this.c = true;
+        view.getViewTreeObserver().addOnDrawListener(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.b = runnable;
+        View decorView = this.d.getWindow().getDecorView();
+        if (!this.c) {
+            decorView.postOnAnimation(new ab2(this, (byte) 14));
+        } else if (Looper.myLooper() == Looper.getMainLooper()) {
+            decorView.invalidate();
+        } else {
+            decorView.postInvalidate();
+        }
+    }
+
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        boolean z;
+        Runnable runnable = this.b;
+        if (runnable == null) {
+            if (SystemClock.uptimeMillis() > this.a) {
+                this.c = false;
+                this.d.getWindow().getDecorView().post(this);
+                return;
+            }
+            return;
+        }
+        runnable.run();
+        this.b = null;
+        oy oyVar = this.d.s;
+        synchronized (oyVar.c) {
+            z = oyVar.b;
+        }
+        if (z) {
+            this.c = false;
+            this.d.getWindow().getDecorView().post(this);
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

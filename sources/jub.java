@@ -1,80 +1,146 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jub {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+public final class jub extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public RadioButton c;
+    public boolean d;
+    public int e;
+    public float f;
+    public boolean h;
+    public byte n;
 
-    public jub(jub jubVar) {
-        this.a = jubVar.a;
-        this.b = jubVar.b;
-        this.c = jubVar.c;
-        this.d = jubVar.d;
-        this.e = jubVar.e;
+    static {
+        new pn("animationProgress", (byte) 19);
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
-        }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = svb.x0(null, svb.R9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & TLObject.FLAG_13) != 0) {
-            textPaint.setColor(svb.x0(null, svb.q7, false));
-        } else if ((i2 & TLObject.FLAG_12) != 0) {
-            textPaint.setColor(svb.x0(null, svb.Di, false));
-        }
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setAnimationProgress(float f) {
+        this.f = f;
+        getMeasuredWidth();
+        bm.M(40.0f);
+        getMeasuredHeight();
     }
 
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            return (i & 2) != 0 ? ul.p1("fonts/mw_bolditalic.ttf") : ul.p1("fonts/mw_bold.ttf");
-        }
-        if ((i & 4) != 0 || (i & 2048) != 0) {
-            return Typeface.MONOSPACE;
-        }
-        int i2 = i & 1;
-        int i3 = i & 2;
-        if (i2 != 0) {
-            return i3 != 0 ? ul.p1("fonts/rmediumitalic.ttf") : ul.o();
-        }
-        if (i3 != 0) {
-            return ul.p1("fonts/ritalic.ttf");
-        }
-        return null;
+    public final void b(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.c.a(false, false);
+        this.d = z;
+        textView2.setVisibility(0);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setPadding(0, 0, 0, 0);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = bm.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z);
     }
 
-    public final void c(jub jubVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= jubVar.a;
-        if (this.d != null || (messageEntity = jubVar.d) == null) {
+    public final void c() {
+        RadioButton radioButton = this.c;
+        TextView textView = this.b;
+        TextView textView2 = this.a;
+        byte b = this.n;
+        boolean z = this.h;
+        boolean z2 = kh6.a0;
+        if (z == z2) {
             return;
         }
-        this.d = messageEntity;
+        this.h = z2;
+        textView2.setGravity((z2 ? 5 : 3) | 16);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        boolean z3 = kh6.a0;
+        layoutParams.gravity = (z3 ? 5 : 3) | 48;
+        layoutParams.leftMargin = bm.M(z3 ? b : 64.0f);
+        layoutParams.rightMargin = bm.M(kh6.a0 ? 64.0f : b);
+        textView2.setLayoutParams(layoutParams);
+        textView.setGravity(kh6.a0 ? 5 : 3);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        boolean z4 = kh6.a0;
+        layoutParams2.gravity = (z4 ? 5 : 3) | 48;
+        layoutParams2.leftMargin = bm.M(z4 ? b : 64.0f);
+        layoutParams2.rightMargin = bm.M(kh6.a0 ? 64.0f : b);
+        textView.setLayoutParams(layoutParams2);
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
+        layoutParams3.gravity = (kh6.a0 ? 5 : 3) | 16;
+        radioButton.setLayoutParams(layoutParams3);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(64.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        TextView textView = this.b;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setCheckable(true);
+        RadioButton radioButton = this.c;
+        accessibilityNodeInfo.setChecked(radioButton.f);
+        accessibilityNodeInfo.setContentDescription(kh6.M0(radioButton.f ? 2131747558 : 2131747560, null));
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (!TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.b.getVisibility() == 0 ? 64.0f : this.e) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.e = i;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

@@ -1,43 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class rye {
-    public static void a(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 1.073741824E9d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & yt7.d4));
+public final class rye extends yfe {
+    private static final rye zzb;
+    private int zzd;
+    private int zzf;
+    private axe zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private sge zzg = dge.e;
+    private wge zzh = koe.e;
+
+    static {
+        rye ryeVar = new rye();
+        zzb = ryeVar;
+        yfe.k(rye.class, ryeVar);
     }
 
-    public static void b(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 65536.0d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & yt7.d4));
-    }
-
-    public static void c(ByteBuffer byteBuffer, double d) {
-        short s = (short) (d * 256.0d);
-        byteBuffer.put((byte) ((65280 & s) >> 8));
-        byteBuffer.put((byte) (s & 255));
-    }
-
-    public static void d(int i, ByteBuffer byteBuffer) {
-        f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & yt7.d4));
-    }
-
-    public static void e(int i, ByteBuffer byteBuffer) {
-        d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & yt7.d4));
-    }
-
-    public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & yt7.d4));
+    @Override // yfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qoe(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", u4e.f, "zzg", u4e.e, "zzh", f3f.class, "zzi", "zzj", "zzk"});
+        }
+        if (i2 == 3) {
+            return new rye();
+        }
+        if (i2 == 4) {
+            return new a3e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

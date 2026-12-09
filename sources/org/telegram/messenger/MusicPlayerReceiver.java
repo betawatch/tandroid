@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class MusicPlayerReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -46,7 +46,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
         action.getClass();
         switch (action) {
             case "org.telegram.android.musicplayer.repeat":
-                fma.D((fma.N0 + 1) % 3);
+                bna.D((bna.N0 + 1) % 3);
                 break;
             case "org.telegram.android.musicplayer.close":
                 MediaController.z().m(true, true, false, false);
@@ -65,7 +65,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
                 MediaController.z().Y();
                 break;
             case "org.telegram.android.musicplayer.shuffle":
-                if (!fma.I0) {
+                if (!bna.I0) {
                     MediaController.z().n0(2);
                     break;
                 } else {

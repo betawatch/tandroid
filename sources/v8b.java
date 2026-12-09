@@ -1,624 +1,320 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLObject;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class v8b extends FrameLayout implements kvb {
-    public final Window a;
-    public final sg0 b;
-    public final sg0 c;
-    public final xl1 d;
-    public final RadialProgressView e;
-    public final TextView f;
-    public final gy8 h;
-    public final ArrayList n;
-    public x8b r;
-    public final int s;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class v8b implements wp4, gw4, xp4 {
+    public static final /* synthetic */ long e = cy.a.objectFieldOffset(v8b.class.getDeclaredField("_state$volatile"));
+    private volatile /* synthetic */ Object _state$volatile;
+    public w8b[] a;
+    public int b;
+    public int c;
+    public int d;
 
-    public v8b(Context context, int i, rg0 rg0Var, nvb nvbVar) {
-        super(context);
-        sg0 sg0Var;
-        this.n = new ArrayList();
-        final byte b = 0;
-        setWillNotDraw(false);
-        if (context instanceof Activity) {
-            this.a = ((Activity) context).getWindow();
-        } else {
-            this.a = null;
-        }
-        this.s = i;
-        final byte b2 = 1;
-        LinearLayout j = to9.j(context, 1);
-        this.h = new gy8(context, (byte) 12);
-        xl1 xl1Var = new xl1(getContext(), nvbVar);
-        this.d = xl1Var;
-        ld9 ld9Var = new ld9();
-        TextView textView = xl1Var.d;
-        textView.setOnTouchListener(ld9Var);
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: r8b
-            public final /* synthetic */ v8b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                v8b v8bVar = this.b;
-                switch (b3) {
-                    case 0:
-                        v8bVar.h(true);
-                        break;
-                    case 1:
-                        v8bVar.c();
-                        break;
-                    default:
-                        v8bVar.c.c(false);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        if (i == 1) {
-            this.b = new as3(getContext(), nvbVar);
-            sg0 as3Var = new as3(getContext(), nvbVar);
-            this.c = as3Var;
-            as3Var.u0.E = true;
-            sg0Var = as3Var;
-        } else if (i == 2) {
-            this.b = new txa(getContext(), nvbVar);
-            sg0 txaVar = new txa(getContext(), nvbVar);
-            this.c = txaVar;
-            txaVar.u0.E = true;
-            sg0Var = txaVar;
-        } else if (i == 3) {
-            of0 of0Var = new of0(getContext(), null);
-            of0Var.x0 = true;
-            of0Var.y0 = true;
-            this.b = of0Var;
-            sg0 e96Var = new e96(getContext(), null);
-            this.c = e96Var;
-            e96Var.u0.E = true;
-            sg0Var = e96Var;
-        } else if (i == 4) {
-            xxa xxaVar = new xxa(getContext());
-            this.b = xxaVar;
-            xxaVar.u0.F = true;
-            mk8 mk8Var = new mk8(getContext());
-            mk8Var.N1 = -1;
-            mk8Var.O1 = new RectF();
-            mk8Var.Q1 = ul.M(9.0f);
-            mk8Var.R1 = ul.M(13.0f);
-            mk8Var.S1 = new String[101];
-            mk8Var.U1 = 1.0f;
-            mk8Var.V1 = 0;
-            mk8Var.W1 = -1;
-            mk8Var.X1 = -1;
-            for (int i2 = 1; i2 <= 100; i2++) {
-                mk8Var.S1[i2] = iq1.p(i2, "%");
-            }
-            TextPaint textPaint = new TextPaint(1);
-            mk8Var.P1 = textPaint;
-            textPaint.setTextAlign(Paint.Align.CENTER);
-            textPaint.setColor(-1);
-            textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-            mk8Var.i1 = true;
-            this.c = mk8Var;
-            sg0Var = mk8Var;
-        } else if (i != 5) {
-            this.b = new e96(getContext(), null);
-            sg0 e96Var2 = new e96(getContext(), null);
-            this.c = e96Var2;
-            e96Var2.u0.E = true;
-            sg0Var = e96Var2;
-        } else {
-            this.b = new d96(getContext(), null);
-            sg0 d96Var = new d96(getContext(), null);
-            this.c = d96Var;
-            d96Var.u0.E = true;
-            sg0Var = d96Var;
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b.a = rg0Var;
-        sg0Var.a = rg0Var;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.e = radialProgressView;
-        frameLayout.addView(this.b);
-        frameLayout.addView(this.b.u0, -2, -2);
-        frameLayout.addView(sg0Var);
-        frameLayout.addView(sg0Var.u0, -2, -2);
-        frameLayout.addView(radialProgressView, n0f.d(44, 44.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 15.0f);
-        frameLayout.addView(textView2, n0f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
-        radialProgressView.setVisibility(8);
-        qwb.X(textView2, svb.s5, nvbVar);
-        this.b.setDateSelectionListener(new rqa(this, (byte) 11));
-        this.b.u0.d(false, false);
-        this.b.u0.setOnTouchListener(new ld9());
-        this.b.u0.setOnClickListener(new View.OnClickListener(this) { // from class: r8b
-            public final /* synthetic */ v8b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b2;
-                v8b v8bVar = this.b;
-                switch (b32) {
-                    case 0:
-                        v8bVar.h(true);
-                        break;
-                    case 1:
-                        v8bVar.c();
-                        break;
-                    default:
-                        v8bVar.c.c(false);
-                        break;
-                }
-            }
-        });
-        sg0Var.u0.setOnClickListener(new View.OnClickListener(this) { // from class: r8b
-            public final /* synthetic */ v8b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                v8b v8bVar = this.b;
-                switch (b32) {
-                    case 0:
-                        v8bVar.h(true);
-                        break;
-                    case 1:
-                        v8bVar.c();
-                        break;
-                    default:
-                        v8bVar.c.c(false);
-                        break;
-                }
-            }
-        });
-        this.b.setVisibility(0);
-        sg0Var.setVisibility(4);
-        this.b.setHeader(this.d);
-        j.addView(this.d, n0f.c(52.0f, -1));
-        j.addView(frameLayout, n0f.c(-2.0f, -1));
-        j.addView(this.h, n0f.d(-1, -2.0f, 7, 10.0f, 0.0f, 10.0f, 0.0f));
-        if (this.s == 4) {
-            frameLayout.setClipChildren(false);
-            frameLayout.setClipToPadding(false);
-            j.setClipChildren(false);
-            j.setClipToPadding(false);
-        }
-        addView(j);
+    public v8b(Object obj) {
+        this._state$volatile = obj;
     }
 
-    public final ValueAnimator a(long j, boolean z) {
-        Window window = this.a;
-        if (window != null) {
-            window.setFlags(16, 16);
-        }
-        sg0 sg0Var = this.b;
-        sg0Var.K = false;
-        sg0 sg0Var2 = this.c;
-        sg0Var2.K = false;
-        sg0Var.z0 = (byte) 2;
-        sg0Var2.z0 = (byte) 1;
-        final rac racVar = new rac();
-        bm1 bm1Var = sg0Var.h0;
-        racVar.b = bm1Var.l;
-        racVar.a = bm1Var.k;
-        int binarySearch = Arrays.binarySearch(this.r.d.a, j);
-        if (binarySearch < 0) {
-            binarySearch = this.r.d.a.length - 1;
-        }
-        racVar.c = this.r.d.b[binarySearch];
-        sg0Var2.setVisibility(0);
-        sg0Var2.A0 = racVar;
-        sg0Var.A0 = racVar;
-        long j2 = 0;
-        long j3 = 2147483647L;
-        for (int i = 0; i < this.r.d.d.size(); i++) {
-            if (((ul1) this.r.d.d.get(i)).a[binarySearch] > j2) {
-                j2 = ((ul1) this.r.d.d.get(i)).a[binarySearch];
-            }
-            if (((ul1) this.r.d.d.get(i)).a[binarySearch] < j3) {
-                j3 = ((ul1) this.r.d.d.get(i)).a[binarySearch];
-            }
-        }
-        float f = j3 + (j2 - j3);
-        float f2 = sg0Var.x;
-        final float f3 = (f - f2) / (sg0Var.w - f2);
-        sg0Var.q(racVar);
-        sg0Var2.q(racVar);
-        float f4 = 1.0f;
-        float f5 = 0.0f;
-        if (!z) {
-            f5 = 1.0f;
-            f4 = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f5, f4);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: s8b
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                v8b v8bVar = v8b.this;
-                sg0 sg0Var3 = v8bVar.b;
-                float f6 = sg0Var3.G0;
-                bm1 bm1Var2 = sg0Var3.h0;
-                float f7 = bm1Var2.l;
-                float f8 = bm1Var2.k;
-                float f9 = ((f6 / (f7 - f8)) * f8) - sg0.l1;
-                RectF rectF = sg0Var3.I0;
-                float height = (rectF.height() * (1.0f - f3)) + rectF.top;
-                rac racVar2 = racVar;
-                racVar2.e = height;
-                racVar2.d = (sg0Var3.H0 * racVar2.c) - f9;
-                racVar2.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sg0 sg0Var4 = v8bVar.c;
-                sg0Var4.invalidate();
-                sg0Var4.q(racVar2);
-                sg0Var3.invalidate();
-            }
-        });
-        ofFloat.setDuration(400L);
-        ofFloat.setInterpolator(new bb4((byte) 1));
-        return ofFloat;
+    @Override // gw4
+    public final wp4 C(int i, g21 g21Var) {
+        return ((((i < 0 || i >= 2) && i != -2) || g21Var != g21.b) && !((i == 0 || i == -3) && g21Var == g21.a)) ? new uj1(this, g54.a, i, g21Var, (byte) 1) : this;
     }
 
-    public final void d() {
-        vl1 vl1Var;
-        ArrayList arrayList;
+    public final void a(w8b w8bVar) {
+        synchronized (this) {
+            int i = this.b - 1;
+            this.b = i;
+            if (i == 0) {
+                this.c = 0;
+            }
+            w8bVar.getClass();
+            w8bVar.a.set(null);
+        }
+    }
+
+    public final void b(Object obj) {
+        if (obj == null) {
+            obj = qpd.a;
+        }
+        d(null, obj);
+    }
+
+    @Override // xp4
+    public final Object c(Object obj, gz2 gz2Var) {
+        b(obj);
+        return whc.a;
+    }
+
+    public final boolean d(Object obj, Object obj2) {
         int i;
-        sg0 sg0Var = this.b;
-        sg0Var.G();
-        sg0Var.invalidate();
-        sg0 sg0Var2 = this.c;
-        sg0Var2.G();
-        sg0Var2.invalidate();
-        xl1 xl1Var = this.d;
-        xl1Var.a();
-        xl1Var.invalidate();
-        x8b x8bVar = this.r;
-        if (x8bVar != null && (vl1Var = x8bVar.d) != null && (arrayList = vl1Var.d) != null && arrayList.size() > 1) {
-            for (int i2 = 0; i2 < this.r.d.d.size(); i2++) {
-                if (((ul1) this.r.d.d.get(i2)).g < 0 || !svb.f1(((ul1) this.r.d.d.get(i2)).g)) {
-                    double h = qo2.h(svb.x0(null, svb.d6, false));
-                    x8b x8bVar2 = this.r;
-                    i = h < 0.5d ? ((ul1) x8bVar2.d.d.get(i2)).i : ((ul1) x8bVar2.d.d.get(i2)).h;
-                } else {
-                    i = svb.x0(null, ((ul1) this.r.d.d.get(i2)).g, false);
-                }
-                ArrayList arrayList2 = this.n;
-                if (i2 < arrayList2.size()) {
-                    vn4 vn4Var = ((u8b) arrayList2.get(i2)).a;
-                    vn4Var.getClass();
-                    vn4Var.r = svb.x0(null, svb.d6, false);
-                    vn4Var.w = -1;
-                    vn4Var.s = i;
-                    vn4Var.invalidate();
-                }
+        w8b[] w8bVarArr;
+        sv2 sv2Var;
+        synchronized (this) {
+            Unsafe unsafe = cy.a;
+            long j = e;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (obj != null && !hx5.a(objectVolatile, obj)) {
+                return false;
             }
-        }
-        this.e.setProgressColor(svb.x0(null, svb.h6, false));
-        this.f.setTextColor(svb.x0(null, svb.s5, false));
-    }
-
-    public final void e(x8b x8bVar, boolean z) {
-        if (x8bVar != null) {
-            String str = x8bVar.j;
-            xl1 xl1Var = this.d;
-            xl1Var.setTitle(str);
-            boolean z2 = getContext().getResources().getConfiguration().orientation == 2;
-            sg0 sg0Var = this.b;
-            sg0Var.setLandscape(z2);
-            ArrayList arrayList = sg0Var.d;
-            bm1 bm1Var = sg0Var.h0;
-            sg0 sg0Var2 = this.c;
-            sg0Var2.setLandscape(z2);
-            this.r = x8bVar;
-            boolean z3 = x8bVar.l;
-            ArrayList arrayList2 = this.n;
-            gy8 gy8Var = this.h;
-            RadialProgressView radialProgressView = this.e;
-            byte b = 8;
-            TextView textView = this.f;
-            if (z3 || x8bVar.a) {
-                radialProgressView.setVisibility(8);
-                String str2 = x8bVar.b;
-                if (str2 != null) {
-                    textView.setText(str2);
-                    if (textView.getVisibility() == 8) {
-                        textView.setAlpha(0.0f);
-                        textView.animate().alpha(1.0f);
-                    }
-                    textView.setVisibility(0);
-                }
-                gy8Var.removeAllViews();
-                arrayList2.clear();
-                sg0Var.D(null);
-                return;
+            if (hx5.a(objectVolatile, obj2)) {
+                return true;
             }
-            textView.setVisibility(8);
-            c76 c76Var = sg0Var.u0;
-            boolean z4 = x8bVar.n;
-            c76Var.a = z4;
-            xl1Var.c(!z4);
-            if (x8bVar.d == null && x8bVar.f != null) {
-                radialProgressView.setAlpha(1.0f);
-                radialProgressView.setVisibility(0);
-                b(x8bVar);
-                sg0Var.D(null);
-                return;
+            unsafe.putObjectVolatile(this, j, obj2);
+            int i2 = this.d;
+            if ((i2 & 1) != 0) {
+                this.d = i2 + 2;
+                return true;
             }
-            if (!z) {
-                radialProgressView.setVisibility(8);
-            }
-            if (sg0Var.D(x8bVar.d) && x8bVar.h) {
-                bm1Var.k = 0.0f;
-                bm1Var.l = 1.0f;
-                bm1Var.a.A(true, false, false);
-            }
-            xl1Var.setUseWeekInterval(x8bVar.o);
-            sg0Var.u0.setUseWeek(x8bVar.o);
-            c76 c76Var2 = sg0Var.u0;
-            c76Var2.G = this.r.g != null || this.s == 4;
-            sg0Var2.u0.G = false;
-            c76Var2.setEnabled(c76Var2.G);
-            c76 c76Var3 = sg0Var2.u0;
-            c76Var3.setEnabled(c76Var3.G);
-            int size = arrayList.size();
-            gy8Var.removeAllViews();
-            arrayList2.clear();
-            if (size > 1) {
-                for (int i = 0; i < size; i++) {
-                    c96 c96Var = (c96) arrayList.get(i);
-                    u8b u8bVar = new u8b(this, i);
-                    u8bVar.b = c96Var;
-                    String str3 = c96Var.a.d;
-                    vn4 vn4Var = u8bVar.a;
-                    vn4Var.setText(str3);
-                    vn4Var.a(c96Var.n, false);
-                    vn4Var.setOnTouchListener(new ld9());
-                    vn4Var.setOnClickListener(new x39(u8bVar, c96Var, (byte) 25));
-                    vn4Var.setOnLongClickListener(new v0(u8bVar, c96Var, b));
-                }
-            }
-            long j = this.r.c;
-            if (j > 0) {
-                sg0Var.t0 = Arrays.binarySearch(sg0Var.i0.a, j);
-                sg0Var.v0 = true;
-                sg0Var.u0.setVisibility(0);
-                sg0Var.w0 = 1.0f;
-                sg0Var.x((sg0Var.H0 * bm1Var.k) - sg0.l1);
-                try {
-                    sg0Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                g(true);
-            } else {
-                h(false);
-                sg0Var.invalidate();
-            }
-            d();
-            if (z) {
-                sg0Var.z0 = (byte) 3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                rac racVar = new rac();
-                sg0Var.A0 = racVar;
-                racVar.f = 0.0f;
-                ofFloat.addUpdateListener(new dba(this, (byte) 17));
-                ofFloat.addListener(new t8b(this, (byte) 2));
-                ofFloat.start();
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(boolean z) {
-        ArrayList arrayList;
-        Object[] objArr;
-        sg0 sg0Var = this.b;
-        long selectedDate = sg0Var.getSelectedDate();
-        vl1 vl1Var = this.r.e;
-        sg0 sg0Var2 = this.c;
-        if (!z || sg0Var2.getVisibility() != 0) {
-            sg0Var2.J(vl1Var, selectedDate);
-        }
-        sg0Var2.D(vl1Var);
-        ArrayList arrayList2 = sg0Var2.d;
-        Object[] objArr2 = 0;
-        if (this.r.d.d.size() > 1) {
-            int i = 0;
-            int i2 = 0;
+            int i3 = i2 + 1;
+            this.d = i3;
+            w8b[] w8bVarArr2 = this.a;
             while (true) {
-                int size = this.r.d.d.size();
-                arrayList = this.n;
-                if (i >= size) {
-                    break;
-                }
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= vl1Var.d.size()) {
-                        objArr = false;
-                        break;
-                    }
-                    if (((ul1) vl1Var.d.get(i3)).c.equals(((ul1) this.r.d.d.get(i)).c)) {
-                        boolean z2 = ((u8b) arrayList.get(i)).a.b;
-                        ((c96) arrayList2.get(i3)).n = z2;
-                        ((c96) arrayList2.get(i3)).o = z2 ? 1.0f : 0.0f;
-                        ((u8b) arrayList.get(i)).a.c = true;
-                        ((u8b) arrayList.get(i)).a.animate().alpha(1.0f).start();
-                        if (z2) {
-                            i2++;
+                if (w8bVarArr2 != null) {
+                    for (w8b w8bVar : w8bVarArr2) {
+                        if (w8bVar != null) {
+                            AtomicReference atomicReference = w8bVar.a;
+                            while (true) {
+                                Object obj3 = atomicReference.get();
+                                if (obj3 != null && obj3 != (sv2Var = ird.b)) {
+                                    sv2 sv2Var2 = ird.a;
+                                    if (obj3 != sv2Var2) {
+                                        while (!atomicReference.compareAndSet(obj3, sv2Var2)) {
+                                            if (atomicReference.get() != obj3) {
+                                                break;
+                                            }
+                                        }
+                                        ((gc1) obj3).resumeWith(whc.a);
+                                        break;
+                                    }
+                                    while (!atomicReference.compareAndSet(obj3, sv2Var)) {
+                                        if (atomicReference.get() != obj3) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        objArr = true;
-                    } else {
-                        i3++;
                     }
                 }
-                if (objArr == false) {
-                    ((u8b) arrayList.get(i)).a.c = false;
-                    ((u8b) arrayList.get(i)).a.animate().alpha(0.0f).start();
+                synchronized (this) {
+                    i = this.d;
+                    if (i == i3) {
+                        this.d = i3 + 1;
+                        return true;
+                    }
+                    w8bVarArr = this.a;
                 }
-                i++;
+                w8bVarArr2 = w8bVarArr;
+                i3 = i;
             }
-            if (i2 == 0) {
-                for (int i4 = 0; i4 < this.r.d.d.size(); i4++) {
-                    ((u8b) arrayList.get(i4)).a.c = true;
-                    ((u8b) arrayList.get(i4)).a.animate().alpha(1.0f).start();
-                }
-                return;
-            }
-        }
-        this.r.c = selectedDate;
-        sg0Var.u0.setAlpha(0.0f);
-        sg0Var.w0 = 0.0f;
-        sg0Var.v0 = false;
-        sg0Var.j1 = false;
-        sg0Var2.G();
-        xl1 xl1Var = this.d;
-        if (!z) {
-            sg0Var2.d();
-            xl1Var.d(selectedDate, true);
-        }
-        sg0Var2.setHeader(xl1Var);
-        sg0Var.setHeader(null);
-        if (!z) {
-            ValueAnimator a = a(selectedDate, true);
-            a.addListener(new t8b(this, objArr2 == true ? 1 : 0));
-            a.start();
-            return;
-        }
-        sg0Var.setVisibility(4);
-        sg0Var2.setVisibility(0);
-        sg0Var.z0 = (byte) 0;
-        sg0Var2.z0 = (byte) 0;
-        sg0Var.K = false;
-        sg0Var2.K = true;
-        xl1Var.d(selectedDate, false);
-    }
-
-    public final void h(boolean z) {
-        vl1 vl1Var;
-        x8b x8bVar = this.r;
-        if (x8bVar == null || (vl1Var = x8bVar.d) == null || vl1Var.a == null) {
-            return;
-        }
-        xl1 xl1Var = this.d;
-        TextView textView = xl1Var.d;
-        sg0 sg0Var = this.b;
-        xl1Var.b(sg0Var.getStartDate(), sg0Var.getEndDate());
-        TextView textView2 = xl1Var.a;
-        if (z) {
-            textView2.setAlpha(0.0f);
-            textView2.setScaleX(0.3f);
-            textView2.setScaleY(0.3f);
-            textView2.setPivotX(0.0f);
-            textView2.setPivotY(0.0f);
-            textView2.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
-            textView.setAlpha(1.0f);
-            textView.setTranslationX(0.0f);
-            textView.setTranslationY(0.0f);
-            textView.setScaleX(1.0f);
-            textView.setScaleY(1.0f);
-            textView.setPivotY(ul.M(40.0f));
-            textView.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
-        } else {
-            textView2.setAlpha(1.0f);
-            textView2.setScaleX(1.0f);
-            textView2.setScaleY(1.0f);
-            textView.setAlpha(0.0f);
-        }
-        sg0Var.u0.f.setAlpha(1.0f);
-        sg0 sg0Var2 = this.c;
-        sg0Var2.setHeader(null);
-        long selectedDate = sg0Var.getSelectedDate();
-        this.r.c = 0L;
-        int i = 0;
-        sg0Var.setVisibility(0);
-        sg0Var2.d();
-        sg0Var2.setHeader(null);
-        sg0Var.setHeader(xl1Var);
-        ArrayList arrayList = this.n;
-        byte b = 1;
-        if (z) {
-            ValueAnimator a = a(selectedDate, false);
-            a.addListener(new t8b(this, b));
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u8b u8bVar = (u8b) obj;
-                u8bVar.a.animate().alpha(1.0f).start();
-                u8bVar.a.c = true;
-            }
-            a.start();
-            return;
-        }
-        sg0Var2.setVisibility(4);
-        sg0Var.K = true;
-        sg0Var2.K = false;
-        sg0Var.invalidate();
-        Window window = this.a;
-        if (window != null) {
-            window.clearFlags(16);
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            u8b u8bVar2 = (u8b) obj2;
-            u8bVar2.a.setAlpha(1.0f);
-            u8bVar2.a.c = true;
         }
     }
 
-    @Override // kvb
-    public final void updateColors() {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x00cd, code lost:
+    
+        if (r13.equals(r15) == false) goto L56;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x012c, code lost:
+    
+        if (r9 == r1) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00b0, code lost:
+    
+        if (r15 != r1) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00b2 A[Catch: all -> 0x0135, TRY_ENTER, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00f8 A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x012f A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
+    /* JADX WARN: Type inference failed for: r2v0, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v1, types: [w8b] */
+    /* JADX WARN: Type inference failed for: r2v11 */
+    /* JADX WARN: Type inference failed for: r2v13 */
+    /* JADX WARN: Type inference failed for: r2v14 */
+    /* JADX WARN: Type inference failed for: r2v15, types: [w8b] */
+    /* JADX WARN: Type inference failed for: r2v16, types: [w8b] */
+    /* JADX WARN: Type inference failed for: r2v17, types: [w8b] */
+    /* JADX WARN: Type inference failed for: r2v19, types: [w8b] */
+    /* JADX WARN: Type inference failed for: r2v20 */
+    /* JADX WARN: Type inference failed for: r2v21 */
+    /* JADX WARN: Type inference failed for: r2v22 */
+    /* JADX WARN: Type inference failed for: r2v23 */
+    /* JADX WARN: Type inference failed for: r8v3, types: [v8b] */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x00f6 -> B:14:0x00b0). Please report as a decompilation issue!!! */
+    @Override // wp4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object i(xp4 xp4Var, gz2 gz2Var) {
+        u8b u8bVar;
+        ?? r2;
+        w8b w8bVar;
+        AtomicReference atomicReference;
+        v8b v8bVar;
+        xp4 xp4Var2;
+        v06 v06Var;
+        Object obj;
+        Object andSet;
         try {
-            if (this.b == null || this.c == null || this.d == null || this.e == null || this.f == null) {
-                return;
+            if (gz2Var instanceof u8b) {
+                u8bVar = (u8b) gz2Var;
+                int i = u8bVar.n;
+                if ((i & TLObject.FLAG_31) != 0) {
+                    u8bVar.n = i - TLObject.FLAG_31;
+                    Object obj2 = u8bVar.f;
+                    c03 c03Var = c03.a;
+                    r2 = u8bVar.n;
+                    if (r2 != 0) {
+                        f7f.b(obj2);
+                        synchronized (this) {
+                            w8b[] w8bVarArr = this.a;
+                            if (w8bVarArr == null) {
+                                w8bVarArr = new w8b[2];
+                                this.a = w8bVarArr;
+                            } else if (this.b >= w8bVarArr.length) {
+                                Object[] copyOf = Arrays.copyOf(w8bVarArr, w8bVarArr.length << 1);
+                                this.a = (w8b[]) copyOf;
+                                w8bVarArr = (w8b[]) copyOf;
+                            }
+                            int i2 = this.c;
+                            do {
+                                w8bVar = w8bVarArr[i2];
+                                if (w8bVar == null) {
+                                    w8bVar = new w8b();
+                                    w8bVarArr[i2] = w8bVar;
+                                }
+                                i2++;
+                                if (i2 >= w8bVarArr.length) {
+                                    i2 = 0;
+                                }
+                                atomicReference = w8bVar.a;
+                            } while (atomicReference.get() != null);
+                            atomicReference.set(ird.a);
+                            this.c = i2;
+                            this.b++;
+                        }
+                        r2 = w8bVar;
+                    } else if (r2 == 1) {
+                        r2 = u8bVar.c;
+                        xp4Var = u8bVar.b;
+                        this = u8bVar.a;
+                        try {
+                            f7f.b(obj2);
+                            r2 = r2;
+                        } catch (Throwable th) {
+                            ?? r8 = this;
+                            th = th;
+                            r8.a(r2);
+                            throw th;
+                        }
+                    } else if (r2 == 2) {
+                        obj = u8bVar.e;
+                        v06Var = u8bVar.d;
+                        w8b w8bVar2 = u8bVar.c;
+                        xp4Var2 = u8bVar.b;
+                        v8bVar = u8bVar.a;
+                        f7f.b(obj2);
+                        r2 = w8bVar2;
+                        AtomicReference atomicReference2 = r2.a;
+                        sv2 sv2Var = ird.a;
+                        andSet = atomicReference2.getAndSet(sv2Var);
+                        andSet.getClass();
+                        if (andSet != ird.b) {
+                        }
+                        if (v8bVar != null) {
+                        }
+                    } else {
+                        if (r2 != 3) {
+                            bqb.d("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        obj = u8bVar.e;
+                        v06Var = u8bVar.d;
+                        r2 = u8bVar.c;
+                        xp4Var2 = u8bVar.b;
+                        v8bVar = u8bVar.a;
+                        f7f.b(obj2);
+                        if (v8bVar != null) {
+                            Object objectVolatile = cy.a.getObjectVolatile(v8bVar, e);
+                            if (v06Var != null && !v06Var.isActive()) {
+                                throw v06Var.getCancellationException();
+                            }
+                            if (obj != null) {
+                                r2 = r2;
+                            }
+                            Object obj3 = objectVolatile == qpd.a ? null : objectVolatile;
+                            u8bVar.a = v8bVar;
+                            u8bVar.b = xp4Var2;
+                            u8bVar.c = r2;
+                            u8bVar.d = v06Var;
+                            u8bVar.e = objectVolatile;
+                            u8bVar.n = 2;
+                            if (xp4Var2.c(obj3, u8bVar) != c03Var) {
+                                obj = objectVolatile;
+                                r2 = r2;
+                                AtomicReference atomicReference22 = r2.a;
+                                sv2 sv2Var2 = ird.a;
+                                andSet = atomicReference22.getAndSet(sv2Var2);
+                                andSet.getClass();
+                                if (andSet != ird.b) {
+                                    u8bVar.a = v8bVar;
+                                    u8bVar.b = xp4Var2;
+                                    u8bVar.c = r2;
+                                    u8bVar.d = v06Var;
+                                    u8bVar.e = obj;
+                                    u8bVar.n = 3;
+                                    whc whcVar = whc.a;
+                                    gc1 gc1Var = new gc1(1, ize.a(u8bVar));
+                                    gc1Var.s();
+                                    AtomicReference atomicReference3 = r2.a;
+                                    while (true) {
+                                        if (atomicReference3.compareAndSet(sv2Var2, gc1Var)) {
+                                            break;
+                                        }
+                                        if (atomicReference3.get() != sv2Var2) {
+                                            gc1Var.resumeWith(whcVar);
+                                            break;
+                                        }
+                                    }
+                                    Object q = gc1Var.q();
+                                    if (q == c03.a) {
+                                    }
+                                }
+                                if (v8bVar != null) {
+                                    throw new ClassCastException();
+                                }
+                            }
+                            return c03Var;
+                        }
+                    }
+                    v8bVar = this;
+                    xp4Var2 = xp4Var;
+                    v06Var = (v06) u8bVar.getContext().get(dl5.c);
+                    obj = null;
+                    if (v8bVar != null) {
+                    }
+                }
             }
-            d();
-        } catch (Exception e) {
-            if4.g(e, true);
+            if (r2 != 0) {
+            }
+            v8bVar = this;
+            xp4Var2 = xp4Var;
+            v06Var = (v06) u8bVar.getContext().get(dl5.c);
+            obj = null;
+            if (v8bVar != null) {
+            }
+        } catch (Throwable th2) {
+            th = th2;
         }
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(x8b x8bVar) {
-    }
-
-    public void c() {
-    }
-
-    public void f() {
+        u8bVar = new u8b(this, gz2Var);
+        Object obj22 = u8bVar.f;
+        c03 c03Var2 = c03.a;
+        r2 = u8bVar.n;
     }
 }

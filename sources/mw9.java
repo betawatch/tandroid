@@ -1,126 +1,160 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class mw9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
-    public final /* synthetic */ byte a;
-    public ce9 b;
-    public be9 c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public abstract class mw9 extends FrameLayout {
+    public ValueAnimator E;
+    public float F;
+    public final lw9 a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final jw9 h;
+    public yp0 n;
+    public fd1 r;
+    public float s;
+    public nx9 w;
+    public ValueAnimator x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mw9(Bundle bundle, byte b) {
-        super(bundle);
-        this.a = b;
+    public mw9(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new jw9(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = pgb.w(njc.t0, "mp4");
+        lw9 lw9Var = new lw9(this, context);
+        this.a = lw9Var;
+        lw9Var.setScaleX(0.0f);
+        lw9Var.setScaleY(0.0f);
+        addView(lw9Var);
+        lw9Var.setDelegate(new kw9(this));
+        lw9Var.initTexture();
+        setWillNotDraw(false);
     }
 
-    public static String b0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
+    public final void a(boolean z) {
+        fd1 fd1Var = this.r;
+        if (fd1Var != null) {
+            fd1Var.run();
+            this.r = null;
         }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+        bm.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
         }
-        return (i / 1000) + " kbps";
+        if (z) {
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
+            }
+            return;
+        }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new f09(this, (byte) 18));
+        this.E.addListener(new h39((Object) this, (byte) 8));
+        this.E.setInterpolator(t63.h);
+        this.E.setDuration(280L);
+        this.E.start();
     }
 
-    public final void c0(int i) {
-        if (i == 1) {
-            eqd.a.b(!MediaController.v0(this.currentAccount));
-            ((v30) this.c).f();
-        } else if (MediaController.v0(this.currentAccount) && i == 2) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = fg6.M0(2131753907, null);
-            wd wdVar = alertDialog$Builder.a;
-            wdVar.S = M0;
-            alertDialog$Builder.e(new CharSequence[]{fg6.M0(2131753906, null), fg6.M0(2131753905, null)}, new u30(this, (byte) 0));
-            showDialog(wdVar);
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = bm.P;
+        lw9 lw9Var = this.a;
+        rectF.set(((1.0f - lw9Var.getScaleX()) * (lw9Var.getWidth() / 2.0f)) + lw9Var.getX(), ((1.0f - lw9Var.getScaleY()) * (lw9Var.getHeight() / 2.0f)) + lw9Var.getY(), (lw9Var.getX() + lw9Var.getWidth()) - ((1.0f - lw9Var.getScaleX()) * (lw9Var.getWidth() / 2.0f)), (lw9Var.getY() + lw9Var.getHeight()) - ((1.0f - lw9Var.getScaleY()) * (lw9Var.getHeight() / 2.0f)));
+        float M = bm.M(2.0f);
+        float M2 = bm.M(0.66f);
+        int r1 = nwb.r1(this.s, TLObject.FLAG_29);
+        Paint paint = this.e;
+        paint.setShadowLayer(M, 0.0f, M2, r1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        nx9 nx9Var = this.w;
+        if (nx9Var != null && nx9Var.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
+            canvas.restore();
+        }
+        if (this.c > 0) {
+            float i = Utilities.i(b() / 59500.0f, 1.0f, 0.0f);
+            float M3 = bm.M(3.33f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(M3);
+            paint2.setColor(nwb.r1(this.s, -1090519041));
+            paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.33f), nwb.r1(this.s, TLObject.FLAG_29));
+            rectF.inset(-bm.M(7.665f), -bm.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
+            }
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(fg6.M0(2131745657, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new qu8(this, (byte) 10));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                ce9 ce9Var = new ce9(context, null);
-                this.b = ce9Var;
-                ce9Var.y1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new l96());
-                this.b.setVerticalScrollBarEnabled(false);
-                ce9 ce9Var2 = this.b;
-                ry0 ry0Var = new ry0(context);
-                this.c = ry0Var;
-                ce9Var2.setAdapter(ry0Var);
-                this.b.setOnItemClickListener(new ua9(this, (byte) 3));
-                frameLayout.addView(this.b, n0f.c(-1.0f, -1));
-                break;
-            default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(fg6.M0(2131753904, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                ce9 ce9Var3 = new ce9(context, null);
-                this.b = ce9Var3;
-                ce9Var3.setSectionsDrawBackground(true);
-                this.b.y1();
-                this.b.setLayoutManager(new l96());
-                this.b.setVerticalScrollBarEnabled(false);
-                ce9 ce9Var4 = this.b;
-                v30 v30Var = new v30(this, context, b);
-                this.c = v30Var;
-                ce9Var4.setAdapter(v30Var);
-                this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, n0f.c(-1.0f, -1));
-                break;
-        }
-        return this.fragmentView;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        lw9 lw9Var = this.a;
+        int measuredWidth = ((i3 - i) - lw9Var.getMeasuredWidth()) - bm.M(16.0f);
+        int M = bm.M(72.0f);
+        lw9Var.layout(measuredWidth, M, lw9Var.getMeasuredWidth() + measuredWidth, lw9Var.getMeasuredHeight() + M);
     }
 
-    public final void d0(int i, CharSequence[] charSequenceArr, lw9 lw9Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = fg6.M0(i, null);
-        wd wdVar = alertDialog$Builder.a;
-        wdVar.S = M0;
-        alertDialog$Builder.e(charSequenceArr, new ci((Object) this, (Object) lw9Var, (byte) 10));
-        showDialog(wdVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ce9 getListViewForSimpleGlass() {
-        switch (this.a) {
-        }
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

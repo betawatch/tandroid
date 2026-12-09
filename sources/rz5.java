@@ -1,27 +1,36 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.graphics.Path;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface rz5 extends mz2 {
-    ri2 attachChild(ui2 ui2Var);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rz5 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ View d;
 
-    void cancel(CancellationException cancellationException);
+    public /* synthetic */ rz5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
+    }
 
-    CancellationException getCancellationException();
-
-    kfa getChildren();
-
-    lr3 invokeOnCompletion(av4 av4Var);
-
-    lr3 invokeOnCompletion(boolean z, boolean z2, av4 av4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(bz2 bz2Var);
-
-    boolean start();
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((sz5) view).b(f2, f, (Path) obj);
+                break;
+            default:
+                ((ora) view).n(f2, f);
+                break;
+        }
+    }
 }

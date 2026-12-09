@@ -1,39 +1,20 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class h0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ fkc c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+public final class h0d extends o0d {
+    public final /* synthetic */ j0d E;
 
-    public /* synthetic */ h0d(WalletEngine2 walletEngine2, fkc fkcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = fkcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h0d(j0d j0dVar, Context context, f0d f0dVar) {
+        super(context, f0dVar, 2);
+        this.E = j0dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        fkc fkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(fkcVar, wallettransaction, str);
-                break;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(fkcVar, wallettransaction, str);
-                break;
-        }
+    @Override // o0d
+    public final void a() {
+        this.E.s = true;
     }
 }

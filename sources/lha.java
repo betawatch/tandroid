@@ -1,68 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class lha {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final yga d;
+    public static final kha Companion = new kha();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    static {
-        String str = dkc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public /* synthetic */ lha(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            k5f.a(i, 31, jha.a.d());
+            throw null;
+        }
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    public lha(int i, Bundle bundle, long j, yga ygaVar) {
-        boolean z = true;
-        if (ygaVar != null && i >= 0 && i != 1) {
-            z = false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        u4f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (ygaVar == null && i < 0) {
-            ygaVar = new yga(i);
+        if (!(obj instanceof lha)) {
+            return false;
         }
-        this.d = ygaVar;
+        lha lhaVar = (lha) obj;
+        return hx5.a(this.a, lhaVar.a) && hx5.a(this.b, lhaVar.b) && hx5.a(this.c, lhaVar.c) && hx5.a(this.d, lhaVar.d) && hx5.a(this.e, lhaVar.e);
     }
 
-    public static lha a(Bundle bundle) {
-        yga ygaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = dkc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(yga.d, 1000);
-            String string = bundle2.getString(yga.e, "");
-            Bundle o2 = dkc.o(bundle2.getBundle(yga.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            ygaVar = new yga(string, i2, o2);
-        } else {
-            ygaVar = i != 0 ? new yga(i) : null;
-        }
-        yga ygaVar2 = ygaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new lha(i, o, j, ygaVar2);
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
     }
 
-    public lha(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public lha(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

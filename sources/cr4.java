@@ -1,54 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class cr4 implements pv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class cr4 {
+    public String a;
+    public String b;
+    public List c;
 
-    public /* synthetic */ cr4(mv2 mv2Var, nv2 nv2Var) {
-        this.a = (byte) 3;
-        this.b = nv2Var;
-    }
-
-    @Override // pv2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                dr4 dr4Var = (dr4) obj;
-                if (dr4Var == null) {
-                    dr4Var = new dr4(-3);
-                }
-                ((e27) this.b).M(dr4Var);
-                return;
-            case 1:
-                dr4 dr4Var2 = (dr4) obj;
-                synchronized (er4.c) {
-                    kta ktaVar = er4.d;
-                    ArrayList arrayList = (ArrayList) ktaVar.get((String) this.b);
-                    if (arrayList == null) {
-                        return;
-                    }
-                    ktaVar.remove((String) this.b);
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((pv2) arrayList.get(i)).accept(dr4Var2);
-                    }
-                    return;
-                }
-            case 2:
-                ArrayList arrayList2 = new ArrayList();
-                ((fj0) ((wh0) this.b).b).g((kj0) obj, arrayList2);
-                return;
-            default:
-                ((nv2) this.b).e((kj0) obj);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof cr4)) {
+            return false;
+        }
+        cr4 cr4Var = (cr4) obj;
+        return Objects.equals(this.a, cr4Var.a) && Objects.equals(this.b, cr4Var.b) && Objects.equals(this.c, cr4Var.c);
     }
 
-    public /* synthetic */ cr4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

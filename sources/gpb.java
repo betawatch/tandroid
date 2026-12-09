@@ -1,49 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gpb implements csa, wa4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kpb b;
+import java.io.Serializable;
 
-    public /* synthetic */ gpb(kpb kpbVar, byte b) {
-        this.a = b;
-        this.b = kpbVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class gpb implements a86, Serializable {
+    public dv4 a;
+    public volatile Object b;
+    public final Object c;
+
+    public gpb(dv4 dv4Var) {
+        dv4Var.getClass();
+        this.a = dv4Var;
+        this.b = dl5.d;
+        this.c = this;
     }
 
-    @Override // wa4
-    public final void J(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // csa
-    public final int d() {
-        return this.b.b0;
-    }
-
-    @Override // wa4
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        byte b = this.a;
-        kpb kpbVar = this.b;
-        switch (b) {
-            case 1:
-                kpbVar.H0();
-                break;
-            case 2:
-                kpbVar.H0();
-                break;
-            default:
-                kpbVar.X.setAlpha(f);
-                break;
+    @Override // a86
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        dl5 dl5Var = dl5.d;
+        if (obj2 != dl5Var) {
+            return obj2;
         }
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == dl5Var) {
+                dv4 dv4Var = this.a;
+                dv4Var.getClass();
+                obj = dv4Var.invoke();
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
     }
 
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
+    public final String toString() {
+        return this.b != dl5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

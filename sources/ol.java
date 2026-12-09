@@ -1,36 +1,71 @@
 // default package
 
+import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class ol extends ClickableSpan {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ nvb c;
-    public final /* synthetic */ Runnable d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public ol(boolean z, int i, nvb nvbVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = nvbVar;
-        this.d = runnable;
+    public ol(de[] deVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = deVarArr;
+        this.d = context;
+        this.c = str;
     }
 
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        this.d.run();
+        switch (this.a) {
+            case 0:
+                fj0 fj0Var = (fj0) this.b;
+                if (fj0Var != null) {
+                    fj0Var.run();
+                }
+                v11.u(a.b, (String) this.c);
+                break;
+            case 1:
+                ((ko5) this.b).a((ay) this.c, (dub) this.d);
+                break;
+            default:
+                de deVar = ((de[]) this.b)[0];
+                if (deVar != null) {
+                    deVar.dismiss();
+                }
+                v11.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                break;
+        }
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(ul.o());
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(nwb.w0(nwb.Xc, (iwb) this.d));
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
         }
-        textPaint.setColor(svb.w0(this.b, this.c));
+    }
+
+    public /* synthetic */ ol(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

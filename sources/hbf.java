@@ -1,40 +1,19 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class hbf implements sy7 {
+    public static final hbf a = new hbf();
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public abstract class hbf {
-    public static rpc a(View view, tpc tpcVar) {
-        rpc rpcVar = tpcVar.b;
-        if (rpcVar != null) {
-            return rpcVar;
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            eg6.i("Cannot add OnPostDrawListener to root view");
-            return null;
-        }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        rpc rpcVar2 = (rpc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (rpcVar2 == null) {
-            yo4 yo4Var = new yo4(viewGroup.getContext());
-            rpc rpcVar3 = new rpc(yo4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, rpcVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(yo4Var, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(yo4Var, new ViewGroup.LayoutParams(1, 1));
-            }
-            rpcVar2 = rpcVar3;
-        }
-        tpcVar.b = rpcVar2;
-        return rpcVar2;
+        throw null;
     }
 }

@@ -1,30 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ur1 implements xj7 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ vr1 b;
+public final class ur1 extends o8 {
+    public final /* synthetic */ kw1 p;
 
-    public ur1(vr1 vr1Var, boolean z) {
-        this.b = vr1Var;
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ur1(kw1 kw1Var, sr1 sr1Var) {
+        super(sr1Var, -2, -2);
+        this.p = kw1Var;
     }
 
-    @Override // xj7
-    public final void i(boolean z) {
-        gw1 gw1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = gw1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                gk7 messagesStorage = gw1Var.getMessagesStorage();
-                messagesStorage.a.b(new gj7(messagesStorage, gw1Var.l6, new tr1((byte) 1, this, z2), (byte) 0));
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        kw1 kw1Var = this.p;
+        if (kw1Var.i9 == this) {
+            kw1Var.i9 = null;
+            kw1Var.n9 = null;
+            kw1Var.m9 = null;
+            kw1Var.C0.R = true;
+            if (kw1Var.j9) {
+                kw1Var.y6(false, true, 0.0f);
+            } else {
+                kw1Var.j9 = true;
+            }
+            ys1 ys1Var = kw1Var.a0;
+            if (ys1Var == null || ys1Var.getEditField() == null) {
                 return;
             }
+            kw1Var.a0.getEditField().setAllowDrawCursor(true);
         }
-        gw1Var.Ha(gw1Var.s4, z);
     }
 }

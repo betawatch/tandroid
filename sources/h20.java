@@ -1,116 +1,73 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l30 b;
-    public final /* synthetic */ k97 c;
-    public final /* synthetic */ sy5 d;
+    public final /* synthetic */ q30 b;
+    public final /* synthetic */ pa7 c;
 
-    public /* synthetic */ h20(l30 l30Var, sy5 sy5Var, k97 k97Var, byte b) {
+    public /* synthetic */ h20(q30 q30Var, pa7 pa7Var, byte b) {
         this.a = b;
-        this.b = l30Var;
-        this.d = sy5Var;
-        this.c = k97Var;
+        this.b = q30Var;
+        this.c = pa7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ArrayList t;
-        TLRPC.TL_document tL_document;
         byte b = this.a;
-        sy5 sy5Var = this.d;
-        k97 k97Var = this.c;
-        l30 l30Var = this.b;
+        pa7 pa7Var = this.c;
+        q30 q30Var = this.b;
         switch (b) {
             case 0:
-                l30Var.G0(k97Var, true, new g20(l30Var, sy5Var, (byte) 4), false);
-                break;
-            case 1:
-                long e = uic.h(l30Var.a).e();
-                int i = uic.t0;
-                int i2 = l30Var.a;
-                if (i != i2) {
-                    l30Var.v2.N0(i2);
-                }
-                if (k97Var.f1() < 0) {
-                    if (k97Var.F0() instanceof TLRPC.TL_document) {
-                        tL_document = (TLRPC.TL_document) k97Var.F0();
-                        t = null;
+                si7 si7Var = q30Var.l2;
+                if (si7Var != null) {
+                    TLRPC.Document a = si7Var.a();
+                    si7Var.c.remove(pa7Var);
+                    if (si7Var.a() != a) {
+                        si7Var.e();
                     }
-                    sy5Var.v();
-                    gu2.u(null, 2131753894, new h41((FrameLayout) l30Var.b, l30Var.H0), R.raw.saved_messages, 36);
-                    break;
-                } else {
-                    t = xg4.t(k97Var);
-                    tL_document = null;
+                    if (!q30Var.l2.c.isEmpty()) {
+                        dv7.f(q30Var.a).k(dv7.X3, q30Var.l2);
+                        break;
+                    } else {
+                        MediaController.z().k();
+                        q30Var.dismiss();
+                        break;
+                    }
                 }
-                int i3 = l30Var.a;
-                if (t != null) {
-                    vea.B(i3).p0(t, e, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-                } else {
-                    vea B = vea.B(i3);
-                    tea e2 = tea.e(tL_document, null, k97Var.k.attachPath, e, null, null, null, null, null, true, 0, 0, 0, l30Var.l2, false);
-                    e = e;
-                    B.q0(e2);
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    h41.b0(Q).Q(R.raw.forward, 36, e == uic.h(l30Var.a).e() ? fg6.M0(2131750452, null) : e > 0 ? fg6.a0(null, null, 2131750451, ai3.s(e)) : fg6.a0(null, null, 2131750456, ai3.s(e))).j();
-                }
-                sy5Var.v();
-                gu2.u(null, 2131753894, new h41((FrameLayout) l30Var.b, l30Var.H0), R.raw.saved_messages, 36);
-            case 2:
-                l30Var.F0(k97Var);
-                sy5Var.v();
-                break;
-            case 3:
-                sy5Var.v();
-                l30Var.B0(k97Var);
-                break;
-            case 4:
-                sy5Var.v();
-                l30Var.K0(k97Var);
-                break;
-            case 5:
-                l30Var.G0(k97Var, false, new h20(l30Var, k97Var, sy5Var, (byte) 8), false);
-                break;
-            case 6:
-                sy5Var.v();
-                l30Var.B0(k97Var);
-                break;
-            case 7:
-                sy5Var.v();
-                l30Var.K0(k97Var);
                 break;
             default:
-                lh7 lh7Var = l30Var.l2;
-                TLRPC.Document a = lh7Var.a();
-                lh7Var.c.remove(k97Var);
-                if (lh7Var.a() != a) {
-                    lh7Var.e();
+                LaunchActivity launchActivity = q30Var.v2;
+                int i = njc.t0;
+                int i2 = q30Var.a;
+                if (i != i2) {
+                    launchActivity.N0(i2);
                 }
-                l30Var.m2.remove(k97Var);
-                l30Var.p1.f();
-                sy5Var.v();
-                l30Var.J0(false);
-                gu2.u(null, 2131753896, new h41((FrameLayout) l30Var.b, l30Var.H0), R.raw.ic_delete, 36);
+                Bundle bundle = new Bundle();
+                long B0 = pa7.B0(pa7Var.k);
+                if (gi3.B(B0)) {
+                    bundle.putInt("enc_id", (int) (B0 & 4294967295L));
+                } else if (gi3.D(B0)) {
+                    bundle.putLong("user_id", B0);
+                } else {
+                    TLRPC.Chat M0 = xi7.s1(q30Var.a).M0(Long.valueOf(-B0));
+                    if (M0 != null && M0.migrated_to != null) {
+                        bundle.putLong("migrated_to", B0);
+                        B0 = -M0.migrated_to.channel_id;
+                    }
+                    bundle.putLong("chat_id", -B0);
+                }
+                bundle.putInt("message_id", pa7Var.f1());
+                dv7.f(q30Var.a).k(4, new Object[0]);
+                launchActivity.u0(new kw1(bundle), false, false);
+                q30Var.dismiss();
                 break;
         }
-    }
-
-    public /* synthetic */ h20(l30 l30Var, k97 k97Var, sy5 sy5Var, byte b) {
-        this.a = b;
-        this.b = l30Var;
-        this.c = k97Var;
-        this.d = sy5Var;
     }
 }

@@ -1,56 +1,82 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vfc extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+public final /* synthetic */ class vfc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fgc b;
 
-    public vfc() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public /* synthetic */ vfc(fgc fgcVar, byte b) {
+        this.a = b;
+        this.b = fgcVar;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = svb.x0(null, i, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        fgc fgcVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = fgcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        fgcVar.K0(true);
+                        return;
+                    }
+                    fgcVar.g0[2].L(49);
+                    fgcVar.g0[2].P(false, 0.0f);
+                    fgcVar.a.d();
+                    return;
+                }
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = fgcVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                fgcVar.n.requestFocus();
+                bm.H3(fgcVar.n);
+                return;
+            case 3:
+                yk6 yk6Var = fgcVar.x;
+                if (yk6Var == null || yk6Var.getVisibility() != 0) {
+                    return;
+                }
+                fgcVar.x.f[0].requestFocus();
+                return;
+            case 4:
+                if (fgcVar.h0 != null) {
+                    fgcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                fgcVar.v0();
+                return;
+            case 6:
+                bm.g3(new vfc(fgcVar, (byte) 7), 150L);
+                return;
+            default:
+                nm2[] nm2VarArr = fgcVar.x.f;
+                int length = nm2VarArr.length;
+                while (i < length) {
+                    nm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+        while (true) {
+            nm2[] nm2VarArr2 = fgcVar.x.f;
+            if (i >= nm2VarArr2.length) {
+                return;
+            }
+            nm2VarArr2[i].B(0.0f);
+            i++;
         }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public vfc(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public vfc(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
     }
 }

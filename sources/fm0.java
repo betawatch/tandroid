@@ -1,141 +1,124 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fm0 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class fm0 {
+    public er3 a;
+    public final boolean b;
+    public final View c;
+    public final k91 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public float u;
+    public final Paint x;
+    public final iwb y;
+    public boolean l = true;
+    public boolean p = true;
+    public em0 v = new em0(this);
+    public final Paint w = new Paint(2);
 
-    public /* synthetic */ fm0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fm0(View view, k91 k91Var, iwb iwbVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = k91Var;
+        this.y = iwbVar;
+        paint.setColor(-16777216);
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        a aVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((lm0) obj).getOutline(outline);
-                break;
-            case 1:
-                ku kuVar = (ku) obj;
-                us0 us0Var = (us0) kuVar.c;
-                RectF rectF = (RectF) kuVar.b;
-                n63 n63Var = us0.F;
-                us0Var.i0(rectF);
-                wp wpVar = us0Var.s;
-                if (wpVar != null) {
-                    float height = ((RectF) wpVar.a).height() / 2.0f;
-                    float m0 = us0Var.m0();
-                    r6 = Math.min(ul.T1(height, m0, us0Var.x), Math.max(height, m0));
+    public final void a() {
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
+        }
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
+        }
+        this.v.a = true;
+        this.v = new em0(this);
+        for (int i = 0; i < 2; i++) {
+            k91 k91Var = this.d;
+            int measuredHeight = k91Var.getMeasuredHeight();
+            int measuredWidth = k91Var.getMeasuredWidth();
+            int M = bm.M(200.0f) + bm.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
+            }
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != k91Var.getMeasuredWidth()) {
+                er3 er3Var = this.a;
+                if (er3Var != null) {
+                    er3Var.cleanupQueue();
                 }
-                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, r6);
-                break;
-            case 2:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((ua1) obj).d);
-                break;
-            case 3:
-                gw1 gw1Var = (gw1) obj;
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(R.id.parent_tag);
-                if (imageReceiver != null) {
-                    int[] iArr = imageReceiver.X0;
-                    int i = 0;
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        i = Math.max(i, iArr[i2]);
-                    }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
-                    break;
-                } else {
-                    outline.setOval(0, 0, ul.d3(gw1Var.e8(), gw1Var.T7()), ul.d3(gw1Var.e8(), gw1Var.T7()));
-                    break;
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                iwb iwbVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(nwb.w0(nwb.d6, iwbVar));
                 }
-            case 4:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                b32 b32Var = chatAttachAlertPhotoLayout.d;
-                float f = b32Var.P1[1];
-                rc1 rc1Var = b32Var.G4;
-                int min = (int) Math.min((b32Var.d.getTranslationY() + (f - (rc1Var != null ? rc1Var.d() + ul.M(16.0f) : 0.0f))) - view.getTranslationY(), view.getMeasuredHeight());
-                if (chatAttachAlertPhotoLayout.n0) {
-                    min = view.getMeasuredHeight();
-                } else if (chatAttachAlertPhotoLayout.p0) {
-                    min = ul.W1(chatAttachAlertPhotoLayout.q0, min, view.getMeasuredHeight());
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
                 }
-                boolean z = chatAttachAlertPhotoLayout.p0;
-                if (z) {
-                    RectF rectF2 = ul.P;
-                    rectF2.set(xg4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
-                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
-                    break;
-                } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-                    int M = ul.M(16.0f);
-                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.l0, view.getMeasuredWidth() + M, Math.min(min, view.getMeasuredHeight()) + M, M);
-                    break;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
-                    break;
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    background = iwbVar instanceof iw1 ? ((iw1) iwbVar).m() : nwb.s0();
                 }
-            case 5:
-                int M2 = ul.M(16.0f);
-                m72 m72Var = (m72) obj;
-                if (!(view.getTag() instanceof Integer) || m72Var.N(((Integer) view.getTag()).intValue()) != 0) {
-                    outline.setRoundRect(-M2, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + M2, M2);
-                    break;
-                } else {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth() + M2, view.getMeasuredHeight() + M2, M2);
-                    break;
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
                 }
-                break;
-            case 6:
-                outline.setRoundRect(0, ((ga7) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), ul.M(8.0f));
-                break;
-            case 7:
-                int M3 = ul.M(12.0f);
-                aVar = ((e) ((PremiumPreviewFragment) obj)).actionBar;
-                outline.setRoundRect(M3, ul.M(12.0f) + aVar.getBottom(), view.getWidth() - ul.M(12.0f), ul.M(16.0f) + view.getMeasuredHeight(), ul.M(16.0f));
-                break;
-            case 8:
-                urc urcVar = (urc) obj;
-                float f2 = urcVar.R;
-                if (f2 >= 0.0f) {
-                    if (f2 < 1.0f) {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                        break;
-                    } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), urcVar.R);
-                        break;
-                    }
-                } else if (urcVar.N) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), urcVar.N ? ul.M(4.0f) : 0.0f);
-                    break;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    break;
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
                 }
-            default:
-                guc gucVar = (guc) obj;
-                float f3 = gucVar.b;
-                float f4 = gucVar.P;
-                if (f3 < 1.0f) {
-                    outline.setRect((int) f4, (int) gucVar.O, (int) (view.getMeasuredWidth() - gucVar.P), (int) (view.getMeasuredHeight() - gucVar.O));
-                    break;
-                } else {
-                    outline.setRoundRect((int) f4, (int) gucVar.O, (int) (view.getMeasuredWidth() - gucVar.P), (int) (view.getMeasuredHeight() - gucVar.O), gucVar.b);
-                    break;
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(dv7.d4);
+                if (i == 1) {
+                    this.g[i].eraseColor(nwb.w0(nwb.d6, iwbVar));
                 }
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+            }
         }
     }
 }

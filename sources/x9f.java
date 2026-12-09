@@ -1,31 +1,22 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class x9f {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            g5c.a(view, charSequence);
-            return;
-        }
-        i5c i5cVar = i5c.w;
-        if (i5cVar != null && i5cVar.a == view) {
-            i5c.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new i5c(view, charSequence);
-            return;
-        }
-        i5c i5cVar2 = i5c.x;
-        if (i5cVar2 != null && i5cVar2.a == view) {
-            i5cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+    public static kv9 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = w8f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(w8f.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        ke1 ke1Var = new ke1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, w8f.a(jSONObject2.optString("name")), w8f.a(jSONObject2.optString("address_line1")), w8f.a(jSONObject2.optString("address_line2")), w8f.a(jSONObject2.optString("address_city")), w8f.a(jSONObject2.optString("address_state")), w8f.a(jSONObject2.optString("address_zip")), w8f.a(jSONObject2.optString("address_country")), y8f.a(w8f.a(jSONObject2.optString("brand"))), w8f.a(jSONObject2.optString("last4")), w8f.a(jSONObject2.optString("fingerprint")), y8f.b(w8f.a(jSONObject2.optString("funding"))), w8f.a(jSONObject2.optString("country")), w8f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new kv9(a, valueOf, ke1Var, str2);
     }
 }

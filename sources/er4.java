@@ -1,132 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Trace;
+import android.util.Base64;
 import java.util.List;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class er4 {
-    public static final an6 a = new an6(16);
-    public static final ThreadPoolExecutor b;
-    public static final Object c;
-    public static final kta d;
+public final class er4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final List d;
+    public final String e;
 
-    static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new yi9());
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        b = threadPoolExecutor;
-        c = new Object();
-        d = new kta(0);
+    public er4(String str, String str2, String str3, List list) {
+        str.getClass();
+        this.a = str;
+        str2.getClass();
+        this.b = str2;
+        this.c = str3;
+        list.getClass();
+        this.d = list;
+        this.e = k10.j(str, "-", str2, "-", str3);
     }
 
-    public static String a(int i, List list) {
-        StringBuilder sb = new StringBuilder();
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            sb.append(((yq4) list.get(i2)).e);
-            sb.append("-");
-            sb.append(i);
-            if (i2 < list.size() - 1) {
-                sb.append(";");
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
+        sb.append(this.a);
+        sb.append(", mProviderPackage: ");
+        sb.append(this.b);
+        sb.append(", mQuery: ");
+        StringBuilder sb2 = new StringBuilder(k10.k(sb, this.c, ", mCertificates:"));
+        int i = 0;
+        while (true) {
+            List list = this.d;
+            if (i >= list.size()) {
+                sb2.append("}mCertificatesArray: 0");
+                return sb2.toString();
             }
-        }
-        return sb.toString();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0050 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x008a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0093 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static dr4 b(String str, Context context, List list, int i) {
-        dr4 dr4Var;
-        int i2;
-        Typeface b2;
-        an6 an6Var = a;
-        caf.a("getFontSync");
-        try {
-            Typeface typeface = (Typeface) an6Var.a(str);
-            if (typeface != null) {
-                dr4Var = new dr4(typeface);
-            } else {
-                try {
-                    jr4 a2 = xq4.a(context, list);
-                    List list2 = a2.b;
-                    boolean z = a2.c;
-                    if (z) {
-                        if (z) {
-                            i2 = -2;
-                            if (i2 != 0) {
-                                dr4Var = new dr4(i2);
-                            } else if (list2.size() <= 1 || Build.VERSION.SDK_INT < 29) {
-                                kr4[] kr4VarArr = (kr4[]) list2.get(0);
-                                paf pafVar = ofc.a;
-                                caf.a("TypefaceCompat.createFromFontInfo");
-                                try {
-                                    b2 = ofc.a.b(context, kr4VarArr, i);
-                                    Trace.endSection();
-                                    if (b2 == null) {
-                                        an6Var.b(str, b2);
-                                        dr4Var = new dr4(b2);
-                                    } else {
-                                        dr4Var = new dr4(-3);
-                                    }
-                                } finally {
-                                }
-                            } else {
-                                paf pafVar2 = ofc.a;
-                                caf.a("TypefaceCompat.createFromFontInfoWithFallback");
-                                try {
-                                    b2 = ofc.a.c(context, list2, i);
-                                    Trace.endSection();
-                                    if (b2 == null) {
-                                    }
-                                } finally {
-                                }
-                            }
-                        }
-                        i2 = -3;
-                        if (i2 != 0) {
-                        }
-                    } else {
-                        kr4[] kr4VarArr2 = (kr4[]) list2.get(0);
-                        if (kr4VarArr2 == null || kr4VarArr2.length == 0) {
-                            i2 = 1;
-                        } else {
-                            int length = kr4VarArr2.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= length) {
-                                    i2 = 0;
-                                    break;
-                                }
-                                int i4 = kr4VarArr2[i3].e;
-                                if (i4 == 0) {
-                                    i3++;
-                                } else if (i4 >= 0) {
-                                    i2 = i4;
-                                }
-                            }
-                            i2 = -3;
-                        }
-                        if (i2 != 0) {
-                        }
-                    }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    dr4Var = new dr4(-1);
-                }
+            sb2.append(" [");
+            List list2 = (List) list.get(i);
+            for (int i2 = 0; i2 < list2.size(); i2++) {
+                sb2.append(" \"");
+                sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
+                sb2.append("\"");
             }
-            return dr4Var;
-        } catch (Throwable th) {
-            throw th;
+            sb2.append(" ]");
+            i++;
         }
     }
 }

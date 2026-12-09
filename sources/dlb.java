@@ -1,39 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class dlb extends clb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = vkb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
-        }
-        int length = str2.length();
-        int i = length >= 1 ? length : 1;
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 < 0) {
-            throw new OutOfMemoryError();
-        }
-        StringBuilder sb = new StringBuilder(length2);
-        int i2 = 0;
-        do {
-            sb.append((CharSequence) str, i2, e);
-            sb.append(str3);
-            i2 = e + length;
-            if (e >= str.length()) {
-                break;
-            }
-            e = vkb.e(e + i, str, str2, false);
-        } while (e > 0);
-        sb.append((CharSequence) str, i2, str.length());
-        return sb.toString();
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class dlb extends alb {
+    public final clb a;
+    public final TL_stories.TL_mediaAreaWeather b;
+    public View c;
+    public final /* synthetic */ elb d;
+
+    public dlb(elb elbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
+        this.d = elbVar;
+        this.b = tL_mediaAreaWeather;
+        a6d a6dVar = new a6d();
+        a6dVar.c = tL_mediaAreaWeather.emoji;
+        a6dVar.d = (float) tL_mediaAreaWeather.temperature_c;
+        clb clbVar = new clb(this, a.b, bm.p);
+        this.a = clbVar;
+        clbVar.setMaxWidth(bm.q.x);
+        clbVar.setIsVideo(false);
+        clbVar.d(njc.t0, a6dVar.c);
+        clbVar.setText(a6dVar.a());
+        clbVar.e(3, tL_mediaAreaWeather.color);
+        clbVar.f();
     }
 
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+    @Override // alb
+    public final void a(Canvas canvas, float f) {
+        elb elbVar = this.d;
+        double d = elbVar.b;
+        double d2 = elbVar.d;
+        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
+        float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
+        double d3 = elbVar.c;
+        double d4 = elbVar.e;
+        float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
+        float f4 = (float) ((d2 * mediaAreaCoordinates.w) / 100.0d);
+        float f5 = (float) ((d4 * mediaAreaCoordinates.h) / 100.0d);
+        canvas.save();
+        canvas.translate(f2, f3);
+        clb clbVar = this.a;
+        float min = Math.min(f4 / ((clbVar.getWidthInternal() - clbVar.getPaddingLeft()) - clbVar.getPaddingRight()), f5 / ((clbVar.getHeightInternal() - clbVar.getPaddingTop()) - clbVar.getPaddingBottom()));
+        canvas.scale(min, min);
+        double d5 = tL_mediaAreaWeather.coordinates.rotation;
+        if (d5 != 0.0d) {
+            canvas.rotate((float) d5);
+        }
+        canvas.translate(((-r2) / 2.0f) - clbVar.getPaddingLeft(), ((-r3) / 2.0f) - clbVar.getPaddingTop());
+        clbVar.a(canvas);
+        canvas.restore();
+    }
+
+    @Override // alb
+    public final void b(boolean z) {
+        clb clbVar = this.a;
+        if (!z) {
+            clbVar.L = false;
+            clbVar.r.K();
+            clbVar.s.K();
+        } else {
+            clbVar.L = true;
+            if (clbVar.M) {
+                clbVar.s.I();
+            } else {
+                clbVar.r.I();
+            }
+        }
+    }
+
+    @Override // alb
+    public final void c(View view) {
+        this.c = view;
     }
 }

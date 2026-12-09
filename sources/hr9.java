@@ -1,364 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class hr9 extends cr9 {
-    public static Paint e0;
-    public final boolean Z;
-    public final ArrayList a0;
-    public final int[] b0;
-    public final int c0;
-    public wq9 d0;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public abstract class hr9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    public hr9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockCollage pageblockcollage, boolean z) {
-        super(gs9Var, rect, i);
-        float f;
-        int round;
-        float f2;
-        int i2;
-        this.a0 = new ArrayList();
-        this.Z = z;
-        int i3 = 0;
-        for (int i4 = 0; i4 < pageblockcollage.items.size(); i4++) {
-            TL_iv.PageBlock pageBlock = pageblockcollage.items.get(i4);
-            wq9 wq9Var = pageBlock instanceof TL_iv.pageBlockPhoto ? new wq9(gs9Var, (TL_iv.pageBlockPhoto) pageBlock) : pageBlock instanceof TL_iv.pageBlockVideo ? new wq9(gs9Var, (TL_iv.pageBlockVideo) pageBlock) : null;
-            if (wq9Var != null) {
-                this.a0.add(wq9Var);
-            }
-        }
-        int i5 = this.c;
-        ArrayList arrayList = this.a0;
-        this.b0 = new int[arrayList.size()];
-        if (arrayList.isEmpty()) {
-            this.c0 = 0;
-            return;
-        }
-        int i6 = 1;
-        if (arrayList.size() == 1) {
-            wq9 wq9Var2 = (wq9) arrayList.get(0);
-            float f3 = wq9Var2.F;
-            f3 = f3 <= 0.0f ? 1.0f : f3;
-            int i7 = (int) (i5 / f3);
-            Point point = ul.q;
-            int max = (int) (Math.max(point.x, point.y) * 0.55f);
-            if (i7 > max) {
-                i5 = (int) (max * f3);
-                i7 = max;
-            }
-            wq9Var2.l(0, 0, i5, i7);
-            this.b0[0] = 15;
-            this.c0 = i7;
-            return;
-        }
-        float[] fArr = new float[arrayList.size()];
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            fArr[i8] = ((wq9) arrayList.get(i8)).F;
-        }
-        c97[] e = gs9.e(fArr);
-        int i9 = 0;
-        for (c97 c97Var : e) {
-            i9 = Math.max(i9, (int) c97Var.d);
-        }
-        int i10 = i9 + 1;
-        float[] fArr2 = new float[i10];
-        for (c97 c97Var2 : e) {
-            byte b = c97Var2.c;
-            if (b == c97Var2.d) {
-                fArr2[b] = Math.max(fArr2[b], c97Var2.f);
-            }
-        }
-        int length = e.length;
-        int i11 = 0;
-        while (i11 < length) {
-            c97 c97Var3 = e[i11];
-            int i12 = c97Var3.c;
-            byte b2 = c97Var3.d;
-            if (i12 != b2) {
-                int i13 = (b2 - i12) + i6;
-                float[] fArr3 = c97Var3.m;
-                if (fArr3 == null || fArr3.length != i13) {
-                    i2 = i6;
-                    float f4 = c97Var3.f / i13;
-                    while (i12 <= c97Var3.d) {
-                        fArr2[i12] = Math.max(fArr2[i12], f4);
-                        i12++;
-                    }
-                    i11++;
-                    i6 = i2;
-                } else {
-                    int i14 = 0;
-                    while (i14 < i13) {
-                        int i15 = c97Var3.c + i14;
-                        fArr2[i15] = Math.max(fArr2[i15], c97Var3.m[i14]);
-                        i14++;
-                        i6 = i6;
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (hr9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
                     }
                 }
             }
-            i2 = i6;
-            i11++;
-            i6 = i2;
-        }
-        Point point2 = ul.q;
-        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-        int[] iArr = new int[i9 + 2];
-        float f5 = 0.0f;
-        for (int i16 = 0; i16 <= i9; i16++) {
-            iArr[i16] = Math.round(f5 * max2);
-            f5 += fArr2[i16];
-        }
-        iArr[i10] = Math.round(f5 * max2);
-        int M = ul.M(this.a.C() ? 3.0f : 2.0f);
-        int i17 = 0;
-        while (i17 < e.length) {
-            c97 c97Var4 = e[i17];
-            int i18 = iArr[c97Var4.c];
-            int i19 = iArr[c97Var4.d + 1] - i18;
-            float f6 = 1000.0f;
-            if (c97Var4.j > 0) {
-                round = Math.round((r12 * i5) / 1000.0f);
-                f = 1000.0f;
-            } else {
-                int i20 = i3;
-                int i21 = i20;
-                while (i20 < e.length) {
-                    if (i20 == i17) {
-                        f2 = f6;
-                    } else {
-                        c97 c97Var5 = e[i20];
-                        f2 = f6;
-                        byte b3 = c97Var5.c;
-                        byte b4 = c97Var4.c;
-                        if (b3 <= b4 && c97Var5.d >= b4 && c97Var5.a < c97Var4.a) {
-                            i21 += c97Var5.e;
-                        }
-                    }
-                    i20++;
-                    f6 = f2;
-                }
-                f = f6;
-                round = Math.round((i21 * i5) / f);
-            }
-            int round2 = (c97Var4.l & 2) != 0 ? i5 - round : Math.round((c97Var4.e * i5) / f) - M;
-            if ((c97Var4.l & 8) == 0) {
-                i19 -= M;
-            }
-            ((wq9) arrayList.get(i17)).l(round, i18, Math.max(0, round2), Math.max(0, i19));
-            this.b0[i17] = c97Var4.l;
-            i17++;
-            i3 = 0;
-        }
-        this.c0 = iArr[i10];
-    }
-
-    @Override // cr9
-    public final void B(int i, Rect rect) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                wq9 wq9Var = (wq9) arrayList.get(i);
-                Rect rect2 = this.b;
-                int i2 = rect2.left + wq9Var.G;
-                int i3 = ((int) this.P) + rect2.top + wq9Var.H;
-                rect.set(i2, i3, wq9Var.I + i2, wq9Var.J + i3);
-            }
-        }
-    }
-
-    @Override // cr9
-    public final int D() {
-        return this.a0.size();
-    }
-
-    @Override // cr9
-    public final CharSequence F(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((wq9) arrayList.get(i)).f();
-        }
-        return null;
-    }
-
-    @Override // cr9
-    public final int J() {
-        return this.c0;
-    }
-
-    @Override // cr9
-    public final int K() {
-        return L();
-    }
-
-    @Override // cr9
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.c + rect.right;
-    }
-
-    @Override // cr9
-    public final void U() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wq9 wq9Var = (wq9) obj;
-            View view = this.Y;
-            wq9Var.T = view;
-            ImageReceiver imageReceiver = wq9Var.c;
-            imageReceiver.p0(view);
-            imageReceiver.I();
-            ImageReceiver imageReceiver2 = wq9Var.d;
-            imageReceiver2.p0(view);
-            imageReceiver2.I();
-            wq9Var.d(view);
-            wq9Var.n(view, false);
-        }
-    }
-
-    @Override // cr9
-    public final boolean V(int i, View view) {
-        if (i < 0) {
-            return false;
-        }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((wq9) arrayList.get(i)).j(view);
-        }
-        return false;
-    }
-
-    @Override // cr9
-    public final void W() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wq9 wq9Var = (wq9) obj;
-            wq9Var.c.K();
-            wq9Var.d.K();
-            wq9Var.e = null;
-            ss3.q(wq9Var.a.a).v(wq9Var);
-        }
-    }
-
-    @Override // cr9
-    public final void X(Canvas canvas) {
-        float f;
-        hr9 hr9Var = this;
-        boolean z = true;
-        if (e0 == null) {
-            Paint paint = new Paint(1);
-            e0 = paint;
-            paint.setColor(251658240);
-        }
-        boolean S = hr9Var.S();
-        int M = ul.M(2.0f);
-        gs9 gs9Var = hr9Var.a;
-        int i = (S || gs9Var.C()) ? 0 : gs9Var.S - M;
-        int i2 = (S || gs9Var.C()) ? 0 : gs9Var.T - M;
-        int i3 = hr9Var.c;
-        float f2 = (i3 <= 0 || (i <= 0 && i2 <= 0)) ? 1.0f : ((i3 + i) + i2) / i3;
-        int i4 = 0;
-        while (true) {
-            ArrayList arrayList = hr9Var.a0;
-            if (i4 >= arrayList.size()) {
-                return;
-            }
-            wq9 wq9Var = (wq9) arrayList.get(i4);
-            int i5 = wq9Var.G;
-            ImageReceiver imageReceiver = wq9Var.c;
-            int round = Math.round(i5 * f2) - i;
-            int round2 = Math.round(wq9Var.I * f2);
-            int[] iArr = hr9Var.b0;
-            int i6 = (iArr == null || i4 >= iArr.length) ? 0 : iArr[i4];
-            boolean z2 = (i6 & 4) != 0 ? z : false;
-            boolean z3 = (i6 & 8) != 0 ? z : false;
-            boolean z4 = (i6 & 1) != 0 ? z : false;
-            boolean z5 = (i6 & 2) != 0 ? z : false;
-            if (S) {
-                int M2 = ul.M(8.0f);
-                imageReceiver.r0((z2 && z4) ? M2 : 0, (z2 && z5) ? M2 : 0, (z3 && z5) ? M2 : 0, (z3 && z4) ? M2 : 0);
-                f = 1.0f;
-            } else {
-                int i7 = fma.T0;
-                f = 1.0f;
-                int M3 = i7 > 2 ? ul.M(i7 - 2) : ul.M(i7);
-                int min = Math.min(ul.M(3.0f), M3);
-                if (gs9Var.C()) {
-                    imageReceiver.q0(ul.M(12.0f));
-                } else {
-                    boolean z6 = hr9Var.Z;
-                    int i8 = (z2 && z4) ? (!z6 || gs9Var.A() || (!gs9Var.D() && gs9Var.F())) ? min : M3 : 0;
-                    if (!z2 || !z5) {
-                        M3 = 0;
-                    } else if (!z6 || gs9Var.A() || (gs9Var.D() && gs9Var.F())) {
-                        M3 = min;
-                    }
-                    int i9 = (z3 && z5) ? min : 0;
-                    if (!z3 || !z4) {
-                        min = 0;
-                    }
-                    imageReceiver.r0(i8, M3, i9, min);
-                }
-            }
-            float f3 = round;
-            imageReceiver.i0(f3, wq9Var.H, round2, wq9Var.J);
-            if (!imageReceiver.B() || imageReceiver.i1 != f) {
-                canvas.drawRect(f3, wq9Var.H, round + round2, r2 + wq9Var.J, e0);
-            }
-            wq9Var.c(canvas);
-            i4++;
-            z = true;
-            hr9Var = this;
-        }
-    }
-
-    @Override // cr9
-    public final boolean Z(MotionEvent motionEvent) {
-        ArrayList arrayList = this.a0;
-        int actionMasked = motionEvent.getActionMasked();
-        Rect rect = this.b;
-        motionEvent.offsetLocation(-rect.left, -rect.top);
-        try {
-            if (actionMasked == 0) {
-                this.d0 = null;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    wq9 wq9Var = (wq9) arrayList.get(i);
-                    if (wq9Var.g(motionEvent.getX(), motionEvent.getY()) && wq9Var.k(this.Y, motionEvent)) {
-                        this.d0 = wq9Var;
-                        return true;
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
                     }
                 }
-            } else {
-                wq9 wq9Var2 = this.d0;
-                if (wq9Var2 != null) {
-                    boolean k = wq9Var2.k(this.Y, motionEvent);
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        this.d0 = null;
-                    }
-                    return k;
-                }
             }
-            return false;
-        } finally {
-            motionEvent.offsetLocation(rect.left, rect.top);
         }
     }
 }

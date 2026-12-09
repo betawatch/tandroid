@@ -1,24 +1,47 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class zoc {
-    public static zad a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        zad h = zad.h(null, rootWindowInsets);
-        wad wadVar = h.a;
-        wadVar.r(h);
-        wadVar.d(view.getRootView());
-        return h;
+public final class zoc {
+    public static final zoc d = new zoc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
+
+    static {
+        String str = wkc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    public zoc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof zoc) {
+            zoc zocVar = (zoc) obj;
+            if (this.a == zocVar.a && this.b == zocVar.b && this.c == zocVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((dv7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public zoc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

@@ -1,45 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ia2 extends jb {
-    public final /* synthetic */ ku x;
+public final /* synthetic */ class ia2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qa2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia2(ku kuVar, ku kuVar2) {
-        super(kuVar2);
-        this.x = kuVar;
+    public /* synthetic */ ia2(qa2 qa2Var, byte b) {
+        this.a = b;
+        this.b = qa2Var;
     }
 
-    @Override // jb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        ma2 ma2Var = (ma2) this.x.c;
-        fp5 parentLayout = ma2Var.getParentLayout();
-        z = ((e) ma2Var).inPreviewMode;
-        if (z || ul.Q1()) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qa2 qa2Var = this.b;
+        switch (b) {
+            case 0:
+                qa2Var.h.requestFocus();
+                break;
+            case 1:
+                qa2Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                qa2Var.finishFragment();
+                break;
+            case 3:
+                if (qa2Var.Q && !qa2Var.P) {
+                    qa2Var.P = true;
+                    dv7.e().k(101, 512);
+                    qa2Var.c.setVisibility(0);
+                    qa2Var.c.setLayerType(2, null);
+                    qa2Var.j0(qa2Var.R.e);
+                    qa2Var.R.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                v11.u(qa2Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                v11.u(qa2Var.getParentActivity(), kh6.M0(2131752374, null));
+                break;
+            default:
+                qa2Var.e0(false);
+                break;
         }
-        z2 = ((e) ma2Var).inBubbleMode;
-        return (z2 || ul.E || parentLayout == null) ? false : true;
-    }
-
-    @Override // jb
-    public final void e(float f, float f2, boolean z) {
-        ma2 ma2Var = (ma2) this.x.c;
-        if (ma2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ma2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override // jb
-    public final void g(boolean z) {
-        ma2 ma2Var = (ma2) this.x.c;
-        ma2Var.w.setVisibility(0);
-        ma2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new tic((byte) 10, this, z)).start();
     }
 }

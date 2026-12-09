@@ -1,251 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class phb extends View {
-    public int a;
-    public int b;
-    public final Matrix c;
-    public final Paint[] d;
-    public final zm e;
-    public boolean f;
-    public int h;
-    public final Drawable[] n;
-    public final float[] r;
-    public boolean s;
-    public final Paint w;
-    private final Path x;
-    public final z51 y;
+public final class phb extends gf9 {
+    public final /* synthetic */ qhb c;
 
-    public phb(Context context) {
-        super(context);
-        this.c = new Matrix();
-        this.d = new Paint[]{new Paint(1), new Paint(1)};
-        this.e = new zm(this, 0L, 260L, n63.h);
-        this.n = new Drawable[2];
-        this.r = new float[2];
-        Paint paint = new Paint(1);
-        this.w = paint;
-        this.x = new Path();
-        this.y = new z51(this, 0.6f, 5.0f);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(-1);
+    public phb(qhb qhbVar) {
+        this.c = qhbVar;
     }
 
-    public final void a(boolean z, udb udbVar, boolean z2) {
-        mhb mhbVar;
-        this.s = z;
-        this.f = true;
-        if (udbVar == null || (mhbVar = udbVar.c.E0) == null) {
-            this.f = false;
-        } else {
-            int i = mhbVar.a;
-            zm zmVar = this.e;
-            if (i == 1) {
-                c(15.0f, R.drawable.msg_stories_closefriends);
-                d(-7808710, -13781445);
-                zmVar.f(z2, !z2);
-            } else if (i == 2) {
-                c(17.33f, R.drawable.msg_folders_private);
-                d(-3905294, -6923014);
-                zmVar.f(z2, !z2);
-            } else if (i == 3) {
-                c(17.33f, R.drawable.msg_folders_groups);
-                d(-18621, -618956);
-                zmVar.f(z2, !z2);
-            } else if (z) {
-                c(17.33f, R.drawable.msg_folders_channels);
-                d(-15292942, -15630089);
-                zmVar.f(z2, !z2);
-            } else {
-                this.f = false;
-            }
+    @Override // gf9
+    public final boolean D(ig9 ig9Var) {
+        return ig9Var.f == 2;
+    }
+
+    @Override // mf9
+    public final int b() {
+        return this.c.i1.size() + 2;
+    }
+
+    @Override // mf9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
-        setVisibility(this.f ? 0 : 8);
-        invalidate();
+        return i == 1 ? 1 : 2;
     }
 
-    public final void b(boolean z, TL_stories.StoryItem storyItem, boolean z2) {
-        this.s = z;
-        this.f = true;
-        if (storyItem == null) {
-            this.f = false;
-        } else {
-            boolean z3 = storyItem.close_friends;
-            zm zmVar = this.e;
-            if (z3) {
-                c(15.0f, R.drawable.msg_stories_closefriends);
-                d(-7808710, -13781445);
-                zmVar.f(z2, true);
-            } else if (storyItem.contacts) {
-                c(17.33f, R.drawable.msg_folders_private);
-                d(-3905294, -6923014);
-                zmVar.f(z2, true);
-            } else {
-                if (!storyItem.selected_contacts) {
-                    if (z) {
-                        ArrayList<TLRPC.PrivacyRule> arrayList = storyItem.privacy;
-                        if (arrayList != null && !arrayList.isEmpty()) {
-                            c(17.33f, R.drawable.msg_folders_channels);
-                            d(-15292942, -15630089);
-                            zmVar.f(z2, true);
-                        }
-                    } else {
-                        this.f = false;
-                    }
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
+    @Override // mf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(ig9 ig9Var, int i) {
+        boolean z;
+        qhb qhbVar = this.c;
+        int i2 = qhbVar.h1;
+        if (ig9Var.f == 2) {
+            jib jibVar = (jib) ig9Var.a;
+            jibVar.d(true, true);
+            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) qhbVar.i1.get(i - 2);
+            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
+            if (z2) {
+                jibVar.setUser(njc.h(i2).f());
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                jibVar.setUser(xi7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                jibVar.a(0, xi7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                jibVar.a(0, xi7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+            }
+            jibVar.f.setVisibility(8);
+            jibVar.h.setVisibility(0);
+            TLRPC.InputPeer inputPeer2 = qhbVar.j1;
+            if (inputPeer2 != null || i != 2) {
+                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? njc.h(qhbVar.h1).e() : gi3.m(inputPeer2)) != (z2 ? njc.h(qhbVar.h1).e() : gi3.m(inputPeer))) {
+                    z = false;
+                    jibVar.c(z, false);
+                    jibVar.setDivider(i != b() - 1);
                 }
-                c(17.33f, R.drawable.msg_folders_groups);
-                d(-18621, -618956);
-                zmVar.f(z2, true);
             }
-        }
-        setVisibility(this.f ? 0 : 8);
-        invalidate();
-    }
-
-    public final void c(float f, int i) {
-        if (i == R.drawable.msg_stories_closefriends) {
-            setContentDescription(fg6.M0(2131744128, null));
-        } else if (i == R.drawable.msg_folders_private) {
-            setContentDescription(fg6.M0(2131744126, null));
-        } else if (i == R.drawable.msg_folders_groups) {
-            setContentDescription(fg6.M0(2131744116, null));
-        } else if (i == R.drawable.msg_folders_channels) {
-            setContentDescription(fg6.M0(2131744124, null));
-        }
-        Drawable[] drawableArr = this.n;
-        Drawable drawable = drawableArr[0];
-        drawableArr[1] = drawable;
-        float[] fArr = this.r;
-        fArr[1] = fArr[0];
-        if (drawable == null || i != this.h) {
-            Resources resources = getContext().getResources();
-            this.h = i;
-            drawableArr[0] = resources.getDrawable(i).mutate();
-            drawableArr[0].setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            fArr[0] = ul.O(f);
-            invalidate();
+            z = true;
+            jibVar.c(z, false);
+            jibVar.setDivider(i != b() - 1);
         }
     }
 
-    public final void d(int i, int i2) {
-        Paint[] paintArr = this.d;
-        paintArr[1].setShader(paintArr[0].getShader());
-        if (this.a == i && this.b == i2) {
-            return;
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View view;
+        qhb qhbVar = this.c;
+        if (i == 0 || i == 1) {
+            view = new View(qhbVar.getContext());
+            view.setLayoutParams(new uf9(-1, i == 0 ? (bm.q.y + bm.m) - bm.M(306.0f) : bm.M(54.0f)));
+        } else {
+            view = new jib(qhbVar.getContext(), qhbVar.H0);
         }
-        float M = ul.M(23.0f);
-        this.a = i;
-        this.b = i2;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.postTranslate(0.0f, ul.M(8.0f));
-        linearGradient.setLocalMatrix(matrix);
-        paintArr[0].setShader(linearGradient);
-        invalidate();
-    }
-
-    public float getCenterX() {
-        return (getWidth() / 2.0f) + getX() + (this.s ? 0 : ul.M(14.0f));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        char c;
-        float f2;
-        if (this.f) {
-            float O = this.s ? 0.0f : ul.O(7.0f);
-            float O2 = this.s ? ul.O(43.0f) : ul.O(23.66f);
-            float O3 = ul.O(23.66f);
-            RectF rectF = ul.P;
-            rectF.set(iq1.y(getWidth(), O2, 2.0f, O), (getHeight() - O3) / 2.0f, xg4.e(getWidth(), O2, 2.0f, O), (getHeight() + O3) / 2.0f);
-            float a = this.y.a(0.075f);
-            canvas.save();
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float e = this.e.e(false, 0.0f);
-            Paint[] paintArr = this.d;
-            if (e > 0.0f) {
-                paintArr[1].setAlpha(yt7.d4);
-                canvas.drawRoundRect(rectF, ul.M(12.0f), ul.M(12.0f), paintArr[1]);
-            }
-            if (e < 1.0f) {
-                paintArr[0].setAlpha((int) ((1.0f - e) * 255.0f));
-                canvas.drawRoundRect(rectF, ul.M(12.0f), ul.M(12.0f), paintArr[0]);
-            }
-            float abs = Math.abs(e - 0.5f) + 0.5f;
-            Drawable[] drawableArr = this.n;
-            Drawable drawable = drawableArr[1];
-            float[] fArr = this.r;
-            if (drawable == null || e <= 0.5f) {
-                f = 0.5f;
-                c = 0;
-                f2 = 12.0f;
-            } else {
-                float O4 = this.s ? ul.O(14.66f) + rectF.left : rectF.centerX();
-                Drawable drawable2 = drawableArr[1];
-                int x = (int) to9.x(fArr[1], 2.0f, abs, O4);
-                float centerY = rectF.centerY();
-                float f3 = (fArr[1] / 2.0f) * abs;
-                f = 0.5f;
-                c = 0;
-                f2 = 12.0f;
-                drawable2.setBounds(x, (int) (centerY - f3), (int) (f3 + O4), (int) f10.B(fArr[1], 2.0f, abs, rectF.centerY()));
-                drawableArr[1].draw(canvas);
-            }
-            if (drawableArr[c] != null && e <= f) {
-                float O5 = this.s ? ul.O(14.66f) + rectF.left : rectF.centerX();
-                Drawable drawable3 = drawableArr[c];
-                int x2 = (int) to9.x(fArr[c], 2.0f, abs, O5);
-                float centerY2 = rectF.centerY();
-                float f4 = (fArr[c] / 2.0f) * abs;
-                drawable3.setBounds(x2, (int) (centerY2 - f4), (int) (f4 + O5), (int) f10.B(fArr[c], 2.0f, abs, rectF.centerY()));
-                drawableArr[c].draw(canvas);
-            }
-            if (this.s) {
-                this.x.rewind();
-                this.x.moveTo(rectF.right - ul.O(15.66f), rectF.centerY() - ul.O(1.33f));
-                this.x.lineTo(rectF.right - ul.O(f2), ul.O(2.33f) + rectF.centerY());
-                this.x.lineTo(rectF.right - ul.O(8.16f), rectF.centerY() - ul.O(1.33f));
-                float O6 = ul.O(1.33f);
-                Paint paint = this.w;
-                paint.setStrokeWidth(O6);
-                canvas.drawPath(this.x, paint);
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(40.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.y.c(z);
+        return new re9(view);
     }
 }

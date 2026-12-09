@@ -1,34 +1,29 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hr2 extends r08 implements Serializable {
-    public final g23 a;
+public final class hr2 extends jr2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ lr2 h;
 
-    public hr2(g23 g23Var) {
-        this.a = g23Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hr2(lr2 lr2Var, byte b) {
+        super(lr2Var);
+        this.f = b;
+        this.h = lr2Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // jr2
+    public final Object a(int i) {
+        byte b = this.f;
+        lr2 lr2Var = this.h;
+        switch (b) {
+            case 0:
+                return lr2Var.g(i);
+            case 1:
+                return new kr2(lr2Var, i);
+            default:
+                return lr2Var.l(i);
         }
-        return (obj instanceof hr2) && this.a == ((hr2) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

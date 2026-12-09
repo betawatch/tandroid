@@ -1,56 +1,102 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class d59 extends c4 {
-    public static final Parcelable.Creator<d59> CREATOR = new pmd((byte) 2);
-    public final sne a;
-    public final String b;
-    public final String c;
-    public final String d;
+public final class d59 implements qlc {
+    public final /* synthetic */ byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public ce4 d;
+    public final ty7 e;
 
-    public d59(String str, byte[] bArr, String str2, String str3) {
-        r4f.h(bArr);
-        this.a = sne.o(bArr.length, bArr);
-        r4f.h(str);
-        this.b = str;
-        this.c = str2;
-        r4f.h(str3);
-        this.d = str3;
+    public /* synthetic */ d59(ty7 ty7Var, byte b) {
+        this.a = b;
+        this.e = ty7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof d59)) {
-            return false;
+    @Override // qlc
+    public final qlc b(String str) {
+        byte b = this.a;
+        ty7 ty7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((b59) ty7Var).i(this.d, str, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((wld) ty7Var).c(this.d, str, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((mmd) ty7Var).c(this.d, str, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((mwd) ty7Var).c(this.d, str, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((qyd) ty7Var).c(this.d, str, this.c);
+                return this;
         }
-        d59 d59Var = (d59) obj;
-        return o3f.a(this.a, d59Var.a) && o3f.a(this.b, d59Var.b) && o3f.a(this.c, d59Var.c) && o3f.a(this.d, d59Var.d);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
-    }
-
-    public final String toString() {
-        StringBuilder p = er8.p("PublicKeyCredentialUserEntity{\n id=", e1e.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return f10.k(p, this.d, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.c(parcel, 2, this.a.p());
-        u6f.l(parcel, 3, this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.l(parcel, 5, this.d);
-        u6f.s(parcel, r);
+    @Override // qlc
+    public final qlc c(boolean z) {
+        byte b = this.a;
+        ty7 ty7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((b59) ty7Var).c(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((wld) ty7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((mmd) ty7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((mwd) ty7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new a64("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((qyd) ty7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+        }
     }
 }

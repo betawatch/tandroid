@@ -1,174 +1,190 @@
 // default package
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ni7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ gk7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ni7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public /* synthetic */ ni7(gk7 gk7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
-        this.b = gk7Var;
-        this.c = j;
-        this.e = i;
-        this.h = inputChannel;
-        this.f = i2;
-        this.d = j2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x00e8, code lost:
-    
-        if (r12 != null) goto L48;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        vz8 vz8Var;
-        SQLiteCursor sQLiteCursor2;
-        boolean z;
-        int i;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                this.b.getMessagesController().y3(-this.c, this.e, (TLRPC.InputChannel) obj, this.f, this.d, true);
-                return;
-            case 1:
-                this.b.d2(this.c, this.d, (Integer) obj, this.e, this.f, 0, 0);
-                return;
-            default:
-                vz8 vz8Var2 = (vz8) obj;
-                final int i2 = this.e;
-                final gk7 gk7Var = this.b;
-                final long j = this.c;
-                long j2 = this.d;
-                final ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = gk7Var.b;
-                        if (i2 <= 0) {
-                            try {
-                                sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? ORDER BY mid DESC LIMIT 10", Long.valueOf(-j));
-                                i = 1;
-                                z2 = false;
-                            } catch (Exception e) {
-                                e = e;
-                                vz8Var = vz8Var2;
-                                z = true;
-                                sQLiteCursor2 = null;
-                                if4.g(e, z);
-                                break;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = null;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            z2 = false;
-                            i = 1;
-                            sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? AND mid <= ? ORDER BY mid DESC LIMIT 10", Long.valueOf(-j), Integer.valueOf(i2));
-                        }
-                        try {
-                            ArrayList arrayList4 = new ArrayList();
-                            ArrayList arrayList5 = new ArrayList();
-                            while (sQLiteCursor2.next()) {
-                                boolean z3 = z2;
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(z3 ? 1 : 0);
-                                if (byteBufferValue != null) {
-                                    vz8Var = vz8Var2;
-                                    try {
-                                        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z3), z3);
-                                        TLdeserialize.readAttachPath(byteBufferValue, j2);
-                                        byteBufferValue.reuse();
-                                        TLdeserialize.id = sQLiteCursor2.intValue(i);
-                                        TLdeserialize.dialog_id = -j;
-                                        gk7.d(TLdeserialize, arrayList4, arrayList5, null);
-                                        arrayList.add(TLdeserialize);
-                                    } catch (Exception e2) {
-                                        e = e2;
-                                        z = true;
-                                        if4.g(e, z);
-                                    }
-                                } else {
-                                    vz8Var = vz8Var2;
-                                }
-                                vz8Var2 = vz8Var;
-                                z2 = false;
-                                i = 1;
-                            }
-                            vz8Var = vz8Var2;
-                            sQLiteCursor2.dispose();
-                            if (!arrayList.isEmpty()) {
-                                if (!arrayList4.isEmpty()) {
-                                    gk7Var.m0(arrayList4, arrayList2, false);
-                                }
-                                if (!arrayList5.isEmpty()) {
-                                    gk7Var.R(TextUtils.join(",", arrayList5), arrayList3);
-                                }
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            vz8Var = vz8Var2;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    vz8Var = vz8Var2;
-                    sQLiteCursor2 = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    sQLiteCursor = null;
-                }
-                sQLiteCursor2.dispose();
-                final int i3 = this.f;
-                final vz8 vz8Var3 = vz8Var;
-                ul.e3(new Runnable() { // from class: uz8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        vz8.this.d(i3, i2, j, gk7Var, arrayList);
-                    }
-                });
-                return;
+    public static ni7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
         }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        ni7 ni7Var = new ni7();
+        ni7Var.c = -1;
+        ni7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = ni7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, ni7Var.h, 0, 6);
+        ni7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return ni7Var;
     }
 
-    public /* synthetic */ ni7(gk7 gk7Var, long j, long j2, Integer num, int i, int i2) {
-        this.b = gk7Var;
-        this.c = j;
-        this.d = j2;
-        this.h = num;
-        this.e = i;
-        this.f = i2;
+    public static ni7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
+        if (tL_help_peerColorOption == null) {
+            return null;
+        }
+        ni7 ni7Var = new ni7();
+        ni7Var.c = tL_help_peerColorOption.color_id;
+        ni7Var.d = tL_help_peerColorOption.hidden;
+        int i = tL_help_peerColorOption.flags;
+        if ((i & 8) != 0) {
+            ni7Var.e = tL_help_peerColorOption.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            ni7Var.f = tL_help_peerColorOption.group_min_level;
+        }
+        System.arraycopy(p(tL_help_peerColorOption.colors), 0, ni7Var.g, 0, 6);
+        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, ni7Var.h, 0, 6);
+        return ni7Var;
     }
 
-    public /* synthetic */ ni7(vz8 vz8Var, int i, gk7 gk7Var, long j, long j2, int i2) {
-        this.h = vz8Var;
-        this.e = i;
-        this.b = gk7Var;
-        this.c = j;
-        this.d = j2;
-        this.f = i2;
+    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
+            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
+        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
+            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
+            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
+            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
+            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
+                }
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
+            }
+        }
+        return iArr;
+    }
+
+    public final int c(boolean z) {
+        return o(z) ? j(z) : h(z);
+    }
+
+    public final int d(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, iwb iwbVar) {
+        int i2;
+        if (i < 0 || i > 5) {
+            return 0;
+        }
+        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
+            return (iwbVar != null ? iwbVar.b() : nwb.I.o() ? this.h : this.g)[i];
+        }
+        return nwb.w0(nwb.r8[i2], iwbVar);
+    }
+
+    public final int f() {
+        return (nwb.I.o() ? this.h : this.g)[0];
+    }
+
+    public final int g() {
+        return (nwb.I.o() ? this.h : this.g)[1];
+    }
+
+    public final int h(boolean z) {
+        return (z ? this.h : this.g)[1];
+    }
+
+    public final int i() {
+        return (nwb.I.o() ? this.h : this.g)[2];
+    }
+
+    public final int j(boolean z) {
+        return (z ? this.h : this.g)[2];
+    }
+
+    public final int k() {
+        return (nwb.I.o() ? this.h : this.g)[4];
+    }
+
+    public final int l(boolean z) {
+        return z ? this.f : this.e;
+    }
+
+    public final int m(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        int i = (z ? iArr2 : iArr)[5];
+        if (z) {
+            iArr = iArr2;
+        }
+        return i != iArr[0];
     }
 }

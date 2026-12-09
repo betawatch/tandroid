@@ -1,88 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uo1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy5 b;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ uo1(sy5 sy5Var, byte b) {
-        this.a = b;
-        this.b = sy5Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uo1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wz5 b;
+
+    public /* synthetic */ uo1(wz5 wz5Var, vc vcVar) {
+        this.a = (byte) 1;
+        this.b = wz5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        sy5 sy5Var = this.b;
+        wz5 wz5Var = this.b;
         switch (b) {
             case 0:
-                sy5Var.s();
+                wz5Var.s();
                 break;
             case 1:
-                sy5Var.s();
+                if (wz5Var.Q) {
+                    wz5Var.v();
+                    break;
+                }
                 break;
             case 2:
-                sy5Var.s();
-                break;
-            case 3:
-                ly5 ly5Var = sy5Var.m;
-                if (ly5Var != null) {
-                    ul.v1(ly5Var.getContentView());
-                    break;
-                }
-                break;
-            case 4:
-                ly5 ly5Var2 = sy5Var.m;
-                if (ly5Var2 != null) {
-                    ul.v1(ly5Var2.getContentView());
-                    break;
-                }
-                break;
-            case 5:
-                ly5 ly5Var3 = sy5Var.m;
-                if (ly5Var3 != null) {
-                    ul.v1(ly5Var3.getContentView());
-                    break;
-                }
-                break;
-            case 6:
-                ly5 ly5Var4 = sy5Var.m;
-                if (ly5Var4 != null) {
-                    ul.v1(ly5Var4.getContentView());
-                    break;
-                }
-                break;
-            case 7:
-                ly5 ly5Var5 = sy5Var.m;
-                if (ly5Var5 != null) {
-                    ul.v1(ly5Var5.getContentView());
-                    break;
-                }
-                break;
-            case 8:
-                ly5 ly5Var6 = sy5Var.m;
-                if (ly5Var6 != null) {
-                    ul.v1(ly5Var6.getContentView());
-                    break;
-                }
-                break;
-            case 9:
-                ly5 ly5Var7 = sy5Var.m;
-                if (ly5Var7 != null) {
-                    ul.v1(ly5Var7.getContentView());
-                    break;
-                }
-                break;
-            case 10:
-                sy5Var.s();
-                break;
-            case 11:
-                sy5Var.s();
+                Drawable[] drawableArr = PhotoViewer.f9;
+                wz5Var.s();
                 break;
             default:
-                sy5Var.v();
+                wz5Var.s();
                 break;
         }
+    }
+
+    public /* synthetic */ uo1(wz5 wz5Var, byte b) {
+        this.a = b;
+        this.b = wz5Var;
     }
 }

@@ -1,35 +1,108 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class rk5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vk5 b;
+public abstract class rk5 extends bic {
+    public final int Q;
+    public final ArrayList R;
+    public boolean S;
+    public feb T;
+    public boolean U;
+    public boolean V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public int Z;
+    public String a0;
+    public String b0;
+    public int c0;
+    public yb5 d0;
+    public final boolean[] e0;
 
-    public /* synthetic */ rk5(vk5 vk5Var, byte b) {
-        this.a = b;
-        this.b = vk5Var;
+    public rk5(hf9 hf9Var, Activity activity, int i) {
+        super(hf9Var, activity, i, 0, false, null, null);
+        this.R = new ArrayList();
+        this.W = 0;
+        this.X = -1;
+        this.e0 = new boolean[1];
+        this.w = new sx4((Object) this, (byte) 12);
+        this.Q = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vk5 vk5Var = this.b;
-        switch (b) {
-            case 0:
-                vk5Var.d = null;
-                dd5 dd5Var = new dd5(this, (byte) 11);
-                vk5Var.e = dd5Var;
-                ul.f3(dd5Var, vk5Var.w);
-                break;
-            default:
-                vk5Var.setVisibility(4);
-                vk5Var.c = null;
-                vk5Var.d = null;
-                break;
+    public static String Y(String str, boolean[] zArr) {
+        if (zArr != null) {
+            zArr[0] = false;
         }
+        if (str == null || str.isEmpty()) {
+            return null;
+        }
+        String trim = str.trim();
+        if (trim.length() <= 1) {
+            return null;
+        }
+        if ((trim.charAt(0) != '#' && trim.charAt(0) != '$') || trim.indexOf(64) >= 0) {
+            return null;
+        }
+        if (zArr != null) {
+            zArr[0] = trim.charAt(0) == '$';
+        }
+        return trim.substring(1);
+    }
+
+    public final void W() {
+        feb febVar = this.T;
+        if (febVar != null && febVar.I != 0) {
+            ConnectionsManager.getInstance(febVar.c).cancelRequest(febVar.I, true);
+            febVar.I = 0;
+        }
+        this.S = false;
+        if (this.X >= 0) {
+            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
+            this.X = -1;
+        }
+        bm.r(this.d0);
+        this.W++;
+        this.V = false;
+    }
+
+    public final void X() {
+        hf9 hf9Var;
+        if (TextUtils.isEmpty(this.a0) || this.Y || this.V || (hf9Var = this.d) == null) {
+            return;
+        }
+        for (int i = 0; i < hf9Var.getChildCount(); i++) {
+            if (hf9Var.getChildAt(i) instanceof bo4) {
+                Z(this.a0);
+                return;
+            }
+        }
+    }
+
+    public final void Z(String str) {
+        this.a0 = str;
+        String Y = Y(str, this.e0);
+        if (!TextUtils.equals(this.b0, Y)) {
+            this.R.clear();
+            this.Y = false;
+            this.Z = 0;
+            W();
+        } else if (this.V) {
+            return;
+        }
+        int i = this.W + 1;
+        this.W = i;
+        if (Y == null) {
+            return;
+        }
+        this.V = true;
+        O(true);
+        yb5 yb5Var = new yb5(this, i, Y, (byte) 2);
+        this.d0 = yb5Var;
+        bm.g3(yb5Var, 300L);
     }
 }

@@ -1,224 +1,103 @@
 // default package
 
-import android.graphics.Typeface;
-import android.os.Debug;
-import android.util.Log;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.messenger.time.FastDateFormat;
-import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class if4 {
-    public static boolean j = false;
-    public static volatile if4 k;
-    public static long l;
-    public OutputStreamWriter a;
-    public FastDateFormat b;
-    public FastDateFormat c;
-    public ar3 d;
-    public File e;
-    public File f;
-    public boolean g;
-    public OutputStreamWriter h;
-    public File i;
+public final /* synthetic */ class if4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jf4 b;
 
-    public static void a() {
-        File[] listFiles;
-        h();
-        File P0 = ul.P0();
-        if (P0 == null || (listFiles = P0.listFiles()) == null) {
-            return;
-        }
-        for (File file : listFiles) {
-            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
-                j();
-                file.delete();
-            }
-        }
+    public /* synthetic */ if4(jf4 jf4Var, byte b) {
+        this.a = b;
+        this.b = jf4Var;
     }
 
-    public static void b(String str) {
-        if (j21.a) {
-            h();
-            Log.d("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new sw2(str, (byte) 4));
-            }
-        }
-    }
-
-    public static void c(boolean z) {
-        if (z || System.currentTimeMillis() - l >= 30000) {
-            l = System.currentTimeMillis();
-            try {
-                Debug.dumpHprofData(new File(ul.P0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
-            } catch (Exception e) {
-                g(e, true);
-            }
-        }
-    }
-
-    public static void d(String str) {
-        if (j21.a) {
-            h();
-            Log.e("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new sw2(str, (byte) 3));
-            }
-        }
-    }
-
-    public static void e(String str, Throwable th) {
-        if (j21.a) {
-            h();
-            Log.e("tmessages", str, th);
-            if (j().a != null) {
-                j().d.b(new h24(str, th, (byte) 22));
-            }
-        }
-    }
-
-    public static void f(Throwable th) {
-        g(th, true);
-    }
-
-    public static void g(Throwable th, boolean z) {
-        if (j21.a) {
-            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof hf4) && z) {
-                Typeface typeface = ul.a;
-                a.a(th);
-            }
-            byte b = 0;
-            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
-                b("copy malformed files");
-                j = true;
-                File file = new File(a.h(), "malformed_database/");
-                file.mkdirs();
-                gk7 a0 = gk7.a0(uic.t0);
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(a0.c);
-                arrayList.add(a0.d);
-                arrayList.add(a0.e);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    try {
-                        ul.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
-                    } catch (IOException e) {
-                        g(e, true);
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
+    
+        if (r6 < r8) goto L28;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        re4 re4Var;
+        int i;
+        int i2;
+        byte b = this.a;
+        jf4 jf4Var = this.b;
+        switch (b) {
+            case 0:
+                jf4Var.b(false);
+                break;
+            default:
+                boolean z = jf4Var.b;
+                int i3 = jf4Var.a;
+                int f = (z ? xi7.s1(i3).n4.q3 : xi7.s1(i3).n4.r3).f();
+                ((ArrayList) jf4Var.e).clear();
+                if (jf4Var.b && !((ArrayList) jf4Var.d).isEmpty()) {
+                    re4Var = (re4) ((ArrayList) jf4Var.d).get(0);
+                    if (re4Var.j && re4Var.W0 >= 1048576 && !re4Var.a && re4Var.Y != 3) {
+                        if (re4Var.k) {
+                            long j = re4Var.a0;
+                            int i4 = re4Var.J;
+                            if (i4 <= 0) {
+                                i4 = 1048576;
+                            }
+                            break;
+                        }
+                        ((dr3) jf4Var.f).a((if4) jf4Var.g);
+                        ((dr3) jf4Var.f).c((if4) jf4Var.g, 250L);
+                        i = 0;
+                        boolean z2 = false;
+                        int i5 = 0;
+                        while (i < ((ArrayList) jf4Var.d).size()) {
+                            re4 re4Var2 = i > 0 ? (re4) ((ArrayList) jf4Var.d).get(i - 1) : null;
+                            re4 re4Var3 = (re4) ((ArrayList) jf4Var.d).get(i);
+                            if (re4Var == null || re4Var3 == re4Var || (re4Var3.p0 == re4Var.p0 && at3.d())) {
+                                if (i > 0 && !z2) {
+                                    if (jf4Var.b && re4Var2 != null && re4Var2.j && re4Var2.W0 >= 1048576 && re4Var3.W0 <= 0) {
+                                        z2 = true;
+                                    }
+                                    if (i5 > 0 && re4Var3.W0 == 0) {
+                                        z2 = true;
+                                    }
+                                }
+                                if (re4Var3.a) {
+                                    f++;
+                                } else {
+                                    if (!z2 && i < f) {
+                                        ((ArrayList) jf4Var.e).add(re4Var3);
+                                    } else if (re4Var3.S && !re4Var3.Z) {
+                                        re4Var3.j();
+                                    }
+                                    i5 = re4Var3.W0;
+                                }
+                            } else if (re4Var3.S && !re4Var3.Z) {
+                                re4Var3.j();
+                            }
+                            i++;
+                        }
+                        for (i2 = 0; i2 < ((ArrayList) jf4Var.e).size(); i2++) {
+                            ((re4) ((ArrayList) jf4Var.e).get(i2)).p();
+                        }
+                        jf4Var.c = false;
+                        break;
                     }
                 }
-            }
-            h();
-            th.printStackTrace();
-            if (j().a != null) {
-                j().d.b(new gf4(th, b));
-            } else {
-                th.printStackTrace();
-            }
-        }
-    }
-
-    public static void h() {
-        j().k();
-    }
-
-    public static void i(Throwable th, boolean z) {
-        if (j21.a) {
-            if (th instanceof OutOfMemoryError) {
-                j();
-                c(false);
-            }
-            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof hf4)) {
-                Typeface typeface = ul.a;
-                a.a(th);
-            }
-            h();
-            th.printStackTrace();
-            if (j().a != null) {
-                j().d.b(new gf4(th, (byte) 1));
-            } else {
-                th.printStackTrace();
-            }
-        }
-    }
-
-    public static if4 j() {
-        if4 if4Var;
-        if4 if4Var2 = k;
-        if (if4Var2 != null) {
-            return if4Var2;
-        }
-        synchronized (if4.class) {
-            if4Var = k;
-            if (if4Var == null) {
-                if4Var = new if4();
-                if4Var.a = null;
-                if4Var.b = null;
-                if4Var.c = null;
-                if4Var.d = null;
-                if4Var.e = null;
-                if4Var.f = null;
-                if4Var.h = null;
-                if4Var.i = null;
-                k = if4Var;
-                if (j21.a) {
-                    if4Var.k();
+                re4Var = null;
+                i = 0;
+                boolean z22 = false;
+                int i52 = 0;
+                while (i < ((ArrayList) jf4Var.d).size()) {
                 }
-            }
+                while (i2 < ((ArrayList) jf4Var.e).size()) {
+                }
+                jf4Var.c = false;
+                break;
         }
-        return if4Var;
-    }
-
-    public static void l(String str) {
-        if (j21.a) {
-            h();
-            Log.w("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new sw2(str, (byte) 2));
-            }
-        }
-    }
-
-    public final void k() {
-        File P0;
-        if (this.g) {
-            return;
-        }
-        Locale locale = Locale.US;
-        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
-        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
-        this.c = fastDateFormat;
-        String format = fastDateFormat.format(System.currentTimeMillis());
-        try {
-            P0 = ul.P0();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (P0 == null) {
-            return;
-        }
-        this.e = new File(P0, format + ".txt");
-        this.i = new File(P0, format + "_mtproto.txt");
-        try {
-            this.d = new ar3("logQueue");
-            this.e.createNewFile();
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
-            this.a = outputStreamWriter;
-            outputStreamWriter.write("-----start log " + format + "-----\n");
-            this.a.flush();
-            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
-            this.h = outputStreamWriter2;
-            outputStreamWriter2.write("-----start log " + format + "-----\n");
-            this.h.flush();
-        } catch (Exception e2) {
-            e2.printStackTrace();
-        }
-        this.g = true;
     }
 }

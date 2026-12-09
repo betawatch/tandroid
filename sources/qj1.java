@@ -1,143 +1,60 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qj1 implements bw4 {
-    public final oz2 a;
-    public final int b;
-    public final b21 c;
-    public final /* synthetic */ byte d;
-    public final Object e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qj1 implements TextWatcher {
+    public final /* synthetic */ byte a;
 
-    public qj1(Object obj, oz2 oz2Var, int i, b21 b21Var, byte b) {
-        this.d = b;
-        this.a = oz2Var;
-        this.b = i;
-        this.c = b21Var;
-        this.e = obj;
+    public qj1(fgc fgcVar) {
+        this.a = (byte) 2;
     }
 
-    @Override // bw4
-    public final qp4 D(int i, b21 b21Var) {
-        b21 b21Var2;
-        oz2 oz2Var = this.a;
-        oz2Var.getClass();
-        b21 b21Var3 = b21.a;
-        b21 b21Var4 = this.c;
-        int i2 = this.b;
-        if (b21Var != b21Var3) {
-            b21Var2 = b21Var;
-        } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            }
-                        }
-                    }
-                }
-                i = i2;
-            }
-            b21Var2 = b21Var4;
-        }
-        if (oz2Var.equals(oz2Var) && i == i2 && b21Var2 == b21Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return new qj1((ea3) obj, oz2Var, i, b21Var2, (byte) 0);
-            default:
-                return new qj1((qp4) obj, oz2Var, i, b21Var2, (byte) 1);
-        }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
-    public final Object a(rp4 rp4Var, bz2 bz2Var) {
-        Object b = cne.b(new oj1(rp4Var, this, null, (byte) 0), bz2Var);
-        return b == xz2.a ? b : chc.a;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        c54 c54Var = c54.a;
-        oz2 oz2Var = this.a;
-        if (oz2Var != c54Var) {
-            arrayList.add("context=" + oz2Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        b21 b21Var = b21.a;
-        b21 b21Var2 = this.c;
-        if (b21Var2 != b21Var) {
-            arrayList.add("onBufferOverflow=" + b21Var2);
-        }
-        return getClass().getSimpleName() + '[' + nn2.f(arrayList, ", ", null, null, null, 62) + ']';
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // qp4
-    public final Object j(rp4 rp4Var, bz2 bz2Var) {
-        Object a;
-        switch (this.d) {
-            case 1:
-                int i = this.b;
-                xz2 xz2Var = xz2.a;
-                chc chcVar = chc.a;
-                if (i == -3) {
-                    oz2 context = bz2Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    so2 so2Var = new so2((byte) 2);
-                    oz2 oz2Var = this.a;
-                    oz2 plus = !((Boolean) oz2Var.fold(bool, so2Var)).booleanValue() ? context.plus(oz2Var) : jme.a(context, oz2Var, false);
-                    if (dw5.a(plus, context)) {
-                        a = ((qp4) this.e).j(rp4Var, bz2Var);
-                        if (a != xz2Var) {
-                            a = chcVar;
-                        }
-                        if (a != xz2Var) {
-                            return chcVar;
-                        }
-                    } else {
-                        ll2 ll2Var = ll2.b;
-                        if (dw5.a(plus.get(ll2Var), context.get(ll2Var))) {
-                            oz2 context2 = bz2Var.getContext();
-                            if (!(rp4Var instanceof ifa)) {
-                                rp4Var = new dq4(rp4Var, context2);
-                            }
-                            a = g4e.a(plus, rp4Var, qqd.b(plus), new pj1(this, null, (byte) 1), bz2Var);
-                            if (a != xz2Var) {
-                                return chcVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(rp4Var, bz2Var);
-                if (a != xz2Var) {
-                    return chcVar;
-                }
-                return a;
-            default:
-                return a(rp4Var, bz2Var);
-        }
+    public /* synthetic */ qj1(byte b) {
+        this.a = b;
     }
 
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return "block[" + ((ea3) obj) + "] -> " + b();
-            default:
-                return ((qp4) obj) + " -> " + b();
-        }
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(Editable editable) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

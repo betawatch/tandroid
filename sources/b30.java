@@ -1,49 +1,18 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class b30 extends FrameLayout {
-    public final gf0[] a;
-    public boolean b;
-    public AnimatorSet c;
-    public long d;
-    public final /* synthetic */ l30 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b30(l30 l30Var, Activity activity) {
-        super(activity);
-        this.e = l30Var;
-        this.a = new gf0[2];
-        for (int i = 0; i < 2; i++) {
-            this.a[i] = new gf0(activity);
-            this.a[i].getImageReceiver().h1 = new kh((Object) this, i, (byte) 1);
-            this.a[i].setRoundRadius(ul.M(4.0f));
-            if (i == 1) {
-                this.a[i].setVisibility(8);
-            }
-            addView(this.a[i], n0f.c(-1.0f, -1));
-        }
-    }
-
+public final class b30 extends zl5 {
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        l30 l30Var = this.e;
-        if (action == 0) {
-            if (this.a[this.b ? 1 : 0].getImageReceiver().B()) {
-                l30Var.L0(true, true);
-                this.d = SystemClock.elapsedRealtime();
-                return true;
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 0) {
+            try {
+                ((ViewGroup) getParent()).removeView(this);
+            } catch (Exception unused) {
             }
-        } else if (action != 2 && SystemClock.elapsedRealtime() - this.d >= 400) {
-            l30Var.L0(false, true);
         }
-        return true;
     }
 }

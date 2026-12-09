@@ -1,27 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class oj extends tm2 {
-    public final /* synthetic */ Context b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oj(Context context) {
-        super(yt7.d4);
-        this.b = context;
-    }
-
-    @Override // tm2, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        Vibrator vibrator;
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length() && (vibrator = (Vibrator) this.b.getSystemService("vibrator")) != null) {
-            vibrator.vibrate(200L);
-        }
-        return filter;
+public final class oj extends by7 {
+    @Override // by7
+    public final CharSequence d(int i) {
+        return kh6.G(i + 1, "Times", new Object[0]);
     }
 }

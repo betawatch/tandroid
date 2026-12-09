@@ -1,30 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ii1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dj1 b;
+public final class ii1 {
+    public final xi7 a;
+    public final ConnectionsManager b;
 
-    public /* synthetic */ ii1(dj1 dj1Var, byte b) {
-        this.a = b;
-        this.b = dj1Var;
+    public ii1(int i) {
+        this.a = xi7.s1(i);
+        this.b = ConnectionsManager.getInstance(i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dj1 dj1Var = this.b;
-        switch (b) {
-            case 0:
-                dj1Var.getClass();
-                gu2.u(null, 2131752218, h41.b0(dj1Var), R.raw.done, 36);
-                break;
-            default:
-                dj1Var.Y0();
-                break;
-        }
+    public final void a(long j, glc glcVar) {
+        TL_stories.TL_premium_getBoostsStatus tL_premium_getBoostsStatus = new TL_stories.TL_premium_getBoostsStatus();
+        tL_premium_getBoostsStatus.peer = this.a.j1(j);
+        this.b.sendRequest(tL_premium_getBoostsStatus, new fi1(glcVar, (byte) 0));
+    }
+
+    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, glc glcVar) {
+        hi1 hi1Var = new hi1();
+        xi7 xi7Var = this.a;
+        xi7Var.y1(j);
+        hi1Var.j = j;
+        hi1Var.k = xi7Var.M0(Long.valueOf(-j));
+        rd rdVar = new rd(hi1Var, tL_premium_boostsStatus, glcVar, (byte) 7);
+        y0 y0Var = new y0(hi1Var, glcVar, (byte) 14);
+        ConnectionsManager.getInstance(njc.t0).sendRequest(new TL_stories.TL_premium_getMyBoosts(), new no0((glc) y0Var, xi7.s1(njc.t0), (glc) rdVar, (byte) 1));
     }
 }

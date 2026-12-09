@@ -1,41 +1,380 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import android.content.SharedPreferences;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class id7 implements Runnable {
+public final /* synthetic */ class id7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
+    public final /* synthetic */ xi7 b;
 
-    public /* synthetic */ id7(qh7 qh7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+    public /* synthetic */ id7(xi7 xi7Var, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = tL_webBrowserSettings;
+        this.b = xi7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        qh7 qh7Var = this.b;
+        byte b2 = 5;
+        byte b3 = 4;
+        byte b4 = 2;
+        byte b5 = 3;
+        byte b6 = 6;
+        final byte b7 = 1;
+        final byte b8 = 0;
+        final xi7 xi7Var = this.b;
         switch (b) {
             case 0:
-                ed7 ed7Var = qh7Var.r5;
-                if (tL_webBrowserSettings != null) {
-                    qh7Var.s5 = tL_webBrowserSettings;
-                    qh7Var.getNotificationCenter().k(yt7.W5, new Object[0]);
+                xi7Var.z2 = false;
+                if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdateEmpty) {
+                    xi7Var.A2 = ((TLRPC.TL_help_termsOfServiceUpdateEmpty) tLObject).expires;
+                } else if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdate) {
+                    TLRPC.TL_help_termsOfServiceUpdate tL_help_termsOfServiceUpdate = (TLRPC.TL_help_termsOfServiceUpdate) tLObject;
+                    xi7Var.A2 = tL_help_termsOfServiceUpdate.expires;
+                    bm.f3(new le7(xi7Var, tL_help_termsOfServiceUpdate, b6));
+                } else {
+                    xi7Var.A2 = xi7Var.getConnectionsManager().getCurrentTime() + 3600;
                 }
-                ul.r(ed7Var);
-                ul.f3(ed7Var, 3600010L);
+                xi7Var.Z3.edit().putInt("nextTosCheckTime", xi7Var.A2).commit();
                 break;
-            default:
-                if (tL_webBrowserSettings != null) {
-                    qh7Var.s5 = tL_webBrowserSettings;
-                    qh7Var.getNotificationCenter().k(yt7.W5, new Object[0]);
+            case 1:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    xi7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
                     break;
                 }
+                break;
+            case 2:
+                if (tL_error == null) {
+                    TLRPC.User X1 = xi7Var.X1(Long.valueOf(xi7Var.getUserConfig().e()));
+                    if (X1 == null) {
+                        X1 = xi7Var.getUserConfig().f();
+                        xi7Var.j4(X1, true, false);
+                    } else {
+                        xi7Var.getUserConfig().v(X1);
+                    }
+                    if (X1 != null) {
+                        TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+                        ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
+                        TLRPC.PhotoSize x = hf4.x(arrayList, 100, false, null, false);
+                        TLRPC.PhotoSize x2 = hf4.x(arrayList, 1000, false, null, false);
+                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                        X1.photo = tL_userProfilePhoto;
+                        tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
+                        if (x != null) {
+                            tL_userProfilePhoto.photo_small = x.location;
+                        }
+                        if (x2 != null) {
+                            tL_userProfilePhoto.photo_big = x2.location;
+                        }
+                        xi7Var.U0(X1.id).f();
+                        xi7Var.U0(X1.id).a(0, 80);
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(X1);
+                        xi7Var.getMessagesStorage().o1(arrayList2, null, false, true);
+                        bm.f3(new je7(xi7Var, (byte) 13));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                xi7Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
+                    ArrayList arrayList4 = new ArrayList();
+                    for (int i = 0; i < arrayList3.size(); i++) {
+                        if (arrayList3.get(i) instanceof TLRPC.User) {
+                            arrayList4.add((TLRPC.User) arrayList3.get(i));
+                        }
+                    }
+                    xi7Var.getMessagesController().k4(arrayList4, false);
+                    break;
+                }
+                break;
+            case 4:
+                xi7Var.getClass();
+                if (tLObject != null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 5:
+                xi7Var.getClass();
+                if (tLObject != null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 6:
+                if (tL_error == null) {
+                    bm.f3(new dd7(xi7Var, tLObject, b3));
+                    break;
+                }
+                break;
+            case 7:
+                bm.f3(new dd7(xi7Var, tLObject, b2));
+                break;
+            case 8:
+                if (tL_error == null) {
+                    xi7Var.E2 = System.currentTimeMillis();
+                    xi7Var.H2 = false;
+                    xi7Var.G2 = (byte) 0;
+                } else {
+                    long j = xi7Var.E2;
+                    if (j != 0) {
+                        xi7Var.E2 = j + 5000;
+                    }
+                }
+                xi7Var.F2 = 0;
+                break;
+            case 9:
+                if (tL_error == null) {
+                    xi7Var.H2 = true;
+                } else {
+                    long j2 = xi7Var.E2;
+                    if (j2 != 0) {
+                        xi7Var.E2 = j2 + 5000;
+                    }
+                }
+                xi7Var.F2 = 0;
+                break;
+            case 10:
+                xi7Var.getClass();
+                if (tLObject != null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new kg7(xi7Var, b3));
+                    break;
+                }
+                break;
+            case 11:
+                if (tLObject != null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new kg7(xi7Var, b6));
+                    break;
+                }
+                break;
+            case 12:
+                bm.f3(new dd7(xi7Var, tLObject, b6));
+                break;
+            case 13:
+                bm.f3(new dd7(xi7Var, tLObject, b8));
+                break;
+            case 14:
+                xi7Var.getClass();
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    xi7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                    break;
+                }
+                break;
+            case 15:
+                xi7Var.getClass();
+                if (tLObject != null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new kg7(xi7Var, (byte) 7));
+                    break;
+                }
+                break;
+            case 16:
+                bm.f3(new dd7(xi7Var, tLObject, b4));
+                break;
+            case 17:
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList5 = new ArrayList();
+                    Vector vector = (Vector) tLObject;
+                    while (b8 < vector.objects.size()) {
+                        arrayList5.add((TLRPC.DialogFilter) vector.objects.get(b8));
+                        b8++;
+                    }
+                    ml7 messagesStorage = xi7Var.getMessagesStorage();
+                    messagesStorage.a.b(new sj7(messagesStorage, arrayList5, new je7(xi7Var, b4), b6));
+                    break;
+                } else if (tLObject instanceof TLRPC.TL_messages_dialogFilters) {
+                    TLRPC.TL_messages_dialogFilters tL_messages_dialogFilters = (TLRPC.TL_messages_dialogFilters) tLObject;
+                    boolean z = xi7Var.o4;
+                    boolean z2 = tL_messages_dialogFilters.tags_enabled;
+                    if (z != z2) {
+                        SharedPreferences.Editor edit = xi7Var.a4.edit();
+                        xi7Var.o4 = z2;
+                        edit.putBoolean("folderTags", z2).apply();
+                        bm.f3(new je7(xi7Var, b5));
+                    }
+                    ml7 messagesStorage2 = xi7Var.getMessagesStorage();
+                    messagesStorage2.a.b(new sj7(messagesStorage2, tL_messages_dialogFilters.filters, new je7(xi7Var, b3), b6));
+                    break;
+                } else {
+                    bm.f3(new je7(xi7Var, b2));
+                    break;
+                }
+            case 18:
+                xi7Var.getClass();
+                if (tL_error == null) {
+                    xi7Var.Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 19:
+                if (tLObject instanceof TLRPC.TL_help_peerColors) {
+                    final TLRPC.TL_help_peerColors tL_help_peerColors = (TLRPC.TL_help_peerColors) tLObject;
+                    bm.f3(new Runnable() { // from class: me7
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b9 = b7;
+                            TLRPC.TL_help_peerColors tL_help_peerColors2 = tL_help_peerColors;
+                            xi7 xi7Var2 = xi7Var;
+                            switch (b9) {
+                                case 0:
+                                    xi7Var2.W4 = false;
+                                    xi7Var2.I3 = oi7.c(1, tL_help_peerColors2);
+                                    xi7Var2.a4.edit().putString("profilePeerColors", xi7Var2.I3.toString()).apply();
+                                    break;
+                                default:
+                                    xi7Var2.V4 = false;
+                                    xi7Var2.H3 = oi7.c(0, tL_help_peerColors2);
+                                    xi7Var2.a4.edit().putString("peerColors", xi7Var2.H3.toString()).apply();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 20:
+                if (tLObject instanceof TLRPC.TL_help_peerColors) {
+                    final TLRPC.TL_help_peerColors tL_help_peerColors2 = (TLRPC.TL_help_peerColors) tLObject;
+                    bm.f3(new Runnable() { // from class: me7
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b9 = b8;
+                            TLRPC.TL_help_peerColors tL_help_peerColors22 = tL_help_peerColors2;
+                            xi7 xi7Var2 = xi7Var;
+                            switch (b9) {
+                                case 0:
+                                    xi7Var2.W4 = false;
+                                    xi7Var2.I3 = oi7.c(1, tL_help_peerColors22);
+                                    xi7Var2.a4.edit().putString("profilePeerColors", xi7Var2.I3.toString()).apply();
+                                    break;
+                                default:
+                                    xi7Var2.V4 = false;
+                                    xi7Var2.H3 = oi7.c(0, tL_help_peerColors22);
+                                    xi7Var2.a4.edit().putString("peerColors", xi7Var2.H3.toString()).apply();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 21:
+                xi7Var.c2 = false;
+                if (tL_error == null) {
+                    TLRPC.TL_updates_state tL_updates_state = (TLRPC.TL_updates_state) tLObject;
+                    xi7Var.getMessagesStorage().K1(tL_updates_state.date);
+                    xi7Var.getMessagesStorage().L1(tL_updates_state.pts);
+                    xi7Var.getMessagesStorage().N1(tL_updates_state.seq);
+                    xi7Var.getMessagesStorage().M1(tL_updates_state.qts);
+                    for (int i2 = 0; i2 < 3; i2++) {
+                        xi7Var.a4(i2, 2);
+                    }
+                    ml7 messagesStorage3 = xi7Var.getMessagesStorage();
+                    ml7 messagesStorage4 = xi7Var.getMessagesStorage();
+                    messagesStorage4.I();
+                    int i3 = messagesStorage4.w;
+                    ml7 messagesStorage5 = xi7Var.getMessagesStorage();
+                    messagesStorage5.I();
+                    int i4 = messagesStorage5.r;
+                    ml7 messagesStorage6 = xi7Var.getMessagesStorage();
+                    messagesStorage6.I();
+                    int i5 = messagesStorage6.n;
+                    ml7 messagesStorage7 = xi7Var.getMessagesStorage();
+                    messagesStorage7.I();
+                    messagesStorage3.C1(i3, i4, i5, messagesStorage7.s);
+                    break;
+                } else if (tL_error.code != 401) {
+                    xi7Var.c2 = true;
+                    xi7Var.getConnectionsManager().sendRequest(new TLRPC.TL_updates_getState(), new id7(xi7Var, (byte) 21));
+                    break;
+                }
+                break;
+            case 22:
+                bm.f3(new dd7(xi7Var, tLObject, b5));
+                break;
+            case 23:
+                xi7 xi7Var2 = this.b;
+                ConcurrentHashMap concurrentHashMap = xi7Var2.S;
+                ConcurrentHashMap concurrentHashMap2 = xi7Var2.R;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    ArrayList arrayList6 = new ArrayList();
+                    for (int i6 = 0; i6 < tL_messages_peerDialogs.dialogs.size(); i6++) {
+                        TLRPC.Dialog dialog = tL_messages_peerDialogs.dialogs.get(i6);
+                        gi3.w(dialog);
+                        Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
+                        if (num == null) {
+                            num = 0;
+                        }
+                        concurrentHashMap2.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(dialog.read_inbox_max_id, num.intValue())));
+                        if (num.intValue() == 0) {
+                            if (dialog.peer.channel_id != 0) {
+                                TL_update.TL_updateReadChannelInbox tL_updateReadChannelInbox = new TL_update.TL_updateReadChannelInbox();
+                                tL_updateReadChannelInbox.channel_id = dialog.peer.channel_id;
+                                tL_updateReadChannelInbox.max_id = dialog.read_inbox_max_id;
+                                tL_updateReadChannelInbox.still_unread_count = dialog.unread_count;
+                                arrayList6.add(tL_updateReadChannelInbox);
+                            } else {
+                                TL_update.TL_updateReadHistoryInbox tL_updateReadHistoryInbox = new TL_update.TL_updateReadHistoryInbox();
+                                tL_updateReadHistoryInbox.peer = dialog.peer;
+                                tL_updateReadHistoryInbox.max_id = dialog.read_inbox_max_id;
+                                arrayList6.add(tL_updateReadHistoryInbox);
+                            }
+                        }
+                        Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(dialog.id));
+                        if (num2 == null) {
+                            num2 = 0;
+                        }
+                        concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(dialog.read_outbox_max_id, num2.intValue())));
+                        if (dialog.read_outbox_max_id > num2.intValue()) {
+                            if (dialog.peer.channel_id != 0) {
+                                TL_update.TL_updateReadChannelOutbox tL_updateReadChannelOutbox = new TL_update.TL_updateReadChannelOutbox();
+                                tL_updateReadChannelOutbox.channel_id = dialog.peer.channel_id;
+                                tL_updateReadChannelOutbox.max_id = dialog.read_outbox_max_id;
+                                arrayList6.add(tL_updateReadChannelOutbox);
+                            } else {
+                                TL_update.TL_updateReadHistoryOutbox tL_updateReadHistoryOutbox = new TL_update.TL_updateReadHistoryOutbox();
+                                tL_updateReadHistoryOutbox.peer = dialog.peer;
+                                tL_updateReadHistoryOutbox.max_id = dialog.read_outbox_max_id;
+                                arrayList6.add(tL_updateReadHistoryOutbox);
+                            }
+                        }
+                    }
+                    if (!arrayList6.isEmpty()) {
+                        xi7Var2.Y3(arrayList6, null, null, false, 0);
+                        break;
+                    }
+                }
+                break;
+            case 24:
+                if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_affectedMessages)) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages3 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    xi7Var.X3(tL_messages_affectedMessages3.pts, -1, tL_messages_affectedMessages3.pts_count);
+                    break;
+                }
+                break;
+            case 25:
+                xi7Var.getClass();
+                bm.f3(new dd7(xi7Var, tLObject, b7));
+                break;
+            default:
+                bm.f3(new kg7(xi7Var, (byte) 20));
                 break;
         }
     }

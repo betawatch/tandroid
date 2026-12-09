@@ -1,23 +1,31 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.util.AttributeSet;
 import android.view.View;
+import android.widget.RatingBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class oq {
-    public static int a(View view) {
-        return view.getTextAlignment();
+public final class oq extends RatingBar {
+    public final jj2 a;
+
+    public oq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.ratingBarStyle);
+        qzb.a(getContext(), this);
+        jj2 jj2Var = new jj2((Object) this, (byte) 1);
+        this.a = jj2Var;
+        jj2Var.v(attributeSet, R.attr.ratingBarStyle);
     }
 
-    public static int b(View view) {
-        return view.getTextDirection();
-    }
-
-    public static void c(View view, int i) {
-        view.setTextAlignment(i);
-    }
-
-    public static void d(View view, int i) {
-        view.setTextDirection(i);
+    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Bitmap bitmap = (Bitmap) this.a.c;
+        if (bitmap != null) {
+            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+        }
     }
 }

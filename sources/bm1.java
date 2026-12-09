@@ -1,246 +1,120 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bm1 {
-    public sg0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public zl1[] n;
+public final /* synthetic */ class bm1 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final boolean a(int i, int i2, int i3) {
-        zl1 zl1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        zl1[] zl1VarArr = this.n;
-        if (i3 != 0) {
-            if (i3 == 1 && (zl1Var = zl1VarArr[0]) != null && zl1Var.a != 4) {
-                if (rect2.contains(i, i2) && zl1VarArr[0].a != 1) {
-                    zl1 zl1Var2 = new zl1(this, 1);
-                    zl1VarArr[1] = zl1Var2;
-                    zl1Var2.c = this.k;
-                    zl1Var2.b = i;
-                    zl1Var2.a();
-                    ValueAnimator valueAnimator = this.g;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        return true;
-                    }
-                } else if (rect.contains(i, i2) && zl1VarArr[0].a != 2) {
-                    zl1 zl1Var3 = new zl1(this, 2);
-                    zl1VarArr[1] = zl1Var3;
-                    zl1Var3.d = this.l;
-                    zl1Var3.b = i;
-                    zl1Var3.a();
-                    ValueAnimator valueAnimator2 = this.g;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
+    public /* synthetic */ bm1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        byte b2 = 2;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cm1 cm1Var = (cm1) obj;
+                cm1Var.c.setPivotX(r4.getMeasuredWidth() * 0.7f);
+                cm1Var.b.setPivotX(r3.getMeasuredWidth() * 0.7f);
+                break;
+            case 1:
+                view.post((ig7) obj);
+                break;
+            case 2:
+                ((kw1) obj).Tc();
+                break;
+            case 3:
+                fz fzVar = ((f32) obj).b;
+                if (fzVar != null) {
+                    if (i != i5 || i2 != i6 || i3 != i7 || i4 != i8) {
+                        fzVar.requestLayout();
+                        break;
                     }
                 }
-                return true;
-            }
-            return false;
-        }
-        if (rect2.contains(i, i2)) {
-            zl1 zl1Var4 = zl1VarArr[0];
-            if (zl1Var4 != null) {
-                zl1VarArr[1] = zl1Var4;
-            }
-            zl1 zl1Var5 = new zl1(this, 1);
-            zl1VarArr[0] = zl1Var5;
-            zl1Var5.c = this.k;
-            zl1Var5.b = i;
-            zl1Var5.a();
-            ValueAnimator valueAnimator3 = this.g;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                return true;
-            }
-        } else if (rect.contains(i, i2)) {
-            zl1 zl1Var6 = zl1VarArr[0];
-            if (zl1Var6 != null) {
-                zl1VarArr[1] = zl1Var6;
-            }
-            zl1 zl1Var7 = new zl1(this, 2);
-            zl1VarArr[0] = zl1Var7;
-            zl1Var7.d = this.l;
-            zl1Var7.b = i;
-            zl1Var7.a();
-            ValueAnimator valueAnimator4 = this.g;
-            if (valueAnimator4 != null) {
-                valueAnimator4.cancel();
-                return true;
-            }
-        } else {
-            if (!this.j.contains(i, i2)) {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator5 = this.g;
-                    if (valueAnimator5 != null) {
-                        if (valueAnimator5.isRunning()) {
-                            this.a.a(this.k, this.l, true);
+                break;
+            case 4:
+                d25 d25Var = (d25) obj;
+                if (i4 - i2 != i8 - i6) {
+                    bm.f3(new s15(d25Var, b2));
+                    break;
+                }
+                break;
+            case 5:
+                wz5 wz5Var = (wz5) obj;
+                if (wz5Var.G()) {
+                    wz5Var.R();
+                    break;
+                }
+                break;
+            case 6:
+                ((h36) obj).d();
+                break;
+            case 7:
+                ((jl9) obj).h0(i, i3, i5, i7);
+                break;
+            case 8:
+                ((wd8) obj).run();
+                break;
+            case 9:
+                ((mv9) obj).c0();
+                break;
+            case 10:
+                ((tja) obj).p0();
+                break;
+            case 11:
+                kra kraVar = (kra) obj;
+                if (i4 - i2 != i8 - i6 && kraVar.S1 != 0) {
+                    view.post(new jna(kraVar, b2));
+                    break;
+                }
+                break;
+            case 12:
+                gcb gcbVar = (gcb) obj;
+                j99 j99Var = gcbVar.h;
+                if (j99Var != null && j99Var.getLayout() != null) {
+                    gcbVar.G = j99Var.getLayout().getLineWidth(0);
+                    break;
+                }
+                break;
+            case 13:
+                t1d t1dVar = (t1d) obj;
+                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
+                    Iterator it = t1dVar.f.values().iterator();
+                    while (it.hasNext()) {
+                        ((s1d) it.next()).K = false;
+                    }
+                    t1dVar.h0();
+                    break;
+                }
+                break;
+            default:
+                w1d w1dVar = (w1d) obj;
+                if (i4 - i2 < i8 - i6) {
+                    ArrayList arrayList = w1dVar.w;
+                    int size = arrayList.size();
+                    int i9 = 0;
+                    while (i9 < size) {
+                        Object obj2 = arrayList.get(i9);
+                        i9++;
+                        d4d d4dVar = (d4d) obj2;
+                        if (d4dVar.hasFocus()) {
+                            d4dVar.requestRectangleOnScreen(new Rect(0, 0, d4dVar.getWidth(), d4dVar.getHeight()), true);
+                            break;
                         }
-                        this.g.cancel();
-                        return true;
                     }
+                    break;
                 }
-                return false;
-            }
-            zl1 zl1Var8 = new zl1(this, 4);
-            zl1VarArr[0] = zl1Var8;
-            zl1Var8.d = this.l;
-            zl1Var8.c = this.k;
-            zl1Var8.b = i;
-            zl1Var8.a();
-            ValueAnimator valueAnimator6 = this.g;
-            if (valueAnimator6 != null) {
-                valueAnimator6.cancel();
-                return true;
-            }
+                break;
         }
-        return true;
-    }
-
-    public final boolean b(int i, int i2) {
-        zl1 zl1Var;
-        boolean z;
-        if (this.c || (zl1Var = this.n[i2]) == null) {
-            return false;
-        }
-        byte b = zl1Var.a;
-        float f = zl1Var.c;
-        float f2 = zl1Var.d;
-        int i3 = zl1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
-            }
-            float f4 = this.l;
-            float f5 = f4 - f3;
-            float f6 = this.m;
-            if (f5 < f6) {
-                this.k = f4 - f6;
-            }
-            z = true;
-        } else {
-            z = false;
-        }
-        if (b == 2) {
-            float f7 = f2 - ((i3 - i) / this.b);
-            this.l = f7;
-            if (f7 > 1.0f) {
-                this.l = 1.0f;
-                f7 = 1.0f;
-            }
-            float f8 = this.k;
-            float f9 = f7 - f8;
-            float f10 = this.m;
-            if (f9 < f10) {
-                this.l = f8 + f10;
-            }
-            z = true;
-        }
-        if (b == 4) {
-            float f11 = (i3 - i) / this.b;
-            float f12 = f - f11;
-            this.k = f12;
-            float f13 = f2 - f11;
-            this.l = f13;
-            if (f12 < 0.0f) {
-                this.k = 0.0f;
-                f13 = f2 - f;
-                this.l = f13;
-            }
-            if (f13 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
-            }
-            z = true;
-        }
-        if (z) {
-            this.a.A(true, false, false);
-        }
-        return true;
-    }
-
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        zl1[] zl1VarArr = this.n;
-        if (i != 0) {
-            zl1 zl1Var = zl1VarArr[1];
-            if (zl1Var != null && (valueAnimator = zl1Var.e) != null) {
-                valueAnimator.cancel();
-            }
-            zl1VarArr[1] = null;
-            return false;
-        }
-        if (!this.c) {
-            zl1 zl1Var2 = zl1VarArr[0];
-            if (zl1Var2 != null && (valueAnimator2 = zl1Var2.e) != null) {
-                valueAnimator2.cancel();
-            }
-            zl1VarArr[0] = null;
-            zl1 zl1Var3 = zl1VarArr[1];
-            if (zl1Var3 != null) {
-                zl1VarArr[0] = zl1Var3;
-                zl1VarArr[1] = null;
-            }
-            return false;
-        }
-        this.c = false;
-        float x = this.d - motionEvent.getX();
-        float y = this.e - motionEvent.getY();
-        if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-            if (Math.sqrt((y * y) + (x * x)) < ul.M(10.0f)) {
-                float f3 = (this.d - sg0.l1) / this.b;
-                float f4 = this.l;
-                float f5 = this.k;
-                float f6 = f4 - f5;
-                float f7 = f6 / 2.0f;
-                float f8 = f3 - f7;
-                float f9 = f3 + f7;
-                if (f8 < 0.0f) {
-                    f = f6;
-                    f2 = 0.0f;
-                } else {
-                    if (f9 > 1.0f) {
-                        f8 = 1.0f - f6;
-                        f = 1.0f;
-                    } else {
-                        f = f9;
-                    }
-                    f2 = f8;
-                }
-                this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.a.a(f2, f, true);
-                this.g.addUpdateListener(new nm(this, f5, f2, f4, f, (byte) 1));
-                this.g.setInterpolator(sg0.D1);
-                this.g.start();
-            }
-        }
-        return true;
     }
 }

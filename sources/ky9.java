@@ -1,90 +1,105 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import java.nio.ByteBuffer;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.VideoFrame;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ky9 {
-    public final ImageReceiver a;
-    public VideoFrame b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ky9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dz9 b;
 
-    public ky9() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.a = imageReceiver;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
-        uc0 uc0Var = new uc0((nvb) null);
-        if (chat != null) {
-            sharedInstance.getAccount();
-            uc0Var.p(chat);
-            imageReceiver.d = sharedInstance.getAccount();
-        }
-        imageReceiver.q0(60);
-        imageReceiver.h1 = new am9(this, (byte) 13);
-        imageReceiver.I();
-        imageReceiver.d0(chat != null ? sr5.a(1, chat) : null, "100_100", uc0Var, null, chat, 0);
-        a();
+    public /* synthetic */ ky9(dz9 dz9Var, byte b) {
+        this.a = b;
+        this.b = dz9Var;
     }
 
-    public final void a() {
-        ByteBuffer byteBuffer;
-        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-14999773);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
-        imageReceiver.h(canvas, null);
-        int width = createBitmap.getWidth();
-        int height = createBitmap.getHeight();
-        int[] iArr = new int[width * height];
-        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
-        ByteBuffer dataY = allocate.getDataY();
-        ByteBuffer dataU = allocate.getDataU();
-        ByteBuffer dataV = allocate.getDataV();
-        int strideY = allocate.getStrideY();
-        int strideU = allocate.getStrideU();
-        int strideV = allocate.getStrideV();
-        for (int i = 0; i < height; i++) {
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = iArr[(i * width) + i2];
-                Bitmap bitmap = createBitmap;
-                int i4 = (i3 >> 16) & yt7.d4;
-                int i5 = (i3 >> 8) & yt7.d4;
-                int i6 = i3 & yt7.d4;
-                int[] iArr2 = iArr;
-                int i7 = width;
-                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * yt7.M1) + (i4 * 66))) + 128) >> 8) + 16));
-                if ((i & 1) == 0 && (i2 & 1) == 0) {
-                    int i8 = i >> 1;
-                    int i9 = i2 >> 1;
-                    byteBuffer = dataY;
-                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * yt7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
-                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * yt7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
-                } else {
-                    byteBuffer = dataY;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Bitmap bitmap;
+        byte b = this.a;
+        dz9 dz9Var = this.b;
+        switch (b) {
+            case 0:
+                dz9Var.e();
+                break;
+            case 1:
+                LaunchActivity launchActivity = dz9Var.a;
+                Typeface typeface = bm.a;
+                if (Settings.canDrawOverlays(launchActivity) && !hz9.d()) {
+                    hz9.e(launchActivity);
+                    break;
                 }
-                i2++;
-                createBitmap = bitmap;
-                iArr = iArr2;
-                width = i7;
-                dataY = byteBuffer;
-            }
+                break;
+            case 2:
+                TextView textView = dz9Var.x;
+                if (!dz9Var.u0 && !dz9Var.J0) {
+                    if (we2.w(14, dz9Var.d)) {
+                        textView.setText(bm.V2(kh6.M0(2131747833, null)));
+                    } else {
+                        TLRPC.Chat chat = dz9Var.d;
+                        textView.setText(kh6.a0(null, null, 2131747832, chat != null ? chat.title : ""));
+                    }
+                    dz9Var.w.setVisibility(8);
+                    textView.setAlpha(0.0f);
+                    textView.setVisibility(0);
+                    js8.s(textView.animate(), 1.0f, 150L);
+                    break;
+                }
+                break;
+            case 3:
+                if (!dz9Var.J0) {
+                    bm.g3(dz9Var.N0, 2000L);
+                    if (dz9Var.u0 && !dz9Var.T && !dz9Var.I0 && dz9Var.s0 && be6.e(512) && (bitmap = dz9Var.n.getBitmap(4, 4)) != null) {
+                        int b2 = dz9.b(0, bitmap);
+                        int b3 = dz9.b(2, bitmap);
+                        bitmap.recycle();
+                        int i = dz9Var.z0;
+                        int i2 = dz9Var.A0;
+                        if (i != b2 || i2 != b3) {
+                            if (i == 0) {
+                                i = b2 & 16777215;
+                            }
+                            dz9Var.B0 = i;
+                            if (i2 == 0) {
+                                i2 = b3 & 16777215;
+                            }
+                            dz9Var.C0 = i2;
+                            dz9Var.D0 = b2;
+                            dz9Var.E0 = b3;
+                            dz9Var.F0 = SystemClock.uptimeMillis();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 4:
+                dz9Var.q();
+                break;
+            case 5:
+                dz9Var.dismiss();
+                break;
+            case 6:
+                dz9Var.a0 = false;
+                dz9Var.k(!dz9Var.n0, true);
+                break;
+            case 7:
+                if (!dz9Var.K.I) {
+                    dz9Var.k(false, true);
+                    break;
+                } else {
+                    dz9Var.j();
+                    break;
+                }
+            default:
+                dz9 dz9Var2 = dz9.Q0;
+                dz9Var.u();
+                break;
         }
-        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
-        createBitmap.recycle();
-        VideoFrame videoFrame2 = this.b;
-        if (videoFrame2 != null) {
-            videoFrame2.release();
-        }
-        this.b = videoFrame;
     }
 }

@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,20 +37,20 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        g0e g0eVar = new g0e("IdentifiedLanguage", (byte) 5);
+        z0e z0eVar = new z0e("IdentifiedLanguage", (byte) 5);
         byte b = 29;
         boolean z = false;
-        ou9 ou9Var = new ou9(b, z);
-        ((ou9) g0eVar.d).d = ou9Var;
-        g0eVar.d = ou9Var;
-        ou9Var.c = this.a;
-        ou9Var.b = "languageTag";
+        kv9 kv9Var = new kv9(b, z);
+        ((kv9) z0eVar.d).d = kv9Var;
+        z0eVar.d = kv9Var;
+        kv9Var.c = this.a;
+        kv9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        ytd ytdVar = new ytd(b, z);
-        ((ou9) g0eVar.d).d = ytdVar;
-        g0eVar.d = ytdVar;
-        ytdVar.c = valueOf;
-        ytdVar.b = "confidence";
-        return g0eVar.toString();
+        qud qudVar = new qud(b, z);
+        ((kv9) z0eVar.d).d = qudVar;
+        z0eVar.d = qudVar;
+        qudVar.c = valueOf;
+        qudVar.b = "confidence";
+        return z0eVar.toString();
     }
 }

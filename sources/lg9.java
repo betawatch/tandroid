@@ -1,44 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class lg9 extends kt5 {
-    public final transient ct5 d;
-    public final transient mg9 e;
+import android.view.View;
 
-    public lg9(ct5 ct5Var, mg9 mg9Var) {
-        this.d = ct5Var;
-        this.e = mg9Var;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface lg9 {
+    boolean A0(int i);
 
-    @Override // ss5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
-    }
+    boolean D(int i);
 
-    @Override // kt5, ss5
-    public final ys5 h() {
-        return this.e;
-    }
+    void r(boolean z);
 
-    @Override // ss5
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override // ss5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final rhc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.d.size();
-    }
+    void s0(View view, boolean z);
 }

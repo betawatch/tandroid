@@ -1,67 +1,129 @@
 // default package
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class jt2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class jt2 implements iga {
+    public final mh9 a;
+    public long b;
 
-    public static ht2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str == null || (c = c(str)) == null) {
-            return null;
+    public jt2(List list, List list2) {
+        zt5 p = cu5.p();
+        p5f.f(list.size() == list2.size());
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new it2((iga) list.get(i), (List) list2.get(i)));
         }
-        if (num == null) {
-            num = (Integer) c.first;
-        }
-        it2 it2Var = new it2(num.intValue(), 0);
-        if (num2 == null) {
-            num2 = (Integer) c.second;
-        }
-        it2 it2Var2 = new it2(num2.intValue(), 1);
-        ht2 ht2Var = new ht2();
-        ht2Var.c = it2Var;
-        ht2Var.d = it2Var2;
-        return ht2Var;
+        this.a = p.f();
+        this.b = -9223372036854775807L;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    r3 = i >= 0 ? i : -1;
-                    split = str.split("\u200d");
-                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
-                        return null;
-                    }
-                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
-                        return null;
-                    }
-                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
-                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
-                    }
-                    return null;
-                }
+    @Override // iga
+    public final boolean e() {
+        int i = 0;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                return false;
             }
-            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
+            if (((it2) mh9Var.get(i)).a.e()) {
+                return true;
+            }
+            i++;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length == 2 ? null : null;
+    }
+
+    @Override // iga
+    public final long g() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                break;
+            }
+            long g = ((it2) mh9Var.get(i)).a.g();
+            if (g != Long.MIN_VALUE) {
+                j = Math.min(j, g);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override // iga
+    public final boolean s(sg6 sg6Var) {
+        boolean z;
+        boolean z2 = false;
+        do {
+            long g = g();
+            if (g == Long.MIN_VALUE) {
+                return z2;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                mh9 mh9Var = this.a;
+                if (i >= mh9Var.d) {
+                    break;
+                }
+                long g2 = ((it2) mh9Var.get(i)).a.g();
+                boolean z3 = g2 != Long.MIN_VALUE && g2 <= sg6Var.a;
+                if (g2 == g || z3) {
+                    z |= ((it2) mh9Var.get(i)).a.s(sg6Var);
+                }
+                i++;
+            }
+            z2 |= z;
+        } while (z);
+        return z2;
+    }
+
+    @Override // iga
+    public final long t() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                break;
+            }
+            it2 it2Var = (it2) mh9Var.get(i);
+            long t = it2Var.a.t();
+            cu5 cu5Var = it2Var.b;
+            if ((cu5Var.contains(1) || cu5Var.contains(2) || cu5Var.contains(4)) && t != Long.MIN_VALUE) {
+                j = Math.min(j, t);
+            }
+            if (t != Long.MIN_VALUE) {
+                j2 = Math.min(j2, t);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        }
+        if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        long j3 = this.b;
+        return j3 != -9223372036854775807L ? j3 : j2;
+    }
+
+    @Override // iga
+    public final void u(long j) {
+        int i = 0;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                return;
+            }
+            ((it2) mh9Var.get(i)).u(j);
+            i++;
+        }
     }
 }

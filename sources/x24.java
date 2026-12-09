@@ -1,26 +1,39 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class x24 extends ba5 {
-    public final /* synthetic */ w44 Q;
+public final class x24 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ a54 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x24(w44 w44Var) {
-        super(8);
-        this.Q = w44Var;
+    public /* synthetic */ x24(a54 a54Var, boolean z, byte b) {
+        this.a = b;
+        this.c = a54Var;
+        this.b = z;
     }
 
-    @Override // pe9
-    public final void u0(RecyclerView recyclerView, bf9 bf9Var, int i) {
-        try {
-            ky3 ky3Var = new ky3((byte) 2, recyclerView.getContext(), this);
-            ky3Var.a = i;
-            v0(ky3Var);
-        } catch (Exception e) {
-            if4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a54 a54Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    a54Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    a54Var.E.setVisibility(4);
+                    break;
+                }
+                break;
         }
     }
 }

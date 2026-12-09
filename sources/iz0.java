@@ -1,17 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface iz0 {
-    Context getContext();
+public final /* synthetic */ class iz0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pz0 b;
 
-    RectF getRect();
+    public /* synthetic */ iz0(pz0 pz0Var, byte b) {
+        this.a = b;
+        this.b = pz0Var;
+    }
 
-    void setDrawingFromOverlay(boolean z);
-
-    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pz0 pz0Var = this.b;
+        switch (b) {
+            case 0:
+                pz0Var.W = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pz0Var.invalidate();
+                break;
+            case 1:
+                pz0Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            default:
+                pz0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pz0Var.invalidate();
+                break;
+        }
+    }
 }

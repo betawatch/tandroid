@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes4.dex */
 public final class s extends v {
     private static final long serialVersionUID = 7854390611657943733L;
@@ -63,7 +63,7 @@ public final class s extends v {
         return w3.a0(spliterator(), true);
     }
 
-    @Override // j$.util.n, java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
+    @Override // j$.util.n, java.util.Collection, java.lang.Iterable, j$.util.Collection
     public final Spliterator spliterator() {
         return new r(Collection.-EL.c(this.a));
     }

@@ -1,41 +1,22 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class jaf {
-    public static kec a(kec kecVar, String[] strArr, Map map) {
-        int i = 0;
-        if (kecVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (kec) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                kec kecVar2 = new kec();
-                int length = strArr.length;
-                while (i < length) {
-                    kecVar2.a((kec) map.get(strArr[i]));
-                    i++;
-                }
-                return kecVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                kecVar.a((kec) map.get(strArr[0]));
-                return kecVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    kecVar.a((kec) map.get(strArr[i]));
-                    i++;
-                }
-            }
-        }
-        return kecVar;
+public final class jaf {
+    public static final ek6 k = new ek6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final nkd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
+
+    public jaf(nkd nkdVar) {
+        this.a = nkdVar;
     }
 }

@@ -6,27 +6,27 @@ import android.content.SharedPreferences;
 import android.widget.RemoteViewsService;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class ContactsWidgetService extends RemoteViewsService {
     @Override // android.widget.RemoteViewsService
     public final RemoteViewsService.RemoteViewsFactory onGetViewFactory(Intent intent) {
         Context applicationContext = getApplicationContext();
-        qx2 qx2Var = new qx2();
-        qx2Var.a = new ArrayList();
-        qx2Var.g = new qm6();
-        qx2Var.b = applicationContext;
-        svb.S(applicationContext);
+        vx2 vx2Var = new vx2();
+        vx2Var.a = new ArrayList();
+        vx2Var.g = new wn6();
+        vx2Var.b = applicationContext;
+        nwb.S(applicationContext);
         int intExtra = intent.getIntExtra("appWidgetId", 0);
-        qx2Var.c = intExtra;
+        vx2Var.c = intExtra;
         SharedPreferences sharedPreferences = applicationContext.getSharedPreferences("shortcut_widget", 0);
         int i = sharedPreferences.getInt("account" + intExtra, -1);
         if (i >= 0) {
-            qx2Var.d = k5.a(i);
+            vx2Var.d = k5.a(i);
         }
         StringBuilder sb = new StringBuilder("deleted");
         sb.append(intExtra);
-        qx2Var.h = sharedPreferences.getBoolean(sb.toString(), false) || qx2Var.d == null;
-        return qx2Var;
+        vx2Var.h = sharedPreferences.getBoolean(sb.toString(), false) || vx2Var.d == null;
+        return vx2Var;
     }
 }

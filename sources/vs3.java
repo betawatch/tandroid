@@ -1,288 +1,183 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class vs3 extends View implements ut7, kvb {
-    public boolean E;
-    public int F;
-    public final Paint a;
-    public final Paint b;
-    public final int c;
-    public final ArrayList d;
-    public float e;
-    public float f;
-    public float h;
-    public final ImageReceiver n;
-    public final ImageReceiver r;
-    public final d99 s;
-    public final d99 w;
-    public boolean x;
-    public int y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class vs3 {
+    public final int[] a;
+    public final long[] b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public int h;
 
-    public vs3(Context context, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.d = new ArrayList();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.n = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.r = imageReceiver2;
-        this.c = i;
-        imageReceiver.y = true;
-        imageReceiver2.y = true;
-        d99 d99Var = new d99(R.raw.download_progress, ul.M(28.0f), ul.M(28.0f), true, null);
-        this.s = d99Var;
-        d99 d99Var2 = new d99(R.raw.download_finish, ul.M(28.0f), ul.M(28.0f), true, null);
-        this.w = d99Var2;
-        imageReceiver.g0(d99Var);
-        imageReceiver2.g0(d99Var2);
-        imageReceiver.M(1);
-        d99Var.G(1);
-        d99Var.start();
-    }
-
-    public final void a() {
-        ArrayList arrayList;
-        int i = this.c;
-        ArrayList arrayList2 = ss3.q(i).H;
-        HashMap hashMap = new HashMap();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i2 >= arrayList.size()) {
-                break;
+    public vs3(String str, String str2) {
+        String[] split;
+        int[] iArr = new int[4];
+        this.a = iArr;
+        long[] jArr = new long[4];
+        this.b = jArr;
+        String[] split2 = str.split("_");
+        if (split2.length >= 11) {
+            iArr[0] = Utilities.z(split2[0]).intValue();
+            iArr[1] = Utilities.z(split2[1]).intValue();
+            iArr[2] = Utilities.z(split2[2]).intValue();
+            iArr[3] = Utilities.z(split2[3]).intValue();
+            jArr[0] = Utilities.z(split2[4]).intValue();
+            jArr[1] = Utilities.z(split2[5]).intValue();
+            jArr[2] = Utilities.z(split2[6]).intValue();
+            jArr[3] = Utilities.z(split2[7]).intValue();
+            this.c = Utilities.z(split2[8]).intValue() == 1;
+            this.d = Utilities.z(split2[9]).intValue() == 1;
+            this.g = Utilities.z(split2[10]).intValue() == 1;
+            if (split2.length >= 12) {
+                this.f = Utilities.z(split2[11]).intValue() == 1;
+                split = null;
+            } else {
+                split = str2.split("_");
+                this.f = Utilities.z(split[11]).intValue() == 1;
             }
-            hashMap.put(((us3) arrayList.get(i2)).c, (us3) arrayList.get(i2));
-            ss3.q(i).v((qs3) arrayList.get(i2));
-            i2++;
-        }
-        arrayList.clear();
-        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            String T0 = ((k97) arrayList2.get(i3)).T0();
-            if (df4.H(i).U(T0)) {
-                us3 us3Var = (us3) hashMap.get(T0);
-                if (us3Var == null) {
-                    us3Var = new us3(this, T0);
-                }
-                ss3.q(i).a(T0, null, us3Var);
-                arrayList.add(us3Var);
+            if (split2.length >= 13) {
+                this.h = Utilities.z(split2[12]).intValue();
+            } else {
+                split = split == null ? str2.split("_") : split;
+                this.h = Utilities.z(split[12]).intValue();
             }
-        }
-        if (arrayList.size() != 0 || this.E) {
-            return;
-        }
-        if (ss3.q(i).J.size() > 0) {
-            this.e = 1.0f;
-            this.f = 1.0f;
-            this.x = true;
-        } else {
-            this.e = 0.0f;
-            this.f = 0.0f;
-            this.x = false;
+            if (split2.length >= 14) {
+                this.e = Utilities.z(split2[13]).intValue() == 1;
+            } else {
+                this.e = Utilities.z((split == null ? str2.split("_") : split)[13]).intValue() == 1;
+            }
         }
     }
 
-    public final void b() {
-        float f;
-        gk7.a0(this.c);
+    public final boolean a(vs3 vs3Var) {
+        int[] iArr = this.a;
+        int i = iArr[0];
+        int[] iArr2 = vs3Var.a;
+        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
+            long[] jArr = this.b;
+            long j = jArr[0];
+            long[] jArr2 = vs3Var.b;
+            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == vs3Var.c && this.d == vs3Var.d && this.h == vs3Var.h && this.e == vs3Var.e) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean b() {
         int i = 0;
-        long j = 0;
-        long j2 = 0;
         while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                break;
+            int[] iArr = this.a;
+            if (i >= iArr.length) {
+                return false;
             }
-            j += ((us3) arrayList.get(i)).a;
-            j2 += ((us3) arrayList.get(i)).b;
+            if (iArr[i] != 0) {
+                return true;
+            }
             i++;
         }
-        float f2 = 1.0f;
-        if (j == 0) {
-            this.e = 1.0f;
-            f = 1.0f;
-        } else {
-            f = j2 / j;
-            this.e = f;
-        }
-        if (f > 1.0f) {
-            this.e = 1.0f;
-        } else {
-            f2 = 0.0f;
-            if (f < 0.0f) {
-                this.e = 0.0f;
-            } else {
-                f2 = f;
-            }
-        }
-        this.h = ((f2 - this.f) * 16.0f) / 150.0f;
-        invalidate();
     }
 
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.g5) {
-            a();
-            b();
-        }
+    public final void c(vs3 vs3Var) {
+        int[] iArr = vs3Var.a;
+        int[] iArr2 = this.a;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
+        long[] jArr = vs3Var.b;
+        long[] jArr2 = this.b;
+        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
+        this.c = vs3Var.c;
+        this.d = vs3Var.d;
+        this.f = vs3Var.f;
+        this.h = vs3Var.h;
+        this.e = vs3Var.e;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        yt7.f(this.c).b(this, yt7.g5);
-        this.n.I();
-        this.r.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+    public final void d(TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings) {
+        this.d = tL_autoDownloadSettings.audio_preload_next;
+        this.c = tL_autoDownloadSettings.video_preload_large;
+        this.f = tL_autoDownloadSettings.phonecalls_less_data;
+        this.h = tL_autoDownloadSettings.video_upload_maxbitrate;
+        long max = Math.max(512000, tL_autoDownloadSettings.photo_size_max);
+        long[] jArr = this.b;
         int i = 0;
+        jArr[0] = max;
+        jArr[1] = Math.max(512000L, tL_autoDownloadSettings.video_size_max);
+        jArr[2] = Math.max(512000L, tL_autoDownloadSettings.file_size_max);
         while (true) {
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            int i2 = this.c;
-            if (i >= size) {
-                arrayList.clear();
-                yt7.f(i2).n(this, yt7.g5);
-                this.n.K();
-                this.r.K();
+            int[] iArr = this.a;
+            if (i >= iArr.length) {
+                this.e = true;
                 return;
             }
-            ss3.q(i2).v((qs3) arrayList.get(i));
+            if (tL_autoDownloadSettings.photo_size_max == 0 || tL_autoDownloadSettings.disabled) {
+                iArr[i] = iArr[i] & (-2);
+            } else {
+                iArr[i] = iArr[i] | 1;
+            }
+            if (tL_autoDownloadSettings.video_size_max == 0 || tL_autoDownloadSettings.disabled) {
+                iArr[i] = iArr[i] & (-5);
+            } else {
+                iArr[i] = iArr[i] | 4;
+            }
+            if (tL_autoDownloadSettings.file_size_max == 0 || tL_autoDownloadSettings.disabled) {
+                iArr[i] = iArr[i] & (-9);
+            } else {
+                iArr[i] = iArr[i] | 8;
+            }
             i++;
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (getAlpha() != 0.0f) {
-            int i = this.y;
-            int i2 = svb.v8;
-            int x0 = svb.x0(null, i2, false);
-            ImageReceiver imageReceiver = this.r;
-            ImageReceiver imageReceiver2 = this.n;
-            Paint paint = this.a;
-            Paint paint2 = this.b;
-            if (i != x0) {
-                this.y = svb.x0(null, i2, false);
-                paint.setColor(svb.x0(null, i2, false));
-                paint2.setColor(svb.x0(null, i2, false));
-                int x02 = svb.x0(null, i2, false);
-                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                imageReceiver2.p1 = new PorterDuffColorFilter(x02, mode);
-                imageReceiver.p1 = new PorterDuffColorFilter(svb.x0(null, i2, false), mode);
-                paint2.setAlpha(100);
-            }
-            float f = this.f;
-            float f2 = this.e;
-            if (f != f2) {
-                float f3 = this.h;
-                float f4 = f + f3;
-                this.f = f4;
-                if (f3 > 0.0f && f4 > f2) {
-                    this.f = f2;
-                } else if (f3 >= 0.0f || f4 >= f2) {
-                    invalidate();
-                } else {
-                    this.f = f2;
-                }
-            }
-            int M = ul.M(8.0f) + (getMeasuredHeight() / 2);
-            float M2 = ul.M(1.0f);
-            float M3 = ul.M(16.0f);
-            RectF rectF = ul.P;
-            float f5 = M;
-            float f6 = f5 - M2;
-            float f7 = f5 + M2;
-            rectF.set(M3, f6, getMeasuredWidth() - M3, f7);
-            canvas.drawRoundRect(rectF, M2, M2, paint2);
-            rectF.set(M3, f6, ((getMeasuredWidth() - (2.0f * M3)) * this.f) + M3, f7);
-            canvas.drawRoundRect(rectF, M2, M2, paint);
-            canvas.save();
-            canvas.clipRect(0.0f, 0.0f, getMeasuredWidth(), f6);
-            if (this.e != 1.0f) {
-                this.x = false;
-            }
-            if (this.x) {
-                imageReceiver.h(canvas, null);
-            } else {
-                imageReceiver2.h(canvas, null);
-            }
-            if (this.e == 1.0f && !this.x && this.s.b0 == 0) {
-                d99 d99Var = this.w;
-                d99Var.J(0, false, false);
-                d99Var.start();
-                this.x = true;
-            }
-            canvas.restore();
-            if (getAlpha() != 0.0f) {
-                this.E = true;
-            }
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        sb.append("_");
+        sb.append(iArr[1]);
+        sb.append("_");
+        sb.append(iArr[2]);
+        sb.append("_");
+        sb.append(iArr[3]);
+        sb.append("_");
+        long[] jArr = this.b;
+        sb.append(jArr[0]);
+        sb.append("_");
+        sb.append(jArr[1]);
+        sb.append("_");
+        sb.append(jArr[2]);
+        sb.append("_");
+        sb.append(jArr[3]);
+        sb.append("_");
+        sb.append(this.c ? 1 : 0);
+        sb.append("_");
+        sb.append(this.d ? 1 : 0);
+        sb.append("_");
+        sb.append(this.g ? 1 : 0);
+        sb.append("_");
+        sb.append(this.f ? 1 : 0);
+        sb.append("_");
+        sb.append(this.h);
+        sb.append("_");
+        sb.append(this.e ? 1 : 0);
+        return sb.toString();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-        int M = ul.M(15.0f);
-        float f = M;
-        int i3 = M << 1;
-        this.n.i0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
-        this.r.i0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        if (f == 0.0f) {
-            this.E = false;
-        }
-        super.setAlpha(f);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (i != 0) {
-            this.E = false;
-        }
-        super.setVisibility(i);
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        d99 d99Var;
-        d99 d99Var2 = this.s;
-        if (d99Var2 == null || (d99Var = this.w) == null) {
-            return;
-        }
-        int x0 = svb.x0(null, svb.v8, false);
-        if (x0 != this.F || d99Var2.getColorFilter() == null) {
-            this.F = x0;
-            d99Var2.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
-            d99Var.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC));
-            invalidate();
-        }
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
+    public vs3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
+        int[] iArr2 = new int[4];
+        this.a = iArr2;
+        this.b = new long[]{j, j2, j3, 524288};
+        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
+        this.c = z;
+        this.d = z2;
+        this.f = z4;
+        this.h = i;
+        this.g = z3;
+        this.e = z5;
     }
 }

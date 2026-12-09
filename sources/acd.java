@@ -1,109 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class acd implements h6a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.WeakHashMap;
 
-    public acd(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = t2f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class acd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bcd b;
+
+    public /* synthetic */ acd(bcd bcdVar, byte b) {
+        this.a = b;
+        this.b = bcdVar;
     }
 
-    @Override // h6a
-    public final long a() {
-        return this.f;
-    }
-
-    @Override // h6a
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override // c6a
-    public final boolean c() {
-        return this.g != null;
-    }
-
-    @Override // c6a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // h6a
-    public final long e(long j) {
-        long j2 = j - this.a;
-        if (!c() || j2 <= this.b) {
-            return 0L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        sbd a;
+        byte b = this.a;
+        bcd bcdVar = this.b;
+        switch (b) {
+            case 0:
+                if (bcdVar.w != 0) {
+                    bcdVar.i(false);
+                    break;
+                }
+                break;
+            default:
+                int i = bcdVar.H;
+                if (i != 0) {
+                    int i2 = i - 1;
+                    bcdVar.H = i2;
+                    if (i2 == 0) {
+                        if (bcdVar.I) {
+                            a = bcdVar.r;
+                        } else {
+                            View view = bcdVar.F;
+                            RectF rectF = qad.e;
+                            WeakHashMap weakHashMap = aqc.a;
+                            a = qad.a(tpc.a(view), view, view.getRootView());
+                        }
+                        bcdVar.k(a, false);
+                        break;
+                    }
+                }
+                break;
         }
-        long[] jArr = this.g;
-        jArr.getClass();
-        double d = (j2 * 256.0d) / this.e;
-        int f = dkc.f(jArr, (long) d, true);
-        long j3 = this.c;
-        long j4 = (f * j3) / 100;
-        long j5 = jArr[f];
-        int i = f + 1;
-        long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
-    }
-
-    @Override // c6a
-    public final b6a f(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            e6a e6aVar = new e6a(0L, j2 + i);
-            return new b6a(e6aVar, e6aVar);
-        }
-        long j3 = dkc.j(j, 0L, this.c);
-        double d3 = (j3 * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
-        }
-        long j4 = this.e;
-        e6a e6aVar2 = new e6a(j3, j2 + dkc.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new b6a(e6aVar2, e6aVar2);
-    }
-
-    @Override // h6a
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // c6a
-    public final long h() {
-        return this.c;
     }
 }

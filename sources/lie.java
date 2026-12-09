@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class lie extends xge {
-    public static final lie w = new lie(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class lie implements sy7 {
+    public static final lie a = new lie();
 
-    public lie(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zef.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // xge, ncd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // ncd
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // ncd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // ncd
-    public final Object[] x() {
-        return this.r;
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

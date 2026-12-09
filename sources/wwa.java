@@ -1,14 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class wwa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final vwa d;
+
+    public wwa(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : r10.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        vwa vwaVar = new vwa(runnable);
+        this.d = vwaVar;
+        spatializer.addOnSpatializerStateChangedListener(new p50(handler, (byte) 0), vwaVar);
+    }
+
+    public final boolean a(y00 y00Var, ur4 ur4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
+        }
+        String str = ur4Var.t;
+        int i2 = ur4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
+        }
+        int i3 = ur4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = wkc.t(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = ur4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(y00Var.b(), channelMask.build());
+    }
+
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            au5 au5Var = cu5.b;
+            return mh9.e;
+        }
+        if (Build.VERSION.SDK_INT < 36) {
+            return cu5.u(Integer.valueOf(dv7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
+    }
+
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
+    }
+
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
+    }
+
+    public final void e() {
+        vwa vwaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (vwaVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(vwaVar);
+        handler.removeCallbacksAndMessages(null);
+    }
 }

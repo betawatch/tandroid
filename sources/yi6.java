@@ -1,22 +1,34 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class yi6 {
-    public static yi6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            tk tkVar = new tk((byte) 0);
-            tkVar.b = simpleName;
-            return tkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        tk tkVar2 = new tk((byte) 1);
-        tkVar2.b = Logger.getLogger(simpleName2);
-        return tkVar2;
+public final /* synthetic */ class yi6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ej6 b;
+    public final /* synthetic */ Integer c;
+
+    public /* synthetic */ yi6(ej6 ej6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = ej6Var;
+        this.c = num;
     }
 
-    public abstract void b(String str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Integer num = this.c;
+        ej6 ej6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ej6Var.b.isEmpty()) {
+                    bm.f3(new yi6(ej6Var, num, b2));
+                    break;
+                }
+                break;
+            default:
+                ej6Var.getNotificationCenter().k(79, num);
+                break;
+        }
+    }
 }

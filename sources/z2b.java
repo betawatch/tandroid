@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z2b implements Runnable {
+public final /* synthetic */ class z2b implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a3b b;
+    public final /* synthetic */ d3b b;
 
-    public /* synthetic */ z2b(a3b a3bVar, byte b) {
+    public /* synthetic */ z2b(d3b d3bVar, byte b) {
         this.a = b;
-        this.b = a3bVar;
+        this.b = d3bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        int i = 0;
-        a3b a3bVar = this.b;
+        d3b d3bVar = this.b;
         switch (b) {
             case 0:
-                a3bVar.r = false;
-                a3bVar.invalidate();
-                a3bVar.a();
-                a3bVar.c();
-                break;
-            case 1:
-                a3bVar.invalidate();
+                CharSequence text = d3bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
                 break;
             default:
-                a3bVar.setMessageCell(null);
-                ArrayList arrayList = a3bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((d99) obj).y(true);
+                if (d3bVar.Q.getVisibility() == 0 && (onClickListener = d3bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    break;
                 }
-                arrayList.clear();
                 break;
         }
     }

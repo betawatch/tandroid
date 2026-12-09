@@ -1,21 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface v21 {
-    boolean a();
+public final class v21 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ e41 b;
 
-    void b(float f);
+    public v21(e41 e41Var, boolean z) {
+        this.b = e41Var;
+        this.a = z;
+    }
 
-    void c(z31 z31Var);
-
-    boolean d();
-
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(z31 z31Var);
-
-    int h(int i);
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        a31 a31Var;
+        e41 e41Var = this.b;
+        i31 i31Var = e41Var.e;
+        i31Var.removeOnLayoutChangeListener(this);
+        if (e41Var.m) {
+            i31Var.onShow();
+            e eVar = e41Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof zqc)) {
+                eVar = ((zqc) eVar).c0();
+            }
+            FrameLayout frameLayout = e41Var.h;
+            if (eVar == null || (a31Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof a31) {
+                        a31Var = (a31) tag;
+                    }
+                }
+                a31Var = null;
+            }
+            e41Var.q = a31Var;
+            byte b = 1;
+            if (a31Var == null && eVar != null) {
+                a31Var = new hh0(eVar, b);
+                e41Var.q = a31Var;
+            }
+            fya fyaVar = e41Var.d;
+            if (fyaVar == null || !fyaVar.f) {
+                e41Var.p = a31Var != null ? a31Var.e(e41Var.a) : 0;
+            }
+            a31 a31Var2 = e41Var.q;
+            if (a31Var2 != null) {
+                a31Var2.g(e41Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(e41Var);
+            }
+            if (xi7.e1().getBoolean("view_animations", true) && !e41Var.t) {
+                if (i31Var != null && e41Var.r == null) {
+                    e41Var.r = i31Var.createTransition();
+                }
+                i31Var.transitionRunningEnter = true;
+                i31Var.delegate = e41Var.q;
+                i31Var.invalidate();
+                h31 h31Var = e41Var.r;
+                Objects.requireNonNull(i31Var);
+                h31Var.c(i31Var, new s21(i31Var, (byte) 1), new ct0(this, (byte) 13), new s62((byte) 2, this, z));
+                return;
+            }
+            a31 a31Var3 = e41Var.q;
+            i31Var.delegate = a31Var3;
+            if (a31Var3 != null && !z) {
+                a31Var3.b(i31Var.getHeight());
+            }
+            e41Var.l();
+            i31Var.onEnterTransitionStart();
+            i31Var.onEnterTransitionEnd();
+            if (e41Var.v) {
+                e41Var.i(true);
+            }
+        }
+    }
 }

@@ -1,32 +1,25 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ux9 implements td, by7 {
-    public final /* synthetic */ hy9 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ux9 implements o11, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ cy9 a;
+    public final /* synthetic */ NativeInstance b;
 
-    public /* synthetic */ ux9(hy9 hy9Var) {
-        this.a = hy9Var;
+    public /* synthetic */ ux9(cy9 cy9Var, NativeInstance nativeInstance) {
+        this.a = cy9Var;
+        this.b = nativeInstance;
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        this.a.dismiss();
-        yt7.e().k(yt7.w2, new Object[0]);
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        bm.f3(new mb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
     }
 
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        uu5 g = zadVar.a.g(647);
-        hy9 hy9Var = this.a;
-        hy9Var.R = g;
-        hy9Var.f.requestLayout();
-        return zad.b;
+    @Override // o11
+    public final void onRejoinRequested() {
+        bm.f3(new hj9(this.a, this.b, (byte) 29));
     }
 }

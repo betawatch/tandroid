@@ -1,22 +1,91 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RuntimeShader;
 import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class hc extends gc {
-    public final vja n;
+public abstract class hc implements x4d {
+    public final Paint a;
+    public final RuntimeShader b;
+    public final qka c;
+    public final float[] d;
+    public final Matrix e;
+    public final Matrix f;
+    public boolean h;
 
-    public hc() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
-        this.n = new vja(Shader.TileMode.CLAMP);
+    public hc(String str) {
+        Paint paint = new Paint();
+        this.a = paint;
+        this.c = new qka(Shader.TileMode.REPEAT);
+        this.d = new float[4];
+        this.e = new Matrix();
+        this.f = new Matrix();
+        RuntimeShader b = gc.b(str);
+        this.b = b;
+        paint.setShader(b);
     }
 
-    @Override // c4d
-    public final void B(Canvas canvas, q3d q3dVar) {
-        d(q3dVar);
-        c("shaderGradient", this.n, q3dVar.a(), q3dVar.c, b(q3dVar));
-        a(canvas, q3dVar);
+    public final void a(Canvas canvas, l4d l4dVar) {
+        int i = l4dVar.a;
+        Paint paint = this.a;
+        if (i >= 255) {
+            paint.setXfermode(nc.a);
+            paint.setAlpha(dv7.d4);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(l4dVar.a);
+        }
+        canvas.drawRect(l4dVar.b, paint);
+    }
+
+    public final boolean b(l4d l4dVar) {
+        boolean z = this.h;
+        Matrix matrix = this.f;
+        if (z && matrix.equals(l4dVar.c)) {
+            return false;
+        }
+        this.h = true;
+        matrix.set(l4dVar.c);
+        return true;
+    }
+
+    public final void c(String str, qka qkaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (qkaVar.c(bitmap) || z) {
+            qkaVar.d.setLocalMatrix(matrix);
+            this.b.setInputBuffer(str, qkaVar.d);
+        }
+    }
+
+    public final void d(l4d l4dVar) {
+        Bitmap bitmap = l4dVar.k;
+        Matrix matrix = l4dVar.d;
+        qka qkaVar = this.c;
+        boolean c = qkaVar.c(bitmap);
+        Matrix matrix2 = this.e;
+        if (c || !matrix2.equals(matrix)) {
+            matrix2.set(matrix);
+            qkaVar.d.setLocalMatrix(matrix);
+            float[] fArr = this.d;
+            qka.d(matrix, fArr);
+            boolean z = false;
+            if (qka.a(fArr[0]) && qka.a(fArr[1])) {
+                z = true;
+            }
+            if (qkaVar.c != z) {
+                qkaVar.c = z;
+                BitmapShader bitmapShader = qkaVar.d;
+                if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
+                    bitmapShader.setFilterMode(z ? 1 : 2);
+                }
+            }
+            this.b.setInputBuffer("shaderPattern", qkaVar.d);
+        }
     }
 }

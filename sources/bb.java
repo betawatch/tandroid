@@ -1,45 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class bb extends ii2 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ ViewGroup e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class bb extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Paint d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bb(dx4 dx4Var, Context context, b83 b83Var) {
-        super(24, b83Var, context);
-        this.d = (byte) 2;
-        this.e = dx4Var;
+    public bb(Context context) {
+        super(context);
+        this.d = new Paint(1);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.menu_clear_recent);
+        addView(imageView, k1f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        addView(textView, k1f.d(-1, -2.0f, 19, 64.0f, 8.0f, 64.0f, 8.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.menu_browser_arrowup);
+        addView(imageView2, k1f.d(32, 32.0f, 21, 8.0f, 8.0f, 10.0f, 8.0f));
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.d;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((eb) viewGroup).invalidate();
-                break;
-            case 1:
-                super.invalidate();
-                ((sh3) viewGroup).invalidate();
-                break;
-            default:
-                super.invalidate();
-                ((dx4) viewGroup).invalidate();
-                break;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            canvas.drawRect(bm.M(64.0f), getHeight() - Math.max(bm.M(0.66f), 1), getWidth(), getHeight(), this.d);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bb(ViewGroup viewGroup, Context context, nvb nvbVar, byte b) {
-        super(21, nvbVar, context);
-        this.d = b;
-        this.e = viewGroup;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setAsShowMore(ib ibVar) {
+        ImageView imageView = this.a;
+        imageView.setImageResource(R.drawable.arrow_more);
+        imageView.setColorFilter(new PorterDuffColorFilter(ibVar.I, PorterDuff.Mode.SRC_IN));
     }
 }

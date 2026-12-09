@@ -1,27 +1,58 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+import java.io.Serializable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ey7 {
-    public static final ey7 a = new ey7();
+public final class ey7 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final ThreadFactory b;
+    public final Serializable c;
 
-    public final OnBackInvokedCallback a(yu4 yu4Var) {
-        yu4Var.getClass();
-        return new mp(yu4Var, (byte) 1);
+    public ey7(dj0 dj0Var) {
+        this.a = (byte) 1;
+        this.b = Executors.defaultThreadFactory();
+        this.c = new AtomicInteger(1);
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Serializable serializable = this.c;
+        ThreadFactory threadFactory = this.b;
+        switch (b) {
+            case 0:
+                Thread newThread = threadFactory.newThread(new m0a(runnable, (byte) 2));
+                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
+                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
+                sb.append("GAC_Executor[");
+                sb.append(andIncrement);
+                sb.append("]");
+                newThread.setName(sb.toString());
+                return newThread;
+            case 1:
+                Thread newThread2 = threadFactory.newThread(runnable);
+                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
+                return newThread2;
+            default:
+                Thread newThread3 = threadFactory.newThread(new m0a(runnable, (byte) 2));
+                newThread3.setName((String) serializable);
+                return newThread3;
+        }
     }
 
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    public ey7() {
+        this.a = (byte) 0;
+        this.c = new AtomicInteger();
+        this.b = Executors.defaultThreadFactory();
+    }
+
+    public ey7(String str) {
+        this.a = (byte) 2;
+        this.b = Executors.defaultThreadFactory();
+        this.c = str;
     }
 }

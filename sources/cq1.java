@@ -1,93 +1,64 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cq1 implements vk8, by7, td, rb2 {
+public final /* synthetic */ class cq1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ pa7 h;
+    public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
+    public final /* synthetic */ TLRPC.Chat r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ pa7 w;
 
-    public /* synthetic */ cq1(gw1 gw1Var, byte b) {
+    public /* synthetic */ cq1(kw1 kw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, pa7 pa7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, pa7 pa7Var2, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = kw1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = pa7Var;
+        this.n = tL_messages_getDiscussionMessage;
+        this.r = chat;
+        this.s = i3;
+        this.w = pa7Var2;
     }
 
-    @Override // rb2
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        switch (b) {
-            case 3:
-                gw1Var.r8(document);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                kw1 kw1Var = this.b;
+                kw1Var.z6(new cq1(kw1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 break;
             default:
-                gw1Var.s8(document);
-                break;
-        }
-    }
-
-    @Override // vk8
-    public final void b(float[] fArr) {
-        gw1 gw1Var = this.b;
-        fArr[1] = gw1Var.A0.getBottom() - gw1Var.ab;
-        fArr[0] = (gw1Var.A0.getTop() + gw1Var.R9) - ul.M(4.0f);
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        switch (b) {
-            case 2:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    gw1Var.getParentActivity().startActivity(intent);
+                kw1 kw1Var2 = this.b;
+                if (this.c == kw1Var2.jd) {
+                    kw1Var2.ld = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject == null) {
+                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                            xi7.g5(kh6.M0(2131752412, null), kw1Var2);
+                            kw1Var2.md = 0;
+                            kw1Var2.nd = false;
+                            kw1Var2.A0.m1();
+                            break;
+                        }
+                    } else {
+                        kw1Var2.qd = (TLRPC.messages_Messages) tLObject;
+                    }
+                    kw1Var2.Pa(kw1Var2.pd, kw1Var2.qd, this.f, this.h, this.n, this.r, this.s, this.w);
                     break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
                 }
-            default:
-                gw1Var.presentFragment(new lfc(6, null));
                 break;
         }
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        gw1 gw1Var = this.b;
-        zad Q6 = gw1Var.Q6(zadVar);
-        uu5 I0 = ul.I0(Q6, false);
-        int i = I0.a;
-        int i2 = I0.c;
-        if (gw1Var.Lb != i || gw1Var.Mb != i2) {
-            gw1Var.Lb = i;
-            gw1Var.Mb = i2;
-            gw1Var.m1.requestLayout();
-        }
-        gw1Var.w.j(Q6);
-        ld ldVar = gw1Var.Z3;
-        if (ldVar != null) {
-            ldVar.setPadding(i, 0, i2, 0);
-        }
-        gw1Var.z5();
-        gw1Var.D5();
-        gw1Var.O7();
-        boolean p = Q6.a.p(8);
-        if (gw1Var.Kb != p) {
-            gw1Var.Kb = p;
-            gw1Var.m1.K();
-        }
-        os1 os1Var = gw1Var.F1;
-        if (os1Var != null) {
-            gpc.b(os1Var, Q6);
-        }
-        return zad.b;
     }
 }

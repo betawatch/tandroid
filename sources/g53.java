@@ -1,20 +1,75 @@
 // default package
 
-import android.os.CancellationSignal;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
 import android.util.Log;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class g53 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
-            return false;
+public final class g53 implements OutcomeReceiver {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ p43 b;
+
+    public g53(p43 p43Var, h53 h53Var) {
+        this.b = p43Var;
+    }
+
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        p43 p43Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((a55) p43Var).F(rme.a(createCredentialException.getMessage(), type));
+                break;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                p43Var.F(rme.b(getCredentialException.getMessage(), type2));
+                break;
         }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
+    }
+
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        p43 p43Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((a55) p43Var).onResult(goe.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                break;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                p43Var.onResult(new dz4(xoe.a(type, data2)));
+                break;
         }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
+    }
+
+    public g53(a55 a55Var, b43 b43Var, h53 h53Var) {
+        this.b = a55Var;
     }
 }

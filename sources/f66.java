@@ -1,41 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f66 implements Runnable {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f66 implements ua8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g66 b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
+    public final /* synthetic */ pca b;
 
-    public /* synthetic */ f66(g66 g66Var, k5 k5Var, long j, e eVar, byte b) {
+    public /* synthetic */ f66(pca pcaVar, byte b) {
         this.a = b;
-        this.b = g66Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
+        this.b = pcaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // ua8
+    public final void d(int i) {
+        byte b = this.a;
+        pca pcaVar = this.b;
+        switch (b) {
             case 0:
-                ul.e3(new f66(this.b, this.c, this.d, this.e, (byte) 1));
+                String str = LaunchActivity.C1;
+                if (i == 1) {
+                    pcaVar.run();
+                    break;
+                }
                 break;
             default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                qh7 s1 = qh7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                qe2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = qh7.s1(i).M0(Long.valueOf(j2));
-                qh7.s1(i).j1(j);
-                xsc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
+                if (i == 1) {
+                    pcaVar.run();
+                    break;
+                }
                 break;
         }
     }

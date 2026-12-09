@@ -1,21 +1,18 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class cr {
-    public static Drawable[] a(TextView textView) {
-        return textView.getCompoundDrawablesRelative();
-    }
+public final class cr extends View.BaseSavedState {
+    public static final Parcelable.Creator<cr> CREATOR = new p41((byte) 3);
+    public boolean a;
 
-    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
-    }
-
-    public static void c(TextView textView, Locale locale) {
-        textView.setTextLocale(locale);
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
     }
 }

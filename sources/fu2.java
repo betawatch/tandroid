@@ -1,9 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class fu2 extends rm6 {
+public final class fu2 extends du2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
+
+    public fu2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
+    }
+
+    @Override // du2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
+        }
+        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
+        }
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
+    }
+
+    @Override // du2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // du2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            mf4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
+    }
+
     public final String toString() {
-        return this.a + "=" + f();
+        return this.a + "=" + this.f;
     }
 }

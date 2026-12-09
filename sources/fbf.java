@@ -1,23 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class fbf implements nx7 {
-    public static final fbf a = new fbf();
-    public static final yd4 b = new yd4("isForegroundConfidenceMaskEnabled", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("isForegroundBitmapEnabled", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("isMultipleSubjectsEnabled", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("isSubjectConfidenceMaskEnabled", f10.n(pvb.p(kvd.class, new ftd(4))));
-    public static final yd4 f = new yd4("isSubjectBitmapEnabled", f10.n(pvb.p(kvd.class, new ftd(5))));
+import java.util.Map;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        qpf qpfVar = (qpf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, qpfVar.a);
-        ox7Var.a(c, qpfVar.b);
-        ox7Var.a(d, qpfVar.c);
-        ox7Var.a(e, qpfVar.d);
-        ox7Var.a(f, qpfVar.e);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class fbf {
+    public static efc a(efc efcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (efcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (efc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                efc efcVar2 = new efc();
+                int length = strArr.length;
+                while (i < length) {
+                    efcVar2.a((efc) map.get(strArr[i]));
+                    i++;
+                }
+                return efcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                efcVar.a((efc) map.get(strArr[0]));
+                return efcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    efcVar.a((efc) map.get(strArr[i]));
+                    i++;
+                }
+            }
+        }
+        return efcVar;
     }
 }

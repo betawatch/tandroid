@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class s60 implements nx7 {
+public final class s60 implements sy7 {
     public static final s60 a = new s60();
-    public static final yd4 b = yd4.c("networkType");
-    public static final yd4 c = yd4.c("mobileSubtype");
+    public static final ce4 b = ce4.c("clearBlob");
+    public static final ce4 c = ce4.c("encryptedBlob");
 
-    @Override // t54
+    @Override // x54
     public final void a(Object obj, Object obj2) {
-        aq7 aq7Var = (aq7) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((ib0) aq7Var).a);
-        ox7Var.a(c, ((ib0) aq7Var).b);
+        o94 o94Var = (o94) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, ((bb0) o94Var).a);
+        ty7Var.a(c, ((bb0) o94Var).b);
     }
 }

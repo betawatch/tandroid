@@ -1,16 +1,89 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class km8 {
-    public static Bundle a(PlaybackState playbackState) {
-        return playbackState.getExtras();
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public interface km8 {
+    boolean B();
 
-    public static void b(PlaybackState.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
+    void B0(int i, ArrayList arrayList);
+
+    void D0(Canvas canvas, int i, int i2);
+
+    boolean H0();
+
+    boolean I();
+
+    boolean J(boolean z, float f, z6a z6aVar);
+
+    boolean K();
+
+    boolean K0();
+
+    void L0(int i);
+
+    void N(Rect rect);
+
+    View O(LaunchActivity launchActivity);
+
+    void P(View view);
+
+    void S(View view);
+
+    View T();
+
+    boolean U();
+
+    void V(om8 om8Var);
+
+    int W();
+
+    void Y();
+
+    int Z();
+
+    void a0(float f);
+
+    void b();
+
+    boolean d0();
+
+    boolean e0();
+
+    void f(long j);
+
+    boolean g();
+
+    long getDuration();
+
+    eo8 h0();
+
+    void i();
+
+    long k();
+
+    boolean k0();
+
+    void l(View view);
+
+    void m0();
+
+    int q();
+
+    void t(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void t0(View view);
+
+    void v0();
+
+    int x0();
+
+    float y0();
 }

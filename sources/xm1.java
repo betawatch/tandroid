@@ -1,75 +1,42 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xm1 implements fkc {
+public final /* synthetic */ class xm1 implements ykc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ kw1 b;
 
-    public /* synthetic */ xm1(gw1 gw1Var, byte b) {
+    public /* synthetic */ xm1(kw1 kw1Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = kw1Var;
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
+    @Override // ykc
+    public final Object run() {
         byte b = this.a;
-        gw1 gw1Var = this.b;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                m35 m35Var = gw1Var.R8;
-                m35Var.b((Bitmap) obj2);
-                yl0.d(m35Var, gw1Var.fragmentView);
-                gw1Var.S8.d();
-                break;
-            case 1:
-                gw1Var.T8 = (Bitmap) obj;
-                Paint paint = new Paint(1);
-                gw1Var.V8 = paint;
-                Bitmap bitmap = gw1Var.T8;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                gw1Var.U8 = bitmapShader;
-                paint.setShader(bitmapShader);
-                gw1Var.W8 = new Matrix();
-                m35 m35Var2 = gw1Var.R8;
-                m35Var2.b((Bitmap) obj2);
-                yl0.d(m35Var2, gw1Var.fragmentView);
-                gw1Var.S8.d();
-                break;
-            case 2:
-                Boolean bool = (Boolean) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                boolean z = false;
-                gw1Var.Zc = false;
-                if (!gw1Var.isFinished && h41.a(gw1Var)) {
-                    z = true;
-                }
-                h41 b0 = z ? h41.b0(gw1Var) : h41.Y();
-                if (bool.booleanValue()) {
-                    b0.I(R.raw.contact_check, fg6.M0(2131747798, null), fg6.M0(2131747799, null)).j();
-                } else {
-                    b0.Z(tL_error).j();
-                }
-                if (z) {
-                    gw1Var.Bd(true);
-                    break;
-                }
-                break;
-            case 3:
-                gw1Var.z8((Integer) obj, (Boolean) obj2);
-                break;
+                return kw1Var.getSimpleMenuOverlay();
             default:
-                gw1Var.A8((Long) obj, (Boolean) obj2);
-                break;
+                if (be6.e(65536) && vvb.c()) {
+                    vvb vvbVar = kw1Var.y0;
+                    if (vvbVar == null || vvbVar.e) {
+                        if (kw1Var.getParentActivity() != null && vvb.c() && kw1Var.A0 != null && kw1Var.m1 != null) {
+                            vvb vvbVar2 = kw1Var.y0;
+                            if (vvbVar2 != null) {
+                                bm.E2(vvbVar2);
+                            }
+                            vvb vvbVar3 = new vvb(kw1Var.getParentActivity(), new hk1(kw1Var, r1, (byte) 5));
+                            kw1Var.y0 = vvbVar3;
+                            vvb[] vvbVarArr = {vvbVar3};
+                            yu1 yu1Var = kw1Var.m1;
+                            yu1Var.addView(vvbVar3, yu1Var.indexOfChild(kw1Var.A0) + 1, k1f.c(-1.0f, -1));
+                        }
+                    }
+                    return kw1Var.y0;
+                }
+                return null;
         }
     }
 }

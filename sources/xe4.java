@@ -1,34 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xe4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ df4 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ hf4 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ xe4(df4 df4Var, TLRPC.Document document, boolean z, byte b) {
+    public /* synthetic */ xe4(hf4 hf4Var, String str, byte b) {
         this.a = b;
-        this.b = df4Var;
-        this.c = document;
-        this.d = z;
+        this.b = hf4Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Document document = this.c;
-        df4 df4Var = this.b;
-        switch (b) {
+        byte b = 7;
+        switch (this.a) {
             case 0:
-                df4Var.f0(document, z);
+                hf4 hf4Var = this.b;
+                re4 re4Var = (re4) hf4Var.w.remove(this.c);
+                if (re4Var != null && ((ArrayList) re4Var.e1.d).remove(re4Var)) {
+                    Utilities.d.b(new he4(re4Var, b));
+                    break;
+                }
                 break;
             default:
-                df4Var.c0(document, z);
+                hf4 hf4Var2 = this.b;
+                re4 re4Var2 = (re4) hf4Var2.w.remove(this.c);
+                if (re4Var2 != null && ((ArrayList) re4Var2.e1.d).remove(re4Var2)) {
+                    Utilities.d.b(new he4(re4Var2, b));
+                    break;
+                }
                 break;
         }
     }

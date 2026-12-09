@@ -1,87 +1,67 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class sj2 {
-    public float g;
-    public float j;
-    private Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+    public final ce0 a;
+    public final jac b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
 
-    public sj2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+    public sj2(int i, ce0 ce0Var, jac jacVar, boolean z) {
+        int i2 = ce0Var.d;
+        this.a = ce0Var;
+        this.f = z;
+        int a = ce0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
         }
+        p5f.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = ce0Var.b * 1000000;
+        long j2 = ce0Var.c;
+        String str = wkc.a;
+        this.e = wkc.b0(i2, j, j2, RoundingMode.DOWN);
+        this.b = jacVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        float f3 = this.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = this.e;
-        float f7 = max * f6 * 1.0f;
-        this.a.reset();
-        int i = 0;
-        while (true) {
-            byte b = this.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(this.a, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = this.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = this.j;
-            float[] fArr = this.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = this.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = f10.x(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = this.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = this.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = f10.x(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                this.a.moveTo(fArr2[0], fArr2[1]);
-            }
-            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
+    public final y6a a(int i) {
+        return new y6a((this.e / this.g) * this.o[i], this.n[i]);
+    }
+
+    public final v6a b(long j) {
+        if (this.l == 0) {
+            y6a y6aVar = new y6a(0L, this.m);
+            return new v6a(y6aVar, y6aVar);
         }
+        int i = (int) (j / (this.e / this.g));
+        int e = wkc.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            y6a a = a(e);
+            return new v6a(a, a);
+        }
+        y6a a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new v6a(a2, a(i2)) : new v6a(a2, a2);
     }
 }

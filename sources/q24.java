@@ -1,39 +1,39 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class q24 extends t04 {
-    public final /* synthetic */ TLRPC.StickerSet M1;
-    public final /* synthetic */ w44 N1;
+public final class q24 extends ImageView {
+    public final /* synthetic */ a54 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q24(w44 w44Var, e eVar, Context context, nvb nvbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, nvbVar, arrayList);
-        this.N1 = w44Var;
-        this.M1 = stickerSet;
+    public q24(a54 a54Var, Context context) {
+        super(context);
+        this.a = a54Var;
     }
 
-    @Override // t04
-    public final void A0(boolean z) {
-        w44 w44Var = this.N1;
-        ArrayList arrayList = w44Var.q1;
-        TLRPC.StickerSet stickerSet = this.M1;
-        if (!z) {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-            arrayList.add(Long.valueOf(stickerSet.id));
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        b44 b44Var;
+        int action = motionEvent.getAction();
+        a54 a54Var = this.a;
+        if (action == 0) {
+            a54Var.Q1 = true;
+            a54Var.R1 = false;
+            bm.g3(new v23((Object) a54Var, dv7.U5, (byte) 6), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            a54Var.Q1 = false;
+            if (!a54Var.R1 && (b44Var = a54Var.u1) != null && b44Var.l()) {
+                try {
+                    a54Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
         }
-        w44Var.U();
-    }
-
-    @Override // t04, qy0, android.app.Dialog, android.content.DialogInterface, dh0
-    public final void dismiss() {
-        this.N1.w2 = false;
-        super.dismiss();
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

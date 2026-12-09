@@ -1,80 +1,105 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pc4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final em2 a;
-    public final boolean b;
-    public final boolean c;
-    public final h97 d;
+public final class pc4 extends ic6 {
+    public final iwb M;
+    public final int N;
+    public boolean O;
+    public LinearGradient P;
+    public int Q;
+    public Paint R;
+    public final Matrix S;
+    public float T;
 
-    public pc4(em2 em2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        h97 h97Var = new h97();
-        this.d = h97Var;
-        this.a = em2Var;
-        this.b = z;
-        this.c = z2;
-        h97Var.p(em2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        h97Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, ul.M(100.0f)).setIncludePad(false).build();
+    public pc4(int i, iwb iwbVar, Context context) {
+        super(context, iwbVar);
+        this.S = new Matrix();
+        this.M = iwbVar;
+        this.N = i;
+        lxb.X(this, i, iwbVar);
+        setIncludeFontPadding(false);
+        setGravity(8388627);
+        setDisablePaddingsOffset(true);
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(ul.M(fma.R0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        return ul.M(12.0f) + (this.c ? 0 : ul.M(8.0f));
-    }
-
-    public final int c() {
-        return this.d.i() + (this.b ? 0 : ul.M(8.0f));
-    }
-
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
-            }
+    public final void e() {
+        int f;
+        float f2 = this.T;
+        iwb iwbVar = this.M;
+        int i = this.N;
+        if (f2 <= 0.0f) {
+            f = nwb.w0(i, iwbVar);
+        } else {
+            f = vo2.f(this.T, nwb.w0(i, iwbVar), nwb.w0(nwb.J6, iwbVar));
         }
+        if (getCurrentTextColor() == f) {
+            return;
+        }
+        setTextColor(f);
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return ul.M(14.0f);
+    @Override // ic6, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.T > 0.0f) {
+            e();
+        }
+        if (!this.O) {
+            super.onDraw(canvas);
+            return;
+        }
+        int i = this.N;
+        iwb iwbVar = this.M;
+        int w0 = nwb.w0(i, iwbVar);
+        if (this.P == null || this.Q != w0) {
+            this.Q = w0;
+            this.P = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{w0, vo2.f(0.75f, w0, nwb.w0(nwb.d6, iwbVar)), w0}, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        float max = Math.max(1, getWidth());
+        float M = bm.M(48.0f);
+        float min = Math.min(1.0f, (SystemClock.uptimeMillis() % 1700) / 1100.0f);
+        Matrix matrix = this.S;
+        matrix.setScale(M, 1.0f);
+        matrix.postTranslate(op9.v(max, M, min, -M), 0.0f);
+        this.P.setLocalMatrix(matrix);
+        if (this.R == null) {
+            Paint paint = new Paint(1);
+            this.R = paint;
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        }
+        this.R.setShader(this.P);
+        int scrollX = getScrollX();
+        float f = scrollX;
+        float scrollY = getScrollY();
+        canvas.saveLayer(f, scrollY, getWidth() + scrollX, getHeight() + r1, null);
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(f, scrollY);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.R);
+        canvas.restore();
+        canvas.restore();
+        postInvalidateOnAnimation();
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    @Override // ic6, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if ((getVisibility() != 0 || getAlpha() < 0.5f) && motionEvent.getAction() == 0) {
+            return false;
+        }
+        if (motionEvent.getAction() == 0 && b((int) motionEvent.getX(), (int) motionEvent.getY()) != null && getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

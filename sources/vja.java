@@ -1,68 +1,101 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class vja {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class vja extends lob implements tv4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ xja c;
 
-    public vja(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vja(xja xjaVar, gz2 gz2Var, byte b) {
+        super(2, gz2Var);
+        this.a = b;
+        this.c = xjaVar;
     }
 
-    public static boolean a(float f2) {
-        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
-    }
-
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
-                return;
-            }
-            bitmapShader.setFilterMode(z ? 1 : 2);
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        byte b = this.a;
+        xja xjaVar = this.c;
+        switch (b) {
+            case 0:
+                return new vja(xjaVar, gz2Var, (byte) 0);
+            default:
+                return new vja(xjaVar, gz2Var, (byte) 1);
         }
     }
 
-    public final boolean c(Bitmap bitmap) {
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
+    @Override // tv4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        whc whcVar = whc.a;
+        b03 b03Var = (b03) obj;
+        gz2 gz2Var = (gz2) obj2;
+        switch (b) {
         }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            bitmapShader.setFilterMode(this.c ? 1 : 2);
+        return ((vja) create(b03Var, gz2Var)).invokeSuspend(whcVar);
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        xja xjaVar = this.c;
+        c03 c03Var = c03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    f7f.b(obj);
+                    wp4 data = xjaVar.b.getData();
+                    final AtomicReference atomicReference = xjaVar.c;
+                    xp4 xp4Var = new xp4() { // from class: uja
+                        @Override // xp4
+                        public final Object c(Object obj2, gz2 gz2Var) {
+                            atomicReference.set((lha) obj2);
+                            return whc.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof xp4) && (obj2 instanceof uja)) {
+                                return new ia(atomicReference).equals(new ia(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.i(xp4Var, this) == c03Var) {
+                        return c03Var;
+                    }
+                } else {
+                    if (!z) {
+                        bqb.d("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    f7f.b(obj);
+                }
+                return whc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        f7f.b(obj);
+                        return obj;
+                    }
+                    bqb.d("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                f7f.b(obj);
+                wp4 data2 = xjaVar.b.getData();
+                this.b = true;
+                Object a = ewe.a(data2, this);
+                return a == c03Var ? c03Var : a;
         }
-        return true;
     }
 }

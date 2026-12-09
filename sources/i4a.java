@@ -1,29 +1,33 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class i4a extends ue9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ el3 b;
+public final class i4a extends fse {
+    public final /* synthetic */ m4a a;
 
-    public /* synthetic */ i4a(el3 el3Var, byte b) {
-        this.a = b;
-        this.b = el3Var;
+    public i4a(m4a m4aVar) {
+        this.a = m4aVar;
     }
 
-    @Override // ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        el3 el3Var = this.b;
-        switch (b) {
-            case 0:
-                el3Var.T();
-                break;
-            default:
-                el3Var.T();
-                break;
-        }
+    @Override // fse
+    public final boolean a(int i, int i2) {
+        m4a m4aVar = this.a;
+        return ((j4a) m4aVar.n.get(i)).equals(m4aVar.r.get(i2));
+    }
+
+    @Override // fse
+    public final boolean b(int i, int i2) {
+        m4a m4aVar = this.a;
+        return ((j4a) m4aVar.n.get(i)).a.h == ((j4a) m4aVar.r.get(i2)).a.h;
+    }
+
+    @Override // fse
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // fse
+    public final int d() {
+        return this.a.n.size();
     }
 }

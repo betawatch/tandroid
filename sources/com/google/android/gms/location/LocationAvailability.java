@@ -5,22 +5,22 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class LocationAvailability extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LocationAvailability> CREATOR = new zsf((byte) 6);
+    public static final Parcelable.Creator<LocationAvailability> CREATOR = new stf((byte) 6);
     public final int a;
     public final int b;
     public final long c;
     public final short d;
-    public final ajd[] e;
+    public final tjd[] e;
 
-    public LocationAvailability(int i, int i2, int i3, long j, ajd[] ajdVarArr) {
+    public LocationAvailability(int i, int i2, int i3, long j, tjd[] tjdVarArr) {
         this.d = i < 1000 ? (short) 0 : (short) 1000;
         this.a = i2;
         this.b = i3;
         this.c = j;
-        this.e = ajdVarArr;
+        this.e = tjdVarArr;
     }
 
     public final boolean equals(Object obj) {
@@ -41,20 +41,20 @@ public final class LocationAvailability extends c4 implements ReflectedParcelabl
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        u6f.q(parcel, 2, 4);
+        r7f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        u6f.q(parcel, 3, 8);
+        r7f.q(parcel, 3, 8);
         parcel.writeLong(this.c);
-        u6f.q(parcel, 4, 4);
+        r7f.q(parcel, 4, 4);
         short s = this.d;
         parcel.writeInt(s);
-        u6f.o(parcel, 5, this.e, i);
+        r7f.o(parcel, 5, this.e, i);
         int i2 = s >= 1000 ? 0 : 1;
-        u6f.q(parcel, 6, 4);
+        r7f.q(parcel, 6, 4);
         parcel.writeInt(i2);
-        u6f.s(parcel, r);
+        r7f.s(parcel, r);
     }
 }

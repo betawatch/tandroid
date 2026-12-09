@@ -1,26 +1,51 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class lo {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final jo b = new jo("alpha", (byte) 0);
-    public static final in c;
-    public static final jo d;
-    public static final jo e;
-    public static final in f;
-    public static final in g;
-    public static final in h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class lo extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    static {
-        new jo("color", (byte) 1);
-        c = new in("currentAlpha", (byte) 1);
-        d = new jo("alpha", (byte) 2);
-        e = new jo("alpha", (byte) 3);
-        f = new in("animationProgress", (byte) 2);
-        g = new in("animationValue", (byte) 3);
-        h = new in("clipProgress", (byte) 4);
+    public lo(Drawable.ConstantState constantState) {
+        this.a = constantState;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable();
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
     }
 }

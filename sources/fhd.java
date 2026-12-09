@@ -1,80 +1,64 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class fhd extends rhc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ihd d;
+public final class fhd extends h55 {
+    public final xsb F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fhd(ihd ihdVar, int i) {
-        super((byte) 2);
-        int size = ihdVar.size();
-        if (i < 0 || i > size) {
-            du3.g(jcf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = ihdVar;
+    public fhd(Context context, Looper looper, rg4 rg4Var, xsb xsbVar, n55 n55Var, o55 o55Var) {
+        super(dv7.s4, rg4Var, n55Var, o55Var, context, looper);
+        this.F = xsbVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ka5.n();
+    @Override // qh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof wgd ? (wgd) queryLocalInterface : new wgd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // qh0
+    public final ib4[] f() {
+        return xrd.c;
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ka5.n();
-            return null;
+    @Override // qh0
+    public final Bundle h() {
+        xsb xsbVar = this.F;
+        xsbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = xsbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        return bundle;
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // qh0
+    public final int i() {
+        return 203400000;
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // qh0
+    public final boolean p() {
+        return true;
     }
 }

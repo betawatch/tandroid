@@ -1,47 +1,23 @@
 // default package
 
+import android.app.Activity;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class er1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fr1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ib9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ wb9 n;
+public final class er1 extends y04 {
+    public final /* synthetic */ kw1 M1;
 
-    public /* synthetic */ er1(fr1 fr1Var, int i, boolean z, ib9 ib9Var, float f, float f2, wb9 wb9Var, byte b) {
-        this.a = b;
-        this.b = fr1Var;
-        this.c = i;
-        this.d = z;
-        this.e = ib9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = wb9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public er1(kw1 kw1Var, e eVar, Activity activity, iwb iwbVar, ArrayList arrayList) {
+        super(eVar, activity, iwbVar, arrayList);
+        this.M1 = kw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                ul.f3(new er1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                gw1 gw1Var = this.b.s;
-                mg0 L6 = gw1Var.L6(this.c, true);
-                if (this.d) {
-                    i = ((e) gw1Var).currentAccount;
-                    sb9.d(gw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
-                    sb9.f();
-                    break;
-                }
-                break;
-        }
+    @Override // y04, vy0, android.app.Dialog, android.content.DialogInterface, ih0
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

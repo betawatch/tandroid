@@ -1,32 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qjc extends c4 {
-    public static final Parcelable.Creator<qjc> CREATOR = new pmd((byte) 20);
-    public final boolean a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qjc extends lw3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    public qjc(boolean z) {
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qjc(UserInfoActivity userInfoActivity, Context context, String str, int i, iwb iwbVar) {
+        super(context, str, true, false, i, iwbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof qjc) && this.a == ((qjc) obj).a;
+    @Override // lw3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                break;
+            case 1:
+                userInfoActivity.f0(true);
+                break;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                break;
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qjc(UserInfoActivity userInfoActivity, Context context, String str, iwb iwbVar, byte b) {
+        super(context, str, false, false, -1, iwbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

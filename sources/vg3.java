@@ -1,64 +1,162 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class vg3 {
-    public final l79 a;
-    public final byte b;
-    public final byte c;
+    public final byte a;
+    public String b;
+    public final ArrayList c;
+    public final boolean[] d;
+    public boolean[] e;
+    public boolean f;
+    public final int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ wg3 j;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public vg3(l79 l79Var, int i, int i2) {
-        v4f.a(l79Var, "Null dependency anInterface.");
-        this.a = l79Var;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public static vg3 a(l79 l79Var) {
-        return new vg3(l79Var, 1, 0);
-    }
-
-    public static vg3 b(Class cls) {
-        return new vg3(1, 0, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vg3)) {
-            return false;
+    public vg3(wg3 wg3Var, int i, ArrayList arrayList) {
+        this.j = wg3Var;
+        this.a = i;
+        int size = arrayList.size();
+        this.g = size;
+        this.i = 0;
+        if (size > 0) {
+            this.c = arrayList;
+            this.d = new boolean[size];
+            this.f = true;
+            i();
         }
-        vg3 vg3Var = (vg3) obj;
-        return this.a.equals(vg3Var.a) && this.b == vg3Var.b && this.c == vg3Var.c;
     }
 
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        sb.append(b == 1 ? "required" : b == 0 ? "optional" : "set");
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 == 0) {
-            str = "direct";
-        } else if (b2 == 1) {
-            str = "provider";
-        } else {
-            if (b2 != 2) {
-                s37.b(to9.k(b2, "Unsupported injection: "));
-                return null;
+    public final boolean a() {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
+                return false;
             }
-            str = "deferred";
         }
-        return f10.k(sb, str, "}");
+        return true;
     }
 
-    public vg3(int i, int i2, Class cls) {
-        this(l79.a(cls), i, i2);
+    public final void b(jlc jlcVar) {
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            if (zArr == null || zArr[i]) {
+                jlcVar.b(i, (TLObject) this.c.get(i));
+            }
+        }
+    }
+
+    public final void c(jlc jlcVar) {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
+                jlcVar.b(i, (TLObject) this.c.get(i));
+            }
+        }
+    }
+
+    public final boolean d() {
+        return (this.e != null ? this.h : this.g) > 1;
+    }
+
+    public final boolean e() {
+        return (this.e != null ? this.h : this.g) > 0;
+    }
+
+    public final void f() {
+        boolean[] zArr;
+        boolean[] zArr2;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            int i2 = this.g;
+            zArr = this.d;
+            if (i >= i2) {
+                break;
+            }
+            if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
+                i++;
+            }
+        }
+        z = true;
+        Arrays.fill(zArr, !z);
+        h();
+        this.j.O1.O(true);
+    }
+
+    public final void g(int i) {
+        boolean[] zArr = this.e;
+        if (zArr == null || zArr[i]) {
+            boolean[] zArr2 = this.d;
+            boolean z = zArr2[i];
+            zArr2[i] = !z;
+            int i2 = this.i;
+            if (z) {
+                this.i = i2 - 1;
+            } else {
+                this.i = i2 + 1;
+            }
+            this.j.O1.O(true);
+        }
+    }
+
+    public final void h() {
+        this.i = 0;
+        this.h = 0;
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            boolean[] zArr2 = this.d;
+            if (zArr == null) {
+                if (zArr2[i]) {
+                    this.i++;
+                }
+            } else if (zArr[i]) {
+                this.h++;
+                if (zArr2[i]) {
+                    this.i++;
+                }
+            }
+        }
+    }
+
+    public final void i() {
+        TLObject tLObject;
+        int i = this.g;
+        if (i != 0) {
+            for (int i2 = 0; i2 < i; i2++) {
+                boolean[] zArr = this.e;
+                if (zArr == null || zArr[i2]) {
+                    tLObject = (TLObject) this.c.get(i2);
+                    break;
+                }
+            }
+            tLObject = null;
+            String l = tLObject instanceof TLRPC.User ? bkc.l((TLRPC.User) tLObject) : sx2.o(tLObject);
+            byte b = this.a;
+            if (b == 0) {
+                this.b = kh6.M0(2131751460, null);
+                return;
+            }
+            if (b == 1) {
+                this.b = d() ? kh6.M0(2131751540, null) : kh6.a0(null, null, 2131751545, l);
+                return;
+            }
+            if (b == 3) {
+                this.b = d() ? kh6.M0(2131751535, null) : kh6.a0(null, null, 2131751536, l);
+            } else if (b == 2) {
+                if (this.j.X1) {
+                    this.b = d() ? kh6.M0(2131751458, null) : kh6.a0(null, null, 2131751459, l);
+                } else {
+                    this.b = d() ? kh6.M0(2131751525, null) : kh6.a0(null, null, 2131751526, l);
+                }
+            }
+        }
     }
 }

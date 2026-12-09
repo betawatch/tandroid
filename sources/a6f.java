@@ -1,111 +1,161 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum a6f implements cxd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(yt7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(yt7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(yt7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(yt7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(yt7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yt7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yt7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
+public final class a6f {
+    public static final ek6 j = new ek6("ApplicationAnalytics", null);
+    public final bke a;
+    public final nkd b;
+    public final aef c;
+    public final SharedPreferences f;
+    public jaf g;
+    public xe1 h;
+    public boolean i;
+    public final eh9 e = new eh9(Looper.getMainLooper(), (byte) 3);
+    public final y1e d = new y1e((Object) this, (byte) 2);
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    a6f(int i) {
-        this.a = i;
+    public a6f(SharedPreferences sharedPreferences, bke bkeVar, nkd nkdVar, Bundle bundle, String str) {
+        this.f = sharedPreferences;
+        this.a = bkeVar;
+        this.b = nkdVar;
+        this.c = new aef(str, bundle);
     }
 
-    @Override // cxd
-    public final int zza() {
-        return this.a;
+    public static void a(a6f a6fVar, int i) {
+        j.b("log session ended with error = %d", Integer.valueOf(i));
+        a6fVar.c();
+        a6fVar.a.a(a6fVar.c.a(a6fVar.g, i), dv7.E3);
+        a6fVar.e.removeCallbacks(a6fVar.d);
+        if (a6fVar.i) {
+            return;
+        }
+        a6fVar.g = null;
+    }
+
+    public static void b(a6f a6fVar) {
+        jaf jafVar = a6fVar.g;
+        SharedPreferences sharedPreferences = a6fVar.f;
+        jafVar.getClass();
+        if (sharedPreferences == null) {
+            return;
+        }
+        jaf.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putString("application_id", jafVar.b);
+        edit.putString("receiver_metrics_id", jafVar.c);
+        edit.putLong("analytics_session_id", jafVar.d);
+        edit.putInt("event_sequence_number", jafVar.e);
+        edit.putString("receiver_session_id", jafVar.f);
+        edit.putInt("device_capabilities", jafVar.g);
+        edit.putString("device_model_name", jafVar.h);
+        edit.putInt("analytics_session_start_type", jafVar.j);
+        edit.putBoolean("is_output_switcher_enabled", jafVar.i);
+        edit.apply();
+    }
+
+    public final void c() {
+        CastDevice castDevice;
+        jaf jafVar;
+        if (!f()) {
+            ek6 ek6Var = j;
+            Log.w(ek6Var.a, ek6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+            d();
+            return;
+        }
+        xe1 xe1Var = this.h;
+        if (xe1Var != null) {
+            o5f.e("Must be called from the main thread.");
+            castDevice = xe1Var.k;
+        } else {
+            castDevice = null;
+        }
+        if (castDevice != null) {
+            String str = castDevice.x;
+            if (!TextUtils.equals(this.g.c, str) && (jafVar = this.g) != null) {
+                jafVar.c = str;
+                jafVar.g = castDevice.r;
+                jafVar.h = castDevice.e;
+            }
+        }
+        o5f.h(this.g);
+    }
+
+    public final void d() {
+        CastDevice castDevice;
+        jaf jafVar;
+        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
+        jaf jafVar2 = new jaf(this.b);
+        jaf.l++;
+        this.g = jafVar2;
+        xe1 xe1Var = this.h;
+        jafVar2.i = xe1Var != null && xe1Var.g.f;
+        ek6 ek6Var = te1.l;
+        o5f.e("Must be called from the main thread.");
+        te1 te1Var = te1.n;
+        o5f.h(te1Var);
+        o5f.e("Must be called from the main thread.");
+        jafVar2.b = te1Var.e.a;
+        xe1 xe1Var2 = this.h;
+        if (xe1Var2 == null) {
+            castDevice = null;
+        } else {
+            o5f.e("Must be called from the main thread.");
+            castDevice = xe1Var2.k;
+        }
+        if (castDevice != null && (jafVar = this.g) != null) {
+            jafVar.c = castDevice.x;
+            jafVar.g = castDevice.r;
+            jafVar.h = castDevice.e;
+        }
+        jaf jafVar3 = this.g;
+        o5f.h(jafVar3);
+        xe1 xe1Var3 = this.h;
+        jafVar3.j = xe1Var3 != null ? xe1Var3.e() : 0;
+        o5f.h(this.g);
+    }
+
+    public final void e() {
+        this.e.postDelayed(this.d, 300000L);
+    }
+
+    public final boolean f() {
+        String str;
+        ek6 ek6Var = j;
+        if (this.g == null) {
+            ek6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            return false;
+        }
+        ek6 ek6Var2 = te1.l;
+        o5f.e("Must be called from the main thread.");
+        te1 te1Var = te1.n;
+        o5f.h(te1Var);
+        o5f.e("Must be called from the main thread.");
+        String str2 = te1Var.e.a;
+        if (str2 == null || (str = this.g.b) == null || !TextUtils.equals(str, str2)) {
+            ek6Var.b("The analytics session doesn't match the application ID %s", str2);
+            return false;
+        }
+        o5f.h(this.g);
+        return true;
+    }
+
+    public final boolean g(String str) {
+        String str2;
+        if (!f()) {
+            return false;
+        }
+        o5f.h(this.g);
+        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
+            return true;
+        }
+        j.b("The analytics session doesn't match the receiver session ID %s.", str);
+        return false;
     }
 }

@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class q3e extends ffe {
-    private static final q3e zzb;
-    private int zzd;
-    private String zze = "";
+public final class q3e implements sy7 {
+    public static final q3e a = new q3e();
 
     static {
-        q3e q3eVar = new q3e();
-        zzb = q3eVar;
-        ffe.k(q3e.class, q3eVar);
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
     }
 
-    @Override // ffe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new q3e();
-        }
-        if (i2 == 4) {
-            return new h2e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

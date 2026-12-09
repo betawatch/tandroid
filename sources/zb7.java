@@ -1,101 +1,187 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zb7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ qm6 c;
-    public final /* synthetic */ qm6 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class zb7 extends FrameLayout implements fwb {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final rd0 d;
+    public final qua e;
+    public final int f;
+    public final boolean h;
+    public final bo4 n;
+    public boolean r;
+    public dxb s;
+    public int w;
 
-    public /* synthetic */ zb7(qh7 qh7Var, qm6 qm6Var, qm6 qm6Var2, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = qm6Var;
-        this.d = qm6Var2;
+    public zb7(Context context, int i, pa7 pa7Var, TLRPC.Chat chat) {
+        super(context);
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.f = i;
+        boolean z = pa7Var.h4() || pa7.R4(pa7Var.k);
+        this.h = z;
+        bo4 bo4Var = new bo4(context, null);
+        this.n = bo4Var;
+        bo4Var.e(nwb.G8, nwb.i6, -1);
+        bo4Var.setViewType(13);
+        bo4Var.setIsSingleCell(false);
+        addView(bo4Var, k1f.c(-1.0f, -2));
+        qua quaVar = new qua(context);
+        this.e = quaVar;
+        quaVar.setTextSize(16);
+        quaVar.setEllipsizeByGradient(true);
+        quaVar.setRightPadding(bm.M(62.0f));
+        addView(quaVar, k1f.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
+        rd0 rd0Var = new rd0(context, false);
+        this.d = rd0Var;
+        rd0Var.setStyle(11);
+        rd0Var.setAvatarsTextSize(bm.M(22.0f));
+        addView(rd0Var, k1f.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+        lxb.W(quaVar, nwb.E8, null);
+        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
+        tL_messages_getMessageReadParticipants.msg_id = pa7Var.f1();
+        tL_messages_getMessageReadParticipants.peer = xi7.s1(i).j1(pa7.B0(pa7Var.k));
+        ImageView imageView = new ImageView(context);
+        addView(imageView, k1f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
+        lxb.x(this, mutate, nwb.F8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        rd0Var.setAlpha(0.0f);
+        quaVar.setAlpha(0.0f);
+        TLRPC.Peer peer = pa7Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new ah(this, peer != null ? peer.user_id : 0L, i, chat));
+        int x0 = nwb.x0(null, nwb.I5, false);
+        this.w = x0;
+        setBackground(nwb.Y(x0, 6, 0));
+        setEnabled(false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        ArrayList arrayList;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                qh7 qh7Var = this.b;
-                qm6 qm6Var = this.c;
-                qm6 qm6Var2 = this.d;
-                if (qm6Var != null) {
-                    int i = 0;
-                    for (int m = qm6Var.m(); i < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) qm6Var.n(i);
-                        qh7Var.Y(arrayList2, null, null, qm6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
-                        i++;
-                    }
-                }
-                if (qm6Var2 != null) {
-                    Object[] objArr = SecretMediaViewer.e() && SecretMediaViewer.d().s;
-                    k97 k97Var = objArr == true ? SecretMediaViewer.d().g0 : null;
-                    int m2 = qm6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j = qm6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) qm6Var2.n(i2);
-                        if (objArr == true && k97Var != null && k97Var.K1 == qh7Var.currentAccount && k97.B0(k97Var.k) == j && arrayList3.contains(Integer.valueOf(k97Var.f1()))) {
-                            int f1 = k97Var.f1();
-                            arrayList3.remove(Integer.valueOf(f1));
-                            k97Var.I0 = true;
-                            long T = qh7Var.T(f1, j);
-                            arrayList = arrayList3;
-                            qh7 qh7Var2 = qh7Var;
-                            z = z2;
-                            qh7Var = qh7Var2;
-                            SecretMediaViewer.d().o1 = new o40((ug0) qh7Var2, T, j, f1, (byte) 4);
-                            yt7 notificationCenter = qh7Var.getNotificationCenter();
-                            Object[] objArr2 = new Object[1];
-                            objArr2[z ? 1 : 0] = k97Var.k;
-                            notificationCenter.k(51, objArr2);
-                        } else {
-                            z = z2;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            gk7 messagesStorage = qh7Var.getMessagesStorage();
-                            messagesStorage.a.b(new nj7(messagesStorage, arrayList, j, (byte) 2));
-                        }
-                        i2++;
-                        z2 = z;
-                    }
-                }
-                Utilities.d.b(new zb7(qh7Var, qm6Var, qm6Var2, (byte) 3));
-                break;
-            case 1:
-                qh7 qh7Var3 = this.b;
-                qm6 qm6Var3 = this.c;
-                qm6 qm6Var4 = this.d;
-                qh7Var3.Z = qm6Var3;
-                qh7Var3.a0 = qm6Var4;
-                break;
-            case 2:
-                qh7 qh7Var4 = this.b;
-                qm6 qm6Var5 = this.c;
-                qm6 qm6Var6 = this.d;
-                qh7Var4.O1 = true;
-                gk7 messagesStorage2 = qh7Var4.getMessagesStorage();
-                messagesStorage2.a.b(new ci7(messagesStorage2, qm6Var5, qm6Var6, (byte) 1));
-                break;
-            default:
-                qh7 qh7Var5 = this.b;
-                Utilities.d.b(new zb7(qh7Var5, this.c, this.d, (byte) 2));
-                qh7Var5.P1 = 0;
-                qh7Var5.Q1 = null;
-                qh7Var5.R1 = null;
-                break;
+    public final hf9 a() {
+        dxb dxbVar = this.s;
+        if (dxbVar != null) {
+            return dxbVar;
         }
+        dxb dxbVar2 = new dxb(getContext(), null, (byte) 9);
+        this.s = dxbVar2;
+        getContext();
+        dxbVar2.setLayoutManager(new ra6());
+        this.s.i(new js(this, (byte) 6));
+        this.s.setAdapter(new wy0(this, (byte) 5));
+        return this.s;
+    }
+
+    public final void b() {
+        rd0 rd0Var;
+        ArrayList arrayList = this.c;
+        setEnabled(arrayList.size() > 0);
+        int i = 0;
+        while (true) {
+            rd0Var = this.d;
+            if (i >= 3) {
+                break;
+            }
+            int size = arrayList.size();
+            int i2 = this.f;
+            if (i < size) {
+                rd0Var.b(i, i2, (TLObject) arrayList.get(i));
+            } else {
+                rd0Var.b(i, i2, null);
+            }
+            i++;
+        }
+        if (arrayList.size() == 1) {
+            rd0Var.setTranslationX(bm.M(24.0f));
+        } else if (arrayList.size() == 2) {
+            rd0Var.setTranslationX(bm.M(12.0f));
+        } else {
+            rd0Var.setTranslationX(0.0f);
+        }
+        int M = bm.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
+        qua quaVar = this.e;
+        quaVar.setRightPadding(M);
+        rd0Var.a(false);
+        ArrayList arrayList2 = this.a;
+        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
+            quaVar.l(sx2.o((TLObject) arrayList.get(0)), false);
+        } else if (arrayList2.size() == 0) {
+            quaVar.l(kh6.M0(2131747794, null), false);
+        } else {
+            quaVar.l(kh6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
+        }
+        quaVar.animate().alpha(1.0f).setDuration(220L).start();
+        rd0Var.animate().alpha(1.0f).setDuration(220L).start();
+        bo4 bo4Var = this.n;
+        bo4Var.animate().alpha(0.0f).setDuration(220L).setListener(new si4(bo4Var)).start();
+        dxb dxbVar = this.s;
+        if (dxbVar != null) {
+            dxbVar.getAdapter();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.r = true;
+        bo4 bo4Var = this.n;
+        boolean z = bo4Var.getVisibility() == 0;
+        qua quaVar = this.e;
+        quaVar.setVisibility(8);
+        if (z) {
+            bo4Var.setVisibility(8);
+        }
+        super.onMeasure(i, i2);
+        if (z) {
+            bo4Var.getLayoutParams().width = getMeasuredWidth();
+            bo4Var.setVisibility(0);
+        }
+        quaVar.setVisibility(0);
+        quaVar.getLayoutParams().width = getMeasuredWidth() - bm.M(40.0f);
+        this.r = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.r) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            int x0 = nwb.x0(null, nwb.I5, false);
+            if (getBackground() != null && x0 != this.w) {
+                this.w = x0;
+                nwb.H1(getBackground(), x0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

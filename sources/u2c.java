@@ -1,38 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum u2c extends m4c {
+public enum u2c extends g5c {
     public u2c() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("RCDATAEndTagName", 12);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        r2c r2cVar = m4c.S;
-        if (d == 0) {
-            w1cVar.m(this);
-            w1cVar.f((char) 65533);
-            w1cVar.c = r2cVar;
+    public static void e(q2c q2cVar, ul1 ul1Var) {
+        q2cVar.h("</".concat(q2cVar.h.toString()));
+        ul1Var.q();
+        q2cVar.c = g5c.c;
+    }
+
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            String e = ul1Var.e();
+            q2cVar.i.y(e);
+            q2cVar.h.append(e);
             return;
         }
-        if (d == '-') {
-            w1cVar.f(d);
-            return;
+        char d = ul1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (q2cVar.n()) {
+                q2cVar.c = g5c.X;
+                return;
+            } else {
+                e(q2cVar, ul1Var);
+                return;
+            }
         }
-        if (d == '<') {
-            w1cVar.f(d);
-            w1cVar.c = m4c.V;
-        } else if (d == '>') {
-            w1cVar.f(d);
-            w1cVar.c = m4c.f;
-        } else if (d != 65535) {
-            w1cVar.f(d);
-            w1cVar.c = r2cVar;
+        if (d == '/') {
+            if (q2cVar.n()) {
+                q2cVar.c = g5c.f0;
+                return;
+            } else {
+                e(q2cVar, ul1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(q2cVar, ul1Var);
+        } else if (!q2cVar.n()) {
+            e(q2cVar, ul1Var);
         } else {
-            w1cVar.l(this);
-            w1cVar.c = m4c.a;
+            q2cVar.k();
+            q2cVar.c = g5c.a;
         }
     }
 }

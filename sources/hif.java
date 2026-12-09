@@ -1,42 +1,199 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hif extends c45 {
-    @Override // kh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+public final class hif extends qsf {
+    private static final hif zzb;
+    private int zzd;
+    private dkf zze;
+    private long zzf;
+    private int zzg;
+    private ysf zzh;
+    private ysf zzi;
+    private ysf zzj;
+    private ysf zzk;
+
+    static {
+        hif hifVar = new hif();
+        zzb = hifVar;
+        qsf.e(hif.class, hifVar);
+    }
+
+    public hif() {
+        muf mufVar = muf.d;
+        this.zzh = mufVar;
+        this.zzi = mufVar;
+        this.zzj = mufVar;
+        this.zzk = mufVar;
+    }
+
+    public static fif l() {
+        return (fif) zzb.j();
+    }
+
+    public static /* synthetic */ void m(hif hifVar, dkf dkfVar) {
+        hifVar.zze = dkfVar;
+        hifVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(hif hifVar, long j) {
+        hifVar.zzd |= 2;
+        hifVar.zzf = j;
+    }
+
+    public static void o(hif hifVar, ArrayList arrayList) {
+        ysf ysfVar = hifVar.zzh;
+        if (!((grf) ysfVar).a) {
+            ysfVar = qsf.b(ysfVar);
+            hifVar.zzh = ysfVar;
+        }
+        Charset charset = zsf.a;
+        if (ysfVar instanceof ArrayList) {
+            ((ArrayList) ysfVar).ensureCapacity(arrayList.size() + ysfVar.size());
+        }
+        int size = ysfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = bh4.n(ysfVar.size() - size, "Element at index ", " is null.");
+                int size3 = ysfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        c9d.i(n);
+                        return;
+                    }
+                    ysfVar.remove(size3);
+                }
+            } else {
+                ysfVar.add(obj);
+            }
+        }
+    }
+
+    public static void p(hif hifVar, ArrayList arrayList) {
+        ysf ysfVar = hifVar.zzi;
+        if (!((grf) ysfVar).a) {
+            ysfVar = qsf.b(ysfVar);
+            hifVar.zzi = ysfVar;
+        }
+        Charset charset = zsf.a;
+        if (ysfVar instanceof ArrayList) {
+            ((ArrayList) ysfVar).ensureCapacity(arrayList.size() + ysfVar.size());
+        }
+        int size = ysfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = bh4.n(ysfVar.size() - size, "Element at index ", " is null.");
+                int size3 = ysfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        c9d.i(n);
+                        return;
+                    }
+                    ysfVar.remove(size3);
+                }
+            } else {
+                ysfVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(hif hifVar, ArrayList arrayList) {
+        ysf ysfVar = hifVar.zzj;
+        if (!((grf) ysfVar).a) {
+            ysfVar = qsf.b(ysfVar);
+            hifVar.zzj = ysfVar;
+        }
+        Charset charset = zsf.a;
+        if (ysfVar instanceof ArrayList) {
+            ((ArrayList) ysfVar).ensureCapacity(arrayList.size() + ysfVar.size());
+        }
+        int size = ysfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = bh4.n(ysfVar.size() - size, "Element at index ", " is null.");
+                int size3 = ysfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        c9d.i(n);
+                        return;
+                    }
+                    ysfVar.remove(size3);
+                }
+            } else {
+                ysfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(hif hifVar, ArrayList arrayList) {
+        ysf ysfVar = hifVar.zzk;
+        if (!((grf) ysfVar).a) {
+            ysfVar = qsf.b(ysfVar);
+            hifVar.zzk = ysfVar;
+        }
+        Charset charset = zsf.a;
+        if (ysfVar instanceof ArrayList) {
+            ((ArrayList) ysfVar).ensureCapacity(arrayList.size() + ysfVar.size());
+        }
+        int size = ysfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = bh4.n(ysfVar.size() - size, "Element at index ", " is null.");
+                int size3 = ysfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        c9d.i(n);
+                        return;
+                    }
+                    ysfVar.remove(size3);
+                }
+            } else {
+                ysfVar.add(obj);
+            }
+        }
+    }
+
+    @Override // qsf
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new nuf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", egf.y, "zzh", dif.class, "zzi", aif.class, "zzj", qif.class, "zzk", lif.class});
+        }
+        if (i2 == 3) {
+            return new hif();
+        }
+        if (i2 == 4) {
+            return new fif(zzb);
+        }
+        if (i2 != 5) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        return queryLocalInterface instanceof skd ? (skd) queryLocalInterface : new skd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override // kh0
-    public final eb4[] f() {
-        return qrd.e;
-    }
-
-    @Override // kh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // kh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override // kh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // kh0
-    public final boolean x() {
-        return true;
+        return zzb;
     }
 }

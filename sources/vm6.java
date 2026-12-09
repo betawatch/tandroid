@@ -1,13 +1,27 @@
 // default package
 
-import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
-import android.media.MediaCodec;
-import android.os.Bundle;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vm6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gm3 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class vm6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
-    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
-        return bundle;
+    public /* synthetic */ vm6(gm3 gm3Var, byte b) {
+        this.a = b;
+        this.b = gm3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gm3 gm3Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new vm6(gm3Var, (byte) 1));
+                break;
+            default:
+                gm3Var.a("CANCELLED");
+                break;
+        }
     }
 }

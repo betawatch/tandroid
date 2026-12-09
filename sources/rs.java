@@ -1,95 +1,64 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class rs extends l96 {
-    public final /* synthetic */ byte I;
-
-    public rs(dh1 dh1Var) {
-        this.I = (byte) 2;
-    }
-
-    @Override // l96
-    public final int V0(bf9 bf9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return ul.M(4000.0f);
-            default:
-                return super.V0(bf9Var);
-        }
-    }
-
-    @Override // l96, pe9
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // pe9
-    public final void u0(RecyclerView recyclerView, bf9 bf9Var, int i) {
-        switch (this.I) {
-            case 2:
-                n96 n96Var = new n96(recyclerView.getContext(), 0);
-                n96Var.a = i;
-                v0(n96Var);
-                break;
-            case 11:
-                ii8 ii8Var = new ii8(recyclerView.getContext());
-                ii8Var.a = i;
-                v0(ii8Var);
-                break;
-            default:
-                super.u0(recyclerView, bf9Var, i);
-                break;
-        }
-    }
-
-    @Override // l96, pe9
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
-            case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rs(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class rs extends BroadcastReceiver {
+    public final /* synthetic */ byte a;
 
     public /* synthetic */ rs(byte b) {
-        this.I = b;
+        this.a = b;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                try {
+                    a.c = a.e.getActiveNetworkInfo();
+                } catch (Throwable unused) {
+                }
+                boolean p = a.p();
+                for (int i = 0; i < 4; i++) {
+                    ConnectionsManager.getInstance(i).checkConnection();
+                    hf4.K.b(new mjc((byte) 17, hf4.H(i), p));
+                }
+                break;
+            case 1:
+                be6.h(intent);
+                break;
+            case 2:
+                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+                    MediaController.z().U(MediaController.z().v0, true);
+                    break;
+                }
+                break;
+            case 3:
+                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
+                    if (o21.a) {
+                        mf4.b("screen off");
+                    }
+                    ConnectionsManager.getInstance(njc.t0).setAppPaused(true, true);
+                    a.w = false;
+                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
+                    if (o21.a) {
+                        mf4.b("screen on");
+                    }
+                    ConnectionsManager.getInstance(njc.t0).setAppPaused(false, true);
+                    a.w = true;
+                }
+                dv7.e().k(dv7.P4, new Object[0]);
+                break;
+            default:
+                Utilities.d.b(new mta((byte) 0));
+                break;
+        }
     }
 }

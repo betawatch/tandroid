@@ -1,26 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class io4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rvb b;
+import android.view.View;
 
-    public /* synthetic */ io4(rvb rvbVar, byte b) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class io4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ko4 b;
+
+    public /* synthetic */ io4(ko4 ko4Var, byte b) {
         this.a = b;
-        this.b = rvbVar;
+        this.b = ko4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        rvb rvbVar = this.b;
+        ko4 ko4Var = this.b;
         switch (b) {
             case 0:
-                yt7.e().k(yt7.y4, rvbVar, Boolean.TRUE, null, -1);
+                View view = ko4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    jo4 jo4Var = ko4Var.s;
+                    jo4Var.getClass();
+                    System.currentTimeMillis();
+                    jo4Var.c = false;
+                    ko4Var.s.a();
+                    break;
+                }
                 break;
             default:
-                rvbVar.r();
+                View view2 = ko4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    jo4 jo4Var2 = ko4Var.s;
+                    jo4Var2.b = false;
+                    jo4Var2.a();
+                    break;
+                }
                 break;
         }
     }

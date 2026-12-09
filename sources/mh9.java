@@ -1,45 +1,57 @@
 // default package
 
-import android.os.Looper;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mh9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nh9 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class mh9 extends cu5 {
+    public static final mh9 e = new mh9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public /* synthetic */ mh9(nh9 nh9Var, byte b) {
-        this.a = b;
-        this.b = nh9Var;
+    public mh9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nh9 nh9Var = this.b;
-        switch (b) {
-            case 0:
-                q97 q97Var = nh9Var.x;
-                mh9 mh9Var = nh9Var.s;
-                if (mh9Var != null) {
-                    nh9Var.cancelRunnable(mh9Var);
-                    nh9Var.s = null;
-                }
-                nh9Var.cancelRunnable(q97Var);
-                nh9Var.postRunnable(q97Var);
-                break;
-            case 1:
-                nh9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            default:
-                nh9Var.s = null;
-                nh9Var.x.run();
-                break;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        p5f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // cu5, wt5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // wt5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // wt5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // wt5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // wt5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

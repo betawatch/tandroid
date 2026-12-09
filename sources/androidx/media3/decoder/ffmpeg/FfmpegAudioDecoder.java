@@ -5,9 +5,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class FfmpegAudioDecoder extends nta {
+public final class FfmpegAudioDecoder extends kua {
     public static final byte[] z = {102, 76, 97, 67};
     public final String r;
     public final byte[] s;
@@ -27,18 +27,18 @@ public final class FfmpegAudioDecoder extends nta {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public FfmpegAudioDecoder(int i, or4 or4Var, boolean z2) {
-        super(new wb3[16], new SimpleDecoderOutputBuffer[16]);
+    public FfmpegAudioDecoder(int i, ur4 ur4Var, boolean z2) {
+        super(new bc3[16], new SimpleDecoderOutputBuffer[16]);
         byte[] bArr;
         int i2;
         byte[] bArr2;
         String str = FfmpegLibrary.a;
-        or4Var.t.getClass();
-        String str2 = or4Var.t;
+        ur4Var.t.getClass();
+        String str2 = ur4Var.t;
         String a = FfmpegLibrary.a(str2);
         a.getClass();
         this.r = a;
-        List list = or4Var.w;
+        List list = ur4Var.w;
         char c = 65535;
         switch (str2.hashCode()) {
             case -1003765268:
@@ -79,12 +79,12 @@ public final class FfmpegAudioDecoder extends nta {
                 byte[] bArr5 = (byte[]) list.get(1);
                 byte[] bArr6 = new byte[bArr4.length + bArr5.length + 6];
                 bArr6[0] = (byte) (bArr4.length >> 8);
-                bArr6[1] = (byte) (bArr4.length & yt7.d4);
+                bArr6[1] = (byte) (bArr4.length & dv7.d4);
                 System.arraycopy(bArr4, 0, bArr6, 2, bArr4.length);
                 bArr6[bArr4.length + 2] = 0;
                 bArr6[bArr4.length + 3] = 0;
                 bArr6[bArr4.length + 4] = (byte) (bArr5.length >> 8);
-                bArr6[bArr4.length + 5] = (byte) (bArr5.length & yt7.d4);
+                bArr6[bArr4.length + 5] = (byte) (bArr5.length & dv7.d4);
                 System.arraycopy(bArr5, 0, bArr6, bArr4.length + 6, bArr5.length);
                 bArr = bArr6;
                 break;
@@ -148,7 +148,7 @@ public final class FfmpegAudioDecoder extends nta {
         this.s = bArr;
         this.t = z2 ? (byte) 4 : (byte) 2;
         this.u = z2 ? 131070 : 65535;
-        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, z2, or4Var.P, or4Var.N);
+        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, z2, ur4Var.P, ur4Var.N);
         this.v = ffmpegInitialize;
         if (ffmpegInitialize == 0) {
             throw new FfmpegDecoderException("Initialization failed.");
@@ -172,7 +172,7 @@ public final class FfmpegAudioDecoder extends nta {
         this.u = i;
         ByteBuffer byteBuffer = simpleDecoderOutputBuffer.b;
         byteBuffer.getClass();
-        u4f.f(i >= byteBuffer.limit());
+        p5f.f(i >= byteBuffer.limit());
         ByteBuffer order = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
         int position = byteBuffer.position();
         byteBuffer.position(0);
@@ -183,24 +183,24 @@ public final class FfmpegAudioDecoder extends nta {
         return order;
     }
 
-    @Override // nta
-    public final wb3 f() {
-        return new wb3(2, FfmpegLibrary.b());
+    @Override // kua
+    public final bc3 f() {
+        return new bc3(2, FfmpegLibrary.b());
     }
 
-    @Override // rb3
+    @Override // wb3
     public final String getName() {
         return "ffmpeg" + FfmpegLibrary.c() + "-" + this.r;
     }
 
-    @Override // nta
-    public final ub3 h(Throwable th) {
+    @Override // kua
+    public final zb3 h(Throwable th) {
         return new FfmpegDecoderException("Unexpected decode error", th);
     }
 
-    @Override // nta
-    public final ub3 i(wb3 wb3Var, yb3 yb3Var, boolean z2) {
-        SimpleDecoderOutputBuffer simpleDecoderOutputBuffer = (SimpleDecoderOutputBuffer) yb3Var;
+    @Override // kua
+    public final zb3 i(bc3 bc3Var, dc3 dc3Var, boolean z2) {
+        SimpleDecoderOutputBuffer simpleDecoderOutputBuffer = (SimpleDecoderOutputBuffer) dc3Var;
         if (z2) {
             long ffmpegReset = ffmpegReset(this.v, this.s);
             this.v = ffmpegReset;
@@ -208,10 +208,10 @@ public final class FfmpegAudioDecoder extends nta {
                 return new FfmpegDecoderException("Error resetting (see logcat).");
             }
         }
-        ByteBuffer byteBuffer = wb3Var.c;
-        String str = dkc.a;
+        ByteBuffer byteBuffer = bc3Var.c;
+        String str = wkc.a;
         int limit = byteBuffer.limit();
-        long j = wb3Var.e;
+        long j = bc3Var.e;
         int i = this.u;
         simpleDecoderOutputBuffer.timeUs = j;
         ByteBuffer byteBuffer2 = simpleDecoderOutputBuffer.b;
@@ -237,9 +237,9 @@ public final class FfmpegAudioDecoder extends nta {
             this.y = ffmpegGetSampleRate(this.v);
             if (this.y == 0 && "alac".equals(this.r)) {
                 this.s.getClass();
-                r48 r48Var = new r48(this.s);
-                r48Var.N(this.s.length - 4);
-                this.y = r48Var.E();
+                z58 z58Var = new z58(this.s);
+                z58Var.N(this.s.length - 4);
+                this.y = z58Var.E();
             }
             this.w = true;
         }
@@ -250,7 +250,7 @@ public final class FfmpegAudioDecoder extends nta {
         return null;
     }
 
-    @Override // nta, rb3
+    @Override // kua, wb3
     public final void release() {
         super.release();
         ffmpegRelease(this.v);

@@ -1,15 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface ox7 {
-    ox7 a(yd4 yd4Var, Object obj);
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-    ox7 d(yd4 yd4Var, boolean z);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ox7 implements Runnable {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ow7 d;
+    public final /* synthetic */ int e;
 
-    ox7 e(yd4 yd4Var, int i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ox7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, ow7 ow7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = ow7Var;
+        this.e = i2;
+    }
 
-    ox7 f(yd4 yd4Var, double d);
-
-    ox7 g(yd4 yd4Var, long j);
+    @Override // java.lang.Runnable
+    public final void run() {
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
+            }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
+        } else {
+            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+        }
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
+    }
 }

@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class cnf extends xrf {
-    private static final cnf zzb;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private fsf zzg = ttf.d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        cnf cnfVar = new cnf();
-        zzb = cnfVar;
-        xrf.e(cnf.class, cnfVar);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class cnf extends c4 {
+    public static final Parcelable.Creator<cnf> CREATOR = new ydf((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final vze c;
+
+    public cnf(int i, ArrayList arrayList, vze vzeVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = vzeVar;
     }
 
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", fnf.class});
-        }
-        if (i2 == 3) {
-            return new cnf();
-        }
-        if (i2 == 4) {
-            return new ylf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.p(parcel, 2, this.b);
+        r7f.k(parcel, 3, this.c, i);
+        r7f.s(parcel, r);
     }
 }

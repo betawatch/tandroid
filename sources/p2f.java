@@ -1,18 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class p2f implements nx7 {
-    public static final p2f a = new p2f();
+public final class p2f extends yfe {
+    private static final p2f zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private hze zzg;
+    private tze zzh;
 
     static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+        p2f p2fVar = new p2f();
+        zzb = p2fVar;
+        yfe.k(p2f.class, p2fVar);
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(p2f p2fVar, ave aveVar) {
+        p2fVar.zzf = aveVar;
+        p2fVar.zze = 2;
+    }
+
+    public static /* synthetic */ void o(p2f p2fVar, awe aweVar) {
+        p2fVar.zzf = aweVar;
+        p2fVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(p2f p2fVar, qxe qxeVar) {
+        qxeVar.getClass();
+        p2fVar.zzf = qxeVar;
+        p2fVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(p2f p2fVar, hze hzeVar) {
+        hzeVar.getClass();
+        p2fVar.zzg = hzeVar;
+        p2fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(p2f p2fVar, v3f v3fVar) {
+        p2fVar.zzf = v3fVar;
+        p2fVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(p2f p2fVar, k4f k4fVar) {
+        p2fVar.zzf = k4fVar;
+        p2fVar.zze = 4;
+    }
+
+    public static h2f t() {
+        return (h2f) zzb.f();
+    }
+
+    @Override // yfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qoe(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", ave.class, awe.class, k4f.class, rye.class, "zzh", qxe.class, v3f.class});
+        }
+        if (i2 == 3) {
+            return new p2f();
+        }
+        if (i2 == 4) {
+            return new h2f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

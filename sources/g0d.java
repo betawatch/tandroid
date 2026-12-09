@@ -1,35 +1,30 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class g0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ fkc c;
+public final class g0d extends FrameLayout {
+    public final /* synthetic */ j0d a;
 
-    public /* synthetic */ g0d(WalletEngine2 walletEngine2, fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = fkcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g0d(j0d j0dVar, Context context) {
+        super(context);
+        this.a = j0dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fkc fkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(fkcVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(fkcVar);
-                break;
-            default:
-                walletEngine2.lambda$balance$17(fkcVar);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        c3d c3dVar = this.a.j;
+        c3dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (c3dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

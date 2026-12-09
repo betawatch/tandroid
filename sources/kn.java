@@ -1,19 +1,42 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class kn extends Paint {
-    public final nvb a;
-    public final yl b;
+public final /* synthetic */ class kn implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Spanned b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kn(View view, nvb nvbVar) {
-        super(3);
-        n63 n63Var = n63.h;
-        this.a = nvbVar;
-        this.b = new yl(view, 320L, n63Var);
+    public /* synthetic */ kn(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((im2) obj2);
+                spanStart2 = spanned.getSpanStart((im2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((uub) obj2);
+                spanStart2 = spanned.getSpanStart((uub) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((as9) obj2);
+                spanStart2 = spanned.getSpanStart((as9) obj);
+                break;
+        }
+        return spanStart - spanStart2;
     }
 }

@@ -1,10 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class w21 extends z31 {
-    @Override // z31
-    public final z31 j() {
-        return this;
+public final class w21 extends FrameLayout {
+    public final /* synthetic */ x21 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w21(x21 x21Var, Context context) {
+        super(context);
+        this.a = x21Var;
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        x21 x21Var = this.a;
+        super.removeView(view);
+        try {
+            x21Var.dismiss();
+        } catch (Exception unused) {
+        }
+        e41.h(x21Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        x21 x21Var = this.a;
+        WindowManager.LayoutParams layoutParams = x21Var.b;
+        if (layoutParams == null) {
+            return;
+        }
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
+        }
+        x21Var.getWindow().setAttributes(layoutParams);
     }
 }

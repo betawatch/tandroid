@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sac implements q36, p36 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ fkc c;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-    public /* synthetic */ sac(fkc fkcVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = fkcVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class sac extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ cr5 a;
+
+    public sac(cr5 cr5Var) {
+        this.a = cr5Var;
     }
 
-    @Override // q36
-    public final void a(String str) {
-        jbc.y0(this.a, str, this.b, this.c);
-    }
-
-    @Override // p36
-    public final void n(Exception exc) {
-        jbc.y0(this.a, "en", this.b, this.c);
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        cr5 cr5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, cr5Var.a, cr5Var.b, Shader.TileMode.CLAMP);
     }
 }

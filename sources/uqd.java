@@ -1,45 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class uqd {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+import com.google.android.gms.common.api.Status;
 
-    public static boolean a(hd3 hd3Var) {
-        r48 r48Var = new r48(8);
-        int i = t4d.a(hd3Var, r48Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
-        }
-        hd3Var.d(r48Var.a, 0, 4, false);
-        r48Var.N(0);
-        int m = r48Var.m();
-        if (m == 1463899717) {
-            return true;
-        }
-        vnd.c("WavHeaderReader", "Unsupported form type: " + m);
-        return false;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class uqd implements em9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
+
+    public /* synthetic */ uqd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
-    public static t4d b(int i, hd3 hd3Var, r48 r48Var) {
-        t4d a2 = t4d.a(hd3Var, r48Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
-            }
-            f10.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
-            }
-            if (j2 > 2147483647L) {
-                throw u48.d("Chunk is too large (~2GB+) to skip; id: " + i2);
-            }
-            hd3Var.l((int) j2, false);
-            a2 = t4d.a(hd3Var, r48Var);
-        }
+    @Override // em9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

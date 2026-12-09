@@ -1,14 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class jxd {
-    public static final eb4 a;
-    public static final eb4[] b;
+import java.util.concurrent.Executor;
 
-    static {
-        eb4 eb4Var = new eb4("register", -1, 1L, true);
-        a = eb4Var;
-        b = new eb4[]{eb4Var, new eb4("unregister", -1, 1L, true)};
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class jxd {
+    public static final jxd d = new jxd();
+    public final Runnable a;
+    public final Executor b;
+    public jxd c;
+
+    public jxd() {
+        this.a = null;
+        this.b = null;
+    }
+
+    public jxd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

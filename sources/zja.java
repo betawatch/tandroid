@@ -1,47 +1,10 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class zja {
-    public final y11 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-
-    public zja(y11 y11Var) {
-        this.a = y11Var;
-    }
-
-    public final void a(RectF rectF) {
-        y11 y11Var = this.a;
-        if (y11Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (y11Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
-        }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public abstract class zja {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

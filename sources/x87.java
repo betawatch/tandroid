@@ -1,194 +1,129 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class x87 {
-    public static final char[] a;
+public final class x87 implements x63 {
+    public static final pt2 b = new pt2(new m61(new y41((byte) 14), rq7.b), new m61(new y41((byte) 15), rq7.c));
+    public final ArrayList a = new ArrayList();
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                b(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                b(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        a(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            r61 r61Var = r61.c;
-            sb.append(p8f.a(new r61(((String) obj).getBytes(yv5.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof r61) {
-            sb.append(": \"");
-            sb.append(p8f.a((r61) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof hy4) {
-            sb.append(" {");
-            c((hy4) obj, sb, i + 2);
-            sb.append("\n");
-            a(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        int i3 = i + 2;
-        b(sb, i3, "key", entry.getKey());
-        b(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        a(i, sb);
-        sb.append("}");
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
-    
-        r13 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
-    
-        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
-    
-        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void c(hy4 hy4Var, StringBuilder sb, int i) {
-        int i2;
-        boolean booleanValue;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = hy4Var.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
+    @Override // x63
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
         while (true) {
-            i2 = 3;
-            if (i3 >= length) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
                 break;
             }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
+            long j3 = ((y63) arrayList.get(i)).b;
+            long j4 = ((y63) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
+            } else {
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
+            }
+        }
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override // x63
+    public final boolean b(y63 y63Var, long j) {
+        long j2 = y63Var.b;
+        p5f.f(j2 != -9223372036854775807L);
+        p5f.f(y63Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < y63Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((y63) arrayList.get(size)).b) {
+                arrayList.add(size + 1, y63Var);
+                return z;
+            }
+        }
+        arrayList.add(0, y63Var);
+        return z;
+    }
+
+    @Override // x63
+    public final cu5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((y63) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    y63 y63Var = (y63) arrayList.get(i);
+                    if (j >= y63Var.b && j < y63Var.d) {
+                        arrayList2.add(y63Var);
+                    }
+                    if (j < y63Var.b) {
+                        break;
                     }
                 }
-            }
-            i3++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                b(sb, i, gu2.m(4, 0, substring), hy4.e(method2, hy4Var, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                b(sb, i, gu2.m(3, 0, substring), hy4.e(method, hy4Var, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object e = hy4.e(method4, hy4Var, new Object[0]);
-                    if (method5 == null) {
-                        booleanValue = true;
-                        if (e instanceof Boolean) {
-                            equals = !((Boolean) e).booleanValue();
-                        } else if (!(e instanceof Integer)) {
-                            if (!(e instanceof Float)) {
-                                if (!(e instanceof Double)) {
-                                    equals = e instanceof String ? e.equals("") : e instanceof r61 ? e.equals(r61.c) : !(e instanceof p3) ? false : false;
-                                }
-                            }
-                        }
-                        if (equals) {
-                            booleanValue = false;
-                        }
-                    } else {
-                        booleanValue = ((Boolean) hy4.e(method5, hy4Var, new Object[0])).booleanValue();
-                    }
-                    if (booleanValue) {
-                        b(sb, i, substring, e);
-                    }
+                mh9 w = cu5.w(b, arrayList2);
+                zt5 p = cu5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((y63) w.get(i2)).a);
                 }
+                return p.f();
             }
-            i2 = 3;
         }
-        ohc ohcVar = hy4Var.unknownFields;
-        if (ohcVar != null) {
-            for (int i4 = 0; i4 < ohcVar.a; i4++) {
-                b(sb, i, String.valueOf(ohcVar.b[i4] >>> 3), ohcVar.c[i4]);
+        au5 au5Var = cu5.b;
+        return mh9.e;
+    }
+
+    @Override // x63
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // x63
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
+        }
+        if (j < ((y63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((y63) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((y63) arrayList.get(i)).b;
+            long j4 = ((y63) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
+                    break;
+                }
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
             }
+        }
+        return j2;
+    }
+
+    @Override // x63
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            long j2 = ((y63) arrayList.get(i)).b;
+            if (j > j2 && j > ((y63) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
         }
     }
 }

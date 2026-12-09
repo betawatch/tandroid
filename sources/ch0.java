@@ -1,87 +1,123 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ch0 implements v21 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ch0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public /* synthetic */ ch0(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-    }
-
-    @Override // v21
-    public final boolean a() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // v21
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override // v21
-    public final void c(z31 z31Var) {
-        byte b = this.a;
-    }
-
-    @Override // v21
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // v21
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return ul.n;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ch0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (tw5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        m2f.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        pb5.i();
+                        break;
                 }
-                return 0;
-            default:
-                return eVar.getBottomInset();
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[fze.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            jh6.j(bh4.n(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
         }
     }
 
-    @Override // v21
-    public final boolean f(int i) {
-        byte b = this.a;
-        return false;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ch0)) {
+            return false;
+        }
+        ch0 ch0Var = (ch0) obj;
+        return this.h == ch0Var.h && Arrays.equals(this.b, ch0Var.b);
     }
 
-    @Override // v21
-    public final void g(z31 z31Var) {
-        byte b = this.a;
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
     }
 
-    @Override // v21
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
+    public final String toString() {
+        return this.a;
     }
 
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(z31 z31Var) {
-    }
-
-    private final void l(z31 z31Var) {
-    }
-
-    private final void m(z31 z31Var) {
-    }
-
-    private final void n(z31 z31Var) {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ch0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                jh6.j(t8f.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                jh6.j(t8f.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
+        }
     }
 }

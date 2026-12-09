@@ -1,63 +1,48 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fd1 {
-    public final int a;
-    public final Drawable b;
-    public final z51 c;
-    public final zm d;
-    public final zm e;
-    public final RectF f;
-    public String g;
-    public hsb h;
-    public hsb i;
-    public float j;
-    public boolean k;
-    public final /* synthetic */ gd1 l;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fd1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wjb b;
 
-    public fd1(gd1 gd1Var, int i) {
-        this.l = gd1Var;
-        this.c = new z51(gd1Var);
-        n63 n63Var = n63.h;
-        this.d = new zm(gd1Var, 0L, 260L, n63Var);
-        this.e = new zm(gd1Var, 0L, 260L, n63Var);
-        this.f = new RectF();
-        this.a = i;
-        this.b = gd1Var.getContext().getResources().getDrawable(i < 0 ? R.drawable.caption_arrow_up : R.drawable.caption_arrow_down).mutate();
+    public /* synthetic */ fd1(wjb wjbVar, byte b) {
+        this.a = b;
+        this.b = wjbVar;
     }
 
-    public final float a() {
-        float M = ul.M(30.0f);
-        int i = this.a;
-        gd1 gd1Var = this.l;
-        if (i < 0) {
-            float f = M / 2.0f;
-            return Math.max(ul.M(8.0f) + f, (gd1Var.h - ul.M(8.0f)) - f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wjb wjbVar = this.b;
+        switch (b) {
+            case 0:
+                wjbVar.n();
+                break;
+            case 1:
+                wjbVar.K0 = false;
+                wjbVar.L0 = TLObject.FLAG_31;
+                wjbVar.invalidate();
+                wjbVar.S0.setVisibility(0);
+                wjbVar.T0.setVisibility(0);
+                break;
+            default:
+                gkb gkbVar = wjbVar.S1;
+                vjb vjbVar = gkbVar.Y0;
+                if (vjbVar != null) {
+                    vjbVar.P = false;
+                    vjbVar.b();
+                    vjb vjbVar2 = gkbVar.Y0;
+                    vjbVar2.m(0L);
+                    y0c y0cVar = vjbVar2.G;
+                    if (y0cVar != null) {
+                        y0cVar.setProgress(0L);
+                        break;
+                    }
+                }
+                break;
         }
-        return (M / 2.0f) + gd1Var.n + ul.M(8.0f);
-    }
-
-    public final void b(String str) {
-        hsb hsbVar;
-        if (TextUtils.equals(str, this.g)) {
-            return;
-        }
-        this.g = str;
-        gd1 gd1Var = this.l;
-        if (str == null) {
-            hsbVar = null;
-        } else {
-            hsb hsbVar2 = new hsb(str, 14.0f, ul.o());
-            hsbVar2.p = f10.d(110.0f, gd1Var.getWidth(), ul.M(40.0f));
-            hsbVar = hsbVar2;
-        }
-        this.h = hsbVar;
-        gd1Var.invalidate();
     }
 }

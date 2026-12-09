@@ -1,37 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class uf6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fg6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ wf6 b;
 
-    public /* synthetic */ uf6(fg6 fg6Var, int i, byte b) {
+    public /* synthetic */ uf6(wf6 wf6Var, byte b) {
         this.a = b;
-        this.b = fg6Var;
-        this.c = i;
+        this.b = wf6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        nm8 nm8Var;
+        LaunchActivity launchActivity;
         byte b = this.a;
-        int i = this.c;
-        fg6 fg6Var = this.b;
+        wf6 wf6Var = this.b;
         switch (b) {
             case 0:
-                fg6Var.P = false;
-                fg6Var.j(i);
-                break;
-            case 1:
-                fg6Var.P = false;
-                fg6Var.j(i);
-                break;
-            case 2:
-                fg6Var.Z0(i, null, true, null);
+                nm8 nm8Var2 = wf6Var.a;
+                if (nm8Var2 != null) {
+                    nm8Var2.e();
+                    break;
+                }
                 break;
             default:
-                fg6Var.Z0(i, null, true, null);
+                zkb zkbVar = wf6Var.c;
+                if (zkbVar != null && wf6Var.U() && (nm8Var = wf6Var.a) != null && nm8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    zkbVar.S();
+                    break;
+                }
                 break;
         }
     }

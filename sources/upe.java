@@ -1,30 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class upe extends c4 {
-    public static final Parcelable.Creator<upe> CREATOR = new tbe((byte) 26);
-    public final int a;
-    public final int b;
-    public final byte[] c;
+public final class upe implements sy7 {
+    public static final upe a = new upe();
+    public static final ce4 b = new ce4("maxMs", k10.n(kwb.p(dwd.class, new xtd(1))));
+    public static final ce4 c = new ce4("minMs", k10.n(kwb.p(dwd.class, new xtd(2))));
+    public static final ce4 d = new ce4("avgMs", k10.n(kwb.p(dwd.class, new xtd(3))));
+    public static final ce4 e = new ce4("firstQuartileMs", k10.n(kwb.p(dwd.class, new xtd(4))));
+    public static final ce4 f = new ce4("medianMs", k10.n(kwb.p(dwd.class, new xtd(5))));
+    public static final ce4 g = new ce4("thirdQuartileMs", k10.n(kwb.p(dwd.class, new xtd(6))));
 
-    public upe(int i, int i2, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = bArr;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u6f.c(parcel, 3, this.c);
-        u6f.s(parcel, r);
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        zgf zgfVar = (zgf) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, zgfVar.a);
+        ty7Var.a(c, zgfVar.b);
+        ty7Var.a(d, zgfVar.c);
+        ty7Var.a(e, zgfVar.d);
+        ty7Var.a(f, zgfVar.e);
+        ty7Var.a(g, zgfVar.f);
     }
 }

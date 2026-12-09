@@ -1,29 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class rua extends m2c {
+    public final short c;
+    public final short d;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class rua extends FrameLayout {
-    public final nua a;
-    public final View b;
-
-    public rua(Context context, nvb nvbVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, n0f.o(-1, -1));
-        qwb.h(svb.h5, nvbVar, view);
-        nua nuaVar = new nua(context, nvbVar);
-        this.a = nuaVar;
-        addView(nuaVar, n0f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        qwb.Z(this, getContext(), R.drawable.greydivider_top, svb.b7);
+    public rua(m2c m2cVar, int i, int i2) {
+        super(m2cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    public void setCallBack(mua muaVar) {
-        this.a.setCallback(muaVar);
+    @Override // m2c
+    public final void a(zk0 zk0Var, byte[] bArr) {
+        zk0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

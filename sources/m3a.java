@@ -1,51 +1,53 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class m3a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ l3a a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Reaction c;
-    public final /* synthetic */ wd[] d;
-    public final /* synthetic */ View e;
+public final /* synthetic */ class m3a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p3a b;
 
-    public m3a(l3a l3aVar, int i, TLRPC.Reaction reaction, wd[] wdVarArr, View view) {
-        this.a = l3aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = wdVarArr;
-        this.e = view;
+    public /* synthetic */ m3a(p3a p3aVar, byte b) {
+        this.a = b;
+        this.b = p3aVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p3a p3aVar = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = ml7.a0(p3aVar.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        n3a n3aVar = new n3a();
+                        n3aVar.a = queryFinalized.stringValue(0);
+                        n3aVar.b = queryFinalized.intValue(1);
+                        arrayList.add(n3aVar);
+                        hashMap.put(n3aVar.a, n3aVar);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new bs7((byte) 23));
+                    bm.f3(new zt9(p3aVar, arrayList, hashMap, (byte) 9));
+                    break;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    ml7.a0(p3aVar.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                }
         }
-        l3a l3aVar = this.a;
-        String obj = l3aVar.getText().toString();
-        if (obj.length() > 12) {
-            ul.B3(l3aVar);
-            return true;
-        }
-        qh7.s1(this.b).x4(wb9.d(this.c), obj);
-        wd[] wdVarArr = this.d;
-        wd wdVar = wdVarArr[0];
-        if (wdVar != null) {
-            wdVar.dismiss();
-        }
-        if (wdVarArr[0] == r3a.I) {
-            r3a.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
     }
 }

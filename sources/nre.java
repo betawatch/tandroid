@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class nre {
-    public static final void a(bc1 bc1Var, bz2 bz2Var, boolean z) {
-        Object r = bc1Var.r();
-        Throwable f = bc1Var.f(r);
-        Object il9Var = f != null ? new il9(f) : bc1Var.g(r);
-        if (!z) {
-            bz2Var.resumeWith(il9Var);
-            return;
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        bz2Var.getClass();
-        fr3 fr3Var = (fr3) bz2Var;
-        cz2 cz2Var = fr3Var.e;
-        Object obj = fr3Var.h;
-        oz2 context = cz2Var.getContext();
-        Object c = qqd.c(context, obj);
-        ugc c2 = c != qqd.a ? jme.c(cz2Var, context, c) : null;
-        try {
-            cz2Var.resumeWith(il9Var);
-            if (c2 == null || c2.S()) {
-                qqd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                qqd.a(context, c);
-            }
-            throw th;
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
         }
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
+        }
+        if (bool2.booleanValue()) {
+            return !j5f.a() || Build.VERSION.SDK_INT >= 30;
+        }
+        return false;
     }
 }

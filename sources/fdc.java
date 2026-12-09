@@ -1,30 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fdc implements jua {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ gdc c;
-
-    public fdc(gdc gdcVar) {
-        this.c = gdcVar;
-    }
-
-    @Override // jua
-    public final void M(int i, boolean z) {
-        if (this.a == i && this.b == z) {
-            return;
-        }
-        this.a = i;
-        this.b = z;
-        if (i > ul.M(20.0f)) {
-            gdc gdcVar = this.c;
-            if (gdcVar.U) {
-                return;
-            }
-            gdcVar.e0.p0 = false;
-            gdcVar.U = true;
-        }
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fdc {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

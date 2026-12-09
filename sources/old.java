@@ -1,33 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class old extends er2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ gr2 h;
+import j$.util.Objects;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ old(gr2 gr2Var, byte b) {
-        super(gr2Var, (char) 0);
-        this.f = b;
-        this.h = gr2Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class old extends ykd {
+    public static final old w = new old(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public old(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // er2
-    public final Object b(int i) {
-        byte b = this.f;
-        gr2 gr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = gr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new omd(gr2Var, i);
-            default:
-                Object[] objArr2 = gr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        kif.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // gdd
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override // gdd
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // gdd
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // ykd, gdd
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

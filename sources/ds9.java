@@ -1,125 +1,238 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ds9 extends MetricAffectingSpan {
-    public final gs9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
-    public int e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ds9 extends xr9 {
+    public final TL_iv.pageBlockDetails Z;
+    public final at9 a0;
+    public final at9[] b0;
+    public final AnimatedArrowDrawable c0;
+    public final Paint d0;
+    public e61 e0;
+    public boolean f0;
+    public float g0;
+    public float h0;
 
-    public ds9(gs9 gs9Var, int i, boolean z) {
-        this.a = gs9Var;
-        this.b = i;
-        this.c = z;
+    public ds9(bt9 bt9Var, Rect rect, int i, TL_iv.pageBlockDetails pageblockdetails, SpannableStringBuilder spannableStringBuilder) {
+        super(bt9Var, rect, i);
+        this.d0 = new Paint(1);
+        this.Z = pageblockdetails;
+        at9 at9Var = new at9(bt9Var, spannableStringBuilder, k10.d(16.0f, this.c - bm.M(53.0f), 0));
+        this.a0 = at9Var;
+        this.b0 = new at9[]{at9Var};
+        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(nwb.w0(bt9Var.D() ? nwb.tl : nwb.sl, bt9Var.D));
+        this.c0 = animatedArrowDrawable;
+        animatedArrowDrawable.setAnimationProgress(pageblockdetails.open ? 0.0f : 1.0f);
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface p1;
-        int M;
-        int w0;
-        int i = this.b;
-        int i2 = i & 15;
-        if (i2 == 8) {
-            p1 = Typeface.MONOSPACE;
-        } else if (i2 == 11) {
-            p1 = ul.o();
-        } else if (i2 >= 1 && i2 <= 6) {
-            p1 = TLObject.hasFlag(i, 32) ? ul.p1("fonts/rmediumitalic.ttf") : ul.o();
-        } else if (TLObject.hasFlag(i, 256)) {
-            p1 = Typeface.MONOSPACE;
-        } else {
-            boolean hasFlag = TLObject.hasFlag(i, 16);
-            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
-            p1 = hasFlag ? z ? ul.p1("fonts/rmediumitalic.ttf") : ul.o() : z ? ul.p1("fonts/ritalic.ttf") : null;
+    @Override // xr9
+    public final void B(int i, Rect rect) {
+        int i2 = (int) this.P;
+        Rect rect2 = this.b;
+        int i3 = i2 + rect2.top;
+        int i4 = rect2.left;
+        bt9 bt9Var = this.a;
+        rect.set(i4 - bt9Var.S, i3, (bt9Var.C + bt9Var.T) - rect2.right, j0() + i3);
+    }
+
+    @Override // xr9
+    public final int D() {
+        return 1;
+    }
+
+    @Override // xr9
+    public final CharSequence E() {
+        return kh6.M0(this.Z.open ? 2131754878 : 2131754888, null);
+    }
+
+    @Override // xr9
+    public final CharSequence F(int i) {
+        StaticLayout staticLayout = this.a0.b;
+        CharSequence i0 = staticLayout != null ? xr9.i0(staticLayout.getText()) : null;
+        return TextUtils.concat(kh6.M0(2131753972, null), ", ", kh6.M0(this.Z.open ? 2131754878 : 2131754888, null), TextUtils.isEmpty(i0) ? "" : TextUtils.concat(", ", i0));
+    }
+
+    @Override // xr9
+    public final int J() {
+        Rect rect = this.b;
+        return j0() + rect.top + rect.bottom;
+    }
+
+    @Override // xr9
+    public final int K() {
+        return L();
+    }
+
+    @Override // xr9
+    public final int L() {
+        Rect rect = this.b;
+        return bm.M(16.0f) + this.a0.r() + bm.M(53.0f) + rect.left + rect.right;
+    }
+
+    @Override // xr9
+    public final zub[] M() {
+        return this.b0;
+    }
+
+    @Override // xr9
+    public final void U() {
+        this.a0.k(this.Y);
+    }
+
+    @Override // xr9
+    public final boolean V(int i, View view) {
+        k0();
+        return true;
+    }
+
+    @Override // xr9
+    public final void W() {
+        this.a0.h(this.Y);
+    }
+
+    @Override // xr9
+    public final void X(Canvas canvas) {
+        e61 e61Var = this.e0;
+        float a = e61Var != null ? e61Var.a(0.02f) : 1.0f;
+        bt9 bt9Var = this.a;
+        float f = -bt9Var.S;
+        int i = bt9Var.C + bt9Var.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (a != 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, (f + f2) / 2.0f, j0() / 2.0f);
         }
-        if (p1 != null) {
-            textPaint.setTypeface(p1);
+        int w0 = nwb.w0(bt9Var.D() ? nwb.tl : nwb.sl, bt9Var.D);
+        AnimatedArrowDrawable animatedArrowDrawable = this.c0;
+        animatedArrowDrawable.a.setColor(w0);
+        animatedArrowDrawable.invalidateSelf();
+        canvas.save();
+        canvas.translate(bm.O(22.6f) + f, bm.O(21.66f));
+        animatedArrowDrawable.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(bm.M(53.0f) + f, bm.M(14.0f));
+        at9 at9Var = this.a0;
+        at9Var.d(canvas, at9Var.T);
+        canvas.restore();
+        if (a != 1.0f) {
+            canvas.restore();
         }
-        int i3 = fma.R0;
-        if (i2 != 14 || !this.d) {
-            switch (i2) {
-                case 1:
-                    M = ul.M(i3 + 4);
-                    break;
-                case 2:
-                    M = ul.M(i3 + 2);
-                    break;
-                case 3:
-                    M = ul.M(i3 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    M = ul.M(i3);
-                    break;
-                case 7:
-                case 13:
-                    M = ul.M(i3 - 2);
-                    break;
-                case 8:
-                    int i4 = i3 - 2;
-                    M = ul.M(Math.max(Math.min(10, i4), i4 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    M = ul.M(i3 - 2);
-                    break;
-                case 10:
-                    M = ul.M(i3 - 2);
-                    break;
-                case 14:
-                    M = ul.M(Math.max(8, i3 - 2));
-                    break;
-                case 15:
-                    M = ul.M(i3 - 2);
-                    break;
-                default:
-                    M = ul.M(i3);
-                    break;
+        if (this.Z.open || bt9Var.s) {
+            return;
+        }
+        int w02 = nwb.w0(bt9Var.D() ? nwb.vl : nwb.ul, bt9Var.D);
+        Paint paint = this.d0;
+        paint.setColor(w02);
+        canvas.drawRect(f, j0() - 1.0f, f2, j0(), paint);
+    }
+
+    @Override // xr9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        bt9 bt9Var = this.a;
+        if (actionMasked == 0) {
+            this.f0 = true;
+            e61 e61Var = this.e0;
+            if (e61Var == null && (view = bt9Var.Q) != null) {
+                e61Var = new e61(view);
+                this.e0 = e61Var;
             }
-        } else {
-            M = ul.M(i3);
+            if (e61Var != null) {
+                e61Var.c(true);
+            }
+            return true;
         }
-        if (TLObject.hasFlag(i, 6144)) {
-            M -= ul.M(4.0f);
-        }
-        textPaint.setTextSize(M);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
-            if (i2 != 8) {
-                gs9 gs9Var = this.a;
-                if (i2 == 11) {
-                    w0 = svb.w0(gs9Var.D() ? svb.Tb : svb.Nd, gs9Var.D);
-                } else if (i2 == 10) {
-                    w0 = svb.r1(0.5f, svb.w0(gs9Var.D() ? svb.Wc : svb.Vc, gs9Var.D));
-                } else {
-                    w0 = svb.w0(gs9Var.D() ? svb.Wc : svb.Vc, gs9Var.D);
+        if (actionMasked != 1) {
+            if (actionMasked == 3) {
+                this.f0 = false;
+                e61 e61Var2 = this.e0;
+                if (e61Var2 != null) {
+                    e61Var2.c(false);
                 }
-                textPaint.setColor(w0);
             }
+            return this.f0;
         }
-        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
-            textPaint.baselineShift -= ul.M(6.0f);
-        } else if (TLObject.hasFlag(i, 2048)) {
-            textPaint.baselineShift = ul.M(2.0f) + textPaint.baselineShift;
+        if (!this.f0) {
+            return false;
         }
+        this.f0 = false;
+        e61 e61Var3 = this.e0;
+        if (e61Var3 != null) {
+            e61Var3.c(false);
+        }
+        View view2 = bt9Var.Q;
+        if (view2 != null) {
+            view2.playSoundEffect(0);
+        }
+        k0();
+        return true;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // xr9
+    public final void a0(int i, int i2, int i3) {
+        this.V = i;
+        this.W = i2;
+        this.X = i3;
+        int M = bm.M(53.0f) + (i - this.a.S);
+        at9 at9Var = this.a0;
+        at9Var.c = M - at9Var.f;
+        at9Var.d = bm.M(14.0f) + i2;
+        at9Var.e = i3;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    public final int j0() {
+        return j07.e(12.66f, this.a0.b.getHeight() + bm.M(14.0f), bm.M(27.82f));
+    }
+
+    public final void k0() {
+        bt9 bt9Var = this.a;
+        bt9Var.W();
+        TL_iv.pageBlockDetails pageblockdetails = this.Z;
+        boolean z = pageblockdetails.open;
+        pageblockdetails.open = !z;
+        this.c0.a(!z ? 0.0f : 1.0f);
+        bt9Var.s = true;
+        bt9Var.P();
+        View view = bt9Var.Q;
+        if (view != null) {
+            view.invalidate();
+        }
+        vd2 vd2Var = bt9Var.E;
+        pd2 pd2Var = bt9Var.F;
+        if (vd2Var == null || pd2Var == null) {
+            return;
+        }
+        pd2Var.u1(vd2Var, true, true);
+    }
+
+    @Override // xr9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        xr9.n(spannableStringBuilder, this.a0, this.b0);
+    }
+
+    @Override // xr9
+    public final boolean v(CharacterStyle characterStyle, int i, pr9 pr9Var) {
+        if (!this.a0.o(characterStyle, pr9Var)) {
+            return false;
+        }
+        Rect rect = this.b;
+        pr9Var.e = (bm.M(53.0f) + (rect.left - this.a.S)) - r0.f;
+        pr9Var.f = bm.M(14.0f) + i + rect.top;
+        return true;
     }
 }

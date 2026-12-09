@@ -1,39 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ao6 extends gf0 {
-    public final /* synthetic */ nvb H;
-    public final /* synthetic */ co6 I;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ao6 extends ocd {
+    public final HashMap l;
+    public final HashMap m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ao6(co6 co6Var, Context context, nvb nvbVar) {
-        super(context);
-        this.I = co6Var;
-        this.H = nvbVar;
+    public ao6(ai0 ai0Var) {
+        super(new jr6(ai0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
     }
 
-    @Override // gf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        co6 co6Var = this.I;
-        jeb jebVar = co6Var.O;
-        if (co6Var.r == null) {
-            super.onDraw(canvas);
-            return;
+    @Override // ai0
+    public final qz6 c(n57 n57Var, j37 j37Var, long j) {
+        return this.k.c(n57Var, j37Var, j);
+    }
+
+    @Override // ocd, ai0
+    public final o0c h() {
+        return new zn6(((jr6) this.k).o, (byte) 0);
+    }
+
+    @Override // ocd, ai0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // ai0
+    public final void o(qz6 qz6Var) {
+        this.k.o(qz6Var);
+        n57 n57Var = (n57) this.m.remove(qz6Var);
+        if (n57Var != null) {
+            this.l.remove(n57Var);
         }
-        float M = ul.M(1.0f);
-        jebVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
-        jebVar.a = false;
-        jebVar.b = false;
-        jebVar.v = true;
-        jebVar.o = false;
-        jebVar.J = this.H;
-        TL_stories.StoryItem storyItem = co6Var.r;
-        jebVar.d = storyItem;
-        meb.h(storyItem.dialogId, canvas, this.a, jebVar);
+    }
+
+    @Override // ocd
+    public final n57 z(n57 n57Var) {
+        return n57Var;
     }
 }

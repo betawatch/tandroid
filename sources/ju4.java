@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ju4 {
-    public final long a;
-    public final boolean b;
-    public final int c;
+import android.util.Log;
 
-    public ju4(int i, long j, boolean z) {
-        this.a = j;
-        this.b = z;
-        this.c = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class ju4 {
+    public static final iu4 a = iu4.a;
+
+    public static iu4 a(qs4 qs4Var) {
+        while (qs4Var != null) {
+            if (qs4Var.t()) {
+                qs4Var.p();
+            }
+            qs4Var = qs4Var.N;
+        }
+        return a;
+    }
+
+    public static void b(zt4 zt4Var) {
+        if (ut4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(zt4Var.a.getClass().getName()), zt4Var);
+        }
+    }
+
+    public static final void c(qs4 qs4Var, String str) {
+        str.getClass();
+        b(new zt4(qs4Var, "Attempting to reuse fragment " + qs4Var + " with previous ID " + str));
+        a(qs4Var).getClass();
     }
 }

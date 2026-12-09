@@ -1,21 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class r6f {
-    public final gef a;
-    public final g6f b;
-    public final v5f c;
-    public final daf d;
-    public final s9f e;
-    public final r2e f;
+public final class r6f implements a8f {
+    public a8f[] a;
 
-    public /* synthetic */ r6f(wp wpVar) {
-        this.a = (gef) wpVar.a;
-        this.b = (g6f) wpVar.b;
-        this.c = (v5f) wpVar.c;
-        this.d = (daf) wpVar.d;
-        this.e = (s9f) wpVar.e;
-        this.f = (r2e) wpVar.f;
+    @Override // a8f
+    public final boolean zza(Class cls) {
+        for (a8f a8fVar : this.a) {
+            if (a8fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // a8f
+    public final oaf zzb(Class cls) {
+        for (a8f a8fVar : this.a) {
+            if (a8fVar.zza(cls)) {
+                return a8fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

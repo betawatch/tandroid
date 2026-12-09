@@ -1,45 +1,20 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xh1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ai1 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class xh1 extends zk5 {
+    public final ic6 r;
 
-    public /* synthetic */ xh1(ai1 ai1Var, byte b) {
-        this.a = b;
-        this.b = ai1Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ai1 ai1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                ai1Var.a(countDownLatch, null);
-                ai1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                ul.e3(new xh1(ai1Var, (byte) 3));
-                break;
-            case 1:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                break;
-            case 2:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                break;
-            default:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                break;
-        }
+    public xh1(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        ic6 ic6Var = new ic6(context, iwbVar);
+        this.r = ic6Var;
+        ic6Var.setTextSize(1, 14.0f);
+        lxb.X(ic6Var, nwb.z6, iwbVar);
+        lxb.G(ic6Var, nwb.L6, iwbVar);
+        ic6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        addView(ic6Var, k1f.d(-2, -2.0f, (kh6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

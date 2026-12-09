@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class qy9 extends br6 {
-    @Override // br6, hr6
-    public final ac3 M(er6 er6Var, or4 or4Var, or4 or4Var2, boolean z) {
-        ac3 M = super.M(er6Var, or4Var, or4Var2, z);
-        return M.d == 1 ? new ac3(er6Var.a, or4Var, or4Var2, 3, 0) : M;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qy9 implements vd, gz7 {
+    public final /* synthetic */ dz9 a;
+
+    public /* synthetic */ qy9(dz9 dz9Var) {
+        this.a = dz9Var;
+    }
+
+    @Override // gz7
+    public final sbd f0(View view, sbd sbdVar) {
+        yv5 g = sbdVar.a.g(647);
+        dz9 dz9Var = this.a;
+        dz9Var.R = g;
+        dz9Var.f.requestLayout();
+        return sbd.b;
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        dv7.e().k(dv7.w2, new Object[0]);
     }
 }

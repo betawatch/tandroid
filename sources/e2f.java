@@ -1,47 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Build;
+import android.util.Log;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class e2f {
-    public static tm8 a(tm8 tm8Var, tm8 tm8Var2) {
-        if (tm8Var != null) {
-            on4 on4Var = tm8Var.a;
-            if (tm8Var2 != null) {
-                sm8 sm8Var = new sm8();
-                for (int i = 0; i < on4Var.a.size(); i++) {
-                    if (tm8Var2.a(on4Var.a(i))) {
-                        sm8Var.a.b(on4Var.a(i));
-                    }
-                }
-                return sm8Var.b();
-            }
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
         }
-        return tm8.b;
     }
 
-    public static void b(xm8 xm8Var, m17 m17Var) {
-        int i = m17Var.b;
-        long j = m17Var.c;
-        ys5 ys5Var = m17Var.a;
-        if (i == -1) {
-            if (xm8Var.m0(20)) {
-                xm8Var.N0(ys5Var);
-                return;
-            } else {
-                if (ys5Var.isEmpty()) {
-                    return;
-                }
-                xm8Var.D0((tx6) ys5Var.get(0));
-                return;
-            }
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
         }
-        if (xm8Var.m0(20)) {
-            xm8Var.T(ys5Var, m17Var.b, j);
-        } else {
-            if (ys5Var.isEmpty()) {
-                return;
-            }
-            xm8Var.r((tx6) ys5Var.get(0), j);
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return "TRuntime.".concat(str);
         }
+        String concat = "TRuntime.".concat(str);
+        return concat.length() > 23 ? concat.substring(0, 23) : concat;
     }
 }

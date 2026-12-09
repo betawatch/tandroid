@@ -1,41 +1,45 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e42 {
-    public final int a;
-    public final long b;
+public final /* synthetic */ class e42 implements xe9, j42 {
+    public final /* synthetic */ s42 a;
 
-    public e42(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ e42(s42 s42Var) {
+        this.a = s42Var;
     }
 
-    public static e42 a(Object obj) {
-        if (obj instanceof kx2) {
-            return new e42(2, ((kx2) obj).a);
-        }
-        if (obj instanceof TLRPC.User) {
-            return new e42(1, ((TLRPC.User) obj).id);
-        }
-        return null;
+    @Override // j42
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        s42 s42Var = this.a;
+        s42Var.d.W(true);
+        s42Var.V.b(tL_userContact_old2, z, i, j);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // xe9
+    public final boolean d(int i, View view) {
+        Object O;
+        s42 s42Var = this.a;
+        mf9 adapter = s42Var.L.getAdapter();
+        o42 o42Var = s42Var.R;
+        if (adapter == o42Var) {
+            O = o42Var.E(i);
+        } else {
+            m42 m42Var = s42Var.Q;
+            O = m42Var.O(m42Var.S(i), m42Var.Q(i));
         }
-        if (obj == null || e42.class != obj.getClass()) {
+        if (O == null) {
             return false;
         }
-        e42 e42Var = (e42) obj;
-        return this.b == e42Var.b && this.a == e42Var.a;
+        s42Var.d0((r42) view, O);
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(er8.b(this.a), Long.valueOf(this.b));
+    @Override // j42
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

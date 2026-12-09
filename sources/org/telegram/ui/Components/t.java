@@ -5,16 +5,16 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class t implements d4d {
+public final class t implements y4d {
     public final /* synthetic */ ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
         this.a = themeEditorView;
     }
 
-    @Override // d4d
+    @Override // y4d
     public final void a() {
         int i = 0;
         while (true) {
@@ -25,9 +25,9 @@ public final class t implements d4d {
                 editorAlert.A0(true);
                 return;
             } else {
-                swb swbVar = (swb) themeEditorView.e.get(i);
-                int x0 = svb.x0(swbVar.i, swbVar.e, false);
-                swbVar.h = x0;
+                nxb nxbVar = (nxb) themeEditorView.e.get(i);
+                int x0 = nwb.x0(nxbVar.i, nxbVar.e, false);
+                nxbVar.h = x0;
                 if (i == 0) {
                     themeEditorView.n.h1.c(x0);
                 }
@@ -36,34 +36,34 @@ public final class t implements d4d {
         }
     }
 
-    @Override // d4d
+    @Override // y4d
     public final void b(File file, Bitmap bitmap, boolean z) {
-        rvb rvbVar = this.a.o;
-        svb.jm.delete(svb.Ee);
-        svb.jm.delete(svb.Fe);
-        svb.jm.delete(svb.Ge);
-        svb.jm.delete(svb.He);
-        svb.jm.delete(svb.Ie);
-        svb.g0 = null;
-        rvbVar.v(null);
+        mwb mwbVar = this.a.o;
+        nwb.jm.delete(nwb.Ee);
+        nwb.jm.delete(nwb.Fe);
+        nwb.jm.delete(nwb.Ge);
+        nwb.jm.delete(nwb.He);
+        nwb.jm.delete(nwb.Ie);
+        nwb.g0 = null;
+        mwbVar.v(null);
         if (bitmap == null) {
-            svb.e0 = null;
-            svb.d0 = null;
-            svb.x1(rvbVar, false, false, false);
-            svb.u1(true);
+            nwb.e0 = null;
+            nwb.d0 = null;
+            nwb.x1(mwbVar, false, false, false);
+            nwb.u1(true);
             return;
         }
-        svb.e0 = new BitmapDrawable(bitmap);
-        svb.x1(rvbVar, false, false, false);
-        int[] q = ul.q(svb.e0);
+        nwb.e0 = new BitmapDrawable(bitmap);
+        nwb.x1(mwbVar, false, false, false);
+        int[] q = bm.q(nwb.e0);
         int i = q[0];
-        svb.b0 = i;
-        svb.W = i;
+        nwb.b0 = i;
+        nwb.W = i;
         int i2 = q[1];
-        svb.c0 = i2;
-        svb.a0 = i2;
-        svb.h();
-        svb.g(svb.d0);
-        yt7.e().k(yt7.E4, new Object[0]);
+        nwb.c0 = i2;
+        nwb.a0 = i2;
+        nwb.h();
+        nwb.g(nwb.d0);
+        dv7.e().k(dv7.E4, new Object[0]);
     }
 }

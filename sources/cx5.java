@@ -1,31 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fx5 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class cx5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public /* synthetic */ cx5(fx5 fx5Var, byte b) {
-        this.a = b;
-        this.b = fx5Var;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new tm2(bArr, 0, 0, false).e(0);
+        } catch (px5 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        fx5 fx5Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new dx5(fx5Var, tL_error, tLObject, (byte) 0));
-                break;
-            default:
-                ul.e3(new uh5(fx5Var, tL_error, (byte) 13));
-                break;
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
+        c9d.i(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

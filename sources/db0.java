@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class db0 {
-    public final String a;
-    public final String b;
+public final class db0 extends la4 {
+    public final cb0 a;
 
-    public db0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            i8d.i("Null version");
-            throw null;
-        }
+    public db0(cb0 cb0Var) {
+        this.a = cb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof db0)) {
+        if (!(obj instanceof la4)) {
             return false;
         }
-        db0 db0Var = (db0) obj;
-        return this.a.equals(db0Var.a) && this.b.equals(db0Var.b);
+        return this.a.equals(((db0) ((la4) obj)).a);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return f10.k(sb, this.b, "}");
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

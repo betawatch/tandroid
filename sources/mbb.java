@@ -1,156 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class mbb extends n64 {
-    public final TLRPC.Document s0;
-    public final Object t0;
-    public final int u0;
-    public boolean v0;
-    public final zm w0;
-    public final fua x0;
-    public final p66 y0;
-    public final ImageReceiver z0;
+public abstract class mbb extends View {
+    public final Paint a;
+    private final Path b;
 
-    public mbb(Context context, PointF pointF, float f, float f2, fua fuaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.u0 = -1;
-        this.v0 = false;
-        this.z0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.s0 = document;
-        this.x0 = fuaVar;
-        this.t0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
-                if (tL_maskCoords != null) {
-                    this.u0 = tL_maskCoords.n;
+    public mbb(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = bm.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = bm.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = bm.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
                 }
-            } else {
-                i++;
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
             }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
-        p66 p66Var = new p66(this, context);
-        this.y0 = p66Var;
-        addView(p66Var, n0f.c(-1.0f, -1));
-        this.w0 = new zm(p66Var, 0L, 500L, n63.h);
-        ImageReceiver imageReceiver = this.z0;
-        imageReceiver.S0 = true;
-        imageReceiver.K0 = true;
-        imageReceiver.p0(p66Var);
-        this.z0.b0(sr5.b(document), null, sr5.c(df4.x(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.z0.h1 = new rqa(this, (byte) 14);
-        k();
-    }
-
-    @Override // n64
-    public final m64 a() {
-        sa9 sa9Var = new sa9(this, getContext(), (byte) 2);
-        sa9Var.r = new RectF();
-        return sa9Var;
-    }
-
-    public int getAnchor() {
-        return this.u0;
-    }
-
-    public fua getBaseSize() {
-        return this.x0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.z0;
-        d99 y = imageReceiver.y();
-        if (y != null) {
-            return y.n();
-        }
-        if (imageReceiver.m() != null) {
-            return r2.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.t0;
-    }
-
-    @Override // n64
-    public zc9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new zc9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new zc9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.s0;
-    }
-
-    @Override // n64
-    public final void k() {
-        fua fuaVar = this.x0;
-        float f = fuaVar.a / 2.0f;
-        float f2 = fuaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.z0.I();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.z0.K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        fua fuaVar = this.x0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) fuaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) fuaVar.b, TLObject.FLAG_30));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.v0;
-        this.v0 = z2;
-        if (!z) {
-            this.w0.f(z2, true);
-        }
-        this.y0.invalidate();
-    }
-
-    public void q(d99 d99Var) {
-    }
-
-    public mbb(Context context, mbb mbbVar, PointF pointF) {
-        this(context, pointF, mbbVar.getRotation(), mbbVar.getScale(), mbbVar.x0, mbbVar.s0, mbbVar.t0);
-        if (mbbVar.v0) {
-            r(false);
-        }
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

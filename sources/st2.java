@@ -1,38 +1,81 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class st2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+public abstract class st2 {
+    public static final /* synthetic */ long a;
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ int c = 0;
+    private volatile /* synthetic */ Object _next$volatile;
+    private volatile /* synthetic */ Object _prev$volatile;
 
-    public /* synthetic */ st2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    static {
+        Unsafe unsafe = cy.a;
+        a = unsafe.objectFieldOffset(st2.class.getDeclaredField("_next$volatile"));
+        b = unsafe.objectFieldOffset(st2.class.getDeclaredField("_prev$volatile"));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
+    public st2(e7a e7aVar) {
+        this._prev$volatile = e7aVar;
+    }
+
+    public final void b() {
+        cy.a.putObjectVolatile(this, b, (Object) null);
+    }
+
+    public final st2 c() {
+        Object objectVolatile = cy.a.getObjectVolatile(this, a);
+        if (objectVolatile == dg3.a) {
+            return null;
+        }
+        return (st2) objectVolatile;
+    }
+
+    public abstract boolean d();
+
+    public final void e() {
+        st2 st2Var;
+        Unsafe unsafe;
+        if (c() == null) {
+            return;
+        }
+        while (true) {
+            Unsafe unsafe2 = cy.a;
+            long j = b;
+            st2 st2Var2 = (st2) unsafe2.getObjectVolatile(this, j);
+            while (st2Var2 != null && st2Var2.d()) {
+                st2Var2 = (st2) cy.a.getObjectVolatile(st2Var2, j);
+            }
+            st2 c2 = c();
+            c2.getClass();
+            do {
+                st2Var = c2;
+                if (!st2Var.d()) {
+                    break;
+                } else {
+                    c2 = st2Var.c();
+                }
+            } while (c2 != null);
+            while (true) {
+                Object objectVolatile = cy.a.getObjectVolatile(st2Var, j);
+                st2 st2Var3 = ((st2) objectVolatile) == null ? null : st2Var2;
+                do {
+                    unsafe = cy.a;
+                    if (unsafe.compareAndSwapObject(st2Var, b, objectVolatile, st2Var3)) {
+                        break;
+                    }
+                } while (unsafe.getObjectVolatile(st2Var, j) == objectVolatile);
+            }
+            if (st2Var2 != null) {
+                unsafe.putObjectVolatile(st2Var2, a, st2Var);
+            }
+            if (!st2Var.d() || st2Var.c() == null) {
+                if (st2Var2 == null || !st2Var2.d()) {
+                    return;
+                }
+            }
         }
     }
 }

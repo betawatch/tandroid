@@ -1,32 +1,105 @@
 // default package
 
 import android.content.Context;
-import java.io.File;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mm4 implements yu4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+public abstract class mm4 {
+    public static im4 a;
 
-    public /* synthetic */ mm4(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x008f, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r8) != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r8.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0038, code lost:
+    
+        if (r1.getPhoneCount() <= 1) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ui0 a(Context context, mmc mmcVar) {
+        String str;
+        ui0 ui0Var = new ui0();
+        ui0Var.a = mmcVar.a;
+        String str2 = mmcVar.b;
+        if (TextUtils.isEmpty(str2)) {
+            str2 = null;
+        }
+        ui0Var.b = str2;
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null) {
+                int b = b(context, ui0Var.a);
+                if (b != -1 && Build.VERSION.SDK_INT >= 24) {
+                    telephonyManager = telephonyManager.createForSubscriptionId(b);
+                }
+                String simOperatorName = telephonyManager.getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName) && Build.VERSION.SDK_INT >= 28) {
+                    CharSequence simCarrierIdName = telephonyManager.getSimCarrierIdName();
+                    simOperatorName = simCarrierIdName == null ? null : simCarrierIdName.toString();
+                }
+                if (!TextUtils.isEmpty(simOperatorName)) {
+                    ui0Var.b = simOperatorName;
+                }
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 26) {
+                    if (context.checkSelfPermission("android.permission.READ_PHONE_NUMBERS") == 0) {
+                    }
+                    str = null;
+                    ui0Var.c = TextUtils.isEmpty(str) ? null : str;
+                }
+                if (i >= 33 && b != -1) {
+                    try {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                        str = subscriptionManager == null ? null : subscriptionManager.getPhoneNumber(b);
+                    } catch (SecurityException unused) {
+                    }
+                }
+                str = telephonyManager.getLine1Number();
+                ui0Var.c = TextUtils.isEmpty(str) ? null : str;
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+        return ui0Var;
     }
 
-    @Override // yu4
-    public final Object invoke() {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                File a = cqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
-                nm4.b(a);
-                return a;
-            default:
-                File a2 = cqe.a(context, "firebaseSessions/sessionDataStore.data");
-                nm4.b(a2);
-                return a2;
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                int[] subscriptionIds = subscriptionManager != null ? subscriptionManager.getSubscriptionIds(i) : null;
+                if (subscriptionIds != null && subscriptionIds.length > 0) {
+                    return subscriptionIds[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    SubscriptionInfo activeSubscriptionInfoForSimSlotIndex = subscriptionManager2 != null ? subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i) : null;
+                    if (activeSubscriptionInfoForSimSlotIndex != null) {
+                        return activeSubscriptionInfoForSimSlotIndex.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            mf4.g(e, true);
+            return -1;
         }
     }
 }

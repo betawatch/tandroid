@@ -1,105 +1,142 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fsc extends puc {
-    private final Path s;
-    public final RectF w;
-    public mp x;
-    public final /* synthetic */ msc y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fsc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ isc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fsc(Activity activity, boolean z, msc mscVar) {
-        super(activity);
-        this.y = mscVar;
-        this.c = new io((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        ul.g2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public /* synthetic */ fsc(isc iscVar, byte b) {
+        this.a = b;
+        this.b = iscVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        msc mscVar = this.y;
-        if (!mscVar.E0 || getAlpha() == 0.0f) {
-            super.dispatchDraw(canvas);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        isc iscVar = this.b;
+        switch (b) {
+            case 0:
+                synchronized (iscVar.y) {
+                    VideoFrame videoFrame = iscVar.E;
+                    if (videoFrame == null) {
+                        return;
+                    }
+                    iscVar.E = null;
+                    esc escVar = iscVar.r;
+                    if (escVar == null || !escVar.hasSurface()) {
+                        iscVar.c("Dropping frame - No surface");
+                        return;
+                    }
+                    synchronized (iscVar.f) {
+                        long j = iscVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = iscVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + iscVar.n;
+                                    iscVar.h = j3;
+                                    iscVar.h = Math.max(j3, nanoTime);
+                                }
+                            }
+                            z = true;
+                        }
+                        z = false;
+                    }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(iscVar.I) == 90 || Math.abs(iscVar.I) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (iscVar.F) {
+                        f = iscVar.G;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    iscVar.x.reset();
+                    iscVar.x.preTranslate(0.5f, 0.5f);
+                    iscVar.x.preRotate(iscVar.I);
+                    iscVar.x.preScale(iscVar.H ? -1.0f : 1.0f, 1.0f);
+                    iscVar.x.preScale(f3, f2);
+                    iscVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                iscVar.s.a(videoFrame, iscVar.w, iscVar.x, iscVar.r.surfaceWidth(), iscVar.r.surfaceHeight(), z2, false);
+                                esc escVar2 = iscVar.r;
+                                EGLSurface eGLSurface2 = escVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    escVar2.c(eGLSurface2);
+                                    iscVar.s.a(videoFrame, iscVar.w, iscVar.x, iscVar.r.surfaceWidth(), iscVar.r.surfaceHeight(), z2, true);
+                                    iscVar.r.e(true);
+                                    iscVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                iscVar.r.e(false);
+                                if (!iscVar.a) {
+                                    iscVar.a = true;
+                                    bm.f3(new psb((ovb) iscVar, (byte) 5));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", iscVar.b + "Error while drawing frame", e);
+                                iscVar.w.d();
+                                evc evcVar = iscVar.s;
+                                dvc dvcVar = evcVar.d;
+                                dvcVar.a = null;
+                                int[] iArr = dvcVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    dvcVar.b = null;
+                                }
+                                evcVar.e = null;
+                                iscVar.J.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    iscVar.d(z);
+                    return;
+                }
+            default:
+                esc escVar3 = iscVar.r;
+                if (escVar3 != null && escVar3.hasSurface()) {
+                    iscVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    iscVar.r.e(false);
+                }
+                esc escVar4 = iscVar.r;
+                if (escVar4 == null || (eGLSurface = escVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
+                }
+                escVar4.c(eGLSurface);
+                iscVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                iscVar.r.e(true);
+                iscVar.r.makeCurrent();
+                return;
         }
-        float scaleX = mscVar.d0.getScaleX() * mscVar.d0.getWidth();
-        float scaleY = mscVar.d0.getScaleY() * mscVar.d0.getHeight();
-        float x = mscVar.d0.getX() + ((mscVar.d0.getWidth() - scaleX) / 2.0f);
-        float y = mscVar.d0.getY() + ((mscVar.d0.getHeight() - scaleY) / 2.0f);
-        canvas.save();
-        this.s.rewind();
-        RectF rectF = this.w;
-        rectF.set(x, y, scaleX + x, scaleY + y);
-        float M = ul.M(4.0f);
-        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-        this.s.close();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        msc mscVar = this.y;
-        if (mscVar.G0 || mscVar.E0) {
-            return false;
-        }
-        int keyCode = keyEvent.getKeyCode();
-        if (keyCode == 4 && keyEvent.getAction() == 1) {
-            mscVar.g();
-            return true;
-        }
-        if ((keyCode != 25 && keyCode != 24) || mscVar.p0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        sharedState.stopRinging();
-        return true;
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
-            return;
-        }
-        super.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
-            return;
-        }
-        this.x = t4.k(this, new xrc(this.y, (byte) 14));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        mp mpVar;
-        if (Build.VERSION.SDK_INT >= 33 && (mpVar = this.x) != null) {
-            t4.m(this, mpVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
     }
 }

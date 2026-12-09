@@ -1,22 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class cz4 extends wy4 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public cz4(i1 i1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
-        if (concat.length() > 0) {
-            return;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class cz4 {
+    public final List a;
+    public final boolean b;
+
+    public cz4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            jh6.j("credentialOptions should not be empty");
+            throw null;
         }
-        eg6.i("type must not be empty");
-        throw null;
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((r43) it.next()) instanceof ez4) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
+                }
+            }
+            if (i > 0 && i != this.a.size()) {
+                jh6.j("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (r43 r43Var : this.a) {
+            }
+        }
     }
 }

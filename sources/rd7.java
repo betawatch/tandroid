@@ -1,0 +1,67 @@
+// default package
+
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rd7 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ xi7 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+
+    public /* synthetic */ rd7(xi7 xi7Var, long j, long j2, ArrayList arrayList) {
+        this.b = xi7Var;
+        this.d = j;
+        this.e = j2;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xi7 xi7Var = this.b;
+        switch (b) {
+            case 0:
+                ml7 messagesStorage = xi7Var.getMessagesStorage();
+                int i = (int) this.e;
+                long j = this.d;
+                ArrayList arrayList = this.c;
+                xi7Var.getMessagesStorage().U1(j, -j, arrayList, messagesStorage.Q0(j, arrayList, false, true, 5, i));
+                break;
+            case 1:
+                xi7 xi7Var2 = this.b;
+                ArrayList arrayList2 = this.c;
+                long j2 = this.d;
+                bm.f3(new qd7(xi7Var2, arrayList2, j2, (byte) 1));
+                ml7 messagesStorage2 = xi7Var2.getMessagesStorage();
+                long j3 = this.e;
+                messagesStorage2.F(arrayList2, j3);
+                xi7Var2.getMessagesStorage().U1(j3, j2, arrayList2, xi7Var2.getMessagesStorage().Q0(j3, arrayList2, false, true, 0, 0));
+                break;
+            default:
+                f7c f7cVar = xi7Var.getMessagesController().j4;
+                long j4 = this.d;
+                long j5 = this.e;
+                f7cVar.B(0, j4, j5, false);
+                xi7Var.getMessagesStorage().k2(0, j4, j5, false);
+                xi7Var.getNotificationCenter().k(dv7.e5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
+                break;
+        }
+    }
+
+    public /* synthetic */ rd7(xi7 xi7Var, long j, ArrayList arrayList, long j2) {
+        this.b = xi7Var;
+        this.d = j;
+        this.c = arrayList;
+        this.e = j2;
+    }
+
+    public /* synthetic */ rd7(xi7 xi7Var, ArrayList arrayList, long j, long j2) {
+        this.b = xi7Var;
+        this.c = arrayList;
+        this.d = j;
+        this.e = j2;
+    }
+}

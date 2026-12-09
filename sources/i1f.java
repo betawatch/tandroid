@@ -1,46 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class i1f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class i1f implements sy7 {
+    public static final i1f a = new i1f();
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw h2f.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw h2f.a();
-            }
-        } catch (h2f e) {
-            throw new IllegalArgumentException(e);
-        }
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static p0f b(Object obj, Object obj2) {
-        p0f p0fVar = (p0f) ((sqe) obj);
-        l0f l0fVar = (l0f) p0fVar.d(5);
-        l0fVar.a(p0fVar);
-        sqe sqeVar = (sqe) obj2;
-        if (l0fVar.a.getClass().isInstance(sqeVar)) {
-            l0fVar.a((p0f) sqeVar);
-            return l0fVar.e();
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        eg6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        throw null;
     }
 }

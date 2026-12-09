@@ -1,116 +1,34 @@
 // default package
 
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class dz1 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ViewGroup c;
+public final class dz1 implements ve9 {
+    public final /* synthetic */ ChatActivityEnterView a;
 
     public dz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 0;
-        this.c = chatActivityEnterView;
-        this.b = true;
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        az1 az1Var;
-        gw1 gw1Var;
-        int j;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
-                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (az1Var = chatActivityEnterView.F0) != null && az1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (gw1Var = chatActivityEnterView.E3) != null && !gw1Var.z() && !chatActivityEnterView.k6 && chatActivityEnterView.l() != 0 && pc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
-                    ul.f3(new hp1(this, (byte) 15), 250L);
-                    break;
-                }
-                break;
-            case 1:
-                ak6 ak6Var = (ak6) viewGroup;
-                ImageView imageView = ak6Var.f;
-                if (this.b) {
-                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (ak6Var.E) {
-                            imageView.callOnClick();
-                        }
-                        ul.V3(imageView, true, 0.1f, true, true);
-                        break;
-                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        ul.V3(imageView, false, 0.1f, true, true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ktb ktbVar = (ktb) viewGroup;
-                itb itbVar = ktbVar.s0;
-                if (this.b && ktbVar.y0 > 0 && ktbVar.z0 > 0 && !ktbVar.B0 && itbVar.getLayout() != null) {
-                    int height = itbVar.getLayout().getHeight();
-                    float f = ul.q.y / 3.0f;
-                    float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * ktbVar.getBaseFontSize()), ktbVar.z0, ktbVar.y0)) != ktbVar.getBaseFontSize()) {
-                        ktbVar.setBaseFontSize(j);
-                        Runnable runnable = ktbVar.A0;
-                        if (runnable != null) {
-                            runnable.run();
-                        }
-                    }
-                }
-                ktbVar.t();
-                break;
+    @Override // ve9
+    public final void d(int i, View view) {
+        if (view instanceof kq0) {
+            String command = ((kq0) view).getCommand();
+            if (TextUtils.isEmpty(command)) {
+                return;
+            }
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            if (chatActivityEnterView.c()) {
+                dk.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new q11(this, command, (byte) 21), chatActivityEnterView.K4);
+                return;
+            }
+            kw1 kw1Var = chatActivityEnterView.E3;
+            if (kw1Var == null || !kw1Var.q5(view)) {
+                dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new xx1(this, command, (byte) 1));
+            }
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.b = charSequence == null || TextUtils.isEmpty(charSequence.toString().trim());
-                break;
-            case 1:
-                break;
-            default:
-                this.b = i3 > 3;
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public dz1(ak6 ak6Var, boolean z) {
-        this.a = (byte) 1;
-        this.c = ak6Var;
-        this.b = z;
-    }
-
-    public dz1(ktb ktbVar) {
-        this.a = (byte) 2;
-        this.c = ktbVar;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

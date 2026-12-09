@@ -1,181 +1,108 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.StickersActivity;
+import android.text.Editable;
+import android.text.style.CharacterStyle;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n01 implements Comparator {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n01 implements y01, iw3, uv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ n01(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ n01(jw3 jw3Var, int i, int i2, k92 k92Var) {
+        this.a = (byte) 2;
+        this.b = jw3Var;
+        this.c = i;
+        this.d = i2;
+        this.e = k92Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x01b5, code lost:
-    
-        if (r14.b != 0) goto L92;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v22, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v23 */
-    /* JADX WARN: Type inference failed for: r0v25 */
-    /* JADX WARN: Type inference failed for: r12v43, types: [int] */
-    /* JADX WARN: Type inference failed for: r12v54 */
-    /* JADX WARN: Type inference failed for: r12v65 */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int a;
-        int a2;
+    @Override // iw3
+    public final void a(String str) {
+        jw3 jw3Var = (jw3) this.b;
+        k92 k92Var = (k92) this.e;
+        Editable text = jw3Var.getText();
+        int i = this.c;
+        int i2 = this.d;
+        CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
+        if (characterStyleArr != null && characterStyleArr.length > 0) {
+            for (CharacterStyle characterStyle : characterStyleArr) {
+                if (!(characterStyle instanceof bn) && !(characterStyle instanceof x99)) {
+                    int spanStart = text.getSpanStart(characterStyle);
+                    int spanEnd = text.getSpanEnd(characterStyle);
+                    text.removeSpan(characterStyle);
+                    if (spanStart < i) {
+                        text.setSpan(characterStyle, spanStart, i, 33);
+                    }
+                    if (spanEnd > i2) {
+                        text.setSpan(characterStyle, i2, spanEnd, 33);
+                    }
+                }
+            }
+        }
+        try {
+            text.setSpan(jw3Var.C(str), i, i2, 33);
+        } catch (Exception unused) {
+        }
+        hw3 hw3Var = jw3Var.U1;
+        if (hw3Var != null) {
+            hw3Var.o();
+        }
+        if (k92Var != null) {
+            k92Var.run();
+        }
+    }
+
+    @Override // uv2
+    public final void accept(Object obj) {
+        k57 k57Var = (k57) this.b;
+        Surface surface = (Surface) this.e;
+        po8 po8Var = (po8) obj;
+        ((q37) k57Var.a.get()).getClass();
+        if (surface == null) {
+            po8Var.Q(null);
+            k57Var.n = null;
+        } else {
+            i57 i57Var = new i57(surface, this.c, this.d);
+            k57Var.n = i57Var;
+            po8Var.Q(i57Var);
+        }
+    }
+
+    @Override // y01
+    public final void b(x01 x01Var) {
         byte b = this.a;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        Object obj3 = this.b;
+        Object obj = this.e;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = ((b11) obj3).H;
-                return Integer.compare(((y01) arrayList.get(((Integer) obj).intValue())).b, ((y01) arrayList.get(((Integer) obj2).intValue())).b);
-            case 1:
-                y02 y02Var = (y02) obj3;
-                return Integer.compare(y02Var.d((f97) obj), y02Var.d((f97) obj2));
-            case 2:
-                List list = (List) obj3;
-                pw4 pw4Var = (pw4) obj;
-                pw4 pw4Var2 = (pw4) obj2;
-                boolean z = ChatAttachAlertPhotoLayout.J1;
-                if (pw4Var.b == 0) {
-                    break;
-                } else if (pw4Var2.b == 0) {
-                    return 1;
-                }
-                int indexOf = list.indexOf(pw4Var);
-                int indexOf2 = list.indexOf(pw4Var2);
-                if (indexOf > indexOf2) {
-                    return 1;
-                }
-                if (indexOf >= indexOf2) {
-                    return 0;
-                }
-                return -1;
-            case 3:
-                String[] strArr = (String[]) obj3;
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                so3[] so3VarArr = DictationAsr.a;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= strArr.length) {
-                        i2 = strArr.length;
-                    } else if (!strArr[i2].equalsIgnoreCase(str)) {
-                        i2++;
-                    }
-                }
-                while (true) {
-                    if (r3 >= strArr.length) {
-                        r3 = strArr.length;
-                    } else if (!strArr[r3].equalsIgnoreCase(str2)) {
-                        r3++;
-                    }
-                }
-                return Integer.compare(i2, r3);
-            case 4:
-                ArrayList arrayList2 = ((j24) obj3).H0.e1;
-                int indexOf3 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf4 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf3 < 0 || indexOf4 < 0) {
-                    return 0;
-                }
-                return indexOf3 - indexOf4;
-            case 5:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj3;
-                return sparseIntArray.get(((ob4) obj).e, ConnectionsManager.DEFAULT_DATACENTER_ID) - sparseIntArray.get(((ob4) obj2).e, ConnectionsManager.DEFAULT_DATACENTER_ID);
-            case 6:
-                mr6 mr6Var = (mr6) obj3;
-                a = mr6Var.a(obj2);
-                a2 = mr6Var.a(obj);
+                g11 g11Var = (g11) obj2;
+                g11Var.a.j(new q01(g11Var, this.c, obj, this.d, x01Var, (byte) 1), 0L);
                 break;
-            case 7:
-                int[] iArr = (int[]) obj3;
-                Integer num = (Integer) obj;
-                Integer num2 = (Integer) obj2;
-                int i3 = iArr[num.intValue()] < 0 ? Integer.MAX_VALUE : iArr[num.intValue()];
-                if (iArr[num2.intValue()] >= 0) {
-                    i = iArr[num2.intValue()];
-                }
-                return i3 != i ? Integer.compare(i3, i) : Integer.compare(num.intValue(), num2.intValue());
-            case 8:
-                float[] fArr = ((f1b) obj3).r;
-                return Float.compare(fArr[((Integer) obj).intValue()], fArr[((Integer) obj2).intValue()]);
-            case 9:
-                StickersActivity stickersActivity = (StickersActivity) obj3;
-                int indexOf5 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf6 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf5 < 0 || indexOf6 < 0) {
-                    return 0;
-                }
-                return indexOf5 - indexOf6;
-            case 10:
-                vdb vdbVar = (vdb) obj3;
-                int i4 = vdbVar.a;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) obj;
-                TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) obj2;
-                long n = ai3.n(peerStories.peer);
-                long n2 = ai3.n(peerStories2.peer);
-                boolean L = vdbVar.L(n);
-                boolean L2 = vdbVar.L(n2);
-                boolean K = vdbVar.K(n);
-                boolean K2 = vdbVar.K(n2);
-                boolean G = vdbVar.G(n);
-                boolean G2 = vdbVar.G(n2);
-                if (G != G2) {
-                    return (G2 ? 1 : 0) - (G ? 1 : 0);
-                }
-                if (L != L2) {
-                    return (L2 ? 1 : 0) - (L ? 1 : 0);
-                }
-                if (K != K2) {
-                    return (K2 ? 1 : 0) - (K ? 1 : 0);
-                }
-                boolean C = ijc.C(n);
-                boolean C2 = ijc.C(n2);
-                if (C != C2) {
-                    return (C2 ? 1 : 0) - (C ? 1 : 0);
-                }
-                TLRPC.User X1 = qh7.s1(i4).X1(Long.valueOf(n));
-                ?? r12 = X1 == null ? 0 : X1.premium;
-                TLRPC.User X12 = qh7.s1(i4).X1(Long.valueOf(n2));
-                ?? r0 = X12 == null ? 0 : X12.premium;
-                if (r12 == r0) {
-                    return (peerStories2.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) f10.g(1, peerStories2.stories)).date) - (peerStories.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) f10.g(1, peerStories.stories)).date);
-                }
-                return r0 - r12;
-            case 11:
-                sqb sqbVar = (sqb) obj3;
-                TL_iv.pageTableCell pagetablecell = (TL_iv.pageTableCell) obj;
-                TL_iv.pageTableCell pagetablecell2 = (TL_iv.pageTableCell) obj2;
-                int b2 = sqbVar.b(pagetablecell);
-                int b3 = sqbVar.b(pagetablecell2);
-                return b2 != b3 ? Integer.compare(b2, b3) : Integer.compare(sqbVar.a(pagetablecell), sqbVar.a(pagetablecell2));
             default:
-                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj3;
-                a = spannableStringBuilder.getSpanStart((ytb) obj2);
-                a2 = spannableStringBuilder.getSpanStart((ytb) obj);
+                g11 g11Var2 = (g11) obj2;
+                g11Var2.a.j(new q01(g11Var2, this.c, obj, this.d, x01Var, (byte) 0), 0L);
                 break;
         }
-        return a - a2;
+    }
+
+    public /* synthetic */ n01(g11 g11Var, int i, Object obj, int i2, byte b) {
+        this.a = b;
+        this.b = g11Var;
+        this.c = i;
+        this.e = obj;
+        this.d = i2;
+    }
+
+    public /* synthetic */ n01(k57 k57Var, Surface surface, int i, int i2) {
+        this.a = (byte) 3;
+        this.b = k57Var;
+        this.e = surface;
+        this.c = i;
+        this.d = i2;
     }
 }

@@ -1,23 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.content.ContextWrapper;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class m1c extends vy5 {
-    public final StringBuilder e;
+public abstract class m1c extends ContextWrapper {
+    public static final Object a = null;
 
-    public m1c() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
-    }
-
-    @Override // vy5
-    public final vy5 s() {
-        vy5.t(this.e);
-        return this;
-    }
-
-    @Override // vy5
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public static void a(Context context) {
+        if (context.getResources() instanceof n1c) {
+            return;
+        }
+        context.getResources();
+        int i = jmc.a;
     }
 }

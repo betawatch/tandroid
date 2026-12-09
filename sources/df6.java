@@ -1,192 +1,410 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
-import java.io.IOException;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.Pair;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class df6 extends Handler implements Runnable {
-    public final int a;
-    public final ef6 b;
-    public final long c;
-    public bf6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ f27 s;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class df6 extends FrameLayout implements vz5 {
+    public final dya E;
+    public final TextView F;
+    public final TextView G;
+    public final wo2[] H;
+    public final wo2[] I;
+    public int J;
+    public ValueAnimator K;
+    public if6 L;
+    public final Paint M;
+    public boolean a;
+    public boolean b;
+    public final int c;
+    public final boolean d;
+    public Drawable e;
+    public float f;
+    public final ze6 h;
+    public final LinearLayout n;
+    public final dya r;
+    public final dya s;
+    public CharSequence w;
+    public final lf0 x;
+    public final zc0 y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public df6(f27 f27Var, Looper looper, ef6 ef6Var, bf6 bf6Var, int i, long j) {
-        super(looper);
-        this.s = f27Var;
-        this.b = ef6Var;
-        this.d = bf6Var;
-        this.a = i;
-        this.c = j;
+    public df6(int i, Context context, boolean z) {
+        super(context);
+        this.a = false;
+        this.b = true;
+        this.f = 0.5f;
+        this.H = new wo2[1];
+        this.I = new wo2[1];
+        this.M = new Paint(1);
+        this.c = i;
+        this.d = z;
+        ze6 ze6Var = new ze6(this, context);
+        this.h = ze6Var;
+        ze6Var.setOrientation(0);
+        addView(ze6Var, k1f.d(-2, -2.0f, 51, 0.0f, 0.5f, 0.0f, 0.5f));
+        this.y = new zc0((iwb) null);
+        lf0 lf0Var = new lf0(context);
+        this.x = lf0Var;
+        lf0Var.setRoundRadius(bm.M(11.0f));
+        ze6Var.addView(lf0Var, k1f.q(22, 22, 0.0f, 51, 3, 2, 3, 2));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        ze6Var.addView(linearLayout, k1f.q(-2, -2, 1.0f, 51, 4, 3, 7, 3));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.n = linearLayout2;
+        linearLayout2.setOrientation(0);
+        linearLayout2.setVisibility(8);
+        linearLayout.addView(linearLayout2, k1f.o(-2, -2));
+        dya dyaVar = new dya(context);
+        this.r = dyaVar;
+        dyaVar.setTextColor(-1);
+        dyaVar.setTextSize(1, 14.0f);
+        dyaVar.setGravity(3);
+        dyaVar.setTypeface(bm.o());
+        linearLayout2.addView(dyaVar, k1f.q(-2, -2, 1.0f, 51, 0, 0, 16, 0));
+        dya dyaVar2 = new dya(context);
+        this.s = dyaVar2;
+        dyaVar2.setTextColor(nwb.r1(0.55f, -1));
+        dyaVar2.setTextSize(1, 12.0f);
+        dyaVar2.setGravity(5);
+        linearLayout2.addView(dyaVar2, k1f.q(-2, -2, 0.0f, 53, 0, 0, 0, 0));
+        dya dyaVar3 = new dya(context);
+        this.E = dyaVar3;
+        dyaVar3.setTextColor(-1);
+        dyaVar3.setTextSize(1, 14.0f);
+        dyaVar3.setShadowLayer(bm.M(2.5f), 0.0f, bm.M(1.5f), nwb.r1(0.6f, -16777216));
+        dv7.i(dyaVar3);
+        linearLayout.addView(dyaVar3, k1f.o(-2, -2));
+        TextView textView = new TextView(context);
+        this.F = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
+        textView.setVisibility(8);
+        ze6Var.addView(textView, k1f.q(-2, 16, 0.0f, 21, -3, 0, 6, 0));
+        TextView textView2 = new TextView(context);
+        this.G = textView2;
+        textView2.setTextColor(-1);
+        textView2.setAlpha(0.65f);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setVisibility(8);
+        ze6Var.addView(textView2, k1f.q(-2, -2, 0.0f, 85, 0, 3, 10, 0));
     }
 
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
-            }
-        } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.c();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
+    public final void a() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.K = null;
+            Drawable drawable = this.e;
+            if (drawable != null) {
+                drawable.setAlpha((int) (this.f * 255.0f));
+                this.h.invalidate();
             }
         }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            bf6 bf6Var = this.d;
-            bf6Var.getClass();
-            bf6Var.w(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
-        }
-    }
-
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        bf6 bf6Var = this.d;
-        bf6Var.getClass();
-        bf6Var.K0(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        f27 f27Var = this.s;
-        qg9 qg9Var = (qg9) f27Var.b;
-        df6 df6Var = (df6) f27Var.c;
-        df6Var.getClass();
-        qg9Var.execute(df6Var);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
+        if6 if6Var = this.L;
+        if (if6Var == null || this.e == null) {
             return;
         }
-        int i = message.what;
-        if (i == 1) {
-            b();
-            return;
-        }
-        if (i == 4) {
-            throw ((Error) message.obj);
-        }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        bf6 bf6Var = this.d;
-        bf6Var.getClass();
-        if (this.n) {
-            bf6Var.w(this.b, elapsedRealtime, j, false);
-            return;
-        }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                bf6Var.e0(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                vnd.d("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new gf6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            cf6 b2 = bf6Var.b2(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = b2.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = b2.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                f27 f27Var = this.s;
-                u4f.p(((df6) f27Var.c) == null);
-                f27Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
+        this.J = if6Var.a;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.K = ofFloat;
+        ofFloat.addUpdateListener(new oe6(this, (byte) 3));
+        this.K.addListener(new cx4((Object) this, (byte) 19));
+        this.K.setDuration(350L);
+        this.K.setInterpolator(t63.h);
+        this.K.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vz5
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+    }
+
+    @Override // vz5
+    public final void e(Canvas canvas, float f) {
+        ze6 ze6Var = this.h;
+        if (ze6Var.getBackground() == null) {
+            int r1 = nwb.r1(f * 0.5f, -16777216);
+            Paint paint = this.M;
+            paint.setColor(r1);
+            RectF rectF = bm.P;
+            rectF.set(ze6Var.getX(), ze6Var.getY(), ze6Var.getX() + ze6Var.getWidth(), ze6Var.getY() + ze6Var.getHeight());
+            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), paint);
+        }
+        draw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setPivotX(0.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(if6 if6Var) {
+        ValueAnimator valueAnimator;
+        String str;
         boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
+        int i;
+        String str2;
+        int i2;
+        CharSequence subSequence;
+        int i3;
+        this.L = if6Var;
+        ze6 ze6Var = this.h;
+        if ((if6Var == null || this.J != if6Var.a) && (valueAnimator = this.K) != null) {
+            valueAnimator.cancel();
+            this.K = null;
+            Drawable drawable = this.e;
+            if (drawable != null) {
+                drawable.setAlpha((int) (this.f * 255.0f));
+                ze6Var.invalidate();
             }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
+        }
+        long j = if6Var.c;
+        lf0 lf0Var = this.x;
+        zc0 zc0Var = this.y;
+        int i4 = this.c;
+        if (j >= 0) {
+            TLRPC.User X1 = xi7.s1(i4).X1(Long.valueOf(if6Var.c));
+            zc0Var.q(X1);
+            lf0Var.g(X1, zc0Var);
+            str = bkc.l(X1);
+        } else {
+            TLRPC.Chat M0 = xi7.s1(i4).M0(Long.valueOf(-if6Var.c));
+            zc0Var.p(M0);
+            lf0Var.g(M0, zc0Var);
+            str = M0 == null ? "" : M0.title;
+        }
+        int b = rl5.b(i4, (int) if6Var.g, 3);
+        int b2 = rl5.b(i4, (int) if6Var.g, 4);
+        int b3 = rl5.b(i4, (int) if6Var.g, 5);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        boolean z2 = if6Var.b;
+        String str3 = " ";
+        boolean z3 = this.d;
+        dya dyaVar = this.E;
+        if (!z2 || if6Var.g > 0) {
+            if (if6Var.h > 0) {
+                spannableStringBuilder.append((CharSequence) ("#" + if6Var.h));
+                z = z3;
+                wo2 wo2Var = new wo2(0, new pf1(getContext(), if6Var.h));
+                wo2Var.s = bm.M(1.0f);
+                spannableStringBuilder.setSpan(wo2Var, 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "\u2009");
+            } else {
+                z = z3;
+            }
+            spannableStringBuilder.append(TextUtils.ellipsize(str, dyaVar.getPaint(), bm.M(100.0f), TextUtils.TruncateAt.END));
+            if (z) {
+                i = 33;
+                spannableStringBuilder.setSpan(new bf6(), 0, spannableStringBuilder.length(), 33);
+            } else {
+                i = 33;
+            }
+            spannableStringBuilder.setSpan(new pgc(bm.o()), 0, spannableStringBuilder.length(), i);
+            spannableStringBuilder.append((CharSequence) " ");
+        } else {
+            z = z3;
+        }
+        int b4 = rl5.b(i4, (int) if6Var.g, 1);
+        int b5 = rl5.b(i4, (int) if6Var.g, 2);
+        TLRPC.TL_textWithEntities tL_textWithEntities = if6Var.f;
+        if (tL_textWithEntities != null) {
+            CharSequence j0 = pa7.j0(tL_textWithEntities, false, false, dyaVar.getPaint());
+            this.w = j0;
+            Typeface typeface = bm.a;
+            if (j0 == null) {
+                str2 = " ";
+                subSequence = null;
+            } else {
+                int length = j0.length();
+                int i5 = 0;
+                while (true) {
+                    if (i5 >= length) {
+                        i2 = length;
+                        break;
+                    }
+                    char charAt = j0.charAt(i5);
+                    if (!Character.isWhitespace(charAt)) {
+                        i2 = length;
+                        if (charAt != 10240 && charAt != 12644 && charAt != 65440) {
+                            break;
+                        }
+                    } else {
+                        i2 = length;
+                    }
+                    i5++;
+                    length = i2;
+                }
+                int i6 = i2;
+                while (true) {
+                    if (i5 >= i6) {
+                        str2 = str3;
+                        break;
+                    }
+                    char charAt2 = j0.charAt(i6 - 1);
+                    if (!Character.isWhitespace(charAt2)) {
+                        str2 = str3;
+                        if (charAt2 != 10240 && charAt2 != 12644 && charAt2 != 65440) {
+                            break;
+                        }
+                    } else {
+                        str2 = str3;
+                    }
+                    i6--;
+                    str3 = str2;
+                }
+                subSequence = (i5 > 0 || i6 < j0.length()) ? j0.subSequence(i5, i6) : j0;
+            }
+            this.w = subSequence;
+            if (subSequence.length() <= b4 || if6Var.b) {
+                i3 = 0;
+            } else {
+                i3 = 0;
+                this.w = this.w.subSequence(0, b4);
+            }
+            CharSequence charSequence = this.w;
+            if (charSequence instanceof Spannable) {
+                Spannable spannable = (Spannable) charSequence;
+                bn[] bnVarArr = (bn[]) spannable.getSpans(i3, charSequence.length(), bn.class);
+                ay3[] ay3VarArr = (ay3[]) spannable.getSpans(i3, this.w.length(), ay3.class);
+                if (bnVarArr.length + ay3VarArr.length > b5 && !if6Var.b) {
+                    ArrayList arrayList = new ArrayList();
+                    int i7 = 0;
+                    while (i7 < bnVarArr.length) {
+                        bn[] bnVarArr2 = bnVarArr;
+                        int i8 = i7;
+                        arrayList.add(new Pair(Integer.valueOf(spannable.getSpanStart(bnVarArr2[i7])), Integer.valueOf(spannable.getSpanEnd(bnVarArr2[i8]))));
+                        i7 = i8 + 1;
+                        bnVarArr = bnVarArr2;
+                    }
+                    int i9 = 0;
+                    while (i9 < ay3VarArr.length) {
+                        int i10 = i9;
+                        arrayList.add(new Pair(Integer.valueOf(spannable.getSpanStart(ay3VarArr[i9])), Integer.valueOf(spannable.getSpanEnd(ay3VarArr[i10]))));
+                        i9 = i10 + 1;
+                    }
+                    Collections.sort(arrayList, new we6((byte) 1));
+                    if (!(this.w instanceof SpannableStringBuilder)) {
+                        this.w = new SpannableStringBuilder(this.w);
+                    }
+                    for (int size = arrayList.size() - 1; size >= b5; size--) {
+                        Pair pair = (Pair) arrayList.get(size);
+                        ((SpannableStringBuilder) this.w).replace(((Integer) pair.first).intValue(), ((Integer) pair.second).intValue(), (CharSequence) "");
+                    }
                 }
             }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
+            if (!if6Var.b) {
+                this.w = bm.M2(this.w);
             }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                vnd.d("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            vnd.d("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new gf6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            vnd.d("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new gf6(e4)).sendToTarget();
+            spannableStringBuilder.append(this.w);
+        } else {
+            str2 = " ";
+            this.w = "";
         }
+        dyaVar.setText(dy3.m(spannableStringBuilder, dyaVar.getPaint().getFontMetricsInt(), false, null, 0));
+        this.e = null;
+        this.n.setVisibility((!if6Var.b || if6Var.g > 0) ? 8 : 0);
+        long j2 = if6Var.g;
+        TextView textView = this.G;
+        TextView textView2 = this.F;
+        if (j2 > 0) {
+            boolean z4 = j2 >= 250;
+            this.a = z4;
+            ze6Var.setWillNotDraw(!z4);
+            ze6Var.invalidate();
+            dyaVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            int M = bm.M(13.0f);
+            int i11 = nwb.a;
+            GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, new int[]{b, b2});
+            gradientDrawable.setShape(0);
+            gradientDrawable.setCornerRadius(M);
+            this.e = gradientDrawable;
+            ze6Var.setBackground(gradientDrawable);
+            Drawable drawable2 = this.e;
+            float f = z ? 1.0f : 0.65f;
+            this.f = f;
+            drawable2.setAlpha((int) (f * 255.0f));
+            if (if6Var.e) {
+                textView.setVisibility(8);
+                textView.setText("");
+                textView2.setVisibility(0);
+                textView2.setBackground(nwb.b0(bm.M(13.0f), nwb.r1(0.25f, b3)));
+                textView2.setText(y7b.Y0(false, "⭐️ ".concat(kh6.E(if6Var.g, ',')), 0.75f, this.H, bm.M(0.66f), 1.0f));
+                wo2 wo2Var2 = this.H[0];
+                if (wo2Var2 != null) {
+                    wo2Var2.a = this.b;
+                }
+            } else {
+                textView.setVisibility(0);
+                textView.setText(y7b.Y0(false, "⭐️ ".concat(kh6.E(if6Var.g, ',')), 0.75f, this.I, 0.0f, 1.0f));
+                textView2.setVisibility(8);
+                textView2.setText("");
+            }
+        } else if (if6Var.b) {
+            this.a = false;
+            ze6Var.setWillNotDraw(true);
+            ShapeDrawable b0 = nwb.b0(bm.M(13.0f), -16777216);
+            this.e = b0;
+            ze6Var.setBackground(b0);
+            Drawable drawable3 = this.e;
+            this.f = 0.5f;
+            drawable3.setAlpha(dv7.K1);
+            dyaVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            spannableStringBuilder2.append((CharSequence) gi3.k(i4, if6Var.c));
+            spannableStringBuilder2.append((CharSequence) str2);
+            int length2 = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) kh6.M0(2131748560, null));
+            spannableStringBuilder2.setSpan(new af6((byte) 0), length2, spannableStringBuilder2.length(), 33);
+            this.r.setText(spannableStringBuilder2);
+            this.s.setText(kh6.M0(2131748563, null));
+            textView.setVisibility(8);
+            textView2.setVisibility(8);
+        } else {
+            this.a = false;
+            ze6Var.setWillNotDraw(true);
+            dyaVar.setShadowLayer(bm.M(2.5f), 0.0f, bm.M(1.5f), nwb.r1(0.6f, -16777216));
+            this.e = null;
+            ze6Var.setBackground(null);
+            textView.setVisibility(8);
+            textView2.setVisibility(8);
+        }
+        ze6Var.invalidate();
+    }
+
+    public void setDrawStar(boolean z) {
+        this.b = z;
+        wo2 wo2Var = this.H[0];
+        if (wo2Var == null || wo2Var.a == z) {
+            return;
+        }
+        wo2Var.a = z;
+        this.F.invalidate();
+    }
+
+    @Override // vz5
+    public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
+        bh4.a(this, z);
     }
 }

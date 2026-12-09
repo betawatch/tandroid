@@ -1,154 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class ue6 extends TextureView implements ty9, TextureView.SurfaceTextureListener {
-    public final kt4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+public final /* synthetic */ class ue6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wc8 b;
 
-    public ue6(Context context, kt4 kt4Var) {
-        super(context);
-        this.a = kt4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public /* synthetic */ ue6(wc8 wc8Var, byte b) {
+        this.a = b;
+        this.b = wc8Var;
     }
 
-    @Override // ty9
-    public final void a(int i, int i2) {
-        ul.e3(new tt((Object) this, i, i2, (byte) 9));
-    }
-
-    @Override // ty9
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // ty9
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        nx9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        nx9.I(this, new se6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        oe6 oe6Var = (oe6) this.a.b;
-        if (!oe6Var.y) {
-            oe6Var.onFirstFrameRendered();
-        }
-        ue6 ue6Var = oe6Var.e;
-        if (ue6Var != null && ue6Var.isAvailable() && wc6.e(512)) {
-            int videoWidth = oe6Var.e.getVideoWidth();
-            int videoHeight = oe6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
-                return;
-            }
-            if (oe6Var.e.getMeasuredWidth() < oe6Var.getMeasuredWidth() || oe6Var.e.getMeasuredHeight() < oe6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - oe6Var.n >= 100) {
-                    oe6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                    } else {
-                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                        i = 48;
-                    }
-                    Bitmap bitmap = oe6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || oe6Var.h.getHeight() != i) {
-                        oe6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        oe6Var.e.getBitmap(oe6Var.h);
-                        Utilities.stackBlurBitmap(oe6Var.h, 3);
-                        e91 e91Var = oe6Var.f;
-                        e91Var.c = oe6Var.h;
-                        e91Var.invalidate();
-                    } catch (Exception e) {
-                        if4.g(e, true);
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wc8 wc8Var = this.b;
+        switch (b) {
+            case 0:
+                wc8Var.a();
+                break;
+            case 1:
+                if (wc8Var.P != null && !wc8Var.V) {
+                    bm.r(wc8Var.W);
+                    wc8Var.V = true;
+                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
+                    getgroupcallstars.call = wc8Var.P;
+                    ConnectionsManager.getInstance(wc8Var.O).sendRequestTyped(getgroupcallstars, new tc((byte) 0), new pg2(wc8Var, getgroupcallstars, (byte) 27));
+                    break;
                 }
-            }
+                break;
+            case 2:
+                bm.r(wc8Var.e0);
+                e41 e41Var = wc8Var.a0;
+                if (e41Var != null) {
+                    e41Var.b();
+                    wc8Var.a0 = null;
+                }
+                long j = wc8Var.S;
+                if (j <= 0) {
+                    wc8Var.i();
+                    break;
+                } else {
+                    wc8Var.S = 0L;
+                    wc8Var.T = true;
+                    wc8Var.n(new TLRPC.TL_textWithEntities(), j);
+                    break;
+                }
+            default:
+                wc8Var.e.O(true);
+                wc8Var.n.O(true);
+                break;
         }
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

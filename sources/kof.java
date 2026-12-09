@@ -1,42 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kof extends xrf {
-    private static final bsf zzb = new djd();
-    private static final kof zzd;
+public final class kof extends qsf {
+    private static final kof zzb;
+    private int zzd;
     private int zze;
     private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private asf zzh = yrf.d;
-    private fsf zzj = ttf.d;
+    private xgf zzg;
 
     static {
         kof kofVar = new kof();
-        zzd = kofVar;
-        xrf.e(kof.class, kofVar);
+        zzb = kofVar;
+        qsf.e(kof.class, kofVar);
     }
 
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
+    @Override // qsf
+    public final Object h(int i, qsf qsfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new utf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", fje.x, "zzg", ll2.r, "zzh", ol7.y, "zzi", ol7.n, "zzj", znf.class, "zzk"});
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", zrf.w, "zzf", "zzg"});
         }
         if (i2 == 3) {
             return new kof();
         }
         if (i2 == 4) {
-            return new ylf(zzd);
+            return new rmf(zzb);
         }
         if (i2 != 5) {
             return null;
         }
-        return zzd;
+        return zzb;
     }
 }

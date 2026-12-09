@@ -1,62 +1,40 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.Arrays;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ResultReceiver;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class dz {
-    public float B;
-    public int C;
-    public float D;
-    public float E;
-    public float F;
-    public float G;
-    public float H;
-    public int K;
-    public Object M;
-    public Object N;
-    public int a;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public float j;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public boolean r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public int w;
-    public boolean x;
-    public float z;
-    public final int[] b = new int[2];
-    public final float[] k = new float[2];
-    public final RectF y = new RectF();
-    public final RectF A = new RectF();
-    public float[] I = new float[48];
-    public float[] J = new float[48];
-    public int L = -1;
+public final class dz extends ResultReceiver {
+    public final WeakReference a;
+    public final int b;
 
-    public final void a(float f) {
-        int i = this.K;
-        float[] fArr = this.I;
-        if (i == fArr.length) {
-            this.I = Arrays.copyOf(fArr, i << 1);
-            this.J = Arrays.copyOf(this.J, this.K << 1);
+    public dz(iz izVar, int i) {
+        super(new Handler(Looper.getMainLooper()));
+        this.a = new WeakReference(izVar);
+        this.b = i;
+    }
+
+    @Override // android.os.ResultReceiver
+    public final void onReceiveResult(int i, Bundle bundle) {
+        iz izVar = (iz) this.a.get();
+        if (izVar == null || izVar.N) {
+            return;
         }
-        float[] fArr2 = this.I;
-        int i2 = this.K;
-        this.K = i2 + 1;
-        fArr2[i2] = f;
+        if (this.b != izVar.c0 || izVar.b0 < 0) {
+            return;
+        }
+        if (i == 0) {
+            izVar.u();
+            return;
+        }
+        if ((i == 3 || i == 1) && !izVar.d0) {
+            yy yyVar = izVar.e0;
+            bm.r(yyVar);
+            bm.g3(yyVar, 2500L);
+        }
     }
 }

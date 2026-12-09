@@ -1,151 +1,94 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.util.TypedValue;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ueb {
-    public static CharSequence[] y;
-    public int a;
-    public Long b;
-    public Integer c;
-    public Integer d;
-    public boolean e;
-    public TLRPC.Document g;
-    public SpannableStringBuilder k;
-    public String l;
-    public boolean m;
-    public hsb n;
-    public hsb o;
-    public boolean p;
-    public boolean q;
-    public View r;
-    public Runnable s;
-    public int x;
-    public boolean f = true;
-    public final zm h = new zm(0, 350, n63.h);
-    public final z51 i = new z51((View) null);
-    public final kg0 j = svb.Y(553648127, 0, 0);
-    public final Paint t = new Paint(1);
-    public final Paint u = new Paint(1);
-    private final Path v = new Path();
-    public final RectF w = new RectF();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ueb extends View {
+    public final String a;
+    public final String b;
+    public final ia9 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public static CharSequence d() {
-        CharSequence[] charSequenceArr = y;
-        if (charSequenceArr == null) {
-            charSequenceArr = new CharSequence[2];
-            y = charSequenceArr;
-        }
-        if (charSequenceArr[0] == null) {
-            charSequenceArr[0] = new SpannableStringBuilder("u");
-            ro2 ro2Var = new ro2(R.drawable.filled_widget_music, 0);
-            ro2Var.c(ul.M(16.0f));
-            ro2Var.H = 1.0f;
-            float f = -ul.M(1.0f);
-            float M = ul.M(1.0f);
-            ro2Var.r = f;
-            ro2Var.s = M;
-            ((SpannableStringBuilder) y[0]).setSpan(ro2Var, 0, 1, 33);
-        }
-        return y[0];
+    public ueb(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        ia9 ia9Var = new ia9(i, bm.M(36.0f), bm.M(36.0f), true, null);
+        this.c = ia9Var;
+        ia9Var.G(1);
+        ia9Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(bm.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
-    public final void a(Canvas canvas, float f) {
-        Typeface o;
-        float f2;
-        if (this.n == null) {
-            CharSequence charSequence = this.k;
-            if (charSequence == null) {
-                charSequence = "";
-            }
-            if (this.g != null) {
-                o = null;
-                f2 = 12.0f;
-            } else {
-                o = ul.o();
-                f2 = 14.0f;
-            }
-            this.n = new hsb(charSequence, f2, o);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int M = bm.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((bm.M(8.0f) * this.n) + bm.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        ia9 ia9Var = this.c;
+        ia9Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        ia9Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * bm.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, bm.O(12.0f), bm.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
-        if (this.o == null || this.m) {
-            String str = this.l;
-            this.o = new hsb(str != null ? str : "", 14.0f, null);
+        canvas.drawText(this.a, bm.O(80.0f), (getMeasuredHeight() / 2.0f) - bm.O(4.0f), this.e);
+        canvas.drawText(this.b, bm.O(80.0f), bm.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
         }
-        float d = this.h.d(this.f);
-        Paint paint = this.t;
-        paint.setColor(TLObject.FLAG_30);
-        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + ul.W1(d, ul.M(20.0f), ul.M(18.0f)));
-        this.x = min;
-        int W1 = ul.W1(d, ul.M(42.0f), ul.M(22.0f));
-        float f3 = min;
-        RectF rectF = this.w;
-        rectF.set(0.0f, 0.0f, f3, W1);
-        canvas.save();
-        float a = this.i.a(0.02f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float W12 = ul.W1(d, ul.M(5.0f), ul.M(11.0f));
-        canvas.drawRoundRect(rectF, W12, W12, paint);
-        canvas.save();
-        this.v.rewind();
-        this.v.addRoundRect(rectF, W12, W12, Path.Direction.CW);
-        canvas.clipPath(this.v);
-        kg0 kg0Var = this.j;
-        kg0Var.setBounds(0, 0, min, W1);
-        kg0Var.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.clipRect(0, 0, ul.M(3.0f), ul.M(42.0f));
-        RectF rectF2 = ul.P;
-        rectF2.set(0.0f, 0.0f, ul.M(10.0f), ul.M(42.0f));
-        Paint paint2 = this.u;
-        paint2.setColor(-1);
-        float f4 = 1.0f - d;
-        paint2.setAlpha((int) (255.0f * f4));
-        canvas.drawRoundRect(rectF2, ul.M(5.0f), ul.M(5.0f), paint2);
-        canvas.restore();
-        int M = min - ul.M(20.0f);
-        if (f3 < f) {
-            M = (int) Math.min(ul.M(12.0f) + M, f - ul.M(20.0f));
-        }
-        hsb hsbVar = this.n;
-        float f5 = M;
-        hsbVar.p = f5;
-        hsbVar.c(ul.W1(d, ul.M(10.0f), ul.M(7.0f)), ul.W1(d, ul.M(12.0f), ul.M(11.0f)), 1.0f, -1, canvas);
-        hsb hsbVar2 = this.o;
-        hsbVar2.p = f5;
-        hsbVar2.c(ul.M(10.0f), ul.M(30.0f), f4, -1, canvas);
-        canvas.restore();
     }
 
-    public final int b() {
-        return ul.M(this.f ? 22.0f : 42.0f);
-    }
-
-    public final void c() {
-        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
-            return;
-        }
-        this.q = true;
-        qh7.s1(this.a).O1().f0(this.c.intValue(), this.b.longValue(), new ax9(this, (byte) 13));
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        this.i.c(z);
-        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
-        kg0 kg0Var = this.j;
-        kg0Var.setState(iArr);
-        if (z) {
-            kg0Var.setHotspot(f, f2);
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = bm.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = bm.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

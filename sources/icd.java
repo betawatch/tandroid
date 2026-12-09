@@ -1,41 +1,32 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class icd extends vdd {
-    public final /* synthetic */ IBinder h;
-    public final /* synthetic */ yfa n;
+public final class icd extends Binder {
+    public final a55 a;
 
-    public icd(yfa yfaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = yfaVar;
+    public icd(a55 a55Var) {
+        this.a = a55Var;
     }
 
-    @Override // vdd
-    public final void b() {
-        kcd kcdVar = (kcd) this.n.b;
-        kcdVar.n = (IInterface) kcdVar.i.a(this.h);
-        tdd tddVar = kcdVar.b;
-        int i = 0;
-        tddVar.b("linkToDeath", new Object[0]);
-        try {
-            kcdVar.n.asBinder().linkToDeath(kcdVar.k, 0);
-        } catch (RemoteException e) {
-            tddVar.a(e, "linkToDeath failed", new Object[0]);
+    public final void a(jcd jcdVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
         }
-        kcdVar.g = false;
-        ArrayList arrayList = kcdVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
         }
-        kcdVar.d.clear();
+        Intent intent = jcdVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new nx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+        taskCompletionSource.getTask().addOnCompleteListener(new tc((byte) 1), new j1c(jcdVar, (byte) 26));
     }
 }

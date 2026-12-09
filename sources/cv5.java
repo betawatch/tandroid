@@ -1,40 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import org.telegram.ui.Components.r;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class cv5 extends gf0 {
-    public final mf1 H;
-    public final /* synthetic */ Paint I;
-    public final /* synthetic */ r J;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class cv5 extends c4 {
+    public static final Parcelable.Creator<cv5> CREATOR = new mce((byte) 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cv5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new mf1();
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof cv5);
     }
 
-    @Override // gf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.J.o0) {
-            float min = Math.min(getWidth(), getHeight()) * 0.5f;
-            RectF rectF = ul.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, min, min, this.I);
-            rectF.inset(ul.M(1.0f), ul.M(1.0f));
-            int width = getWidth();
-            mf1 mf1Var = this.H;
-            mf1Var.f = width;
-            mf1Var.a(min, canvas, rectF, null);
-            invalidate();
-        }
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        r7f.s(parcel, r7f.r(parcel, 20293));
     }
 }

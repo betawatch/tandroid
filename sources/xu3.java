@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface xu3 {
-    void a(jxa jxaVar, boolean z, float f, float f2);
+public final class xu3 {
+    public final int a;
+    public final int b;
+
+    public xu3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

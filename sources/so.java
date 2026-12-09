@@ -1,15 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class so {
-    public final aw5 a;
-    public final qo b;
-    public final String c;
+import android.view.animation.OvershootInterpolator;
 
-    public so(String str, aw5 aw5Var, qo qoVar) {
-        this.c = str;
-        this.a = aw5Var;
-        this.b = qoVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class so {
+    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
+    public static final qo b = new qo("alpha", (byte) 0);
+    public static final pn c;
+    public static final qo d;
+    public static final qo e;
+    public static final pn f;
+    public static final pn g;
+    public static final pn h;
+
+    static {
+        new qo("color", (byte) 1);
+        c = new pn("currentAlpha", (byte) 1);
+        d = new qo("alpha", (byte) 2);
+        e = new qo("alpha", (byte) 3);
+        f = new pn("animationProgress", (byte) 2);
+        g = new pn("animationValue", (byte) 3);
+        h = new pn("clipProgress", (byte) 4);
     }
 }

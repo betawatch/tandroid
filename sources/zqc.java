@@ -1,151 +1,351 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.animation.BaseInterpolator;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class zqc implements srf {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class zqc extends e {
+    public final SparseArray a;
+    public i46 b;
+    public yqc c;
+    public int d;
+    public float e;
+    public boolean f;
+    public boolean h;
+    public String n;
+    public int r;
+    public Runnable s;
 
     public zqc() {
-        this.a = -1L;
-        this.f = new yqc(this);
-        this.c = new ArrayList();
+        super(null);
+        this.a = new SparseArray();
+        this.d = -1;
+        this.e = 0.0f;
     }
 
-    public final void a() {
-        if (this.b) {
-            ArrayList arrayList = (ArrayList) this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((xqc) obj).b();
-            }
-            this.b = false;
-        }
-    }
-
-    public final void b() {
-        View view;
-        if (this.b) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xqc xqcVar = (xqc) obj;
-            long j = this.a;
-            if (j >= 0) {
-                xqcVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) xqcVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((brc) this.e) != null) {
-                xqcVar.d((yqc) this.f);
-            }
-            View view2 = (View) xqcVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
-            }
-        }
-        this.b = true;
-    }
-
-    @Override // srf
-    public final jy zza() {
-        xze xzeVar = (xze) this.c;
-        long j = this.a;
-        pif pifVar = (pif) this.d;
-        boolean z = this.b;
-        su5 su5Var = (su5) this.e;
-        vsf vsfVar = (vsf) this.f;
-        byte b = 21;
-        boolean z2 = false;
-        vn2 vn2Var = new vn2(b, z2);
-        g0e g0eVar = new g0e((byte) 10);
-        g0eVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        g0eVar.c = pifVar;
-        g0eVar.d = Boolean.valueOf(z);
-        vn2Var.b = new ehf(g0eVar);
-        xze.x.getClass();
-        Bitmap bitmap = su5Var.a;
-        r4f.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        bec becVar = new bec(b, z2);
-        becVar.b = qgf.b;
-        becVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        vn2Var.c = new tgf(becVar);
-        vn2Var.d = xzeVar.e.a();
-        if (vsfVar != null) {
-            ArrayList arrayList = vsfVar.d;
-            qmd qmdVar = gnd.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            tdf.a(length, array);
-            vn2Var.f = gnd.m(length, array);
-            ArrayList arrayList2 = vsfVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    tsf tsfVar = (tsf) obj;
-                    z6d z6dVar = new z6d((byte) 20, z2);
-                    z6dVar.b = Integer.valueOf(tsfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    z6dVar.c = Integer.valueOf(tsfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    z6dVar.d = Integer.valueOf(tsfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    z6dVar.e = Integer.valueOf(tsfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    npf npfVar = new npf(z6dVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void Z() {
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            int keyAt = sparseArray.keyAt(i);
+            if (xqcVar != null) {
+                e eVar = xqcVar.a;
+                if (eVar.fragmentView != null) {
+                    float o = this.c.o(keyAt);
+                    boolean z = this.f;
+                    float f = z ? this.e : 0.0f;
+                    boolean z2 = this.h;
+                    if (xqcVar.g <= 0.0f && o > 0.0f && z) {
+                        ((bp6) eVar).H();
                     }
-                    objArr[i] = npfVar;
-                    i = i3;
+                    xqcVar.g = o;
+                    float f2 = xqcVar.f;
+                    float f3 = f * o;
+                    xqcVar.f = f3;
+                    boolean z3 = true;
+                    boolean z4 = f3 > f2;
+                    if (!xqcVar.d && o > 0.0f && z && eVar.fragmentView != null) {
+                        eVar.onResume();
+                        xqcVar.d = true;
+                    }
+                    if (!xqcVar.e && ((f2 == 0.0f || f2 == 1.0f) && f2 != f3 && Math.abs(f2 - f3) != 1.0f)) {
+                        eVar.onTransitionAnimationStart(z4, false);
+                        xqcVar.e = true;
+                    }
+                    if (xqcVar.e && f2 != f3) {
+                        eVar.onTransitionAnimationProgress(z4, z4 ? f3 : 1.0f - f3);
+                    }
+                    if (xqcVar.e && (f3 == 0.0f || f3 == 1.0f)) {
+                        eVar.onTransitionAnimationEnd(z4, false);
+                        xqcVar.e = false;
+                    }
+                    boolean z5 = xqcVar.c;
+                    if (z5 || f3 < 1.0f) {
+                        z3 = z5;
+                    } else {
+                        eVar.onBecomeFullyVisible();
+                        xqcVar.c = true;
+                    }
+                    if (z3 && ((f3 == 0.0f && !z2) || o == 0.0f)) {
+                        eVar.onBecomeFullyHidden();
+                        xqcVar.c = false;
+                    }
+                    if (xqcVar.d && ((f3 == 0.0f && !z) || o == 0.0f)) {
+                        eVar.onPause();
+                        xqcVar.d = false;
+                    }
                 }
-                vn2Var.e = gnd.m(i, objArr);
             }
         }
-        ng4 ng4Var = new ng4();
-        ng4Var.c = yhf.b;
-        ng4Var.f = new lof(vn2Var);
-        return new jy(ng4Var, 0);
     }
 
-    public /* synthetic */ zqc(xze xzeVar, long j, pif pifVar, boolean z, su5 su5Var, vsf vsfVar) {
-        this.c = xzeVar;
-        this.a = j;
-        this.d = pifVar;
-        this.b = z;
-        this.e = su5Var;
-        this.f = vsfVar;
+    public abstract e a0(int i);
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            if (xqcVar != null) {
+                e eVar = xqcVar.a;
+                if (eVar.fragmentView != null) {
+                    eVar.addThemeColorKeys(hashSet);
+                }
+            }
+        }
+    }
+
+    public final void b0(int i) {
+        SparseArray sparseArray = this.a;
+        xqc xqcVar = (xqc) sparseArray.get(i);
+        if (xqcVar != null) {
+            e eVar = xqcVar.a;
+            if (xqcVar.c) {
+                eVar.onBecomeFullyHidden();
+            }
+            if (xqcVar.d) {
+                eVar.onPause();
+            }
+            eVar.onFragmentDestroy();
+            eVar.setParentLayout(null);
+        }
+        sparseArray.remove(i);
+    }
+
+    public final e c0() {
+        yqc yqcVar = this.c;
+        if (yqcVar == null) {
+            return null;
+        }
+        xqc xqcVar = (xqc) this.a.get(yqcVar.getCurrentPosition());
+        if (xqcVar != null) {
+            return xqcVar.a;
+        }
+        return null;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void clearViews() {
+        yqc yqcVar = this.c;
+        if (yqcVar != null) {
+            this.d = yqcVar.getCurrentPosition();
+        }
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            if (xqcVar != null) {
+                e eVar = xqcVar.a;
+                if (xqcVar.d) {
+                    eVar.onPause();
+                    xqcVar.d = false;
+                }
+                eVar.clearViews();
+            }
+        }
+        super.clearViews();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final a createActionBar(Context context) {
+        return null;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v4, types: [boolean, int] */
+    @Override // org.telegram.ui.ActionBar.e
+    public View createView(Context context) {
+        this.hasOwnBackground = true;
+        cp6 cp6Var = (cp6) this;
+        this.b = new i46((byte) 3, context, cp6Var);
+        yqc yqcVar = new yqc(this, context);
+        this.c = yqcVar;
+        int i = this.d;
+        int i2 = i;
+        if (i == -1) {
+            ?? r2 = cp6Var.w;
+            this.d = r2;
+            i2 = r2;
+        }
+        yqcVar.setPosition(i2);
+        this.c.setAdapter(new jo0((byte) 10, context, this));
+        this.b.addView(this.c, k1f.c(-1.0f, -1));
+        i46 i46Var = this.b;
+        this.fragmentView = i46Var;
+        j1c j1cVar = new j1c(this, (byte) 14);
+        WeakHashMap weakHashMap = aqc.a;
+        spc.i(i46Var, j1cVar);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            if (xqcVar != null) {
+                e eVar = xqcVar.a;
+                if (eVar.fragmentView != null) {
+                    arrayList.addAll(eVar.getThemeDescriptions());
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        e c0 = c0();
+        return (c0 == null || c0.fragmentView == null) ? super.isLightStatusBar() : c0.isLightStatusBar();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public boolean onBackPressed(boolean z) {
+        if (!hasShownSheet()) {
+            e c0 = c0();
+            xta simpleActionBar = c0 != null ? c0.getSimpleActionBar() : null;
+            if (simpleActionBar == null || (simpleActionBar.f0 == null && (simpleActionBar.O || !simpleActionBar.N))) {
+                if (c0 == null || c0.onBackPressed(z)) {
+                    return super.onBackPressed(z);
+                }
+            } else if (z) {
+                simpleActionBar.R();
+                return false;
+            }
+        } else if (z) {
+            closeSheet();
+            return false;
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        super.onBecomeFullyHidden();
+        this.e = 0.0f;
+        this.h = false;
+        Z();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        this.e = 1.0f;
+        this.h = true;
+        Z();
+        checkSystemBarColors();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            boolean z = xqcVar.b;
+            e eVar = xqcVar.a;
+            if (z) {
+                eVar.onFragmentDestroy();
+                eVar.setParentLayout(null);
+            }
+        }
+        sparseArray.clear();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onPause() {
+        super.onPause();
+        this.f = false;
+        Z();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
+        e c0 = c0();
+        if (c0 != null) {
+            c0.onRequestPermissionsResultFragment(i, strArr, iArr);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onResume() {
+        super.onResume();
+        this.f = true;
+        checkSystemBarColors();
+        Z();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i);
+            if (xqcVar != null) {
+                e eVar = xqcVar.a;
+                if (eVar.fragmentView != null) {
+                    try {
+                        eVar.onThemeColorsChanged();
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationProgress(boolean z, float f) {
+        super.onTransitionAnimationProgress(z, f);
+        if (!z) {
+            f = 1.0f - f;
+        }
+        this.e = f;
+        Z();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setTitleOverlayText(String str, int i, Runnable runnable) {
+        super.setTitleOverlayText(str, i, runnable);
+        this.n = str;
+        this.r = i;
+        this.s = runnable;
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            xqc xqcVar = (xqc) sparseArray.valueAt(i2);
+            if (xqcVar != null) {
+                xqcVar.a.setTitleOverlayText(str, i, runnable);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setTitleOverlayTextIfActionBarAttached(String str, int i, Runnable runnable) {
+        setTitleOverlayText(str, i, runnable);
     }
 }

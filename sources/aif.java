@@ -1,51 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class aif extends ikf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ ikf r;
+public final class aif extends qsf {
+    private static final aif zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aif(ikf ikfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = ikfVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        aif aifVar = new aif();
+        zzb = aifVar;
+        qsf.e(aif.class, aifVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        aff.a(i, this.n);
-        return this.r.get(i + this.h);
+    public static yhf l() {
+        return (yhf) zzb.j();
     }
 
-    @Override // dmd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
+    public static /* synthetic */ void m(aif aifVar, int i) {
+        aifVar.zzd |= 2;
+        aifVar.zzf = i;
     }
 
-    @Override // dmd
-    public final int j() {
-        return this.r.j() + this.h;
+    public static /* synthetic */ void n(aif aifVar, int i) {
+        aifVar.zzd |= 4;
+        aifVar.zzg = i;
     }
 
-    @Override // dmd
-    public final Object[] k() {
-        return this.r.k();
+    public static /* synthetic */ void o(aif aifVar, int i) {
+        aifVar.zzd |= 8;
+        aifVar.zzh = i;
     }
 
-    @Override // ikf, java.util.List
-    /* renamed from: l */
-    public final ikf subList(int i, int i2) {
-        aff.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    public static /* synthetic */ void p(aif aifVar, int i) {
+        aifVar.zzd |= 16;
+        aifVar.zzi = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static /* synthetic */ void q(aif aifVar, int i) {
+        aifVar.zze = i - 1;
+        aifVar.zzd |= 1;
+    }
+
+    @Override // qsf
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new nuf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", xsf.y, "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new aif();
+        }
+        if (i2 == 4) {
+            return new yhf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

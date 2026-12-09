@@ -1,51 +1,67 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mm7 implements pk7 {
-    public final float a;
-    public final lm7 b;
-    public final lm7 c;
+public final class mm7 {
+    public static final Object b = new Object();
+    public static mm7 c;
+    public xs2 a;
 
-    public mm7(float f, lm7 lm7Var, lm7 lm7Var2) {
-        this.a = f;
-        this.b = lm7Var;
-        this.c = lm7Var2;
-    }
-
-    @Override // pk7
-    public final or4 a() {
-        return null;
-    }
-
-    @Override // pk7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mm7)) {
-            return false;
+    public static mm7 c() {
+        mm7 mm7Var;
+        synchronized (b) {
+            o5f.j("MlKitContext has not been initialized", c != null);
+            mm7Var = c;
+            o5f.h(mm7Var);
         }
-        mm7 mm7Var = (mm7) obj;
-        return Float.compare(this.a, mm7Var.a) == 0 && Objects.equals(this.b, mm7Var.b) && Objects.equals(this.c, mm7Var.c);
+        return mm7Var;
     }
 
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        lm7 lm7Var = this.b;
-        int hashCode = (floatToIntBits + (lm7Var != null ? lm7Var.hashCode() : 0)) * 31;
-        lm7 lm7Var2 = this.c;
-        return hashCode + (lm7Var2 != null ? lm7Var2.hashCode() : 0);
+    public static void d(Context context) {
+        synchronized (b) {
+            e(context, TaskExecutors.MAIN_THREAD);
+        }
     }
 
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+    public static mm7 e(Context context, Executor executor) {
+        mm7 mm7Var;
+        synchronized (b) {
+            boolean z = false;
+            o5f.j("MlKitContext is already initialized", c == null);
+            mm7 mm7Var2 = new mm7();
+            c = mm7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList B = new i37(context, new fid(MlKitComponentDiscoveryService.class, (byte) 23), z, (byte) 15).B();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            t32 t32Var = us2.q;
+            arrayList.addAll(B);
+            arrayList2.add(fs2.c(context, Context.class, new Class[0]));
+            arrayList2.add(fs2.c(mm7Var2, mm7.class, new Class[0]));
+            xs2 xs2Var = new xs2(executor, arrayList, arrayList2, t32Var);
+            mm7Var2.a = xs2Var;
+            xs2Var.n(true);
+            mm7Var = c;
+        }
+        return mm7Var;
     }
 
-    @Override // pk7
-    public final void b(zx6 zx6Var) {
+    public final Object a(Class cls) {
+        o5f.j("MlKitContext has been deleted", c == this);
+        o5f.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

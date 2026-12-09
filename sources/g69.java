@@ -1,50 +1,368 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import android.util.Base64;
+import android.util.Log;
+import com.google.android.gms.fido.common.Transport;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class g69 implements ut7 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final j75 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class g69 extends c4 {
+    public static final Parcelable.Creator<g69> CREATOR = new rid((byte) 23);
+    public final j69 a;
+    public final m69 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final m60 h;
+    public final Integer n;
+    public final p2c r;
+    public final oz s;
+    public final f60 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    public g69(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, j75 j75Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = j75Var;
-        yt7.f(i).a(this, yt7.a2);
-        df4.H(i);
-        if (!df4.L(document, null, true, true).exists()) {
-            df4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+    public g69(j69 j69Var, m69 m69Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, m60 m60Var, Integer num, p2c p2cVar, String str, f60 f60Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                g69 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
+                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
+            }
         }
-        a();
+        o5f.h(j69Var);
+        this.a = j69Var;
+        o5f.h(m69Var);
+        this.b = m69Var;
+        o5f.h(bArr);
+        this.c = bArr;
+        o5f.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = m60Var;
+        this.n = num;
+        this.r = p2cVar;
+        if (str != null) {
+            try {
+                this.s = oz.a(str);
+            } catch (nz e2) {
+                throw new IllegalArgumentException(e2);
+            }
+        } else {
+            this.s = null;
+        }
+        this.w = f60Var;
+        this.x = null;
     }
 
-    public final void a() {
-        if (this.e || this.f) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:101:0x0283  */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x029f  */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x02bc  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x02d8  */
+    /* JADX WARN: Removed duplicated region for block: B:113:0x02f3  */
+    /* JADX WARN: Removed duplicated region for block: B:116:0x030f  */
+    /* JADX WARN: Removed duplicated region for block: B:119:0x032b  */
+    /* JADX WARN: Removed duplicated region for block: B:136:0x0337  */
+    /* JADX WARN: Removed duplicated region for block: B:137:0x0321  */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x0305  */
+    /* JADX WARN: Removed duplicated region for block: B:139:0x02e9  */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:141:0x02b2  */
+    /* JADX WARN: Removed duplicated region for block: B:142:0x0295  */
+    /* JADX WARN: Removed duplicated region for block: B:143:0x0279  */
+    /* JADX WARN: Removed duplicated region for block: B:144:0x025d  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x020f  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0267  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static g69 b(JSONObject jSONObject) {
+        ArrayList arrayList;
+        m60 m60Var;
+        f60 f60Var;
+        oz ozVar;
+        int i;
+        uld uldVar;
+        uld b;
+        tqf tqfVar;
+        ctf ctfVar;
+        JSONArray jSONArray;
+        String str;
+        ArrayList arrayList2;
+        JSONArray jSONArray2;
+        String str2;
+        ord ordVar;
+        JSONObject jSONObject2 = jSONObject.getJSONObject("rp");
+        String str3 = "id";
+        j69 j69Var = new j69(jSONObject2.getString("id"), jSONObject2.getString("name"), jSONObject2.has("icon") ? jSONObject2.optString("icon") : null);
+        JSONObject jSONObject3 = jSONObject.getJSONObject("user");
+        m69 m69Var = new m69(jSONObject3.getString("name"), x1e.a(jSONObject3.getString("id")), jSONObject3.has("icon") ? jSONObject3.optString("icon") : null, jSONObject3.optString("displayName"));
+        byte[] a = x1e.a(jSONObject.getString("challenge"));
+        o5f.h(a);
+        JSONArray jSONArray3 = jSONObject.getJSONArray("pubKeyCredParams");
+        ArrayList arrayList3 = new ArrayList();
+        for (int i2 = 0; i2 < jSONArray3.length(); i2++) {
+            JSONObject jSONObject4 = jSONArray3.getJSONObject(i2);
+            try {
+                ordVar = new wrd(new i69(jSONObject4.getString(TeXSymbolParser.TYPE_ATTR), jSONObject4.getInt("alg")));
+            } catch (IllegalArgumentException unused) {
+                ordVar = wod.a;
+            }
+            if (ordVar.b()) {
+                arrayList3.add(ordVar.a());
+            }
         }
-        df4.H(this.a);
-        if (df4.L(this.b, null, true, true).exists()) {
-            this.f = true;
-            yt7.f(this.a).n(this, yt7.a2);
-            df4.H(this.a);
-            Utilities.e.b(new zy8(this, df4.L(this.b, null, true, true), (byte) 7));
+        Double valueOf = jSONObject.has("timeout") ? Double.valueOf(jSONObject.getDouble("timeout") / 1000.0d) : null;
+        int i3 = 11;
+        if (jSONObject.has("excludeCredentials")) {
+            JSONArray jSONArray4 = jSONObject.getJSONArray("excludeCredentials");
+            ArrayList arrayList4 = new ArrayList();
+            int i4 = 0;
+            while (i4 < jSONArray4.length()) {
+                JSONObject jSONObject5 = jSONArray4.getJSONObject(i4);
+                Parcelable.Creator<h69> creator = h69.CREATOR;
+                String string = jSONObject5.getString(TeXSymbolParser.TYPE_ATTR);
+                byte[] decode = Base64.decode(jSONObject5.getString(str3), i3);
+                if (!jSONObject5.has("transports") || (jSONArray2 = jSONObject5.getJSONArray("transports")) == null) {
+                    jSONArray = jSONArray4;
+                    str = str3;
+                    arrayList2 = null;
+                } else {
+                    HashSet hashSet = new HashSet(jSONArray2.length());
+                    jSONArray = jSONArray4;
+                    int i5 = 0;
+                    while (i5 < jSONArray2.length()) {
+                        String string2 = jSONArray2.getString(i5);
+                        if (string2 == null || string2.isEmpty()) {
+                            str2 = str3;
+                        } else {
+                            str2 = str3;
+                            try {
+                                hashSet.add(Transport.a(string2));
+                            } catch (odc unused2) {
+                                Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
+                            }
+                        }
+                        i5++;
+                        str3 = str2;
+                    }
+                    str = str3;
+                    arrayList2 = new ArrayList(hashSet);
+                }
+                arrayList4.add(new h69(string, decode, arrayList2));
+                i4++;
+                jSONArray4 = jSONArray;
+                str3 = str;
+                i3 = 11;
+            }
+            arrayList = arrayList4;
+        } else {
+            arrayList = null;
         }
+        if (jSONObject.has("authenticatorSelection")) {
+            JSONObject jSONObject6 = jSONObject.getJSONObject("authenticatorSelection");
+            m60Var = new m60(jSONObject6.has("authenticatorAttachment") ? jSONObject6.optString("authenticatorAttachment") : null, jSONObject6.has("requireResidentKey") ? Boolean.valueOf(jSONObject6.optBoolean("requireResidentKey")) : null, jSONObject6.has("userVerification") ? jSONObject6.optString("userVerification") : null, jSONObject6.has("residentKey") ? jSONObject6.optString("residentKey") : null);
+        } else {
+            m60Var = null;
+        }
+        if (jSONObject.has("extensions")) {
+            JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
+            be4 be4Var = jSONObject7.has("fidoAppIdExtension") ? new be4(jSONObject7.getJSONObject("fidoAppIdExtension").getString("appid")) : null;
+            if (jSONObject7.has("appid")) {
+                be4Var = new be4(jSONObject7.getString("appid"));
+            }
+            be4 be4Var2 = be4Var;
+            if (!jSONObject7.has("prf")) {
+                i = 0;
+                if (jSONObject7.has("prfAlreadyHashed")) {
+                    b = uld.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
+                } else {
+                    uldVar = null;
+                    if (jSONObject7.has("cableAuthenticationExtension")) {
+                        tqfVar = null;
+                    } else {
+                        JSONArray jSONArray5 = jSONObject7.getJSONArray("cableAuthenticationExtension");
+                        ArrayList arrayList5 = new ArrayList();
+                        while (i < jSONArray5.length()) {
+                            JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
+                            arrayList5.add(new hnf(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
+                            i++;
+                        }
+                        tqfVar = new tqf(arrayList5);
+                    }
+                    jkc jkcVar = !jSONObject7.has("userVerificationMethodExtension") ? new jkc(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
+                    svf svfVar = !jSONObject7.has("google_multiAssertionExtension") ? new svf(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
+                    ljd ljdVar = !jSONObject7.has("google_sessionIdExtension") ? new ljd(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
+                    xjd xjdVar = !jSONObject7.has("google_silentVerificationExtension") ? new xjd(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
+                    if (jSONObject7.has("devicePublicKeyExtension")) {
+                        ctfVar = null;
+                    } else {
+                        jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
+                        ctfVar = new ctf();
+                    }
+                    f60Var = new f60(be4Var2, tqfVar, jkcVar, svfVar, ljdVar, xjdVar, ctfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new qkd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new k65(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, uldVar, !jSONObject7.has("txAuthSimple") ? new god(jSONObject7.getString("txAuthSimple")) : null, null);
+                }
+            } else {
+                if (jSONObject7.has("prfAlreadyHashed")) {
+                    throw new JSONException("both prf and prfAlreadyHashed extensions found");
+                }
+                i = 0;
+                b = uld.b(jSONObject7.getJSONObject("prf"), false);
+            }
+            uldVar = b;
+            if (jSONObject7.has("cableAuthenticationExtension")) {
+            }
+            if (!jSONObject7.has("userVerificationMethodExtension")) {
+            }
+            if (!jSONObject7.has("google_multiAssertionExtension")) {
+            }
+            if (!jSONObject7.has("google_sessionIdExtension")) {
+            }
+            if (!jSONObject7.has("google_silentVerificationExtension")) {
+            }
+            if (jSONObject7.has("devicePublicKeyExtension")) {
+            }
+            f60Var = new f60(be4Var2, tqfVar, jkcVar, svfVar, ljdVar, xjdVar, ctfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new qkd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new k65(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, uldVar, !jSONObject7.has("txAuthSimple") ? new god(jSONObject7.getString("txAuthSimple")) : null, null);
+        } else {
+            f60Var = null;
+        }
+        if (jSONObject.has("attestation")) {
+            try {
+                ozVar = oz.a(jSONObject.getString("attestation"));
+            } catch (nz e) {
+                Log.w("PKCCreationOptions", "Invalid AttestationConveyancePreference", e);
+                ozVar = oz.b;
+            }
+        } else {
+            ozVar = null;
+        }
+        return new g69(j69Var, m69Var, a, arrayList3, valueOf, arrayList, m60Var, null, null, ozVar == null ? null : ozVar.a, f60Var, null, null);
     }
 
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.a2) {
-            a();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof g69)) {
+            return false;
+        }
+        g69 g69Var = (g69) obj;
+        ArrayList arrayList = g69Var.f;
+        ArrayList arrayList2 = g69Var.d;
+        if (!m4f.a(this.a, g69Var.a) || !m4f.a(this.b, g69Var.b) || !Arrays.equals(this.c, g69Var.c) || !m4f.a(this.e, g69Var.e)) {
+            return false;
+        }
+        ArrayList arrayList3 = this.d;
+        if (!arrayList3.containsAll(arrayList2) || !arrayList2.containsAll(arrayList3)) {
+            return false;
+        }
+        ArrayList arrayList4 = this.f;
+        if (arrayList4 == null) {
+            if (arrayList != null) {
+                return false;
+            }
+        } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+            return false;
+        }
+        return m4f.a(this.h, g69Var.h) && m4f.a(this.n, g69Var.n) && m4f.a(this.r, g69Var.r) && m4f.a(this.s, g69Var.s) && m4f.a(this.w, g69Var.w) && m4f.a(this.x, g69Var.x);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = x1e.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder l = kwb.l("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        j07.u(l, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        l.append(this.e);
+        l.append(", \n excludeList=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorSelection=");
+        l.append(valueOf5);
+        l.append(", \n requestId=");
+        l.append(this.n);
+        l.append(", \n tokenBinding=");
+        l.append(valueOf6);
+        l.append(", \n attestationConveyancePreference=");
+        l.append(valueOf7);
+        l.append(", \n authenticationExtensions=");
+        l.append(valueOf8);
+        l.append("}");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 2, this.a, i);
+        r7f.k(parcel, 3, this.b, i);
+        r7f.c(parcel, 4, this.c);
+        r7f.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            r7f.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
+        }
+        r7f.p(parcel, 7, this.f);
+        r7f.k(parcel, 8, this.h, i);
+        r7f.i(parcel, 9, this.n);
+        r7f.k(parcel, 10, this.r, i);
+        oz ozVar = this.s;
+        r7f.l(parcel, 11, ozVar == null ? null : ozVar.a);
+        r7f.k(parcel, 12, this.w, i);
+        r7f.l(parcel, 13, this.x);
+        r7f.k(parcel, 14, this.y, i);
+        r7f.s(parcel, r);
+    }
+
+    public g69(String str) {
+        try {
+            g69 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
         }
     }
 }

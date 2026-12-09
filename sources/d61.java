@@ -1,65 +1,448 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableString;
-import android.text.style.ReplacementSpan;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class d61 extends ReplacementSpan {
-    public final nvb a;
-    public final Paint b = new Paint(1);
-    public final hsb c;
-    public final Runnable d;
-    public z51 e;
-    public Integer f;
+public final class d61 {
+    public final Context a;
+    public final int b;
+    public final iwb c;
+    public final e d;
+    public final Runnable e;
+    public int f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public TL_account.TL_businessBotRecipients l;
+    public int m;
+    public boolean n;
 
-    public d61(String str, Runnable runnable, nvb nvbVar) {
-        this.a = nvbVar;
-        this.d = runnable;
-        this.c = new hsb(str, 12.0f, null);
+    public d61(e eVar, Runnable runnable) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.m = -4;
+        this.a = eVar.getContext();
+        this.b = eVar.getCurrentAccount();
+        this.d = eVar;
+        this.e = runnable;
+        this.c = eVar.getResourceProvider();
     }
 
-    public static SpannableString b(String str, Runnable runnable, nvb nvbVar, Integer num) {
-        SpannableString spannableString = new SpannableString("btn");
-        d61 d61Var = new d61(str, runnable, nvbVar);
-        spannableString.setSpan(d61Var, 0, spannableString.length(), 33);
-        d61Var.f = num;
-        return spannableString;
-    }
-
-    public final int a() {
-        return (int) (this.c.c + ul.M(14.0f));
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float O = ul.O(17.0f);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = ul.P;
-        float f3 = O / 2.0f;
-        rectF.set(f, f2 - f3, a() + f, f2 + f3);
-        z51 z51Var = this.e;
-        float a = z51Var == null ? 1.0f : z51Var.a(0.025f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Integer num = this.f;
-        int intValue = num != null ? num.intValue() : svb.w0(svb.Di, this.a);
-        int r1 = svb.r1(0.15f, intValue);
-        Paint paint2 = this.b;
-        paint2.setColor(r1);
-        canvas.drawRoundRect(rectF, f3, f3, paint2);
-        this.c.c(f + ul.M(7.0f), f2, 1.0f, intValue, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x00c3, code lost:
+    
+        if (r5 != false) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x00c6, code lost:
+    
+        if (r5 != false) goto L41;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(ArrayList arrayList, bic bicVar, boolean z) {
+        String str;
+        bicVar.V();
+        int d = d();
+        str = "";
+        if (!this.h) {
+            String M0 = (d & 1) != 0 ? kh6.M0(2131750734, null) : "";
+            if ((d & 2) != 0) {
+                if (!TextUtils.isEmpty(M0)) {
+                    M0 = M0.concat(", ");
+                }
+                M0 = M0.concat(kh6.M0(2131750685, null));
+            }
+            if ((d & 4) != 0) {
+                if (!TextUtils.isEmpty(M0)) {
+                    M0 = M0.concat(", ");
+                }
+                M0 = M0.concat(kh6.M0(2131750749, null));
+            }
+            if ((d & 8) != 0) {
+                if (!TextUtils.isEmpty(M0)) {
+                    M0 = M0.concat(", ");
+                }
+                M0 = M0.concat(kh6.M0(2131750676, null));
+            }
+            ArrayList arrayList2 = this.j;
+            if (!arrayList2.isEmpty()) {
+                if (TextUtils.isEmpty(M0)) {
+                    M0 = M0.concat(kh6.H(',', "Chats", arrayList2.size()));
+                } else {
+                    StringBuilder l = k10.l(M0, " + ");
+                    l.append(arrayList2.size());
+                    M0 = l.toString();
+                }
+            }
+            if (TextUtils.isEmpty(M0)) {
+                M0 = kh6.M0(2131752751, null);
+            }
+            sgc f = sgc.f(kh6.M0(2131752752, null), M0, 101);
+            f.g = z;
+            arrayList.add(f);
         }
-        return a();
+        boolean z2 = this.i;
+        boolean z3 = this.h;
+        if (!z2) {
+        }
+        str = (d & 1) != 0 ? kh6.M0(2131750734, null) : "";
+        if ((d & 2) != 0) {
+            if (!TextUtils.isEmpty(str)) {
+                str = str.concat(", ");
+            }
+            str = str.concat(kh6.M0(2131750685, null));
+        }
+        if ((d & 4) != 0) {
+            if (!TextUtils.isEmpty(str)) {
+                str = str.concat(", ");
+            }
+            str = str.concat(kh6.M0(2131750749, null));
+        }
+        if ((d & 8) != 0) {
+            if (!TextUtils.isEmpty(str)) {
+                str = str.concat(", ");
+            }
+            str = str.concat(kh6.M0(2131750676, null));
+        }
+        ArrayList arrayList3 = this.k;
+        if (!arrayList3.isEmpty()) {
+            if (TextUtils.isEmpty(str)) {
+                str = str.concat(kh6.H(',', "Chats", arrayList3.size()));
+            } else {
+                StringBuilder l2 = k10.l(str, " + ");
+                l2.append(arrayList3.size());
+                str = l2.toString();
+            }
+        }
+        if (TextUtils.isEmpty(str)) {
+            str = kh6.M0(2131752753, null);
+        }
+        sgc f2 = sgc.f(kh6.M0(2131752754, null), str, dv7.n1);
+        f2.g = z;
+        arrayList.add(f2);
+        bicVar.U();
+    }
+
+    public final TL_account.TL_inputBusinessBotRecipients b() {
+        TL_account.TL_inputBusinessBotRecipients tL_inputBusinessBotRecipients = new TL_account.TL_inputBusinessBotRecipients();
+        int d = d();
+        tL_inputBusinessBotRecipients.flags = d & (-49);
+        tL_inputBusinessBotRecipients.existing_chats = (d & 1) != 0;
+        tL_inputBusinessBotRecipients.new_chats = (d & 2) != 0;
+        tL_inputBusinessBotRecipients.contacts = (d & 4) != 0;
+        tL_inputBusinessBotRecipients.non_contacts = (d & 8) != 0;
+        boolean z = this.h;
+        tL_inputBusinessBotRecipients.exclude_selected = z;
+        ArrayList arrayList = this.k;
+        ArrayList arrayList2 = z ? arrayList : this.j;
+        if (!arrayList2.isEmpty()) {
+            xi7 s1 = xi7.s1(njc.t0);
+            tL_inputBusinessBotRecipients.flags |= 16;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                Long l = (Long) arrayList2.get(i);
+                l.getClass();
+                tL_inputBusinessBotRecipients.users.add(s1.q1(s1.X1(l)));
+            }
+        }
+        if (!this.h) {
+            xi7 s12 = xi7.s1(njc.t0);
+            tL_inputBusinessBotRecipients.flags |= 64;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                Long l2 = (Long) arrayList.get(i2);
+                l2.getClass();
+                tL_inputBusinessBotRecipients.exclude_users.add(s12.q1(s12.X1(l2)));
+            }
+        }
+        return tL_inputBusinessBotRecipients;
+    }
+
+    public final TL_account.TL_businessBotRecipients c() {
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients = new TL_account.TL_businessBotRecipients();
+        int d = d();
+        tL_businessBotRecipients.flags = d & (-49);
+        tL_businessBotRecipients.existing_chats = (d & 1) != 0;
+        tL_businessBotRecipients.new_chats = (d & 2) != 0;
+        tL_businessBotRecipients.contacts = (d & 4) != 0;
+        tL_businessBotRecipients.non_contacts = (d & 8) != 0;
+        boolean z = this.h;
+        tL_businessBotRecipients.exclude_selected = z;
+        ArrayList arrayList = this.k;
+        ArrayList arrayList2 = z ? arrayList : this.j;
+        if (!arrayList2.isEmpty()) {
+            xi7 s1 = xi7.s1(njc.t0);
+            tL_businessBotRecipients.flags |= 16;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                Long l = (Long) arrayList2.get(i);
+                l.getClass();
+                s1.q1(s1.X1(l));
+                tL_businessBotRecipients.users.add((Long) arrayList2.get(i));
+            }
+        }
+        if (!this.h) {
+            xi7 s12 = xi7.s1(njc.t0);
+            tL_businessBotRecipients.flags |= 64;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                Long l2 = (Long) arrayList.get(i2);
+                l2.getClass();
+                s12.q1(s12.X1(l2));
+                tL_businessBotRecipients.users.add((Long) arrayList.get(i2));
+            }
+        }
+        return tL_businessBotRecipients;
+    }
+
+    public final int d() {
+        return this.h ? this.g : this.f;
+    }
+
+    public final TL_account.TL_inputBusinessRecipients e() {
+        TL_account.TL_inputBusinessRecipients tL_inputBusinessRecipients = new TL_account.TL_inputBusinessRecipients();
+        int d = d();
+        tL_inputBusinessRecipients.flags = d & (-49);
+        tL_inputBusinessRecipients.existing_chats = (d & 1) != 0;
+        tL_inputBusinessRecipients.new_chats = (d & 2) != 0;
+        tL_inputBusinessRecipients.contacts = (d & 4) != 0;
+        tL_inputBusinessRecipients.non_contacts = (d & 8) != 0;
+        boolean z = this.h;
+        tL_inputBusinessRecipients.exclude_selected = z;
+        ArrayList arrayList = z ? this.k : this.j;
+        if (!arrayList.isEmpty()) {
+            xi7 s1 = xi7.s1(njc.t0);
+            tL_inputBusinessRecipients.flags |= 16;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Long l = (Long) arrayList.get(i);
+                l.getClass();
+                tL_inputBusinessRecipients.users.add(s1.q1(s1.X1(l)));
+            }
+        }
+        return tL_inputBusinessRecipients;
+    }
+
+    public final TL_account.TL_businessRecipients f() {
+        TL_account.TL_businessRecipients tL_businessRecipients = new TL_account.TL_businessRecipients();
+        int d = d();
+        tL_businessRecipients.flags = d & (-49);
+        tL_businessRecipients.existing_chats = (d & 1) != 0;
+        tL_businessRecipients.new_chats = (d & 2) != 0;
+        tL_businessRecipients.contacts = (d & 4) != 0;
+        tL_businessRecipients.non_contacts = (d & 8) != 0;
+        boolean z = this.h;
+        tL_businessRecipients.exclude_selected = z;
+        ArrayList arrayList = z ? this.k : this.j;
+        if (!arrayList.isEmpty()) {
+            xi7 s1 = xi7.s1(njc.t0);
+            tL_businessRecipients.flags |= 16;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Long l = (Long) arrayList.get(i);
+                l.getClass();
+                s1.q1(s1.X1(l));
+                tL_businessRecipients.users.add((Long) arrayList.get(i));
+            }
+        }
+        return tL_businessRecipients;
+    }
+
+    public final boolean g() {
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients = this.l;
+        if (tL_businessBotRecipients == null || tL_businessBotRecipients.exclude_selected != this.h || (tL_businessBotRecipients.flags & (-49)) != d()) {
+            return true;
+        }
+        boolean z = this.h;
+        ArrayList arrayList = this.k;
+        ArrayList arrayList2 = z ? arrayList : this.j;
+        if (arrayList2.size() != this.l.users.size()) {
+            return true;
+        }
+        for (int i = 0; i < arrayList2.size(); i++) {
+            if (!this.l.users.contains(arrayList2.get(i))) {
+                return true;
+            }
+        }
+        if (this.i && !this.h) {
+            if (arrayList.size() != this.l.exclude_users.size()) {
+                return true;
+            }
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (!this.l.exclude_users.contains(arrayList.get(i2))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean h(sgc sgcVar) {
+        boolean z;
+        int i = sgcVar.d;
+        e eVar = this.d;
+        byte b = 0;
+        byte b2 = 1;
+        if (i == 101) {
+            z = true;
+        } else {
+            if (i != 103) {
+                Runnable runnable = this.e;
+                if (i == 102) {
+                    runnable.run();
+                    return true;
+                }
+                if (i == 104) {
+                    runnable.run();
+                    return true;
+                }
+                if (sgcVar.a != 11) {
+                    return false;
+                }
+                boolean z2 = sgcVar.x;
+                String A1 = xi7.s1(this.b).A1(sgcVar.y, false);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, this.a);
+                String M0 = kh6.M0(!z2 ? 2131752660 : 2131752658, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = kh6.a0(null, null, !z2 ? 2131752661 : 2131752659, A1);
+                alertDialog$Builder.j(kh6.M0(2131745987, null), new vh(this, z2, sgcVar, b2));
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                if (eVar != null) {
+                    eVar.showDialog(deVar);
+                    return true;
+                }
+                deVar.show();
+                return true;
+            }
+            z = false;
+        }
+        UsersSelectActivity usersSelectActivity = new UsersSelectActivity(d(), z ? this.j : this.k, z);
+        usersSelectActivity.y = (byte) 2;
+        usersSelectActivity.H = false;
+        boolean z3 = this.i;
+        usersSelectActivity.G = (!z3 || this.h || z) ? false : true;
+        usersSelectActivity.H = false;
+        usersSelectActivity.I = z3;
+        usersSelectActivity.J = !z && this.n;
+        usersSelectActivity.n = new c61(b, this, z);
+        if (eVar != null) {
+            eVar.presentFragment(usersSelectActivity);
+            return true;
+        }
+        e S = LaunchActivity.S();
+        if (S == null) {
+            return true;
+        }
+        jh0 jh0Var = new jh0();
+        jh0Var.a = true;
+        S.showAsSheet(usersSelectActivity, jh0Var);
+        return true;
+    }
+
+    public final void i(TL_account.TL_businessBotRecipients tL_businessBotRecipients) {
+        this.i = true;
+        this.l = tL_businessBotRecipients;
+        ArrayList arrayList = this.j;
+        ArrayList arrayList2 = this.k;
+        if (tL_businessBotRecipients == null) {
+            this.h = true;
+            this.g = 0;
+            this.f = 0;
+            arrayList.clear();
+            arrayList2.clear();
+            return;
+        }
+        boolean z = tL_businessBotRecipients.exclude_selected;
+        this.h = z;
+        if (z) {
+            this.f = 0;
+            this.g = tL_businessBotRecipients.flags & (-49);
+            arrayList.clear();
+            arrayList2.clear();
+            arrayList2.addAll(this.l.users);
+            return;
+        }
+        this.f = tL_businessBotRecipients.flags & (-49);
+        this.g = 0;
+        arrayList.clear();
+        arrayList2.clear();
+        arrayList.addAll(this.l.users);
+        arrayList2.addAll(this.l.exclude_users);
+    }
+
+    public final void j(TL_account.TL_businessRecipients tL_businessRecipients) {
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients;
+        this.i = false;
+        if (tL_businessRecipients != null) {
+            tL_businessBotRecipients = new TL_account.TL_businessBotRecipients();
+            this.l = tL_businessBotRecipients;
+            tL_businessBotRecipients.flags = tL_businessRecipients.flags;
+            tL_businessBotRecipients.existing_chats = tL_businessRecipients.existing_chats;
+            tL_businessBotRecipients.new_chats = tL_businessRecipients.new_chats;
+            tL_businessBotRecipients.contacts = tL_businessRecipients.contacts;
+            tL_businessBotRecipients.non_contacts = tL_businessRecipients.non_contacts;
+            tL_businessBotRecipients.exclude_selected = tL_businessRecipients.exclude_selected;
+            tL_businessBotRecipients.users = tL_businessRecipients.users;
+        } else {
+            tL_businessBotRecipients = null;
+            this.l = null;
+        }
+        ArrayList arrayList = this.j;
+        ArrayList arrayList2 = this.k;
+        if (tL_businessBotRecipients == null) {
+            this.h = true;
+            this.g = 0;
+            this.f = 0;
+            arrayList.clear();
+            arrayList2.clear();
+            return;
+        }
+        boolean z = tL_businessBotRecipients.exclude_selected;
+        this.h = z;
+        if (z) {
+            this.f = 0;
+            this.g = tL_businessBotRecipients.flags & (-49);
+            arrayList.clear();
+            arrayList2.clear();
+            arrayList2.addAll(this.l.users);
+            return;
+        }
+        this.f = tL_businessBotRecipients.flags & (-49);
+        this.g = 0;
+        arrayList.clear();
+        arrayList2.clear();
+        arrayList.addAll(this.l.users);
+        arrayList2.addAll(this.l.exclude_users);
+    }
+
+    public final boolean k(gic gicVar) {
+        if (this.h || !this.j.isEmpty() || this.f != 0) {
+            return true;
+        }
+        gy0.E.a();
+        View I1 = gicVar.I1(101);
+        int i = -this.m;
+        this.m = i;
+        bm.D3(i, I1, null);
+        gicVar.C0(gicVar.H1(101));
+        return false;
+    }
+
+    public d61(Activity activity, int i, ab2 ab2Var, iwb iwbVar) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.m = -4;
+        this.a = activity;
+        this.b = i;
+        this.d = null;
+        this.e = ab2Var;
+        this.c = iwbVar;
     }
 }

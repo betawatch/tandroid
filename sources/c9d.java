@@ -1,112 +1,96 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
 import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class c9d implements ServiceConnection, IBinder.DeathRecipient {
-    public final /* synthetic */ x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile tp5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final p5d y = new p5d(this, (byte) 7);
-
-    public c9d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c9d implements Continuation {
+    public static /* synthetic */ void b() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.E.r(this, "died");
+    public static /* synthetic */ void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
+    public static /* synthetic */ void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
+    public static /* synthetic */ void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static /* synthetic */ void f(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
+    }
+
+    public static /* synthetic */ void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static /* synthetic */ void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void i(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static /* synthetic */ void j(Throwable th) {
+        throw new zr2(th);
+    }
+
+    public static /* synthetic */ void k() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v8, types: [tp5] */
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        sp5 sp5Var;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof tp5)) {
-                    sp5 sp5Var2 = new sp5();
-                    sp5Var2.a = iBinder;
-                    sp5Var = sp5Var2;
-                } else {
-                    sp5Var = (tp5) queryLocalInterface;
-                }
-                try {
-                    try {
-                        sp5Var.v(o.b());
-                        this.d = sp5Var;
-                        if (j21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            sb.append(this.b ? " (app zygote)" : "");
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                sp5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
-            }
-        }
+    public static /* synthetic */ void l(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+    public static /* synthetic */ void m(String str) {
+        throw new phe(str);
+    }
+
+    public static /* synthetic */ void n(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Task forException;
+        String message;
+        task.getClass();
+        kg4 kg4Var = kg4.e;
+        boolean isSuccessful = task.isSuccessful();
+        ui0 ui0Var = ded.b;
+        if (isSuccessful) {
+            ui0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(kg4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
+        }
+        Log.e(ui0Var.b, ui0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception == null || (message = exception.getMessage()) == null || rlb.f(0, 2, message, "test_number_token is invalid") < 0) {
+            forException = Tasks.forException(new ol4(exception instanceof ap ? ((ap) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
+        } else {
+            ui0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ol4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        }
+        forException.getClass();
+        return forException;
     }
 }

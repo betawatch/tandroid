@@ -1,54 +1,38 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zw8 extends l96 {
-    public final /* synthetic */ ProfileActivity I;
+public enum zw8 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    public zw8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // l96, pe9
-    public final int n0(int i, ij2 ij2Var, bf9 bf9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.n2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !ul.C1() && ((!profileActivity.o2 && !ul.Q1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
-        }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, ij2Var, bf9Var);
-        }
-        return 0;
-    }
-
-    @Override // l96, pe9
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // l96
-    public final void y0(bf9 bf9Var, int[] iArr) {
-        super.y0(bf9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.s7;
-        iArr[0] = Math.max(i, this.I.l2());
+    zw8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,23 +1,32 @@
 // default package
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class tk extends yi6 {
+public final /* synthetic */ class tk implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ vk b;
 
-    @Override // yi6
-    public final void b(String str) {
-        switch (this.a) {
+    public /* synthetic */ tk(vk vkVar, byte b) {
+        this.a = b;
+        this.b = vkVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vk vkVar = this.b;
+        switch (b) {
             case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
+                vkVar.a.unregisterReceiver(vkVar.d);
+                break;
+            case 1:
+                vkVar.a();
                 break;
             default:
-                ((Logger) this.b).log(Level.FINE, str);
+                Uri uri = vk.g;
+                vkVar.b();
                 break;
         }
     }

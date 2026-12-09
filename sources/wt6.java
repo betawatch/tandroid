@@ -1,113 +1,91 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wt6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yw6 b;
-    public final /* synthetic */ SharedPreferences c;
+public final class wt6 implements boc {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ pa7 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ MediaController e;
 
-    public /* synthetic */ wt6(yw6 yw6Var, SharedPreferences sharedPreferences, byte b) {
-        this.a = b;
-        this.b = yw6Var;
-        this.c = sharedPreferences;
+    public wt6(MediaController mediaController, int i, pa7 pa7Var, int[] iArr, boolean z) {
+        this.e = mediaController;
+        this.a = i;
+        this.b = pa7Var;
+        this.c = iArr;
+        this.d = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final yw6 yw6Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new oa5(this.b, tL_error, tLObject, this.c, (byte) 25));
-                break;
-            case 1:
-                final byte b2 = 1;
-                ul.e3(new Runnable() { // from class: av6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        yw6 yw6Var2 = yw6Var;
-                        switch (b3) {
-                            case 0:
-                                yw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                yw6Var.getClass();
-                final byte b3 = 0;
-                ul.e3(new Runnable() { // from class: av6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        yw6 yw6Var2 = yw6Var;
-                        switch (b32) {
-                            case 0:
-                                yw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // boc
+    public final void onError(doc docVar, Exception exc) {
+        mf4.g(exc, true);
+    }
+
+    @Override // boc
+    public final void onRenderedFirstFrame() {
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        MediaController mediaController = this.e;
+        mediaController.E();
+        gy gyVar = mediaController.M0;
+        if (gyVar != null && !gyVar.d) {
+            mediaController.N0 = true;
+            gyVar.setDrawingReady(true);
+            mediaController.O0.setTag(1);
         }
+        if (mediaController.F0 == null || !fp.w()) {
+            return;
+        }
+        mediaController.F0.s0(true);
+    }
+
+    @Override // boc
+    public final void onStateChanged(boolean z, int i) {
+        MediaController mediaController = this.e;
+        if (this.a != mediaController.n0) {
+            return;
+        }
+        mediaController.L0(this.b, this.c, this.d, z, i);
+    }
+
+    @Override // boc
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+            return false;
+        }
+        PhotoViewer.r0().T2 = surfaceTexture;
+        return true;
+    }
+
+    @Override // boc
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
+        MediaController mediaController = this.e;
+        mediaController.P0 = f2;
+        gy gyVar = mediaController.M0;
+        if (gyVar != null) {
+            gyVar.a(f2, 0);
+        }
+    }
+
+    @Override // boc
+    public final void onSeekFinished(ok okVar) {
+    }
+
+    @Override // boc
+    public final void onSeekStarted(ok okVar) {
+    }
+
+    @Override // boc
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // boc
+    public final void onRenderedFirstFrame(ok okVar) {
     }
 }

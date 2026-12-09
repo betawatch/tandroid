@@ -1,67 +1,58 @@
 // default package
 
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ly2 implements View.OnClickListener {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ py2 c;
+public final /* synthetic */ class ly2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yy2 b;
 
-    public ly2(py2 py2Var, ArrayList arrayList, boolean z) {
-        this.c = py2Var;
-        this.a = arrayList;
-        this.b = z;
+    public /* synthetic */ ly2(yy2 yy2Var, byte b) {
+        this.a = b;
+        this.b = yy2Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        ty2 ty2Var = this.c.a;
-        if (ty2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
-                ry2 ry2Var = ty2Var.l;
-                if (ry2Var != null) {
-                    TLRPC.Document document = ty2Var.W;
-                    String str = ty2Var.Y;
-                    boolean z = true;
-                    Object obj = ty2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
+        byte b = this.a;
+        yy2 yy2Var = this.b;
+        switch (b) {
+            case 0:
+                yy2Var.K = false;
+                yy2Var.z.invalidate();
+                yy2Var.b();
+                break;
+            case 1:
+                Activity activity = yy2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
+                        launchActivity.N().getLastFragment().dismissCurrentDialog();
                     }
-                    ry2Var.k(document, str, obj, z, 0, 0);
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                ry2 ry2Var2 = ty2Var.l;
-                if (ry2Var2 != null) {
-                    ry2Var2.Q(ty2Var.a0, ty2Var.i);
+                yy2Var.K = false;
+                yy2Var.z.invalidate();
+                yy2Var.b();
+                break;
+            case 2:
+                wy2 wy2Var = yy2Var.l;
+                if (wy2Var != null) {
+                    wy2Var.N();
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                yw6.d0(ty2Var.r).d(2, ty2Var.b0, ty2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                TLRPC.Document document2 = ty2Var.W;
-                Object obj2 = ty2Var.b0;
-                String str2 = ty2Var.Y;
-                ry2 ry2Var3 = ty2Var.l;
-                if (ry2Var3 == null) {
-                    return;
-                } else {
-                    xj.J(ty2Var.w, ry2Var3.a(), new gu((Object) ry2Var3, (Object) document2, obj2, str2, (byte) 8));
+                yy2Var.d();
+                break;
+            default:
+                wy2 wy2Var2 = yy2Var.l;
+                if (wy2Var2 != null) {
+                    wy2Var2.p();
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                yw6.d0(ty2Var.r).d(0, ty2Var.b0, ty2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                ty2Var.l.J(ty2Var.X);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                ty2Var.l.m(ty2Var.W);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                ty2Var.l.B(ty2Var.W);
-            }
-            ty2Var.d();
+                yy2Var.d();
+                break;
         }
     }
 }

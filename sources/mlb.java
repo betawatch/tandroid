@@ -1,71 +1,45 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class mlb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ ta0 i;
+    public static final mlb e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public mlb(ta0 ta0Var, int i) {
-        this.i = ta0Var;
-        this.a = i;
+    static {
+        mlb mlbVar = new mlb();
+        mlbVar.a = true;
+        mlbVar.b = true;
+        mlbVar.c = false;
+        mlbVar.d = false;
+        e = mlbVar;
+        mlbVar.a = true;
+        mlbVar.b = true;
+        mlbVar.c = false;
+        mlbVar.d = false;
     }
 
-    public final void a() {
-        Object obj;
-        ta0 ta0Var = this.i;
-        oob oobVar = (oob) ta0Var.f;
-        x84 x84Var = (x84) ta0Var.a;
-        if (x84Var.h() != 2 || !x84Var.s() || x84Var.v0() != 0) {
-            if (this.g) {
-                oobVar.g(1);
-            }
-            this.g = false;
-            return;
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
         }
-        uzb y0 = x84Var.y0();
-        Object l = y0.p() ? null : y0.l(x84Var.A());
-        int k0 = x84Var.k0();
-        int L = x84Var.L();
-        long b0 = x84Var.b0();
-        long max = Math.max(0L, x84Var.o() - Math.max(0L, b0 - x84Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= dkc.i0(y0.g(l, (rzb) ta0Var.e).e);
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
         }
-        ((mob) ta0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((s84) ta0Var.c).a.t1(new j84(2, new qlb(1, i), 1003));
-                    return;
-                }
-                return;
-            }
-        } else {
-            obj = l;
+        if (!z) {
+            return str.replace('$', '.');
         }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        oobVar.g(1);
-        oobVar.a.sendEmptyMessageDelayed(1, i);
+        int lastIndexOf = str.lastIndexOf(46);
+        if (lastIndexOf != -1) {
+            str = str.substring(lastIndexOf + 1);
+        }
+        return str.replace('$', '.');
     }
 }

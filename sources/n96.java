@@ -1,137 +1,132 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class n96 extends af9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+public final /* synthetic */ class n96 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fa6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n96(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public /* synthetic */ n96(fa6 fa6Var, byte b) {
+        this.a = b;
+        this.b = fa6Var;
     }
 
-    @Override // af9
-    public final PointF a(int i) {
-        pe9 pe9Var = this.c;
-        if (pe9Var instanceof l96) {
-            return ((l96) pe9Var).D0(i);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        fa6 fa6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g(fa6Var.W0());
+                fa6Var.dismiss();
+                break;
+            case 1:
+                t96 t96Var = fa6Var.v2;
+                if (!t96Var.r) {
+                    t96Var.w.performClick();
+                    break;
+                } else {
+                    t96Var.h.performClick();
+                    break;
+                }
+            case 2:
+                t96 t96Var2 = fa6Var.v2;
+                if (!t96Var2.r) {
+                    t96Var2.w.performClick();
+                    break;
+                } else {
+                    t96Var2.h.performClick();
+                    break;
+                }
+            default:
+                fa6 fa6Var2 = this.b;
+                int i = fa6Var2.Y1;
+                HashSet hashSet = fa6Var2.p2;
+                byte b2 = 1;
+                if (!fa6Var2.a2) {
+                    if (i == 19 || i == 32 || fa6Var2.e1()) {
+                        hi1 hi1Var = fa6Var2.T1;
+                        if (!hi1Var.a) {
+                            if (!hi1Var.d || !wo0.k() || fa6Var2.T1.m) {
+                                fa6Var2.dismiss();
+                                break;
+                            } else {
+                                go0.i(fa6Var2.R1, fa6Var2);
+                                break;
+                            }
+                        } else {
+                            fa6Var2.v2.w.callOnClick();
+                            hi1 hi1Var2 = fa6Var2.T1;
+                            if (hi1Var2.d && hi1Var2.l) {
+                                bm.g3(new p96(fa6Var2, b2), hi1Var2.e ? 300L : 0L);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    e eVar = fa6Var2.B2;
+                    if (eVar != null) {
+                        jh0 jh0Var = new jh0();
+                        jh0Var.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), jh0Var);
+                    }
+                }
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i != 2) {
+                            if (i == 5) {
+                                TLRPC.User X1 = xi7.s1(fa6Var2.a).X1(Long.valueOf(njc.h(fa6Var2.a).e()));
+                                ArrayList arrayList = new ArrayList();
+                                Iterator it = hashSet.iterator();
+                                while (it.hasNext()) {
+                                    arrayList.add((TLRPC.Chat) it.next());
+                                }
+                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, fa6Var2.H0, fa6Var2.getContext());
+                                String G = kh6.G(arrayList.size(), "LeaveCommunities", new Object[0]);
+                                de deVar = alertDialog$Builder.a;
+                                deVar.S = G;
+                                if (arrayList.size() == 1) {
+                                    deVar.U = bm.V2(kh6.a0("ChannelLeaveAlertWithName", null, 2131752354, ((TLRPC.Chat) arrayList.get(0)).title));
+                                } else {
+                                    deVar.U = bm.V2(kh6.a0("ChatsLeaveAlert", null, 2131752134, new Object[0]));
+                                }
+                                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                                alertDialog$Builder.j(kh6.M0(2131742949, null), new lw2(fa6Var2, arrayList, X1, false, (byte) 15));
+                                deVar.show();
+                                TextView textView = (TextView) deVar.d(-1);
+                                if (textView != null) {
+                                    lxb.X(textView, nwb.q7, fa6Var2.H0);
+                                    break;
+                                }
+                            }
+                        } else {
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                fa6Var2.Z1.add((TLRPC.Chat) it2.next());
+                            }
+                            fa6Var2.j1(arrayList2);
+                            break;
+                        }
+                    }
+                } else if (!hashSet.isEmpty()) {
+                    fa6Var2.k1(null);
+                    break;
+                } else {
+                    fa6Var2.dismiss();
+                    break;
+                }
+                break;
         }
-        return null;
-    }
-
-    @Override // af9
-    public final void d(int i, int i2, ze9 ze9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                ze9Var.d = this.a;
-                h();
-            } else {
-                af9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                ze9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-            }
-        }
-    }
-
-    @Override // af9
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
-    
-        if (r0 >= 0) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
-    @Override // af9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, ze9 ze9Var) {
-        int i;
-        int ceil;
-        pe9 pe9Var = this.c;
-        if (pe9Var != null && pe9Var.e()) {
-            qe9 qe9Var = (qe9) view.getLayoutParams();
-            int y = pe9.y(view) - ((ViewGroup.MarginLayoutParams) qe9Var).topMargin;
-            int v = pe9.v(view) + ((ViewGroup.MarginLayoutParams) qe9Var).bottomMargin;
-            int B = (pe9Var.n - pe9Var.B()) - pe9Var.E();
-            int i2 = v - y;
-            byte b = this.n;
-            int E = b == 2 ? pe9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (pe9Var.E() + this.p) - ul.M(88.0f);
-            int i3 = i2 + E;
-            i = E - y;
-            if (i <= 0) {
-                i = i3 - v;
-            }
-            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-            if (ceil <= 0) {
-                ze9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
-                return;
-            } else {
-                i();
-                return;
-            }
-        }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (ceil <= 0) {
-        }
-    }
-
-    @Override // af9
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public n96(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
     }
 }

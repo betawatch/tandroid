@@ -1,89 +1,93 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jt6 extends Binder implements so5 {
-    public final WeakReference a;
+public final /* synthetic */ class jt6 implements Runnable {
+    public final /* synthetic */ MediaController a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ mu6 d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ long r;
 
-    public jt6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public /* synthetic */ jt6(MediaController mediaController, boolean z, boolean z2, mu6 mu6Var, File file, float f, long j, boolean z3, long j2) {
+        this.a = mediaController;
+        this.b = z;
+        this.c = z2;
+        this.d = mu6Var;
+        this.e = file;
+        this.f = f;
+        this.h = j;
+        this.n = z3;
+        this.r = j2;
     }
 
-    @Override // so5
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override // so5
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override // so5
-    public final void j(mm8 mm8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            j(parcel.readInt() != 0 ? mm8.CREATOR.createFromParcel(parcel) : null);
-            return true;
-        }
-        if (i == 9) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        if (i == 1598968902) {
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        WeakReference weakReference = this.a;
-        switch (i) {
-            case 11:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                parcel.readInt();
-                if (weakReference.get() != null) {
-                    lec.d();
-                    return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        VideoEncodingService videoEncodingService;
+        char c;
+        MediaController mediaController = this.a;
+        boolean z = this.b;
+        boolean z2 = this.c;
+        mu6 mu6Var = this.d;
+        File file = this.e;
+        float f = this.f;
+        long j = this.h;
+        boolean z3 = this.n;
+        long j2 = this.r;
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        if (z || z2) {
+            boolean z4 = mu6Var.b.V;
+            synchronized (mediaController.b) {
+                mu6Var.b.V = false;
+            }
+            mediaController.c0.remove(mu6Var);
+            mediaController.a0.remove(mu6Var);
+            mediaController.f(z4 || z);
+            if (mu6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == mu6Var) {
+                mu6 mu6Var2 = MediaController.z().b0;
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                if (mu6Var2 != null) {
+                    videoEncodingService2.a(mu6Var2);
+                } else {
+                    videoEncodingService2.stopSelf();
                 }
-                return true;
-            case 12:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                i(parcel.readInt());
-                return true;
-            case 13:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (weakReference.get() != null) {
-                    lec.d();
-                    return false;
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+            }
+            mediaController.C0();
         }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+        if (z) {
+            dv7.f(mu6Var.c).k(dv7.e2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
+            return;
+        }
+        if (z3) {
+            c = 1;
+            dv7.f(mu6Var.c).k(dv7.c2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
+        } else {
+            c = 1;
+        }
+        dv7 f2 = dv7.f(mu6Var.c);
+        int i = dv7.d2;
+        pa7 pa7Var = mu6Var.a;
+        String file2 = file.toString();
+        Long valueOf = Long.valueOf(j2);
+        Long valueOf2 = Long.valueOf(z2 ? file.length() : 0L);
+        Float valueOf3 = Float.valueOf(f);
+        Long valueOf4 = Long.valueOf(j);
+        Object[] objArr = new Object[6];
+        objArr[0] = pa7Var;
+        objArr[c] = file2;
+        objArr[2] = valueOf;
+        objArr[3] = valueOf2;
+        objArr[4] = valueOf3;
+        objArr[5] = valueOf4;
+        f2.k(i, objArr);
     }
 }

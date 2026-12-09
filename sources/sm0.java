@@ -1,36 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sm0 implements qm0 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nvb b;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
 
-    public /* synthetic */ sm0(nvb nvbVar, byte b) {
-        this.a = b;
-        this.b = nvbVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public class sm0 {
+    public final q45 a;
+    public final q45 b;
+    public final q45 c;
+    public int d;
+    public int e;
+    public ug9 f;
+    public ug9 g;
+    public prc h;
+    public ViewGroup i;
+    public y35 j;
+    public boolean k;
+
+    public sm0(q45 q45Var, q45 q45Var2, q45 q45Var3) {
+        this.a = q45Var;
+        this.b = q45Var2;
+        this.c = q45Var3;
     }
 
-    @Override // qm0
-    public final int l(nvb nvbVar, boolean z) {
-        byte b = this.a;
-        nvb nvbVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (c2e.d(uic.t0, nvbVar2)) {
-                    return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.Je, nvbVar));
-                }
-                return qo2.o(svb.w0(svb.Je, nvbVar), yt7.d4);
-            case 1:
-                if (c2e.d(uic.t0, nvbVar2)) {
-                    return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.Te, nvbVar));
-                }
-                return qo2.o(svb.w0(z ? svb.s8 : svb.Te, nvbVar), yt7.d4);
-            default:
-                if (c2e.d(uic.t0, nvbVar2)) {
-                    return svb.r1(wc6.e(262144) ? 0.85f : 0.76f, svb.w0(svb.Te, nvbVar));
-                }
-                return qo2.o(svb.w0(z ? svb.s8 : svb.Te, nvbVar), yt7.d4);
+    public final qm0 a(View view) {
+        return c(view, null, false);
+    }
+
+    public final qm0 b(View view, im0 im0Var) {
+        return c(view, im0Var, false);
+    }
+
+    public qm0 c(View view, im0 im0Var, boolean z) {
+        qm0 qm0Var;
+        q45 q45Var = this.c;
+        q45 q45Var2 = this.a;
+        q45 q45Var3 = this.b;
+        if (q45Var2 == q45Var3 && q45Var3 == q45Var) {
+            qm0Var = q45Var2 instanceof rm0 ? ((rm0) q45Var2).b() : new qm0(q45Var2, q45Var2, q45Var2);
+        } else {
+            qm0 qm0Var2 = new qm0(q45Var2, q45Var3, q45Var);
+            if (q45Var2 instanceof rm0) {
+                ((rm0) q45Var2).c(qm0Var2);
+            }
+            if (q45Var3 != q45Var2 && (q45Var3 instanceof rm0)) {
+                ((rm0) q45Var3).c(qm0Var2);
+            }
+            if (q45Var != q45Var2 && q45Var != q45Var3 && (q45Var instanceof rm0)) {
+                ((rm0) q45Var).c(qm0Var2);
+            }
+            qm0Var = qm0Var2;
         }
+        if (this.k && !qm0Var.a0) {
+            qm0Var.a0 = true;
+            qm0Var.d0 = true;
+        }
+        qm0Var.q(im0Var);
+        int i = this.d;
+        int i2 = this.e;
+        qm0Var.M = i;
+        qm0Var.N = i2;
+        ug9 ug9Var = this.g;
+        if (ug9Var != null && view != null) {
+            ug9Var.add(view);
+        }
+        y35 y35Var = this.j;
+        if (y35Var != null && view != null) {
+            y35Var.c.add(new x35(view, qm0Var));
+        }
+        if (this.h != null && this.i != null && view != null) {
+            this.h.d(view, this.i, new o(qm0Var, new WeakReference(view), (byte) 17), z);
+        }
+        ug9 ug9Var2 = this.f;
+        if (ug9Var2 != null) {
+            ug9Var2.add(qm0Var);
+        }
+        return qm0Var;
+    }
+
+    public final void d() {
+        ug9 ug9Var = this.g;
+        if (ug9Var != null) {
+            Iterator it = ug9Var.iterator();
+            while (it.hasNext()) {
+                ((View) it.next()).invalidate();
+            }
+        }
+    }
+
+    public final void e(prc prcVar, ViewGroup viewGroup) {
+        this.h = prcVar;
+        this.i = viewGroup;
     }
 }

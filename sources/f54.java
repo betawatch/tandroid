@@ -1,153 +1,33 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class f54 implements List, Serializable, RandomAccess {
-    public static final f54 a = new f54();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class f54 extends FrameLayout {
+    public int a;
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public f54(Context context) {
+        this(context, 8);
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean equals(Object obj) {
-        return (obj instanceof List) && ((List) obj).isEmpty();
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        throw new IndexOutOfBoundsException("Empty list doesn't contain element at index " + i + '.');
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final int hashCode() {
-        return 1;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
-        return -1;
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override // java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return e54.a;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final ListIterator listIterator(int i) {
-        if (i == 0) {
-            return e54.a;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
         }
-        du3.g(to9.k(i, "Index: "));
-        return null;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final int size() {
-        return 0;
-    }
-
-    @Override // java.util.List
-    public final List subList(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return this;
-        }
-        du3.g(f10.h(i, i2, "fromIndex: ", ", toIndex: "));
-        return null;
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return pb3.c(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return pb3.b(this);
-    }
-
-    @Override // java.util.List
-    public final ListIterator listIterator() {
-        return e54.a;
+    public f54(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

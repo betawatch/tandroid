@@ -1,57 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class n79 {
-    public static final n79 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class n79 implements zu7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final u75 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    static {
-        int i = 0;
-        d = new n79(i, i, (byte) 0);
-    }
-
-    public /* synthetic */ n79(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
+    public n79(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, u75 u75Var) {
+        this.a = i;
+        this.b = document;
         this.c = i2;
+        this.d = u75Var;
+        dv7.f(i).a(this, dv7.a2);
+        hf4.H(i);
+        if (!hf4.L(document, null, true, true).exists()) {
+            hf4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
+    public final void a() {
+        if (this.e || this.f) {
+            return;
         }
-        if (i == 5) {
-            return 11;
+        hf4.H(this.a);
+        if (hf4.L(this.b, null, true, true).exists()) {
+            this.f = true;
+            dv7.f(this.a).n(this, dv7.a2);
+            hf4.H(this.a);
+            Utilities.e.b(new rz8(this, hf4.L(this.b, null, true, true), (byte) 10));
         }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
     }
 
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(n79.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return to9.l(sb, this.c, "]");
-            default:
-                return super.toString();
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.a2) {
+            a();
         }
     }
 }

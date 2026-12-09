@@ -1,28 +1,15 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public enum dx9 {
+    b(480),
+    c(360);
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class dx9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ fx9 a;
+    public final short a;
 
-    public dx9(fx9 fx9Var) {
-        this.a = fx9Var;
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        if4.b("[LivePlayer] connectionState = " + i);
-        fx9 fx9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (fx9Var.G == z2) {
-            return;
-        }
-        fx9Var.G = z2;
-        ul.e3(new le6(fx9Var, (byte) 3));
+    /* JADX WARN: Multi-variable type inference failed */
+    dx9(int i) {
+        this.a = i;
     }
 }

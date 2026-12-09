@@ -1,50 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum w64 implements Parcelable {
-    b(9),
-    c(11),
-    d(18),
-    e(19),
-    f(20),
-    h(23),
-    n(27),
-    r(28),
-    s(29),
-    w(30),
-    x(35),
-    y(36);
-
-    public static final Parcelable.Creator<w64> CREATOR = new zsf(7);
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    w64(int i) {
-        this.a = i;
-    }
-
-    public static w64 a(int i) {
-        for (w64 w64Var : values()) {
-            if (i == w64Var.a) {
-                return w64Var;
+public final class w64 extends v64 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = y64.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            pa7 pa7Var = new pa7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = pa7.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
             }
+            wn6 wn6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) wn6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                wn6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            wn6 wn6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) wn6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = bh4.s(wn6Var2, B0);
+            }
+            arrayList2.add(pa7Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
-        Locale locale = Locale.US;
-        throw new v64(xg4.n(i, "Error code ", " is not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
     }
 }

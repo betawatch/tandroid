@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class e1 implements mr4 {
+public final class e1 implements sr4 {
     public final Thread c;
-    public final uc d;
+    public final vc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -15,18 +15,17 @@ public final class e1 implements mr4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(uc ucVar) {
-        this.d = ucVar;
-        byte b = 0;
-        ms msVar = ms.f;
-        this.e = msVar.a > 0;
-        msVar.d.add(this);
-        Thread thread = new Thread(new c1(this, b), "ANRDetector");
+    public e1(vc vcVar) {
+        this.d = vcVar;
+        ss ssVar = ss.f;
+        this.e = ssVar.a > 0;
+        ssVar.d.add(this);
+        Thread thread = new Thread(new c1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();
     }
 
-    @Override // mr4
+    @Override // sr4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -36,7 +35,7 @@ public final class e1 implements mr4 {
         this.c.interrupt();
     }
 
-    @Override // mr4
+    @Override // sr4
     public final void b() {
         synchronized (this.a) {
             this.f++;

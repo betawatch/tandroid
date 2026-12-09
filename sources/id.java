@@ -1,191 +1,298 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class id implements ValueAnimator.AnimatorUpdateListener {
+public final class id implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public Object b;
 
-    public /* synthetic */ id(os8 os8Var, ls8 ls8Var, ValueAnimator valueAnimator) {
-        this.a = (byte) 6;
-        this.b = os8Var;
-        this.d = ls8Var;
-        this.c = valueAnimator;
+    public /* synthetic */ id() {
+        this.a = (byte) 8;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
         int i = 0;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                Window window = (Window) obj;
-                if (((wd) obj3).k1 == ((ValueAnimator) obj2)) {
-                    window.setDimAmount(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                    break;
-                }
+                ((kz) this.b).c(null);
                 break;
             case 1:
-                ImageView imageView = (ImageView) obj3;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
-                Drawable drawable = (Drawable) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = Math.abs(floatValue - 0.5f) + 0.5f;
-                imageView.setScaleX(abs);
-                imageView.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    imageView.setImageDrawable(drawable);
-                    break;
-                }
+                ((i29) this.b).b(view);
                 break;
             case 2:
-                tc2 tc2Var = (tc2) obj3;
-                xd2 xd2Var = (xd2) obj2;
-                qd2 qd2Var = (qd2) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                boolean z = tc2Var.l;
-                int i2 = tc2Var.s;
-                if (z) {
-                    xd2Var.h0 = (-i2) * floatValue2;
-                    xd2Var.i0 = (-tc2Var.t) * floatValue2;
-                    xd2Var.k0 = (-tc2Var.u) * floatValue2;
-                    xd2Var.j0 = (-tc2Var.v) * floatValue2;
-                } else {
-                    xd2Var.h0 = ((-i2) * floatValue2) - qd2Var.getAnimationOffsetX();
-                    xd2Var.i0 = ((-tc2Var.t) * floatValue2) - qd2Var.getAnimationOffsetX();
-                    xd2Var.k0 = ((-tc2Var.u) * floatValue2) - qd2Var.getTranslationY();
-                    xd2Var.j0 = ((-tc2Var.v) * floatValue2) - qd2Var.getTranslationY();
-                }
-                qd2Var.invalidate();
+                ((od0) this.b).b.I();
                 break;
             case 3:
-                i36 i36Var = (i36) obj3;
-                ViewGroup viewGroup = (ViewGroup) obj2;
-                ViewGroup viewGroup2 = (ViewGroup) obj;
-                i36Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i36Var.F0.invalidate();
-                i36Var.C0.invalidate();
-                i36Var.D0.invalidate();
-                while (i < i36Var.F0.getChildCount()) {
-                    i36Var.F0.getChildAt(i).setAlpha(((i == i36Var.H0 ? i36Var.I0 : i == i36Var.G0 ? 1.0f - i36Var.I0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation = n63.f.getInterpolation(i36Var.I0);
-                if (viewGroup != null && viewGroup2 != null) {
-                    float f = 1.0f - interpolation;
-                    float f2 = (f * 0.4f) + 0.6f;
-                    viewGroup.setScaleX(f2);
-                    viewGroup.setScaleY(f2);
-                    viewGroup.setTranslationY((Math.min(interpolation, 0.25f) * ul.M(16.0f)) / 0.25f);
-                    viewGroup.setAlpha(1.0f - (Math.min(interpolation, 0.25f) / 0.25f));
-                    float f3 = (interpolation * 0.4f) + 0.6f;
-                    viewGroup2.setScaleX(f3);
-                    viewGroup2.setScaleY(f3);
-                    viewGroup2.setTranslationY((Math.min(f, 0.25f) * (-ul.M(16.0f))) / 0.25f);
-                    viewGroup2.setAlpha(1.0f - (Math.min(f, 0.25f) / 0.25f));
-                    break;
+                bn0 bn0Var = (bn0) this.b;
+                ArrayList arrayList = bn0Var.c;
+                arrayList.clear();
+                for (View view2 = bn0Var.b; view2 != null; view2 = (View) view2.getParent()) {
+                    arrayList.add(0, view2);
+                    if (!(view2.getParent() instanceof View)) {
+                        break;
+                    }
                 }
                 break;
             case 4:
-                q38 q38Var = (q38) obj3;
-                ViewGroup viewGroup3 = (ViewGroup) obj2;
-                ViewGroup viewGroup4 = (ViewGroup) obj;
-                q38Var.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q38Var.w0.invalidate();
-                q38Var.t0.invalidate();
-                q38Var.u0.invalidate();
-                while (i < q38Var.w0.getChildCount()) {
-                    q38Var.w0.getChildAt(i).setAlpha(((i == q38Var.z0 ? q38Var.A0 : i == q38Var.y0 ? 1.0f - q38Var.A0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation2 = n63.f.getInterpolation(q38Var.A0);
-                if (viewGroup3 != null && viewGroup4 != null) {
-                    float f4 = 1.0f - interpolation2;
-                    float f5 = (f4 * 0.4f) + 0.6f;
-                    viewGroup3.setScaleX(f5);
-                    viewGroup3.setScaleY(f5);
-                    viewGroup3.setTranslationY((Math.min(interpolation2, 0.25f) * ul.M(16.0f)) / 0.25f);
-                    viewGroup3.setAlpha(1.0f - (Math.min(interpolation2, 0.25f) / 0.25f));
-                    float f6 = (interpolation2 * 0.4f) + 0.6f;
-                    viewGroup4.setScaleX(f6);
-                    viewGroup4.setScaleY(f6);
-                    viewGroup4.setTranslationY((Math.min(f4, 0.25f) * (-ul.M(16.0f))) / 0.25f);
-                    viewGroup4.setAlpha(1.0f - (Math.min(f4, 0.25f) / 0.25f));
+            case 5:
+                break;
+            case 6:
+                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+                f32 f32Var = (f32) this.b;
+                viewTreeObserver.addOnPreDrawListener(f32Var.a4);
+                f32Var.S0(true);
+                break;
+            case 7:
+                ((rr2) this.b).a();
+                break;
+            case 8:
+                dv7.e().b((ux2) this.b, dv7.n4);
+                break;
+            case 9:
+                ((gg7) this.b).run();
+                break;
+            case 10:
+                ((r25) this.b).l.a();
+                break;
+            case 11:
+                ((et5) this.b).b.I();
+                break;
+            case 12:
+                ((s28) this.b).f.I();
+                break;
+            case 13:
+                om omVar = ((vb8) this.b).i;
+                if (omVar != null) {
+                    omVar.a();
                     break;
                 }
                 break;
-            case 5:
-                boolean[] zArr = (boolean[]) obj;
-                dd8 dd8Var = ((jc8) obj3).a;
-                dd8Var.V2 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
-                dd8Var.invalidate();
-                if (dd8Var.V2 > 0.8f && !zArr[0]) {
-                    zArr[0] = true;
-                    dd8Var.Q2 = true;
-                    try {
-                        dd8Var.performHapticFeedback(3);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
+            case 14:
+                dj9 dj9Var = (dj9) this.b;
+                om omVar2 = dj9Var.t;
+                if (omVar2 != null) {
+                    omVar2.a();
+                }
+                om omVar3 = dj9Var.u;
+                if (omVar3 != null) {
+                    omVar3.a();
+                    break;
                 }
                 break;
-            case 6:
-                os8 os8Var = (os8) obj3;
-                ls8 ls8Var = (ls8) obj;
-                PremiumPreviewFragment premiumPreviewFragment = os8Var.n;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ls8Var.setAlpha(floatValue3);
-                ls8Var.setScaleX(floatValue3);
-                ls8Var.setScaleY(floatValue3);
-                float animatedFraction = ((ValueAnimator) obj2).getAnimatedFraction();
-                while (i < premiumPreviewFragment.V.getChildCount()) {
-                    View childAt = premiumPreviewFragment.V.getChildAt(i);
-                    if (childAt != os8Var.e) {
-                        childAt.setTranslationY((ls8Var.getMeasuredHeight() * animatedFraction) + (childAt == os8Var.c ? 0.0f - (ul.M(15.0f) * animatedFraction) : (ul.M(8.0f) * animatedFraction) + 0.0f));
-                    }
+            case 15:
+                vk9 vk9Var = (vk9) this.b;
+                tk9 tk9Var = vk9Var.d0;
+                if (tk9Var != null) {
+                    tk9Var.b(vk9Var.c);
+                    break;
+                }
+                break;
+            case 16:
+                yk9 yk9Var = (yk9) this.b;
+                wk9 wk9Var = yk9Var.d0;
+                if (wk9Var != null) {
+                    wk9Var.b(yk9Var.c);
+                    break;
+                }
+                break;
+            case 17:
+                break;
+            case 18:
+                oja ojaVar = (oja) this.b;
+                ojaVar.h.a();
+                ojaVar.n.a();
+                break;
+            case 19:
+                break;
+            case 20:
+                ArrayList arrayList2 = ((t2b) this.b).e;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
                     i++;
+                    r2b r2bVar = (r2b) obj;
+                    if (r2bVar.c) {
+                        r2bVar.d.I();
+                    }
                 }
-                break;
-            case 7:
-                ctb ctbVar = (ctb) obj3;
-                ctbVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((ts1) obj2).getEditField().setAlpha(ctbVar.a);
-                ((l87) obj).invalidate();
                 break;
             default:
-                i1c i1cVar = (i1c) obj3;
-                AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
-                wm2 wm2Var = (wm2) obj;
-                i1cVar.getClass();
-                if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
-                    atomicBoolean2.set(true);
-                    i1cVar.setDrawable(wm2Var);
+                kv9 kv9Var = (kv9) this.b;
+                prc prcVar = (prc) kv9Var.c;
+                ViewTreeObserver viewTreeObserver2 = ((View) kv9Var.b).getViewTreeObserver();
+                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) kv9Var.d;
+                if (viewTreeObserver3 != viewTreeObserver2) {
+                    if (viewTreeObserver3 != null) {
+                        if (viewTreeObserver3.isAlive()) {
+                            ((ViewTreeObserver) kv9Var.d).removeOnPreDrawListener(prcVar);
+                        }
+                        kv9Var.d = null;
+                    }
+                    kv9Var.d = viewTreeObserver2;
+                    if (viewTreeObserver2.isAlive()) {
+                        viewTreeObserver2.addOnPreDrawListener(prcVar);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                ((kz) this.b).b(null);
+                break;
+            case 1:
+                ((i29) this.b).o(view);
+                break;
+            case 2:
+                ((od0) this.b).b.K();
+                break;
+            case 3:
+                ((bn0) this.b).c.clear();
+                break;
+            case 4:
+                e41 e41Var = (e41) this.b;
+                e41Var.e.removeOnAttachStateChangeListener(this);
+                e41Var.c(0L, false);
+                break;
+            case 5:
+                qe1 qe1Var = (qe1) this.b;
+                ViewTreeObserver viewTreeObserver = qe1Var.O;
+                if (viewTreeObserver != null) {
+                    if (!viewTreeObserver.isAlive()) {
+                        qe1Var.O = view.getViewTreeObserver();
+                    }
+                    qe1Var.O.removeGlobalOnLayoutListener(qe1Var.r);
+                }
+                view.removeOnAttachStateChangeListener(this);
+                break;
+            case 6:
+                ViewTreeObserver viewTreeObserver2 = view.getViewTreeObserver();
+                f32 f32Var = (f32) this.b;
+                viewTreeObserver2.removeOnPreDrawListener(f32Var.a4);
+                f32Var.S0(false);
+                break;
+            case 7:
+                ((rr2) this.b).b();
+                break;
+            case 8:
+                dv7.e().n((ux2) this.b, dv7.n4);
+                break;
+            case 9:
+                break;
+            case 10:
+                ((r25) this.b).l.b();
+                break;
+            case 11:
+                ((et5) this.b).b.K();
+                break;
+            case 12:
+                ((s28) this.b).f.K();
+                break;
+            case 13:
+                om omVar = ((vb8) this.b).i;
+                if (omVar != null) {
+                    omVar.b();
+                    break;
+                }
+                break;
+            case 14:
+                dj9 dj9Var = (dj9) this.b;
+                om omVar2 = dj9Var.t;
+                if (omVar2 != null) {
+                    omVar2.b();
+                }
+                om omVar3 = dj9Var.u;
+                if (omVar3 != null) {
+                    omVar3.a();
+                    break;
+                }
+                break;
+            case 15:
+                vk9 vk9Var = (vk9) this.b;
+                tk9 tk9Var = vk9Var.d0;
+                if (tk9Var != null) {
+                    tk9Var.o(vk9Var.c);
+                    break;
+                }
+                break;
+            case 16:
+                yk9 yk9Var = (yk9) this.b;
+                wk9 wk9Var = yk9Var.d0;
+                if (wk9Var != null) {
+                    wk9Var.o(yk9Var.c);
+                    break;
+                }
+                break;
+            case 17:
+                view.removeCallbacks((Runnable) ((p6a) this.b).a.remove(view));
+                view.removeOnAttachStateChangeListener(this);
+                break;
+            case 18:
+                oja ojaVar = (oja) this.b;
+                ojaVar.h.b();
+                ojaVar.n.b();
+                break;
+            case 19:
+                fza fzaVar = (fza) this.b;
+                ViewTreeObserver viewTreeObserver3 = fzaVar.F;
+                if (viewTreeObserver3 != null) {
+                    if (!viewTreeObserver3.isAlive()) {
+                        fzaVar.F = view.getViewTreeObserver();
+                    }
+                    fzaVar.F.removeGlobalOnLayoutListener(fzaVar.r);
+                }
+                view.removeOnAttachStateChangeListener(this);
+                break;
+            case 20:
+                ArrayList arrayList = ((t2b) this.b).e;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((r2b) obj).a();
+                }
+                break;
+            default:
+                kv9 kv9Var = (kv9) this.b;
+                ViewTreeObserver viewTreeObserver4 = (ViewTreeObserver) kv9Var.d;
+                if (viewTreeObserver4 != null) {
+                    if (viewTreeObserver4.isAlive()) {
+                        ((ViewTreeObserver) kv9Var.d).removeOnPreDrawListener((prc) kv9Var.c);
+                    }
+                    kv9Var.d = null;
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ id(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ id(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(View view) {
+    }
+
+    private final void c(View view) {
+    }
+
+    private final void d(View view) {
+    }
+
+    private final void e(View view) {
     }
 }

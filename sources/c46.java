@@ -1,62 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class c46 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class c46 extends kw1 {
+    public final /* synthetic */ o46 Vd;
 
-    public c46(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c46(o46 o46Var) {
+        super(null);
+        this.Vd = o46Var;
     }
 
-    public static c46 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (c46.class) {
-                        try {
-                            if (!e) {
-                                JLatexMathAndroid.init(a.b);
-                                e = true;
-                            }
-                        } finally {
-                        }
-                    }
-                }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        try {
-                            i = build.icon().getIconDepth();
-                        } catch (Throwable th) {
-                            if4.g(th, true);
-                        }
-                    }
-                    return new c46(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th2) {
-                if4.g(th2, true);
-            }
-        }
-        return null;
+    @Override // kw1
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override // kw1, u02
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, lw5
+    public final Activity getParentActivity() {
+        return bm.X(this.Vd.getContext());
+    }
+
+    @Override // kw1, org.telegram.ui.ActionBar.e
+    public final iwb getResourceProvider() {
+        return this.Vd.q1;
+    }
+
+    @Override // kw1, u02
+    public final TLRPC.User i() {
+        return njc.h(this.currentAccount).f();
+    }
+
+    @Override // kw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

@@ -1,48 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.view.View;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ib7 extends uc2 {
-    public Runnable W;
+public final class ib7 implements ve9 {
+    public final /* synthetic */ lb7 a;
 
-    @Override // uc2, ee3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            ul.r(runnable);
-            this.W = null;
-        }
-        hb7 hb7Var = new hb7(this, (byte) 0);
-        this.W = hb7Var;
-        ul.e3(hb7Var);
+    public ib7(lb7 lb7Var) {
+        this.a = lb7Var;
     }
 
-    @Override // uc2
-    public final void V() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            ul.r(runnable);
-            this.W = null;
+    @Override // ve9
+    public final void d(int i, View view) {
+        lb7 lb7Var = this.a;
+        if (lb7Var.a != 1 || lb7Var.r.f.size() <= 1) {
+            return;
         }
-        if (j21.a) {
-            if4.b("chatItemAnimator disable notifications");
+        int f1 = ((pa7) lb7Var.r.f.get(i)).f1();
+        boolean z = lb7Var.r.g.get(f1, false);
+        boolean z2 = !z;
+        if (lb7Var.r.g.size() == 1 && z) {
+            return;
         }
-    }
-
-    @Override // uc2, ee3, ne9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            ul.r(runnable);
+        ra7 ra7Var = lb7Var.r;
+        if (z) {
+            ra7Var.g.delete(f1);
+        } else {
+            ra7Var.g.put(f1, z2);
         }
-        hb7 hb7Var = new hb7(this, (byte) 1);
-        this.W = hb7Var;
-        ul.e3(hb7Var);
-    }
-
-    @Override // ee3
-    public final void F() {
+        if (view instanceof vd2) {
+            ((vd2) view).l3(z2, z2, true);
+        }
+        lb7Var.l(true);
     }
 }

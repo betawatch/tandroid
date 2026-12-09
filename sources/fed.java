@@ -1,34 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class fed extends ted {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
+public final class fed extends c4 {
+    public static final Parcelable.Creator<fed> CREATOR = new e37((byte) 25);
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fed(ged gedVar, ged gedVar2) {
-        super(gedVar2);
-        this.c = gedVar;
+    public fed(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // ted
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((ged) obj).E0(1);
-                break;
-            default:
-                ((ih0) obj).a(new wu2(16, null, null));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fed(jed jedVar, sed sedVar, ih0 ih0Var) {
-        super(sedVar);
-        this.c = ih0Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.s(parcel, r);
     }
 }

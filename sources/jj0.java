@@ -1,88 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class jj0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+public final /* synthetic */ class jj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicInteger b;
+    public final /* synthetic */ AtomicInteger c;
+    public final /* synthetic */ wx6 d;
 
-    public jj0(Context context, gj0 gj0Var, bec becVar) {
-        this.a = context;
-        this.c = gj0Var;
-        this.d = becVar;
-        this.e = new jof(this, true);
-        this.f = new jof(this, false);
+    public /* synthetic */ jj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, wx6 wx6Var, byte b) {
+        this.a = b;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = wx6Var;
     }
 
-    public final void a() {
-        this.a = null;
-        if (((pca) this.f) != null) {
-            Utilities.e.a((pca) this.f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wx6 wx6Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
+        switch (b) {
+            case 0:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && wx6Var != null) {
+                    wx6Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && wx6Var != null) {
+                    wx6Var.run();
+                    break;
+                }
+                break;
+            default:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && wx6Var != null) {
+                    wx6Var.run();
+                    break;
+                }
+                break;
         }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(vr5 vr5Var) {
-        if (vr5Var == null) {
-            return null;
-        }
-        return c(vr5Var.c, vr5Var.a, vr5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
-            }
-            if (((pca) this.f) != null) {
-                return null;
-            }
-        }
-        if (((pca) this.f) != null) {
-            Utilities.e.a((pca) this.f);
-        }
-        this.a = str;
-        ar3 ar3Var = Utilities.e;
-        pca pcaVar = new pca(this, bitmap, i, i2, str, z);
-        this.f = pcaVar;
-        ar3Var.b(pcaVar);
-        return (Bitmap) this.c;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public jj0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

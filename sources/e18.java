@@ -1,160 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e18 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public hr1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+public final /* synthetic */ class e18 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g18 b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
-    
-        if (r27.k != r27.l) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i) {
-        float f;
-        Paint paint = this.b;
-        View view = this.c;
-        RectF rectF = this.f;
-        Paint paint2 = this.a;
-        int M = ul.M(110.0f);
-        int M2 = ul.M(fma.k1 ? 78.0f : 72.0f);
-        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - to9.y(62.0f, 3, M);
-        int i2 = M / 2;
-        paint2.setColor(svb.x0(null, svb.d6, false));
-        int i3 = M2 / 2;
-        float f2 = measuredWidth + i2;
-        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
-        paint2.setColor(-69120);
-        float f3 = M + measuredWidth;
-        rectF.set(measuredWidth, i - i2, f3, r14 + M);
-        float f4 = this.g;
-        int e = (int) (f4 < 0.5f ? to9.e(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
-        float f5 = e;
-        float f6 = 360 - (e << 1);
-        canvas.drawArc(rectF, f5, f6, true, paint);
-        canvas.drawArc(rectF, f5, f6, true, paint2);
-        int i4 = -16777216;
-        paint2.setColor(-16777216);
-        float f7 = 8.0f;
-        canvas.drawCircle(f2 - ul.M(8.0f), (M / 4) + r14, ul.M(8.0f), paint2);
-        canvas.save();
-        float f8 = 20.0f;
-        canvas.translate(f3 + ul.M(20.0f), i - ul.M(25.0f));
-        int i5 = 0;
-        for (int i6 = 3; i5 < i6; i6 = 3) {
-            Path path = this.j;
-            float f9 = f7;
-            if (path != null) {
-                f = f8;
-            } else {
-                f = f8;
-                path = new Path();
-                this.j = path;
-            }
-            path.reset();
-            boolean z = this.k;
-            this.l = z;
-            Path path2 = this.j;
-            if (z) {
-                path2.moveTo(0.0f, ul.M(50.0f));
-                this.j.lineTo(0.0f, ul.M(24.0f));
-                rectF.set(0.0f, 0.0f, ul.M(42.0f), ul.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(ul.M(42.0f), ul.M(50.0f));
-                this.j.lineTo(ul.M(35.0f), ul.M(43.0f));
-                this.j.lineTo(ul.M(28.0f), ul.M(50.0f));
-                this.j.lineTo(ul.M(21.0f), ul.M(43.0f));
-                this.j.lineTo(ul.M(14.0f), ul.M(50.0f));
-                this.j.lineTo(ul.M(7.0f), ul.M(43.0f));
-            } else {
-                path2.moveTo(0.0f, ul.M(43.0f));
-                this.j.lineTo(0.0f, ul.M(24.0f));
-                rectF.set(0.0f, 0.0f, ul.M(42.0f), ul.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(ul.M(42.0f), ul.M(43.0f));
-                this.j.lineTo(ul.M(35.0f), ul.M(50.0f));
-                this.j.lineTo(ul.M(28.0f), ul.M(43.0f));
-                this.j.lineTo(ul.M(21.0f), ul.M(50.0f));
-                this.j.lineTo(ul.M(14.0f), ul.M(43.0f));
-                this.j.lineTo(ul.M(7.0f), ul.M(50.0f));
-            }
-            this.j.close();
-            canvas.drawPath(this.j, paint);
-            if (i5 == 0) {
-                paint2.setColor(-90112);
-            } else if (i5 == 1) {
-                paint2.setColor(-85326);
-            } else {
-                paint2.setColor(-16720161);
-            }
-            canvas.drawPath(this.j, paint2);
-            paint2.setColor(-1);
-            rectF.set(ul.M(f9), ul.M(14.0f), ul.M(f), ul.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(ul.M(24.0f), ul.M(14.0f), ul.M(36.0f), ul.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            paint2.setColor(i4);
-            rectF.set(ul.M(14.0f), ul.M(18.0f), ul.M(19.0f), ul.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(ul.M(30.0f), ul.M(18.0f), ul.M(35.0f), ul.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            canvas.translate(ul.M(62.0f), 0.0f);
-            i5++;
-            f7 = f9;
-            f8 = f;
-            i4 = -16777216;
+    public /* synthetic */ e18(g18 g18Var, byte b) {
+        this.a = b;
+        this.b = g18Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g18 g18Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = g18Var.n1;
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                break;
+            case 1:
+                tza tzaVar = g18Var.j1;
+                if (tzaVar != null) {
+                    tzaVar.run();
+                }
+                g18Var.dismiss();
+                break;
+            default:
+                int i = g18Var.a;
+                String str = g18Var.h1.slug;
+                HashMap hashMap = o08.a;
+                ml7 a0 = ml7.a0(i);
+                a0.a.b(new sk7(a0, str, (byte) 1));
+                break;
         }
-        canvas.restore();
-        if (this.h >= 1.0f) {
-            this.d.run();
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        if (j > 17) {
-            j = 17;
-        }
-        float f10 = this.g;
-        if (f10 >= 1.0f) {
-            this.g = 0.0f;
-            f10 = 0.0f;
-        }
-        float f11 = j;
-        float f12 = (f11 / 400.0f) + f10;
-        this.g = f12;
-        if (f12 > 1.0f) {
-            this.g = 1.0f;
-        }
-        float f13 = (f11 / 2000.0f) + this.h;
-        this.h = f13;
-        if (f13 > 1.0f) {
-            this.h = 1.0f;
-        }
-        float f14 = (f11 / 200.0f) + this.i;
-        this.i = f14;
-        if (f14 >= 1.0f) {
-            this.k = !this.k;
-            this.i = 0.0f;
-        }
-        view.invalidate();
     }
 }

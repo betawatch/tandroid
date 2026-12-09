@@ -1,82 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class y16 extends FrameLayout implements kvb {
-    public final tta a;
-    public final md0 b;
-    public boolean c;
-    public int d;
-    public final /* synthetic */ z16 e;
+public final class y16 extends kw1 {
+    public boolean Vd;
+    public final /* synthetic */ boolean Wd;
+    public final /* synthetic */ long Xd;
+    public final /* synthetic */ z16 Yd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y16(z16 z16Var, Context context) {
-        super(context);
-        this.e = z16Var;
-        int i = svb.i6;
-        this.d = svb.x0(null, i, false);
-        tta ttaVar = new tta(context);
-        this.a = ttaVar;
-        ttaVar.setTextSize(16);
-        ttaVar.setEllipsizeByGradient(true);
-        ttaVar.setRightPadding(ul.M(68.0f));
-        qwb.W(ttaVar, svb.j5, null);
-        addView(ttaVar, n0f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
-        md0 md0Var = new md0(context, false);
-        this.b = md0Var;
-        md0Var.a.a = true;
-        md0Var.setStyle(11);
-        md0Var.setAvatarsTextSize(ul.M(22.0f));
-        addView(md0Var, n0f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-        setBackground(svb.Y(svb.x0(null, i, false), 0, 4));
+    public y16(z16 z16Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.Yd = z16Var;
+        this.Wd = z;
+        this.Xd = j;
+        this.Vd = false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+    public final void Jd(long j, TLRPC.Chat chat) {
+        if (bm.F1(getParentActivity())) {
+            esb.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.Yd.H0);
         }
-        this.c = true;
-        tta ttaVar = this.a;
-        ttaVar.setVisibility(8);
-        super.onMeasure(i, i2);
-        ttaVar.setVisibility(0);
-        ttaVar.getLayoutParams().width = getMeasuredWidth();
-        this.c = false;
-        this.e.g();
-        super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.c) {
+    @Override // kw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Vd || !this.Wd) {
             return;
         }
-        super.requestLayout();
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        try {
-            int x0 = svb.x0(null, svb.i6, false);
-            if (x0 != this.d) {
-                this.d = x0;
-                svb.H1(getBackground(), x0, true);
-                invalidate();
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
+        this.Vd = true;
+        xi7 messagesController = getMessagesController();
+        long j = this.Xd;
+        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
+        if (we2.h(M0)) {
+            e41 K = m41.b0(this).K(R.raw.contact_check, kh6.M0(2131748809, null), kh6.M0(2131748808, null), new tg2(this, j, M0, (byte) 25));
+            K.s = false;
+            K.k(true);
+        } else {
+            e41 Q = m41.b0(this).Q(R.raw.contact_check, 36, kh6.M0(2131748809, null));
+            Q.s = false;
+            Q.k(true);
         }
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

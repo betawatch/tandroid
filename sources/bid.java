@@ -1,107 +1,162 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class bid extends gcd implements IInterface {
-    public bid() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
-    }
+public abstract class bid extends gdd implements List, RandomAccess, j$.util.List {
+    public static final yhd n = new yhd(did.w, 0);
 
-    public void T(gqe gqeVar) {
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
 
-    public void U() {
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // gcd
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw pvb.m(parcel);
-            case 3:
-                throw pvb.m(parcel);
-            case 4:
-                throw pvb.m(parcel);
-            case 5:
-                throw pvb.m(parcel);
-            case 6:
-                throw pvb.m(parcel);
-            case 7:
-                gqe gqeVar = (gqe) fud.a(parcel, gqe.CREATOR);
-                fud.b(parcel);
-                T(gqeVar);
-                break;
-            case 8:
-                throw pvb.m(parcel);
-            case 9:
-                throw pvb.m(parcel);
-            case 10:
-                throw pvb.m(parcel);
-            case 11:
-                fud.b(parcel);
-                U();
-                break;
-            case 12:
-                throw pvb.m(parcel);
-            case 13:
-                throw pvb.m(parcel);
-            case 14:
-                throw pvb.m(parcel);
-            case 15:
-                throw pvb.m(parcel);
-            case 16:
-                throw pvb.m(parcel);
-            case 17:
-                throw pvb.m(parcel);
-            case 18:
-                throw pvb.m(parcel);
-            case 19:
-                throw pvb.m(parcel);
-            case 20:
-                throw pvb.m(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw pvb.m(parcel);
-            case 23:
-                throw pvb.m(parcel);
-            case 26:
-                throw pvb.m(parcel);
-            case 27:
-                throw pvb.m(parcel);
-            case 28:
-                throw pvb.m(parcel);
-            case 29:
-                throw pvb.m(parcel);
-            case yt7.S /* 30 */:
-                throw pvb.m(parcel);
-            case 34:
-                throw pvb.m(parcel);
-            case 35:
-                throw pvb.m(parcel);
-            case 36:
-                throw pvb.m(parcel);
-            case 37:
-                throw pvb.m(parcel);
-            case 38:
-                throw pvb.m(parcel);
-            case 39:
-                throw pvb.m(parcel);
-            case 40:
-                throw pvb.m(parcel);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
         }
-        parcel2.writeNoException();
-        return true;
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                yhd listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // gdd
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // java.util.List
+    /* renamed from: y */
+    public bid subList(int i, int i2) {
+        gdf.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? did.w : new aid(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final yhd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? n : new yhd(this, i);
+        }
+        hu3.g(gdf.c(i, size, "index"));
+        return null;
     }
 }

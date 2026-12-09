@@ -1,104 +1,309 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class smb extends e implements ut7 {
-    public final long a;
-    public je0 b;
-    public mhc c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class smb implements fnb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final z58 c = new z58();
 
-    public smb(long j) {
-        super(null);
-        this.a = j;
-    }
-
-    public final void Z(ArrayList arrayList, hhc hhcVar) {
-        mu0 e = ou0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = qh1.b;
-            yfc L = yfc.L(qh1.class);
-            L.H = obj;
-            L.s = false;
-            arrayList.add(L);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
+    
+        r1 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
+    
+        r3 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
+    
+        if (r22.equals("{\\an8}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
+    
+        r3 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
+    
+        if (r22.equals("{\\an2}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
+    
+        if (r22.equals("{\\an6}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
+    
+        if (r22.equals("{\\an4}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L25;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static v63 a(Spanned spanned, String str) {
+        int i;
+        int i2;
+        float f;
+        if (str == null) {
+            return new v63(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
         }
-        if (e.h) {
-            arrayList.add(yfc.p(29));
-            arrayList.add(yfc.p(29));
-            arrayList.add(yfc.p(29));
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                str.equals("{\\an2}");
+                i = 1;
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i = 1;
+                break;
+            case -685620555:
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                str.equals("{\\an8}");
+                i = 1;
+                break;
+            case -685620462:
+                break;
+            default:
+                i = 1;
+                break;
         }
-    }
-
-    public final void a0(yfc yfcVar) {
-        Object obj = yfcVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            uh1.J0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                str.equals("{\\an4}");
+                i2 = 1;
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i2 = 1;
+                break;
+            case -685620555:
+                str.equals("{\\an6}");
+                i2 = 1;
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                break;
+            case -685620462:
+                break;
+            default:
+                i2 = 1;
+                break;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        a aVar = this.actionBar;
-        je0 je0Var = new je0(false);
-        this.b = je0Var;
-        aVar.setBackButtonDrawable(je0Var);
-        this.b.k = 240.0f;
-        this.actionBar.setActionBarMenuOnItemClick(new qu8(this, (byte) 18));
-        qwb.h(svb.d6, null, this.actionBar);
-        a aVar2 = this.actionBar;
-        int i = svb.G6;
-        qwb.l(aVar2, 1, i, null);
-        qwb.b(this.actionBar, i, null, true);
-        qwb.l(this.actionBar, 3, svb.z8, null);
-        qwb.l(this.actionBar, 5, i, null);
-        this.actionBar.setTitle(fg6.M0(2131752439, null));
-        kua kuaVar = new kua(context, null);
-        mhc mhcVar = new mhc(this, new x6b(this, (byte) 4), new rqa(this, (byte) 23), null);
-        this.c = mhcVar;
-        kuaVar.addView(mhcVar, n0f.e(-1, -1, yt7.D1));
-        this.fragmentView = kuaVar;
-        return kuaVar;
-    }
-
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mhc mhcVar;
-        if (i == yt7.O3 && ((Long) objArr[0]).longValue() == this.a && (mhcVar = this.c) != null && (mhcVar.getAdapter() instanceof hhc)) {
-            ((hhc) this.c.getAdapter()).O(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        if (getLastStoryViewer() == null || getLastStoryViewer().H0) {
-            int x0 = svb.x0(null, svb.d6, false);
-            if (this.actionBar.C()) {
-                x0 = svb.x0(null, svb.w8, false);
+        float f2 = 0.92f;
+        if (i == 0) {
+            f = 0.08f;
+        } else if (i == 1) {
+            f = 0.5f;
+        } else {
+            if (i != 2) {
+                mc8.i();
+                return null;
             }
-            if (qo2.h(x0) > 0.699999988079071d) {
-                return true;
+            f = 0.92f;
+        }
+        if (i2 == 0) {
+            f2 = 0.08f;
+        } else if (i2 == 1) {
+            f2 = 0.5f;
+        } else if (i2 != 2) {
+            mc8.i();
+            return null;
+        }
+        return new v63(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    }
+
+    public static long b(Matcher matcher, int i) {
+        String group = matcher.group(i + 1);
+        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong3 += Long.parseLong(group4);
+        }
+        return parseLong3 * 1000;
+    }
+
+    @Override // fnb
+    public final /* synthetic */ vmb h(int i, int i2, byte[] bArr) {
+        return op9.c(this, bArr, i2);
+    }
+
+    @Override // fnb
+    public final void m(byte[] bArr, int i, int i2, enb enbVar, uv2 uv2Var) {
+        String n;
+        String str;
+        smb smbVar = this;
+        long j = enbVar.a;
+        z58 z58Var = smbVar.c;
+        z58Var.L(i + i2, bArr);
+        z58Var.N(i);
+        Charset J = z58Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
+        }
+        long j2 = -9223372036854775807L;
+        ArrayList arrayList = (j == -9223372036854775807L || !enbVar.b) ? null : new ArrayList();
+        while (true) {
+            String n2 = z58Var.n(J);
+            if (n2 == null) {
+                break;
+            }
+            if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = z58Var.n(J);
+                } catch (NumberFormatException unused) {
+                    ood.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    ood.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = smbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = smbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = z58Var.n(J); !TextUtils.isEmpty(n3); n3 = z58Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            str = null;
+                            break;
+                        }
+                        str = (String) arrayList2.get(i4);
+                        if (str.matches("\\{\\\\an[1-9]\\}")) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (j4 == j3 || b2 >= j4) {
+                        uv2Var.accept(new y63(b, b2 - b, cu5.u(a(fromHtml, str))));
+                    } else if (arrayList != null) {
+                        arrayList.add(new y63(b, b2 - b, cu5.u(a(fromHtml, str))));
+                    }
+                    smbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    ood.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    smbVar = this;
+                }
             }
         }
-        return false;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                uv2Var.accept((y63) obj);
+            }
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        yt7.f(this.currentAccount).b(this, yt7.O3);
-        return super.onFragmentCreate();
+    @Override // fnb
+    public final int r() {
+        return 1;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        yt7.f(this.currentAccount).n(this, yt7.O3);
-        super.onFragmentDestroy();
+    @Override // fnb
+    public final void reset() {
     }
 }

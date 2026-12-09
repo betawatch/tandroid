@@ -1,17 +1,32 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class rya implements gz2, d03 {
+    public final gz2 a;
+    public final tz2 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class rya {
-    public final TL_stars.starGiftAttributeBackdrop a;
-    public final TL_stars.starGiftAttributePattern b;
-    public final TL_stars.starGiftAttributeModel c;
+    public rya(gz2 gz2Var, tz2 tz2Var) {
+        this.a = gz2Var;
+        this.b = tz2Var;
+    }
 
-    public rya(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributebackdrop;
-        this.b = stargiftattributepattern;
-        this.c = stargiftattributemodel;
+    @Override // d03
+    public final d03 getCallerFrame() {
+        gz2 gz2Var = this.a;
+        if (gz2Var instanceof d03) {
+            return (d03) gz2Var;
+        }
+        return null;
+    }
+
+    @Override // gz2
+    public final tz2 getContext() {
+        return this.b;
+    }
+
+    @Override // gz2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

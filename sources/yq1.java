@@ -1,26 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class yq1 implements bq8 {
-    public boolean a = true;
-    public final /* synthetic */ ib9 b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    public yq1(ib9 ib9Var) {
-        this.b = ib9Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class yq1 extends y04 {
+    public final /* synthetic */ kw1 M1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq1(kw1 kw1Var, e eVar, Activity activity, iwb iwbVar, ArrayList arrayList) {
+        super(eVar, activity, iwbVar, arrayList);
+        this.M1 = kw1Var;
     }
 
-    @Override // bq8
-    public final void a(float f, float f2) {
-        ib9 ib9Var = this.b;
-        if (f == 0.0f && !this.a) {
-            ib9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            ib9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    @Override // y04, vy0, android.app.Dialog, android.content.DialogInterface, ih0
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

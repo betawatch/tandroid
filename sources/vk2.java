@@ -1,43 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class vk2 implements jva {
+    public final /* synthetic */ tk2 a;
+    public final /* synthetic */ xk2 b;
 
-/* loaded from: classes.dex */
-public final class vk2 {
-    public static final so j = new so("ClearcutLogger.API", new aw5(10), new qo());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final jke f;
-    public final wd4 g;
-    public final fje h;
-    public final rkf i;
+    public vk2(xk2 xk2Var, tk2 tk2Var) {
+        this.b = xk2Var;
+        this.a = tk2Var;
+    }
 
-    public vk2(Context context) {
-        wd4 wd4Var = new wd4(context, j, null, new grf((byte) 13));
-        fje fjeVar = fje.a;
-        rkf rkfVar = new rkf(context);
-        this.e = -1;
-        jke jkeVar = jke.b;
-        this.f = jkeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = wd4Var;
-        this.h = fjeVar;
-        this.f = jkeVar;
-        this.i = rkfVar;
+    @Override // jva
+    public final void k(int i) {
+        xk2 xk2Var = this.b;
+        xk2Var.p1 = i;
+        xk2Var.z0(true);
+    }
+
+    @Override // jva
+    public final void n() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        tk2 tk2Var = this.a;
+        tk2Var.z(0 - tk2Var.getScrollX(), measuredHeight - tk2Var.getScrollY(), false);
     }
 }

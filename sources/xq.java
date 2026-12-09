@@ -1,388 +1,124 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
+import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
-import android.os.Parcelable;
-import android.util.AttributeSet;
 import android.util.Log;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.ArrayAdapter;
 import android.widget.ListAdapter;
-import android.widget.Spinner;
-import android.widget.SpinnerAdapter;
-import android.widget.ThemedSpinnerAdapter;
+import androidx.appcompat.app.AlertController$RecycleListView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class xq extends Spinner {
-    public static final int[] r = {R.attr.spinnerMode};
-    public final yx4 a;
-    public final Context b;
-    public final lq c;
-    public SpinnerAdapter d;
-    public final boolean e;
-    public final wq f;
-    public int h;
-    public final Rect n;
+public final class xq implements dr, DialogInterface.OnClickListener {
+    public ee a;
+    public yq b;
+    public CharSequence c;
+    public final /* synthetic */ er d;
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0058, code lost:
-    
-        if (r7 == null) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00d2  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public xq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, org.telegram.messenger.beta.R.attr.spinnerStyle);
-        TypedArray typedArray;
-        this.n = new Rect();
-        wyb.a(getContext(), this);
-        int[] iArr = y89.v;
-        ou9 v = ou9.v(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
-        TypedArray typedArray2 = (TypedArray) v.c;
-        this.a = new yx4(this);
-        int resourceId = typedArray2.getResourceId(4, 0);
-        if (resourceId != 0) {
-            this.b = new az2(context, resourceId);
-        } else {
-            this.b = context;
-        }
-        int i = -1;
-        TypedArray typedArray3 = null;
-        try {
-            typedArray = context.obtainStyledAttributes(attributeSet, r, org.telegram.messenger.beta.R.attr.spinnerStyle, 0);
-            try {
-                try {
-                    if (typedArray.hasValue(0)) {
-                        i = typedArray.getInt(0, 0);
-                    }
-                } catch (Exception e) {
-                    e = e;
-                    Log.i("AppCompatSpinner", "Could not read android:spinnerMode", e);
-                }
-            } catch (Throwable th) {
-                th = th;
-                typedArray3 = typedArray;
-                if (typedArray3 != null) {
-                    typedArray3.recycle();
-                }
-                throw th;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            typedArray = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (typedArray3 != null) {
-            }
-            throw th;
-        }
-        typedArray.recycle();
-        if (i == 0) {
-            qq qqVar = new qq(this);
-            this.f = qqVar;
-            qqVar.c = typedArray2.getString(2);
-        } else if (i == 1) {
-            uq uqVar = new uq(this, this.b, attributeSet);
-            ou9 v2 = ou9.v(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
-            this.h = ((TypedArray) v2.c).getLayoutDimension(3, -2);
-            uqVar.j(v2.o(1));
-            uqVar.T = typedArray2.getString(2);
-            v2.y();
-            this.f = uqVar;
-            this.c = new lq(this, this, uqVar);
-        }
-        CharSequence[] textArray = typedArray2.getTextArray(0);
-        if (textArray != null) {
-            ArrayAdapter arrayAdapter = new ArrayAdapter(context, R.layout.simple_spinner_item, textArray);
-            arrayAdapter.setDropDownViewResource(org.telegram.messenger.beta.R.layout.support_simple_spinner_dropdown_item);
-            setAdapter((SpinnerAdapter) arrayAdapter);
-        }
-        v.y();
-        this.e = true;
-        SpinnerAdapter spinnerAdapter = this.d;
-        if (spinnerAdapter != null) {
-            setAdapter(spinnerAdapter);
-            this.d = null;
-        }
-        this.a.h(attributeSet, org.telegram.messenger.beta.R.attr.spinnerStyle);
+    public xq(er erVar) {
+        this.d = erVar;
     }
 
-    public final int a(SpinnerAdapter spinnerAdapter, Drawable drawable) {
-        int i = 0;
-        if (spinnerAdapter == null) {
-            return 0;
+    @Override // dr
+    public final boolean a() {
+        ee eeVar = this.a;
+        if (eeVar != null) {
+            return eeVar.isShowing();
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 0);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 0);
-        int max = Math.max(0, getSelectedItemPosition());
-        int min = Math.min(spinnerAdapter.getCount(), max + 15);
-        View view = null;
-        int i2 = 0;
-        for (int max2 = Math.max(0, max - (15 - (min - max))); max2 < min; max2++) {
-            int itemViewType = spinnerAdapter.getItemViewType(max2);
-            if (itemViewType != i) {
-                view = null;
-                i = itemViewType;
-            }
-            view = spinnerAdapter.getView(max2, view, this);
-            if (view.getLayoutParams() == null) {
-                view.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-            }
-            view.measure(makeMeasureSpec, makeMeasureSpec2);
-            i2 = Math.max(i2, view.getMeasuredWidth());
-        }
-        if (drawable == null) {
-            return i2;
-        }
-        Rect rect = this.n;
-        drawable.getPadding(rect);
-        return rect.left + rect.right + i2;
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            yx4Var.b();
+    @Override // dr
+    public final int b() {
+        return 0;
+    }
+
+    @Override // dr
+    public final void c(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // dr
+    public final void dismiss() {
+        ee eeVar = this.a;
+        if (eeVar != null) {
+            eeVar.dismiss();
+            this.a = null;
         }
     }
 
-    @Override // android.widget.Spinner
-    public int getDropDownHorizontalOffset() {
-        wq wqVar = this.f;
-        return wqVar != null ? wqVar.b() : super.getDropDownHorizontalOffset();
+    @Override // dr
+    public final CharSequence f() {
+        return this.c;
     }
 
-    @Override // android.widget.Spinner
-    public int getDropDownVerticalOffset() {
-        wq wqVar = this.f;
-        return wqVar != null ? wqVar.o() : super.getDropDownVerticalOffset();
-    }
-
-    @Override // android.widget.Spinner
-    public int getDropDownWidth() {
-        return this.f != null ? this.h : super.getDropDownWidth();
-    }
-
-    public final wq getInternalPopup() {
-        return this.f;
-    }
-
-    @Override // android.widget.Spinner
-    public Drawable getPopupBackground() {
-        wq wqVar = this.f;
-        return wqVar != null ? wqVar.h() : super.getPopupBackground();
-    }
-
-    @Override // android.widget.Spinner
-    public Context getPopupContext() {
-        return this.b;
-    }
-
-    @Override // android.widget.Spinner
-    public CharSequence getPrompt() {
-        wq wqVar = this.f;
-        return wqVar != null ? wqVar.f() : super.getPrompt();
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            return yx4Var.f();
-        }
+    @Override // dr
+    public final Drawable h() {
         return null;
     }
 
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            return yx4Var.g();
-        }
-        return null;
+    @Override // dr
+    public final void i(CharSequence charSequence) {
+        this.c = charSequence;
     }
 
-    @Override // android.widget.Spinner, android.widget.AdapterView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        wq wqVar = this.f;
-        if (wqVar == null || !wqVar.a()) {
+    @Override // dr
+    public final void j(Drawable drawable) {
+        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
+    }
+
+    @Override // dr
+    public final void k(int i) {
+        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // dr
+    public final void l(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // dr
+    public final void m(int i, int i2) {
+        if (this.b == null) {
             return;
         }
-        wqVar.dismiss();
+        er erVar = this.d;
+        qd qdVar = new qd(erVar.getPopupContext(), (byte) 0);
+        bd bdVar = (bd) qdVar.c;
+        CharSequence charSequence = this.c;
+        if (charSequence != null) {
+            bdVar.d = charSequence;
+        }
+        yq yqVar = this.b;
+        int selectedItemPosition = erVar.getSelectedItemPosition();
+        bdVar.i = yqVar;
+        bdVar.j = this;
+        bdVar.m = selectedItemPosition;
+        bdVar.l = true;
+        ee a0 = qdVar.a0();
+        this.a = a0;
+        AlertController$RecycleListView alertController$RecycleListView = a0.f.e;
+        vq.d(alertController$RecycleListView, i);
+        vq.c(alertController$RecycleListView, i2);
+        this.a.show();
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
-            return;
-        }
-        setMeasuredDimension(Math.min(Math.max(getMeasuredWidth(), a(getAdapter(), getBackground())), View.MeasureSpec.getSize(i)), getMeasuredHeight());
+    @Override // dr
+    public final int n() {
+        return 0;
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
-    public final void onRestoreInstanceState(Parcelable parcelable) {
-        ViewTreeObserver viewTreeObserver;
-        vq vqVar = (vq) parcelable;
-        super.onRestoreInstanceState(vqVar.getSuperState());
-        if (!vqVar.a || (viewTreeObserver = getViewTreeObserver()) == null) {
-            return;
-        }
-        viewTreeObserver.addOnGlobalLayoutListener(new mq(this, (byte) 0));
+    @Override // dr
+    public final void o(ListAdapter listAdapter) {
+        this.b = (yq) listAdapter;
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
-    public final Parcelable onSaveInstanceState() {
-        vq vqVar = new vq(super.onSaveInstanceState());
-        wq wqVar = this.f;
-        vqVar.a = wqVar != null && wqVar.a();
-        return vqVar;
-    }
-
-    @Override // android.widget.Spinner, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        lq lqVar = this.c;
-        if (lqVar == null || !lqVar.onTouch(this, motionEvent)) {
-            return super.onTouchEvent(motionEvent);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        er erVar = this.d;
+        erVar.setSelection(i);
+        if (erVar.getOnItemClickListener() != null) {
+            erVar.performItemClick(null, i, this.b.getItemId(i));
         }
-        return true;
-    }
-
-    @Override // android.widget.Spinner, android.view.View
-    public final boolean performClick() {
-        wq wqVar = this.f;
-        if (wqVar == null) {
-            return super.performClick();
-        }
-        if (wqVar.a()) {
-            return true;
-        }
-        wqVar.m(oq.b(this), oq.a(this));
-        return true;
-    }
-
-    @Override // android.widget.AdapterView
-    public void setAdapter(SpinnerAdapter spinnerAdapter) {
-        if (!this.e) {
-            this.d = spinnerAdapter;
-            return;
-        }
-        super.setAdapter(spinnerAdapter);
-        wq wqVar = this.f;
-        if (wqVar != null) {
-            Context context = this.b;
-            if (context == null) {
-                context = getContext();
-            }
-            Resources.Theme theme = context.getTheme();
-            rq rqVar = new rq();
-            rqVar.a = spinnerAdapter;
-            if (spinnerAdapter instanceof ListAdapter) {
-                rqVar.b = (ListAdapter) spinnerAdapter;
-            }
-            if (theme != null && (spinnerAdapter instanceof ThemedSpinnerAdapter)) {
-                pq.a((ThemedSpinnerAdapter) spinnerAdapter, theme);
-            }
-            wqVar.p(rqVar);
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            yx4Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            yx4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.Spinner
-    public void setDropDownHorizontalOffset(int i) {
-        wq wqVar = this.f;
-        if (wqVar == null) {
-            super.setDropDownHorizontalOffset(i);
-        } else {
-            wqVar.l(i);
-            wqVar.c(i);
-        }
-    }
-
-    @Override // android.widget.Spinner
-    public void setDropDownVerticalOffset(int i) {
-        wq wqVar = this.f;
-        if (wqVar != null) {
-            wqVar.k(i);
-        } else {
-            super.setDropDownVerticalOffset(i);
-        }
-    }
-
-    @Override // android.widget.Spinner
-    public void setDropDownWidth(int i) {
-        if (this.f != null) {
-            this.h = i;
-        } else {
-            super.setDropDownWidth(i);
-        }
-    }
-
-    @Override // android.widget.Spinner
-    public void setPopupBackgroundDrawable(Drawable drawable) {
-        wq wqVar = this.f;
-        if (wqVar != null) {
-            wqVar.j(drawable);
-        } else {
-            super.setPopupBackgroundDrawable(drawable);
-        }
-    }
-
-    @Override // android.widget.Spinner
-    public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(pzd.a(getPopupContext(), i));
-    }
-
-    @Override // android.widget.Spinner
-    public void setPrompt(CharSequence charSequence) {
-        wq wqVar = this.f;
-        if (wqVar != null) {
-            wqVar.i(charSequence);
-        } else {
-            super.setPrompt(charSequence);
-        }
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            yx4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        yx4 yx4Var = this.a;
-        if (yx4Var != null) {
-            yx4Var.q(mode);
-        }
+        dismiss();
     }
 }

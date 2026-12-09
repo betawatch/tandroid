@@ -1,28 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.app.Activity;
+import android.app.Application;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class wj9 extends xfc {
-    static {
-        xfc.h(new wj9());
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public class wj9 extends Fragment {
+    public static final /* synthetic */ int b = 0;
+    public wl8 a;
+
+    /* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+    public static final class a implements Application.ActivityLifecycleCallbacks {
+        public static final vj9 Companion = new vj9();
+
+        public static final void registerIn(Activity activity) {
+            Companion.getClass();
+            vj9.a(activity);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityDestroyed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPaused(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_CREATE);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_RESUME);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_START);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPreDestroyed(Activity activity) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_DESTROY);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPrePaused(Activity activity) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_PAUSE);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPreStopped(Activity activity) {
+            activity.getClass();
+            int i = wj9.b;
+            uj9.a(activity, r86.ON_STOP);
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityResumed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+            activity.getClass();
+            bundle.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityStarted(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityStopped(Activity activity) {
+            activity.getClass();
+        }
     }
 
-    public static yfc i(String str) {
-        yfc L = yfc.L(wj9.class);
-        L.m = str;
-        return L;
+    public final void a(r86 r86Var) {
+        if (Build.VERSION.SDK_INT < 29) {
+            Activity activity = getActivity();
+            activity.getClass();
+            uj9.a(activity, r86Var);
+        }
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ((xj9) view).set(yfcVar.m);
+    @Override // android.app.Fragment
+    public final void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        a(r86.ON_CREATE);
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new xj9(context, nvbVar);
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        a(r86.ON_DESTROY);
+        this.a = null;
+    }
+
+    @Override // android.app.Fragment
+    public final void onPause() {
+        super.onPause();
+        a(r86.ON_PAUSE);
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        wl8 wl8Var = this.a;
+        if (wl8Var != null) {
+            ((rw8) wl8Var.b).a();
+        }
+        a(r86.ON_RESUME);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        wl8 wl8Var = this.a;
+        if (wl8Var != null) {
+            rw8 rw8Var = (rw8) wl8Var.b;
+            int i = rw8Var.a + 1;
+            rw8Var.a = i;
+            if (i == 1 && rw8Var.d) {
+                rw8Var.f.e(r86.ON_START);
+                rw8Var.d = false;
+            }
+        }
+        a(r86.ON_START);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        a(r86.ON_STOP);
     }
 }

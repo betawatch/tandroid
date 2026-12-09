@@ -1,20 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class kfd {
-    public final oc6 a;
-    public final eb4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ fg9 e;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kfd(fg9 fg9Var, oc6 oc6Var, eb4[] eb4VarArr, boolean z, int i) {
-        this.e = fg9Var;
-        this.a = oc6Var;
-        this.b = eb4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class kfd extends h55 {
+    @Override // qh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof ugd ? (ugd) queryLocalInterface : new ugd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+    }
+
+    @Override // qh0
+    public final ib4[] f() {
+        return xrd.c;
+    }
+
+    @Override // qh0
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override // qh0
+    public final boolean p() {
+        return true;
     }
 }

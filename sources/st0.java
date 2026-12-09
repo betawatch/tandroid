@@ -1,34 +1,33 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class st0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eu0 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+public final class st0 extends bm3 {
+    public final /* synthetic */ p J4;
+    public final /* synthetic */ ut0 K4;
 
-    public /* synthetic */ st0(eu0 eu0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eu0Var;
-        this.c = twoStepVerificationActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public st0(ut0 ut0Var, Bundle bundle, p pVar) {
+        super(bundle);
+        this.K4 = ut0Var;
+        this.J4 = pVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        eu0 eu0Var = this.b;
-        switch (b) {
-            case 0:
-                eu0Var.i0.setLoading(false);
-                eu0Var.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                eu0Var.b0.setLoading(false);
-                eu0Var.presentFragment(twoStepVerificationActivity);
-                break;
+    @Override // bm3
+    public final boolean d3() {
+        return true;
+    }
+
+    @Override // bm3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ut0 ut0Var = this.K4;
+        if (ut0Var.T1) {
+            return;
         }
+        ut0Var.T1 = true;
+        this.J4.a("USER_DECLINED", null);
     }
 }

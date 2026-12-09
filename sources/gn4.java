@@ -1,26 +1,58 @@
 // default package
 
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class gn4 extends zh0 {
-    @Override // j94
-    public final int d() {
-        return 0;
+public final class gn4 {
+    public long a;
+    public long b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public final boolean[] g = new boolean[15];
+    public int h;
+
+    public final boolean a() {
+        return this.d > 15 && this.h == 0;
     }
 
-    @Override // j94
-    public final int o() {
-        return 0;
+    public final void b(long j) {
+        long j2 = this.d;
+        if (j2 == 0) {
+            this.a = j;
+        } else if (j2 == 1) {
+            long j3 = j - this.a;
+            this.b = j3;
+            this.f = j3;
+            this.e = 1L;
+        } else {
+            long j4 = j - this.c;
+            int i = (int) (j2 % 15);
+            long abs = Math.abs(j4 - this.b);
+            boolean[] zArr = this.g;
+            if (abs <= 1000000) {
+                this.e++;
+                this.f += j4;
+                if (zArr[i]) {
+                    zArr[i] = false;
+                    this.h--;
+                }
+            } else if (!zArr[i]) {
+                zArr[i] = true;
+                this.h++;
+            }
+        }
+        this.d++;
+        this.c = j;
     }
 
-    @Override // j94
-    public final Object r() {
-        return null;
-    }
-
-    @Override // j94
-    public final void b(long j, long j2, long j3, List list, xq6[] xq6VarArr) {
+    public final void c() {
+        this.d = 0L;
+        this.e = 0L;
+        this.f = 0L;
+        this.h = 0;
+        Arrays.fill(this.g, false);
     }
 }

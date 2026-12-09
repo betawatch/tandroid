@@ -1,51 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class vuf extends lsf {
-    public static final vuf r = new vuf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
-
-    public vuf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+public final class vuf extends h55 {
+    @Override // qh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        return queryLocalInterface instanceof hqe ? (hqe) queryLocalInterface : new hqe(iBinder);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ngf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    @Override // qh0
+    public final ib4[] f() {
+        return esd.b;
     }
 
-    @Override // lsf, dmd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // dmd
+    @Override // qh0
     public final int i() {
-        return this.n;
+        return 12451000;
     }
 
-    @Override // dmd
-    public final int j() {
-        return 0;
+    @Override // qh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
     }
 
-    @Override // dmd
-    public final Object[] k() {
-        return this.h;
+    @Override // qh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // qh0
+    public final boolean x() {
+        return true;
     }
 }

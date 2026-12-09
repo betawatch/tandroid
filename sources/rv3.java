@@ -1,30 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class rv3 {
-    public static final rv3 a;
-    public static final rv3 b;
-    public static final rv3 c;
-    public static final /* synthetic */ rv3[] d;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.EdgeEffect;
 
-    static {
-        rv3 rv3Var = new rv3("NONE", 0);
-        a = rv3Var;
-        rv3 rv3Var2 = new rv3("VERTICAL", 1);
-        b = rv3Var2;
-        rv3 rv3Var3 = new rv3("FULL", 2);
-        c = rv3Var3;
-        d = new rv3[]{rv3Var, rv3Var2, rv3Var3};
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class rv3 {
+    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
+        try {
+            return new EdgeEffect(context, attributeSet);
+        } catch (Throwable unused) {
+            return new EdgeEffect(context);
+        }
     }
 
-    public static rv3 valueOf(String str) {
-        return (rv3) Enum.valueOf(rv3.class, str);
+    public static float b(EdgeEffect edgeEffect) {
+        try {
+            return edgeEffect.getDistance();
+        } catch (Throwable unused) {
+            return 0.0f;
+        }
     }
 
-    public static rv3[] values() {
-        return (rv3[]) d.clone();
+    public static float c(EdgeEffect edgeEffect, float f, float f2) {
+        try {
+            return edgeEffect.onPullDistance(f, f2);
+        } catch (Throwable unused) {
+            edgeEffect.onPull(f, f2);
+            return 0.0f;
+        }
     }
 }

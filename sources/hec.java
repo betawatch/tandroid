@@ -1,15 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class hec {
-    public final float a;
-    public final int b;
-    public final int c;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-    public hec(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class hec extends xp {
+    public final /* synthetic */ pec c;
+
+    public hec(pec pecVar) {
+        this.c = pecVar;
+    }
+
+    @Override // xp
+    public final int i(int i) {
+        pec pecVar = this.c;
+        mf9 adapter = pecVar.n.getAdapter();
+        oec oecVar = pecVar.s;
+        if (adapter == oecVar) {
+            if ((oecVar.d.get(i) instanceof Integer) || i >= oecVar.x) {
+                return oecVar.w;
+            }
+            return 1;
+        }
+        mdb mdbVar = pecVar.w;
+        SparseArray sparseArray = mdbVar.s;
+        if (i == mdbVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return mdbVar.e.a();
+        }
+        return 1;
     }
 }

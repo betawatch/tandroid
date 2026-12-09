@@ -1,60 +1,48 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
+import android.media.AudioTrack;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j50 implements pc6, ov2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+public final class j50 {
+    public final i50 a;
+    public final int b;
+    public final a55 c;
+    public byte d;
+    public long e;
+    public int f;
+    public long g;
+    public long h;
+    public long i;
 
-    public /* synthetic */ j50(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public j50(AudioTrack audioTrack, a55 a55Var) {
+        this.a = new i50(audioTrack);
+        this.b = audioTrack.getSampleRate();
+        this.c = a55Var;
+        a(0);
     }
 
-    @Override // ov2
-    public final void accept(Object obj) {
-        ((in8) obj).f(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
-            case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
-            case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
-        }
-    }
-
-    @Override // pc6
-    public final void invoke(Object obj) {
-        x40 x40Var;
-        lc3 lc3Var = (lc3) obj;
-        nc3 nc3Var = lc3Var.a;
-        if (lc3Var != nc3Var.j || (x40Var = nc3Var.n) == null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        if (i == 0) {
+            this.g = 0L;
+            this.h = -1L;
+            this.i = -9223372036854775807L;
+            this.e = System.nanoTime() / 1000;
+            this.f = 10000;
             return;
         }
-        x40Var.m(this.b);
+        if (i == 1) {
+            this.f = 10000;
+            return;
+        }
+        if (i == 2 || i == 3) {
+            this.f = 10000000;
+        } else if (i == 4) {
+            this.f = 500000;
+        } else {
+            bqb.b();
+        }
     }
 }

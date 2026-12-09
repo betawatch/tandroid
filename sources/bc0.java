@@ -1,42 +1,64 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.util.Base64;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bc0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rc0 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class bc0 {
+    public final String a;
+    public final byte[] b;
+    public final su8 c;
 
-    public /* synthetic */ bc0(rc0 rc0Var, byte b) {
-        this.a = b;
-        this.b = rc0Var;
+    public bc0(String str, byte[] bArr, su8 su8Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = su8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rc0 rc0Var = this.b;
-        switch (b) {
-            case 0:
-                if (!rc0Var.V) {
-                    if (rc0Var.O <= 0.0f) {
-                        rc0Var.l0(!rc0Var.a.w, true, false);
-                        break;
-                    } else {
-                        if (rc0Var.N != null) {
-                            rc0Var.F = 1.0f;
-                            rc0Var.G = true;
-                        }
-                        ul.v1(rc0Var.fragmentView);
-                        break;
-                    }
-                }
-                break;
-            default:
-                rc0Var.getClass();
-                rc0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
-                break;
+    public static j37 a() {
+        j37 j37Var = new j37((byte) 8);
+        j37Var.d = su8.a;
+        return j37Var;
+    }
+
+    public final bc0 b(su8 su8Var) {
+        j37 a = a();
+        a.p0(this.a);
+        if (su8Var == null) {
+            c9d.i("Null priority");
+            return null;
         }
+        a.d = su8Var;
+        a.c = this.b;
+        return a.q();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof bc0) {
+            bc0 bc0Var = (bc0) obj;
+            if (this.a.equals(bc0Var.a) && Arrays.equals(this.b, bc0Var.b) && this.c.equals(bc0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        byte[] bArr = this.b;
+        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return k10.k(sb, encodeToString, ")");
     }
 }

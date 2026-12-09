@@ -1,33 +1,57 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
+public final class gb1 implements qd6 {
+    public final WeakReference a;
+    public final fb1 b = new fb1(this);
 
-    public /* synthetic */ gb1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    public gb1(eb1 eb1Var) {
+        this.a = new WeakReference(eb1Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
-            case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
-                break;
-            default:
-                cameraController.lambda$startPreview$7(cameraSession);
-                break;
+    @Override // qd6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        eb1 eb1Var = (eb1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && eb1Var != null) {
+            eb1Var.a = null;
+            eb1Var.b = null;
+            eb1Var.c.k(null);
         }
+        return cancel;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

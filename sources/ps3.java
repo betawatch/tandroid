@@ -1,96 +1,291 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ps3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ss3 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ k97 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class ps3 extends View {
+    public float E;
+    public boolean F;
+    public final gn G;
+    public boolean H;
+    public float I;
+    public final gn J;
+    public final gn K;
+    public final RectF L;
+    public final RectF M;
+    public final RectF N;
+    public final RectF O;
+    public boolean P;
+    public os3 Q;
+    public Runnable R;
+    public final Paint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final e61 h;
+    public ia9 n;
+    public final StaticLayout r;
+    public final float s;
+    public final float w;
+    public StaticLayout x;
+    public float y;
 
-    public /* synthetic */ ps3(ss3 ss3Var, TLRPC.Document document, k97 k97Var, byte b) {
-        this.a = b;
-        this.b = ss3Var;
-        this.c = document;
-        this.d = k97Var;
+    public ps3(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        Paint paint4 = new Paint(1);
+        this.f = paint4;
+        this.h = new e61(this);
+        this.F = false;
+        this.G = new gn(0.0f, this, 0L, 350L, t63.h);
+        this.H = true;
+        this.I = 0.0f;
+        this.J = new gn(this);
+        this.K = new gn(this);
+        this.L = new RectF();
+        this.M = new RectF();
+        this.N = new RectF();
+        this.O = new RectF();
+        paint.setColor(1509949440);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        paint2.setColor(-869783512);
+        paint3.setColor(-1);
+        paint4.setColor(872415231);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint3.setStrokeCap(cap);
+        paint3.setStrokeWidth(bm.M(4.0f));
+        paint4.setStyle(style);
+        paint4.setStrokeCap(cap);
+        paint4.setStrokeWidth(bm.M(4.0f));
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint2.setTextSize(bm.O(14.66f));
+        StaticLayout staticLayout = new StaticLayout(str, textPaint, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.r = staticLayout;
+        this.s = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.w = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.F = true;
+        invalidate();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        TLRPC.Document F0;
-        TLRPC.Document F02;
-        byte b2 = this.a;
-        k97 k97Var = this.d;
-        TLRPC.Document document = this.c;
-        ss3 ss3Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                ArrayList arrayList = ss3Var.I;
-                ArrayList arrayList2 = ss3Var.H;
-                int i = 0;
-                while (true) {
-                    if (i < arrayList.size()) {
-                        k97 k97Var2 = (k97) arrayList.get(i);
-                        if (k97Var2 == null || (F02 = k97Var2.F0()) == null || F02.id != document.id) {
-                            i++;
-                        } else {
-                            b = 1;
+    public final void a() {
+        os3 os3Var = this.Q;
+        if (os3Var != null) {
+            bm.r(os3Var);
+            this.Q = null;
+        }
+        this.F = false;
+        invalidate();
+    }
+
+    public final void b(int i, int i2, String str) {
+        ia9 ia9Var = this.n;
+        if (ia9Var != null) {
+            ia9Var.setCallback(null);
+            this.n.y(true);
+        }
+        ia9 ia9Var2 = new ia9(i, bm.M(36.0f), bm.M(36.0f));
+        this.n = ia9Var2;
+        ia9Var2.setCallback(this);
+        this.n.start();
+        StaticLayout staticLayout = new StaticLayout(str, this.c, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.x = staticLayout;
+        this.y = staticLayout.getLineCount() > 0 ? this.x.getLineWidth(0) : 0.0f;
+        this.E = this.x.getLineCount() > 0 ? this.x.getLineLeft(0) : 0.0f;
+        this.H = false;
+        invalidate();
+        os3 os3Var = this.Q;
+        if (os3Var != null) {
+            bm.r(os3Var);
+        }
+        os3 os3Var2 = new os3(this, (byte) 1);
+        this.Q = os3Var2;
+        bm.g3(os3Var2, i2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        RectF rectF;
+        float f4;
+        int saveCount = canvas.getSaveCount();
+        float e = this.G.e(false, this.F ? 1.0f : 0.0f);
+        float e2 = this.J.e(false, this.H ? 0.0f : 1.0f);
+        float f5 = 1.0f - e2;
+        Paint paint = this.a;
+        paint.setAlpha((int) (90.0f * f5 * e));
+        Canvas canvas2 = canvas;
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float max = Math.max(this.s, bm.M(54.0f)) + bm.M(42.0f);
+        int M = bm.M(111.0f);
+        StaticLayout staticLayout = this.r;
+        float height = staticLayout.getHeight() + M;
+        float width = (getWidth() - max) / 2.0f;
+        float height2 = (getHeight() - height) / 2.0f;
+        float width2 = (getWidth() + max) / 2.0f;
+        float height3 = (getHeight() + height) / 2.0f;
+        RectF rectF2 = this.L;
+        rectF2.set(width, height2, width2, height3);
+        float M2 = bm.M(74.0f) + this.y;
+        float M3 = bm.M(48.0f);
+        float width3 = (getWidth() - M2) / 2.0f;
+        float height4 = (getHeight() - M3) / 2.0f;
+        float width4 = (getWidth() + M2) / 2.0f;
+        float height5 = (getHeight() + M3) / 2.0f;
+        RectF rectF3 = this.M;
+        rectF3.set(width3, height4, width4, height5);
+        RectF rectF4 = this.N;
+        bm.Y1(e2, rectF2, rectF3, rectF4);
+        if (e >= 1.0f || !this.H) {
+            f = 42.0f;
+        } else {
+            f = 42.0f;
+            RectF rectF5 = this.O;
+            rectF5.set(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            bm.Y1(e, rectF5, rectF4, rectF4);
+        }
+        if (e < 1.0f && !this.H) {
+            canvas2.scale(bm.U1(0.8f, 1.0f, e), bm.U1(0.8f, 1.0f, e), rectF4.centerX(), rectF4.centerY());
+        }
+        Paint paint2 = this.d;
+        paint2.setAlpha((int) (204.0f * e));
+        canvas2.drawRoundRect(rectF4, bm.M(10.0f), bm.M(10.0f), paint2);
+        canvas2.save();
+        canvas2.clipRect(rectF4);
+        if (e2 < 1.0f) {
+            float f6 = f5 * e;
+            float e3 = this.K.e(false, this.I);
+            float centerX = rectF2.centerX();
+            float M4 = rectF2.top + bm.M(48.0f);
+            float M5 = bm.M(25.0f);
+            Paint paint3 = this.f;
+            paint3.setAlpha((int) (51.0f * f6));
+            canvas2.drawCircle(centerX, M4, M5, paint3);
+            RectF rectF6 = bm.P;
+            f4 = 255.0f;
+            rectF6.set(centerX - M5, M4 - M5, centerX + M5, M5 + M4);
+            int i = (int) (f6 * 255.0f);
+            Paint paint4 = this.e;
+            paint4.setAlpha(i);
+            paint4.setStrokeWidth(bm.M(4.0f));
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            canvas.drawArc(rectF6, -90.0f, 360.0f * e3, false, paint4);
+            float a = this.h.a(0.15f);
+            canvas.save();
+            canvas.scale(a, a, centerX, M4);
+            paint4.setStrokeWidth(bm.M(3.4f));
+            canvas.drawLine(centerX - bm.M(7.0f), M4 - bm.M(7.0f), bm.M(7.0f) + centerX, bm.M(7.0f) + M4, paint4);
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - bm.M(7.0f), M4 + bm.M(7.0f), centerX + bm.M(7.0f), M4 - bm.M(7.0f), paint4);
+            canvas2.restore();
+            canvas2.save();
+            canvas2.translate((rectF2.left + bm.M(21.0f)) - this.w, (rectF2.bottom - bm.M(18.0f)) - staticLayout.getHeight());
+            this.b.setAlpha(i);
+            staticLayout.draw(canvas2);
+            canvas2.restore();
+        } else {
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            f4 = 255.0f;
+        }
+        if (e2 > 0.0f) {
+            float f7 = f2 * e2;
+            ia9 ia9Var = this.n;
+            if (ia9Var != null) {
+                ia9Var.setAlpha((int) (f7 * f4));
+                this.n.setBounds((int) (rectF.left + bm.M(9.0f)), (int) (rectF.top + bm.M(6.0f)), (int) (rectF.left + bm.M(45.0f)), (int) (rectF.top + bm.M(f)));
+                this.n.draw(canvas2);
+            }
+            if (this.x != null) {
+                canvas2.save();
+                op9.n(this.x.getHeight(), f3, rectF.centerY(), (rectF.left + bm.M(52.0f)) - this.E, canvas2);
+                this.c.setAlpha((int) (f7 * f4));
+                this.x.draw(canvas2);
+                canvas2.restore();
+            }
+        }
+        canvas2.restoreToCount(saveCount);
+        if (f2 > 0.0f || this.F || this.P) {
+            return;
+        }
+        this.P = true;
+        post(new os3(this, (byte) 0));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = this.N.contains(motionEvent.getX(), motionEvent.getY());
+        int action = motionEvent.getAction();
+        e61 e61Var = this.h;
+        if (action == 0 && (this.H || contains)) {
+            e61Var.c(contains);
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (e61Var.i) {
+                if (contains) {
+                    if (this.H) {
+                        Runnable runnable = this.R;
+                        if (runnable != null) {
+                            runnable.run();
                         }
                     } else {
-                        b = 0;
+                        a();
                     }
                 }
-                if (b == 0) {
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        k97 k97Var3 = (k97) arrayList2.get(i2);
-                        if (k97Var3 != null && (F0 = k97Var3.F0()) != null && F0.id == document.id) {
-                            if (b3 == 0) {
-                                arrayList2.add(0, k97Var);
-                                ss3Var.getMessagesStorage().a.b(new ns3(ss3Var, k97Var, (byte) 2));
-                            }
-                            ss3Var.getNotificationCenter().k(yt7.g5, new Object[0]);
-                            break;
-                        }
-                    }
-                }
-                b3 = b;
-                if (b3 == 0) {
-                }
-                ss3Var.getNotificationCenter().k(yt7.g5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = ss3Var.I;
-                ArrayList arrayList4 = ss3Var.H;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    if (((k97) arrayList4.get(i3)).F0() != null && ((k97) arrayList4.get(i3)).F0().id == document.id) {
-                        arrayList4.remove(i3);
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList3.size()) {
-                                arrayList3.add(0, k97Var);
-                                ss3Var.J.put(k97Var.f1(), k97Var);
-                                p1 p1Var = ss3Var.T;
-                                ul.r(p1Var);
-                                ul.f3(p1Var, 60000L);
-                            } else if (((k97) arrayList3.get(i4)).F0() == null || ((k97) arrayList3.get(i4)).F0().id != document.id) {
-                                i4++;
-                            }
-                        }
-                        ss3Var.getNotificationCenter().k(yt7.g5, new Object[0]);
-                        ss3Var.getMessagesStorage().a.b(new ns3(ss3Var, k97Var, b3));
-                        break;
-                    }
-                }
-                break;
+                e61Var.c(false);
+                return true;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            e61Var.c(false);
+            return true;
         }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setOnCancelListener(Runnable runnable) {
+        this.R = runnable;
+    }
+
+    public void setProgress(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.n || super.verifyDrawable(drawable);
+    }
+
+    public ps3(Context context) {
+        this(context, kh6.M0(2131746586, null));
     }
 }

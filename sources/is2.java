@@ -1,70 +1,58 @@
 // default package
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class is2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final /* synthetic */ ks2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+public final /* synthetic */ class is2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ps2 b;
 
-    public is2(ks2 ks2Var) {
-        this.d = ks2Var;
+    public /* synthetic */ is2(ps2 ps2Var, byte b) {
+        this.a = b;
+        this.b = ps2Var;
     }
 
-    public final void a(View view) {
-        if (this.c) {
-            return;
+    public final void a() {
+        byte b = this.a;
+        ps2 ps2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((np) ps2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    js2 js2Var = ps2Var.x;
+                    HashMap hashMap = js2Var.b;
+                    HashMap hashMap2 = js2Var.a;
+                    Bundle bundle = js2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        js2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            js2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                ss4 ss4Var = (ss4) ((ts4) ps2Var).K.b;
+                ss4Var.d.b(ss4Var, ss4Var, null);
+                break;
         }
-        this.c = true;
-        view.getViewTreeObserver().addOnDrawListener(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (!this.c) {
-            decorView.postOnAnimation(new ge2(this, (byte) 12));
-        } else if (Looper.myLooper() == Looper.getMainLooper()) {
-            decorView.invalidate();
-        } else {
-            decorView.postInvalidate();
-        }
-    }
-
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable == null) {
-            if (SystemClock.uptimeMillis() > this.a) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-                return;
-            }
-            return;
-        }
-        runnable.run();
-        this.b = null;
-        jy jyVar = this.d.s;
-        synchronized (jyVar.c) {
-            z = jyVar.b;
-        }
-        if (z) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

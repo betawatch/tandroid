@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Bundle;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class v16 extends h71 {
-    public final /* synthetic */ xl3 f;
+public final /* synthetic */ class v16 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z16 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v16(Bundle bundle, xl3 xl3Var) {
-        super(bundle);
-        this.f = xl3Var;
+    public /* synthetic */ v16(z16 z16Var, boolean z, byte b) {
+        this.a = b;
+        this.b = z16Var;
+        this.c = z;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        z16 z16Var = this.b;
+        switch (b) {
+            case 0:
+                z16.z0(z16Var.getContext(), z16Var.j1, z16Var.o1, z);
+                break;
+            default:
+                z16.z0(z16Var.getContext(), z16Var.j1, z16Var.o1, z);
+                break;
         }
-        this.f.removeSelfFromStack();
     }
 }

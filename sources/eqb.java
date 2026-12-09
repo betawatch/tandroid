@@ -1,31 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class eqb extends iqb {
-    public int d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class eqb extends o3b {
+    public Paint[] r;
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ boolean w;
 
-    @Override // iqb
-    public final int a(rqb rqbVar, kqb kqbVar, dqb dqbVar, int i, boolean z) {
-        return Math.max(0, this.a - dqbVar.a(kqbVar, i));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public eqb(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    @Override // iqb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    @Override // o3b
+    public final void a() {
+        n3b n3bVar = new n3b(this.s);
+        this.a = n3bVar;
+        n3bVar.N = dv7.q1;
+        int i = 0;
+        n3bVar.L = false;
+        n3bVar.G = false;
+        n3bVar.J = true;
+        n3bVar.H = true;
+        n3bVar.I = false;
+        n3bVar.m = true;
+        n3bVar.h = true;
+        if (this.w) {
+            n3bVar.k = bm.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i >= paintArr.length) {
+                n3b n3bVar2 = this.a;
+                n3bVar2.l = new h32(this, (byte) 10);
+                n3bVar2.r = (byte) 17;
+                n3bVar2.s = (byte) 18;
+                n3bVar2.t = (byte) 19;
+                n3bVar2.P = nwb.G6;
+                n3bVar2.c();
+                return;
+            }
+            paintArr[i] = new Paint(1);
+            this.r[i].setColorFilter(new PorterDuffColorFilter(vo2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+            i++;
+        }
     }
 
-    @Override // iqb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
-    }
-
-    @Override // iqb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    @Override // o3b
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

@@ -1,67 +1,71 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ba0 extends n13 {
-    public final String a;
+public final class ba0 extends e23 {
+    public final long a;
     public final String b;
-    public final List c;
-    public final n13 d;
-    public final int e;
+    public final da0 c;
+    public final na0 d;
+    public final oa0 e;
+    public final sa0 f;
 
-    public ba0(String str, String str2, List list, n13 n13Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = n13Var;
-        this.e = i;
+    public ba0(long j, String str, da0 da0Var, na0 na0Var, oa0 oa0Var, sa0 sa0Var) {
+        this.a = j;
+        this.b = str;
+        this.c = da0Var;
+        this.d = na0Var;
+        this.e = oa0Var;
+        this.f = sa0Var;
+    }
+
+    public final aa0 a() {
+        aa0 aa0Var = new aa0();
+        aa0Var.a = this.a;
+        aa0Var.b = this.b;
+        aa0Var.c = this.c;
+        aa0Var.d = this.d;
+        aa0Var.e = this.e;
+        aa0Var.f = this.f;
+        aa0Var.g = (byte) 1;
+        return aa0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof n13) {
-            ba0 ba0Var = (ba0) ((n13) obj);
-            if (this.a.equals(ba0Var.a)) {
-                String str = ba0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(ba0Var.c)) {
-                        n13 n13Var = ba0Var.d;
-                        n13 n13Var2 = this.d;
-                        if (n13Var2 != null ? n13Var2.equals(n13Var) : n13Var == null) {
-                            if (this.e == ba0Var.e) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
+        if (!(obj instanceof e23)) {
+            return false;
         }
-        return false;
+        ba0 ba0Var = (ba0) ((e23) obj);
+        if (this.a != ba0Var.a || !this.b.equals(ba0Var.b) || !this.c.equals(ba0Var.c) || !this.d.equals(ba0Var.d)) {
+            return false;
+        }
+        oa0 oa0Var = ba0Var.e;
+        oa0 oa0Var2 = this.e;
+        if (oa0Var2 == null) {
+            if (oa0Var != null) {
+                return false;
+            }
+        } else if (!oa0Var2.equals(oa0Var)) {
+            return false;
+        }
+        sa0 sa0Var = ba0Var.f;
+        sa0 sa0Var2 = this.f;
+        return sa0Var2 == null ? sa0Var == null : sa0Var2.equals(sa0Var);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        n13 n13Var = this.d;
-        return ((hashCode2 ^ (n13Var != null ? n13Var.hashCode() : 0)) * 1000003) ^ this.e;
+        long j = this.a;
+        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        oa0 oa0Var = this.e;
+        int hashCode2 = (hashCode ^ (oa0Var == null ? 0 : oa0Var.hashCode())) * 1000003;
+        sa0 sa0Var = this.f;
+        return hashCode2 ^ (sa0Var != null ? sa0Var.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
-        sb.append(this.a);
-        sb.append(", reason=");
-        sb.append(this.b);
-        sb.append(", frames=");
-        sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return to9.l(sb, this.e, "}");
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

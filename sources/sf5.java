@@ -2,36 +2,46 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sf5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vf5 b;
+    public final /* synthetic */ yf5 b;
 
-    public /* synthetic */ sf5(vf5 vf5Var, byte b) {
+    public /* synthetic */ sf5(yf5 yf5Var, byte b) {
         this.a = b;
-        this.b = vf5Var;
+        this.b = yf5Var;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
         byte b = this.a;
-        vf5 vf5Var = this.b;
+        yf5 yf5Var = this.b;
         switch (b) {
             case 0:
-                vf5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vf5Var.invalidate();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yf5Var.a0 = floatValue;
+                yf5Var.b0.setAlpha(floatValue);
+                yf5Var.a.invalidate();
                 break;
             default:
-                vf5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vf5Var.c = floatValue;
-                td5 td5Var = vf5Var.k0;
-                td5Var.q3.setAlpha(1.0f - floatValue);
-                mc5 mc5Var = td5Var.D1;
-                mc5Var.setAlpha((1.0f - td5Var.P3.c) * (mc5Var.getTag() != null ? 1.0f : 0.0f));
-                td5Var.t1(td5Var.o2);
-                vf5Var.j();
+                uf5 uf5Var = yf5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
+                } else {
+                    floatValue2 -= 1.0f;
+                    z = true;
+                }
+                if (z && !yf5Var.I0) {
+                    yf5Var.x0.setAlpha(1.0f);
+                    yf5Var.I0 = true;
+                    uf5Var.d.a();
+                }
+                float f = floatValue2 * 180.0f;
+                yf5Var.x0.setRotationY(f);
+                uf5Var.d.setRotationY(f);
                 break;
         }
     }

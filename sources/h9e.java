@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class h9e implements nx7 {
+public final class h9e implements sy7 {
     public static final h9e a = new h9e();
+    public static final ce4 b = new ce4("durationMs", k10.n(kwb.n(eld.class, new bkd(1))));
+    public static final ce4 c = new ce4("imageSource", k10.n(kwb.n(eld.class, new bkd(2))));
+    public static final ce4 d = new ce4("imageFormat", k10.n(kwb.n(eld.class, new bkd(3))));
+    public static final ce4 e = new ce4("imageByteSize", k10.n(kwb.n(eld.class, new bkd(4))));
+    public static final ce4 f = new ce4("imageWidth", k10.n(kwb.n(eld.class, new bkd(5))));
+    public static final ce4 g = new ce4("imageHeight", k10.n(kwb.n(eld.class, new bkd(6))));
+    public static final ce4 h = new ce4("rotationDegrees", k10.n(kwb.n(eld.class, new bkd(7))));
 
-    static {
-        pvb.y(pvb.n(lkd.class, new ijd(1)));
-    }
-
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // x54
+    public final void a(Object obj, Object obj2) {
+        tye tyeVar = (tye) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, tyeVar.a);
+        ty7Var.a(c, tyeVar.b);
+        ty7Var.a(d, tyeVar.c);
+        ty7Var.a(e, tyeVar.d);
+        ty7Var.a(f, tyeVar.e);
+        ty7Var.a(g, tyeVar.f);
+        ty7Var.a(h, tyeVar.g);
     }
 }

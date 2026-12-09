@@ -1,44 +1,136 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fb2 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ ob2 b;
+public final /* synthetic */ class fb2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tb2 b;
 
-    public fb2(ob2 ob2Var, Context context) {
-        this.b = ob2Var;
-        this.a = context;
+    public /* synthetic */ fb2(tb2 tb2Var, byte b) {
+        this.a = b;
+        this.b = tb2Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        ob2 ob2Var = this.b;
-        if (i == -1) {
-            ob2Var.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            dta dtaVar = ob2Var.r;
-            if (dtaVar == null || !dtaVar.y.f) {
-                String K = se2.K(ob2Var.Y, false);
-                if (!ob2Var.W || TextUtils.isEmpty(K)) {
-                    ob2Var.e0();
-                    return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final tb2 tb2Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.f3(new gb2(tb2Var, (byte) 3));
+                    break;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ob2Var.getResourceProvider(), this.a);
-                String M0 = fg6.M0(ob2Var.b0 ? 2131748446 : 2131748444, null);
-                wd wdVar = alertDialog$Builder.a;
-                wdVar.S = M0;
-                wdVar.U = ul.U2(fg6.a0(null, null, ob2Var.b0 ? 2131748447 : 2131748445, ez6.o(ob2Var.getMessagesController().P2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(fg6.M0(2131751729, null), new gf1(this, (byte) 21));
-                alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-                ob2Var.showDialog(wdVar);
-            }
+                break;
+            case 1:
+                final byte b2 = 0;
+                bm.f3(new Runnable() { // from class: ib2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        tb2 tb2Var2 = tb2Var;
+                        byte b4 = 0;
+                        switch (b3) {
+                            case 0:
+                                ArrayList arrayList = tb2Var2.g0;
+                                tb2Var2.e0 = false;
+                                if (tLObject2 != null && tb2Var2.getParentActivity() != null) {
+                                    for (int i = 0; i < arrayList.size(); i++) {
+                                        tb2Var2.n.removeView((View) arrayList.get(i));
+                                    }
+                                    arrayList.clear();
+                                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject2;
+                                    for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
+                                        nb nbVar = new nb(tb2Var2.getParentActivity(), new jb2(tb2Var2, b4), false, 0);
+                                        TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+                                        boolean z = true;
+                                        if (i2 != tL_messages_chats.chats.size() - 1) {
+                                            z = false;
+                                        }
+                                        nbVar.a(chat, z);
+                                        arrayList.add(nbVar);
+                                        tb2Var2.y.addView(nbVar, k1f.o(-1, 72));
+                                    }
+                                    tb2Var2.h0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    for (int i3 = 0; i3 < tb2Var2.Y.usernames.size(); i3++) {
+                                        TLRPC.TL_username tL_username = tb2Var2.Y.usernames.get(i3);
+                                        if (tL_username != null && tL_username.active && !tL_username.editable) {
+                                            tL_username.active = false;
+                                        }
+                                    }
+                                }
+                                tb2Var2.t0 = false;
+                                bm.f3(new gb2(tb2Var2, (byte) 4));
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 2:
+                final byte b3 = 1;
+                bm.f3(new Runnable() { // from class: ib2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        tb2 tb2Var2 = tb2Var;
+                        byte b4 = 0;
+                        switch (b32) {
+                            case 0:
+                                ArrayList arrayList = tb2Var2.g0;
+                                tb2Var2.e0 = false;
+                                if (tLObject2 != null && tb2Var2.getParentActivity() != null) {
+                                    for (int i = 0; i < arrayList.size(); i++) {
+                                        tb2Var2.n.removeView((View) arrayList.get(i));
+                                    }
+                                    arrayList.clear();
+                                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject2;
+                                    for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
+                                        nb nbVar = new nb(tb2Var2.getParentActivity(), new jb2(tb2Var2, b4), false, 0);
+                                        TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+                                        boolean z = true;
+                                        if (i2 != tL_messages_chats.chats.size() - 1) {
+                                            z = false;
+                                        }
+                                        nbVar.a(chat, z);
+                                        arrayList.add(nbVar);
+                                        tb2Var2.y.addView(nbVar, k1f.o(-1, 72));
+                                    }
+                                    tb2Var2.h0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    for (int i3 = 0; i3 < tb2Var2.Y.usernames.size(); i3++) {
+                                        TLRPC.TL_username tL_username = tb2Var2.Y.usernames.get(i3);
+                                        if (tL_username != null && tL_username.active && !tL_username.editable) {
+                                            tL_username.active = false;
+                                        }
+                                    }
+                                }
+                                tb2Var2.t0 = false;
+                                bm.f3(new gb2(tb2Var2, (byte) 4));
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                bm.f3(new kz1(tb2Var, tL_error, (byte) 26));
+                break;
         }
     }
 }

@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class zaf implements nx7 {
-    public static final zaf a = new zaf();
-    public static final yd4 b = new yd4("width", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("height", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("startX", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("startY", f10.n(pvb.p(kvd.class, new ftd(4))));
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        npf npfVar = (npf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, npfVar.a);
-        ox7Var.a(c, npfVar.b);
-        ox7Var.a(d, npfVar.c);
-        ox7Var.a(e, npfVar.d);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class zaf {
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, dv7.K1);
+        }
+        Trace.beginSection(str);
+    }
+
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return y9c.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            bqb.f(cause);
+            return false;
+        }
     }
 }

@@ -1,48 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class n58 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o58 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class n58 {
+    public final Object a;
+    public final Object b;
 
-    public /* synthetic */ n58(o58 o58Var, byte b) {
-        this.a = b;
-        this.b = o58Var;
+    public n58(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        o58 o58Var = this.b;
-        switch (b) {
-            case 0:
-                v58 v58Var = o58Var.d;
-                if (!v58Var.Q) {
-                    v58Var.b0 = 1.0f;
-                    v58Var.h(1.0f);
-                    break;
-                }
-                break;
-            default:
-                v58 v58Var2 = o58Var.d;
-                if (!v58Var2.Q) {
-                    uh5 uh5Var = o58Var.c;
-                    if (uh5Var != null) {
-                        uh5Var.run();
-                    }
-                    if (fma.q == 1 && v58Var2.y.getVisibility() != 0 && (editTextBoldCursor = v58Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        ul.G3(v58Var2.r);
-                        break;
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof n58)) {
+            return false;
         }
+        n58 n58Var = (n58) obj;
+        return Objects.equals(n58Var.a, this.a) && Objects.equals(n58Var.b, this.b);
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = obj == null ? 0 : obj.hashCode();
+        Object obj2 = this.b;
+        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

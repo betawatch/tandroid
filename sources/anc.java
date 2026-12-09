@@ -1,65 +1,149 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class anc extends o3 {
-    public static final /* synthetic */ xu4 h;
-    public static final /* synthetic */ xu4 n;
-    public static final /* synthetic */ xu4 r;
-    public int e;
-    public int[] f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class anc extends View {
+    public final ho a;
+    public final ho b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public boolean f;
+    public final gn h;
+    public final int[] n;
 
-    static {
-        ya4 ya4Var = new ya4(anc.class, "VideoMediaHeaderBox.java");
-        h = ya4Var.e(ya4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = ya4Var.e(ya4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        ya4Var.e(ya4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        ya4Var.e(ya4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    public anc(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        t63 t63Var = t63.h;
+        this.h = new gn(this, 0L, 300L, t63Var);
+        this.n = new int[]{dv7.Z1, dv7.O3, 360, 480, 720, 1080, 1440, 2160};
+        ho hoVar = new ho(true, false, false);
+        this.a = hoVar;
+        hoVar.n(0.4f, 360L, t63Var);
+        hoVar.x(bm.q1("fonts/num.otf"));
+        hoVar.u(-1);
+        hoVar.w(bm.O(10.6f));
+        hoVar.setCallback(this);
+        hoVar.b = 17;
+        ho hoVar2 = new ho(true, false, false);
+        this.b = hoVar2;
+        hoVar2.n(0.2f, 360L, t63Var);
+        hoVar2.x(bm.q1("fonts/num.otf"));
+        hoVar2.u(-1);
+        hoVar2.w(bm.O(8.6f));
+        hoVar2.setCallback(this);
+        hoVar2.b = 5;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        hoVar2.a.setXfermode(new PorterDuffXfermode(mode));
+        hoVar2.N = bm.q.x;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setColor(-1);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = pye.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = pye.f(byteBuffer);
+    public final void a(int i, boolean z, boolean z2) {
+        this.f = !z || z2;
+        ho hoVar = this.b;
+        ho hoVar2 = this.a;
+        if (z2) {
+            hoVar2.t("GIF", true, true);
+            hoVar.t("", true, true);
+        } else {
+            hoVar2.t(i >= 720 ? "HD" : "SD", true, true);
+            int[] iArr = this.n;
+            int length = iArr.length - 1;
+            while (true) {
+                if (length < 0) {
+                    length = -1;
+                    break;
+                } else if (i >= iArr[length]) {
+                    break;
+                } else {
+                    length--;
+                }
+            }
+            if (length < 0) {
+                hoVar.t("", true, true);
+            } else if (length == 6) {
+                hoVar.t("2K", TextUtils.isEmpty(hoVar.i), true);
+            } else if (length == 7) {
+                hoVar.t("4K", TextUtils.isEmpty(hoVar.i), true);
+            } else {
+                hoVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(hoVar.i), true);
+            }
         }
+        setClickable(!this.f);
+        invalidate();
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        rye.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            rye.d(i, byteBuffer);
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), dv7.d4, 31);
+        float B = kwb.B(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
+        int i = (int) B;
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        paint.setStrokeWidth(bm.O(1.33f));
+        float O = bm.O(21.33f);
+        float O2 = bm.O(6.0f);
+        ho hoVar = this.a;
+        float max = Math.max(O, hoVar.c() + O2);
+        float O3 = bm.O(17.33f);
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.O(4.0f), bm.O(4.0f), paint);
+        Rect rect = bm.Q;
+        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
+        hoVar.setBounds(rect);
+        hoVar.C = i;
+        hoVar.draw(canvas);
+        ho hoVar2 = this.b;
+        rect.set((int) ((bm.O(16.0f) + (getWidth() / 2.0f)) - (hoVar2.c() + (bm.O(2.0f) * hoVar2.i()))), (int) ((getHeight() / 2.0f) - bm.O(14.0f)), (int) (bm.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - bm.O(14.0f)) + bm.O(8.33f)));
+        rectF.set(rect);
+        rectF.inset(-bm.O(1.33f), -bm.O(1.33f));
+        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), this.e);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), dv7.d4, 31);
+        rectF.set(rect);
+        int i2 = (int) (hoVar2.i() * B);
+        Paint paint2 = this.d;
+        paint2.setAlpha(i2);
+        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), paint2);
+        rect.offset((int) (-bm.O(1.33f)), 0);
+        canvas.save();
+        hoVar2.setBounds(rect);
+        hoVar2.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
+    public void setPhotoState(boolean z) {
+        this.f = false;
+        this.a.t(z ? "HD" : "SD", true, true);
+        this.b.t("", false, true);
     }
 
-    public final String toString() {
-        z6d b = ya4.b(r, this, this);
-        bj9.a().getClass();
-        bj9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        iq1.s(ya4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        xu4 xu4Var = n;
-        iq1.s(ya4.b(xu4Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        iq1.s(ya4.b(xu4Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        iq1.s(ya4.b(xu4Var, this, this));
-        return to9.l(sb, this.f[2], "]");
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.a == drawable || this.b == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -1,33 +1,33 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class a07 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k07 b;
+public final class a07 extends t17 {
+    public final String a;
+    public final zz6 b;
 
-    public /* synthetic */ a07(k07 k07Var, byte b) {
-        this.a = b;
-        this.b = k07Var;
+    public a07(String str, zz6 zz6Var) {
+        this.a = str;
+        this.b = zz6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        k07 k07Var = this.b;
-        switch (b) {
-            case 0:
-                k07Var.dismiss();
-                break;
-            default:
-                if (k07Var.r.g()) {
-                    k07Var.f.getClass();
-                    z07.j(2);
-                }
-                k07Var.dismiss();
-                break;
+    @Override // t17
+    public final void f(int i) {
+        zz6 zz6Var;
+        String str = this.a;
+        if (str == null || (zz6Var = this.b) == null) {
+            return;
         }
+        zz6Var.q(i, str);
+    }
+
+    @Override // t17
+    public final void i(int i) {
+        zz6 zz6Var;
+        String str = this.a;
+        if (str == null || (zz6Var = this.b) == null) {
+            return;
+        }
+        zz6Var.r(i, str);
     }
 }

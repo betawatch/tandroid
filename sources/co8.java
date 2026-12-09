@@ -1,207 +1,69 @@
 // default package
 
-import android.net.Uri;
-import android.util.Base64;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class co8 {
-    public final SparseArray a = new SparseArray();
+public interface co8 {
+    void A(int i, do8 do8Var, do8 do8Var2);
 
-    public static int a(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, TLRPC.InputMedia inputMedia) {
-        if (tL_inputMediaPoll.attached_media == inputMedia) {
-            return -2;
-        }
-        if (tL_inputMediaPoll.solution_media == inputMedia) {
-            return -3;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (tL_inputMediaPoll.poll.answers.get(i).input_media == inputMedia) {
-                return i;
-            }
-        }
-        return -1;
-    }
+    void B(gz6 gz6Var);
 
-    public static String c(int i, TLRPC.Message message) {
-        SparseArray<String> sparseArray;
-        if (message == null || (sparseArray = message.pollMediaAttachPaths) == null) {
-            return null;
-        }
-        return sparseArray.get(i);
-    }
+    void C(gz6 gz6Var);
 
-    public static TLRPC.InputMedia d(TLRPC.TL_inputMediaPoll tL_inputMediaPoll) {
-        TLRPC.InputMedia inputMedia = tL_inputMediaPoll.attached_media;
-        if (inputMedia != null) {
-            return inputMedia;
-        }
-        TLRPC.InputMedia inputMedia2 = tL_inputMediaPoll.solution_media;
-        if (inputMedia2 != null) {
-            return inputMedia2;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.InputMedia inputMedia3 = tL_inputMediaPoll.poll.answers.get(i).input_media;
-            if (inputMedia3 != null) {
-                return inputMedia3;
-            }
-        }
-        return null;
-    }
+    void D(o0c o0cVar, int i);
 
-    public static TLRPC.InputMedia e(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_inputMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_inputMediaPoll.solution_media;
-        }
-        if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size() || (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.input_media;
-    }
+    void E(n84 n84Var);
 
-    public static TLRPC.MessageMedia f(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_messageMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_messageMediaPoll.results.solution_media;
-        }
-        if (i < 0 || i >= tL_messageMediaPoll.poll.answers.size() || (pollAnswer = tL_messageMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.media;
-    }
+    void F(n84 n84Var);
 
-    public static byte[] g(Uri uri) {
-        try {
-            String queryParameter = uri.getQueryParameter("option");
-            if (queryParameter != null) {
-                return Base64.decode(queryParameter, 9);
-            }
-            return null;
-        } catch (Throwable unused) {
-            return null;
-        }
-    }
+    void G(mh9 mh9Var);
 
-    public static void i(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = null;
-            return;
-        }
-        if (i == -3) {
-            tL_inputMediaPoll.solution_media = null;
-        } else {
-            if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size() || (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) == null) {
-                return;
-            }
-            pollAnswer.input_media = null;
-        }
-    }
+    void H(int i, boolean z);
 
-    public static void j(TLRPC.Message message, String str, int i) {
-        if (message == null) {
-            return;
-        }
-        SparseArray<String> sparseArray = message.pollMediaAttachPaths;
-        if (sparseArray == null) {
-            sparseArray = new SparseArray<>();
-            message.pollMediaAttachPaths = sparseArray;
-        }
-        sparseArray.put(i, str);
-    }
+    void J(pn8 pn8Var);
 
-    public static void k(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i, TLRPC.InputMedia inputMedia) {
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = inputMedia;
-            return;
-        }
-        if (i == -3) {
-            tL_inputMediaPoll.solution_media = inputMedia;
-            return;
-        }
-        if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size()) {
-            return;
-        }
-        TLRPC.PollAnswer pollAnswer = tL_inputMediaPoll.poll.answers.get(i);
-        if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-            pollAnswer.input_media = inputMedia;
-            return;
-        }
-        TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-        tL_inputPollAnswer.input_media = inputMedia;
-        tL_inputPollAnswer.text = pollAnswer.text;
-        tL_inputPollAnswer.media = pollAnswer.media;
-        tL_inputPollAnswer.option = pollAnswer.option;
-        tL_inputMediaPoll.poll.answers.set(i, tL_inputPollAnswer);
-    }
+    void K(ao8 ao8Var);
 
-    public static void l(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i, TLRPC.MessageMedia messageMedia) {
-        if (i == -2) {
-            tL_messageMediaPoll.attached_media = messageMedia;
-            return;
-        }
-        if (i == -3) {
-            tL_messageMediaPoll.results.solution_media = messageMedia;
-            return;
-        }
-        if (i < 0 || i >= tL_messageMediaPoll.poll.answers.size()) {
-            return;
-        }
-        TLRPC.PollAnswer pollAnswer = tL_messageMediaPoll.poll.answers.get(i);
-        if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = new byte[]{(byte) (i + 48)};
-            tL_pollAnswer.media = messageMedia;
-            tL_messageMediaPoll.poll.answers.set(i, tL_pollAnswer);
-            return;
-        }
-        pollAnswer.media = messageMedia;
-        TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-        tL_inputPollAnswer.text = pollAnswer.text;
-        tL_inputPollAnswer.media = pollAnswer.media;
-        tL_inputPollAnswer.option = pollAnswer.option;
-    }
+    void L(xl7 xl7Var);
 
-    public final tn8 b(int i) {
-        return (tn8) this.a.get(i);
-    }
+    void M(int i, int i2);
 
-    public final void h(int i) {
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            if (sparseArray.keyAt(i2) > i) {
-                if (i >= 0) {
-                    SparseArray clone = sparseArray.clone();
-                    sparseArray.clear();
-                    int size2 = clone.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        int keyAt = clone.keyAt(i3);
-                        tn8 tn8Var = (tn8) clone.valueAt(i3);
-                        if (keyAt < i) {
-                            sparseArray.put(keyAt, tn8Var);
-                        }
-                        if (keyAt > i) {
-                            sparseArray.put(keyAt - 1, tn8Var);
-                        }
-                    }
-                    return;
-                }
-                return;
-            }
-        }
-        sparseArray.remove(i);
-    }
+    void P(boolean z);
+
+    void b(zoc zocVar);
+
+    void c(int i);
+
+    void d(int i);
+
+    void e(bo8 bo8Var);
+
+    void f(boolean z);
+
+    void g(int i);
+
+    void h(boolean z);
+
+    void i(int i);
+
+    void l(y00 y00Var);
+
+    void m(oac oacVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, yy6 yy6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(w63 w63Var);
+
+    void z(rac racVar);
 }

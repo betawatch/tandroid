@@ -1,57 +1,44 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class jx4 extends AbstractList implements RandomAccess {
-    public final sw4[] a;
-    public final mx4 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class jx4 extends View {
+    public int a;
+    public final /* synthetic */ mx4 b;
 
-    public jx4(sw4[] sw4VarArr, mx4 mx4Var) {
-        this.a = sw4VarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jx4(mx4 mx4Var, Context context) {
+        super(context);
         this.b = mx4Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.a(this.a[i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        sw4 b = obj instanceof ct6 ? this.b.b((ct6) obj) : null;
-        if (b == null) {
-            return -1;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        mx4 mx4Var = this.b;
+        is0 is0Var = mx4Var.e;
+        ArrayList arrayList = mx4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i4 = this.a;
+        if (i4 != -1) {
+            setMeasuredDimension(size, i4);
+            return;
         }
-        g23 g23Var = sw4.k;
-        sw4[] sw4VarArr = this.a;
-        int binarySearch = Arrays.binarySearch(sw4VarArr, b, g23Var);
-        if (binarySearch >= 0 && sw4VarArr[binarySearch] == b) {
-            return binarySearch;
-        }
-        for (int i = 0; i < sw4VarArr.length; i++) {
-            if (sw4VarArr[i].a == b.a) {
-                return i;
+        if (mx4Var.f0 == mx4.m0) {
+            i3 = arrayList.size();
+        } else {
+            List list = mx4Var.g0;
+            if (list != null) {
+                i3 = (mx4Var.e0 ? arrayList.size() : 0) + list.size() + (mx4Var.d0 ? 1 : 0);
+            } else {
+                i3 = 0;
             }
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length;
+        setMeasuredDimension(size, Math.max(0, (bm.q.y - bm.M(62.0f)) - (((int) (((int) (size / is0Var.J)) * mx4Var.P)) * ((int) Math.ceil(i3 / is0Var.J)))));
     }
 }

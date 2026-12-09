@@ -1,63 +1,21 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zt7 implements w46, v46 {
+    public final /* synthetic */ tv0 a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class zt7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
-
-    public zt7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = lu7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    public /* synthetic */ zt7(tv0 tv0Var) {
+        this.a = tv0Var;
     }
 
-    public final void a(tg9 tg9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
-        }
-        arrayList.add(tg9Var);
+    @Override // w46
+    public final void a(String str) {
+        bm.f3(new sk7(this.a, str, (byte) 17));
     }
 
-    public final au7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                tg9 tg9Var = (tg9) obj;
-                tg9Var.getClass();
-                arrayList2.add(tg9Var);
-            }
-        }
-        if (!arrayList.isEmpty()) {
-        }
-        return new au7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (tg9[]) arrayList2.toArray(new tg9[arrayList2.size()]), this.d, this.g, this.h);
+    @Override // v46
+    public final void l(Exception exc) {
+        bm.f3(new o97(this.a, (byte) 22));
     }
 }

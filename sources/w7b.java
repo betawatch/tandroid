@@ -1,93 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class w7b {
-    public static final w7b f = new w7b(s1c.b, 0, 0, 0);
-    public final int a;
-    public final s1c b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class w7b extends erc {
+    public final Context a;
+    public final int b;
+    public final boolean c;
     public final int d;
-    public final byte e;
+    public final iwb e;
+    public final long f;
+    public kf9 g;
+    public y35 h;
+    public final ArrayList i = new ArrayList();
 
-    public w7b(s1c s1cVar, int i, int i2, int i3) {
-        this.b = s1cVar;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i2 > 62 ? (byte) 21 : i2 > 31 ? (byte) 20 : i2 > 0 ? (byte) 10 : (byte) 0;
+    public w7b(Context context, int i, boolean z, long j, int i2, iwb iwbVar) {
+        this.a = context;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iwbVar;
+        this.f = j;
+        i();
     }
 
-    public final w7b a(int i) {
-        s1c s1cVar = this.b;
-        int i2 = this.a;
-        int i3 = this.d;
-        if (i2 == 4 || i2 == 2) {
-            int[] iArr = kk5.b[i2];
-            i2 = 0;
-            int i4 = iArr[0];
-            int i5 = 65535 & i4;
-            int i6 = i4 >> 16;
-            s1cVar.getClass();
-            i3 += i6;
-            s1cVar = new uta(s1cVar, i5, i6);
+    @Override // erc
+    public final void b(View view, int i, int i2) {
+        kf9 kf9Var = this.g;
+        if (kf9Var != null) {
+            kf9Var.L(view);
         }
-        int i7 = this.c;
-        int i8 = (i7 == 0 || i7 == 31) ? 18 : i7 == 62 ? 9 : 8;
-        int i9 = i7 + 1;
-        w7b w7bVar = new w7b(s1cVar, i2, i9, i3 + i8);
-        return i9 == 2078 ? w7bVar.b(i + 1) : w7bVar;
     }
 
-    public final w7b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
+    @Override // erc
+    public final View d(int i) {
+        v7b v7bVar = new v7b(this.a, this.c, this.f, i, this.b, this.d, this.e);
+        if (this.g != null) {
+            v7bVar.setClipChildren(false);
+            v7bVar.setClipToPadding(false);
+            gic gicVar = v7bVar.a;
+            gicVar.setClipToPadding(false);
+            gicVar.z1(bm.M(12.0f), bm.M(16.0f), false);
+            gicVar.h3.r = false;
+            gicVar.setCaptureSectionsDecoratorAllowed(true);
+            gicVar.setOverScrollMode(0);
+            y35 y35Var = this.h;
+            if (y35Var != null) {
+                y35Var.b(gicVar);
+            }
         }
-        s1c s1cVar = this.b;
-        s1cVar.getClass();
-        return new w7b(new tj0(s1cVar, i - i2, i2), this.a, 0, this.d);
+        return v7bVar;
     }
 
-    public final boolean c(w7b w7bVar) {
-        int i = this.d + (kk5.b[this.a][w7bVar.a] >> 16);
-        int i2 = w7bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += w7bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
+    @Override // erc
+    public final int e() {
+        return this.i.size();
+    }
+
+    @Override // erc
+    public final CharSequence g(int i) {
+        int h = h(i);
+        return h != 0 ? h != 1 ? h != 2 ? "" : kh6.M0(2131744508, null) : kh6.M0(2131744509, null) : kh6.M0(2131744510, null);
+    }
+
+    @Override // erc
+    public final int h(int i) {
+        if (i < 0) {
+            return 0;
         }
-        return i <= w7bVar.d;
-    }
-
-    public final w7b d(int i, int i2) {
-        int i3 = this.d;
-        s1c s1cVar = this.b;
-        int i4 = this.a;
-        if (i != i4) {
-            int i5 = kk5.b[i4][i];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            s1cVar.getClass();
-            i3 += i7;
-            s1cVar = new uta(s1cVar, i6, i7);
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return ((sgc) arrayList.get(i)).A;
         }
-        int i8 = i == 2 ? 4 : 5;
-        s1cVar.getClass();
-        return new w7b(new uta(s1cVar, i2, i8), i, 0, i3 + i8);
+        return 0;
     }
 
-    public final w7b e(int i, int i2) {
-        int i3 = this.a;
-        int i4 = i3 == 2 ? 4 : 5;
-        int i5 = kk5.d[i3][i];
-        s1c s1cVar = this.b;
-        s1cVar.getClass();
-        return new w7b(new uta(new uta(s1cVar, i5, i4), i2, 5), i3, 0, this.d + i4 + 5);
-    }
-
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", kk5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+    public final void i() {
+        ArrayList arrayList = this.i;
+        arrayList.clear();
+        long j = this.f;
+        int i = this.b;
+        if (j == 0) {
+            s5b v = s5b.v(i, this.c);
+            arrayList.add(sgc.E(0));
+            if (v.K(1)) {
+                arrayList.add(sgc.E(1));
+            }
+            if (v.K(2)) {
+                arrayList.add(sgc.E(2));
+                return;
+            }
+            return;
+        }
+        tu0 g = tu0.g(i);
+        arrayList.add(sgc.E(0));
+        if (!g.k(j).a[1].isEmpty()) {
+            arrayList.add(sgc.E(1));
+        }
+        if (g.k(j).a[2].isEmpty()) {
+            return;
+        }
+        arrayList.add(sgc.E(2));
     }
 }

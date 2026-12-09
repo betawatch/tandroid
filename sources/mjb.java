@@ -1,149 +1,77 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import org.telegram.messenger.ImageReceiver;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class mjb extends AnimatorListenerAdapter {
+public final class mjb extends e {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dkb b;
+    public final /* synthetic */ gkb b;
 
-    public /* synthetic */ mjb(dkb dkbVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mjb(gkb gkbVar, byte b) {
+        super(null);
         this.a = b;
-        this.b = dkbVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        dd8 w;
-        i99 i99Var;
-        byte b = this.a;
-        dkb dkbVar = this.b;
-        byte b2 = 1;
         switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                akb akbVar = dkbVar.t0;
-                sjb sjbVar = dkbVar.w;
-                if (sjbVar != null) {
-                    sjbVar.a(true);
-                }
-                dkbVar.l();
-                dkbVar.J0.e();
-                tl9 tl9Var = dkbVar.u1;
-                if (tl9Var != null) {
-                    tl9Var.b();
-                    ul.D2(dkbVar.u1);
-                    dkbVar.u1 = null;
-                }
-                ImageReceiver imageReceiver = akbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(true, true);
-                    akbVar.b = null;
-                }
-                ImageReceiver imageReceiver2 = akbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.setAlpha(1.0f);
-                    akbVar.c.v0(true, true);
-                }
-                if (akbVar.d != null && (w = dkbVar.w()) != null && (i99Var = w.O0.d) != null) {
-                    i99 i99Var2 = akbVar.d;
-                    i99Var2.getClass();
-                    i99Var2.c = i99Var.c;
-                    i99Var2.f = i99Var.f;
-                    i99Var2.b = i99Var.b;
-                    i99Var2.a = System.currentTimeMillis();
-                    i99Var2.c();
-                }
-                f40 f40Var = dkbVar.G0;
-                if (f40Var != null) {
-                    f40Var.m();
-                }
-                SurfaceView surfaceView = dkbVar.D0;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(4);
-                }
-                dkbVar.M();
-                try {
-                    ul.e3(new rcb(this, (byte) 17));
-                } catch (Exception unused) {
-                }
-                dkbVar.n0 = false;
-                dkbVar.d = false;
-                nc8 nc8Var = dkbVar.o1;
-                if (nc8Var != null) {
-                    nc8Var.run();
-                    dkbVar.o1 = null;
-                    break;
-                }
-                break;
             case 1:
-                dkbVar.I = null;
-                dkbVar.a0 = 0.0f;
-                dkbVar.e0 = 0.0f;
-                tjb tjbVar = dkbVar.o0;
-                dd8 currentPeerView = tjbVar != null ? tjbVar.getCurrentPeerView() : null;
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
+                this.b = gkbVar;
+                super(null);
+                this.currentAccount = gkbVar.c;
                 break;
             default:
-                akb akbVar2 = dkbVar.t0;
-                dkbVar.V = 1.0f;
-                dkbVar.l();
-                dkb.x1 = false;
-                sjb sjbVar2 = dkbVar.w;
-                if (sjbVar2 != null) {
-                    sjbVar2.a(true);
-                }
-                rjb rjbVar = dkbVar.s;
-                if (rjbVar != null) {
-                    rjbVar.invalidate();
-                }
-                ImageReceiver imageReceiver3 = akbVar2.b;
-                if (imageReceiver3 != null && !dkbVar.d) {
-                    imageReceiver3.v0(true, true);
-                    akbVar2.b = null;
-                }
-                ImageReceiver imageReceiver4 = akbVar2.c;
-                if (imageReceiver4 != null && !dkbVar.d) {
-                    imageReceiver4.setAlpha(1.0f);
-                    akbVar2.c.v0(true, true);
-                    akbVar2.c = null;
-                }
-                dd8 w2 = dkbVar.w();
-                if (w2 != null) {
-                    w2.W0(false);
-                }
-                ne6 ne6Var = dkbVar.B0;
-                if (ne6Var != null) {
-                    ne6Var.F((1.0f - dkbVar.W) * dkbVar.V);
-                }
-                if (dkbVar.w1) {
-                    dkbVar.w1 = false;
-                    dkbVar.m();
-                    ul.f3(new nc8(dkbVar, b2), 30L);
-                } else if (!fma.T) {
-                    if (dkbVar.u1 == null && dkbVar.w != null) {
-                        tl9 tl9Var2 = new tl9(dkbVar.w.getContext(), dkbVar.s);
-                        dkbVar.u1 = tl9Var2;
-                        tl9Var2.setAlpha(0.0f);
-                        dkbVar.w.addView(dkbVar.u1);
-                    }
-                    tl9 tl9Var3 = dkbVar.u1;
-                    if (tl9Var3 != null) {
-                        tl9Var3.setOnClickListener(new mya(this, (byte) 15));
-                        dkbVar.u1.animate().alpha(1.0f).setDuration(150L).setListener(new wjb(this, b2)).start();
-                    }
-                    fma.F(true);
-                }
-                dkbVar.U();
-                dkbVar.J0.e();
+                this.b = gkbVar;
                 break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, lw5
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        gkb gkbVar = this.b;
+        switch (b) {
+        }
+        return gkbVar.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final iwb getResourceProvider() {
+        byte b = this.a;
+        gkb gkbVar = this.b;
+        switch (b) {
+            case 0:
+                return new yv0(gkbVar.a, (byte) 8);
+            default:
+                return new yv0(gkbVar.a, (byte) 9);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
         }
     }
 }

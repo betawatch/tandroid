@@ -1,209 +1,273 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ocb implements Runnable {
-    public final /* synthetic */ pcb a;
+public final /* synthetic */ class ocb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fdb b;
 
-    public ocb(pcb pcbVar) {
-        this.a = pcbVar;
+    public /* synthetic */ ocb(fdb fdbVar, byte b) {
+        this.a = b;
+        this.b = fdbVar;
     }
 
-    public final void a() {
-        pcb pcbVar = this.a;
-        if (pcbVar.R) {
-            return;
-        }
-        pcbVar.R = true;
-        pcbVar.J.clear();
-        pcbVar.K.clear();
-        pcbVar.G.clear();
-        pcbVar.F.clear();
-        pcbVar.H.clear();
-        pcbVar.I.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        int A1;
-        HashMap hashMap;
-        int A12;
-        int i3;
-        String str;
-        pcb pcbVar = this.a;
-        HashMap hashMap2 = pcbVar.H;
-        HashMap hashMap3 = pcbVar.I;
-        HashMap hashMap4 = pcbVar.J;
-        ArrayList arrayList = pcbVar.G;
-        jdc jdcVar = pcbVar.e;
-        int i4 = pcbVar.c;
-        if (TextUtils.isEmpty(pcbVar.S)) {
-            return;
-        }
-        ml2 progressDrawable = jdcVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        pcbVar.R = false;
-        int i5 = pcbVar.Q + 1;
-        pcbVar.Q = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = yw6.d0(i4).e0;
-        if (pcbVar.S.length() <= 14) {
-            String str2 = pcbVar.S;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        TLRPC.StickerSet stickerSet;
+        xta xtaVar;
+        byte b = this.a;
+        byte b2 = 6;
+        byte b3 = 4;
+        fdb fdbVar = this.b;
+        switch (b) {
+            case 0:
+                fdbVar.dismiss();
+                break;
+            case 1:
+                dy6 d0 = dy6.d0(fdbVar.a);
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = fdbVar.I1;
+                boolean z = tL_messages_stickerSet == null || !d0.D0(tL_messages_stickerSet.set.id, true);
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = fdbVar.I1;
+                if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && fdbVar.o1 == null) {
+                    fdbVar.n1.e(3, R.drawable.tabs_reorder, kh6.M0(2131744441, null));
+                    fdbVar.n1.e(4, R.drawable.msg_edit, kh6.M0(2131751222, null));
+                    if (z) {
+                        fdbVar.o1 = fdbVar.n1.e(5, R.drawable.msg_delete, kh6.M0(2131751556, null));
                     } else {
-                        i3 = length;
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, fdbVar.H0, fdbVar.getContext());
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+                        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, kh6.M0(2131753741, null), false, fdbVar.H0).setOnClickListener(new ocb(fdbVar, b3));
+                        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, kh6.M0(2131744451, null), false, fdbVar.H0);
+                        int i = nwb.q7;
+                        fdbVar.Q(i);
+                        c.c(i, i);
+                        c.i(0.1f, i);
+                        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, kh6.M0(2131744444, null), false, fdbVar.H0).setOnClickListener(new ocb(fdbVar, (byte) 5));
+                        c.setOnClickListener(new ocb(fdbVar, b2));
+                        fdbVar.o1 = fdbVar.n1.i(R.drawable.msg_delete, null, kh6.M0(2131751556, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
                     }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
+                    fdbVar.n1.a(-1);
+                    j97 j97Var = new j97(fdbVar.a, 4, fdbVar.H0, fdbVar.getContext(), new ArrayList());
+                    j97Var.setOnClickListener(new ocb(fdbVar, (byte) 7));
+                    j97Var.setTag(R.id.fit_width_tag, 1);
+                    t7 t7Var = fdbVar.n1;
+                    t7Var.q();
+                    t7Var.b.a(j97Var, new LinearLayout.LayoutParams(-1, -2));
+                    int w0 = nwb.w0(nwb.q7, fdbVar.H0);
+                    fdbVar.o1.d(w0, w0);
+                    fdbVar.o1.setSelectorColor(nwb.r1(0.1f, w0));
+                    if (fdbVar.o1.getRightIcon() != null) {
+                        fdbVar.o1.getRightIcon().setColorFilter(w0);
+                    }
+                }
+                if (fdbVar.n1.getPopupLayout() != null) {
+                    fdbVar.n1.getPopupLayout().requestLayout();
+                }
+                fdbVar.n1.U(null, null);
+                break;
+            case 2:
+                fdbVar.D0();
+                break;
+            case 3:
+                if (fdbVar.O1 != null) {
+                    fdbVar.H0(fdbVar.K1);
+                    fdbVar.D0();
+                    fdbVar.K1 = null;
+                    break;
+                } else {
+                    fdbVar.R1.e(fdbVar.J1, null, fdbVar.I1, null, fdbVar.Y1, true, 0, 0);
+                    fdbVar.dismiss();
+                    break;
+                }
+            case 4:
+                fdbVar.n1.getPopupLayout().getSwipeBack().b(true);
+                break;
+            case 5:
+                fdbVar.n1.p();
+                fdbVar.dismiss();
+                dy6.d0(fdbVar.a).i2(fdbVar.getContext(), fdbVar.I1, 1, fdbVar.B1, true, true);
+                break;
+            case 6:
+                fdbVar.n1.p();
+                kdb.b(fdbVar.I1.set, fdbVar.H0, fdbVar.getContext(), new qcb(fdbVar, b3));
+                break;
+            case 7:
+                fdbVar.n1.p();
+                fdbVar.dismiss();
+                bm.g3(new qcb(fdbVar, (byte) 3), 200L);
+                break;
+            case 8:
+                e eVar = fdbVar.B1;
+                if (eVar != null) {
+                    new ys8(eVar, 11, false).show();
+                    break;
+                } else if (fdbVar.getContext() instanceof LaunchActivity) {
+                    ((LaunchActivity) fdbVar.getContext()).t0(new PremiumPreviewFragment(0, null));
+                    break;
+                }
+                break;
+            case 9:
+                vi5 vi5Var = fdbVar.T1;
+                aj5 aj5Var = vi5Var.c;
+                ra6 ra6Var = aj5Var.h;
+                boolean z2 = aj5Var.O;
+                int K0 = ra6Var.K0();
+                re9 re9Var = (re9) aj5Var.d.L(K0);
+                int top = re9Var != null ? re9Var.a.getTop() : Integer.MAX_VALUE;
+                int i2 = aj5Var.n;
+                if (vi5Var.a) {
+                    aj5Var.r = null;
+                    aj5Var.s = true;
+                } else {
+                    aj5Var.r = vi5Var.b;
+                    aj5Var.s = false;
+                }
+                if (z2) {
+                    bm.g3(new k75(vi5Var, (byte) 13), 350L);
+                }
+                aj5Var.m0();
+                aj5Var.k0(aj5Var.r, true);
+                if (i2 != -1) {
+                    if (!aj5Var.N) {
+                        for (int i3 = 0; i3 < aj5Var.d.getChildCount(); i3++) {
+                            View childAt = aj5Var.d.getChildAt(i3);
+                            if (aj5Var.d.U(childAt).b() == aj5Var.F + i2) {
+                                ((bcb) childAt).b(false, true);
+                            }
                         }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
                     }
-                } else {
-                    i3 = length;
+                    aj5Var.e.g(i2);
                 }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
-                }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, pcbVar.S);
-                pcbVar.K.add(arrayList2);
-            }
-        } else {
-            i = i4;
-            i2 = 1;
-        }
-        if (hashMap5 != null && !hashMap5.isEmpty() && pcbVar.S.length() > i2) {
-            String[] G0 = ul.G0();
-            if (!Arrays.equals(jdcVar.a.b(), G0)) {
-                yw6.d0(i).O(G0, false);
-            }
-            jdcVar.a.i(G0);
-            yw6.d0(i).W(jdcVar.a.b(), pcbVar.S, false, new qf(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList t0 = yw6.d0(i).t0(0);
-        int size2 = t0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
-            int A13 = ul.A1(tL_messages_stickerSet.set.title, pcbVar.S);
-            if (A13 >= 0) {
-                if (A13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(A13 - 1) != ' ') {
+                if (aj5Var.n != -1) {
+                    if (!aj5Var.N) {
+                        for (int i4 = 0; i4 < aj5Var.d.getChildCount(); i4++) {
+                            View childAt2 = aj5Var.d.getChildAt(i4);
+                            if (aj5Var.d.U(childAt2).b() == aj5Var.F + aj5Var.n) {
+                                ((bcb) childAt2).b(true, true);
+                            }
+                        }
                     }
+                    aj5Var.e.g(aj5Var.n);
+                }
+                if (top != Integer.MAX_VALUE && !z2) {
+                    aj5Var.h.g1(K0 + 1, top);
+                }
+                if (aj5Var.N) {
+                    aj5Var.M.P("", false);
+                    xtaVar = ((e) aj5Var).simpleActionBar;
+                    xtaVar.x(true);
+                }
+                fdbVar.dismiss();
+                break;
+            case 10:
+                fdbVar.dismiss();
+                ddb ddbVar = fdbVar.S1;
+                if (ddbVar != null) {
+                    ddbVar.a();
+                }
+                if (fdbVar.L1 != null) {
+                    Runnable runnable = (Runnable) dy6.d0(fdbVar.a).U.f(fdbVar.L1.id);
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    } else {
+                        TLRPC.TL_messages_installStickerSet tL_messages_installStickerSet = new TLRPC.TL_messages_installStickerSet();
+                        tL_messages_installStickerSet.stickerset = fdbVar.L1;
+                        ConnectionsManager.getInstance(fdbVar.a).sendRequest(tL_messages_installStickerSet, new uu9(fdbVar, (byte) 8));
+                        break;
+                    }
+                }
+                break;
+            case 11:
+                if (fdbVar.H1) {
+                    fdbVar.A0();
+                    break;
                 } else {
-                    hashMap = hashMap4;
+                    fdbVar.C0();
+                    break;
                 }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(A13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (A12 = ul.A1(str3, pcbVar.S)) >= 0 && (A12 == 0 || tL_messages_stickerSet.set.short_name.charAt(A12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
-            }
-            i11++;
-            hashMap4 = hashMap;
+            case 12:
+                fdbVar.dismiss();
+                dy6.d0(fdbVar.a).i2(fdbVar.getContext(), fdbVar.I1, 1, fdbVar.B1, true, fdbVar.Z1);
+                break;
+            case 13:
+                fdbVar.dismiss();
+                dy6.d0(fdbVar.a).i2(fdbVar.getContext(), fdbVar.I1, 0, fdbVar.B1, true, fdbVar.Z1);
+                break;
+            default:
+                fdb fdbVar2 = this.b;
+                Context context = fdbVar2.getContext();
+                int[] iArr = {0};
+                FrameLayout frameLayout = new FrameLayout(context);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                String M0 = kh6.M0(2131748977, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                alertDialog$Builder.j(kh6.M0(2131747920, null), new zma((byte) 0));
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(1);
+                alertDialog$Builder.n(linearLayout);
+                linearLayout.addView(frameLayout, k1f.t(-1, 36, 51, 24, 6, 24, 0));
+                TextView textView = new TextView(context);
+                TextView textView2 = new TextView(context);
+                textView2.setTextSize(1, 16.0f);
+                lxb.X(textView2, nwb.t5, fdbVar2.H0);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setText("t.me/addstickers/");
+                textView2.setInputType(16385);
+                textView2.setGravity(51);
+                textView2.setSingleLine(true);
+                textView2.setVisibility(4);
+                textView2.setImeOptions(6);
+                textView2.setPadding(0, bm.M(4.0f), 0, 0);
+                frameLayout.addView(textView2, k1f.e(-2, 36, 51));
+                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+                editTextBoldCursor.setBackground(null);
+                lxb.F(editTextBoldCursor, nwb.u5, nwb.v5, nwb.q7, null);
+                editTextBoldCursor.setTextSize(1, 16.0f);
+                lxb.X(editTextBoldCursor, nwb.j5, fdbVar2.H0);
+                editTextBoldCursor.setMaxLines(1);
+                editTextBoldCursor.setLines(1);
+                editTextBoldCursor.setInputType(16385);
+                editTextBoldCursor.setGravity(51);
+                editTextBoldCursor.setSingleLine(true);
+                editTextBoldCursor.setImeOptions(5);
+                lxb.l(editTextBoldCursor, 30, nwb.G6, fdbVar2.H0);
+                editTextBoldCursor.setCursorSize(bm.M(20.0f));
+                editTextBoldCursor.setCursorWidth(1.5f);
+                editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
+                editTextBoldCursor.addTextChangedListener(new z78(fdbVar2, iArr, textView, editTextBoldCursor));
+                frameLayout.addView(editTextBoldCursor, k1f.e(-1, 36, 51));
+                editTextBoldCursor.setOnEditorActionListener(new ph4(alertDialog$Builder, (byte) 3));
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                alertDialog$Builder.g(kh6.M0(2131752563, null), new oh4(editTextBoldCursor, (byte) 5));
+                textView.setText(bm.V2(kh6.M0(2131748976, null)));
+                textView.setTextSize(1, 14.0f);
+                textView.setPadding(bm.M(23.0f), bm.M(12.0f), bm.M(23.0f), bm.M(6.0f));
+                lxb.X(textView, nwb.q5, fdbVar2.H0);
+                linearLayout.addView(textView, k1f.o(-1, -2));
+                deVar.setOnShowListener(new qh4(editTextBoldCursor, (byte) 3));
+                deVar.show();
+                editTextBoldCursor.requestFocus();
+                deVar.d(-1).setOnClickListener(new rg(fdbVar2, iArr, editTextBoldCursor, textView, textView2, alertDialog$Builder, (byte) 4));
+                break;
         }
-        HashMap hashMap6 = hashMap4;
-        ArrayList t02 = yw6.d0(i).t0(3);
-        int size3 = t02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
-            int A14 = ul.A1(tL_messages_stickerSet2.set.title, pcbVar.S);
-            if (A14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (A1 = ul.A1(str4, pcbVar.S)) >= 0 && (A1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(A1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (A14 == 0 || tL_messages_stickerSet2.set.title.charAt(A14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(A14));
-            }
-        }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            jdcVar.b(true);
-        }
-        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
-        tL_messages_searchStickerSets.q = pcbVar.S;
-        pcbVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new xza(this, tL_messages_searchStickerSets, (byte) 8));
-        if (yx3.h(pcbVar.S)) {
-            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
-            tL_messages_getStickers.emoticon = pcbVar.S;
-            tL_messages_getStickers.hash = 0L;
-            pcbVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new ev0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 26));
-        }
-        pcbVar.f();
     }
 }

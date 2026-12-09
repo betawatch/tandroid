@@ -1,48 +1,68 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ew1 b;
+public final class yv1 extends TextView implements fwb {
+    public final pg0 a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ kw1 d;
 
-    public /* synthetic */ yv1(ew1 ew1Var, byte b) {
-        this.a = b;
-        this.b = ew1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yv1(kw1 kw1Var, Activity activity) {
+        super(activity);
+        this.d = kw1Var;
+        setSingleLine(true);
+        setLines(1);
+        setMaxLines(1);
+        setEllipsize(TextUtils.TruncateAt.END);
+        lxb.X(this, nwb.Hi, kw1Var.getResourceProvider());
+        int themedColor = kw1Var.getThemedColor(nwb.Di);
+        this.b = themedColor;
+        pg0 e = ewb.e(themedColor, 16.0f);
+        this.a = e;
+        setBackground(e);
+        setTextSize(1, 14.0f);
+        setTypeface(bm.o());
+        setGravity(17);
+        setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        fp5 fp5Var;
-        fp5 fp5Var2;
-        byte b = this.a;
-        ew1 ew1Var = this.b;
-        switch (b) {
-            case 0:
-                ew1Var.e = new SparseIntArray();
-                gw1 gw1Var = ew1Var.G;
-                j87 j87Var = (j87) gw1Var.getThemedDrawable("drawableMsgOut");
-                ew1Var.t = j87Var;
-                fp5Var = ((e) gw1Var).parentLayout;
-                j87Var.J = fp5Var.getMessageDrawableOutStart();
-                j87 j87Var2 = (j87) gw1Var.getThemedDrawable("drawableMsgOutMedia");
-                ew1Var.u = j87Var2;
-                fp5Var2 = ((e) gw1Var).parentLayout;
-                j87Var2.J = fp5Var2.getMessageDrawableOutMediaStart();
-                ew1Var.t.K = 0.0f;
-                ew1Var.u.K = 0.0f;
-                gw1Var.ed();
-                ew1Var.u(0.0f);
-                break;
-            default:
-                ew1Var.t.J = null;
-                ew1Var.u.J = null;
-                ew1Var.e = null;
-                ew1Var.u(1.0f);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (bm.q.x * 0.45f)), TLObject.FLAG_31), i2);
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            int themedColor = this.d.getThemedColor(nwb.Di);
+            if (themedColor == this.b && this.c == nwb.I.o()) {
+                return;
+            }
+            Drawable background = getBackground();
+            pg0 pg0Var = this.a;
+            if (background == pg0Var) {
+                this.c = nwb.I.o();
+                nwb.H1(pg0Var, themedColor, false);
+                nwb.H1(pg0Var, ewb.b(themedColor), true);
+                this.b = themedColor;
+                invalidate();
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

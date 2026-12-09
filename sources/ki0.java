@@ -1,32 +1,83 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ki0 extends c4 {
-    public static final Parcelable.Creator<ki0> CREATOR = new eed((byte) 22);
-    public final boolean a;
+public final class ki0 implements od6 {
+    public final od6 a;
+    public byte b = 0;
+    public int c = -1;
+    public int d = -1;
 
-    public ki0(boolean z) {
-        this.a = z;
+    public ki0(od6 od6Var) {
+        this.a = od6Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ki0) && this.a == ((ki0) obj).a;
+    @Override // od6
+    public final void F(int i, int i2) {
+        int i3;
+        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
+            this.d += i2;
+            this.c = i;
+        } else {
+            a();
+            this.c = i;
+            this.d = i2;
+            this.b = (byte) 2;
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // od6
+    public final void S(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
+            this.c = Math.min(i, i3);
+            this.d = Math.max(i4, i5) - this.c;
+        } else {
+            a();
+            this.c = i;
+            this.d = i2;
+            this.b = (byte) 3;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void a() {
+        byte b = this.b;
+        if (b == 0) {
+            return;
+        }
+        od6 od6Var = this.a;
+        if (b == 1) {
+            od6Var.q(this.c, this.d);
+        } else if (b == 2) {
+            od6Var.F(this.c, this.d);
+        } else if (b == 3) {
+            od6Var.S(this.c, this.d);
+        }
+        this.b = (byte) 0;
+    }
+
+    @Override // od6
+    public final void c(int i, int i2) {
+        a();
+        this.a.c(i, i2);
+    }
+
+    @Override // od6
+    public final void q(int i, int i2) {
+        int i3;
+        if (this.b == 1 && i >= (i3 = this.c)) {
+            int i4 = this.d;
+            if (i <= i3 + i4) {
+                this.d = i4 + i2;
+                this.c = Math.min(i, i3);
+                return;
+            }
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 1;
     }
 }

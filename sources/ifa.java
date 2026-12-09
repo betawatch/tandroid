@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ifa implements rp4 {
-    public final ov8 a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public ifa(ov8 ov8Var) {
-        this.a = ov8Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ifa implements RequestDelegate {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ jfa b;
+
+    public ifa(jfa jfaVar, Runnable runnable) {
+        this.b = jfaVar;
+        this.a = runnable;
     }
 
-    @Override // rp4
-    public final Object c(Object obj, bz2 bz2Var) {
-        Object a = this.a.e.a(bz2Var, obj);
-        return a == xz2.a ? a : chc.a;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new zt9(this, tLObject, this.a, (byte) 16));
     }
 }

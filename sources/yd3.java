@@ -1,59 +1,110 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class yd3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ee3 c;
+public final class yd3 extends kwe implements Map {
+    public final Map b;
 
-    public /* synthetic */ yd3(ee3 ee3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = ee3Var;
-        this.b = arrayList;
+    public yd3(Map map) {
+        this.b = map;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        ee3 ee3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    de3 de3Var = (de3) obj;
-                    ee3Var.C(de3Var.a, de3Var);
-                    ee3Var.w.add(de3Var);
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        oq6 oq6Var = new oq6(entrySet().iterator());
+        if (obj == null) {
+            while (oq6Var.hasNext()) {
+                if (oq6Var.next() == null) {
+                    return true;
                 }
-                arrayList.clear();
-                ee3Var.u.remove(arrayList);
-                break;
-            default:
-                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((ef9) arrayList.get(size2)).b());
-                }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    ef9 ef9Var = (ef9) arrayList.get(size3);
-                    View view = ef9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    ee3Var.y.add(ef9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ee3Var.h()).setStartDelay((ef9Var.b() - i2) * ee3Var.D).setInterpolator(ee3Var.h);
-                    animate.setUpdateListener(new wd3(ee3Var, ef9Var, (byte) 1));
-                    animate.setListener(new zd3(ee3Var, ef9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                ee3Var.t.remove(arrayList);
-                break;
+            }
+            return false;
         }
+        while (oq6Var.hasNext()) {
+            if (obj.equals(oq6Var.next())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // kwe
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return e8f.b(this.b.entrySet(), new xd3((byte) 0));
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && j2f.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return e8f.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return e8f.b(this.b.keySet(), new xd3((byte) 1));
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

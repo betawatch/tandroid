@@ -1,35 +1,60 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashSet;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nga {
-    public static final nga b = new nga(new HashSet());
-    public static final String c;
-    public final kt5 a;
+public final class nga implements Executor {
+    public static final Logger f = Logger.getLogger(nga.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final iw4 e = new iw4(this);
 
-    static {
-        String str = dkc.a;
-        c = "0";
+    public nga(Executor executor) {
+        o5f.h(executor);
+        this.a = executor;
     }
 
-    public nga(HashSet hashSet) {
-        this.a = kt5.q(hashSet);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        o5f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i == 4 || i == 3) {
+                this.b.add(runnable);
+                return;
+            }
+            long j = this.d;
+            m0a m0aVar = new m0a(runnable, (byte) 1);
+            this.b.add(m0aVar);
+            this.c = 2;
+            try {
+                this.a.execute(this.e);
+                if (this.c == 2) {
+                    synchronized (this.b) {
+                        if (this.d == j && this.c == 2) {
+                            this.c = 3;
+                        }
+                    }
+                }
+            } catch (Error | RuntimeException e) {
+                synchronized (this.b) {
+                    int i2 = this.c;
+                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(m0aVar);
+                    if (!(e instanceof RejectedExecutionException) || z) {
+                        throw e;
+                    }
+                }
+            }
         }
-        if (obj instanceof nga) {
-            return this.a.equals(((nga) obj).a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public final String toString() {
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

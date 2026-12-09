@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class x80 implements nx7 {
-    public static final x80 a = new x80();
-    public static final yd4 b = yd4.c("eventType");
-    public static final yd4 c = yd4.c("sessionData");
-    public static final yd4 d = yd4.c("applicationInfo");
+public final class x80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override // t54
-    public final void a(Object obj, Object obj2) {
-        zga zgaVar = (zga) obj;
-        ox7 ox7Var = (ox7) obj2;
-        zgaVar.getClass();
-        ox7Var.a(b, o74.b);
-        ox7Var.a(c, zgaVar.a);
-        ox7Var.a(d, zgaVar.b);
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
+        }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return pd6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (pd6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

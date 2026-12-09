@@ -1,30 +1,15 @@
 // default package
 
-import java.util.function.LongSupplier;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class eu2 extends vt2 {
-    public long d;
-    public long e;
-    public long f;
+public final class eu2 extends au2 {
+    public float d;
 
-    public final fu2 u(ju2 ju2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        fu2 fu2Var = new fu2(s(), new LongSupplier() { // from class: du2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(ju2Var, fu2Var);
+    public final fu2 u(ou2 ou2Var) {
+        float f = this.d;
+        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
+        fu2 fu2Var = new fu2(s(), this.a, this.d);
+        q(ou2Var, fu2Var);
         return fu2Var;
-    }
-
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
     }
 }

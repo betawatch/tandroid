@@ -4,7 +4,7 @@ import com.google.android.recaptcha.RecaptchaErrorCode;
 import com.google.android.recaptcha.RecaptchaException;
 import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class zzcg extends Exception {
     public static final /* synthetic */ int zza = 0;
@@ -17,12 +17,12 @@ public final class zzcg extends Exception {
 
     /* JADX WARN: Multi-variable type inference failed */
     static {
-        e48 e48Var = new e48(zzzk.zzc, new zzcg(zzce.zzc, zzcd.zzd, null, null, 12, null));
+        m58 m58Var = new m58(zzzk.zzc, new zzcg(zzce.zzc, zzcd.zzd, null, null, 12, null));
         zzzk zzzkVar = zzzk.zzd;
         zzce zzceVar = zzce.zzb;
         int i = 12;
-        qc3 qc3Var = null;
-        zzb = lp6.c(e48Var, new e48(zzzkVar, new zzcg(zzceVar, zzcd.zzc, null, 0 == true ? 1 : 0, 12, null)), new e48(zzzk.zze, new zzcg(zzce.zzd, zzcd.zze, null, 0 == true ? 1 : 0, i, qc3Var)), new e48(zzzk.zzf, new zzcg(zzce.zze, zzcd.zzf, 0 == true ? 1 : 0, 0 == true ? 1 : 0, i, qc3Var)), new e48(zzzk.zzi, new zzcg(zzce.zzf, zzcd.zzg, null, null, 12, null)), new e48(zzzk.zzh, new zzcg(zzce.zzg, zzcd.zzh, null, 0 == true ? 1 : 0, 12, null)), new e48(zzzk.zzj, new zzcg(zzceVar, zzcd.zzj, null, 0 == true ? 1 : 0, 12, null)));
+        vc3 vc3Var = null;
+        zzb = sq6.c(m58Var, new m58(zzzkVar, new zzcg(zzceVar, zzcd.zzc, null, 0 == true ? 1 : 0, 12, null)), new m58(zzzk.zze, new zzcg(zzce.zzd, zzcd.zze, null, 0 == true ? 1 : 0, i, vc3Var)), new m58(zzzk.zzf, new zzcg(zzce.zze, zzcd.zzf, 0 == true ? 1 : 0, 0 == true ? 1 : 0, i, vc3Var)), new m58(zzzk.zzi, new zzcg(zzce.zzf, zzcd.zzg, null, null, 12, null)), new m58(zzzk.zzh, new zzcg(zzce.zzg, zzcd.zzh, null, 0 == true ? 1 : 0, 12, null)), new m58(zzzk.zzj, new zzcg(zzceVar, zzcd.zzj, null, 0 == true ? 1 : 0, 12, null)));
     }
 
     public zzcg(zzce zzceVar, zzcd zzcdVar, String str, Exception exc) {
@@ -32,7 +32,7 @@ public final class zzcg extends Exception {
         this.zzf = exc;
         zzce zzceVar2 = zzce.zzc;
         RecaptchaErrorCode recaptchaErrorCode = RecaptchaErrorCode.NETWORK_ERROR;
-        this.zzg = lp6.c(new e48(zzceVar2, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new e48(zzce.zzh, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new e48(zzce.zzi, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new e48(zzce.zzd, new RecaptchaException(RecaptchaErrorCode.INVALID_SITEKEY, null, 2, null)), new e48(zzce.zze, new RecaptchaException(RecaptchaErrorCode.INVALID_KEYTYPE, null, 2, null)), new e48(zzce.zzf, new RecaptchaException(RecaptchaErrorCode.INVALID_PACKAGE_NAME, null, 2, null)), new e48(zzce.zzg, new RecaptchaException(RecaptchaErrorCode.INVALID_ACTION, null, 2, null)), new e48(zzce.zzb, new RecaptchaException(RecaptchaErrorCode.INTERNAL_ERROR, null, 2, null)), new e48(zzce.zzj, new RecaptchaException(RecaptchaErrorCode.INVALID_TIMEOUT, null, 2, null)));
+        this.zzg = sq6.c(new m58(zzceVar2, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new m58(zzce.zzh, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new m58(zzce.zzi, new RecaptchaException(recaptchaErrorCode, null, 2, null)), new m58(zzce.zzd, new RecaptchaException(RecaptchaErrorCode.INVALID_SITEKEY, null, 2, null)), new m58(zzce.zze, new RecaptchaException(RecaptchaErrorCode.INVALID_KEYTYPE, null, 2, null)), new m58(zzce.zzf, new RecaptchaException(RecaptchaErrorCode.INVALID_PACKAGE_NAME, null, 2, null)), new m58(zzce.zzg, new RecaptchaException(RecaptchaErrorCode.INVALID_ACTION, null, 2, null)), new m58(zzce.zzb, new RecaptchaException(RecaptchaErrorCode.INTERNAL_ERROR, null, 2, null)), new m58(zzce.zzj, new RecaptchaException(RecaptchaErrorCode.INVALID_TIMEOUT, null, 2, null)));
     }
 
     @Override // java.lang.Throwable
@@ -50,10 +50,10 @@ public final class zzcg extends Exception {
 
     public final RecaptchaException zzc() {
         zzcd zzcdVar = this.zzd;
-        if (dw5.a(zzcdVar, zzcd.zzI)) {
+        if (hx5.a(zzcdVar, zzcd.zzI)) {
             return new RecaptchaException(RecaptchaErrorCode.INVALID_TIMEOUT, null, 2, null);
         }
-        if (dw5.a(zzcdVar, zzcd.zzao)) {
+        if (hx5.a(zzcdVar, zzcd.zzao)) {
             return new RecaptchaException(RecaptchaErrorCode.NO_NETWORK_FOUND, null, 2, null);
         }
         RecaptchaException recaptchaException = (RecaptchaException) this.zzg.get(this.zzc);
@@ -64,7 +64,7 @@ public final class zzcg extends Exception {
         return this.zze;
     }
 
-    public /* synthetic */ zzcg(zzce zzceVar, zzcd zzcdVar, String str, Exception exc, int i, qc3 qc3Var) {
+    public /* synthetic */ zzcg(zzce zzceVar, zzcd zzcdVar, String str, Exception exc, int i, vc3 vc3Var) {
         this(zzceVar, zzcdVar, (i & 4) != 0 ? null : str, null);
     }
 }

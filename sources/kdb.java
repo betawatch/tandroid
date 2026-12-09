@@ -1,136 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.text.InputFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class kdb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final /* synthetic */ vdb j;
-
-    public kdb(int i, long j, vdb vdbVar) {
-        this.j = vdbVar;
-        this.a = i;
-        this.b = j;
-        this.c = j == uic.h(i).e();
-        d();
-    }
-
-    public final boolean a() {
-        return (this.c || this.j.h(this.b)) && this.f && this.h.size() < qh7.s1(this.a).n4.C.f();
-    }
-
-    public final pdb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return null;
-            }
-            pdb pdbVar = (pdb) arrayList.get(i2);
-            if (i == pdbVar.a) {
-                return pdbVar;
-            }
-            i2++;
-        }
-    }
-
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return -1;
-            }
-            if (i == ((pdb) arrayList.get(i2)).a) {
-                return i2;
-            }
-            i2++;
-        }
-    }
-
-    public final void d() {
-        if (this.e || this.f) {
-            return;
-        }
-        byte b = 1;
-        this.e = true;
-        boolean z = this.d;
-        long j = this.b;
-        int i = this.a;
-        if (z) {
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = qh7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new yt9(this, (byte) 12));
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class kdb {
+    public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, iwb iwbVar) {
+        int i = njc.t0;
+        Context context = eVar.getContext();
+        mz3 mz3Var = new mz3(iwbVar, context, true, false);
+        mz3Var.u1 = new wf(i, context, tL_messages_stickerSet);
+        if (eVar.visibleDialog != null) {
+            mz3Var.show();
         } else {
-            gk7 a0 = gk7.a0(i);
-            a0.a.b(new qu6((Object) a0, j, (Object) new ow8(this, b), (byte) 15));
+            eVar.showDialog(mz3Var);
         }
     }
 
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            pdb pdbVar = (pdb) obj;
-            hashMap.put(Integer.valueOf(pdbVar.a), pdbVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            pdb pdbVar2 = (pdb) hashMap.get(num);
-            if (pdbVar2 != null) {
-                arrayList3.add(pdbVar2);
+    public static void b(TLRPC.StickerSet stickerSet, iwb iwbVar, Context context, Runnable runnable) {
+        if (stickerSet != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+            String M0 = kh6.M0(2131744449, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = kh6.M0(2131744450, null);
+            alertDialog$Builder.j(kh6.M0(2131751556, null), new v7a(runnable, stickerSet));
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+            deVar.show();
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                lxb.X(textView, nwb.q7, iwbVar);
             }
         }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
     }
 
-    public final void f() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = qh7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((pdb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
-    }
-
-    public final void g(boolean z) {
-        int i = this.a;
-        gk7 a0 = gk7.a0(i);
-        ar3 ar3Var = a0.a;
-        long j = this.b;
-        ar3Var.b(new nj7(a0, j, this.h, (byte) 3));
+    public static void c(TLRPC.StickerSet stickerSet, iwb iwbVar, Context context, zkc zkcVar) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        boolean z = stickerSet != null;
+        String M0 = kh6.M0(z ? 2131751180 : 2131747997, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = kh6.M0(2131744454, null);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setPadding(bm.M(24.0f), 0, bm.M(20.0f), 0);
+        idb idbVar = new idb(context);
+        int i = nwb.j5;
+        lxb.X(idbVar, i, iwbVar);
+        idbVar.setInputType(16385);
+        idbVar.setTextSize(1, 16.0f);
+        lxb.X(idbVar, i, iwbVar);
+        lxb.l(idbVar, 36, nwb.mg, iwbVar);
+        lxb.l(idbVar, 35, nwb.L6, iwbVar);
+        idbVar.setSingleLine(true);
+        idbVar.setFocusable(true);
+        idbVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(50), new p52(idbVar, (byte) 2)});
+        lxb.F(idbVar, nwb.k6, nwb.l6, nwb.p7, iwbVar);
+        idbVar.setImeOptions(6);
+        idbVar.setBackground(null);
+        idbVar.requestFocus();
+        idbVar.setPadding(bm.M(kh6.a0 ? 28.0f : 0.0f), 0, bm.M(kh6.a0 ? 0.0f : 28.0f), 0);
+        frameLayout.addView(idbVar);
+        NumberTextView numberTextView = new NumberTextView(context);
+        numberTextView.setCenterAlign(true);
+        numberTextView.setTextSize(15);
+        numberTextView.a(50, false);
+        numberTextView.setTextColor(nwb.x0(null, nwb.B6, false));
+        numberTextView.setImportantForAccessibility(2);
+        frameLayout.addView(numberTextView, k1f.d(26, 20.0f, (kh6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
+        idbVar.addTextChangedListener(new jdb(numberTextView, idbVar));
         if (z) {
-            yt7.f(i).k(yt7.m3, Long.valueOf(j), this);
+            idbVar.setText(stickerSet.title);
+            idbVar.setSelection(stickerSet.title.length());
         }
+        alertDialog$Builder.n(frameLayout);
+        deVar.H = (byte) 4;
+        alertDialog$Builder.j(kh6.M0(z ? 2131751312 : 2131751711, null), new ug(idbVar, zkcVar, context, z));
+        alertDialog$Builder.g(kh6.M0(2131752563, null), new hoa(idbVar, (byte) 17));
+        de o = alertDialog$Builder.o();
+        o.k0 = false;
+        idbVar.setOnEditorActionListener(new ry9(o, (byte) 1));
     }
 }

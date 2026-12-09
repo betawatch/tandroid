@@ -1,107 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class qhd extends Fragment implements s76 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final jl8 a = new jl8();
+public final class qhd implements Runnable {
+    public static final ui0 c = new ui0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final pab b;
 
-    @Override // s76
-    public final void a(String str, o76 o76Var) {
-        this.a.a(str, o76Var);
+    public qhd(String str) {
+        o5f.f(str);
+        this.a = str;
+        this.b = new pab(null, (byte) 0);
     }
 
-    @Override // s76
-    public final o76 b(Class cls, String str) {
-        return (o76) cls.cast(((Map) this.a.b).get(str));
-    }
-
-    @Override // android.app.Fragment
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ui0 ui0Var = c;
+        Status status = Status.h;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
+            } else {
+                Log.e(ui0Var.b, ui0Var.b("Unable to revoke access!", new Object[0]));
+            }
+            ui0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(ui0Var.b, ui0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(ui0Var.b, ui0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
-    }
-
-    @Override // s76
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        jl8 jl8Var = this.a;
-        jl8Var.a = (byte) 5;
-        Iterator it = ((Map) jl8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).onDestroy();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        jl8 jl8Var = this.a;
-        jl8Var.a = (byte) 3;
-        Iterator it = ((Map) jl8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).onResume();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        jl8 jl8Var = this.a;
-        jl8Var.a = (byte) 2;
-        Iterator it = ((Map) jl8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).onStart();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        jl8 jl8Var = this.a;
-        jl8Var.a = (byte) 4;
-        Iterator it = ((Map) jl8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((o76) it.next()).onStop();
-        }
+        this.b.a(status);
     }
 }

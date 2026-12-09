@@ -1,49 +1,61 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tx0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vx0 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class tx0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ fy0 d;
 
-    public /* synthetic */ tx0(vx0 vx0Var, byte b) {
-        this.a = b;
-        this.b = vx0Var;
+    public tx0(fy0 fy0Var, boolean z, float f, float f2) {
+        this.d = fy0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vx0 vx0Var = this.b;
-        switch (b) {
-            case 0:
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                ay0 ay0Var = vx0Var.d;
-                toggleuseremojistatuspermission.bot = qh7.s1(ay0Var.I).o1(ay0Var.J);
-                toggleuseremojistatuspermission.enabled = false;
-                ConnectionsManager.getInstance(ay0Var.I).sendRequest(toggleuseremojistatuspermission, new ux0(vx0Var, (byte) 1));
-                break;
-            case 1:
-                ay0 ay0Var2 = vx0Var.d;
-                wr0.d(ay0Var2.getContext(), ay0Var2.I, ay0Var2.J).k(false, null);
-                break;
-            default:
-                ay0 ay0Var3 = vx0Var.d;
-                e S = LaunchActivity.S();
-                if (S != null && S.getParentLayout() != null) {
-                    fp5 parentLayout = S.getParentLayout();
-                    S.presentFragment(ProfileActivity.a3(ay0Var3.J));
-                    ul.h3(parentLayout, "botPermissionLocation");
-                    ay0Var3.m(true);
-                    break;
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        fy0 fy0Var = this.d;
+        xx0 xx0Var = fy0Var.E;
+        cy0 cy0Var = fy0Var.Y;
+        wx0 wx0Var = fy0Var.x;
+        fy0Var.j0 = false;
+        boolean z = this.a;
+        if (z) {
+            wx0Var.setForceOffsetY(-bm.M(24.0f));
+            wx0Var.setTopActionBarOffsetY(-bm.M(24.0f));
+            wx0Var.setSwipeOffsetY(0.0f);
+            f = fy0Var.i0;
+        } else {
+            fy0Var.I();
+            fy0Var.L();
+            float M = bm.M(24.0f);
+            float f2 = this.b;
+            wx0Var.setForceOffsetY(f2 - M);
+            wx0Var.setTopActionBarOffsetY(f2 - bm.M(24.0f));
+            wx0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - fy0Var.i0;
         }
+        fy0Var.h0 = f;
+        cy0Var.setAlpha(1.0f - f);
+        cy0Var.setTranslationY((-a.getCurrentActionBarHeight()) * fy0Var.h0);
+        fy0Var.o0.setAlpha(fy0Var.h0);
+        if (z) {
+            cy0Var.setVisibility(8);
+        }
+        wx0Var.setSwipeOffsetAnimationDisallowed(false);
+        wx0Var.setTranslationX(bm.U1(this.c, 0.0f, fy0Var.i0));
+        fy0Var.n0.setTranslationX(0.0f);
+        fy0Var.f.invalidate();
+        xx0Var.setViewPortHeightOffset(0.0f);
+        xx0Var.l(true, true);
+        fy0Var.H();
     }
 }

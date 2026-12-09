@@ -1,40 +1,23 @@
 // default package
 
-import android.os.Build;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class tb0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public final nl2 a;
+    public final HashMap b;
 
-    public tb0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str == null) {
-            i8d.i("Null model");
-            throw null;
-        }
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-        this.e = z;
-        this.f = i3;
-        if (str2 == null) {
-            i8d.i("Null manufacturer");
-            throw null;
-        }
-        if (str3 != null) {
-            return;
-        }
-        i8d.i("Null modelClass");
-        throw null;
+    public tb0(nl2 nl2Var, HashMap hashMap) {
+        this.a = nl2Var;
+        this.b = hashMap;
+    }
+
+    public final long a(su8 su8Var, long j, int i) {
+        long d = j - this.a.d();
+        ub0 ub0Var = (ub0) this.b.get(su8Var);
+        long j2 = ub0Var.a;
+        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), d), ub0Var.b);
     }
 
     public final boolean equals(Object obj) {
@@ -45,47 +28,14 @@ public final class tb0 {
             return false;
         }
         tb0 tb0Var = (tb0) obj;
-        if (this.a != tb0Var.a) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!str.equals(str) || this.b != tb0Var.b || this.c != tb0Var.c || this.d != tb0Var.d || this.e != tb0Var.e || this.f != tb0Var.f) {
-            return false;
-        }
-        String str2 = Build.MANUFACTURER;
-        if (!str2.equals(str2)) {
-            return false;
-        }
-        String str3 = Build.PRODUCT;
-        return str3.equals(str3);
+        return this.a.equals(tb0Var.a) && this.b.equals(tb0Var.b);
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
-        long j = this.c;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.d;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return f10.k(sb, Build.PRODUCT, "}");
+        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
     }
 }

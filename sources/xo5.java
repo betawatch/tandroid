@@ -1,14 +1,31 @@
 // default package
 
+import android.os.IBinder;
 import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface xo5 extends IInterface {
-    void C(to5 to5Var);
+public final class xo5 implements zo5, IInterface {
+    public final IBinder a;
 
-    void F(to5 to5Var);
+    public xo5(IBinder iBinder) {
+        this.a = iBinder;
+    }
 
-    PlaybackStateCompat h();
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

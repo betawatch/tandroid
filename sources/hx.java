@@ -1,42 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx implements ValueAnimator.AnimatorUpdateListener {
+public final class hx extends URLSpan {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kx b;
+    public final /* synthetic */ ix b;
 
-    public /* synthetic */ hx(kx kxVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hx(ix ixVar, String str, byte b) {
+        super(str);
         this.a = b;
-        this.b = kxVar;
+        this.b = ixVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
         byte b = this.a;
-        kx kxVar = this.b;
+        ix ixVar = this.b;
         switch (b) {
             case 0:
-                kxVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kxVar.c.invalidate();
-                kxVar.s();
-                kxVar.r();
-                break;
-            case 1:
-                kxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kxVar.A();
-                kxVar.s();
-                kxVar.r();
+                o oVar = ixVar.c;
+                String url = getURL();
+                jc6 jc6Var = oVar.b;
+                yw ywVar = oVar.d;
+                HashSet hashSet = o.d1;
+                oVar.O(url, null, jc6Var == null ? null : new su(oVar, ywVar, jc6Var));
                 break;
             default:
-                kxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!kxVar.n) {
-                    kxVar.A();
-                }
-                kxVar.s();
-                kxVar.r();
+                ixVar.c.O(getURL(), null, null);
                 break;
         }
     }

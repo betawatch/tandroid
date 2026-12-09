@@ -1,39 +1,23 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class yy4 {
-    public final List a;
-    public final boolean b;
+public final class yy4 extends y43 {
+    public final Context e;
+    public p43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final y33 i;
 
-    public yy4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            eg6.i("credentialOptions should not be empty");
-            throw null;
-        }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((l43) it.next()) instanceof az4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                eg6.i("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (l43 l43Var : this.a) {
-            }
-        }
+    public yy4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new y33(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

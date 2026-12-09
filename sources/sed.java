@@ -1,21 +1,33 @@
 // default package
 
-import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface sed {
-    void E0(int i);
+public final class sed extends oed {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ oed n;
+    public final /* synthetic */ ddd r;
 
-    void G1();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sed(ddd dddVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, oed oedVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = oedVar;
+        this.r = dddVar;
+    }
 
-    void a();
-
-    mh0 c(mh0 mh0Var);
-
-    boolean f1();
-
-    void h(Bundle bundle);
-
-    void q1(wu2 wu2Var, so soVar, boolean z);
+    @Override // oed
+    public final void b() {
+        synchronized (this.r.f) {
+            ddd dddVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            dddVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new yxa(dddVar, taskCompletionSource, (byte) 9));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            ddd.b(this.r, this.n);
+        }
+    }
 }

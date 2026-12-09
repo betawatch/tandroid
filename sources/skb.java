@@ -1,25 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class skb implements s16 {
-    public static final skb a = new skb();
-    public static final lt8 b = new lt8("kotlin.String", kt8.f);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    @Override // s16
-    public final void b(f40 f40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        f40Var.k(str);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class skb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ikb b;
+
+    public /* synthetic */ skb(ikb ikbVar, byte b) {
+        this.a = b;
+        this.b = ikbVar;
     }
 
-    @Override // s16
-    public final Object c(ktf ktfVar) {
-        return ktfVar.m();
-    }
-
-    @Override // s16
-    public final tfa d() {
-        return b;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ikb ikbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                zkb zkbVar = ikbVar.b;
+                nm9 nm9Var = zkbVar.u1;
+                if (nm9Var != null) {
+                    nm9Var.b();
+                    zkbVar.w.removeView(zkbVar.u1);
+                }
+                zkbVar.u1 = null;
+                zkbVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                nm9 nm9Var2 = ikbVar.b.u1;
+                if (nm9Var2 != null) {
+                    nm9Var2.a(true);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,80 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ebc extends ao {
-    public final Paint s;
-    public final ab6 w;
-    public final /* synthetic */ gbc x;
+public final class ebc implements uo3 {
+    public final /* synthetic */ Integer a;
+    public final /* synthetic */ pa7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ebc(gbc gbcVar, Context context) {
-        super(context, false, false, false);
-        this.x = gbcVar;
-        this.s = new Paint(1);
-        this.w = new ab6();
+    public ebc(Integer num, pa7 pa7Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = pa7Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
-    @Override // ao, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (fg6.a0) {
-            rectF = ul.P;
-            rectF.set(getWidth() - d(), (getHeight() - ul.M(18.0f)) / 2.0f, getWidth(), (ul.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = ul.P;
-            rectF.set(0.0f, (getHeight() - ul.M(18.0f)) / 2.0f, d(), (ul.M(18.0f) + getHeight()) / 2.0f);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // uo3
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = gbc.U;
+            Integer num = this.a;
+            hashMap.remove(num);
+            gbc.T.remove(num);
         }
-        jbc jbcVar = this.x.n;
-        int i = svb.Ej;
-        String[] strArr = jbc.N1;
-        int r1 = svb.r1(0.1175f, svb.w0(i, jbcVar.H0));
-        Paint paint = this.s;
-        paint.setColor(r1);
-        canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
+        pa7 pa7Var = this.b;
+        if (str == null) {
+            gbc.r(pa7Var);
+            return;
         }
-        super.onDraw(canvas);
+        TLRPC.Message message = pa7Var.k;
+        if (z) {
+            bm.g3(new bf(pa7Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        message.voiceTranscription = str;
+        message.voiceTranscriptionWords = iArr;
+        message.voiceTranscriptionLocal = true;
+        message.voiceTranscriptionFinal = false;
+        message.voiceTranscriptionOpen = true;
+        gbc.u(pa7Var);
+        dv7.f(this.c).k(dv7.C1, pa7Var, null, null, Boolean.TRUE, Boolean.FALSE);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        jbc jbcVar = this.x.n;
-        int action = motionEvent.getAction();
-        ab6 ab6Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
+    public final void b(boolean z, String str, long j, long j2) {
+        rd1 rd1Var;
+        pa7 pa7Var = this.b;
+        Integer valueOf = Integer.valueOf(gbc.v(pa7Var));
+        if (!z) {
+            gbc.q(valueOf);
+            return;
+        }
+        if (gbc.T.containsKey(valueOf)) {
+            gbc.V.put(valueOf, pa7Var);
+            rd1 rd1Var2 = gbc.W;
+            if (rd1Var2 == null) {
+                e S = LaunchActivity.S();
+                if (S == null || S.getContext() == null) {
+                    return;
                 }
-                ab6Var.e(true);
-                invalidate();
+                rd1 rd1Var3 = new rd1(S, str, new mta((byte) 12));
+                gbc.W = rd1Var3;
+                rd1Var = rd1Var3;
+            } else {
+                rd1Var = rd1Var2;
             }
-            return super.onTouchEvent(motionEvent);
+            rd1Var.h(j, j2, true);
         }
-        String[] strArr = jbc.N1;
-        eb6 eb6Var = new eb6(null, jbcVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-        eb6Var.d(svb.r1(0.1175f, svb.w0(svb.Ej, jbcVar.H0)));
-        ta6 b = eb6Var.b();
-        if (fg6.a0) {
-            rectF = ul.P;
-            rectF.set(getWidth() - d(), (getHeight() - ul.M(18.0f)) / 2.0f, getWidth(), (ul.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = ul.P;
-            rectF.set(0.0f, (getHeight() - ul.M(18.0f)) / 2.0f, d(), (ul.M(18.0f) + getHeight()) / 2.0f);
-        }
-        b.addRect(rectF, Path.Direction.CW);
-        ab6Var.a(eb6Var, null);
-        invalidate();
-        return true;
     }
 }

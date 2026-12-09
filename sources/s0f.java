@@ -1,41 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class s0f implements f7f {
-    public static final s0f b = new s0f(0);
-    public final /* synthetic */ byte a;
+public abstract class s0f extends zcd implements IInterface {
+    public final int b;
 
-    public /* synthetic */ s0f(byte b2) {
-        this.a = b2;
+    public s0f(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        o5f.b(bArr.length == 25);
+        this.b = Arrays.hashCode(bArr);
     }
 
-    @Override // f7f
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return p0f.class.isAssignableFrom(cls);
-            default:
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            w47.b(e);
+            return null;
+        }
+    }
+
+    public abstract byte[] T();
+
+    @Override // zcd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            uy7 uy7Var = new uy7(T());
+            parcel2.writeNoException();
+            iud.b(parcel2, uy7Var);
+            return true;
+        }
+        if (i != 2) {
+            return false;
+        }
+        parcel2.writeNoException();
+        parcel2.writeInt(this.b);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof s0f) {
+            try {
+                s0f s0fVar = (s0f) obj;
+                if (s0fVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) uy7.U(new uy7(s0fVar.T())));
+                }
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
                 return false;
+            }
         }
+        return false;
     }
 
-    @Override // f7f
-    public final u9f zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!p0f.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (u9f) p0f.f(cls.asSubclass(p0f.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final int hashCode() {
+        return this.b;
     }
 }

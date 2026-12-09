@@ -1,20 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class g9c {
-    public int a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public or4 g;
-    public boolean h;
-    public j9c[] i;
-    public int j;
-    public at5 k;
-    public at5 l;
-    public boolean m;
-    public int n;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g9c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x9c b;
+
+    public /* synthetic */ g9c(x9c x9cVar, byte b) {
+        this.a = b;
+        this.b = x9cVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x9c x9cVar = this.b;
+        switch (b) {
+            case 0:
+                if (x9cVar.i()) {
+                    x9cVar.j();
+                    break;
+                }
+                break;
+            default:
+                n9c n9cVar = x9cVar.K;
+                n9cVar.G1(true);
+                l9c l9cVar = x9cVar.y;
+                l9cVar.G1(true);
+                x9cVar.N.a(true, true);
+                bm.Y3(l9cVar);
+                bm.Y3(n9cVar);
+                break;
+        }
+    }
 }

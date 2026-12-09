@@ -1,58 +1,74 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sh4 implements td, sd9 {
+public final class sh4 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vi4 b;
+    public boolean b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ sh4(vi4 vi4Var, byte b) {
+    public /* synthetic */ sh4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = vi4Var;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // sd9
-    public final boolean d(int i, View view) {
-        vi4 vi4Var = this.b;
-        mi4 mi4Var = (mi4) vi4Var.Q.get(i);
-        if (mi4Var == null || !(view instanceof ric)) {
-            return false;
-        }
-        ric ricVar = (ric) view;
-        vi4Var.B0(mi4Var, ricVar.getName(), ricVar.getCurrentObject(), mi4Var.g);
-        return true;
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        vi4 vi4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
         switch (b) {
             case 0:
-                vi4Var.w0();
-                break;
-            case 1:
-            default:
-                vi4Var.finishFragment();
-                break;
-            case 2:
-                wd wdVar2 = null;
-                if (vi4Var.getParentActivity() != null) {
-                    wd wdVar3 = new wd(3, null, vi4Var.getParentActivity());
-                    wdVar3.j0 = false;
-                    wdVar3.show();
-                    wdVar2 = wdVar3;
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    break;
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = vi4Var.r.a;
-                vi4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new vy3(vi4Var, wdVar2, (byte) 2));
                 break;
-            case 3:
-                vi4Var.w0();
+            default:
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

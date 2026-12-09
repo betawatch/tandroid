@@ -1,47 +1,41 @@
 // default package
 
-import android.view.View;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fc3 implements pc6, sd9, nd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fc3 {
+    public final String a;
+    public final ur4 b;
+    public final ur4 c;
+    public final byte d;
+    public final int e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fc3(ik ikVar, int i, wm8 wm8Var, wm8 wm8Var2) {
-        this.b = ikVar;
-        this.a = i;
+    public fc3(String str, ur4 ur4Var, ur4 ur4Var2, int i, int i2) {
+        p5f.f(i == 0 || i2 == 0);
+        p5f.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        ur4Var.getClass();
+        this.b = ur4Var;
+        ur4Var2.getClass();
+        this.c = ur4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // sd9
-    public final boolean d(int i, View view) {
-        hb9 hb9Var;
-        ib9 ib9Var = (ib9) this.b;
-        if (this.a == 5 || (hb9Var = ib9Var.h0) == null || !(view instanceof gb9)) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || fc3.class != obj.getClass()) {
             return false;
         }
-        hb9Var.p(ib9Var, ((gb9) view).e, true, false);
-        return true;
+        fc3 fc3Var = (fc3) obj;
+        return this.d == fc3Var.d && this.e == fc3Var.e && this.a.equals(fc3Var.a) && this.b.equals(fc3Var.b) && this.c.equals(fc3Var.c);
     }
 
-    @Override // pc6
-    public final void invoke(Object obj) {
-        ik ikVar = (ik) this.b;
-        jk jkVar = (jk) obj;
-        jkVar.getClass();
-        jkVar.y(ikVar, this.a);
-    }
-
-    @Override // nd9
-    public final int run() {
-        jwa jwaVar = (jwa) this.b;
-        return jwaVar.a.H1(this.a);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fc3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    public final int hashCode() {
+        return this.c.hashCode() + ((this.b.hashCode() + lu2.i((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
     }
 }

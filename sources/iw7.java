@@ -1,33 +1,81 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.NotificationsSettingsActivity;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iw7 implements rd9, td {
-    public final /* synthetic */ NotificationsSettingsActivity a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class iw7 {
+    public static String d;
+    public static hw7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public /* synthetic */ iw7(NotificationsSettingsActivity notificationsSettingsActivity) {
-        this.a = notificationsSettingsActivity;
+    public iw7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override // rd9
-    public final void c(float f, float f2, int i, View view) {
-        this.a.z0(f, i, view);
+    public static iw7 c(Context context) {
+        return new iw7(context);
     }
 
-    @Override // rd9
-    public final boolean o0(View view) {
-        return false;
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return ti0.a(this.b);
+        }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        this.a.B0();
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
     }
 
-    @Override // rd9
-    public final void Q(View view, float f, float f2) {
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
+            return;
+        }
+        ew7 ew7Var = new ew7(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            hw7 hw7Var = g;
+            if (hw7Var == null) {
+                hw7Var = new hw7(this.a.getApplicationContext());
+                g = hw7Var;
+            }
+            hw7Var.b.obtainMessage(0, ew7Var).sendToTarget();
+        }
+        this.b.cancel(str, i);
     }
 }

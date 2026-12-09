@@ -1,27 +1,37 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class yw5 extends ue9 {
-    public final /* synthetic */ l96 a;
-    public final /* synthetic */ lx5 b;
+public final class yw5 {
+    public final int a;
+    public final int b;
 
-    public yw5(lx5 lx5Var, l96 l96Var) {
-        this.b = lx5Var;
-        this.a = l96Var;
+    public yw5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        lx5 lx5Var = this.b;
-        lx5Var.D0();
-        if (!lx5Var.H1 || lx5Var.G1) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (lx5Var.I1 - this.a.M0() < 10) {
-            lx5Var.z0();
+        if (obj != null && yw5.class == obj.getClass()) {
+            yw5 yw5Var = (yw5) obj;
+            if (this.a == yw5Var.a && this.b == yw5Var.b) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return op9.l(sb, this.b, ")");
     }
 }

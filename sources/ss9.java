@@ -1,58 +1,173 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.text.Layout;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class ss9 implements dub {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ TL_iv.pageTableCell e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ss9 extends rs9 {
+    public xo3 f0;
+    public e61 g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public float l0;
+    public int m0;
+    public final Drawable n0;
+    public int o0;
 
-    public ss9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    public ss9(bt9 bt9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
+        super(bt9Var, rect, i, spannableStringBuilder);
+        this.n0 = k10.e(a.b, R.drawable.arrow_more);
+        boolean z = pageblockblockquote.collapsed;
+        this.j0 = z;
+        this.k0 = z;
     }
 
-    @Override // dub
-    public final Layout a() {
-        return this.a;
+    @Override // xr9
+    public final float A() {
+        e61 e61Var = this.g0;
+        if (e61Var != null) {
+            return e61Var.a(0.01f);
+        }
+        return 1.0f;
     }
 
-    @Override // dub
-    public final Rect c() {
-        return null;
+    @Override // rs9, xr9
+    public final int J() {
+        if (!this.j0) {
+            return super.J();
+        }
+        Rect rect = this.b;
+        return (int) Math.min((this.Z.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.c0 + rect.bottom, super.J());
     }
 
-    @Override // dub
-    public final CharSequence getPrefix() {
-        return null;
+    @Override // rs9, xr9
+    public final void X(Canvas canvas) {
+        e61 e61Var = this.g0;
+        float a = e61Var != null ? e61Var.a(0.01f) : 1.0f;
+        int i = this.c;
+        if (a != 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
+        }
+        boolean z = this.l0 > 0.0f;
+        int i2 = (this.m0 - this.b.bottom) - this.d0;
+        canvas.save();
+        canvas.clipRect(0, 0, i, i2);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
+        }
+        super.X(canvas);
+        if (z) {
+            if (this.f0 == null) {
+                this.f0 = new xo3((byte) 8);
+            }
+            RectF rectF = bm.P;
+            rectF.set(0.0f, i2 - bm.M(24.0f), i, i2 + 1);
+            this.f0.r(canvas, rectF, 3, this.l0);
+            canvas.restore();
+        }
+        canvas.restore();
+        bt9 bt9Var = this.a;
+        int h = bt9Var.y.h();
+        int i3 = this.o0;
+        Drawable drawable = this.n0;
+        if (h != i3) {
+            int h2 = bt9Var.y.h();
+            this.o0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        mt3.e(this.n0, bt9Var.C - bm.M(24.0f), bm.M(8.0f) + ((i2 - bm.M(16.0f)) - bm.M(2.0f)), bm.M(16.0f), bm.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(bm.X1(this.l0, dv7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+        if (a != 1.0f) {
+            canvas.restore();
+        }
     }
 
-    @Override // dub
-    public final int getRow() {
-        return this.d;
+    @Override // rs9, xr9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.i0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.i0 = false;
+            }
+            return super.Z(motionEvent);
+        }
+        bt9 bt9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.i0 = Z;
+            if (!Z) {
+                this.h0 = true;
+                e61 e61Var = this.g0;
+                if (e61Var == null && (view = bt9Var.Q) != null) {
+                    e61Var = new e61(view);
+                    this.g0 = e61Var;
+                }
+                if (e61Var != null) {
+                    e61Var.c(true);
+                    return true;
+                }
+            }
+        } else {
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.h0 = false;
+                    e61 e61Var2 = this.g0;
+                    if (e61Var2 != null) {
+                        e61Var2.c(false);
+                    }
+                }
+                return this.h0;
+            }
+            if (!this.h0) {
+                return false;
+            }
+            this.h0 = false;
+            e61 e61Var3 = this.g0;
+            if (e61Var3 != null) {
+                e61Var3.c(false);
+            }
+            View view2 = bt9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            bt9Var.W();
+            this.j0 = !this.j0;
+            bt9Var.u = true;
+            bt9Var.P();
+            View view3 = bt9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            vd2 vd2Var = bt9Var.E;
+            pd2 pd2Var = bt9Var.F;
+            if (vd2Var != null && pd2Var != null) {
+                pd2Var.u1(vd2Var, true, true);
+            }
+        }
+        return true;
     }
 
-    @Override // dub
-    public final CharSequence getText() {
-        return sqb.h(this.e);
-    }
-
-    @Override // dub
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // dub
-    public final int getY() {
-        return this.c;
+    @Override // xr9
+    public final void e0() {
+        super.e0();
+        this.k0 = this.j0;
     }
 }

@@ -1,29 +1,24 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ja9 extends ue9 {
-    public final /* synthetic */ l96 a;
-    public final /* synthetic */ pa9 b;
+public final class ja9 extends ImageReceiver {
+    public final /* synthetic */ la9 K1;
 
-    public ja9(pa9 pa9Var, l96 l96Var) {
-        this.b = pa9Var;
-        this.a = l96Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ja9(la9 la9Var) {
+        super(null);
+        this.K1 = la9Var;
     }
 
-    @Override // ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        pa9 pa9Var = this.b;
-        if (pa9Var.x && pa9Var.y && !pa9Var.w) {
-            int M0 = this.a.M0();
-            int b = pa9Var.f.b() - 1;
-            loadCount = pa9Var.getLoadCount();
-            if (M0 >= b - loadCount) {
-                pa9Var.c();
-            }
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.K1.c();
         }
+        return super.h0(drawable, str, i, z, i2);
     }
 }

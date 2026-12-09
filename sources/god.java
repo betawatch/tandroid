@@ -1,21 +1,34 @@
 // default package
 
-import android.os.SystemClock;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class god {
-    public static final snd a;
+public final class god extends c4 {
+    public static final Parcelable.Creator<god> CREATOR = new ind((byte) 7);
+    public final String a;
 
-    static {
-        snd sndVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            sndVar = new snd((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            sndVar = new snd((byte) 1);
+    public god(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof god) {
+            return m4f.a(this.a, ((god) obj).a);
         }
-        a = sndVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.s(parcel, r);
     }
 }

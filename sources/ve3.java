@@ -1,33 +1,202 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.io.EOFException;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ve3 extends t74 {
-    public static final ve3 d;
-    public vz2 c;
+public final class ve3 implements ez7 {
+    public final dz7 a;
+    public final long b;
+    public final long c;
+    public final ilb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    static {
-        int i = qrb.c;
-        int i2 = qrb.d;
-        long j = qrb.e;
-        String str = qrb.a;
-        ve3 ve3Var = new ve3();
-        ve3Var.c = new vz2(i, j, str, i2);
-        d = ve3Var;
+    public ve3(ilb ilbVar, long j, long j2, long j3, long j4, boolean z) {
+        p5f.f(j >= 0 && j2 > j);
+        this.d = ilbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 == j2 - j || z) {
+            this.f = j4;
+            this.e = (byte) 4;
+        } else {
+            this.e = (byte) 0;
+        }
+        this.a = new dz7();
     }
 
-    @Override // rz2
-    public final void c(oz2 oz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
+    @Override // ez7
+    public final w6a C() {
+        if (this.f != 0) {
+            return new ue3(this);
+        }
+        return null;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    @Override // ez7
+    public final void f0(long j) {
+        this.n = wkc.j(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 
-    @Override // rz2
-    public final String toString() {
-        return "Dispatchers.Default";
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    @Override // ez7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long o(md3 md3Var) {
+        long j;
+        dz7 dz7Var;
+        ?? r14;
+        long j2;
+        long j3;
+        dz7 dz7Var2;
+        long j4;
+        long j5;
+        byte b = this.e;
+        long j6 = this.c;
+        dz7 dz7Var3 = this.a;
+        if (b == 0) {
+            j = 0;
+            dz7Var = dz7Var3;
+            long j7 = md3Var.d;
+            this.h = j7;
+            this.e = (byte) 1;
+            long j8 = j6 - 65307;
+            if (j8 > j7) {
+                return j8;
+            }
+            r14 = 0;
+        } else if (b != 1) {
+            if (b == 2) {
+                long j9 = this.r;
+                long j10 = this.s;
+                if (j9 == j10) {
+                    dz7Var2 = dz7Var3;
+                    j5 = -1;
+                    j4 = -1;
+                } else {
+                    long j11 = md3Var.d;
+                    if (dz7Var3.b(md3Var, j10)) {
+                        dz7Var3.a(md3Var, false);
+                        md3Var.f = 0;
+                        long j12 = this.n;
+                        long j13 = dz7Var3.b;
+                        long j14 = j12 - j13;
+                        j3 = 2;
+                        int i = dz7Var3.d + dz7Var3.e;
+                        if (0 > j14 || j14 >= 72000) {
+                            if (j14 < 0) {
+                                this.s = j11;
+                                this.x = j13;
+                            } else {
+                                this.r = md3Var.d + i;
+                                this.w = j13;
+                            }
+                            long j15 = this.s;
+                            long j16 = this.r;
+                            if (j15 - j16 < 100000) {
+                                this.s = j16;
+                                dz7Var2 = dz7Var3;
+                                j4 = -1;
+                                j5 = j16;
+                            } else {
+                                dz7Var2 = dz7Var3;
+                                j4 = -1;
+                                j5 = wkc.j((((j15 - j16) * j14) / (this.x - this.w)) + (md3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
+                            }
+                        } else {
+                            dz7Var2 = dz7Var3;
+                            j5 = -1;
+                            j4 = -1;
+                        }
+                        if (j5 == j4) {
+                            return j5;
+                        }
+                        this.e = (byte) 3;
+                    } else {
+                        j5 = this.r;
+                        if (j5 == j11) {
+                            hu3.d("No ogg page can be found.");
+                            return 0L;
+                        }
+                        dz7Var2 = dz7Var3;
+                        j4 = -1;
+                    }
+                }
+                j3 = 2;
+                if (j5 == j4) {
+                }
+            } else {
+                if (b != 3) {
+                    if (b == 4) {
+                        return -1L;
+                    }
+                    bqb.b();
+                    return 0L;
+                }
+                dz7Var2 = dz7Var3;
+                j4 = -1;
+                j3 = 2;
+            }
+            dz7 dz7Var4 = dz7Var2;
+            long j17 = j4;
+            while (true) {
+                dz7Var4.b(md3Var, j17);
+                dz7Var4.a(md3Var, false);
+                if (dz7Var4.b > this.n) {
+                    md3Var.f = 0;
+                    this.e = (byte) 4;
+                    return -(this.w + j3);
+                }
+                md3Var.l(dz7Var4.d + dz7Var4.e, false);
+                this.r = md3Var.d;
+                this.w = dz7Var4.b;
+                j17 = -1;
+            }
+        } else {
+            j = 0;
+            dz7Var = dz7Var3;
+            r14 = 0;
+        }
+        dz7Var.a = r14;
+        dz7Var.b = j;
+        dz7Var.c = r14;
+        dz7Var.d = r14;
+        dz7Var.e = r14;
+        if (!dz7Var.b(md3Var, -1L)) {
+            throw new EOFException();
+        }
+        dz7Var.a(md3Var, r14);
+        md3Var.l(dz7Var.d + dz7Var.e, r14);
+        while (true) {
+            j2 = dz7Var.b;
+            if ((dz7Var.a & 4) == 4 || !dz7Var.b(md3Var, -1L) || md3Var.d >= j6 || !dz7Var.a(md3Var, true)) {
+                break;
+            }
+            try {
+                md3Var.l(dz7Var.d + dz7Var.e, false);
+            } catch (EOFException unused) {
+            }
+        }
+        this.f = j2;
+        this.e = (byte) 4;
+        return this.h;
     }
 }

@@ -1,331 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class wo6 {
-    public final uo3 a;
+public abstract class wo6 {
+    public static final yj5 a;
 
-    public wo6(jbd jbdVar, lbd lbdVar, fr8 fr8Var) {
-        this.a = new uo3((Object) jbdVar, (Object) lbdVar, (Object) fr8Var, (byte) 16);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0127  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0142  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x014b  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0166  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x019a  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x01b2  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x01c0  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x01c8  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x01d5  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x01e1  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01ed  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x01f5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(uo3 uo3Var, Object obj, Object obj2) {
-        int i;
-        int size;
-        int h;
-        lbd lbdVar;
-        int size2;
-        int h2;
-        jbd jbdVar = (jbd) uo3Var.b;
-        int i2 = zd4.c;
-        int i3 = 1;
-        int g = sm2.g(1);
-        kbd kbdVar = nbd.d;
-        if (jbdVar == kbdVar) {
-            g <<= 1;
+    static {
+        Object obj;
+        int i = ppb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-        switch (jbdVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                int i4 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                    g2 <<= 1;
+        try {
+            Iterator it = Arrays.asList(new xk()).iterator();
+            it.getClass();
+            Iterator it2 = kga.a(new rv2(new lga(it, (byte) 1))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((xk) next).getClass();
+                    do {
+                        ((xk) it2.next()).getClass();
+                    } while (it2.hasNext());
                 }
-                switch (lbdVar.ordinal()) {
-                    case 0:
-                        ((Double) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 1:
-                        ((Float) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 2:
-                        i3 = sm2.i(((Long) obj2).longValue());
-                        break;
-                    case 3:
-                        i3 = sm2.i(((Long) obj2).longValue());
-                        break;
-                    case 4:
-                        i3 = sm2.i(((Integer) obj2).intValue());
-                        break;
-                    case 5:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 6:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 7:
-                        ((Boolean) obj2).getClass();
-                        break;
-                    case 8:
-                        if (obj2 instanceof r61) {
-                            size2 = ((r61) obj2).size();
-                            h2 = sm2.h(size2);
-                            i3 = h2 + size2;
-                            break;
-                        } else {
-                            i3 = sm2.f((String) obj2);
-                        }
-                    case 9:
-                        i3 = ((hy4) ((p3) obj2)).a(null);
-                        break;
-                    case 10:
-                        size2 = ((hy4) ((p3) obj2)).a(null);
-                        h2 = sm2.h(size2);
-                        i3 = h2 + size2;
-                        break;
-                    case 11:
-                        if (obj2 instanceof r61) {
-                            size2 = ((r61) obj2).size();
-                            h2 = sm2.h(size2);
-                        } else {
-                            size2 = ((byte[]) obj2).length;
-                            h2 = sm2.h(size2);
-                        }
-                        i3 = h2 + size2;
-                        break;
-                    case 12:
-                        i3 = sm2.h(((Integer) obj2).intValue());
-                        break;
-                    case 13:
-                        i3 = sm2.i(((Integer) obj2).intValue());
-                        break;
-                    case 14:
-                        ((Integer) obj2).getClass();
-                        i3 = 4;
-                        break;
-                    case 15:
-                        ((Long) obj2).getClass();
-                        i3 = 8;
-                        break;
-                    case 16:
-                        int intValue = ((Integer) obj2).intValue();
-                        i3 = sm2.h((intValue << 1) ^ (intValue >> 31));
-                        break;
-                    case 17:
-                        long longValue = ((Long) obj2).longValue();
-                        i3 = sm2.i((longValue << 1) ^ (longValue >> 63));
-                        break;
-                    default:
-                        ql4.i("There is no way to get here, but the compiler thinks otherwise.");
-                        break;
-                }
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                int i42 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 2:
-                i = sm2.i(((Long) obj).longValue());
-                int i422 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 3:
-                i = sm2.i(((Long) obj).longValue());
-                int i4222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 4:
-                i = sm2.i(((Integer) obj).intValue());
-                int i42222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                int i422222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 7:
-                ((Boolean) obj).getClass();
-                i = 1;
-                int i42222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 8:
-                if (obj instanceof r61) {
-                    size = ((r61) obj).size();
-                    h = sm2.h(size);
-                    i = size + h;
-                    int i422222222 = i + g;
-                    lbdVar = (lbd) uo3Var.c;
-                    int g222222222 = sm2.g(2);
-                    if (lbdVar == kbdVar) {
-                    }
-                    switch (lbdVar.ordinal()) {
-                    }
-                } else {
-                    i = sm2.f((String) obj);
-                    int i4222222222 = i + g;
-                    lbdVar = (lbd) uo3Var.c;
-                    int g2222222222 = sm2.g(2);
-                    if (lbdVar == kbdVar) {
-                    }
-                    switch (lbdVar.ordinal()) {
-                    }
-                }
-            case 9:
-                i = ((hy4) ((p3) obj)).a(null);
-                int i42222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 10:
-                size = ((hy4) ((p3) obj)).a(null);
-                h = sm2.h(size);
-                i = size + h;
-                int i422222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 11:
-                if (obj instanceof r61) {
-                    size = ((r61) obj).size();
-                    h = sm2.h(size);
-                } else {
-                    size = ((byte[]) obj).length;
-                    h = sm2.h(size);
-                }
-                i = size + h;
-                int i4222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 12:
-                i = sm2.h(((Integer) obj).intValue());
-                int i42222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 13:
-                i = sm2.i(((Integer) obj).intValue());
-                int i422222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g222222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                int i4222222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2222222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                int i42222222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g22222222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 16:
-                int intValue2 = ((Integer) obj).intValue();
-                i = sm2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                int i422222222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g222222222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            case 17:
-                long longValue2 = ((Long) obj).longValue();
-                i = sm2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                int i4222222222222222222 = i + g;
-                lbdVar = (lbd) uo3Var.c;
-                int g2222222222222222222 = sm2.g(2);
-                if (lbdVar == kbdVar) {
-                }
-                switch (lbdVar.ordinal()) {
-                }
-            default:
-                ql4.i("There is no way to get here, but the compiler thinks otherwise.");
-                break;
+                obj = next;
+            } else {
+                obj = null;
+            }
+            if (((xk) obj) == null) {
+                bqb.d("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
+            }
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new yj5(zj5.a(mainLooper), false);
+            } else {
+                bqb.d("The main looper is not available");
+            }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-        return 0;
     }
 }

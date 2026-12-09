@@ -1,29 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class pe0 implements Parcelable {
-    public static final Parcelable.Creator<pe0> CREATOR = new k41((byte) 5);
-    public final ArrayList a;
-    public final ArrayList b;
+public final class pe0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    public pe0(Parcel parcel) {
-        this.a = parcel.createStringArrayList();
-        this.b = parcel.createTypedArrayList(oe0.CREATOR);
+    public pe0(BackEvent backEvent) {
+        yo yoVar = yo.a;
+        float d = yoVar.d(backEvent);
+        float e = yoVar.e(backEvent);
+        float b = yoVar.b(backEvent);
+        int c = yoVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeTypedList(this.b);
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

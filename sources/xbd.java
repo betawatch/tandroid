@@ -1,43 +1,6 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class xbd {
-    public static final xbd c;
-    public static final xbd d;
-    public static final xbd e;
-    public static final xbd f;
-    public static final /* synthetic */ xbd[] h;
-    public static final /* synthetic */ p64 n;
-    public final char a;
-    public final char b;
-
-    static {
-        xbd xbdVar = new xbd("OBJ", 0, '{', '}');
-        c = xbdVar;
-        xbd xbdVar2 = new xbd("LIST", 1, '[', ']');
-        d = xbdVar2;
-        xbd xbdVar3 = new xbd("MAP", 2, '{', '}');
-        e = xbdVar3;
-        xbd xbdVar4 = new xbd("POLY_OBJ", 3, '[', ']');
-        f = xbdVar4;
-        xbd[] xbdVarArr = {xbdVar, xbdVar2, xbdVar3, xbdVar4};
-        h = xbdVarArr;
-        n = new p64(xbdVarArr);
-    }
-
-    public xbd(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
-    }
-
-    public static xbd valueOf(String str) {
-        return (xbd) Enum.valueOf(xbd.class, str);
-    }
-
-    public static xbd[] values() {
-        return (xbd[]) h.clone();
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public interface xbd {
 }

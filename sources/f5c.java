@@ -1,36 +1,29 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class f5c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public wub d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - ul.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public enum f5c extends g5c {
+    public f5c() {
+        super("EndTagOpen", 8);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        boolean j = ul1Var.j();
+        b3c b3cVar = g5c.a;
+        if (j) {
+            q2cVar.l(this);
+            q2cVar.h("</");
+            q2cVar.c = b3cVar;
+        } else if (ul1Var.o()) {
+            q2cVar.d(false);
+            q2cVar.c = g5c.r;
+        } else if (ul1Var.m('>')) {
+            q2cVar.m(this);
+            q2cVar.a(b3cVar);
+        } else {
+            q2cVar.m(this);
+            q2cVar.a(g5c.g0);
+        }
     }
 }

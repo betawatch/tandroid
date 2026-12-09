@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class j82 extends ee3 {
-    public final /* synthetic */ t82 F;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public j82(t82 t82Var) {
-        this.F = t82Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j82 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ glc b;
+
+    public /* synthetic */ j82(glc glcVar, byte b) {
+        this.a = b;
+        this.b = glcVar;
     }
 
-    @Override // ee3
-    public final void P(ef9 ef9Var) {
-        if (ef9Var.b() == 0) {
-            t82 t82Var = this.F;
-            t82Var.d.q1(t82Var, 0);
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        glc glcVar = this.b;
+        switch (b) {
+            case 0:
+                glcVar.a(new fp8((String) obj));
+                break;
+            case 1:
+                e4d e4dVar = (e4d) obj;
+                if (e4dVar != null) {
+                    glcVar.a(e4dVar);
+                    break;
+                }
+                break;
+            case 2:
+                String str = (String) obj;
+                ma5.m("disconnect session", str);
+                glcVar.a(str);
+                break;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                glcVar.a(Boolean.valueOf(z));
+                break;
+            case 4:
+                glcVar.a((TL_stars.StarGift) obj);
+                break;
+            default:
+                glcVar.a((Boolean) obj);
+                break;
         }
     }
 }

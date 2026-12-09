@@ -1,35 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class d36 extends s18 {
-    private Path p3;
-    public final /* synthetic */ zi8 q3;
+public final class d36 extends FrameLayout implements fwb {
+    public final qua a;
+    public final rd0 b;
+    public boolean c;
+    public int d;
+    public final /* synthetic */ e36 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d36(zi8 zi8Var, Context context) {
+    public d36(e36 e36Var, Context context) {
         super(context);
-        this.q3 = zi8Var;
-        this.p3 = new Path();
+        this.e = e36Var;
+        int i = nwb.i6;
+        this.d = nwb.x0(null, i, false);
+        qua quaVar = new qua(context);
+        this.a = quaVar;
+        quaVar.setTextSize(16);
+        quaVar.setEllipsizeByGradient(true);
+        quaVar.setRightPadding(bm.M(68.0f));
+        lxb.W(quaVar, nwb.j5, null);
+        addView(quaVar, k1f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
+        rd0 rd0Var = new rd0(context, false);
+        this.b = rd0Var;
+        rd0Var.a.a = true;
+        rd0Var.setStyle(11);
+        rd0Var.setAvatarsTextSize(bm.M(22.0f));
+        addView(rd0Var, k1f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        setBackground(nwb.Y(nwb.x0(null, i, false), 0, 4));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.q3.getBarView();
-        RectF rectF = ul.P;
-        rectF.set(ul.W1(r0.n1, barView.getLeft() - getLeft(), 0), ul.W1(r0.n1, barView.getTop() - getTop(), 0), ul.W1(r0.n1, barView.getRight() - getLeft(), getWidth()), ul.W1(r0.n1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, ul.M(32.0f), ul.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.c = true;
+        qua quaVar = this.a;
+        quaVar.setVisibility(8);
+        super.onMeasure(i, i2);
+        quaVar.setVisibility(0);
+        quaVar.getLayoutParams().width = getMeasuredWidth();
+        this.c = false;
+        this.e.g();
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            int x0 = nwb.x0(null, nwb.i6, false);
+            if (x0 != this.d) {
+                this.d = x0;
+                nwb.H1(getBackground(), x0, true);
+                invalidate();
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

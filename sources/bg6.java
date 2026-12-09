@@ -1,21 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class bg6 {
-    public boolean a;
-    public long b;
+    public int a;
+    public int b;
     public int c;
     public int d;
-    public ArrayList e;
+    public boolean e;
 
-    public final void a() {
-        ArrayList arrayList = this.e;
-        this.e = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((Runnable) arrayList.get(i)).run();
+    public bg6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
+    }
+
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
+        return true;
     }
 }

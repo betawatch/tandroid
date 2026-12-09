@@ -1,138 +1,45 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vd9 extends ry4 {
-    public View a;
-    public final /* synthetic */ ty5 b;
+public final class vd9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final o39 e;
+    public final glc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public vd9(ty5 ty5Var) {
-        this.b = ty5Var;
+    public vd9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, o39 o39Var, glc glcVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = o39Var;
+        this.f = glcVar;
     }
 
-    @Override // ry4
-    public final boolean a() {
-        return ((ce9) this.b.b).X0 != null;
-    }
-
-    public final void b(View view, MotionEvent motionEvent) {
-        ce9 ce9Var = (ce9) this.b.b;
-        if (view != null) {
-            if (ce9Var.U0 == null && ce9Var.V0 == null) {
-                return;
-            }
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            ce9Var.r1(view, x, y, true);
-            int i = ce9Var.N1;
-            if (ce9Var.Q1 && i != -1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                qd9 qd9Var = ce9Var.U0;
-                if (qd9Var != null) {
-                    qd9Var.d(i, view);
-                } else {
-                    rd9 rd9Var = ce9Var.V0;
-                    if (rd9Var != null) {
-                        rd9Var.c(x - view.getX(), y - view.getY(), i, view);
-                    }
-                }
-            }
-            ud9 ud9Var = new ud9(this, view, i, x, y);
-            ce9Var.R1 = ud9Var;
-            ul.f3(ud9Var, ViewConfiguration.getPressedStateDuration());
-            iw4 iw4Var = ce9Var.d1;
-            if (iw4Var != null) {
-                ul.r(iw4Var);
-                ce9Var.d1 = null;
-                ce9Var.M1 = null;
-                ce9Var.O1 = false;
-                ce9Var.u1(view, motionEvent);
-            }
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        rd9 rd9Var;
-        ce9 ce9Var = (ce9) this.b.b;
-        View view = this.a;
-        if (view == null || (rd9Var = ce9Var.V0) == null || !rd9Var.o0(view)) {
-            return false;
-        }
-        ce9Var.V0.Q(this.a, motionEvent.getX(), motionEvent.getY());
-        this.a = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        int i;
-        ce9 ce9Var = (ce9) this.b.b;
-        View view = ce9Var.M1;
-        if (view == null || (i = ce9Var.N1) == -1) {
+    public final void a() {
+        if (this.h || this.i) {
             return;
         }
-        sd9 sd9Var = ce9Var.W0;
-        if (sd9Var != null) {
-            if (sd9Var.d(i, view)) {
-                try {
-                    view.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(2);
-                return;
-            }
-            return;
-        }
-        td9 td9Var = ce9Var.X0;
-        if (td9Var == null || !td9Var.c(motionEvent.getX() - ce9Var.M1.getX(), motionEvent.getY() - ce9Var.M1.getY(), i, view)) {
-            return;
-        }
-        try {
-            view.performHapticFeedback(0);
-        } catch (Exception unused2) {
-        }
-        view.sendAccessibilityEvent(2);
-        ce9Var.Y0 = true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        rd9 rd9Var;
-        View view = this.a;
-        if (view == null || (rd9Var = ((ce9) this.b.b).V0) == null || !rd9Var.o0(view)) {
-            return false;
-        }
-        b(this.a, motionEvent);
-        this.a = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        ce9 ce9Var = (ce9) this.b.b;
-        View view = ce9Var.M1;
-        if (view != null) {
-            rd9 rd9Var = ce9Var.V0;
-            if (rd9Var != null && rd9Var.o0(view)) {
-                this.a = ce9Var.M1;
-                return false;
-            }
-            b(ce9Var.M1, motionEvent);
-        }
-        return false;
+        byte b = 1;
+        this.i = true;
+        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+        String str = this.g;
+        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
+        tL_messages_getPollVotes.peer = this.b;
+        tL_messages_getPollVotes.id = this.c;
+        tL_messages_getPollVotes.option = this.d;
+        tL_messages_getPollVotes.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new tc((byte) 0), new qd9(this, b));
     }
 }

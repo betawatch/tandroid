@@ -1,18 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class fu1 extends qj8 {
-    public final /* synthetic */ gw1 a;
+public final class fu1 extends xk8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ kw1 c;
 
-    public fu1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public fu1(kw1 kw1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = kw1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
-    @Override // qj8, wj8
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(k97Var, fileLocation, i, z, false);
+    @Override // xk8, dl8
+    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
+        }
+        this.c.Cb(i2, arrayList, z, z2);
+    }
+
+    @Override // xk8, dl8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // xk8, dl8
+    public final zs5 k(int i) {
+        return null;
+    }
+
+    @Override // xk8, dl8
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override // xk8, dl8
+    public final int D(int i, gnc gncVar) {
+        return i;
     }
 }

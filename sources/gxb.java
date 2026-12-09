@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gxb extends ee3 {
-    public final /* synthetic */ jyb F;
-
-    public gxb(jyb jybVar) {
-        this.F = jybVar;
-    }
-
-    @Override // ee3
-    public final void P(ef9 ef9Var) {
-        this.F.w0.m1();
-    }
+public final class gxb {
+    public final fxb[] a = new fxb[6];
+    public ArrayList b;
+    public ArrayList c;
+    public Drawable d;
+    public fxb e;
+    public fxb f;
 }

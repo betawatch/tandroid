@@ -1,123 +1,56 @@
 // default package
 
-import android.os.Bundle;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class dg9 extends o07 implements zf9 {
-    public final String a;
-    public final String b;
-    public boolean c;
-    public int d = -1;
-    public int e;
-    public yf9 f;
+public final class dg9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
     public int g;
-    public final /* synthetic */ eg9 h;
 
-    public dg9(eg9 eg9Var, String str, String str2) {
-        this.h = eg9Var;
-        this.a = str;
-        this.b = str2;
-    }
-
-    @Override // zf9
-    public final int a() {
-        return this.g;
-    }
-
-    @Override // zf9
-    public final void b(yf9 yf9Var) {
-        this.f = yf9Var;
-        int i = yf9Var.e;
-        yf9Var.e = i + 1;
-        Bundle bundle = new Bundle();
-        bundle.putString("routeId", this.a);
-        bundle.putString("routeGroupId", this.b);
-        int i2 = yf9Var.d;
-        yf9Var.d = i2 + 1;
-        yf9Var.b(3, i2, i, null, bundle);
-        this.g = i;
-        if (this.c) {
-            yf9Var.a(i);
-            int i3 = this.d;
-            if (i3 >= 0) {
-                yf9Var.c(this.g, i3);
-                this.d = -1;
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                yf9Var.d(this.g, i4);
-                this.e = 0;
-            }
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.f0(i);
+            this.f = false;
+            return;
         }
-    }
-
-    @Override // zf9
-    public final void c() {
-        yf9 yf9Var = this.f;
-        if (yf9Var != null) {
-            int i = this.g;
-            int i2 = yf9Var.d;
-            yf9Var.d = i2 + 1;
-            yf9Var.b(4, i2, i, null, null);
-            this.f = null;
+        if (!this.f) {
             this.g = 0;
+            return;
         }
-    }
-
-    @Override // o07
-    public final void d() {
-        eg9 eg9Var = this.h;
-        eg9Var.w.remove(this);
-        c();
-        eg9Var.r();
-    }
-
-    @Override // o07
-    public final void e() {
-        this.c = true;
-        yf9 yf9Var = this.f;
-        if (yf9Var != null) {
-            yf9Var.a(this.g);
+        Interpolator interpolator = this.e;
+        if (interpolator != null && this.c < 1) {
+            bqb.d("If you provide an interpolator, you must set a positive duration");
+            return;
         }
-    }
-
-    @Override // o07
-    public final void f(int i) {
-        yf9 yf9Var = this.f;
-        if (yf9Var != null) {
-            yf9Var.c(this.g, i);
-        } else {
-            this.d = i;
-            this.e = 0;
+        int i2 = this.c;
+        if (i2 < 1) {
+            bqb.d("Scroll duration must be a positive number");
+            return;
         }
-    }
-
-    @Override // o07
-    public final void g() {
-        h(0);
-    }
-
-    @Override // o07
-    public final void h(int i) {
-        this.c = false;
-        yf9 yf9Var = this.f;
-        if (yf9Var != null) {
-            int i2 = this.g;
-            Bundle j = ez6.j(i, "unselectReason");
-            int i3 = yf9Var.d;
-            yf9Var.d = i3 + 1;
-            yf9Var.b(6, i3, i2, null, j);
+        recyclerView.s0.b(this.a, this.b, i2, interpolator);
+        int i3 = this.g + 1;
+        this.g = i3;
+        if (i3 > 10) {
+            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
         }
+        this.f = false;
     }
 
-    @Override // o07
-    public final void i(int i) {
-        yf9 yf9Var = this.f;
-        if (yf9Var != null) {
-            yf9Var.d(this.g, i);
-        } else {
-            this.e += i;
-        }
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

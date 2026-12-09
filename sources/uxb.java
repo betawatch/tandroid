@@ -1,31 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class uxb implements byb {
-    public boolean a;
-    public final /* synthetic */ gw1 b;
+public final /* synthetic */ class uxb implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dzb b;
 
-    public uxb(gw1 gw1Var, boolean z) {
-        this.b = gw1Var;
-        this.a = z;
+    public /* synthetic */ uxb(dzb dzbVar, byte b) {
+        this.a = b;
+        this.b = dzbVar;
     }
 
-    @Override // byb
-    public final boolean b() {
-        return this.a;
-    }
-
-    @Override // byb
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // byb
-    public final void j(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ew1 ew1Var = this.b.Da;
-        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        dzb dzbVar = this.b;
+        switch (b) {
+            case 0:
+                dzbVar.p1 = ((Float) obj).floatValue();
+                dzbVar.z0.invalidate();
+                dzbVar.X0();
+                break;
+            case 1:
+                dzbVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                dzbVar.W1 = true;
+                dzbVar.m1(true);
+                dzbVar.V1 = false;
+                break;
+            default:
+                dzbVar.Y0((hi1) obj);
+                break;
+        }
     }
 }

@@ -1,28 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class b39 {
-    public final int a;
-    public final boolean b;
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public b39(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        this.c = true;
+        if (this.e) {
+            return;
         }
-        if (obj == null || b39.class != obj.getClass()) {
-            return false;
-        }
-        b39 b39Var = (b39) obj;
-        return this.a == b39Var.a && this.b == b39Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+        this.d = true;
+        this.b.recycle();
     }
 }

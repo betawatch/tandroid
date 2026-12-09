@@ -1,117 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class xj2 extends Drawable {
-    public static final bb4 h = new bb4((byte) 1);
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class xj2 extends c4 {
+    public static final Parcelable.Creator<xj2> CREATOR = new eud((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
     public float f;
-    public final RectF g;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    public xj2(float f, float f2, int i) {
-        this.a = ul.M(18.0f);
-        this.b = ul.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
-    }
-
-    public static void a(float f, float[] fArr) {
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i = 0; i < 4; i++) {
-            bb4 bb4Var = h;
-            fArr[1] = (bb4Var.getInterpolation((f - (i * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (bb4Var.getInterpolation((f - (r4 + 667)) / 667.0f) * 250.0f) + fArr[0];
-        }
-    }
-
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
-        }
-        float elapsedRealtime = (SystemClock.elapsedRealtime() - this.c) % 5400;
-        float[] fArr = this.d;
-        a(elapsedRealtime, fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, this.e);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(iq1.y(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public xj2(int i) {
-        this.a = ul.M(18.0f);
-        this.b = ul.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 2, this.a, i);
+        double d = this.b;
+        r7f.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        r7f.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        r7f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        r7f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        r7f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        r7f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        r7f.p(parcel, 10, this.r);
+        r7f.s(parcel, r);
     }
 }

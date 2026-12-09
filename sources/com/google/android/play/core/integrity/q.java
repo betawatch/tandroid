@@ -2,7 +2,7 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 final class q implements x {
     private Context a;
@@ -22,7 +22,7 @@ final class q implements x {
         if (context != null) {
             return new s(context, null);
         }
-        fpb.c(String.valueOf(Context.class.getCanonicalName()).concat(" must be set"));
+        bqb.d(String.valueOf(Context.class.getCanonicalName()).concat(" must be set"));
         return null;
     }
 

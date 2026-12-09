@@ -1,239 +1,76 @@
 // default package
 
-import android.view.ViewGroup;
+import android.app.Activity;
+import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ov1 implements ry2 {
-    public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
-    public final /* synthetic */ TLRPC.PollAnswer b;
-    public final /* synthetic */ qd2 c;
-    public final /* synthetic */ qv1 d;
+public final class ov1 extends nma {
+    public final /* synthetic */ pa7 Q2;
+    public final /* synthetic */ uv1 R2;
 
-    public ov1(qv1 qv1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, qd2 qd2Var) {
-        this.d = qv1Var;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = qd2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ov1(uv1 uv1Var, Activity activity, kw1 kw1Var, ArrayList arrayList, boolean z, boolean z2, iwb iwbVar, boolean z3, pa7 pa7Var) {
+        super(activity, kw1Var, arrayList, null, null, z, null, null, false, false, z2, null, iwbVar);
+        this.R2 = uv1Var;
+        this.Q2 = pa7Var;
+        this.R1 = z3;
     }
 
-    @Override // ry2
-    public final boolean A(TLRPC.Document document) {
-        return false;
+    @Override // nma, vy0
+    public final void F() {
+        int i;
+        kw1 kw1Var = this.R2.a;
+        Activity parentActivity = kw1Var.getParentActivity();
+        i = ((e) kw1Var).classGuid;
+        bm.Y2(parentActivity, i);
+        super.F();
+        if (kw1Var.a0.getVisibility() == 0) {
+            kw1Var.fragmentView.requestLayout();
+        }
     }
 
-    @Override // ry2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // ry2
-    public final sy5 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // ry2
-    public final void N() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        vea sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        qd2 qd2Var = this.c;
-        sendMessagesHelper.v0(qd2Var.getMessageObject(), arrayList, null);
-        qd2Var.b0(true);
-    }
-
-    @Override // ry2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        gw1 gw1Var = this.d.a;
-        if (inputStickerSet == null || gw1Var.getParentActivity() == null) {
+    @Override // nma
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int i2;
+        kw1 kw1Var = this.R2.a;
+        int i3 = kw1.Md;
+        kw1Var.i6();
+        if (kw1Var.N3 == null || !z) {
             return;
         }
-        TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-        tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-        tL_inputStickerSetID.id = inputStickerSet.id;
-        icb icbVar = new icb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Da);
-        boolean X7 = gw1Var.X7();
-        icbVar.g0 = X7;
-        icbVar.h = X7;
-        icbVar.Y1 = z;
-        gw1Var.showDialog(icbVar);
+        if (wn6Var.m() != 1) {
+            kw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(wn6Var.m()), null, null);
+            return;
+        }
+        if (((TLRPC.Dialog) wn6Var.n(0)).id == kw1Var.getUserConfig().e()) {
+            i2 = i;
+            if (m41.b0(kw1Var).h0(i2, ((TLRPC.Dialog) wn6Var.n(0)).id)) {
+                return;
+            }
+        } else {
+            i2 = i;
+        }
+        kw1Var.N3.k(((TLRPC.Dialog) wn6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
     }
 
-    @Override // ry2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ry2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ry2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // ry2
-    public final long a() {
-        return this.d.a.l6;
-    }
-
-    @Override // ry2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean c() {
-        return this.d.a.g4 == 1;
-    }
-
-    @Override // ry2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return this.a;
-    }
-
-    @Override // ry2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // ry2
-    public final TLRPC.PollAnswer g() {
-        return this.b;
-    }
-
-    @Override // ry2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // ry2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // ry2
-    public final void p() {
-        vea sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        qd2 qd2Var = this.c;
-        sendMessagesHelper.v0(qd2Var.getMessageObject(), null, null);
-        qd2Var.b0(true);
-    }
-
-    @Override // ry2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // ry2
-    public final k97 w() {
-        return this.c.getMessageObject();
-    }
-
-    @Override // ry2
-    public final boolean x() {
-        return false;
-    }
-
-    @Override // ry2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // ry2
-    public final void B(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void J(oea oeaVar) {
-    }
-
-    @Override // ry2
-    public final void P() {
-    }
-
-    @Override // ry2
-    public final void S(String str) {
-    }
-
-    @Override // ry2
-    public final void l(String str) {
-    }
-
-    @Override // ry2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void q() {
-    }
-
-    @Override // ry2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void v(String str) {
-    }
-
-    @Override // ry2
-    public final void y(TLRPC.Document document) {
-    }
-
-    @Override // ry2
-    public final void K(Object obj, Object obj2) {
-    }
-
-    @Override // ry2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ry2
-    public final void E(CharSequence charSequence, String str, yy1 yy1Var) {
-    }
-
-    @Override // ry2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // ry2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // nma
+    public final void H0(View view) {
+        kw1 kw1Var = this.R2.a;
+        zjb b = view instanceof qma ? bkb.b((qma) view) : null;
+        ArrayList arrayList = new ArrayList();
+        pa7 pa7Var = this.Q2;
+        ka7 ka7Var = pa7Var.d1() != 0 ? (ka7) kw1Var.P6.f(pa7Var.d1()) : null;
+        if (ka7Var != null) {
+            arrayList.addAll(ka7Var.d);
+        } else {
+            arrayList.add(pa7Var);
+        }
+        gkb D = gkb.D(kw1Var.getParentActivity(), this.a);
+        D.S = new jv1(this, D, view, (byte) 0);
+        D.U(b, pgb.x(arrayList));
     }
 }

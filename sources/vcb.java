@@ -1,13 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class vcb {
-    public final long a;
-    public final long b;
-
-    public vcb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class vcb extends xk8 {
+    @Override // xk8, dl8
+    public final boolean y() {
+        return false;
     }
 }

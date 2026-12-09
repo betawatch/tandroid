@@ -1,65 +1,28 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i5a implements Runnable {
+public final class i5a extends yf9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n5a b;
+    public final /* synthetic */ jo0 b;
 
-    public /* synthetic */ i5a(n5a n5aVar, byte b) {
+    public /* synthetic */ i5a(jo0 jo0Var, byte b) {
         this.a = b;
-        this.b = n5aVar;
+        this.b = jo0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        n5a n5aVar = this.b;
+        jo0 jo0Var = this.b;
         switch (b) {
             case 0:
-                i5a i5aVar = n5aVar.a0;
-                if (n5aVar.x != null) {
-                    n5aVar.b0 = r1.S() / n5aVar.x.U();
-                    m5a m5aVar = n5aVar.O;
-                    if (m5aVar != null) {
-                        m5aVar.Dc = (n5aVar.x.U() - n5aVar.x.S()) / 1000;
-                        n5aVar.O.U3();
-                        a6a seekBarWaveform = n5aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = n5aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            qd2 qd2Var = seekBarWaveform.n;
-                            if (qd2Var != null) {
-                                qd2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (n5aVar.x.c0()) {
-                        ul.r(i5aVar);
-                        ul.f3(i5aVar, 16L);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                n5aVar.c();
-                break;
-            case 2:
-                n5aVar.b();
+                ((il3) jo0Var.c).T();
                 break;
             default:
-                if (n5aVar.d == null) {
-                    ul.e3(new i5a(n5aVar, (byte) 2));
-                    qd2 qd2Var2 = n5aVar.P;
-                    if (qd2Var2 != null) {
-                        qd2Var2.setVisibility(0);
-                        n5aVar.P.invalidate();
-                    }
-                }
-                MediaController.z().J0();
+                ((il3) jo0Var.c).T();
                 break;
         }
     }

@@ -1,63 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class i51 extends hw3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ k51 G;
+public final /* synthetic */ class i51 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p51 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i51(k51 k51Var, Context context, String str, int i, nvb nvbVar, byte b) {
-        super(context, str, false, false, i, nvbVar);
-        this.F = b;
+    public /* synthetic */ i51(p51 p51Var, byte b) {
+        this.a = b;
+        this.b = p51Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p51 p51Var = this.b;
         switch (b) {
+            case 0:
+                p51Var.j0();
+                break;
             case 1:
-                this.G = k51Var;
-                super(context, str, true, false, i, nvbVar);
+                p51Var.n0();
                 break;
             default:
-                this.G = k51Var;
-                break;
-        }
-    }
-
-    @Override // hw3
-    public final void a(boolean z) {
-        ya yaVar;
-        ya yaVar2;
-        byte b = this.F;
-        k51 k51Var = this.G;
-        switch (b) {
-            case 0:
-                if (z && (yaVar = k51Var.a) != null) {
-                    yaVar.C0(2);
-                    break;
-                }
-                break;
-            default:
-                if (z && (yaVar2 = k51Var.a) != null) {
-                    yaVar2.C0(3);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // hw3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        k51 k51Var = this.G;
-        switch (b) {
-            case 0:
-                k51Var.n.c(k51Var.s.getText().toString(), k51Var.w.getText().toString());
-                k51Var.g0(true);
-                break;
-            default:
-                k51Var.n.c(k51Var.s.getText().toString(), k51Var.w.getText().toString());
-                k51Var.g0(true);
+                i51 i51Var = p51Var.e;
+                bm.r(i51Var);
+                bm.g3(i51Var, 5000L);
                 break;
         }
     }

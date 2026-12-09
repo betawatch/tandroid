@@ -1,42 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class xa2 extends ksb {
-    public final /* synthetic */ byte a0 = 0;
+public final /* synthetic */ class xa2 implements vd, gl7, mi6, dl7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eb2 b;
 
-    public xa2(vy8 vy8Var, Context context, hy8 hy8Var) {
-        super(18, hy8Var, context, false, false);
+    public /* synthetic */ xa2(eb2 eb2Var, byte b) {
+        this.a = b;
+        this.b = eb2Var;
     }
 
-    @Override // ksb
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.s7;
-                break;
+    @Override // mi6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+        tL_channelLocation.address = messageMedia.address;
+        tL_channelLocation.geo_point = messageMedia.geo;
+        eb2 eb2Var = this.b;
+        TLRPC.ChatFull chatFull = eb2Var.y0;
+        chatFull.location = tL_channelLocation;
+        chatFull.flags |= 32768;
+        eb2Var.u0(false, true);
+        eb2Var.getMessagesController().e3(0, eb2Var.w0, true);
+    }
+
+    @Override // dl7
+    public final void g(boolean z) {
+        boolean R1 = bm.R1();
+        int i = dv7.s;
+        eb2 eb2Var = this.b;
+        if (R1) {
+            eb2Var.getNotificationCenter().k(i, Long.valueOf(-eb2Var.w0));
+        } else {
+            eb2Var.getNotificationCenter().k(i, new Object[0]);
         }
-        return i;
+        eb2Var.finishFragment();
+        eb2Var.getNotificationCenter().k(dv7.L2, Long.valueOf(-eb2Var.x0.id), null, eb2Var.x0, Boolean.valueOf(z));
     }
 
-    @Override // ksb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a0) {
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        eb2 eb2Var = this.b;
+        switch (b) {
             case 0:
-                canvas.drawLine(fg6.a0 ? 0.0f : ul.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fg6.a0 ? ul.M(20.0f) : 0), getMeasuredHeight() - 1, svb.j0);
+                eb2Var.o0();
+                break;
+            case 1:
+                eb2Var.finishFragment();
+                break;
+            case 2:
+                eb2Var.o0();
                 break;
             default:
-                super.onDraw(canvas);
+                eb2Var.finishFragment();
                 break;
         }
     }
 
-    public /* synthetic */ xa2(Context context) {
-        super(context);
+    @Override // gl7
+    public final void run(long j) {
+        byte b = this.a;
+        eb2 eb2Var = this.b;
+        switch (b) {
+            case 4:
+                eb2Var.y0(Long.valueOf(j));
+                break;
+            default:
+                if (j != 0) {
+                    eb2Var.w0 = j;
+                    eb2Var.x0 = eb2Var.getMessagesController().M0(Long.valueOf(j));
+                    eb2Var.O0 = false;
+                    TLRPC.ChatFull chatFull = eb2Var.y0;
+                    if (chatFull != null) {
+                        chatFull.hidden_prehistory = true;
+                    }
+                    eb2Var.o0();
+                    break;
+                } else {
+                    eb2Var.O0 = false;
+                    break;
+                }
+        }
     }
 }

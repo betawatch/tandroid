@@ -1,29 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum qxe implements bkd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(5);
+public final class qxe extends yfe {
+    private static final qxe zzb;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    qxe(int i) {
-        this.a = i;
+    static {
+        qxe qxeVar = new qxe();
+        zzb = qxeVar;
+        yfe.k(qxe.class, qxeVar);
     }
 
-    @Override // bkd
-    public final int zza() {
-        return this.a;
+    public static qxe n() {
+        return zzb;
+    }
+
+    @Override // yfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qoe(zzb, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new qxe();
+        }
+        if (i2 == 4) {
+            return new a3e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

@@ -1,90 +1,132 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class uy5 implements Animator.AnimatorListener {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ ef9 F;
-    public final /* synthetic */ yy5 G;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final ef9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class uy5 extends gf9 {
+    public final /* synthetic */ az5 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uy5(yy5 yy5Var, ef9 ef9Var, int i, float f, float f2, float f3, float f4, int i2, ef9 ef9Var2) {
-        this.G = yy5Var;
-        this.E = i2;
-        this.F = ef9Var2;
-        this.f = i;
-        this.e = ef9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new ff0(this, (byte) 7));
-        ofFloat.setTarget(ef9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
+    public uy5(az5 az5Var) {
+        this.c = az5Var;
     }
 
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
+    @Override // gf9
+    public final boolean D(ig9 ig9Var) {
+        int i = ig9Var.f;
+        return i == 3 || i == 1;
+    }
+
+    public final TLObject E(int i) {
+        az5 az5Var = this.c;
+        if (az5Var.c2 == null) {
+            return (TLObject) az5Var.U1.get(i - az5Var.O1);
         }
-        this.x = true;
+        TLRPC.Dialog dialog = (TLRPC.Dialog) az5Var.d2.get(i - az5Var.O1);
+        boolean D = gi3.D(dialog.id);
+        int i2 = az5Var.a;
+        return D ? xi7.s1(i2).X1(Long.valueOf(dialog.id)) : xi7.s1(i2).M0(Long.valueOf(-dialog.id));
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
+    @Override // mf9
+    public final int b() {
+        return this.c.S1;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (this.w) {
+    @Override // mf9
+    public final int d(int i) {
+        az5 az5Var = this.c;
+        if (i == az5Var.N1) {
+            return 1;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        if (i >= az5Var.O1 && i < az5Var.P1) {
+            return 3;
+        }
+        if (i == az5Var.R1) {
+            return 4;
+        }
+        return i == az5Var.Q1 ? 5 : 0;
+    }
+
+    @Override // mf9
+    public final void t(ig9 ig9Var, int i) {
+        int i2 = ig9Var.f;
+        View view = ig9Var.a;
+        if (i2 == 2) {
+            view.requestLayout();
             return;
         }
-        int i = this.E;
-        ef9 ef9Var = this.F;
-        yy5 yy5Var = this.G;
-        if (i <= 0) {
-            yy5Var.y.a(yy5Var.I, ef9Var);
-        } else {
-            yy5Var.a.add(ef9Var.a);
-            this.n = true;
-            if (i > 0) {
-                yy5Var.I.post(new dw4(yy5Var, this, i));
+        if (i2 == 3) {
+            ni5 ni5Var = (ni5) view;
+            TLObject E = E(i);
+            Object object = ni5Var.getObject();
+            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
+            az5 az5Var = this.c;
+            ni5Var.e(E, null, null, i != az5Var.P1);
+            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
+            if (j2 != 0) {
+                wn6 wn6Var = az5Var.J1;
+                if (wn6Var == null || wn6Var.h(j2) < 0) {
+                    ni5Var.c(az5Var.V1.h(j2) >= 0, j == j2);
+                    ni5Var.setCheckBoxEnabled(true);
+                } else {
+                    ni5Var.c(true, false);
+                    ni5Var.setCheckBoxEnabled(false);
+                }
             }
         }
-        View view = yy5Var.N;
-        View view2 = ef9Var.a;
-        if (view == view2 && view2 == view) {
-            yy5Var.N = null;
+    }
+
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        Context context = viewGroup.getContext();
+        if (i != 2) {
+            az5 az5Var = this.c;
+            int i2 = 0;
+            if (i != 3) {
+                if (i != 4) {
+                    View view3 = null;
+                    boolean z = false;
+                    if (i != 5) {
+                        gp6 gp6Var = new gp6(context, null);
+                        gp6Var.b(R.drawable.msg_link, 7, kh6.M0(2131742975, null), true);
+                        int i3 = nwb.n5;
+                        gp6Var.a(i3, i3);
+                        view2 = gp6Var;
+                    } else {
+                        bi5 bi5Var = new bi5(context, view3, i2, z ? 1 : 0, (byte) 1);
+                        bi5Var.setLayoutParams(new uf9(-1, -1));
+                        bi5Var.e.setVisibility(8);
+                        nw3 nw3Var = az5Var.c2;
+                        dya dyaVar = bi5Var.d;
+                        if (nw3Var != null) {
+                            dyaVar.setText(kh6.M0(2131750684, null));
+                        } else {
+                            dyaVar.setText(kh6.M0(2131747893, null));
+                        }
+                        bi5Var.setAnimateLayoutChange(true);
+                        view2 = bi5Var;
+                    }
+                } else {
+                    view2 = new View(context);
+                }
+                return new re9(view2);
+            }
+            view = new ni5(context, 1, 0, az5Var.c2 != null);
+        } else {
+            view = new wb((byte) 17, context, this);
         }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
+        view2 = view;
+        return new re9(view2);
     }
 }

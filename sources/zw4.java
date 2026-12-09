@@ -1,39 +1,86 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class zw4 extends gx4 {
-    public final /* synthetic */ hx4 y;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zw4 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw4(hx4 hx4Var) {
-        super(hx4Var);
-        this.y = hx4Var;
+    public /* synthetic */ zw4(ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = arrayList;
     }
 
-    @Override // gx4
-    public final void F(boolean z) {
-        hx4 hx4Var = this.y;
-        t7 t7Var = hx4Var.H;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
-        }
-        hx4Var.s.e(z, true);
-    }
-
-    @Override // ie9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        pab pabVar = this.y.s;
-        if (isEmpty) {
-            pabVar.setStickerType(11);
-            pabVar.d.setText(fg6.M0(2131745433, null));
-        } else {
-            pabVar.setStickerType(1);
-            pabVar.d.setText(fg6.a0(null, null, 2131747845, this.f));
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
+    
+        if (r8.a != 0) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
+    
+        if (r8.a != 0) goto L31;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                xt6 xt6Var = (xt6) obj;
+                xt6 xt6Var2 = (xt6) obj2;
+                if (xt6Var.a != 0) {
+                    break;
+                } else {
+                    break;
+                }
+                int indexOf = arrayList.indexOf(xt6Var);
+                int indexOf2 = arrayList.indexOf(xt6Var2);
+                if (indexOf <= indexOf2) {
+                    if (indexOf >= indexOf2) {
+                        return 0;
+                    }
+                    return -1;
+                }
+                return 1;
+            case 1:
+                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
+                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
+                if (indexOf3 > indexOf4) {
+                    return 1;
+                }
+                return indexOf3 < indexOf4 ? -1 : 0;
+            default:
+                zx6 zx6Var = (zx6) obj;
+                zx6 zx6Var2 = (zx6) obj2;
+                int indexOf5 = arrayList.indexOf(zx6Var.a);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (indexOf5 < 0) {
+                    indexOf5 = Integer.MAX_VALUE;
+                }
+                int indexOf6 = arrayList.indexOf(zx6Var2.a);
+                if (indexOf6 >= 0) {
+                    i = indexOf6;
+                }
+                if (indexOf5 >= i) {
+                    if (indexOf5 <= i) {
+                        int length = zx6Var.b.length();
+                        int length2 = zx6Var2.b.length();
+                        if (length >= length2) {
+                            if (length <= length2) {
+                                return 0;
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
         }
     }
 }

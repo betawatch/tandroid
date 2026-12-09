@@ -1,90 +1,69 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class on6 extends pn6 {
-    public final /* synthetic */ byte g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class on6 extends View implements fwb {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ on6(m61 m61Var, pn6 pn6Var, String str, byte b) {
-        super(m61Var, pn6Var, str);
-        this.g = b;
+    public on6(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = kh6.M0(2131748462, null);
+        textPaint.setTextSize(bm.M(14.0f));
+        updateColors();
     }
 
-    public static void h(StringBuffer stringBuffer, pn6 pn6Var) {
-        pn6 pn6Var2 = (pn6) pn6Var.c;
-        if (pn6Var2 != null) {
-            h(stringBuffer, pn6Var2);
-            stringBuffer.append("/");
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        float width = view != null ? ((((getWidth() - rect.width()) - bm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : bm.M(64.0f);
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - bm.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - bm.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + bm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + bm.M(8.0f) + width, getHeight() / 2.0f, paint);
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
         }
-        stringBuffer.append((String) pn6Var.d);
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
     }
 
-    public final long i() {
-        return ((o99) ((m61) this.b)).e();
+    public void setMeasureAfter(View view) {
+        this.e = view;
     }
 
-    public final boolean j() {
-        on6 on6Var = (on6) this.f;
-        return (on6Var != null ? on6Var.i() : 0L) < i();
+    @Override // fwb
+    public final void updateColors() {
+        this.a.setColor(nwb.x0(null, nwb.y6, false));
+        this.b.setColor(nwb.x0(null, nwb.xj, false));
+        invalidate();
     }
 
-    public final on6 k(String str) {
-        while (i() > 0) {
-            on6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
-            }
-        }
-        du3.d("atom type mismatch, not found: ".concat(str));
-        return null;
-    }
-
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
-    }
-
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        return indexOf < 0 ? str : str.substring(0, indexOf);
-    }
-
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes <= 0) {
-                throw new EOFException();
-            }
-            i2 += skipBytes;
-        }
-    }
-
-    @Override // pn6
-    public final String toString() {
-        switch (this.g) {
-            case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((m61) ((pn6) this.c).b).b;
-                m61 m61Var = (m61) this.b;
-                stringBuffer.append(j - m61Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(m61Var.b);
-                stringBuffer.append(",len=");
-                o99 o99Var = (o99) m61Var;
-                stringBuffer.append(o99Var.e() + o99Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
-            default:
-                return ez6.p(new StringBuilder("mp4[pos="), ((m61) this.b).b, "]");
-        }
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,27 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class a5e extends c4 {
-    public static final Parcelable.Creator<a5e> CREATOR = new u2e((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public a5e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+public abstract class a5e {
+    public static i21 a(int i, g21 g21Var, int i2) {
+        int i3 = i2 & 2;
+        g21 g21Var2 = g21.a;
+        if (i3 != 0) {
+            g21Var = g21Var2;
+        }
+        if (i == -2) {
+            if (g21Var != g21Var2) {
+                return new uu2(1, g21Var);
+            }
+            ig1.p.getClass();
+            return new i21(hg1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? g21Var == g21Var2 ? new i21(i) : new uu2(i, g21Var) : new i21(ConnectionsManager.DEFAULT_DATACENTER_ID) : g21Var == g21Var2 ? new i21(0) : new uu2(1, g21Var);
+        }
+        if (g21Var == g21Var2) {
+            return new uu2(1, g21.b);
+        }
+        jh6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

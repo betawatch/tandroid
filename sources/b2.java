@@ -4,10 +4,10 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class b2 extends ci0 implements uz0 {
-    public ci0 d;
+public abstract class b2 extends hi0 implements zz0 {
+    public hi0 d;
     public final String e;
 
     public b2(String str) {
@@ -38,30 +38,30 @@ public abstract class b2 extends ci0 implements uz0 {
         return wrap;
     }
 
-    @Override // uz0
+    @Override // zz0
     public void getBox(WritableByteChannel writableByteChannel) {
         writableByteChannel.write(d());
         c(writableByteChannel);
     }
 
-    @Override // uz0
-    public final sx2 getParent() {
+    @Override // zz0
+    public final xx2 getParent() {
         return this.d;
     }
 
-    @Override // uz0
+    @Override // zz0
     public long getSize() {
         long b = b();
         return b + (8 + b >= 4294967296L ? 16 : 8);
     }
 
-    @Override // uz0
+    @Override // zz0
     public final String getType() {
         return this.e;
     }
 
-    @Override // uz0
-    public final void setParent(sx2 sx2Var) {
-        this.d = (ci0) sx2Var;
+    @Override // zz0
+    public final void setParent(xx2 xx2Var) {
+        this.d = (hi0) xx2Var;
     }
 }

@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ma0 extends w13 {
-    public final String a;
-    public final String b;
+public final class ma0 {
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public ma0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final na0 a() {
+        if (this.g == 31) {
+            return new na0(this.a, this.b, this.c, this.d, this.e, this.f);
         }
-        if (obj instanceof w13) {
-            ma0 ma0Var = (ma0) ((w13) obj);
-            if (this.a.equals(ma0Var.a) && this.b.equals(ma0Var.b)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" batteryVelocity");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return f10.k(sb, this.b, "}");
+        if ((this.g & 2) == 0) {
+            sb.append(" proximityOn");
+        }
+        if ((this.g & 4) == 0) {
+            sb.append(" orientation");
+        }
+        if ((this.g & 8) == 0) {
+            sb.append(" ramUsed");
+        }
+        if ((this.g & 16) == 0) {
+            sb.append(" diskUsed");
+        }
+        bqb.d(lu2.n("Missing required properties:", sb));
+        return null;
     }
 }

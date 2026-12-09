@@ -1,42 +1,53 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class t0d extends View {
-    public final /* synthetic */ a1d a;
+public final class t0d extends tw4 {
+    public final /* synthetic */ v0d j0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t0d(a1d a1dVar, Context context) {
-        super(context);
-        this.a = a1dVar;
+    public t0d(v0d v0dVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = v0dVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        a1d a1dVar = this.a;
-        if (a1dVar.Z0 > 0.0f) {
-            boolean z = a1dVar.Y0;
-            float f = a1dVar.V0;
-            float B = z ? pvb.B(f, 2.0f, 3.0f, f * f) : 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
-            boolean z2 = a1dVar.Y0;
-            float f2 = (z2 || B >= 1.0f) ? -1.0f : a1dVar.Z0 * 1.2f * B;
-            z0d z0dVar = a1dVar.T0;
-            if (z0dVar == null || B >= 1.0f) {
-                canvas2 = canvas;
-            } else {
-                float f3 = z2 ? 1.0f - B : 1.0f;
-                canvas2 = canvas;
-                a1dVar.t(canvas2, z0dVar, f3, f2, true);
-            }
-            z0d z0dVar2 = a1dVar.U0;
-            if (z0dVar2 != null) {
-                a1dVar.t(canvas2, z0dVar2, a1dVar.Y0 ? B : 1.0f, f2, false);
-            }
+    @Override // tw4
+    public final void h() {
+        v0d v0dVar = this.j0;
+        if (v0dVar.e == this) {
+            v0dVar.h();
         }
+    }
+
+    @Override // tw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override // tw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override // tw4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
+    }
+
+    @Override // tw4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

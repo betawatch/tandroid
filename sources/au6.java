@@ -1,41 +1,84 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class au6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yw6 b;
-    public final /* synthetic */ TLRPC.Document c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class au6 {
+    public zt6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public pa7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public ju6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public gnc s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    public /* synthetic */ au6(yw6 yw6Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = yw6Var;
-        this.c = document;
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
+        }
+        gnc gncVar = this.s;
+        if (gncVar != null && (gncVar.t || gncVar.a > 0 || gncVar.b > 0)) {
+            return true;
+        }
+        zt6 zt6Var = this.A;
+        return ((zt6Var == null || zt6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        yw6 yw6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    yw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                }
-            default:
-                try {
-                    yw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
-        }
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? bna.c1 : bool.booleanValue();
+    }
+
+    public boolean d() {
+        return (this instanceof hu6) && ((hu6) this).d();
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

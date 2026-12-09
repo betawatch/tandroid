@@ -1,51 +1,39 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class oy1 implements vj {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class oy1 extends ImageView {
+    public float a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ oy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oy1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
-    @Override // vj
-    public final void B(int i, int i2, boolean z) {
-        this.a.E1(z, i, i2, 0L, true);
+    @Override // android.view.View
+    public final float getTranslationX() {
+        return this.a;
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.W7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        g99 g99Var = chatActivityEnterView.h1;
-        if (g99Var != null) {
-            g99Var.setRotation(0.0f);
-            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
-            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
-            }
-        }
-        kz1 kz1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (kz1Var != null) {
-            kz1Var.run();
-        }
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        this.a = f;
+        float M = bm.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = M + chatActivityEnterView.E + chatActivityEnterView.y;
+        hy1 hy1Var = chatActivityEnterView.z2;
+        float M2 = bm.M((hy1Var == null || hy1Var.getVisibility() != 0) ? 0.0f : -44.0f);
+        hy1 hy1Var2 = chatActivityEnterView.z2;
+        float alpha = (M2 * (hy1Var2 == null ? 0.0f : hy1Var2.getAlpha())) + f2;
+        hy1 hy1Var3 = chatActivityEnterView.m2;
+        float M3 = bm.M((hy1Var3 == null || hy1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
+        hy1 hy1Var4 = chatActivityEnterView.m2;
+        super.setTranslationX((M3 * (hy1Var4 != null ? hy1Var4.getAlpha() : 0.0f)) + alpha);
     }
 }

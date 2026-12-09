@@ -1,38 +1,24 @@
 // default package
 
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class wa5 extends oe9 {
-    public final /* synthetic */ td5 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class wa5 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public wa5(td5 td5Var) {
-        this.a = td5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public wa5(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // oe9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            od5 od5Var = this.a.E1;
-            int i = od5Var.H;
-            if (S < i || S >= od5Var.I) {
-                return;
-            }
-            int i2 = S - i;
-            int i3 = td5.q5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = ul.M(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = ul.M(2.0f);
-            } else {
-                rect.left = ul.M(1.0f);
-            }
-        }
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), TLObject.FLAG_31));
     }
 }

@@ -1,39 +1,21 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class u49 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+public abstract class u49 {
+    public static final c59 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u49(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
-        }
-        return 2048;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public u49(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(u49.class, r80.a);
+        hashMap2.remove(u49.class);
+        hashMap.put(rl7.class, q80.a);
+        hashMap2.remove(rl7.class);
+        hashMap.put(ql7.class, p80.a);
+        hashMap2.remove(ql7.class);
+        a = new c59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

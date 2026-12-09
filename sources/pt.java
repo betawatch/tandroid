@@ -1,41 +1,25 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.ui.o;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pt implements vk8, sd9, m8 {
-    public final /* synthetic */ o a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class pt {
+    public static final int a;
 
-    public /* synthetic */ pt(o oVar) {
-        this.a = oVar;
-    }
-
-    @Override // vk8
-    public final void b(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.K0;
-        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
-    }
-
-    @Override // sd9
-    public final boolean d(int i, View view) {
-        if (!(view instanceof aw)) {
-            return false;
+    static {
+        Object cm9Var;
+        try {
+            String property = System.getProperty("kotlinx.serialization.json.pool.size");
+            property.getClass();
+            cm9Var = ylb.b(property);
+        } catch (Throwable th) {
+            cm9Var = new cm9(th);
         }
-        rx rxVar = ((aw) view).n;
-        this.a.X(rxVar.a.articles.get(rxVar.b).url);
-        return true;
-    }
-
-    @Override // m8
-    public final void l(KeyEvent keyEvent) {
-        o oVar;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (oVar = this.a).I) != null && o8Var.isShowing()) {
-            oVar.I.d(true);
+        if (cm9Var instanceof cm9) {
+            cm9Var = null;
         }
+        Integer num = (Integer) cm9Var;
+        a = num != null ? num.intValue() : TLObject.FLAG_21;
     }
 }

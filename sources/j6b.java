@@ -1,43 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class j6b extends xfc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class j6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ vy0[] c;
 
-    static {
-        xfc.h(new j6b());
+    public /* synthetic */ j6b(vy0[] vy0VarArr, EditTextBoldCursor editTextBoldCursor) {
+        this.a = (byte) 0;
+        this.c = vy0VarArr;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        k6b k6bVar = (k6b) view;
-        ImageView imageView = k6bVar.b;
-        ao aoVar = k6bVar.a;
-        int i = k6bVar.c;
-        int i2 = yfcVar.d;
-        boolean z2 = i == i2;
-        k6bVar.c = i2;
-        aoVar.c(yfcVar.m, z2, true);
-        svb.v0(yfcVar.r ? svb.o6 : svb.G6);
-        qwb.U(aoVar, yfcVar.r ? svb.o6 : svb.G6, null);
-        qwb.s(imageView, yfcVar.r ? svb.o6 : svb.G6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(yfcVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(n63.h);
-        } else {
-            imageView.setRotation(yfcVar.f ? 0.0f : 180.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vy0[] vy0VarArr = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                vy0VarArr[0].r0(true);
+                editTextBoldCursor.requestFocus();
+                bm.f3(new l(editTextBoldCursor, (byte) 6));
+                break;
+            case 1:
+                bm.w1(editTextBoldCursor);
+                vy0VarArr[0].dismiss();
+                break;
+            default:
+                bm.w1(editTextBoldCursor);
+                vy0VarArr[0].dismiss();
+                break;
         }
-        k6bVar.d = z;
-        k6bVar.setWillNotDraw(!z);
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new k6b(context);
+    public /* synthetic */ j6b(EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+        this.c = vy0VarArr;
     }
 }

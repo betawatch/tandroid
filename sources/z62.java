@@ -1,159 +1,51 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.ShutterButton;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class z62 extends mre {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class z62 implements wsa {
+    public File a;
+    public boolean b;
+    public final /* synthetic */ iwb c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout e;
 
-    public z62(Object[] objArr, Object[] objArr2) {
-        this.a = (byte) 0;
-        this.b = objArr;
-        this.c = objArr2;
+    public z62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, iwb iwbVar, FrameLayout frameLayout) {
+        this.e = chatAttachAlertPhotoLayout;
+        this.c = iwbVar;
+        this.d = frameLayout;
     }
 
-    @Override // mre
-    public final boolean a(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Object obj3 = ((Object[]) obj)[i];
-                Object obj4 = ((Object[]) obj2)[i2];
-                return obj3 == obj4 || ((obj3 instanceof Integer) && obj3.equals(obj4));
-            case 1:
-                return ((gm3) ((im3) obj2).O.get(i)).a == ((gm3) ((ArrayList) obj).get(i2)).a;
-            case 2:
-            case 3:
-                return true;
-            case 4:
-                return b(i, i2);
-            case 5:
-                return true;
-            default:
-                return false;
+    public final void a() {
+        l72 l72Var;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
+        f32 f32Var = chatAttachAlertPhotoLayout.d;
+        ShutterButton shutterButton = chatAttachAlertPhotoLayout.w0;
+        if (chatAttachAlertPhotoLayout.E0 || (l72Var = chatAttachAlertPhotoLayout.e0) == null || l72Var.getCameraSession() == null) {
+            return;
         }
-    }
-
-    @Override // mre
-    public final boolean b(int i, int i2) {
-        TLRPC.TL_contact tL_contact;
-        String str;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Object obj3 = ((Object[]) obj2)[i];
-                Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof sw4) && (obj4 instanceof sw4)) {
-                    sw4 sw4Var = (sw4) obj3;
-                    sw4 sw4Var2 = (sw4) obj4;
-                    if (sw4Var.a == sw4Var2.a && sw4Var.c == sw4Var2.c) {
-                        return true;
-                    }
-                } else {
-                    if (obj3 == obj4) {
-                        return true;
-                    }
-                    if ((obj3 instanceof Integer) && obj3.equals(obj4)) {
-                        return true;
-                    }
-                }
-                return false;
-            case 1:
-                gm3 gm3Var = (gm3) ((im3) obj).O.get(i);
-                gm3 gm3Var2 = (gm3) ((ArrayList) obj2).get(i2);
-                TLRPC.Dialog dialog = gm3Var.c;
-                int i3 = gm3Var.a;
-                int i4 = gm3Var2.a;
-                TLRPC.Dialog dialog2 = gm3Var2.c;
-                if (i3 == i4) {
-                    if (i3 == 0) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && gm3Var.h == gm3Var2.h && gm3Var.f == gm3Var2.f && gm3Var.g == gm3Var2.g) {
-                            return true;
-                        }
-                    } else if (i3 == 14) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
-                            return true;
-                        }
-                    } else if (i3 == 4) {
-                        TLRPC.RecentMeUrl recentMeUrl = gm3Var.d;
-                        if (recentMeUrl != null && gm3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
-                            return true;
-                        }
-                    } else if (i3 == 6) {
-                        TLRPC.TL_contact tL_contact2 = gm3Var.e;
-                        if (tL_contact2 != null && (tL_contact = gm3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
-                            return true;
-                        }
-                    } else if (i3 == 5) {
-                        if (gm3Var.j == gm3Var2.j) {
-                            return true;
-                        }
-                    } else if (i3 != 10) {
-                        return true;
-                    }
-                }
-                return false;
-            case 2:
-                return ((Integer) ((ArrayList) obj2).get(i)).equals(((g34) obj).n.get(i2));
-            case 3:
-                bg5 bg5Var = (bg5) obj;
-                ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= bg5Var.e.size()) {
-                    return false;
-                }
-                return ((re2) arrayList.get(i)).equals(bg5Var.e.get(i2));
-            case 4:
-                return Objects.equals(((ArrayList) obj2).get(i), ((xd9) obj).n.get(i2));
-            case 5:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((r8a) obj).w0.get(i2));
-            default:
-                return ((b8c) ((ArrayList) obj2).get(i)).a() == ((b8c) ((a8c) obj).c.get(i2)).a();
+        byte b = 0;
+        if (shutterButton.getState() == xsa.b) {
+            chatAttachAlertPhotoLayout.E0();
+            CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
+            shutterButton.a(xsa.a);
+        } else {
+            if (!chatAttachAlertPhotoLayout.J0) {
+                kwb.x(null, 2131749297, new m41(chatAttachAlertPhotoLayout.e0, this.c), null);
+                return;
+            }
+            e eVar = f32Var.k1;
+            File r0 = bm.r0(null, (eVar instanceof kw1) && ((kw1) eVar).z());
+            boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.e0.getCameraSession().isSameTakePictureOrientation();
+            chatAttachAlertPhotoLayout.e0.getCameraSession().setFlipFront((f32Var.k1 instanceof kw1) || f32Var.Z1 == 2);
+            chatAttachAlertPhotoLayout.E0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.e0.getCameraSessionObject(), new x62(this, r0, isSameTakePictureOrientation, b));
+            chatAttachAlertPhotoLayout.e0.startTakePictureAnimation(true);
         }
-    }
-
-    @Override // mre
-    public final int c() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return ((Object[]) obj).length;
-            case 1:
-                return ((ArrayList) this.b).size();
-            case 2:
-                return ((g34) obj).n.size();
-            case 3:
-                return ((bg5) obj).e.size();
-            case 4:
-                return ((xd9) obj).n.size();
-            case 5:
-                return ((r8a) obj).w0.size();
-            default:
-                return ((a8c) obj).c.size();
-        }
-    }
-
-    @Override // mre
-    public final int d() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-        }
-        return ((ArrayList) obj).size();
-    }
-
-    public /* synthetic */ z62(Object obj, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = arrayList;
     }
 }

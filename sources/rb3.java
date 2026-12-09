@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface rb3 {
-    void a(long j);
+import android.content.DialogInterface;
 
-    Object c();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rb3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    Object d();
+    public /* synthetic */ rb3(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
 
-    void e(Object obj);
-
-    void flush();
-
-    String getName();
-
-    void release();
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    bna.v(i2);
+                    break;
+                } else {
+                    bna.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    bna.v(i3);
+                    break;
+                } else {
+                    bna.v(-1);
+                    break;
+                }
+        }
+    }
 }

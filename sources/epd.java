@@ -1,61 +1,92 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class epd implements rg9 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ fsd b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ vg9 d;
+public enum epd {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public /* synthetic */ epd(fsd fsdVar, vg9 vg9Var, String str) {
-        this.b = fsdVar;
-        this.d = vg9Var;
-        this.c = str;
-    }
+    public static final nwd c;
+    public final int a;
 
-    @Override // rg9
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        vg9 vg9Var = this.d;
-        String str = this.c;
-        fsd fsdVar = this.b;
-        ouf oufVar = (ouf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                r4f.j("Not active connection", fsdVar.G != 1);
-                if (vg9Var != null) {
-                    ckd ckdVar = (ckd) oufVar.k();
-                    Parcel R = ckdVar.R();
-                    R.writeString(str);
-                    ckdVar.W(R, 12);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        jq jqVar = new jq((byte) 19, z);
+        jqVar.c = new Object[8];
+        jqVar.b = 0;
+        epd[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            epd epdVar = values[r2];
+            Integer valueOf = Integer.valueOf(epdVar.a);
+            int i = jqVar.b + 1;
+            Object[] objArr = (Object[]) jqVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
                 }
-                taskCompletionSource.setResult(null);
-                break;
-            default:
-                r4f.j("Not active connection", fsdVar.G != 1);
-                ckd ckdVar2 = (ckd) oufVar.k();
-                Parcel R2 = ckdVar2.R();
-                R2.writeString(str);
-                ckdVar2.W(R2, 12);
-                if (vg9Var != null) {
-                    ckd ckdVar3 = (ckd) oufVar.k();
-                    Parcel R3 = ckdVar3.R();
-                    R3.writeString(str);
-                    ckdVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                break;
+                objArr = Arrays.copyOf(objArr, length2);
+                jqVar.c = objArr;
+            }
+            int i3 = jqVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = epdVar;
+            jqVar.b = i3 + 1;
         }
+        ftd ftdVar = (ftd) jqVar.d;
+        if (ftdVar != null) {
+            throw ftdVar.a();
+        }
+        nwd c2 = nwd.c(jqVar.b, (Object[]) jqVar.c, jqVar);
+        ftd ftdVar2 = (ftd) jqVar.d;
+        if (ftdVar2 != null) {
+            throw ftdVar2.a();
+        }
+        c = c2;
     }
 
-    public /* synthetic */ epd(fsd fsdVar, String str, vg9 vg9Var) {
-        this.b = fsdVar;
-        this.c = str;
-        this.d = vg9Var;
+    epd(int i) {
+        this.a = i;
     }
 }

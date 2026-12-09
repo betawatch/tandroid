@@ -1,28 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class z4f extends b4f {
-    @Override // b4f
-    public final void a(p0f p0fVar, p0f p0fVar2, long j) {
-        m2f m2fVar = (m2f) mdf.l(p0fVar, j);
-        m2f m2fVar2 = (m2f) mdf.l(p0fVar2, j);
-        int size = m2fVar.size();
-        int size2 = m2fVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!m2fVar.zza()) {
-                m2fVar = m2fVar.zza(size2 + size);
-            }
-            m2fVar.addAll(m2fVar2);
-        }
-        if (size > 0) {
-            m2fVar2 = m2fVar;
-        }
-        mdf.d(j, p0fVar, m2fVar2);
+public final class z4f extends yfe {
+    private static final z4f zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
+    private int zzi;
+
+    static {
+        z4f z4fVar = new z4f();
+        zzb = z4fVar;
+        yfe.k(z4f.class, z4fVar);
     }
 
-    @Override // b4f
-    public final void b(long j, Object obj) {
-        ((m2f) mdf.l(obj, j)).zzb();
+    public static /* synthetic */ void n(z4f z4fVar, boolean z) {
+        z4fVar.zzd |= 8;
+        z4fVar.zzh = z;
+    }
+
+    public static /* synthetic */ void o(z4f z4fVar, int i) {
+        z4fVar.zzd |= 16;
+        z4fVar.zzi = i;
+    }
+
+    public static /* synthetic */ void p(z4f z4fVar, long j) {
+        z4fVar.zzd |= 4;
+        z4fVar.zzg = j;
+    }
+
+    public static /* synthetic */ void q(z4f z4fVar) {
+        z4fVar.zzd |= 2;
+        z4fVar.zzf = true;
+    }
+
+    public static r4f r() {
+        return (r4f) zzb.f();
+    }
+
+    @Override // yfe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qoe(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new z4f();
+        }
+        if (i2 == 4) {
+            return new r4f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

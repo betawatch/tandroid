@@ -1,12 +1,36 @@
 // default package
 
-import android.view.View;
-import android.widget.PopupWindow;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class cc6 {
-    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
-        return popupWindow.getMaxAvailableHeight(view, i, z);
+public final class cc6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
+
+    public final void a() {
+        if (this.i) {
+            String a = e74.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? e74.a(sb.toString()) : null;
+            String str = this.e;
+            bc6 bc6Var = new bc6();
+            bc6Var.g = str;
+            bc6Var.h = a;
+            bc6Var.i = a2;
+            this.c.add(bc6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
+        }
     }
 }

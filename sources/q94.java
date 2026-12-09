@@ -1,90 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class q94 extends in6 {
-    public final /* synthetic */ r94 e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class q94 {
+    public boolean a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public int d;
+    public int e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q94(r94 r94Var) {
-        super((byte) 2);
-        this.e = r94Var;
-    }
-
-    @Override // in6
-    public final boolean E0(int i, int i2, Bundle bundle) {
-        int i3;
-        int i4;
-        r94 r94Var = this.e;
-        View view = r94Var.i;
-        if (i == -1) {
-            WeakHashMap weakHashMap = gpc.a;
-            return view.performAccessibilityAction(i2, bundle);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(vd2 vd2Var) {
+        TLRPC.Message message;
+        String str;
+        SpannableStringBuilder e = hfb.e(new Object[0], 2131750832, false);
+        pa7 messageObject = vd2Var.getMessageObject();
+        if (messageObject != null && (message = messageObject.k) != null) {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
+                TLRPC.User X1 = xi7.s1(vd2Var.c6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                String str2 = X1 == null ? "DELETED" : X1.first_name;
+                int R0 = (int) ((bm.R1() ? bm.R0() : vd2Var.getParentWidth()) * 0.4f);
+                int ceil = (int) Math.ceil(nwb.X2.measureText(kh6.M0(2131750462, null).concat(" ")));
+                if (str2 == null) {
+                    str2 = "";
+                }
+                String str3 = (String) TextUtils.ellipsize(str2.replace('\n', ' '), nwb.Y2, R0 - ceil, TextUtils.TruncateAt.END);
+                String M0 = kh6.M0(2131750458, null);
+                int indexOf = M0.indexOf("%1$s");
+                String format = String.format(M0, str3);
+                if (indexOf >= 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
+                    spannableStringBuilder.setSpan(new pgc(bm.o()), indexOf, str3.length() + indexOf, 33);
+                    str = spannableStringBuilder;
+                } else {
+                    str = format;
+                }
+                TextPaint textPaint = nwb.Z2;
+                int M = bm.M(10.0f) + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f));
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.b = new StaticLayout(e, textPaint, M, alignment, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(str, textPaint, bm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str, 0, str.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.e = 0;
+                this.h = bm.M(4.0f);
+                this.i = bm.M(12.0f);
+                this.e = (int) lu2.g(this.h, 2.0f, bm.M(4.0f) + this.c.getHeight() + bm.M(2.0f) + this.b.getHeight() + bm.M(4.0f), this.e);
+                this.d = vd2Var.getExtraTextX() + bm.M(20.0f) + bm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
+                return;
+            }
         }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                if (r94Var.l != i) {
-                    return false;
-                }
-                r94Var.l = TLObject.FLAG_31;
-                r94Var.m(i, 8);
-                return true;
-            }
-            if (i2 != 64) {
-                if (i2 != 128) {
-                    return r94Var.k(i, i2);
-                }
-                if (r94Var.k != i) {
-                    return false;
-                }
-                r94Var.k = TLObject.FLAG_31;
-                view.invalidate();
-                r94Var.m(i, 65536);
-                return true;
-            }
-            AccessibilityManager accessibilityManager = r94Var.h;
-            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = r94Var.k) != i) {
-                if (i4 != Integer.MIN_VALUE) {
-                    r94Var.k = TLObject.FLAG_31;
-                    view.invalidate();
-                    r94Var.m(i4, 65536);
-                }
-                r94Var.k = i;
-                view.invalidate();
-                r94Var.m(i, 32768);
-                return true;
-            }
-        } else if ((view.isFocused() || view.requestFocus()) && (i3 = r94Var.l) != i) {
-            if (i3 != Integer.MIN_VALUE) {
-                r94Var.l = TLObject.FLAG_31;
-                r94Var.m(i3, 8);
-            }
-            r94Var.l = i;
-            r94Var.m(i, 8);
-            return true;
-        }
-        return false;
-    }
-
-    @Override // in6
-    public final v4 I(int i) {
-        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
-    }
-
-    @Override // in6
-    public final v4 d0(int i) {
-        r94 r94Var = this.e;
-        int i2 = i == 2 ? r94Var.k : r94Var.l;
-        if (i2 == Integer.MIN_VALUE) {
-            return null;
-        }
-        return I(i2);
+        this.h = bm.M(4.0f);
+        this.i = bm.M(12.0f);
+        this.e = 0;
+        this.d = 0;
     }
 }

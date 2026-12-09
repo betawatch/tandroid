@@ -1,41 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c15 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w15 b;
-    public final /* synthetic */ mkc c;
+    public final /* synthetic */ j15 b;
 
-    public /* synthetic */ c15(w15 w15Var, mkc mkcVar, byte b) {
+    public /* synthetic */ c15(j15 j15Var, byte b) {
         this.a = b;
-        this.b = w15Var;
-        this.c = mkcVar;
+        this.b = j15Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        mkc mkcVar = this.c;
-        w15 w15Var = this.b;
+        j15 j15Var = this.b;
         switch (b) {
             case 0:
-                if (mkcVar != null) {
-                    mkcVar.a(Boolean.FALSE);
+                bcd bcdVar = j15Var.m1;
+                yb2 yb2Var = j15Var.l1;
+                if (yb2Var != null) {
+                    yb2Var.d();
                 }
-                w15Var.dismiss();
+                h15 h15Var = j15Var.x1;
+                if (h15Var != null) {
+                    h15Var.setTranslationY(-bcdVar.d());
+                }
+                io ioVar = j15Var.r1;
+                if (ioVar != null) {
+                    ioVar.setTranslationY(-bcdVar.d());
+                }
+                j15Var.y0();
                 break;
             case 1:
-                if (mkcVar != null) {
-                    mkcVar.a(Boolean.FALSE);
-                }
-                w15Var.dismiss();
+                j15Var.x1.performClick();
+                break;
+            case 2:
+                j15Var.n1.o1();
                 break;
             default:
-                if (mkcVar != null) {
-                    mkcVar.a(Boolean.FALSE);
-                }
-                w15Var.dismiss();
+                j15Var.dismiss();
                 break;
         }
     }

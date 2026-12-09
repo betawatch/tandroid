@@ -6,16 +6,16 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class IconCompatParcelizer {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static IconCompat read(vlc vlcVar) {
+    public static IconCompat read(pmc pmcVar) {
         IconCompat iconCompat = new IconCompat();
-        iconCompat.a = vlcVar.f(iconCompat.a, 1);
+        iconCompat.a = pmcVar.f(iconCompat.a, 1);
         byte[] bArr = iconCompat.c;
-        if (vlcVar.e(2)) {
-            Parcel parcel = ((wlc) vlcVar).e;
+        if (pmcVar.e(2)) {
+            Parcel parcel = ((qmc) pmcVar).e;
             int readInt = parcel.readInt();
             if (readInt < 0) {
                 bArr = null;
@@ -26,18 +26,18 @@ public class IconCompatParcelizer {
             }
         }
         iconCompat.c = bArr;
-        iconCompat.d = vlcVar.g(iconCompat.d, 3);
-        iconCompat.e = vlcVar.f(iconCompat.e, 4);
-        iconCompat.f = vlcVar.f(iconCompat.f, 5);
-        iconCompat.g = (ColorStateList) vlcVar.g(iconCompat.g, 6);
+        iconCompat.d = pmcVar.g(iconCompat.d, 3);
+        iconCompat.e = pmcVar.f(iconCompat.e, 4);
+        iconCompat.f = pmcVar.f(iconCompat.f, 5);
+        iconCompat.g = (ColorStateList) pmcVar.g(iconCompat.g, 6);
         String str = iconCompat.i;
-        if (vlcVar.e(7)) {
-            str = ((wlc) vlcVar).e.readString();
+        if (pmcVar.e(7)) {
+            str = ((qmc) pmcVar).e.readString();
         }
         iconCompat.i = str;
         String str2 = iconCompat.j;
-        if (vlcVar.e(8)) {
-            str2 = ((wlc) vlcVar).e.readString();
+        if (pmcVar.e(8)) {
+            str2 = ((qmc) pmcVar).e.readString();
         }
         iconCompat.j = str2;
         iconCompat.h = PorterDuff.Mode.valueOf(iconCompat.i);
@@ -48,7 +48,7 @@ public class IconCompatParcelizer {
                     iconCompat.b = parcelable;
                     return iconCompat;
                 }
-                eg6.i("Invalid icon");
+                jh6.j("Invalid icon");
                 return null;
             case 0:
             default:
@@ -81,8 +81,8 @@ public class IconCompatParcelizer {
         }
     }
 
-    public static void write(IconCompat iconCompat, vlc vlcVar) {
-        vlcVar.getClass();
+    public static void write(IconCompat iconCompat, pmc pmcVar) {
+        pmcVar.getClass();
         iconCompat.i = iconCompat.h.name();
         switch (iconCompat.a) {
             case -1:
@@ -105,40 +105,40 @@ public class IconCompatParcelizer {
         }
         int i = iconCompat.a;
         if (-1 != i) {
-            vlcVar.j(i, 1);
+            pmcVar.j(i, 1);
         }
         byte[] bArr = iconCompat.c;
         if (bArr != null) {
-            vlcVar.i(2);
-            Parcel parcel = ((wlc) vlcVar).e;
+            pmcVar.i(2);
+            Parcel parcel = ((qmc) pmcVar).e;
             parcel.writeInt(bArr.length);
             parcel.writeByteArray(bArr);
         }
         Parcelable parcelable = iconCompat.d;
         if (parcelable != null) {
-            vlcVar.k(parcelable, 3);
+            pmcVar.k(parcelable, 3);
         }
         int i2 = iconCompat.e;
         if (i2 != 0) {
-            vlcVar.j(i2, 4);
+            pmcVar.j(i2, 4);
         }
         int i3 = iconCompat.f;
         if (i3 != 0) {
-            vlcVar.j(i3, 5);
+            pmcVar.j(i3, 5);
         }
         ColorStateList colorStateList = iconCompat.g;
         if (colorStateList != null) {
-            vlcVar.k(colorStateList, 6);
+            pmcVar.k(colorStateList, 6);
         }
         String str = iconCompat.i;
         if (str != null) {
-            vlcVar.i(7);
-            ((wlc) vlcVar).e.writeString(str);
+            pmcVar.i(7);
+            ((qmc) pmcVar).e.writeString(str);
         }
         String str2 = iconCompat.j;
         if (str2 != null) {
-            vlcVar.i(8);
-            ((wlc) vlcVar).e.writeString(str2);
+            pmcVar.i(8);
+            ((qmc) pmcVar).e.writeString(str2);
         }
     }
 }

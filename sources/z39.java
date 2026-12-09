@@ -1,49 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class z39 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d49 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class z39 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ c49 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z39(c49 c49Var, Activity activity) {
-        super(activity);
-        this.b = c49Var;
-        this.a = false;
+    public /* synthetic */ z39(d49 d49Var, byte b) {
+        this.a = b;
+        this.b = d49Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        c49 c49Var = this.b;
-        ww7 ww7Var = c49Var.I;
-        ww7 ww7Var2 = c49Var.H;
-        this.a = true;
-        Point point = ul.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        ww7Var2.setItemCount(i3);
-        ww7Var.setItemCount(i3);
-        ww7Var2.getLayoutParams().height = ul.M(54.0f) * i3;
-        ww7Var.getLayoutParams().height = ul.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        c49Var.O = size;
-        if (size != 0) {
-            c49Var.c(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d49 d49Var = this.b;
+        switch (b) {
+            case 0:
+                if (!d49Var.T && !d49Var.S) {
+                    d49Var.a(1.0f);
+                    break;
+                }
+                break;
+            default:
+                if (!d49Var.T && !d49Var.S) {
+                    dm0.d(d49Var.F, d49Var.h);
+                    d49Var.G.d();
+                    b0d b0dVar = d49Var.r;
+                    z39 z39Var = new z39(d49Var, (byte) 0);
+                    vzc vzcVar = b0dVar.E;
+                    if (vzcVar == null) {
+                        z39Var.run();
+                        break;
+                    } else if (vzcVar.b == null) {
+                        vzcVar.d = z39Var;
+                        break;
+                    } else {
+                        z39Var.run();
+                        break;
+                    }
+                }
+                break;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
     }
 }

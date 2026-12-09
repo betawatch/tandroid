@@ -1,67 +1,11 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class mdc extends zg4 {
-    public final /* synthetic */ vdc Y;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mdc(vdc vdcVar, int i, ldc ldcVar) {
-        super(5, i, ldcVar);
-        this.Y = vdcVar;
-    }
-
-    @Override // zg4
-    public final boolean A1() {
-        vdc vdcVar = this.Y;
-        return vdcVar.n.getAdapter() == vdcVar.w;
-    }
-
-    @Override // l96
-    public final boolean X0() {
-        return fg6.a0;
-    }
-
-    @Override // ba5, l96, pe9
-    public final int n0(int i, ij2 ij2Var, bf9 bf9Var) {
-        int i2;
-        View m;
-        vdc vdcVar = this.Y;
-        if (vdcVar.O) {
-            return super.n0(i, ij2Var, bf9Var);
-        }
-        int i3 = 0;
-        if (vdcVar.M != null) {
-            return 0;
-        }
-        if (vdcVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                ldc ldcVar = vdcVar.n;
-                View q = q(i3);
-                ldcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = vdcVar.r.m(i2)) != null && m.getTop() - i > ul.M(58.0f)) {
-                i = m.getTop() - ul.M(58.0f);
-            }
-        }
-        return super.n0(i, ij2Var, bf9Var);
-    }
-
-    @Override // ba5, l96, pe9
-    public final boolean x0() {
-        return false;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class mdc {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

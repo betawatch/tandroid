@@ -1,99 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import org.telegram.messenger.camera.CameraView;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class h72 extends CameraView {
-    public final tz a;
+public final class h72 extends yf9 {
+    public final /* synthetic */ byte a;
     public boolean b;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout c;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new tz((byte) 5);
+    public h72(kzc kzcVar) {
+        this.a = (byte) 1;
+        this.c = kzcVar;
+        this.b = false;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        b32 b32Var = chatAttachAlertPhotoLayout.d;
-        if (ul.n0) {
-            return;
-        }
-        if (this.b || (!chatAttachAlertPhotoLayout.p0 && chatAttachAlertPhotoLayout.n0)) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float translationY = (b32Var.d.getTranslationY() + b32Var.P1[1]) - getTranslationY();
-        rc1 rc1Var = b32Var.G4;
-        int min = (int) Math.min(translationY - (rc1Var != null ? rc1Var.d() + ul.M(8.0f) : 0.0f), getMeasuredHeight());
-        boolean z = chatAttachAlertPhotoLayout.p0;
-        if (z) {
-            rectF = ul.P;
-            rectF.set(xg4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(this)), chatAttachAlertPhotoLayout.F1, Math.min(ul.T1(Math.min(min, chatAttachAlertPhotoLayout.E1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.q0(this)));
-        } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-            ul.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            return;
-        } else {
-            rectF = ul.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        z31.a(chatAttachAlertPhotoLayout.e0, this.a);
-        chatAttachAlertPhotoLayout.Q.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onDescendantInvalidated(View view, View view2) {
-        super.onDescendantInvalidated(view, view2);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        if (chatAttachAlertPhotoLayout.n0 || chatAttachAlertPhotoLayout.p0) {
-            return;
-        }
-        chatAttachAlertPhotoLayout.Q.invalidate();
-        i72 i72Var = chatAttachAlertPhotoLayout.f0;
-        if (i72Var != null) {
-            int i = i72Var.e;
-            b32 b32Var = i72Var.f.d;
-            if (i == b32Var.M4 && i72Var.i()) {
-                b32Var.e.g();
-            }
+    @Override // yf9
+    public final void a(RecyclerView recyclerView, int i) {
+        re9 re9Var;
+        int topScrollOffset;
+        int topScrollOffset2;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                b72 b72Var = chatAttachAlertPhotoLayout.Q;
+                f32 f32Var = chatAttachAlertPhotoLayout.d;
+                if (i == 0) {
+                    int q0 = f32Var.q0();
+                    int i2 = f32Var.s;
+                    if (((f32Var.f3.b[0] - i2) - q0) + i2 < f32Var.N0() && (re9Var = (re9) b72Var.L(0)) != null) {
+                        View view = re9Var.a;
+                        int top = view.getTop();
+                        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                        if (top > topScrollOffset) {
+                            int top2 = view.getTop();
+                            topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                            b72Var.A0(0, top2 - topScrollOffset2, null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((kzc) obj).g();
+                    break;
+                }
+                break;
+            default:
+                fib fibVar = (fib) obj;
+                hf9 hf9Var = fibVar.f;
+                if (i == 1) {
+                    kib kibVar = fibVar.a0;
+                    int i3 = kib.T1;
+                    if (kibVar.d && fibVar.y != null) {
+                        kibVar.A0();
+                    }
+                }
+                if (i == 0) {
+                    fibVar.T = !hf9Var.canScrollVertically(-1);
+                    hf9Var.canScrollVertically(1);
+                } else {
+                    z = true;
+                }
+                fibVar.N = z;
+                break;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        z31.h(this.c.e0);
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                q72 q72Var = chatAttachAlertPhotoLayout.S;
+                f32 f32Var = chatAttachAlertPhotoLayout.d;
+                b72 b72Var = chatAttachAlertPhotoLayout.Q;
+                if (b72Var.getChildCount() > 0) {
+                    f32Var.q1(chatAttachAlertPhotoLayout, i2);
+                    if (q72Var.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = f32Var.S0;
+                        if (z != z2) {
+                            this.b = z2;
+                            float f = z2 ? 1.0f : 0.0f;
+                            ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.A1;
+                            if (objectAnimator != null) {
+                                objectAnimator.cancel();
+                            }
+                            oe9 fastScroll = b72Var.getFastScroll();
+                            if (f > 0.0f) {
+                                fastScroll.setIsVisible(q72Var.E(b72Var));
+                            }
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, (Property<oe9, Float>) View.ALPHA, fastScroll.getAlpha(), f);
+                            chatAttachAlertPhotoLayout.A1 = ofFloat;
+                            ofFloat.setDuration(100L);
+                            chatAttachAlertPhotoLayout.A1.start();
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator2 = chatAttachAlertPhotoLayout.A1;
+                        if (objectAnimator2 != null) {
+                            objectAnimator2.cancel();
+                        }
+                        b72Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.k0();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    break;
+                }
+            default:
+                fib fibVar = (fib) obj;
+                kib kibVar = fibVar.a0;
+                hf9 hf9Var = fibVar.f;
+                boolean canScrollVertically = hf9Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    fibVar.r.invalidate();
+                    this.b = canScrollVertically;
+                }
+                fibVar.e.invalidate();
+                int i3 = kib.T1;
+                kibVar.b.invalidate();
+                if (fibVar.a == 6 && hf9Var.getChildCount() > 0 && RecyclerView.S(hf9Var.getChildAt(0)) >= xi7.s1(kibVar.a).O1().L.size()) {
+                    xi7.s1(kibVar.a).O1().R();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.Q.invalidate();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.Q.invalidate();
+    public /* synthetic */ h72(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.c = frameLayout;
     }
 }

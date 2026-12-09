@@ -1,61 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class tp6 {
-    public final nid a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class tp6 extends LinearLayout implements zu7 {
+    public final lf0 a;
+    public final int b;
 
-    public tp6(nid nidVar) {
-        r4f.h(nidVar);
-        this.a = nidVar;
+    public tp6(Context context) {
+        super(context);
+        this.b = njc.t0;
+        setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
+        setOrientation(1);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        addView(lf0Var, k1f.t(dv7.o1, dv7.o1, 49, 0, 2, 0, 0));
     }
 
-    public final void a(yk0 yk0Var) {
-        nid nidVar = this.a;
-        try {
-            jp5 jp5Var = yk0Var.a;
-            uuf uufVar = (uuf) nidVar;
-            Parcel R = uufVar.R();
-            wtd.c(R, jp5Var);
-            uufVar.V(R, 18);
-        } catch (RemoteException e) {
-            i8d.j(e);
+    public final void a() {
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet q0 = dy6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = dy6.d0(i).o0("tg_placeholders_android");
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tp6)) {
-            return false;
-        }
-        try {
-            nid nidVar = this.a;
-            nid nidVar2 = ((tp6) obj).a;
-            uuf uufVar = (uuf) nidVar;
-            Parcel R = uufVar.R();
-            wtd.c(R, nidVar2);
-            Parcel Q = uufVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            i8d.j(e);
-            return false;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() < 4) {
+            dy6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+        } else {
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(ws5.b(document), "104_104", "tgs", vr3.f(document, nwb.a7, 1.0f, null), tL_messages_stickerSet);
         }
     }
 
-    public final int hashCode() {
-        try {
-            uuf uufVar = (uuf) this.a;
-            Parcel Q = uufVar.Q(uufVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            i8d.j(e);
-            return 0;
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        dv7.f(this.b).b(this, dv7.A0);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dv7.f(this.b).n(this, dv7.A0);
     }
 }

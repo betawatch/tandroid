@@ -1,66 +1,38 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class kia extends AbstractSet {
-    public final /* synthetic */ byte a;
+public final class kia {
+    public static final String b;
+    public static final String c;
+    public final lia a;
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                byte b = 1;
-                if (collection instanceof it5) {
-                    og9 og9Var = (og9) ((it5) collection);
-                    ht5 ht5Var = og9Var.h;
-                    if (ht5Var == null) {
-                        ht5Var = new ht5(og9Var, b);
-                        og9Var.h = ht5Var;
-                    }
-                    collection = ht5Var;
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
-                        }
-                    }
-                }
-                return z;
-            case 1:
-                return ydf.a(this, collection);
-            default:
-                return fef.a(this, collection);
-        }
+    static {
+        zy6.a("media3.session");
+        String str = wkc.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                break;
-            case 1:
-                collection.getClass();
-                break;
-            default:
-                collection.getClass();
-                break;
+    public kia(int i, String str, k57 k57Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new lia(i, str, k57Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof kia) {
+            return this.a.equals(((kia) obj).a);
         }
-        return super.retainAll(collection);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,53 +1,93 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class uw8 implements bjb {
-    public final /* synthetic */ ProfileActivity a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class uw8 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final ckd g;
 
-    public uw8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
-    }
-
-    @Override // bjb
-    public final fjb a(long j) {
-        ProfileActivity profileActivity = this.a;
-        if (j != profileActivity.a()) {
-            return null;
+    public uw8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        ckd ckdVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
+            }
         }
-        profileActivity.f0.setRoundRadiusForExpand((int) ul.T1(profileActivity.v2(), 0.0f, profileActivity.l2));
-        gx8 gx8Var = profileActivity.f0;
-        boolean c0 = se2.c0(profileActivity.F2);
-        if (gx8Var == null || gx8Var.getRootView() == null) {
-            return null;
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
         }
-        float scaleX = ((View) gx8Var.getParent()).getScaleX();
-        float f = gx8Var.getImageReceiver().N0 * scaleX;
-        float f2 = c0 ? 0.32f * f : f;
-        djb djbVar = new djb(gx8Var, (byte) 0);
-        float[] fArr = new float[2];
-        gx8Var.getRootView().getLocationOnScreen(new int[2]);
-        ul.r1(gx8Var, (ViewGroup) gx8Var.getRootView(), fArr);
-        float f3 = (gx8Var.getImageReceiver().L0 * scaleX) + r4[0] + fArr[0];
-        float f4 = (gx8Var.getImageReceiver().M0 * scaleX) + r4[1] + fArr[1];
-        djbVar.c.set(f3, f4, f3 + f, f + f4);
-        djbVar.e = gx8Var.getImageReceiver();
-        djbVar.b = f2;
-        return djbVar;
-    }
-
-    @Override // bjb
-    public final void b(long j, dya dyaVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.f0.setHasStories(profileActivity.X2());
-        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.n2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new ma6(profileActivity, (byte) 16));
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
         }
-        ul.f3(dyaVar, 30L);
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            ckdVar = new ckd();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = ckdVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new vw8(optJSONObject8));
+                }
+            }
+        }
     }
 }

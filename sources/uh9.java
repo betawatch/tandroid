@@ -1,37 +1,21 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class uh9 extends r31 {
-    public final vh9 c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class uh9 implements Executor {
+    public final /* synthetic */ ExecutorService a;
+    public final /* synthetic */ pb5 b;
 
-    public uh9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        vh9 vh9Var = new vh9();
-        this.c = vh9Var;
-        imageView.setImageDrawable(vh9Var);
+    public uh9(ExecutorService executorService, pb5 pb5Var) {
+        this.a = executorService;
+        this.b = pb5Var;
     }
 
-    @Override // d31
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        vh9 vh9Var = this.c;
-        vh9Var.getClass();
-        vh9Var.g = System.currentTimeMillis();
-        vh9Var.invalidateSelf();
-    }
-
-    @Override // d31
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        vh9 vh9Var = this.c;
-        vh9Var.g = -1L;
-        vh9Var.invalidateSelf();
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

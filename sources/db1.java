@@ -1,163 +1,118 @@
 // default package
 
-import android.graphics.Color;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class db1 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
+public abstract class db1 implements t26, Serializable {
+    public static final Object NO_RECEIVER = cb1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient t26 reflected;
+    private final String signature;
 
-    public db1(float f, float f2, float f3, float f4, float f5, float f6) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        this.e = f5;
-        this.f = f6;
+    public db1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    public static db1 a(int i) {
-        erc ercVar = erc.k;
-        float b = j13.b(Color.red(i));
-        float b2 = j13.b(Color.green(i));
-        float b3 = j13.b(Color.blue(i));
-        float[][] fArr = j13.d;
-        float[] fArr2 = fArr[0];
-        float f = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
-        float[] fArr3 = fArr[1];
-        float f2 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
-        float[] fArr4 = fArr[2];
-        float f3 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
-        float[][] fArr5 = j13.a;
-        float[] fArr6 = fArr5[0];
-        float f4 = (fArr6[2] * f3) + (fArr6[1] * f2) + (fArr6[0] * f);
-        float[] fArr7 = fArr5[1];
-        float f5 = (fArr7[2] * f3) + (fArr7[1] * f2) + (fArr7[0] * f);
-        float[] fArr8 = fArr5[2];
-        float f6 = (f3 * fArr8[2]) + (f2 * fArr8[1]) + (f * fArr8[0]);
-        float[] fArr9 = ercVar.g;
-        float f7 = ercVar.i;
-        float f8 = ercVar.d;
-        float f9 = ercVar.a;
-        float f10 = fArr9[0] * f4;
-        float f11 = fArr9[1] * f5;
-        float f12 = fArr9[2] * f6;
-        float f13 = ercVar.h;
-        float pow = (float) Math.pow((Math.abs(f10) * f13) / 100.0d, 0.42d);
-        float pow2 = (float) Math.pow((Math.abs(f11) * f13) / 100.0d, 0.42d);
-        float pow3 = (float) Math.pow((Math.abs(f12) * f13) / 100.0d, 0.42d);
-        float signum = ((Math.signum(f10) * 400.0f) * pow) / (pow + 27.13f);
-        float signum2 = ((Math.signum(f11) * 400.0f) * pow2) / (pow2 + 27.13f);
-        float signum3 = ((Math.signum(f12) * 400.0f) * pow3) / (pow3 + 27.13f);
-        double d = signum3;
-        float f14 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
-        float f15 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
-        float f16 = signum2 * 20.0f;
-        float z = f10.z(signum3, 21.0f, (signum * 20.0f) + f16, 20.0f);
-        float f17 = (((signum * 40.0f) + f16) + signum3) / 20.0f;
-        float atan2 = (((float) Math.atan2(f15, f14)) * 180.0f) / 3.1415927f;
-        if (atan2 < 0.0f) {
-            atan2 += 360.0f;
-        } else if (atan2 >= 360.0f) {
-            atan2 -= 360.0f;
+    @Override // t26
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // t26
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public t26 compute() {
+        t26 t26Var = this.reflected;
+        if (t26Var != null) {
+            return t26Var;
         }
-        float f18 = (3.1415927f * atan2) / 180.0f;
-        float pow4 = ((float) Math.pow((f17 * ercVar.b) / f9, f8 * ercVar.j)) * 100.0f;
-        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, ercVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * ercVar.e) * ercVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (z + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
-        float f19 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
-        float log = ((float) Math.log((f7 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
-        double d2 = f18;
-        return new db1(atan2, pow5, pow4, f19, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
+        t26 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    public static db1 b(float f, float f2, float f3) {
-        float f4 = erc.k.d;
-        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
-        float log = ((float) Math.log((r0.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
-        double d = (3.1415927f * f3) / 180.0f;
-        return new db1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
+    public t26 computeReflected() {
+        vg9.a.getClass();
+        return this;
     }
 
-    public final int c(erc ercVar) {
-        float f;
-        float f2 = this.b;
-        double d = f2;
-        float f3 = this.c;
-        if (d != 0.0d) {
-            double d2 = f3;
-            if (d2 != 0.0d) {
-                f = f2 / ((float) Math.sqrt(d2 / 100.0d));
-                float f4 = ercVar.f;
-                float f5 = ercVar.h;
-                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
-                double d3 = (this.a * 3.1415927f) / 180.0f;
-                float cos = ((float) (Math.cos(2.0d + d3) + 3.8d)) * 0.25f;
-                float pow2 = ercVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / ercVar.d) / ercVar.j));
-                float f6 = cos * 3846.1538f * ercVar.e * ercVar.c;
-                float f7 = pow2 / ercVar.b;
-                float sin = (float) Math.sin(d3);
-                float cos2 = (float) Math.cos(d3);
-                float x = (((0.305f + f7) * 23.0f) * pow) / (((pow * 108.0f) * sin) + f10.x(pow, 11.0f, cos2, f6 * 23.0f));
-                float f8 = cos2 * x;
-                float f9 = x * sin;
-                float f10 = f7 * 460.0f;
-                float z = f10.z(f9, 288.0f, (451.0f * f8) + f10, 1403.0f);
-                float c = f10.c(f9, 261.0f, f10 - (891.0f * f8), 1403.0f);
-                float c2 = f10.c(f9, 6300.0f, f10 - (f8 * 220.0f), 1403.0f);
-                float f11 = 100.0f / f5;
-                float signum = Math.signum(z) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z) * 27.13d) / (400.0d - Math.abs(z))), 2.380952380952381d));
-                float signum2 = Math.signum(c) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
-                float signum3 = Math.signum(c2) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d));
-                float[] fArr = ercVar.g;
-                float f12 = signum / fArr[0];
-                float f13 = signum2 / fArr[1];
-                float f14 = signum3 / fArr[2];
-                float[][] fArr2 = j13.b;
-                float[] fArr3 = fArr2[0];
-                float f15 = (fArr3[2] * f14) + (fArr3[1] * f13) + (fArr3[0] * f12);
-                float[] fArr4 = fArr2[1];
-                float f16 = (fArr4[2] * f14) + (fArr4[1] * f13) + (fArr4[0] * f12);
-                float[] fArr5 = fArr2[2];
-                return qo2.e(f15, f16, (f14 * fArr5[2]) + (f13 * fArr5[1]) + (f12 * fArr5[0]));
-            }
+    @Override // s26
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public u26 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
         }
-        f = 0.0f;
-        float f42 = ercVar.f;
-        float f52 = ercVar.h;
-        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
-        double d32 = (this.a * 3.1415927f) / 180.0f;
-        float cos3 = ((float) (Math.cos(2.0d + d32) + 3.8d)) * 0.25f;
-        float pow22 = ercVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / ercVar.d) / ercVar.j));
-        float f62 = cos3 * 3846.1538f * ercVar.e * ercVar.c;
-        float f72 = pow22 / ercVar.b;
-        float sin2 = (float) Math.sin(d32);
-        float cos22 = (float) Math.cos(d32);
-        float x2 = (((0.305f + f72) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + f10.x(pow3, 11.0f, cos22, f62 * 23.0f));
-        float f82 = cos22 * x2;
-        float f92 = x2 * sin2;
-        float f102 = f72 * 460.0f;
-        float z2 = f10.z(f92, 288.0f, (451.0f * f82) + f102, 1403.0f);
-        float c3 = f10.c(f92, 261.0f, f102 - (891.0f * f82), 1403.0f);
-        float c22 = f10.c(f92, 6300.0f, f102 - (f82 * 220.0f), 1403.0f);
-        float f112 = 100.0f / f52;
-        float signum4 = Math.signum(z2) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z2) * 27.13d) / (400.0d - Math.abs(z2))), 2.380952380952381d));
-        float signum22 = Math.signum(c3) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
-        float signum32 = Math.signum(c22) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d));
-        float[] fArr6 = ercVar.g;
-        float f122 = signum4 / fArr6[0];
-        float f132 = signum22 / fArr6[1];
-        float f142 = signum32 / fArr6[2];
-        float[][] fArr22 = j13.b;
-        float[] fArr32 = fArr22[0];
-        float f152 = (fArr32[2] * f142) + (fArr32[1] * f132) + (fArr32[0] * f122);
-        float[] fArr42 = fArr22[1];
-        float f162 = (fArr42[2] * f142) + (fArr42[1] * f132) + (fArr42[0] * f122);
-        float[] fArr52 = fArr22[2];
-        return qo2.e(f152, f162, (f142 * fArr52[2]) + (f132 * fArr52[1]) + (f122 * fArr52[0]));
+        if (!this.isTopLevel) {
+            return vg9.a(cls);
+        }
+        vg9.a.getClass();
+        return new g28(cls);
+    }
+
+    @Override // t26
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract t26 getReflected();
+
+    @Override // t26
+    public y26 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // t26
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // t26
+    public z26 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // t26
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // t26
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // t26
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

@@ -1,46 +1,61 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jf9 extends FrameLayout {
-    public View a;
+public abstract class jf9 extends hf9 {
+    public boolean g3;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = this.a;
-        if (view == null) {
-            ViewParent parent = getParent();
-            while (true) {
-                if (!(parent instanceof View)) {
-                    view = null;
-                    break;
-                } else {
-                    if (parent instanceof RecyclerView) {
-                        view = (RecyclerView) parent;
-                        break;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // hf9
+    public final void O0(Canvas canvas, RectF rectF, long j) {
+        super.O0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof if9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    ibb ibbVar = (ibb) ((if9) childAt);
+                    if (ibbVar.M) {
+                        ibbVar.b(canvas, this);
                     }
-                    parent = parent.getParent();
+                    canvas.restore();
                 }
             }
         }
-        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
-        if (max > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public void setViewportView(View view) {
-        if (this.a == view) {
+    @Override // hf9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        this.g3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof if9) {
+                if9 if9Var = (if9) getChildAt(i);
+                canvas.save();
+                canvas.translate(if9Var.getX(), if9Var.getY());
+                ibb ibbVar = (ibb) if9Var;
+                if (ibbVar.M) {
+                    ibbVar.b(canvas, this);
+                }
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.g3) {
             return;
         }
-        this.a = view;
-        requestLayout();
+        super.invalidate();
+        this.g3 = true;
     }
 }

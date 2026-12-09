@@ -1,7 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface mz2 extends oz2 {
-    nz2 getKey();
+public final class mz2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
+
+    public mz2(pl2 pl2Var) {
+    }
+
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
+            }
+        }
+        return null;
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        pl2.d2(false, str2, this.b, null);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override // android.text.Html.TagHandler
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
+        }
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean d2 = pl2.d2(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(d2));
+        if (d2) {
+            return;
+        }
+        this.a.startElement(str, str2, str3, attributes);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
+    }
 }

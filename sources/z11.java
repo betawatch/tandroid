@@ -1,64 +1,52 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class z11 {
-    public static final List a = Arrays.asList(new x11(), new s11(), new u11(), new w11(), new t11(), new v11());
-
-    public float a() {
-        return 0.85f;
+public final class z11 extends e21 {
+    @Override // e21
+    public final float a() {
+        return 0.3f;
     }
 
-    public int b() {
-        return -16777216;
+    @Override // e21
+    public final int b() {
+        return -10742;
     }
 
-    public float c() {
-        return 0.25f;
+    @Override // e21
+    public final float c() {
+        return 0.5f;
     }
 
-    public int d() {
-        return R.raw.photo_arrow;
+    @Override // e21
+    public final int d() {
+        return R.raw.photo_marker;
     }
 
-    public float e() {
-        return 1.0f;
+    @Override // e21
+    public final float e() {
+        return 0.45f;
     }
 
-    public float f() {
+    @Override // e21
+    public final float f() {
         return 0.4f;
     }
 
-    public float g() {
-        return 1.0f;
+    @Override // e21
+    public final float g() {
+        return 1.5f;
     }
 
-    public String h(int i) {
-        if (i == 0) {
-            return "blitWithMask";
-        }
-        if (i == 1) {
-            return "compositeWithMask";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+    @Override // e21
+    public final float j() {
+        return 0.04f;
     }
 
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return R.drawable.paint_radial_brush;
+    @Override // e21
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
     }
 }

@@ -1,165 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bd5 extends ce9 {
-    public final LongSparseIntArray g3;
-    public final /* synthetic */ td5 h3;
+public final class bd5 implements gf5 {
+    public final /* synthetic */ xe5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bd5(td5 td5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.h3 = td5Var;
-        this.g3 = new LongSparseIntArray();
+    public bd5(xe5 xe5Var) {
+        this.a = xe5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // ce9, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        View view;
-        bd5 bd5Var = this;
-        td5 td5Var = bd5Var.h3;
-        RectF rectF = td5Var.l2;
-        LongSparseIntArray longSparseIntArray = td5Var.n4;
-        jd5 jd5Var = td5Var.M1;
-        boolean z = jd5Var.K != Float.MAX_VALUE;
-        LongSparseIntArray longSparseIntArray2 = bd5Var.g3;
-        longSparseIntArray2.clear();
-        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
-            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
         }
-        longSparseIntArray.clear();
-        int childCount = bd5Var.getChildCount();
-        float f2 = Float.MAX_VALUE;
-        float f3 = 0.0f;
-        int i4 = 0;
-        boolean z2 = false;
-        while (i4 < childCount) {
-            View childAt = bd5Var.getChildAt(i4);
-            ef9 H = bd5Var.H(childAt);
-            if (H == null || (i2 = H.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
-                i = childCount;
-            } else {
-                if (i2 == 1) {
-                    View view2 = H.a;
-                    if (view2 instanceof ig5) {
-                        ig5 ig5Var = (ig5) view2;
-                        view = childAt;
-                        i = childCount;
-                        longSparseIntArray.append(ig5Var.getPeerId(), 1);
-                        if (longSparseIntArray2.get(ig5Var.getPeerId(), 0) == 0) {
-                            z2 = true;
-                        } else {
-                            longSparseIntArray2.delete(ig5Var.getPeerId());
-                        }
-                        if (z) {
-                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
-                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
-                        } else if (!jd5Var.I.contains(H)) {
-                            f2 = Math.min(f2, Math.max(0, view.getTop()));
-                            f3 = Math.max(f3, view.getBottom());
-                        }
-                    }
-                }
-                i = childCount;
-                view = childAt;
-                if (z) {
-                }
-            }
-            i4++;
-            bd5Var = this;
-            childCount = i;
+        boolean z = Q instanceof ProfileActivity;
+        xe5 xe5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            xe5Var.dismiss();
+            return;
         }
-        if (longSparseIntArray2.size() > 0) {
-            z2 = true;
-        }
-        if (z2) {
-            td5Var.H1();
-        }
-        if (z) {
-            float f4 = jd5Var.K;
-            float f5 = jd5Var.F;
-            float f6 = 1.0f - f5;
-            f = (f2 * f5) + (f4 * f6);
-            f3 = (f3 * f5) + (f6 * jd5Var.J);
+        int A0 = xe5Var.A0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
         } else {
-            f = f2;
+            bundle.putLong("chat_id", -j);
         }
-        if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (ul.Q1() ? Math.min(ul.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, ul.M(13.0f), ul.M(13.0f), td5Var.s2);
+        boolean z2 = true;
+        if (groupCallMessage.fromId == njc.h(xe5Var.j1.a).e()) {
+            bundle.putBoolean("my_profile", true);
         }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.h3.I4) {
-            return false;
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+            z2 = false;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        jd5 jd5Var = this.h3.M1;
-        HashSet hashSet = jd5Var.I;
-        td5 td5Var = jd5Var.L;
-        HashSet hashSet2 = jd5Var.H;
-        if (jd5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(jd5Var.q);
-            hashSet.clear();
-            hashSet.addAll(jd5Var.p);
-            jd5Var.J = 0.0f;
-            jd5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            bd5 bd5Var = td5Var.F1;
-            int childCount = bd5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = bd5Var.getChildAt(i6);
-                ef9 H = bd5Var.H(childAt);
-                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
-                    jd5Var.J = Math.max(jd5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    jd5Var.K = Math.min(jd5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            jd5Var.F = 0.0f;
-            bd5Var.invalidate();
-        }
-    }
-
-    @Override // ce9, android.view.View
-    public final void setVisibility(int i) {
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof ae5) {
-                    this.h3.z0((ae5) childAt, childAt.isAttachedToWindow() && i == 0);
-                }
-            }
-        }
-        super.setVisibility(i);
+        Q.presentFragment(profileActivity, false, z2);
+        xe5Var.dismiss();
     }
 }

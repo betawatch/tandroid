@@ -1,200 +1,22 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class ffe extends v4e {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected kre zzc;
-    private int zzd;
+public enum ffe implements x1f {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    public ffe() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = kre.f;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ffe(int i) {
+        this.a = i;
     }
 
-    public static final boolean c(ffe ffeVar, boolean z) {
-        byte byteValue = ((Byte) ffeVar.d(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
-        }
-        if (byteValue == 0) {
-            return false;
-        }
-        boolean d = lne.c.a(ffeVar.getClass()).d(ffeVar);
-        if (z) {
-            ffeVar.d(2);
-        }
-        return d;
-    }
-
-    public static ffe h(Class cls) {
-        Map map = zzb;
-        ffe ffeVar = (ffe) map.get(cls);
-        if (ffeVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                ffeVar = (ffe) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                du3.e("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (ffeVar != null) {
-            return ffeVar;
-        }
-        try {
-            ffe ffeVar2 = (ffe) ((ffe) pse.a.allocateInstance(cls)).d(6);
-            if (ffeVar2 != null) {
-                map.put(cls, ffeVar2);
-                return ffeVar2;
-            }
-            fpb.b();
-            return null;
-        } catch (InstantiationException e2) {
-            dma.k(e2);
-            return null;
-        }
-    }
-
-    public static Object i(Method method, ffe ffeVar, Object... objArr) {
-        try {
-            return method.invoke(ffeVar, objArr);
-        } catch (IllegalAccessException e) {
-            lec.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            lec.g("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
-        }
-    }
-
-    public static void k(Class cls, ffe ffeVar) {
-        ffeVar.j();
-        zzb.put(cls, ffeVar);
-    }
-
-    @Override // v4e
-    public final int b(doe doeVar) {
-        if (m()) {
-            int e = doeVar.e(this);
-            if (e >= 0) {
-                return e;
-            }
-            fpb.c(to9.k(e, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int e2 = doeVar.e(this);
-        if (e2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
-            return e2;
-        }
-        fpb.c(to9.k(e2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public abstract Object d(int i);
-
-    public final int e() {
-        if (m()) {
-            int e = lne.c.a(getClass()).e(this);
-            if (e >= 0) {
-                return e;
-            }
-            fpb.c(to9.k(e, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int e2 = lne.c.a(getClass()).e(this);
-        if (e2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
-            return e2;
-        }
-        fpb.c(to9.k(e2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return lne.c.a(getClass()).b(this, (ffe) obj);
-    }
-
-    public final hde f() {
-        return (hde) d(5);
-    }
-
-    public final hde g() {
-        hde hdeVar = (hde) d(5);
-        if (!hdeVar.a.equals(this)) {
-            if (!hdeVar.b.m()) {
-                ffe ffeVar = (ffe) hdeVar.a.d(4);
-                lne.c.a(ffeVar.getClass()).zzg(ffeVar, hdeVar.b);
-                hdeVar.b = ffeVar;
-            }
-            ffe ffeVar2 = hdeVar.b;
-            lne.c.a(ffeVar2.getClass()).zzg(ffeVar2, this);
-        }
-        return hdeVar;
-    }
-
-    public final int hashCode() {
-        if (m()) {
-            return lne.c.a(getClass()).c(this);
-        }
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        int c = lne.c.a(getClass()).c(this);
-        this.zza = c;
-        return c;
-    }
-
-    public final void j() {
-        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final void l() {
-        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final boolean m() {
-        return (this.zzd & TLObject.FLAG_31) != 0;
-    }
-
+    @Override // java.lang.Enum
     public final String toString() {
-        String obj = super.toString();
-        char[] cArr = ime.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        ime.c(this, sb, 0);
-        return sb.toString();
+        return "<" + ffe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

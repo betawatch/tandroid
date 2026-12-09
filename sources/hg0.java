@@ -1,112 +1,55 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.graphics.Point;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class hg0 implements s30 {
-    public o30 b;
-    public o30 c;
-    public o30 d;
-    public o30 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public boolean h;
+public final class hg0 extends c4 {
+    public static final Parcelable.Creator<hg0> CREATOR = new ind((byte) 14);
+    public zf0 E;
+    public byte[] F;
+    public boolean G;
+    public int a;
+    public String b;
+    public String c;
+    public int d;
+    public Point[] e;
+    public ag0 f;
+    public dg0 h;
+    public eg0 n;
+    public gg0 r;
+    public fg0 s;
+    public bg0 w;
+    public xf0 x;
+    public yf0 y;
 
-    public hg0() {
-        ByteBuffer byteBuffer = s30.a;
-        this.f = byteBuffer;
-        this.g = byteBuffer;
-        o30 o30Var = o30.e;
-        this.d = o30Var;
-        this.e = o30Var;
-        this.b = o30Var;
-        this.c = o30Var;
-    }
-
-    @Override // s30
-    public boolean a() {
-        return this.h && this.g == s30.a;
-    }
-
-    @Override // s30
-    public ByteBuffer b() {
-        ByteBuffer byteBuffer = this.g;
-        this.g = s30.a;
-        return byteBuffer;
-    }
-
-    @Override // s30
-    public final void c(q30 q30Var) {
-        this.g = s30.a;
-        this.h = false;
-        this.b = this.d;
-        this.c = this.e;
-        i();
-    }
-
-    @Override // s30
-    public final o30 e(o30 o30Var) {
-        this.d = o30Var;
-        this.e = h(o30Var);
-        return isActive() ? this.e : o30.e;
-    }
-
-    @Override // s30
-    public final void f() {
-        this.h = true;
-        j();
-    }
-
-    public o30 h(o30 o30Var) {
-        if (o30Var.c == 2) {
-            return o30Var.a == -1 ? o30.e : o30Var;
-        }
-        throw new r30(o30Var);
-    }
-
-    @Override // s30
-    public boolean isActive() {
-        return this.e != o30.e;
-    }
-
-    public final ByteBuffer l(int i) {
-        if (this.f.capacity() < i) {
-            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
-        } else {
-            this.f.clear();
-        }
-        ByteBuffer byteBuffer = this.f;
-        this.g = byteBuffer;
-        return byteBuffer;
-    }
-
-    @Override // s30
-    public final void reset() {
-        ByteBuffer byteBuffer = s30.a;
-        this.g = byteBuffer;
-        this.h = false;
-        this.f = byteBuffer;
-        o30 o30Var = o30.e;
-        this.d = o30Var;
-        this.e = o30Var;
-        this.b = o30Var;
-        this.c = o30Var;
-        k();
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k() {
-    }
-
-    @Override // s30
-    public long g(long j) {
-        return j;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        int i2 = this.a;
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        r7f.l(parcel, 3, this.b);
+        r7f.l(parcel, 4, this.c);
+        int i3 = this.d;
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(i3);
+        r7f.o(parcel, 6, this.e, i);
+        r7f.k(parcel, 7, this.f, i);
+        r7f.k(parcel, 8, this.h, i);
+        r7f.k(parcel, 9, this.n, i);
+        r7f.k(parcel, 10, this.r, i);
+        r7f.k(parcel, 11, this.s, i);
+        r7f.k(parcel, 12, this.w, i);
+        r7f.k(parcel, 13, this.x, i);
+        r7f.k(parcel, 14, this.y, i);
+        r7f.k(parcel, 15, this.E, i);
+        r7f.c(parcel, 16, this.F);
+        boolean z = this.G;
+        r7f.q(parcel, 17, 4);
+        parcel.writeInt(z ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

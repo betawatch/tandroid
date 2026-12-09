@@ -1,139 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class vsb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class vsb implements cx9, zu7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
     public boolean d;
-    public boolean e;
 
-    public vsb(Context context) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qwb.X(textView, svb.G6, null);
-        er8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((fg6.a0 ? 5 : 3) | 16);
-        addView(textView, n0f.d(-2, -2.0f, (fg6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        qwb.X(textView2, svb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(fg6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        addView(textView2, n0f.d(-2, -2.0f, (fg6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        qwb.s(imageView, svb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, n0f.d(52, 52.0f, (fg6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+    public vsb(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        dv7.f(i).a(this, dv7.W1);
     }
 
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
-    }
-
-    public final void b(int i, String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        textView.setPadding(fg6.a0 ? 0 : ul.M(50.0f), 0, fg6.a0 ? ul.M(50.0f) : 0, 0);
-        textView2.setPadding(fg6.a0 ? 0 : ul.M(50.0f), 0, fg6.a0 ? ul.M(50.0f) : 0, this.e ? ul.M(12.0f) : 0);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    public TextView getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (!this.d || svb.j0 == null) {
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        tsb tsbVar = (tsb) this.c.get(Long.valueOf(j));
+        if (this.d || tsbVar == null || tsbVar.e) {
             return;
         }
-        boolean z = fg6.a0;
-        ImageView imageView = this.c;
-        if (z) {
-            M = 0.0f;
-        } else {
-            M = ul.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (fg6.a0) {
-            i = ul.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
+        e(tsbVar);
+        tsbVar.b = Math.max(tsbVar.b, j2 + j3);
+        hf4.H(this.a).o(file.getAbsolutePath(), this.b, tsbVar.b, 0L, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
-        }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, ul.M(12.0f));
+    public final synchronized void b(long j, long j2, File file) {
+        tsb tsbVar = (tsb) this.c.get(Long.valueOf(j));
+        if (this.d || tsbVar == null || tsbVar.e) {
             return;
         }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
+        e(tsbVar);
+        tsbVar.b = Math.max(tsbVar.b, j2);
+        tsbVar.c = j2;
+        hf4.H(this.a).o(file.getAbsolutePath(), this.b, tsbVar.b, j2, null);
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final synchronized void c(long j) {
+        tsb tsbVar = (tsb) this.c.remove(Long.valueOf(j));
+        if (tsbVar == null) {
+            return;
+        }
+        tsbVar.e = true;
+        if (tsbVar.d) {
+            hf4.H(this.a).b(tsbVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        dv7.f(this.a).n(this, dv7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                tsb tsbVar = (tsb) it.next();
+                if (tsbVar.d && !tsbVar.e) {
+                    hf4.H(this.a).b(tsbVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
+    
+        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
+        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
+        r0.h = (byte[]) r6[3];
+        r0.i = (byte[]) r6[4];
+        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
+     */
+    @Override // zu7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.d || i != dv7.W1 || objArr.length < 6) {
+            return;
+        }
+        String str = (String) objArr[0];
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            tsb tsbVar = (tsb) it.next();
+            if (!tsbVar.e && tsbVar.a.getAbsolutePath().equals(str)) {
+                break;
+            }
+        }
+    }
+
+    public final void e(tsb tsbVar) {
+        if (tsbVar.d) {
+            return;
+        }
+        tsbVar.d = true;
+        hf4.H(this.a).i0(tsbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

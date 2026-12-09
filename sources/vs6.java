@@ -1,84 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class vs6 {
-    public us6 A;
-    public CharSequence a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class vs6 {
+    public final Context a;
     public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public k97 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public et6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public lmc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+    public nk0 c;
+    public short d;
+    public Handler e;
+    public w84 f;
+    public byte g;
 
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
-        }
-        lmc lmcVar = this.s;
-        if (lmcVar != null && (lmcVar.t || lmcVar.a > 0 || lmcVar.b > 0)) {
-            return true;
-        }
-        us6 us6Var = this.A;
-        return ((us6Var == null || us6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
-    }
-
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? fma.c1 : bool.booleanValue();
-    }
-
-    public boolean d() {
-        return (this instanceof ct6) && ((ct6) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    public vs6(Context context) {
+        this.a = context;
+        this.c = new nk0(context, 0);
     }
 }

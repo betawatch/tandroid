@@ -1,73 +1,171 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class fs4 implements co8 {
+    public final co8 a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fs4 extends FrameLayout implements kvb {
-    public final nvb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
-
-    public fs4(Context context, nvb nvbVar) {
-        super(context);
-        this.a = nvbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, n0f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(fg6.M0(2131751124, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(ul.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n0f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public fs4(po8 po8Var, co8 co8Var) {
+        this.a = co8Var;
     }
 
-    public final int a(float f) {
-        return qo2.o(svb.w0(svb.Ll, this.a), (int) (f * 255.0f));
+    @Override // co8
+    public final void A(int i, do8 do8Var, do8 do8Var2) {
+        this.a.A(i, do8Var, do8Var2);
     }
 
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.Ll));
+    @Override // co8
+    public final void B(gz6 gz6Var) {
+        this.a.B(gz6Var);
     }
 
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
+    @Override // co8
+    public final void C(gz6 gz6Var) {
+        this.a.C(gz6Var);
     }
 
-    @Override // kvb
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
-        }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            svb.H1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(svb.f0(a(0.1f), 1, -1));
-        }
+    @Override // co8
+    public final void D(o0c o0cVar, int i) {
+        this.a.D(o0cVar, i);
+    }
+
+    @Override // co8
+    public final void E(n84 n84Var) {
+        this.a.E(n84Var);
+    }
+
+    @Override // co8
+    public final void F(n84 n84Var) {
+        this.a.F(n84Var);
+    }
+
+    @Override // co8
+    public final void G(mh9 mh9Var) {
+        this.a.G(mh9Var);
+    }
+
+    @Override // co8
+    public final void H(int i, boolean z) {
+        this.a.H(i, z);
+    }
+
+    @Override // co8
+    public final void J(pn8 pn8Var) {
+        this.a.J(pn8Var);
+    }
+
+    @Override // co8
+    public final void K(ao8 ao8Var) {
+        this.a.K(ao8Var);
+    }
+
+    @Override // co8
+    public final void L(xl7 xl7Var) {
+        this.a.L(xl7Var);
+    }
+
+    @Override // co8
+    public final void M(int i, int i2) {
+        this.a.M(i, i2);
+    }
+
+    @Override // co8
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override // co8
+    public final void b(zoc zocVar) {
+        this.a.b(zocVar);
+    }
+
+    @Override // co8
+    public final void c(int i) {
+        this.a.c(i);
+    }
+
+    @Override // co8
+    public final void d(int i) {
+        this.a.d(i);
+    }
+
+    @Override // co8
+    public final void e(bo8 bo8Var) {
+        this.a.e(bo8Var);
+    }
+
+    @Override // co8
+    public final void f(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // co8
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override // co8
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    @Override // co8
+    public final void i(int i) {
+        this.a.i(i);
+    }
+
+    @Override // co8
+    public final void l(y00 y00Var) {
+        this.a.l(y00Var);
+    }
+
+    @Override // co8
+    public final void m(oac oacVar) {
+        this.a.m(oacVar);
+    }
+
+    @Override // co8
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // co8
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override // co8
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override // co8
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // co8
+    public final void r(int i, yy6 yy6Var) {
+        this.a.r(i, yy6Var);
+    }
+
+    @Override // co8
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override // co8
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override // co8
+    public final void x(w63 w63Var) {
+        this.a.x(w63Var);
+    }
+
+    @Override // co8
+    public final void z(rac racVar) {
+        this.a.z(racVar);
     }
 }

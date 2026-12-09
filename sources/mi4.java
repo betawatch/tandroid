@@ -1,90 +1,187 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class mi4 extends ma {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public final class mi4 extends wz0 {
+    public int O1;
+    public final di7 P1;
+    public final ArrayList Q1;
+    public final FrameLayout R1;
+    public li4 S1;
+    public final TextView T1;
+    public final ArrayList U1;
+    public final ArrayList V1;
 
-    public static mi4 b(int i, String str, boolean z) {
-        mi4 mi4Var = new mi4(4, false);
-        mi4Var.k = i;
-        mi4Var.d = str;
-        mi4Var.l = z;
-        return mi4Var;
+    public mi4(e eVar, di7 di7Var, ArrayList arrayList) {
+        super(eVar, false);
+        ArrayList arrayList2 = new ArrayList();
+        this.Q1 = arrayList2;
+        this.U1 = new ArrayList();
+        this.V1 = new ArrayList();
+        this.P1 = di7Var;
+        if (arrayList != null) {
+            arrayList2.addAll(arrayList);
+        }
+        X0(false);
+        this.k1.setTitle(U0(null));
+        H(nwb.x0(null, nwb.h5, false));
+        this.O1 = this.F0;
+        TextView textView = new TextView(getContext());
+        this.T1 = textView;
+        textView.setTextSize(1, 14.0f);
+        lxb.X(textView, nwb.Hi, null);
+        textView.setTypeface(bm.o());
+        textView.setBackground(ewb.f(nwb.Di, 8.0f));
+        textView.setText(kh6.M0(2131750599, null));
+        textView.setGravity(17);
+        textView.setOnClickListener(new kh3(this, (byte) 12));
+        FrameLayout.LayoutParams d = k1f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        int i = d.leftMargin;
+        int i2 = this.s0;
+        d.leftMargin = i + i2;
+        d.rightMargin += i2;
+        this.b.addView(textView, d);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.R1 = frameLayout;
+        this.b.addView(frameLayout, k1f.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        W0();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static mi4 c(int i, String str, String str2, boolean z) {
-        mi4 mi4Var = new mi4(1, false);
-        mi4Var.g = z;
-        mi4Var.d = str;
-        mi4Var.i = str2;
-        mi4Var.j = i;
-        return mi4Var;
+    public static void V0(e eVar, di7 di7Var, ok4 ok4Var) {
+        long currentTimeMillis = System.currentTimeMillis();
+        TL_chatlists.TL_chatlists_getExportedInvites tL_chatlists_getExportedInvites = new TL_chatlists.TL_chatlists_getExportedInvites();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = di7Var.a;
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new ou0((Object) eVar, (Object) di7Var, (Object) ok4Var, currentTimeMillis, (byte) 1));
     }
 
-    public static mi4 d(String str) {
-        mi4 mi4Var = new mi4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        mi4Var.d = str;
-        return mi4Var;
+    @Override // wz0
+    public final gf9 B0(hf9 hf9Var) {
+        li4 li4Var = new li4(this);
+        this.S1 = li4Var;
+        return li4Var;
     }
 
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || mi4.class != obj.getClass()) {
-                return false;
+    @Override // wz0
+    public final CharSequence E0() {
+        return U0(null);
+    }
+
+    @Override // wz0
+    public final void K0(hva hvaVar) {
+        hf9 hf9Var = this.j1;
+        hf9Var.setOverScrollMode(2);
+        hf9Var.setOnItemClickListener(new u(this, (byte) 28));
+        je3 je3Var = new je3();
+        je3Var.m = false;
+        je3Var.C = false;
+        je3Var.o(t63.h);
+        je3Var.n(350L);
+        hf9Var.setItemAnimator(je3Var);
+    }
+
+    public final void T0() {
+        di7 di7Var;
+        e eVar;
+        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            di7Var = this.P1;
+            int size = di7Var.h.size();
+            eVar = this.n1;
+            if (i >= size) {
+                break;
             }
-            mi4 mi4Var = (mi4) obj;
-            int i = this.a;
-            if (i != mi4Var.a) {
-                return false;
+            long longValue = ((Long) di7Var.h.get(i)).longValue();
+            if (longValue < 0 && zi4.j0(eVar.getMessagesController().M0(Long.valueOf(-longValue)))) {
+                arrayList.add(eVar.getMessagesController().j1(longValue));
             }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, mi4Var.d) || !TextUtils.equals(this.e, mi4Var.e)) {
-                    return false;
-                }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, mi4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != mi4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != mi4Var.h || !TextUtils.equals(this.i, mi4Var.i) || this.j != mi4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = mi4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = mi4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != mi4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
+            i++;
+        }
+        if (arrayList.isEmpty()) {
+            dismiss();
+            eVar.presentFragment(new vh4(di7Var, null));
+            return;
+        }
+        TL_chatlists.TL_chatlists_exportChatlistInvite tL_chatlists_exportChatlistInvite = new TL_chatlists.TL_chatlists_exportChatlistInvite();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = di7Var.a;
+        tL_chatlists_exportChatlistInvite.peers = arrayList;
+        tL_chatlists_exportChatlistInvite.title = "";
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_exportChatlistInvite, new tf(this, (byte) 27));
+    }
+
+    public final CharSequence U0(dya dyaVar) {
+        Object obj;
+        di7 di7Var = this.P1;
+        if (di7Var != null) {
+            Paint.FontMetricsInt fontMetricsInt = dyaVar == null ? null : dyaVar.getPaint().getFontMetricsInt();
+            obj = pa7.C5(dy3.m(new SpannableStringBuilder(di7Var.b), fontMetricsInt, false, null, 0), di7Var.c, fontMetricsInt, false);
+        } else {
+            obj = "";
+        }
+        return kh6.V(null, null, 2131750596, obj);
+    }
+
+    public final void W0() {
+        ArrayList arrayList = this.Q1;
+        this.T1.setVisibility(arrayList.isEmpty() ? 0 : 8);
+        this.j1.setPadding(bm.M(6.0f), 0, bm.M(6.0f), arrayList.isEmpty() ? bm.M(68.0f) : 0);
+    }
+
+    public final void X0(boolean z) {
+        ArrayList arrayList = this.U1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.V1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        qi4 qi4Var = new qi4(0, false);
+        qi4Var.d = null;
+        arrayList2.add(qi4Var);
+        ArrayList arrayList3 = this.Q1;
+        if (!arrayList3.isEmpty()) {
+            arrayList2.add(qi4.d(null));
+            arrayList2.add(new qi4(8, false));
+            for (int i = 0; i < arrayList3.size(); i++) {
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = (TL_chatlists.TL_exportedChatlistInvite) arrayList3.get(i);
+                qi4 qi4Var2 = new qi4(7, false);
+                qi4Var2.m = tL_exportedChatlistInvite;
+                arrayList2.add(qi4Var2);
             }
         }
-        return true;
+        li4 li4Var = this.S1;
+        if (li4Var != null) {
+            if (z) {
+                li4Var.E(arrayList, arrayList2);
+            } else {
+                this.j1.getAdapter().f();
+            }
+        }
+    }
+
+    @Override // vy0
+    public final void l0() {
+        int x0;
+        super.l0();
+        try {
+            if (this.F0 != this.O1 || (x0 = nwb.x0(null, nwb.h5, false)) == this.F0) {
+                return;
+            }
+            H(x0);
+            this.O1 = this.F0;
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
     }
 }

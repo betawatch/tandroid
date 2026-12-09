@@ -1,60 +1,32 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class im9 implements dub {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ km9 d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public class im9 implements Parcelable {
+    public static final Parcelable.Creator<im9> CREATOR = new e37(18);
+    public pq5 a;
 
-    public im9(km9 km9Var, Layout layout, int i, int i2) {
-        this.d = km9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override // dub
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // dub
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // dub
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // dub
-    public final int getRow() {
+    @Override // android.os.Parcelable
+    public final int describeContents() {
         return 0;
     }
 
-    @Override // dub
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        ql0 U0 = this.d.c.U0();
-        return (U0 == null || (pageBlock = U0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : mt9.r(richText, null, true);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            pq5 pq5Var = this.a;
+            if (pq5Var == null) {
+                pq5Var = new hm9(this);
+                this.a = pq5Var;
+            }
+            parcel.writeStrongBinder(pq5Var.asBinder());
+        }
     }
 
-    @Override // dub
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // dub
-    public final int getY() {
-        return this.c;
+    public void a(int i, Bundle bundle) {
     }
 }

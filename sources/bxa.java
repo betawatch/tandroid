@@ -1,50 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bxa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dxa b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ fxa b;
 
-    public /* synthetic */ bxa(dxa dxaVar, int i, byte b) {
+    public /* synthetic */ bxa(fxa fxaVar, byte b) {
         this.a = b;
-        this.b = dxaVar;
-        this.c = i;
+        this.b = fxaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        za zaVar;
+        bic bicVar;
         byte b = this.a;
-        int i = this.c;
-        dxa dxaVar = this.b;
+        fxa fxaVar = this.b;
         switch (b) {
             case 0:
-                int i2 = dxaVar.k;
-                cxa[] cxaVarArr = dxaVar.c;
-                if (cxaVarArr[i] == null) {
-                    cxaVarArr[i] = new cxa(i2);
-                }
-                Bitmap bitmap = dxaVar.e;
-                if (bitmap == null) {
-                    dxaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    dxaVar.f = new Canvas(dxaVar.e);
+                if (!Arrays.equals(fxaVar.n, DictationAsr.P()) && fxaVar.getParentActivity() != null && fxaVar.a != null) {
+                    fxaVar.e0(fxaVar.getParentActivity());
+                    fxaVar.a.h3.O(true);
+                    fxaVar.f0();
+                    fxaVar.g0();
+                    break;
+                } else if (fxaVar.x != DictationAsr.m() && (zaVar = fxaVar.a) != null && (bicVar = zaVar.h3) != null) {
+                    bicVar.O(true);
+                    fxaVar.g0();
+                    break;
                 } else {
-                    bitmap.eraseColor(0);
+                    fxaVar.i0();
+                    break;
                 }
-                dxaVar.a(dxaVar.f);
-                Utilities.copyBitmaps(dxaVar.e, (Bitmap) cxaVarArr[i].b);
-                ul.e3(new bxa(dxaVar, i, (byte) 1));
+                break;
+            case 1:
+                fxaVar.showDialog(new ys8((e) fxaVar, 8, true));
                 break;
             default:
-                dxaVar.d = i;
-                dxaVar.g.setShader((BitmapShader) dxaVar.c[i].c);
-                dxaVar.j = false;
+                fxaVar.i0();
                 break;
         }
     }

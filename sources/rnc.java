@@ -1,46 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rnc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bec b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
 
-    public /* synthetic */ rnc(bec becVar, int i, long j) {
-        this.b = becVar;
-        this.d = i;
-        this.c = j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class rnc extends pnc implements Choreographer$VsyncCallback {
+    public final Handler e;
+
+    public rnc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = wkc.q(null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        bec becVar = this.b;
-        switch (b) {
-            case 0:
-                tnc tncVar = (tnc) becVar.c;
-                String str = dkc.a;
-                ic3 ic3Var = ((s84) tncVar).a.s;
-                ik R = ic3Var.R((j47) ic3Var.d.e);
-                ic3Var.V(R, 1018, new ec3(R, i, j));
-                break;
-            default:
-                tnc tncVar2 = (tnc) becVar.c;
-                String str2 = dkc.a;
-                ic3 ic3Var2 = ((s84) tncVar2).a.s;
-                ik R2 = ic3Var2.R((j47) ic3Var2.d.e);
-                ic3Var2.V(R2, 1021, new ec3(R2, j, i));
-                break;
+    @Override // pnc
+    public final void a() {
+        this.b.registerDisplayListener(this, wkc.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override // pnc
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final /* synthetic */ void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
     }
 
-    public /* synthetic */ rnc(bec becVar, long j, int i) {
-        this.b = becVar;
-        this.c = j;
-        this.d = i;
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
+        } else {
+            this.d = -9223372036854775807L;
+        }
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new inc(this, (byte) 1), 500L);
     }
 }

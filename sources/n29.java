@@ -1,32 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n29 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s29 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class n29 extends vy0 {
+    public long h1;
 
-    public /* synthetic */ n29(s29 s29Var, byte b) {
-        this.a = b;
-        this.b = s29Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        s29 s29Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s29Var.R = floatValue;
-                s29Var.r.setUseGyroscope(floatValue);
-                break;
-            default:
-                s29Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s29Var.e();
-                break;
-        }
+    public n29(Context context, long j, TL_stars.SavedStarGift savedStarGift, iwb iwbVar, ykc ykcVar) {
+        super(1, iwbVar, context, false);
+        this.h1 = 0L;
+        G();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = n9f.b(context, 20.0f, nwb.G6, true, iwbVar);
+        b.setText(kh6.M0(2131749821, null));
+        linearLayout.addView(b, k1f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = n9f.b(context, 14.0f, nwb.y6, false, iwbVar);
+        b2.setText(kh6.M0(2131749822, null));
+        linearLayout.addView(b2, k1f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        l61 l61Var = new l61(iwbVar, context, true);
+        j5b D = s5b.v(this.a, false).D(j, true);
+        m29 m29Var = new m29(context, this.a, 0, false, new lg7(this, D, (byte) 9), new gg8(this, l61Var, (byte) 15), null, iwbVar);
+        m29Var.setSpanCount(3);
+        m29Var.setOverScrollMode(2);
+        m29Var.setScrollEnabled(false);
+        linearLayout.addView(m29Var, k1f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        l61Var.i(kh6.M0(2131749823, null), false, true);
+        linearLayout.addView(l61Var, k1f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        l61Var.setEnabled(false);
+        l61Var.setOnClickListener(new wg((Object) this, (Object) D, (Object) savedStarGift, (Object) ykcVar, (byte) 16));
+        this.N = linearLayout;
     }
 }

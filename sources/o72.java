@@ -1,585 +1,252 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class o72 {
-    public float a;
-    public int b;
-    public int c;
+public final class o72 extends sf9 {
     public int d;
-    public final Object e;
-    public final Object f;
-    public Object g;
-    public final Object h;
+    public int n;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout r;
+    public final Paint a = new Paint();
+    public final Paint b = new Paint();
+    public float[] c = new float[64];
+    public float[] e = new float[32];
+    public int[] f = new int[16];
+    public float[] h = new float[32];
 
-    public o72(Context context, pm4 pm4Var) {
-        this.b = -1;
-        this.c = -1;
-        this.d = -1;
-        this.h = new int[]{ConnectionsManager.DEFAULT_DATACENTER_ID, 0};
-        this.e = context;
-        this.f = pm4Var;
+    public o72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.r = chatAttachAlertPhotoLayout;
     }
 
-    public static float b(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
-        }
-        return 1000.0f / f;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:309:0x066e, code lost:
-    
-        if (r12[2] > r12[r15]) goto L175;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00a9, code lost:
-    
-        if (r7 != 8) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:298:0x0682  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        int columnWidth;
-        int columnWidth2;
-        float f;
-        int i;
-        float f2;
-        int i2;
-        int i3;
-        float f3;
-        float f4;
-        int columnWidth3;
-        float groupHeightUnit;
-        int i4;
-        int i5;
-        boolean z;
-        u72 u72Var;
-        u72 u72Var2 = (u72) this.h;
-        ArrayList arrayList = (ArrayList) this.f;
-        int size = arrayList.size();
-        ArrayList arrayList2 = (ArrayList) this.e;
-        arrayList2.clear();
-        HashMap hashMap = (HashMap) this.g;
-        hashMap.clear();
-        boolean z2 = false;
-        if (size == 0) {
-            this.b = 0;
-            this.a = 0.0f;
-            this.c = 0;
-            this.d = 0;
+    @Override // sf9
+    public final void e(Canvas canvas, RecyclerView recyclerView) {
+        float[] fArr;
+        int h;
+        f32 f32Var = this.r.d;
+        float f = f32Var.q4 ? f32Var.r4 : Float.NaN;
+        float width = recyclerView.getWidth();
+        float height = recyclerView.getHeight();
+        if (Float.isNaN(f) || f >= height) {
+            int childCount = recyclerView.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = recyclerView.getChildAt(i);
+                if (childAt instanceof xf8) {
+                    ((xf8) childAt).setSquareFilledByGrid(false);
+                }
+            }
             return;
         }
-        arrayList2.ensureCapacity(size);
-        char[] cArr = new char[size];
-        int i6 = 0;
-        boolean z3 = false;
-        float f5 = 1.0f;
-        while (i6 < size) {
-            ct6 ct6Var = (ct6) arrayList.get(i6);
-            c97 c97Var = new c97();
-            c97Var.h = i6 == size + (-1) ? true : z2;
-            us6 us6Var = ct6Var.A;
-            if (us6Var != null) {
-                i4 = us6Var.s;
-                i5 = us6Var.t;
-            } else {
-                i4 = ct6Var.F;
-                i5 = ct6Var.G;
-            }
-            HashMap hashMap2 = u72.k0;
-            if (hashMap2.containsKey(ct6Var)) {
-                z = ((Boolean) hashMap2.get(ct6Var)).booleanValue();
-                u72Var = u72Var2;
-            } else {
-                if (ct6Var.b) {
-                    MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-                    mediaMetadataRetriever.setDataSource(ct6Var.I);
-                    String extractMetadata = mediaMetadataRetriever.extractMetadata(24);
-                    if (extractMetadata != null) {
-                        if (!extractMetadata.equals("90")) {
-                            if (extractMetadata.equals("270")) {
-                            }
+        int i2 = f32Var.f4;
+        Paint paint = this.a;
+        paint.setColor(i2);
+        this.d = 0;
+        int childCount2 = recyclerView.getChildCount();
+        for (int i3 = 0; i3 < childCount2; i3++) {
+            View childAt2 = recyclerView.getChildAt(i3);
+            if (childAt2 instanceof xf8) {
+                xf8 xf8Var = (xf8) childAt2;
+                float x = childAt2.getX();
+                float y = childAt2.getY();
+                float width2 = x + childAt2.getWidth();
+                float width3 = childAt2.getWidth() + y;
+                tf8 tf8Var = xf8Var.a;
+                i46 i46Var = xf8Var.b;
+                boolean z = xf8Var.E && xf8Var.getVisibility() == 0 && xf8Var.getAlpha() == 1.0f && xf8Var.getScaleX() == 1.0f && xf8Var.getScaleY() == 1.0f && i46Var.getVisibility() == 0 && i46Var.getAlpha() == 1.0f && i46Var.getScaleX() == 1.0f && i46Var.getScaleY() == 1.0f && i46Var.getTranslationX() == 0.0f && i46Var.getTranslationY() == 0.0f && tf8Var.getVisibility() == 0 && tf8Var.getAlpha() == 1.0f && tf8Var.getLeft() == 0 && tf8Var.getTop() == 0 && tf8Var.getWidth() >= xf8Var.getWidth() && tf8Var.getHeight() >= xf8Var.getWidth();
+                int gridSquareColor = z ? 0 : xf8Var.getGridSquareColor();
+                xf8Var.setSquareFilledByGrid(gridSquareColor != 0);
+                if (z || gridSquareColor != 0) {
+                    if (childAt2.getClipToOutline()) {
+                        y += bm.M(16.0f);
+                    }
+                    float max = Math.max(y, f);
+                    float min = Math.min(width3, height);
+                    if (min > max && width2 > x) {
+                        if (gridSquareColor != 0) {
+                            Paint paint2 = this.b;
+                            paint2.setColor(gridSquareColor);
+                            canvas.drawRect(x, y, width2, Math.min(width3, height), paint2);
                         }
-                    }
-                    z = false;
-                    u72Var = u72Var2;
-                    u72.k0.put(ct6Var, Boolean.valueOf(z));
-                } else {
-                    int c = new d84(ct6Var.I).c();
-                    if (c != 6) {
+                        float[] fArr2 = this.c;
+                        int i4 = (this.d + 1) << 2;
+                        if (fArr2.length < i4) {
+                            fArr2 = Arrays.copyOf(fArr2, Math.max(i4, fArr2.length << 1));
+                        }
+                        this.c = fArr2;
+                        int i5 = this.d;
+                        int i6 = i5 << 2;
+                        fArr2[i6] = x;
+                        fArr2[i6 + 1] = max;
+                        fArr2[i6 + 2] = width2;
+                        fArr2[i6 + 3] = min;
+                        this.d = i5 + 1;
                     }
                 }
-                z = true;
-                u72Var = u72Var2;
-                u72.k0.put(ct6Var, Boolean.valueOf(z));
             }
-            if (z) {
-                int i7 = i5;
-                i5 = i4;
-                i4 = i7;
-            }
-            float f6 = i4 / i5;
-            c97Var.g = f6;
-            cArr[i6] = f6 > 1.2f ? 'w' : f6 < 0.8f ? 'n' : 'q';
-            f5 += f6;
-            if (f6 > 2.0f) {
-                z3 = true;
-            }
-            hashMap.put(ct6Var, c97Var);
-            arrayList2.add(c97Var);
-            i6++;
-            u72Var2 = u72Var;
-            z2 = false;
         }
-        u72 u72Var3 = u72Var2;
-        float f7 = 1.0f;
-        String str = new String(cArr);
-        int M = ul.M(120.0f);
-        float M2 = ul.M(120.0f);
-        columnWidth = u72Var3.getColumnWidth();
-        int i8 = (int) (M2 / (columnWidth / 1000.0f));
-        float M3 = ul.M(40.0f);
-        columnWidth2 = u72Var3.getColumnWidth();
-        int i9 = (int) (M3 / (columnWidth2 / 1000.0f));
-        float f8 = f5 / size;
-        float M4 = ul.M(100.0f) / 814.0f;
-        if (size == 1) {
-            c97 c97Var2 = (c97) arrayList2.get(0);
-            columnWidth3 = u72Var3.getColumnWidth();
-            groupHeightUnit = u72Var3.getGroupHeightUnit();
-            c97Var2.a(((columnWidth3 * 0.8f) / c97Var2.g) / groupHeightUnit, 0, 0, 0, 0, 800, 15);
-        } else {
-            int i10 = 3;
-            if (z3 || !(size == 2 || size == 3 || size == 4)) {
-                int i11 = 2;
-                int size2 = arrayList2.size();
-                float[] fArr = new float[size2];
-                int i12 = 0;
-                while (i12 < size) {
-                    if (f8 > 1.1f) {
-                        f3 = f7;
-                        fArr[i12] = Math.max(f3, ((c97) arrayList2.get(i12)).g);
-                    } else {
-                        f3 = f7;
-                        fArr[i12] = Math.min(f3, ((c97) arrayList2.get(i12)).g);
-                    }
-                    fArr[i12] = Math.max(0.66667f, Math.min(1.7f, fArr[i12]));
-                    i12++;
-                    f7 = f3;
-                }
-                ArrayList arrayList3 = new ArrayList();
-                int i13 = 1;
-                while (i13 < size2) {
-                    int i14 = size2 - i13;
-                    if (i13 <= 3 && i14 <= 3) {
-                        float b = b(0, i13, fArr);
-                        float b2 = b(i13, size2, fArr);
-                        n72 n72Var = new n72();
-                        n72Var.a = new int[]{i13, i14};
-                        float[] fArr2 = new float[i11];
-                        fArr2[0] = b;
-                        fArr2[1] = b2;
-                        n72Var.b = fArr2;
-                        arrayList3.add(n72Var);
-                    }
-                    i13++;
-                    i11 = 2;
-                }
-                for (int i15 = 1; i15 < size2 - 1; i15++) {
-                    int i16 = 1;
-                    while (true) {
-                        int i17 = size2 - i15;
-                        if (i16 < i17) {
-                            int i18 = i17 - i16;
-                            if (i15 <= 3) {
-                                if (i16 <= (f8 < 0.85f ? 4 : 3) && i18 <= 3) {
-                                    float b3 = b(0, i15, fArr);
-                                    int i19 = i15 + i16;
-                                    float b4 = b(i15, i19, fArr);
-                                    float b5 = b(i19, size2, fArr);
-                                    n72 n72Var2 = new n72();
-                                    n72Var2.a = new int[]{i15, i16, i18};
-                                    n72Var2.b = new float[]{b3, b4, b5};
-                                    arrayList3.add(n72Var2);
+        int i7 = this.d;
+        if (i7 == 0) {
+            canvas.drawRect(0.0f, f, width, height, paint);
+            return;
+        }
+        float[] fArr3 = this.e;
+        int i8 = i7 << 1;
+        if (fArr3.length < i8) {
+            fArr3 = Arrays.copyOf(fArr3, Math.max(i8, fArr3.length << 1));
+        }
+        this.e = fArr3;
+        float f2 = Float.MAX_VALUE;
+        float f3 = -3.4028235E38f;
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            int i11 = this.d;
+            fArr = this.e;
+            if (i9 >= i11) {
+                break;
+            }
+            int i12 = i10 + 1;
+            float[] fArr4 = this.c;
+            int i13 = i9 << 2;
+            int i14 = i13 + 1;
+            fArr[i10] = fArr4[i14];
+            i10 += 2;
+            int i15 = i13 + 3;
+            fArr[i12] = fArr4[i15];
+            f2 = Math.min(f2, fArr4[i14]);
+            f3 = Math.max(f3, this.c[i15]);
+            i9++;
+        }
+        Arrays.sort(fArr, 0, i10);
+        if (f2 > f) {
+            canvas.drawRect(0.0f, f, width, f2 + 1.0f, paint);
+        }
+        if (f3 < height) {
+            canvas.drawRect(0.0f, f3 - 1.0f, width, height, paint);
+            width = width;
+        }
+        this.n = 0;
+        int i16 = 0;
+        while (true) {
+            int i17 = i16 + 1;
+            if (i17 >= i10) {
+                break;
+            }
+            float[] fArr5 = this.e;
+            float f4 = fArr5[i16];
+            float f5 = fArr5[i17];
+            if (f5 > f4 && (h = h(f4, f5)) != 0) {
+                float f6 = 0.0f;
+                int i18 = 0;
+                while (i18 <= h) {
+                    float f7 = i18 < h ? this.c[this.f[i18] << 2] : width;
+                    if (f7 > f6) {
+                        float f8 = f6 == 0.0f ? 0.0f : f6 - 1.0f;
+                        float f9 = f7 < width ? f7 + 1.0f : width;
+                        int i19 = 0;
+                        while (true) {
+                            int i20 = this.n;
+                            float[] fArr6 = this.h;
+                            if (i19 < i20) {
+                                int i21 = i19 << 2;
+                                if (fArr6[i21] == f8 && fArr6[i21 + 1] == f9 && fArr6[i21 + 2] <= f4) {
+                                    fArr6[i21 + 3] = f5;
+                                    break;
                                 }
-                            }
-                            i16++;
-                        }
-                    }
-                }
-                for (int i20 = 1; i20 < size2 - 2; i20++) {
-                    int i21 = 1;
-                    while (true) {
-                        int i22 = size2 - i20;
-                        if (i21 < i22) {
-                            int i23 = 1;
-                            while (true) {
-                                int i24 = i22 - i21;
-                                if (i23 < i24) {
-                                    int i25 = i24 - i23;
-                                    if (i20 > i10 || i21 > i10 || i23 > i10 || i25 > i10) {
-                                        i2 = size2;
-                                        i3 = i10;
-                                    } else {
-                                        i3 = i10;
-                                        float b6 = b(0, i20, fArr);
-                                        int i26 = i20 + i21;
-                                        float b7 = b(i20, i26, fArr);
-                                        int i27 = i26 + i23;
-                                        float b8 = b(i26, i27, fArr);
-                                        float b9 = b(i27, size2, fArr);
-                                        n72 n72Var3 = new n72();
-                                        n72Var3.a = new int[]{i20, i21, i23, i25};
-                                        i2 = size2;
-                                        float[] fArr3 = new float[4];
-                                        fArr3[0] = b6;
-                                        fArr3[1] = b7;
-                                        fArr3[2] = b8;
-                                        fArr3[i3] = b9;
-                                        n72Var3.b = fArr3;
-                                        arrayList3.add(n72Var3);
-                                    }
-                                    i23++;
-                                    i10 = i3;
-                                    size2 = i2;
+                                i19++;
+                            } else {
+                                int i22 = (i20 + 1) << 2;
+                                if (fArr6.length < i22) {
+                                    fArr6 = Arrays.copyOf(fArr6, Math.max(i22, fArr6.length << 1));
                                 }
+                                this.h = fArr6;
+                                int i23 = this.n;
+                                int i24 = i23 << 2;
+                                fArr6[i24] = f8;
+                                fArr6[i24 + 1] = f9;
+                                fArr6[i24 + 2] = f4;
+                                fArr6[i24 + 3] = f5;
+                                this.n = i23 + 1;
                             }
-                            i21++;
                         }
                     }
+                    if (i18 < h) {
+                        f6 = Math.max(f6, this.c[(this.f[i18] << 2) + 2]);
+                    }
+                    i18++;
                 }
-                int i28 = i10;
-                float f9 = 0.0f;
-                int i29 = 0;
-                n72 n72Var4 = null;
-                while (i29 < arrayList3.size()) {
-                    n72 n72Var5 = (n72) arrayList3.get(i29);
-                    float f10 = Float.MAX_VALUE;
-                    float f11 = 0.0f;
-                    int i30 = 0;
-                    while (true) {
-                        float[] fArr4 = n72Var5.b;
-                        if (i30 >= fArr4.length) {
-                            break;
-                        }
-                        float f12 = fArr4[i30];
-                        f11 += f12;
-                        if (f12 < f10) {
-                            f10 = f12;
-                        }
-                        i30++;
-                    }
-                    float abs = Math.abs(f11 - 1332.0f);
-                    int[] iArr = n72Var5.a;
-                    if (iArr.length > 1) {
-                        int i31 = iArr[0];
-                        int i32 = iArr[1];
-                        if (i31 <= i32) {
-                            f = abs;
-                            if (iArr.length <= 2 || i32 <= iArr[2]) {
-                                i = i28;
-                                if (iArr.length > i) {
-                                }
-                            }
-                        } else {
-                            f = abs;
-                        }
-                        i = i28;
-                        f2 = f * 1.2f;
-                        if (f10 < i8) {
-                            f2 *= 1.5f;
-                        }
-                        if (n72Var4 != null || f2 < f9) {
-                            f9 = f2;
-                            n72Var4 = n72Var5;
-                        }
-                        i29++;
-                        i28 = i;
+                int i25 = 0;
+                for (int i26 = 0; i26 < this.n; i26++) {
+                    float[] fArr7 = this.h;
+                    int i27 = i26 << 2;
+                    float f10 = fArr7[i27 + 3];
+                    if (f10 < f5) {
+                        canvas.drawRect(fArr7[i27], fArr7[i27 + 2], fArr7[i27 + 1], f10, paint);
                     } else {
-                        f = abs;
-                        i = i28;
-                    }
-                    f2 = f;
-                    if (f10 < i8) {
-                    }
-                    if (n72Var4 != null) {
-                    }
-                    f9 = f2;
-                    n72Var4 = n72Var5;
-                    i29++;
-                    i28 = i;
-                }
-                if (n72Var4 == null) {
-                    return;
-                }
-                int[] iArr2 = n72Var4.a;
-                int i33 = 0;
-                int i34 = 0;
-                while (i33 < iArr2.length) {
-                    int i35 = iArr2[i33];
-                    float f13 = n72Var4.b[i33];
-                    int i36 = i34;
-                    int i37 = 1000;
-                    int i38 = 0;
-                    c97 c97Var3 = null;
-                    while (i38 < i35) {
-                        int i39 = (int) (fArr[i36] * f13);
-                        int i40 = i37 - i39;
-                        c97 c97Var4 = (c97) arrayList2.get(i36);
-                        int i41 = i33 == 0 ? 4 : 0;
-                        if (i33 == iArr2.length - 1) {
-                            i41 |= 8;
+                        if (i25 != i26) {
+                            System.arraycopy(fArr7, i27, fArr7, i25 << 2, 4);
                         }
-                        if (i38 == 0) {
-                            i41 |= 1;
-                            c97Var3 = c97Var4;
-                        }
-                        if (i38 == i35 - 1) {
-                            i41 |= 2;
-                            c97Var3 = c97Var4;
-                        }
-                        int i42 = i38;
-                        c97Var4.a(Math.max(M4, f13 / 814.0f), i42, i38, i33, i33, i39, i41);
-                        i36++;
-                        i38 = i42 + 1;
-                        i37 = i40;
-                    }
-                    int i43 = i33;
-                    if (c97Var3 != null) {
-                        c97Var3.e += i37;
-                        c97Var3.i += i37;
-                    }
-                    i33 = i43 + 1;
-                    i34 = i36;
-                }
-            } else if (size == 2) {
-                c97 c97Var5 = (c97) arrayList2.get(0);
-                c97 c97Var6 = (c97) arrayList2.get(1);
-                if (!str.equals("ww") || f8 <= 1.71990168094635d) {
-                    f4 = 500.0f;
-                } else {
-                    float f14 = c97Var5.g;
-                    float f15 = c97Var6.g;
-                    f4 = 500.0f;
-                    if (f14 - f15 < 0.2d) {
-                        float round = Math.round(Math.min(1000.0f / f14, Math.min(1000.0f / f15, 407.0f))) / 814.0f;
-                        c97Var5.a(round, 0, 0, 0, 0, 1000, 7);
-                        c97Var6.a(round, 0, 0, 1, 1, 1000, 11);
-                    } else {
-                        c97Var6 = c97Var6;
+                        i25++;
                     }
                 }
-                if (str.equals("ww") || str.equals("qq")) {
-                    float round2 = Math.round(Math.min(f4 / c97Var5.g, Math.min(f4 / c97Var6.g, 814.0f))) / 814.0f;
-                    c97Var5.a(round2, 0, 0, 0, 0, 500, 13);
-                    c97Var6.a(round2, 1, 1, 0, 0, 500, 14);
-                } else {
-                    float f16 = c97Var5.g;
-                    int max = (int) Math.max(400.0f, Math.round((1000.0f / f16) / ((1.0f / c97Var6.g) + (1.0f / f16))));
-                    int i44 = 1000 - max;
-                    if (i44 < i8) {
-                        max -= i8 - i44;
-                    } else {
-                        i8 = i44;
-                    }
-                    float min = Math.min(814.0f, Math.round(Math.min(i8 / c97Var5.g, max / c97Var6.g))) / 814.0f;
-                    c97Var5.a(min, 0, 0, 0, 0, i8, 13);
-                    c97Var6.a(min, 1, 1, 0, 0, max, 14);
-                }
-            } else if (size == 3) {
-                c97 c97Var7 = (c97) arrayList2.get(0);
-                c97 c97Var8 = (c97) arrayList2.get(1);
-                c97 c97Var9 = (c97) arrayList2.get(2);
-                if (str.charAt(0) == 'n') {
-                    float f17 = c97Var8.g;
-                    float min2 = Math.min(407.0f, Math.round((f17 * 1000.0f) / (c97Var9.g + f17)));
-                    int max2 = (int) Math.max(i8, Math.min(500.0f, Math.round(Math.min(c97Var9.g * min2, c97Var8.g * r7))));
-                    float f18 = (c97Var7.g * 814.0f) + i9;
-                    int i45 = 1000 - max2;
-                    c97Var7.a(1.0f, 0, 0, 0, 1, Math.round(Math.min(f18, i45)), 13);
-                    float f19 = (814.0f - min2) / 814.0f;
-                    c97Var8.a(f19, 1, 1, 0, 0, max2, 6);
-                    float f20 = min2 / 814.0f;
-                    c97Var9.a(f20, 1, 1, 1, 1, max2, 10);
-                    c97Var9.i = 1000;
-                    c97Var7.m = new float[]{f20, f19};
-                    c97Var7.i = i45;
-                } else {
-                    float round3 = Math.round(Math.min(1000.0f / c97Var7.g, 537.24005f)) / 814.0f;
-                    c97Var7.a(round3, 0, 1, 0, 0, 1000, 7);
-                    float min3 = Math.min(814.0f - round3, Math.round(Math.min(500.0f / c97Var8.g, 500.0f / c97Var9.g))) / 814.0f;
-                    float f21 = min3 < M4 ? M4 : min3;
-                    c97Var8.a(f21, 0, 0, 1, 1, 500, 9);
-                    c97Var9.a(f21, 1, 1, 1, 1, 500, 10);
-                }
-            } else {
-                c97 c97Var10 = (c97) arrayList2.get(0);
-                c97 c97Var11 = (c97) arrayList2.get(1);
-                c97 c97Var12 = (c97) arrayList2.get(2);
-                c97 c97Var13 = (c97) arrayList2.get(3);
-                if (str.charAt(0) == 'w') {
-                    float round4 = Math.round(Math.min(1000.0f / c97Var10.g, 537.24005f)) / 814.0f;
-                    c97Var10.a(round4, 0, 2, 0, 0, 1000, 7);
-                    float round5 = Math.round(1000.0f / ((c97Var11.g + c97Var12.g) + c97Var13.g));
-                    float f22 = i8;
-                    int max3 = (int) Math.max(f22, Math.min(400.0f, c97Var11.g * round5));
-                    int max4 = (int) Math.max(Math.max(f22, 330.0f), c97Var13.g * round5);
-                    int i46 = (1000 - max3) - max4;
-                    if (i46 < ul.M(58.0f)) {
-                        int M5 = ul.M(58.0f) - i46;
-                        i46 = ul.M(58.0f);
-                        int i47 = M5 / 2;
-                        max3 -= i47;
-                        max4 -= M5 - i47;
-                    }
-                    int i48 = max3;
-                    float min4 = Math.min(814.0f - round4, round5) / 814.0f;
-                    float f23 = min4 < M4 ? M4 : min4;
-                    c97Var11.a(f23, 0, 0, 1, 1, i48, 9);
-                    c97Var12.a(f23, 1, 1, 1, 1, i46, 8);
-                    c97Var13.a(f23, 2, 2, 1, 1, max4, 10);
-                } else {
-                    int max5 = Math.max(i8, Math.round(814.0f / ((1.0f / c97Var13.g) + ((1.0f / c97Var12.g) + (1.0f / c97Var11.g)))));
-                    float f24 = M;
-                    float f25 = max5;
-                    float min5 = Math.min(0.33f, Math.max(f24, f25 / c97Var11.g) / 814.0f);
-                    float min6 = Math.min(0.33f, Math.max(f24, f25 / c97Var12.g) / 814.0f);
-                    float f26 = (1.0f - min5) - min6;
-                    float f27 = (c97Var10.g * 814.0f) + i9;
-                    int i49 = 1000 - max5;
-                    c97Var10.a(min5 + min6 + f26, 0, 0, 0, 2, Math.round(Math.min(f27, i49)), 13);
-                    c97Var11.a(min5, 1, 1, 0, 0, max5, 6);
-                    c97Var12.a(min6, 1, 1, 1, 1, max5, 2);
-                    c97Var12.i = 1000;
-                    c97Var13.a(f26, 1, 1, 2, 2, max5, 10);
-                    c97Var13.i = 1000;
-                    c97Var10.i = i49;
-                    c97Var10.m = new float[]{min5, min6, f26};
-                }
+                this.n = i25;
             }
+            i16 = i17;
         }
-        int i50 = 0;
-        while (i50 < size) {
-            c97 c97Var14 = (c97) arrayList2.get(i50);
-            if (c97Var14.a == 0) {
-                c97Var14.i += yt7.d3;
-            }
-            if ((c97Var14.l & 2) != 0) {
-                c97Var14.k = true;
-            }
-            this.c = Math.max(this.c, (int) c97Var14.b);
-            this.d = Math.max(this.d, (int) c97Var14.d);
-            byte b10 = c97Var14.c;
-            byte b11 = c97Var14.d;
-            byte b12 = c97Var14.a;
-            int i51 = (b11 - b10) + 1;
-            float[] fArr5 = new float[i51];
-            Arrays.fill(fArr5, 0.0f);
-            int size3 = arrayList2.size();
-            int i52 = 0;
-            while (i52 < size3) {
-                c97 c97Var15 = (c97) arrayList2.get(i52);
-                if (c97Var15 != c97Var14 && c97Var15.b < b12) {
-                    int min7 = Math.min((int) c97Var15.d, (int) b11) - b10;
-                    int max6 = Math.max(c97Var15.c - b10, 0);
-                    while (max6 <= min7) {
-                        fArr5[max6] = fArr5[max6] + c97Var15.e;
-                        max6++;
-                        i50 = i50;
-                    }
-                }
-                i52++;
-                i50 = i50;
-            }
-            int i53 = i50;
-            float f28 = 0.0f;
-            for (int i54 = 0; i54 < i51; i54++) {
-                float f29 = fArr5[i54];
-                if (f28 < f29) {
-                    f28 = f29;
-                }
-            }
-            c97Var14.o = f28;
-            i50 = i53 + 1;
+        for (int i28 = 0; i28 < this.n; i28++) {
+            float[] fArr8 = this.h;
+            int i29 = i28 << 2;
+            canvas.drawRect(fArr8[i29], fArr8[i29 + 2], fArr8[i29 + 1], fArr8[i29 + 3], paint);
         }
-        for (int i55 = 0; i55 < size; i55++) {
-            c97 c97Var16 = (c97) arrayList2.get(i55);
-            byte b13 = c97Var16.c;
-            int i56 = this.c + 1;
-            float[] fArr6 = new float[i56];
-            Arrays.fill(fArr6, 0.0f);
-            int size4 = arrayList2.size();
-            for (int i57 = 0; i57 < size4; i57++) {
-                c97 c97Var17 = (c97) arrayList2.get(i57);
-                if (c97Var17 != c97Var16 && c97Var17.d < b13) {
-                    for (int i58 = c97Var17.a; i58 <= c97Var17.b; i58++) {
-                        fArr6[i58] = fArr6[i58] + c97Var17.f;
-                    }
-                }
+        int i30 = 0;
+        while (true) {
+            int i31 = i30 + 1;
+            if (i31 >= i10) {
+                return;
             }
-            float f30 = 0.0f;
-            for (int i59 = 0; i59 < i56; i59++) {
-                float f31 = fArr6[i59];
-                if (f30 < f31) {
-                    f30 = f31;
-                }
+            float[] fArr9 = this.e;
+            float f11 = fArr9[i30];
+            float f12 = fArr9[i31];
+            if (f12 > f11 && h(f11, f12) == 0) {
+                float f13 = width;
+                canvas.drawRect(0.0f, f11 - 1.0f, f13, f12 + 1.0f, paint);
+                width = f13;
             }
-            c97Var16.n = f30;
+            i30 = i31;
         }
-        int[] iArr3 = new int[10];
-        Arrays.fill(iArr3, 0);
-        int size5 = arrayList2.size();
-        for (int i60 = 0; i60 < size5; i60++) {
-            c97 c97Var18 = (c97) arrayList2.get(i60);
-            int i61 = c97Var18.e;
-            for (int i62 = c97Var18.c; i62 <= c97Var18.d; i62++) {
-                iArr3[i62] = iArr3[i62] + i61;
-            }
-        }
-        int i63 = iArr3[0];
-        for (int i64 = 1; i64 < 10; i64++) {
-            int i65 = iArr3[i64];
-            if (i63 < i65) {
-                i63 = i65;
-            }
-        }
-        this.b = i63;
-        float[] fArr7 = new float[10];
-        Arrays.fill(fArr7, 0.0f);
-        int size6 = arrayList2.size();
-        for (int i66 = 0; i66 < size6; i66++) {
-            c97 c97Var19 = (c97) arrayList2.get(i66);
-            float f32 = c97Var19.f;
-            for (int i67 = c97Var19.a; i67 <= c97Var19.b; i67++) {
-                fArr7[i67] = fArr7[i67] + f32;
-            }
-        }
-        float f33 = fArr7[0];
-        for (int i68 = 1; i68 < 10; i68++) {
-            float f34 = fArr7[i68];
-            if (f33 < f34) {
-                f33 = f34;
-            }
-        }
-        this.a = f33;
     }
 
-    public o72(u72 u72Var, ArrayList arrayList) {
-        this.h = u72Var;
-        this.e = new ArrayList();
-        this.g = new HashMap();
-        this.f = arrayList;
-        a();
+    public final int h(float f, float f2) {
+        int i = 0;
+        for (int i2 = 0; i2 < this.d; i2++) {
+            float[] fArr = this.c;
+            int i3 = i2 << 2;
+            if (fArr[i3 + 1] <= f && fArr[i3 + 3] >= f2) {
+                int[] iArr = this.f;
+                int i4 = i + 1;
+                if (iArr.length < i4) {
+                    iArr = Arrays.copyOf(iArr, Math.max(i4, iArr.length << 1));
+                }
+                this.f = iArr;
+                while (i > 0) {
+                    float[] fArr2 = this.c;
+                    int[] iArr2 = this.f;
+                    int i5 = iArr2[i - 1];
+                    if (fArr2[i5 << 2] <= fArr2[i3]) {
+                        break;
+                    }
+                    iArr2[i] = i5;
+                    i--;
+                }
+                this.f[i] = i2;
+                i = i4;
+            }
+        }
+        return i;
     }
 }

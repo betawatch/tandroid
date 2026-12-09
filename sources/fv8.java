@@ -1,43 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class fv8 {
-    public static final ev8 Companion = new ev8();
-    public final int a;
-    public final String b;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 
-    public /* synthetic */ fv8(int i, int i2, String str) {
-        if (3 != (i & 3)) {
-            p4f.a(i, 3, dv8.a.d());
-            throw null;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fv8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
+
+    public /* synthetic */ fv8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacyControlActivity privacyControlActivity = this.b;
+        switch (b) {
+            case 0:
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            case 1:
+                privacyControlActivity.G0();
+                break;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
         }
-        this.a = i2;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fv8)) {
-            return false;
-        }
-        fv8 fv8Var = (fv8) obj;
-        return this.a == fv8Var.a && dw5.a(this.b, fv8Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public fv8(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
     }
 }

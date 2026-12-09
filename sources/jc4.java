@@ -1,26 +1,46 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import android.content.Context;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class jc4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+public final class jc4 extends rgc {
+    public static final /* synthetic */ int b = 0;
 
-    public jc4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    static {
+        rgc.h(new jc4());
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // rgc
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        qc4 qc4Var = (qc4) view;
+        qc4Var.b0 = z;
+        qc4Var.setHost(gicVar instanceof mc4 ? (mc4) gicVar : null);
+        if (qc4Var.J0 != 0.0f) {
+            qc4Var.J0 = 0.0f;
+            qc4Var.invalidate();
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+        qc4Var.setScrimHidden(false);
+        qc4Var.x((pa7) sgcVar.H, (ArrayList) sgcVar.I);
+        qc4Var.invalidate();
+    }
+
+    @Override // rgc
+    public final boolean c(sgc sgcVar, sgc sgcVar2) {
+        return sgcVar.H == sgcVar2.H && Objects.equals(sgcVar.I, sgcVar2.I) && sgcVar.j == sgcVar2.j;
+    }
+
+    @Override // rgc
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new qc4(i, iwbVar, context);
+    }
+
+    @Override // rgc
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        return sgcVar.d == sgcVar2.d && sgcVar.C == sgcVar2.C;
     }
 }

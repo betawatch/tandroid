@@ -1,68 +1,46 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Typeface;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class lw extends HorizontalScrollView {
-    public final /* synthetic */ gn5 a;
-    public final /* synthetic */ mw b;
+public final class lw extends View {
+    public final /* synthetic */ mw a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lw(mw mwVar, Activity activity, gn5 gn5Var) {
+    public lw(mw mwVar, Activity activity) {
         super(activity);
-        this.b = mwVar;
-        this.a = gn5Var;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = ul.a;
-        return onInterceptTouchEvent;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        rqb rqbVar = this.b.e;
-        rqbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), rqbVar.getMeasuredHeight());
+        this.a = mwVar;
     }
 
     @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        gn5 gn5Var = this.a;
-        if (gn5Var.d != null) {
-            gn5Var.d = null;
-            gn5Var.f = null;
-        }
-        this.b.a();
-        ttb ttbVar = ((o) gn5Var).Q0;
-        if (ttbVar == null || !ttbVar.w()) {
+    public final void onDraw(Canvas canvas) {
+        float i;
+        mw mwVar = this.a;
+        if (mwVar.e == null) {
             return;
         }
-        ttbVar.v();
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - ul.M(36.0f)) {
-            return false;
+        int b = mwVar.c.b();
+        int M = bm.M(4.0f) + op9.y(6.0f, b - 1, bm.M(7.0f) * b);
+        float f = mwVar.x + mwVar.w;
+        if (M < getMeasuredWidth()) {
+            i = (getMeasuredWidth() - M) / 2.0f;
+        } else {
+            float M2 = bm.M(4.0f);
+            int M3 = bm.M(13.0f);
+            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - bm.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        for (int i2 = 0; i2 < mwVar.e.items.size(); i2++) {
+            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
+            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
+            canvas.drawCircle(bm.M(4.0f) + i + (bm.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (bm.M(1.0f) * max) + bm.M(2.0f), o.D1);
+        }
+        canvas.restore();
     }
 }

@@ -1,40 +1,236 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.content.DialogInterface;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zd extends AnimatorListenerAdapter {
+public final class zd implements iwb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ zd(ce ceVar, byte b) {
+    public /* synthetic */ zd(Object obj, byte b) {
         this.a = b;
-        this.b = ceVar;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // iwb
+    public final boolean b() {
         byte b = this.a;
-        ce ceVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                DialogInterface.OnShowListener onShowListener = ceVar.y1;
-                if (onShowListener != null) {
-                    onShowListener.onShow(ceVar);
-                    break;
-                }
-                break;
+            case 1:
+            case 2:
             default:
-                ceVar.w().removeView(ceVar.v1);
-                DialogInterface.OnDismissListener onDismissListener = ceVar.z1;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(ceVar);
+                return nwb.I.o();
+            case 3:
+                return ((bc8) obj).T;
+            case 4:
+                return ((zyb) obj).f.a.b();
+        }
+    }
+
+    @Override // iwb
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            default:
+                nwb.q(f, f2, i, i2);
+                break;
+            case 4:
+                eyb eybVar = ((zyb) this.b).f.a;
+                if (eybVar == null) {
+                    nwb.q(f, f2, i, i2);
+                    break;
+                } else {
+                    eybVar.c(f, f2, i, i2);
                     break;
                 }
-                break;
         }
+    }
+
+    @Override // iwb
+    public final ColorFilter d() {
+        byte b = this.a;
+        return nwb.v3;
+    }
+
+    @Override // iwb
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return nwb.U0(str);
+            case 3:
+                return nwb.U0(str);
+            case 4:
+                return ((zyb) this.b).f.a.e(str);
+        }
+    }
+
+    @Override // iwb
+    public final boolean f() {
+        byte b = this.a;
+        return bna.C0;
+    }
+
+    @Override // iwb
+    public final int g(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((de) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((kw1) obj).getThemedColor(i);
+            case 3:
+                return j(i);
+            case 4:
+                return ((zyb) obj).f.a.j(i);
+            default:
+                return ((bic) obj).I(i);
+        }
+    }
+
+    @Override // iwb
+    public final Drawable getDrawable(String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            case 3:
+                bc8 bc8Var = (bc8) obj;
+                if (str.equals("drawableMsgIn")) {
+                    return bc8Var.x;
+                }
+                if (str.equals("drawableMsgInSelected")) {
+                    return bc8Var.y;
+                }
+                iwb iwbVar = bc8Var.s;
+                return iwbVar != null ? iwbVar.getDrawable(str) : nwb.Q0(str);
+            case 4:
+                dzb dzbVar = ((zyb) obj).f;
+                if (str.equals("drawableMsgOut")) {
+                    return dzbVar.T;
+                }
+                if (str.equals("drawableMsgOutSelected")) {
+                    return dzbVar.U;
+                }
+                if (str.equals("drawableMsgOutMedia")) {
+                    return dzbVar.V;
+                }
+                if (str.equals("drawableMsgOutMediaSelected")) {
+                    return dzbVar.W;
+                }
+                eyb eybVar = dzbVar.a;
+                return eybVar != null ? eybVar.getDrawable(str) : nwb.Q0(str);
+            default:
+                return null;
+        }
+    }
+
+    @Override // iwb
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            case 4:
+                return ((zyb) this.b).f.a.h();
+            default:
+                return false;
+        }
+    }
+
+    @Override // iwb
+    public final iwb i() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override // iwb
+    public final int j(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((de) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((kw1) obj).getThemedColor(i);
+            case 3:
+                bc8 bc8Var = (bc8) obj;
+                SparseIntArray sparseIntArray = bc8Var.w;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                iwb iwbVar = bc8Var.s;
+                return iwbVar != null ? iwbVar.j(i) : nwb.x0(null, i, false);
+            case 4:
+                return ((zyb) obj).f.a.j(i);
+            default:
+                return ((bic) obj).I(i);
+        }
+    }
+
+    @Override // iwb
+    public final void k(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // iwb
+    public final int l(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((de) obj).f(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((kw1) obj).getThemedColor(i);
+            case 3:
+                return j(i);
+            case 4:
+                return ((zyb) obj).f.a.l(i);
+            default:
+                return ((bic) obj).I(i);
+        }
+    }
+
+    private final void a(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
+    }
+
+    private final void o(int i, int i2) {
+    }
+
+    private final void p(int i, int i2) {
+    }
+
+    private final void q(int i, int i2) {
     }
 }

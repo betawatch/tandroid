@@ -1,223 +1,362 @@
 // default package
 
-import android.util.Pair;
-import java.nio.ByteOrder;
-import java.util.Arrays;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.graphics.Point;
+import android.graphics.RectF;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+import javax.xml.parsers.SAXParserFactory;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.xml.sax.InputSource;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class s4d implements ia4 {
-    public ka4 a;
-    public p9c b;
-    public byte c;
-    public long d;
-    public q4d e;
-    public int f;
-    public long g;
+public abstract class s4d {
+    public static final ConcurrentHashMap a = new ConcurrentHashMap();
+    public static volatile File b;
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c9  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01d6  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x022a  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0240  */
-    @Override // ia4
+    public static ArrayList a(String str) {
+        byte[] v = Utilities.v(str);
+        int length = v.length / 52;
+        SerializedData serializedData = new SerializedData(v);
+        ArrayList arrayList = new ArrayList(length);
+        for (int i = 0; i < length; i++) {
+            float readFloat = serializedData.readFloat(true);
+            float readFloat2 = serializedData.readFloat(true);
+            float readFloat3 = serializedData.readFloat(true);
+            float readFloat4 = serializedData.readFloat(true);
+            float[] fArr = {serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)};
+            RectF rectF = new RectF(readFloat, readFloat2, readFloat3 + readFloat, readFloat4 + readFloat2);
+            Matrix matrix = new Matrix();
+            matrix.setValues(fArr);
+            arrayList.add(new n4d(rectF, matrix));
+        }
+        serializedData.cleanup();
+        return arrayList;
+    }
+
+    public static File b(co5 co5Var) {
+        File file = b;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/mask");
+            b = file;
+            Pattern pattern = k4d.a;
+            SharedPreferences e1 = xi7.e1();
+            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
+                Utilities.e.b(new e2d(e1, (byte) 4));
+            }
+        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, co5Var.a());
+    }
+
+    public static e4d c() {
+        Point point = bm.q;
+        return e(new co5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new ffc((byte) 14));
+    }
+
+    public static e4d d(String str) {
+        e4d g;
+        Object putIfAbsent;
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return c();
+        }
+        co5 c = co5.c(str);
+        String a2 = c.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
+        }
+        synchronized (obj) {
+            g = g(b(c));
+        }
+        return g;
+    }
+
+    public static e4d e(co5 co5Var, r4d r4dVar) {
+        Object putIfAbsent;
+        String a2 = co5Var.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
+        }
+        synchronized (obj) {
+            File b2 = b(co5Var);
+            e4d g = g(b2);
+            if (g != null) {
+                return g;
+            }
+            e4d f = f(co5Var, r4dVar);
+            if (f != null) {
+                i(b2, f);
+            }
+            return f;
+        }
+    }
+
+    public static e4d f(co5 co5Var, r4d r4dVar) {
+        rob robVar;
+        Bitmap extractAlpha;
+        try {
+            InputStream a2 = r4dVar.a();
+            if (a2 != null) {
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(a2, 65536);
+                    byte[] bArr = new byte[4];
+                    bufferedInputStream.mark(4);
+                    int read = bufferedInputStream.read(bArr);
+                    bufferedInputStream.reset();
+                    if (read >= 4) {
+                        boolean z = false;
+                        byte b2 = bArr[0];
+                        boolean z2 = b2 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71;
+                        if (b2 == -1 && bArr[1] == -40) {
+                            z = true;
+                        }
+                        if (z2 || z) {
+                            int i = co5Var.b;
+                            Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
+                            if (decodeStream == null) {
+                                extractAlpha = null;
+                            } else {
+                                if (decodeStream.getWidth() != i) {
+                                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
+                                    if (createScaledBitmap != decodeStream) {
+                                        decodeStream.recycle();
+                                        decodeStream = createScaledBitmap;
+                                    }
+                                }
+                                extractAlpha = decodeStream.extractAlpha();
+                                decodeStream.recycle();
+                            }
+                            e4d e4dVar = extractAlpha != null ? new e4d(extractAlpha, 1, null) : null;
+                            a2.close();
+                            return e4dVar;
+                        }
+                    }
+                    int i2 = co5Var.b;
+                    double[] dArr = uob.a;
+                    try {
+                        XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
+                        robVar = new rob(i2, i2, null, false, 1.0f, 2);
+                        robVar.F = true;
+                        xMLReader.setContentHandler(robVar);
+                        xMLReader.parse(new InputSource(bufferedInputStream));
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                        robVar = null;
+                    }
+                    Bitmap bitmap = robVar != null ? robVar.b : null;
+                    if (bitmap != null) {
+                        e4d e4dVar2 = new e4d(bitmap, 1, robVar.K);
+                        a2.close();
+                        return e4dVar2;
+                    }
+                    a2.close();
+                } finally {
+                }
+            } else if (a2 != null) {
+                a2.close();
+                return null;
+            }
+            return null;
+        } catch (Throwable th) {
+            mf4.g(th, true);
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0077  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(ja4 ja4Var, z21 z21Var) {
-        byte[] bArr;
-        int i;
-        int i2;
-        byte[] bArr2;
-        int F;
-        int i3;
-        this.b.getClass();
-        String str = dkc.a;
-        byte b = this.c;
-        if (b == 0) {
-            u4f.p(((hd3) ja4Var).d == 0);
-            int i4 = this.f;
-            if (i4 != -1) {
-                ((hd3) ja4Var).l(i4, false);
-                this.c = (byte) 4;
-                return 0;
-            }
-            hd3 hd3Var = (hd3) ja4Var;
-            if (!uqd.a(hd3Var)) {
-                throw u48.a("Unsupported or unrecognized wav file type.", null);
-            }
-            hd3Var.l((int) (hd3Var.f() - hd3Var.d), false);
-            this.c = (byte) 1;
-            return 0;
-        }
-        long j = -1;
-        if (b == 1) {
-            r48 r48Var = new r48(8);
-            t4d a = t4d.a((hd3) ja4Var, r48Var);
-            if (a.a != 1685272116) {
-                ((hd3) ja4Var).f = 0;
-            } else {
-                hd3 hd3Var2 = (hd3) ja4Var;
-                hd3Var2.a(8, false);
-                r48Var.N(0);
-                hd3Var2.d(r48Var.a, 0, 8, false);
-                j = r48Var.p();
-                hd3Var2.l(((int) a.b) + 8, false);
-            }
-            this.d = j;
-            this.c = (byte) 2;
-            return 0;
-        }
-        if (b != 2) {
-            if (b != 3) {
-                if (b != 4) {
-                    fpb.b();
-                    return 0;
-                }
-                u4f.p(this.g != -1);
-                long j2 = this.g - ((hd3) ja4Var).d;
-                q4d q4dVar = this.e;
-                q4dVar.getClass();
-                return q4dVar.a((hd3) ja4Var, j2) ? -1 : 0;
-            }
-            ((hd3) ja4Var).f = 0;
-            hd3 hd3Var3 = (hd3) ja4Var;
-            t4d b2 = uqd.b(1684108385, hd3Var3, new r48(8));
-            hd3Var3.l(8, false);
-            Pair create = Pair.create(Long.valueOf(hd3Var3.d), Long.valueOf(b2.b));
-            this.f = ((Long) create.first).intValue();
-            long longValue = ((Long) create.second).longValue();
-            long j3 = this.d;
-            if (j3 != -1 && longValue == 4294967295L) {
-                longValue = j3;
-            }
-            long j4 = this.f + longValue;
-            this.g = j4;
-            long j5 = hd3Var3.c;
-            if (j5 != -1 && j4 > j5) {
-                vnd.f("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
-                this.g = j5;
-            }
-            q4d q4dVar2 = this.e;
-            q4dVar2.getClass();
-            q4dVar2.c(this.f, this.g);
-            this.c = (byte) 4;
-            return 0;
-        }
-        r48 r48Var2 = new r48(16);
-        long j6 = uqd.b(1718449184, (hd3) ja4Var, r48Var2).b;
-        u4f.p(j6 >= 16);
-        hd3 hd3Var4 = (hd3) ja4Var;
-        hd3Var4.d(r48Var2.a, 0, 16, false);
-        r48Var2.N(0);
-        int t = r48Var2.t();
-        int t2 = r48Var2.t();
-        int s = r48Var2.s();
-        r48Var2.s();
-        int t3 = r48Var2.t();
-        int t4 = r48Var2.t();
-        int i5 = ((int) j6) - 16;
-        if (i5 > 0) {
-            bArr = new byte[i5];
-            hd3Var4.d(bArr, 0, i5, false);
-            if (t == 65534 && i5 == 24) {
-                r48 r48Var3 = new r48(bArr);
-                r48Var3.t();
-                int t5 = r48Var3.t();
-                if (t5 != 0 && t5 != t4) {
-                    throw u48.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
-                }
-                int s2 = r48Var3.s();
-                if ((s2 >> 18) != 0 || (s2 != 0 && Integer.bitCount(s2) != t2)) {
-                    throw u48.d("Channel mask " + s2 + " is invalid or does not match channel count " + t2);
-                }
-                int t6 = r48Var3.t();
-                byte[] bArr3 = new byte[14];
-                r48Var3.k(0, 14, bArr3);
-                if (!Arrays.equals(bArr3, uqd.a) && !Arrays.equals(bArr3, uqd.b)) {
-                    throw u48.d("invalid wav format extension guid");
-                }
-                i2 = s2;
-                bArr2 = bArr;
-                i = t6;
-                hd3Var4.l((int) (hd3Var4.f() - hd3Var4.d), false);
-                iv9 iv9Var = new iv9(i, t2, s, t3, t4, i2, bArr2);
-                if (i != 17) {
-                    this.e = new p4d(this.a, this.b, iv9Var);
-                } else if (i == 6) {
-                    this.e = new r4d(this.a, this.b, iv9Var, "audio/g711-alaw", -1);
-                } else if (i == 7) {
-                    this.e = new r4d(this.a, this.b, iv9Var, "audio/g711-mlaw", -1);
-                } else {
-                    if (i != 1) {
-                        if (i == 3) {
-                            F = dkc.C(t4, ByteOrder.LITTLE_ENDIAN);
-                            i3 = F;
-                            if (i3 == 0) {
+    public static e4d g(File file) {
+        Bitmap bitmap;
+        ArrayList arrayList;
+        if (file.exists()) {
+            try {
+                try {
+                    FileInputStream fileInputStream = new FileInputStream(file);
+                    try {
+                        try {
+                            GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
+                            try {
+                                ArrayList arrayList2 = new ArrayList(1);
+                                bitmap = t4f.d(gZIPInputStream, arrayList2);
+                                do {
+                                    try {
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        arrayList = null;
+                                    }
+                                } while (gZIPInputStream.read() != -1);
+                                int size = arrayList2.size();
+                                arrayList = null;
+                                for (int i = 0; i < size; i++) {
+                                    try {
+                                        String str = (String) arrayList2.get(i);
+                                        if (str.startsWith("patterns = ")) {
+                                            arrayList = a(str.substring(11));
+                                        }
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        try {
+                                            gZIPInputStream.close();
+                                        } catch (Throwable th3) {
+                                            th.addSuppressed(th3);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                gZIPInputStream.close();
+                                fileInputStream.close();
+                            } catch (Throwable th4) {
+                                th = th4;
+                                bitmap = null;
+                                arrayList = null;
                             }
-                        } else if (i != 65534) {
-                            i3 = 0;
-                            if (i3 == 0) {
-                                throw u48.d("Unsupported WAV format type: " + i);
+                        } catch (Throwable th5) {
+                            th = th5;
+                            bitmap = null;
+                            arrayList = null;
+                            try {
+                                fileInputStream.close();
+                            } catch (Throwable th6) {
+                                th.addSuppressed(th6);
                             }
-                            this.e = new r4d(this.a, this.b, iv9Var, "audio/raw", i3);
+                            throw th;
                         }
+                    } catch (Throwable th7) {
+                        th = th7;
+                        fileInputStream.close();
+                        throw th;
                     }
-                    F = dkc.F(t4, ByteOrder.LITTLE_ENDIAN);
-                    i3 = F;
-                    if (i3 == 0) {
+                } catch (Throwable th8) {
+                    th = th8;
+                    mf4.g(th, true);
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        bitmap = null;
+                    }
+                    file.delete();
+                    if (bitmap != null) {
+                    }
+                    return null;
+                }
+            } catch (Throwable th9) {
+                th = th9;
+                bitmap = null;
+                arrayList = null;
+                mf4.g(th, true);
+                if (bitmap != null) {
+                }
+                file.delete();
+                if (bitmap != null) {
+                }
+                return null;
+            }
+            if (bitmap != null) {
+                return new e4d(bitmap, 1, arrayList);
+            }
+        }
+        return null;
+    }
+
+    public static String h(List list) {
+        SerializedData serializedData = new SerializedData(list.size() * 52);
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            n4d n4dVar = (n4d) list.get(i);
+            RectF rectF = n4dVar.a;
+            serializedData.writeFloat(rectF.left);
+            serializedData.writeFloat(rectF.top);
+            serializedData.writeFloat(rectF.width());
+            serializedData.writeFloat(rectF.height());
+            float[] fArr = new float[9];
+            n4dVar.b.getValues(fArr);
+            for (int i2 = 0; i2 < 9; i2++) {
+                serializedData.writeFloat(fArr[i2]);
+            }
+        }
+        String f = Utilities.f(serializedData.toByteArray());
+        serializedData.cleanup();
+        return f;
+    }
+
+    public static void i(File file, e4d e4dVar) {
+        Bitmap bitmap;
+        FileOutputStream fileOutputStream;
+        Bitmap bitmap2 = e4dVar.a;
+        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+        Bitmap bitmap3 = null;
+        r3 = null;
+        List singletonList = null;
+        try {
+            List list = e4dVar.b;
+            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
+                bitmap = null;
+            } else {
+                bitmap2 = bitmap2.extractAlpha();
+                bitmap = bitmap2;
+            }
+            if (list != null) {
+                try {
+                    if (!list.isEmpty()) {
+                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    bitmap3 = bitmap;
+                    try {
+                        mf4.g(th, true);
+                    } finally {
+                        if (bitmap3 != null) {
+                            bitmap3.recycle();
+                        }
+                        file2.delete();
                     }
                 }
-                this.c = (byte) 3;
-                return 0;
             }
-        } else {
-            bArr = dkc.b;
+            fileOutputStream = new FileOutputStream(file2);
+        } catch (Throwable th2) {
+            th = th2;
         }
-        i = t;
-        i2 = 0;
-        bArr2 = bArr;
-        hd3Var4.l((int) (hd3Var4.f() - hd3Var4.d), false);
-        iv9 iv9Var2 = new iv9(i, t2, s, t3, t4, i2, bArr2);
-        if (i != 17) {
+        try {
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
+            t4f.e(bitmap2, gZIPOutputStream, singletonList);
+            gZIPOutputStream.finish();
+            gZIPOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            if (renameTo) {
+            }
+        } finally {
         }
-        this.c = (byte) 3;
-        return 0;
-    }
-
-    @Override // ia4
-    public final boolean c(ja4 ja4Var) {
-        return uqd.a((hd3) ja4Var);
-    }
-
-    @Override // ia4
-    public final void d(long j, long j2) {
-        this.c = j == 0 ? (byte) 0 : (byte) 4;
-        q4d q4dVar = this.e;
-        if (q4dVar != null) {
-            q4dVar.b(j2);
-        }
-    }
-
-    @Override // ia4
-    public final List e() {
-        ws5 ws5Var = ys5.b;
-        return ig9.e;
-    }
-
-    @Override // ia4
-    public final void f(ka4 ka4Var) {
-        this.a = ka4Var;
-        this.b = ka4Var.a0(0, 1);
-        ka4Var.B();
-    }
-
-    @Override // ia4
-    public final ia4 a() {
-        return this;
-    }
-
-    @Override // ia4
-    public final void release() {
     }
 }

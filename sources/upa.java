@@ -1,60 +1,148 @@
 // default package
 
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class upa extends qj8 {
-    public final /* synthetic */ vpa a;
+public final class upa extends zz5 {
+    public ooa e;
+    public final /* synthetic */ kra f;
 
-    public upa(vpa vpaVar) {
-        this.a = vpaVar;
+    public upa(kra kraVar) {
+        this.f = kraVar;
     }
 
-    @Override // qj8, wj8
-    public final boolean K() {
+    @Override // zz5
+    public final void a(RecyclerView recyclerView, ig9 ig9Var) {
+        super.a(recyclerView, ig9Var);
+        ig9Var.a.setPressed(false);
+    }
+
+    @Override // zz5
+    public final int f(RecyclerView recyclerView, ig9 ig9Var) {
+        mf9 adapter = recyclerView.getAdapter();
+        hra hraVar = adapter instanceof hra ? (hra) adapter : null;
+        if (!l() || hraVar == null || !hraVar.L(ig9Var.b())) {
+            return zz5.m(0, 0);
+        }
+        eqa eqaVar = this.f.n0[0];
+        ooa ooaVar = eqaVar != null ? eqaVar.h : null;
+        this.e = ooaVar;
+        if (ooaVar != null) {
+            ooaVar.setItemAnimator(eqaVar.d);
+        }
+        return zz5.m(15, 0);
+    }
+
+    @Override // zz5
+    public final boolean l() {
+        kra kraVar = this.f;
+        if (kraVar.F1) {
+            return true;
+        }
+        koa koaVar = kraVar.c0;
+        return koaVar != null && koaVar.f;
+    }
+
+    @Override // zz5
+    public final boolean o(RecyclerView recyclerView, ig9 ig9Var, ig9 ig9Var2) {
+        keb kebVar;
+        ArrayList arrayList;
+        mf9 adapter = recyclerView.getAdapter();
+        hra hraVar = adapter instanceof hra ? (hra) adapter : null;
+        if (hraVar == null || !hraVar.L(ig9Var.b()) || !hraVar.L(ig9Var2.b())) {
+            return false;
+        }
+        int b = ig9Var.b();
+        int b2 = ig9Var2.b();
+        ArrayList arrayList2 = hraVar.E;
+        if (!hraVar.h && (kebVar = hraVar.s) != null && b >= 0 && b < kebVar.i.size() && b2 >= 0 && b2 < hraVar.s.i.size()) {
+            if ((hraVar.s instanceof eeb) || hraVar.n > 0) {
+                arrayList = new ArrayList();
+                for (int i = 0; i < hraVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((pa7) hraVar.s.i.get(i)).f1()));
+                }
+            } else {
+                arrayList = new ArrayList(hraVar.s.g);
+            }
+            if (!hraVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                hraVar.F = true;
+            }
+            pa7 pa7Var = (pa7) hraVar.s.i.get(b);
+            arrayList.remove(Integer.valueOf(pa7Var.f1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(pa7Var.f1()));
+            hraVar.s.C(arrayList, false);
+            hraVar.j(b, b2);
+        }
         return true;
     }
 
-    @Override // qj8, wj8
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        qd2 qd2Var;
-        k97 messageObject;
-        xpa xpaVar = this.a.c;
-        tna tnaVar = xpaVar.r;
-        if (tnaVar != null) {
-            int childCount = tnaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = xpaVar.r.getChildAt(i2);
-                if (!(childAt instanceof qd2) || k97Var == null || (messageObject = (qd2Var = (qd2) childAt).getMessageObject()) == null || messageObject.f1() != k97Var.f1()) {
-                    imageReceiver = null;
+    @Override // zz5
+    public final void q(ig9 ig9Var, int i) {
+        keb kebVar;
+        ArrayList arrayList;
+        ooa ooaVar = this.e;
+        if (ooaVar != null && ig9Var != null) {
+            ooaVar.i1(false);
+        }
+        ooa ooaVar2 = this.e;
+        if (i != 0) {
+            if (ooaVar2 != null) {
+                ooaVar2.N0(false);
+            }
+            if (ig9Var != null) {
+                ig9Var.a.setPressed(true);
+                return;
+            }
+            return;
+        }
+        if (ooaVar2 != null && (ooaVar2.getAdapter() instanceof hra)) {
+            hra hraVar = (hra) this.e.getAdapter();
+            ArrayList arrayList2 = hraVar.E;
+            if (!hraVar.h && (kebVar = hraVar.s) != null && hraVar.F) {
+                if (hraVar.y) {
+                    hraVar.F = false;
                 } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? qd2Var.U1(i) : qd2Var.U1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    xj8 xj8Var = new xj8();
-                    xj8Var.b = iArr[0];
-                    xj8Var.c = childAt.getPaddingTop() + iArr[1];
-                    xj8Var.d = xpaVar.r;
-                    xj8Var.m = null;
-                    xj8Var.a = imageReceiver;
-                    if (z) {
-                        xj8Var.e = imageReceiver.p();
+                    if ((kebVar instanceof eeb) || hraVar.n > 0) {
+                        arrayList = new ArrayList();
+                        for (int i2 = 0; i2 < hraVar.s.i.size(); i2++) {
+                            arrayList.add(Integer.valueOf(((pa7) hraVar.s.i.get(i2)).f1()));
+                        }
+                    } else {
+                        arrayList = kebVar.g;
                     }
-                    xj8Var.h = imageReceiver.z();
-                    xj8Var.j = 0;
-                    xj8Var.i = 0;
-                    return xj8Var;
+                    boolean z = arrayList2.size() != arrayList.size();
+                    if (!z) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= arrayList2.size()) {
+                                break;
+                            }
+                            if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                z = true;
+                                break;
+                            }
+                            i3++;
+                        }
+                    }
+                    if (z) {
+                        hraVar.s.C(arrayList, true);
+                    }
+                    hraVar.F = false;
                 }
             }
         }
-        return null;
+        ooa ooaVar3 = this.e;
+        if (ooaVar3 != null) {
+            ooaVar3.setItemAnimator(null);
+        }
+    }
+
+    @Override // zz5
+    public final void r(ig9 ig9Var) {
     }
 }

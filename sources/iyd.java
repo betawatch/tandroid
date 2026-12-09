@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class iyd implements nx7 {
-    public static final iyd a = new iyd();
+public abstract class iyd {
+    public static final ib4 a;
+    public static final ib4[] b;
 
     static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
-    }
-
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ib4 ib4Var = new ib4("wallet", 1L);
+        ib4 ib4Var2 = new ib4("wallet_biometric_auth_keys", 1L);
+        ib4 ib4Var3 = new ib4("wallet_payment_dynamic_update", 2L);
+        a = ib4Var3;
+        b = new ib4[]{ib4Var, ib4Var2, ib4Var3, new ib4("wallet_1p_initialize_buyflow", 1L), new ib4("wallet_warm_up_ui_process", 1L), new ib4("wallet_get_setup_wizard_intent", 4L), new ib4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

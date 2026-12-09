@@ -1,26 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class r8e extends c4 {
-    public static final Parcelable.Creator<r8e> CREATOR = new u2e((byte) 24);
-    public final int a;
-    public final n2e b;
+public interface r8e {
+    Object a();
 
-    public r8e(int i, n2e n2eVar) {
-        this.a = i;
-        this.b = n2eVar;
-    }
+    void b(Object obj);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, rod rodVar);
+
+    void d(swd swdVar, swd swdVar2);
+
+    int e(swd swdVar);
+
+    boolean f(swd swdVar, swd swdVar2);
+
+    boolean g(Object obj);
 }

@@ -1,71 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class c07 extends ef9 {
-    public x07 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final /* synthetic */ k07 y;
+public final class c07 extends MediaRouter2$TransferCallback {
+    public final /* synthetic */ d07 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c07(k07 k07Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = k07Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = k07Var.E;
-        Drawable a = pzd.a(context, R.drawable.mr_cast_mute_button);
-        if (d2f.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
-        }
-        imageButton.setImageDrawable(a);
-        if (d2f.h(context)) {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
-        } else {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public c07(d07 d07Var) {
+        this.a = d07Var;
     }
 
-    public final void t(x07 x07Var) {
-        this.v = x07Var;
-        int i = x07Var.p;
-        boolean z = i == 0;
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new h6(this, (byte) 10));
-        x07 x07Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(x07Var2);
-        mediaRouteVolumeSlider.setMax(x07Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
-    }
-
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        d07 d07Var = this.a;
+        t17 t17Var = (t17) d07Var.w.remove(routingController);
+        if (t17Var == null) {
+            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
             return;
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
+        e55 e55Var = (e55) d07Var.s.b;
+        if (t17Var != e55Var.e) {
+            int i = e55.F;
+            return;
         }
+        b27 c = e55Var.c();
+        if (e55Var.e() != c) {
+            e55Var.j(c, 2);
+        }
+    }
+
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        b27 b27Var;
+        d07 d07Var = this.a;
+        d07Var.w.remove(routingController);
+        if (routingController2 == d07Var.r.getSystemController()) {
+            e55 e55Var = (e55) d07Var.s.b;
+            b27 c = e55Var.c();
+            if (e55Var.e() != c) {
+                e55Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = jh6.f(selectedRoutes.get(0)).getId();
+        d07Var.w.put(routingController2, new zz6(d07Var, routingController2, id));
+        e55 e55Var2 = (e55) d07Var.s.b;
+        ArrayList arrayList = e55Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i >= size) {
+                b27Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            b27Var = (b27) obj;
+            if (b27Var.c() == e55Var2.r && TextUtils.equals(id, b27Var.b)) {
+                break;
+            }
+        }
+        if (b27Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            e55Var2.j(b27Var, 3);
+        }
+        d07Var.r(routingController2);
+    }
+
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

@@ -1,24 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class pg1 extends o8 {
-    public final /* synthetic */ dh1 p;
+import org.telegram.tgnet.ConnectionsManager;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pg1(dh1 dh1Var, og1 og1Var) {
-        super(og1Var, -2, -2);
-        this.p = dh1Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pg1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hh1 b;
+
+    public /* synthetic */ pg1(hh1 hh1Var, byte b) {
+        this.a = b;
+        this.b = hh1Var;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        dh1 dh1Var = this.p;
-        if (dh1Var.H0 != this) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hh1 hh1Var = this.b;
+        switch (b) {
+            case 0:
+                hh1Var.I0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                hh1Var.i1();
+                hh1Var.J0 = null;
+                break;
+            case 1:
+                hh1Var.a1(false);
+                hh1Var.F.f();
+                break;
+            default:
+                hh1Var.Z0();
+                break;
         }
-        z31.e();
-        dh1Var.H0 = null;
     }
 }

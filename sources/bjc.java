@@ -1,18 +1,15 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class bjc {
-    public final hsb a;
-    public hsb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+public final class bjc extends l61 {
+    public SpannableStringBuilder m0;
 
-    public bjc(CharSequence charSequence, String str, boolean z) {
-        this.a = new hsb(str, 12.0f, null);
-        this.b = new hsb(charSequence, 12.0f, ul.o());
-        this.c = z;
+    public void setLvlRequiredState(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) kh6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
+        g(spannableStringBuilder, true);
     }
 }

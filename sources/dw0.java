@@ -1,40 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class dw0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ew0 b;
+public interface dw0 {
+    ft0 A();
 
-    public /* synthetic */ dw0(ew0 ew0Var, byte b) {
-        this.a = b;
-        this.b = ew0Var;
-    }
+    void a();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ew0 ew0Var = this.b;
-        switch (b) {
-            case 0:
-                qw0 qw0Var = ew0Var.e;
-                uw0 uw0Var = qw0Var.R;
-                if (uw0Var != null) {
-                    qw0Var.h = false;
-                    uw0Var.B(false, null);
-                    break;
-                }
-                break;
-            case 1:
-                uw0 uw0Var2 = ew0Var.e.R;
-                if (uw0Var2 != null) {
-                    uw0Var2.G(!r2.canGoBack(), !r2.canGoForward());
-                    break;
-                }
-                break;
-            default:
-                q11.u(ew0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-        }
-    }
+    void b();
+
+    void c();
+
+    void d(TLRPC.Document document);
+
+    void e(String str);
+
+    void f(ArrayList arrayList);
+
+    String g(boolean z, boolean z2);
+
+    boolean h();
+
+    void i(boolean z);
+
+    void j();
+
+    void k(boolean z);
+
+    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
+
+    void m(int i);
+
+    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
+
+    void o(int i, boolean z);
+
+    void p(boolean z);
+
+    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
+
+    void r(int i);
+
+    void s();
+
+    void t(boolean z);
+
+    void u(int i, int i2, boolean z);
+
+    void v(TLRPC.User user, String str, ArrayList arrayList);
+
+    void w(boolean z);
+
+    void x(int i);
+
+    void y(boolean z);
+
+    void z();
 }

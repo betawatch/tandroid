@@ -1,32 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentManager;
-import android.os.Build;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class pi9 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, k76 k76Var) {
-        k76Var.getClass();
-        if (activity instanceof u76) {
-            w76 m = ((u76) activity).m();
-            if (er8.A(m)) {
-                m.e(k76Var);
-            }
-        }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qi9 b;
+
+    public /* synthetic */ pi9(qi9 qi9Var, byte b) {
+        this.a = b;
+        this.b = qi9Var;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            a.Companion.getClass();
-            qi9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new ri9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qi9 qi9Var = this.b;
+        switch (b) {
+            case 0:
+                va7 va7Var = qi9Var.x;
+                pi9 pi9Var = qi9Var.s;
+                if (pi9Var != null) {
+                    qi9Var.cancelRunnable(pi9Var);
+                    qi9Var.s = null;
+                }
+                qi9Var.cancelRunnable(va7Var);
+                qi9Var.postRunnable(va7Var);
+                break;
+            case 1:
+                qi9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
+                break;
+            default:
+                qi9Var.s = null;
+                qi9Var.x.run();
+                break;
         }
     }
 }

@@ -1,42 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class fnb implements dnb {
-    public static final o50 d = new o50(7);
-    public final Object a = new Object();
-    public volatile dnb b;
-    public Object c;
+public interface fnb {
+    vmb h(int i, int i2, byte[] bArr);
 
-    public fnb(dnb dnbVar) {
-        this.b = dnbVar;
-    }
+    void m(byte[] bArr, int i, int i2, enb enbVar, uv2 uv2Var);
 
-    @Override // dnb
-    public final Object get() {
-        dnb dnbVar = this.b;
-        o50 o50Var = d;
-        if (dnbVar != o50Var) {
-            synchronized (this.a) {
-                if (this.b != o50Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = o50Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
-    }
+    int r();
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
-    }
+    void reset();
 }

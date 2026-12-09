@@ -1,179 +1,129 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashMap;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class szb extends uzb {
-    public final ig9 e;
-    public final ig9 f;
-    public final int[] g;
-    public final int[] h;
-    public final ct5 i;
+public abstract class szb {
+    public static final /* synthetic */ long b = cy.a.objectFieldOffset(szb.class.getDeclaredField("_size$volatile"));
+    private volatile /* synthetic */ int _size$volatile;
+    public l74[] a;
 
-    public szb(ig9 ig9Var, ig9 ig9Var2, int[] iArr) {
-        int i;
-        int i2;
-        ig9 ig9Var3 = ig9Var;
-        int i3 = ig9Var3.d;
-        int i4 = ig9Var3.d;
-        int i5 = 1;
-        u4f.f(i3 == iArr.length);
-        this.g = iArr;
-        this.h = new int[iArr.length];
-        for (int i6 = 0; i6 < iArr.length; i6++) {
-            this.h[iArr[i6]] = i6;
+    public final void a(l74 l74Var) {
+        l74Var.d((m74) this);
+        l74[] l74VarArr = this.a;
+        if (l74VarArr == null) {
+            l74VarArr = new l74[4];
+            this.a = l74VarArr;
+        } else if (b() >= l74VarArr.length) {
+            l74VarArr = (l74[]) Arrays.copyOf(l74VarArr, b() << 1);
+            this.a = l74VarArr;
         }
-        vs5 p = ys5.p();
-        int i7 = 0;
-        while (i7 < i4) {
-            tzb tzbVar = (tzb) ig9Var3.get(i7);
-            if (i4 <= i5 || !Objects.equals(tzbVar.a, tzb.p)) {
-                i = i7;
-                i2 = i4;
-            } else {
-                tzb tzbVar2 = new tzb();
-                i = i7;
-                i2 = i4;
-                tzbVar2.b(new Object(), tzbVar.b, tzbVar.c, tzbVar.d, tzbVar.e, tzbVar.f, tzbVar.g, tzbVar.h, tzbVar.i, tzbVar.k, tzbVar.l, tzbVar.m, tzbVar.n, tzbVar.o);
-                tzbVar2.j = tzbVar.j;
-                tzbVar = tzbVar2;
-            }
-            p.c(tzbVar);
-            i7 = i + 1;
-            ig9Var3 = ig9Var;
-            i4 = i2;
-            i5 = 1;
-        }
-        this.e = p.f();
-        vs5 p2 = ys5.p();
-        HashMap hashMap = new HashMap(o1f.a(ig9Var2.d));
-        for (int i8 = 0; i8 < ig9Var2.d; i8++) {
-            rzb rzbVar = (rzb) ig9Var2.get(i8);
-            if (rzbVar.b == null) {
-                rzb rzbVar2 = new rzb();
-                Object obj = rzbVar.a;
-                Object obj2 = new Object();
-                int i9 = rzbVar.c;
-                long j = rzbVar.d;
-                long j2 = rzbVar.e;
-                ga gaVar = ga.c;
-                rzbVar2.h(obj, obj2, i9, j, j2, rzbVar.f);
-                rzbVar = rzbVar2;
-            }
-            p2.c(rzbVar);
-            Object obj3 = rzbVar.b;
-            obj3.getClass();
-            if (!hashMap.containsKey(obj3)) {
-                hashMap.put(obj3, Integer.valueOf(i8));
+        int b2 = b();
+        cy.a.putIntVolatile(this, b, b2 + 1);
+        l74VarArr[b2] = l74Var;
+        l74Var.b = b2;
+        e(b2);
+    }
+
+    public final int b() {
+        return cy.a.getIntVolatile(this, b);
+    }
+
+    public final void c(l74 l74Var) {
+        synchronized (this) {
+            if (l74Var.b() != null) {
+                d(l74Var.b);
             }
         }
-        this.f = p2.f();
-        this.i = ct5.b(hashMap);
     }
 
-    @Override // uzb
-    public final int a(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        if (z) {
-            return this.g[0];
-        }
-        return 0;
-    }
-
-    @Override // uzb
-    public final int b(Object obj) {
-        Integer num = (Integer) this.i.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    @Override // uzb
-    public final int c(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        ig9 ig9Var = this.e;
-        if (!z) {
-            return ig9Var.d - 1;
-        }
-        return this.g[ig9Var.d - 1];
-    }
-
-    @Override // uzb
-    public final int e(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == c(z)) {
-            if (i2 == 2) {
-                return a(z);
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
+    
+        if (r5.compareTo(r6) >= 0) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final l74 d(int i) {
+        Object[] objArr = this.a;
+        objArr.getClass();
+        cy.a.putIntVolatile(this, b, b() - 1);
+        if (i < b()) {
+            f(i, b());
+            int i2 = (i - 1) / 2;
+            if (i > 0) {
+                l74 l74Var = objArr[i];
+                l74Var.getClass();
+                Object obj = objArr[i2];
+                obj.getClass();
+                if (l74Var.compareTo(obj) < 0) {
+                    f(i, i2);
+                    e(i2);
+                }
             }
-            return -1;
-        }
-        if (!z) {
-            return i + 1;
-        }
-        return this.g[this.h[i] + 1];
-    }
-
-    @Override // uzb
-    public final rzb f(int i, rzb rzbVar, boolean z) {
-        rzb rzbVar2 = (rzb) this.f.get(i);
-        Object obj = rzbVar2.a;
-        Object obj2 = rzbVar2.b;
-        int i2 = rzbVar2.c;
-        long j = rzbVar2.d;
-        long j2 = rzbVar2.e;
-        ga gaVar = ga.c;
-        rzbVar.h(obj, obj2, i2, j, j2, rzbVar2.f);
-        return rzbVar;
-    }
-
-    @Override // uzb
-    public final int h() {
-        return this.f.d;
-    }
-
-    @Override // uzb
-    public final int k(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == a(z)) {
-            if (i2 == 2) {
-                return c(z);
+            while (true) {
+                int i3 = i << 1;
+                int i4 = i3 + 1;
+                if (i4 >= b()) {
+                    break;
+                }
+                Object[] objArr2 = this.a;
+                objArr2.getClass();
+                int i5 = i3 + 2;
+                if (i5 < b()) {
+                    Comparable comparable = objArr2[i5];
+                    comparable.getClass();
+                    Object obj2 = objArr2[i4];
+                    obj2.getClass();
+                }
+                i5 = i4;
+                Comparable comparable2 = objArr2[i];
+                comparable2.getClass();
+                Comparable comparable3 = objArr2[i5];
+                comparable3.getClass();
+                if (comparable2.compareTo(comparable3) <= 0) {
+                    break;
+                }
+                f(i, i5);
+                i = i5;
             }
-            return -1;
         }
-        if (!z) {
-            return i - 1;
+        l74 l74Var2 = objArr[b()];
+        l74Var2.getClass();
+        l74Var2.d(null);
+        l74Var2.b = -1;
+        objArr[b()] = null;
+        return l74Var2;
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            l74[] l74VarArr = this.a;
+            l74VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            l74 l74Var = l74VarArr[i2];
+            l74Var.getClass();
+            l74 l74Var2 = l74VarArr[i];
+            l74Var2.getClass();
+            if (l74Var.compareTo(l74Var2) <= 0) {
+                return;
+            }
+            f(i, i2);
+            i = i2;
         }
-        return this.g[this.h[i] - 1];
     }
 
-    @Override // uzb
-    public final Object l(int i) {
-        Object obj = ((rzb) this.f.get(i)).b;
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // uzb
-    public final tzb m(int i, tzb tzbVar, long j) {
-        tzb tzbVar2 = (tzb) this.e.get(i);
-        tzbVar.b(tzbVar2.a, tzbVar2.b, tzbVar2.c, tzbVar2.d, tzbVar2.e, tzbVar2.f, tzbVar2.g, tzbVar2.h, tzbVar2.i, tzbVar2.k, tzbVar2.l, tzbVar2.m, tzbVar2.n, tzbVar2.o);
-        tzbVar.j = tzbVar2.j;
-        return tzbVar;
-    }
-
-    @Override // uzb
-    public final int o() {
-        return this.e.d;
+    public final void f(int i, int i2) {
+        l74[] l74VarArr = this.a;
+        l74VarArr.getClass();
+        l74 l74Var = l74VarArr[i2];
+        l74Var.getClass();
+        l74 l74Var2 = l74VarArr[i];
+        l74Var2.getClass();
+        l74VarArr[i] = l74Var;
+        l74VarArr[i2] = l74Var2;
+        l74Var.b = i;
+        l74Var2.b = i2;
     }
 }

@@ -1,14 +1,18 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class kv8 {
-    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
-        activity.getClass();
-        activityLifecycleCallbacks.getClass();
-        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class kv8 extends je3 {
+    public final /* synthetic */ PrivacyControlActivity F;
+
+    public kv8(PrivacyControlActivity privacyControlActivity) {
+        this.F = privacyControlActivity;
+    }
+
+    @Override // je3
+    public final void P(ig9 ig9Var) {
+        this.F.c.invalidate();
     }
 }

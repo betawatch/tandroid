@@ -1,185 +1,211 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.concurrent.ExecutorService;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class rw9 extends n64 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final zm E0;
-    public final int s0;
-    public boolean t0;
-    public final zm u0;
-    public final fua v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+public final /* synthetic */ class rw9 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public rw9(Context context, PointF pointF, fua fuaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        n63 n63Var = n63.h;
-        this.E0 = new zm(this, 0L, 350L, n63Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = fuaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
-        }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, n0f.c(-1.0f, -1));
-        this.u0 = new zm(this, 0L, 500L, n63Var);
-        k();
-        setWillNotDraw(false);
+    public /* synthetic */ rw9(int i, l61 l61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, vy0[] vy0VarArr) {
+        this.e = l61Var;
+        this.f = vy0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
-    @Override // n64
-    public final m64 a() {
-        return new sa9(this, getContext());
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x01b4  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01b9  */
+    /* JADX WARN: Type inference failed for: r12v0, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r12v1 */
+    /* JADX WARN: Type inference failed for: r12v2 */
+    /* JADX WARN: Type inference failed for: r12v3, types: [java.io.File] */
+    /* JADX WARN: Type inference failed for: r12v4, types: [java.io.File] */
+    /* JADX WARN: Type inference failed for: r12v5 */
+    /* JADX WARN: Type inference failed for: r5v1, types: [fx9, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r5v2, types: [fx9] */
+    /* JADX WARN: Type inference failed for: r5v3 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        fx9 fx9Var;
+        File file2;
+        int i;
+        switch (this.a) {
+            case 0:
+                ?? r5 = (fx9) this.e;
+                zv9 zv9Var = (zv9) this.f;
+                boolean z = this.b;
+                File file3 = (File) this.h;
+                ?? r12 = this.c;
+                int i2 = this.d;
+                bx9 bx9Var = (bx9) this.n;
+                r5.getClass();
+                long nanoTime = System.nanoTime();
+                try {
+                    try {
+                        zv9Var.g();
+                        r5.m.b("preview output finalized: size=" + zv9Var.a.length() + ", replace=" + z + ", elapsedMs=" + fx9.f(nanoTime));
+                        r5.g();
+                        try {
+                            if (z) {
+                                synchronized (zv9Var) {
+                                    try {
+                                        i = zv9Var.t;
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        while (true) {
+                                            try {
+                                                throw th;
+                                            } catch (Throwable th2) {
+                                                th = th2;
+                                            }
+                                        }
+                                    }
+                                }
+                                r5.u(file3, i, r5.L, r5.M, r12, i2);
+                                file2 = file3;
+                                fx9Var = r5;
+                            } else {
+                                r12 = file3;
+                                File file4 = zv9Var.a;
+                                long j = r5.P;
+                                if (j <= 0) {
+                                    j = r5.J;
+                                }
+                                ExecutorService executorService = r5.k;
+                                try {
+                                    uw9 uw9Var = new uw9((fx9) r5, bx9Var, file4, j, true);
+                                    fx9Var = r5;
+                                    executorService.execute(uw9Var);
+                                    file2 = r12;
+                                } catch (Exception e) {
+                                    e = e;
+                                    r5 = r5;
+                                    r5.i.post(new sw9(r5, e, (byte) 0));
+                                    if (r12 != 0) {
+                                        k7f.c(r12);
+                                    }
+                                    if (z) {
+                                        file = zv9Var.a;
+                                        k7f.c(file);
+                                        return;
+                                    }
+                                    return;
+                                }
+                            }
+                            fx9Var.W = null;
+                            if (file2 != null) {
+                                k7f.c(file2);
+                            }
+                        } catch (Exception e2) {
+                            e = e2;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (r12 != 0) {
+                            k7f.c(r12);
+                        }
+                        if (z) {
+                            k7f.c(zv9Var.a);
+                        }
+                        throw th;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    r12 = file3;
+                } catch (Throwable th4) {
+                    th = th4;
+                    r12 = file3;
+                    if (r12 != 0) {
+                    }
+                    if (z) {
+                    }
+                    throw th;
+                }
+                if (z) {
+                    file = zv9Var.a;
+                    k7f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                qfa qfaVar = (qfa) this.e;
+                boolean z2 = this.b;
+                TLRPC.Message message = (TLRPC.Message) this.f;
+                ArrayList arrayList = (ArrayList) this.h;
+                boolean z3 = this.c;
+                ArrayList arrayList2 = (ArrayList) this.n;
+                int i3 = this.d;
+                qfaVar.getMessagesController().Z(arrayList, null, null, message.dialog_id, false, z3 ? 1 : 0, false, 0L, null, 0, !z3 && z2, (!z2 || message == null) ? 0 : message.id);
+                qfaVar.getMessagesController().A5(z2 ? 1 : 0, message.dialog_id, arrayList2);
+                qfaVar.getMediaDataController().x0(message.dialog_id);
+                qfaVar.c0(i3);
+                qfaVar.h0(i3, z3);
+                return;
+            default:
+                l61 l61Var = (l61) this.e;
+                vy0[] vy0VarArr = (vy0[]) this.f;
+                int i4 = this.d;
+                boolean z4 = this.b;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) this.h;
+                boolean z5 = this.c;
+                TLObject tLObject = (TLObject) this.n;
+                l61Var.setLoading(false);
+                vy0 vy0Var = vy0VarArr[0];
+                if (vy0Var != null) {
+                    vy0Var.dismiss();
+                }
+                s5b.v(i4, false).P();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    m41.b0(S).V(Collections.singletonList(tLObject), kh6.M0(2131744587, null), bm.V2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? kh6.a0(null, null, 2131744586, kh6.u(starsSubscription.until_date, false)) : kh6.a0(null, null, 2131744589, kh6.u(starsSubscription.until_date, false), starsSubscription.title) : kh6.a0(null, null, 2131744590, kh6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        if (!this.C0) {
-            return false;
-        }
-        if (view != this.w0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float d = this.u0.d(this.t0);
-        canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-        canvas.skew(0.0f, xg4.z(1.0f, d, 4.0f * d, 0.25f));
-        float d2 = this.E0.d(this.D0);
-        float width = (view.getWidth() / 2.0f) + view.getX();
-        float height = (view.getHeight() / 2.0f) + view.getY();
-        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-        Rect rect2 = this.y0;
-        Rect rect3 = this.z0;
-        Bitmap bitmap2 = this.x0;
-        if (d2 < 1.0f) {
-            bitmap = bitmap2;
-            rect = rect3;
-            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-            }
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-        } else {
-            rect = rect3;
-            bitmap = bitmap2;
-        }
-        canvas.save();
-        this.B0.rewind();
-        this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-        canvas.clipPath(this.B0);
-        if (bitmap != null) {
-            rect.set(0, 0, view.getWidth(), view.getHeight());
-            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-        }
-        boolean drawChild = ((getParent() instanceof g64) && ((g64) getParent()).a) ? true : super.drawChild(canvas, view, j);
-        canvas.restore();
-        canvas.restore();
-        return drawChild;
+    public /* synthetic */ rw9(fx9 fx9Var, zv9 zv9Var, boolean z, File file, boolean z2, int i, bx9 bx9Var) {
+        this.e = fx9Var;
+        this.f = zv9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = bx9Var;
     }
 
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public fua getBaseSize() {
-        return this.v0;
-    }
-
-    @Override // n64
-    public zc9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new zc9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float M = (ul.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (ul.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = to9.e(M, 2.0f, getPositionX(), scaleX);
-        return new zc9(e, to9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override // n64
-    public final void k() {
-        fua fuaVar = this.v0;
-        float f = fuaVar.a / 2.0f;
-        float f2 = fuaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        fua fuaVar = this.v0;
-        int i3 = (int) fuaVar.a;
-        int i4 = (int) fuaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
-            float f2 = this.A0;
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
-        }
-        setMeasuredDimension(i3, i4);
-    }
-
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
-        }
+    public /* synthetic */ rw9(qfa qfaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = qfaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

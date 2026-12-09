@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class w77 {
-    public final j47 a;
-    public final ly6 b;
+import android.view.MenuItem;
 
-    public w77(j47 j47Var, ly6 ly6Var) {
-        this.a = j47Var;
-        this.b = ly6Var;
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public interface w77 {
+    boolean A(y77 y77Var, MenuItem menuItem);
+
+    void R1(y77 y77Var);
 }

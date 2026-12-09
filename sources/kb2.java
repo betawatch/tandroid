@@ -1,91 +1,44 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class kb2 extends z06 {
-    public final /* synthetic */ Context x;
-    public final /* synthetic */ ob2 y;
+public final class kb2 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ tb2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb2(ob2 ob2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = ob2Var;
-        this.x = context2;
+    public kb2(tb2 tb2Var, Context context) {
+        this.b = tb2Var;
+        this.a = context;
     }
 
-    @Override // z06
-    public final boolean a(final boolean z, x06 x06Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        nvb nvbVar;
-        ob2 ob2Var = this.y;
-        final byte b = 1;
-        if (!ob2Var.W || (chatFull = ob2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
-            return true;
+    @Override // d6
+    public final void b(int i) {
+        tb2 tb2Var = this.b;
+        if (i == -1) {
+            tb2Var.finishFragment();
+            return;
         }
-        String str = ob2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
-        Context context = this.x;
-        nvbVar = ((e) ob2Var).resourceProvider;
-        final byte b2 = 0;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nvbVar, context);
-        String M0 = fg6.M0(2131754189, null);
-        wd wdVar = alertDialog$Builder.a;
-        wdVar.S = M0;
-        wdVar.U = ul.U2(fg6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(fg6.M0(2131754191, null), new td(this) { // from class: jb2
-            public final /* synthetic */ kb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // td
-            public final void r(wd wdVar2, int i2) {
-                byte b3 = b2;
-                boolean z2 = z;
-                kb2 kb2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        kb2Var.setJoinRequest(z2);
-                        kb2Var.y.X = true;
-                        break;
-                    default:
-                        kb2Var.setJoinRequest(z2);
-                        kb2Var.y.X = false;
-                        break;
+        if (i == 1) {
+            aua auaVar = tb2Var.r;
+            if (auaVar == null || !auaVar.y.f) {
+                String K = we2.K(tb2Var.Y, false);
+                if (!tb2Var.W || TextUtils.isEmpty(K)) {
+                    tb2Var.e0();
+                    return;
                 }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.getResourceProvider(), this.a);
+                String M0 = kh6.M0(tb2Var.b0 ? 2131748437 : 2131748435, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = bm.V2(kh6.a0(null, null, tb2Var.b0 ? 2131748438 : 2131748436, j07.o(tb2Var.getMessagesController().P2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(kh6.M0(2131751729, null), new cf1(this, (byte) 22));
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                tb2Var.showDialog(deVar);
             }
-        });
-        alertDialog$Builder.g(fg6.M0(2131754190, null), new td(this) { // from class: jb2
-            public final /* synthetic */ kb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // td
-            public final void r(wd wdVar2, int i2) {
-                byte b3 = b;
-                boolean z2 = z;
-                kb2 kb2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        kb2Var.setJoinRequest(z2);
-                        kb2Var.y.X = true;
-                        break;
-                    default:
-                        kb2Var.setJoinRequest(z2);
-                        kb2Var.y.X = false;
-                        break;
-                }
-            }
-        });
-        ob2Var.showDialog(wdVar);
-        return false;
+        }
     }
 }

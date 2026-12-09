@@ -1,37 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class sze extends c4 {
-    public static final Parcelable.Creator<sze> CREATOR = new tue((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
+public final class sze implements sy7 {
+    public static final sze a = new sze();
 
-    public sze(int i, int i2, float f, int i3) {
-        if (i != 1) {
-            eg6.i("Unknown language.");
-            throw null;
-        }
-        this.a = i2;
-        this.b = f;
-        this.c = i3;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        u6f.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        u6f.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        u6f.s(parcel, r);
+    @Override // x54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

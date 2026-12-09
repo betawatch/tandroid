@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(vlc vlcVar) {
+    public static AudioAttributesImplApi21 read(pmc pmcVar) {
         AudioAttributesImplApi21 audioAttributesImplApi21 = new AudioAttributesImplApi21();
-        audioAttributesImplApi21.a = (AudioAttributes) vlcVar.g(audioAttributesImplApi21.a, 1);
-        audioAttributesImplApi21.b = vlcVar.f(audioAttributesImplApi21.b, 2);
+        audioAttributesImplApi21.a = (AudioAttributes) pmcVar.g(audioAttributesImplApi21.a, 1);
+        audioAttributesImplApi21.b = pmcVar.f(audioAttributesImplApi21.b, 2);
         return audioAttributesImplApi21;
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, vlc vlcVar) {
-        vlcVar.getClass();
-        vlcVar.k(audioAttributesImplApi21.a, 1);
-        vlcVar.j(audioAttributesImplApi21.b, 2);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, pmc pmcVar) {
+        pmcVar.getClass();
+        pmcVar.k(audioAttributesImplApi21.a, 1);
+        pmcVar.j(audioAttributesImplApi21.b, 2);
     }
 }

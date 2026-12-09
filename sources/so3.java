@@ -1,108 +1,122 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.io.File;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class so3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public long g;
-    public boolean h;
-    public int j;
-    public boolean l;
-    public boolean m;
-    public volatile float n;
-    public final Object i = new Object();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList o = new ArrayList();
-    public final HashSet p = new HashSet();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class so3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
 
-    public so3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
+    public /* synthetic */ so3(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    public final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.v0(this, str2));
-        }
-        return sb.toString();
-    }
-
-    public final String b() {
-        return f10.k(new StringBuilder(), this.a, ".tzf");
-    }
-
-    public final boolean c(String str) {
-        for (String str2 : this.b) {
-            if (str2.equals(str)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String[] d(String str) {
-        String[] strArr = this.c;
-        String[] strArr2 = this.d;
-        ArrayList arrayList = new ArrayList();
-        for (String str2 : strArr2 != null ? strArr2 : strArr) {
-            if (DictationAsr.o(str2).equals(str)) {
-                arrayList.add(str2);
-            }
-        }
-        if (strArr2 != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            for (String str3 : strArr) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str4 = (String) obj;
-                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
-                        arrayList2.add(str4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        CountDownLatch e;
+        byte b = this.a;
+        KeyPairGenerator keyPairGenerator = null;
+        byte b2 = 2;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (DictationAsr.K()) {
+                    if (zp3.d() && (e = zp3.e()) != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    TLRPC.TL_transcriptionModel f = zp3.f(zp3.a(), "tinypar");
+                    if (f != null) {
+                        DictationAsr.t().mkdirs();
+                        if (zp3.c(f, new File(DictationAsr.t(), "tinypar.tpar"), z, null) > 0) {
+                            for (vo3 vo3Var : DictationAsr.W()) {
+                                synchronized (vo3Var) {
+                                    DictationAsr.f0(vo3Var);
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                KeyPairGenerator keyPairGenerator2 = rue.b;
+                if (keyPairGenerator2 == null) {
+                    try {
+                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        rue.b = keyPairGenerator2;
+                    } catch (Exception e2) {
+                        mf4.g(e2, true);
                     }
                 }
-            }
-            if (arrayList2.isEmpty()) {
-                String u0 = DictationAsr.u0(arrayList);
-                if (u0 != null) {
-                    arrayList.remove(u0);
-                    arrayList.add(0, u0);
-                }
-            } else {
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    String str5 = (String) obj2;
-                    if (!arrayList2.contains(str5)) {
-                        arrayList2.add(str5);
+                keyPairGenerator = keyPairGenerator2;
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        bm.f3(new so3(b2, z));
+                        return;
+                    } catch (InvalidAlgorithmParameterException e3) {
+                        mf4.g(e3, true);
+                        return;
+                    } catch (Exception e4) {
+                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        mf4.g(e4, true);
+                        return;
                     }
                 }
-                arrayList = arrayList2;
-            }
+                return;
+            case 2:
+                dv7.e().k(dv7.S1, Boolean.valueOf(z));
+                return;
+            case 3:
+                Iterator it = be6.n.iterator();
+                while (it.hasNext()) {
+                    glc glcVar = (glc) it.next();
+                    if (glcVar != null) {
+                        glcVar.a(Boolean.valueOf(z));
+                    }
+                }
+                return;
+            case 4:
+                OpusDred.lambda$loadDocument$9(z);
+                return;
+            default:
+                dv7.e().k(dv7.s4, Boolean.FALSE, Boolean.valueOf(z));
+                return;
         }
-        String[] strArr3 = DictationAsr.d[0];
-        if (DictationAsr.o(strArr3[0]).equals(str)) {
-            Collections.sort(arrayList, new n01(strArr3, (byte) 3));
-        }
-        return (String[]) arrayList.toArray(new String[0]);
     }
 }

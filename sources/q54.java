@@ -1,68 +1,82 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class q54 {
-    public static final q54 E;
-    public static final /* synthetic */ q54[] F;
-    public static final q54 a;
-    public static final q54 b;
-    public static final q54 c;
-    public static final q54 d;
-    public static final q54 e;
-    public static final q54 f;
-    public static final q54 h;
-    public static final q54 n;
-    public static final q54 r;
-    public static final q54 s;
-    public static final q54 w;
-    public static final q54 x;
-    public static final q54 y;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import java.io.Serializable;
 
-    static {
-        q54 q54Var = new q54("ERROR_CORRECTION", 0);
-        a = q54Var;
-        q54 q54Var2 = new q54("CHARACTER_SET", 1);
-        b = q54Var2;
-        q54 q54Var3 = new q54("DATA_MATRIX_SHAPE", 2);
-        q54 q54Var4 = new q54("DATA_MATRIX_COMPACT", 3);
-        q54 q54Var5 = new q54("MIN_SIZE", 4);
-        q54 q54Var6 = new q54("MAX_SIZE", 5);
-        q54 q54Var7 = new q54("MARGIN", 6);
-        c = q54Var7;
-        q54 q54Var8 = new q54("PDF417_COMPACT", 7);
-        d = q54Var8;
-        q54 q54Var9 = new q54("PDF417_COMPACTION", 8);
-        e = q54Var9;
-        q54 q54Var10 = new q54("PDF417_DIMENSIONS", 9);
-        f = q54Var10;
-        q54 q54Var11 = new q54("PDF417_AUTO_ECI", 10);
-        h = q54Var11;
-        q54 q54Var12 = new q54("AZTEC_LAYERS", 11);
-        n = q54Var12;
-        q54 q54Var13 = new q54("QR_VERSION", 12);
-        r = q54Var13;
-        q54 q54Var14 = new q54("QR_MASK_PATTERN", 13);
-        s = q54Var14;
-        q54 q54Var15 = new q54("QR_COMPACT", 14);
-        w = q54Var15;
-        q54 q54Var16 = new q54("GS1_FORMAT", 15);
-        x = q54Var16;
-        q54 q54Var17 = new q54("FORCE_CODE_SET", 16);
-        y = q54Var17;
-        q54 q54Var18 = new q54("FORCE_C40", 17);
-        q54 q54Var19 = new q54("CODE128_COMPACT", 18);
-        E = q54Var19;
-        F = new q54[]{q54Var, q54Var2, q54Var3, q54Var4, q54Var5, q54Var6, q54Var7, q54Var8, q54Var9, q54Var10, q54Var11, q54Var12, q54Var13, q54Var14, q54Var15, q54Var16, q54Var17, q54Var18, q54Var19};
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q54 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ q54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 
-    public static q54 valueOf(String str) {
-        return (q54) Enum.valueOf(q54.class, str);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.d;
+        int i2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                s54 s54Var = (s54) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < 3) {
+                    s54Var.f[i] = bm.U1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
+                    i++;
+                }
+                s54Var.a();
+                break;
+            case 1:
+                g05 g05Var = (g05) obj2;
+                int[] iArr = (int[]) obj;
+                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
+                int i3 = iArr[0];
+                if (round != i3) {
+                    g05Var.p1.scrollBy(0, round - i3);
+                    iArr[0] = round;
+                    break;
+                }
+                break;
+            case 2:
+                o46 o46Var = (o46) obj2;
+                o46Var.k1.a = vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                k46 k46Var = o46Var.C0;
+                if (k46Var != null) {
+                    k46Var.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                y48 y48Var = (y48) obj2;
+                y48Var.a1.a = vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                t48 t48Var = y48Var.t0;
+                if (t48Var != null) {
+                    t48Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((lpa) obj2).e.U1.put(i2, (Float) valueAnimator.getAnimatedValue());
+                ((ooa) obj).invalidate();
+                break;
+        }
     }
 
-    public static q54[] values() {
-        return (q54[]) F.clone();
+    public /* synthetic */ q54(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

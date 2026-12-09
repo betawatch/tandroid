@@ -1,130 +1,37 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi7 implements Runnable {
-    public final /* synthetic */ gk7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ int f;
+public final class bi7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public /* synthetic */ bi7(gk7 gk7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = gk7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+    public bi7(int i, long j) {
+        ArrayList arrayList = new ArrayList();
         this.e = arrayList;
-        this.f = i3;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.MessageReplies messageReplies;
-        NativeByteBuffer byteBufferValue;
-        gk7 gk7Var = this.a;
-        int i = this.b;
-        long j = this.c;
-        int i2 = this.d;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            SQLitePreparedStatement executeFast = gk7Var.b.executeFast("UPDATE messages_v2 SET replies_data = ? WHERE mid = ? AND uid = ?");
-            try {
-                SQLiteDatabase sQLiteDatabase = gk7Var.b;
-                Locale locale = Locale.ENGLISH;
-                long j2 = -j;
-                sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT replies_data FROM messages_v2 WHERE mid = " + i + " AND uid = " + j2, new Object[0]);
-                try {
-                    if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                        messageReplies = null;
-                    } else {
-                        messageReplies = TLRPC.MessageReplies.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        byteBufferValue.reuse();
-                    }
-                    sQLiteCursor.dispose();
-                    if (messageReplies != null) {
-                        int i3 = messageReplies.replies + i2;
-                        messageReplies.replies = i3;
-                        if (i3 < 0) {
-                            messageReplies.replies = 0;
-                        }
-                        ArrayList<TLRPC.Peer> arrayList = this.e;
-                        if (arrayList != null) {
-                            messageReplies.recent_repliers = arrayList;
-                            messageReplies.flags |= 2;
-                        }
-                        int i4 = this.f;
-                        if (i4 != 0) {
-                            messageReplies.max_id = i4;
-                        }
-                        executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageReplies.getObjectSize());
-                        messageReplies.serializeToStream(nativeByteBuffer);
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i);
-                        executeFast.bindLong(3, j2);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    }
-                    executeFast.dispose();
-                } catch (Exception e) {
-                    e = e;
-                    sQLitePreparedStatement = executeFast;
-                    try {
-                        gk7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLitePreparedStatement = executeFast;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (sQLiteCursor != null) {
-                    }
-                    throw th;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                sQLiteCursor = null;
-            } catch (Throwable th3) {
-                th = th3;
-                sQLiteCursor = null;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            sQLiteCursor = null;
-        } catch (Throwable th4) {
-            th = th4;
-            sQLiteCursor = null;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (this.c || this.d) {
+            return;
         }
+        boolean isEmpty = arrayList.isEmpty();
+        this.c = true;
+        TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+        tL_messages_getCommonChats.user_id = xi7.s1(i).o1(j);
+        tL_messages_getCommonChats.max_id = arrayList.isEmpty() ? 0L : ((TLRPC.Chat) k10.g(1, arrayList)).id;
+        tL_messages_getCommonChats.limit = isEmpty ? 15 : 30;
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new ik1((Object) this, (Object) r7, isEmpty, (byte) 10));
+        this.f = sendRequest;
+        int[] iArr = {sendRequest};
     }
 }

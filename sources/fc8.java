@@ -1,60 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class fc8 implements hv5 {
-    public final /* synthetic */ dd8 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fc8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ RTCStatsCollectorCallback c;
 
-    public fc8(dd8 dd8Var) {
-        this.a = dd8Var;
+    public /* synthetic */ fc8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
-    @Override // hv5
-    public final void H(ct6 ct6Var, lmc lmcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        dd8 dd8Var = this.a;
-        TL_stories.StoryItem storyItem = dd8Var.o1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                break;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                break;
         }
-        storyItem.dialogId = dd8Var.b1;
-        if (ct6Var.b) {
-            accountInstance3 = dd8Var.getAccountInstance();
-            String str = ct6Var.I;
-            vea.a0(ct6Var.x, i, dd8Var.b1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, lmcVar, ct6Var.a, str, null, ct6Var.n, null, storyItem, z, false, ct6Var.M);
-        } else if (ct6Var.h != null) {
-            accountInstance2 = dd8Var.getAccountInstance();
-            vea.Y(accountInstance2, ct6Var.h, ct6Var.c, null, dd8Var.b1, null, null, null, ct6Var.n, ct6Var.r, null, ct6Var.x, null, lmcVar, z, i, false, ct6Var.a, null, 0L, j, 0L, null);
-        } else if (ct6Var.I != null) {
-            accountInstance = dd8Var.getAccountInstance();
-            vea.Y(accountInstance, ct6Var.I, ct6Var.c, null, dd8Var.b1, null, null, null, ct6Var.n, ct6Var.r, null, ct6Var.x, null, lmcVar, z, i, false, ct6Var.a, null, 0L, j, 0L, null);
-        }
-        dd8Var.U(j <= 0);
     }
 
-    @Override // hv5
-    public final int getClassGuid() {
-        return this.a.Z1;
-    }
-
-    @Override // hv5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // hv5
-    public final Activity getParentActivity() {
-        return ul.X(this.a.getContext());
-    }
-
-    @Override // hv5
-    public final boolean z() {
-        return false;
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

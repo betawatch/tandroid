@@ -1,49 +1,39 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ep0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ op0 b;
+public final /* synthetic */ class ep0 implements glc {
+    public final /* synthetic */ ip0 a;
+    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
 
-    public /* synthetic */ ep0(op0 op0Var, byte b) {
-        this.a = b;
-        this.b = op0Var;
+    public /* synthetic */ ep0(ip0 ip0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = ip0Var;
+        this.b = tL_prepaidStarsGiveaway;
+        this.c = j;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        op0 op0Var = this.b;
-        switch (b) {
-            case 0:
-                op0Var.h0 = false;
-                op0Var.J0(true);
-                break;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                op0Var.F0(countDownLatch, null);
-                op0Var.G0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                yt7.f(op0Var.T).d(new ep0(op0Var, (byte) 4));
-                break;
-            case 2:
-                op0Var.h0 = false;
-                op0Var.J0(true);
-                break;
-            case 3:
-                op0Var.h0 = false;
-                op0Var.J0(true);
-                break;
-            default:
-                ul.e3(new ep0(op0Var, b2));
-                break;
+    @Override // glc
+    public final void a(Object obj) {
+        ip0 ip0Var = this.a;
+        ip0Var.dismiss();
+        if (this.b == null) {
+            bm.g3(new f40(ip0Var, this.e, (byte) 14), 220L);
+            return;
+        }
+        e S = LaunchActivity.S();
+        if (S != null) {
+            kw1 ga = kw1.ga(this.c);
+            ga.whenFullyVisible(new fp0(ga, this.d, (byte) 0));
+            S.presentFragment(ga);
         }
     }
 }

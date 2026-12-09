@@ -1,52 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Base64InputStream;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FilterInputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class ko6 implements ia6 {
-    public final /* synthetic */ to6 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ko6 {
+    public final HashMap a = new HashMap();
+    public File b;
+    public long c;
+    public long d;
 
-    public ko6(to6 to6Var) {
-        this.a = to6Var;
-    }
-
-    @Override // ia6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
-    }
-
-    @Override // ia6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        to6 to6Var = this.a;
-        ArrayList arrayList = to6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            to6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        to6Var.o0(true);
-                        return;
-                    } else {
-                        lo6 l0 = to6Var.l0();
-                        arrayList.remove(i);
-                        to6Var.k0.add(0, tL_chatInviteExported2);
-                        to6Var.n0(l0);
-                        return;
-                    }
-                }
-            }
+    public final FilterInputStream a() {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(new jo6(this.c, this.d, this.b));
+        HashMap hashMap = this.a;
+        lo6 lo6Var = (lo6) hashMap.get("content-transfer-encoding");
+        if ("base64".equals(lo6Var == null ? null : lo6Var.a)) {
+            return new Base64InputStream(bufferedInputStream, 0);
         }
-    }
-
-    @Override // ia6
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            ul.f3(new j86(this, tLObject, (byte) 29), 200L);
-        }
+        lo6 lo6Var2 = (lo6) hashMap.get("content-transfer-encoding");
+        return "quoted-printable".equalsIgnoreCase(lo6Var2 != null ? lo6Var2.a : null) ? new mo6(bufferedInputStream, (byte) 0) : bufferedInputStream;
     }
 }

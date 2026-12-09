@@ -1,101 +1,66 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class at1 extends t8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class at1 extends vw1 {
+    public pg0 e;
+    public int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ kw1 n;
 
-    public /* synthetic */ at1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public at1(kw1 kw1Var, Context context, boolean z) {
+        super(context);
+        this.n = kw1Var;
+        this.h = z;
     }
 
-    @Override // t8f
-    public final void a(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gw1 gw1Var = (gw1) obj;
-                gw1Var.M9 = !z;
-                if (z) {
-                    if (gw1Var.x9 != null) {
-                        gw1Var.Cc(0.0f);
-                        gw1Var.x9 = null;
+    @Override // vw1
+    public final void d() {
+        try {
+            int themedColor = this.n.getThemedColor(nwb.nf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        nwb.H1(drawable, 436207615 & themedColor, true);
                     }
-                    gw1Var.y9 = false;
-                    gw1Var.E9 = false;
-                    yt1 yt1Var = gw1Var.G9;
-                    if (yt1Var != null) {
-                        ul.r(yt1Var.I);
-                        yt1Var.a();
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
                     }
+                    this.f = themedColor;
+                    if (getTextView() != null || getTextView().getCurrentTextColor() == themedColor) {
+                    }
+                    getTextView().setTextColor(themedColor);
+                    return;
                 }
-                gw1Var.fd();
-                break;
-            case 1:
-                ga7 ga7Var = (ga7) obj;
-                aa7 aa7Var = ga7Var.e;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ga7Var.s;
-                ma7 ma7Var = ga7Var.d0;
-                if (ma7Var.s) {
-                    if (!z) {
-                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                            break;
-                        }
-                    } else if (aa7Var.v - aa7Var.u <= qh7.s1(ma7Var.x).n4.Y1.f()) {
-                        aub aubVar = aa7Var.W;
-                        k97 a = ga7Var.a(aubVar != null ? ((qd2) aubVar).getMessageObject() : null);
-                        o97 o97Var = ma7Var.d;
-                        if (o97Var.d == null) {
-                            int i = aa7Var.u;
-                            o97Var.e = i;
-                            int i2 = aa7Var.v;
-                            o97Var.f = i2;
-                            o97Var.d = vv1.b(i, i2, a);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(ga7Var.J);
-                            break;
-                        }
-                    } else {
-                        ga7Var.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                dd8 dd8Var = (dd8) obj;
-                zc8 zc8Var = dd8Var.q1;
-                boolean w = dd8Var.k0.W.w();
-                dkb dkbVar = ((ujb) zc8Var).d;
-                dkbVar.j1 = w;
-                dkbVar.U();
-                break;
+            }
+            pg0 W = nwb.W(bm.M(19.0f), themedColor & 436207615, this.h ? bm.M(4.0f) : 0, bm.M(3.0f), 0, bm.M(3.0f));
+            this.e = W;
+            setBackground(W);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() != null) {
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
     }
 
-    @Override // t8f
-    public final void b() {
-        a aVar;
-        a aVar2;
-        switch (this.a) {
-            case 0:
-                gw1 gw1Var = (gw1) this.b;
-                aVar = ((e) gw1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) gw1Var).actionBar;
-                    if (aVar2.C()) {
-                        gw1Var.L5(false);
-                    }
-                }
-                gw1Var.i6();
-                gw1Var.N3.j(58, 0L, null);
-                break;
+    @Override // vw1
+    public final void setEditButton(boolean z) {
+        super.setEditButton(z);
+        if (this.h) {
+            getTextView().setMaxWidth(z ? bm.M(116.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
     }
 }

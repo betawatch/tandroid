@@ -1,34 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class pbc extends hxa {
-    public final uo3 V;
-    public final /* synthetic */ sbc W;
+public final class pbc extends yf9 {
+    public final /* synthetic */ dcc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pbc(sbc sbcVar, Context context) {
-        super(context);
-        this.W = sbcVar;
-        this.V = new uo3((byte) 8);
+    public pbc(dcc dccVar) {
+        this.a = dccVar;
     }
 
-    @Override // hxa, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int M = ul.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), yt7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        lxa.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = ul.P;
-        rectF.set((getWidth() - M) - ul.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    @Override // yf9
+    public final void a(RecyclerView recyclerView, int i) {
+        dcc dccVar = this.a;
+        obc obcVar = dccVar.C1;
+        if (i == 0) {
+            dccVar.B1 = false;
+        } else if (i != 2) {
+            return;
+        }
+        if (dccVar.B0(false) <= 0.0f || dccVar.B0(false) >= bm.M(96.0f) || !obcVar.canScrollVertically(1) || !dccVar.E0()) {
+            return;
+        }
+        dccVar.B1 = true;
+        obcVar.A0(0, (int) dccVar.B0(false), null);
+    }
+
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dcc dccVar = this.a;
+        dccVar.b.invalidate();
+        boolean canScrollVertically = dccVar.C1.canScrollVertically(1);
+        View view = dccVar.G1;
+        Boolean bool = dccVar.M1;
+        if (bool == null || bool.booleanValue() != canScrollVertically) {
+            dccVar.M1 = Boolean.valueOf(canScrollVertically);
+            view.animate().cancel();
+            js8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), t63.h, 320L);
+        }
     }
 }

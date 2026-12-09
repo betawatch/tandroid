@@ -1,42 +1,156 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class cuf extends c45 {
-    @Override // kh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class cuf extends jkd {
+    public final AtomicReference c;
+    public final eh9 d;
+
+    public cuf(tuf tufVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(tufVar);
+        this.d = new eh9(tufVar.i, (byte) 3);
+    }
+
+    @Override // jkd
+    public final void T(us usVar, String str, String str2, boolean z) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof ope ? (ope) queryLocalInterface : new ope(iBinder);
+        tufVar.F = usVar;
+        tufVar.T = usVar.a;
+        tufVar.U = str2;
+        tufVar.L = str;
+        synchronized (tuf.Y) {
+        }
     }
 
-    @Override // kh0
-    public final eb4[] f() {
-        return mrd.b;
+    @Override // jkd
+    public final void V(int i) {
+        if (((tuf) this.c.get()) == null) {
+            return;
+        }
+        synchronized (tuf.Y) {
+        }
     }
 
-    @Override // kh0
-    public final int i() {
-        return 12451000;
+    @Override // jkd
+    public final void W(int i) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar != null) {
+            tufVar.T = null;
+            tufVar.U = null;
+            tufVar.D(i);
+            if (tufVar.H != null) {
+                this.d.post(new og0(tufVar, i, (byte) 6));
+            }
+        }
     }
 
-    @Override // kh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    @Override // jkd
+    public final void X(int i) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tufVar.D(i);
     }
 
-    @Override // kh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    @Override // jkd
+    public final void Y(yid yidVar) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tuf.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new qzd(tufVar, yidVar, (byte) 22));
     }
 
-    @Override // kh0
-    public final boolean x() {
-        return true;
+    @Override // jkd
+    public final void Z(int i) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tufVar.D(i);
+    }
+
+    @Override // jkd
+    public final void a0(String str, byte[] bArr) {
+        if (((tuf) this.c.get()) == null) {
+            return;
+        }
+        tuf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override // jkd
+    public final void c0(kjd kjdVar) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tuf.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new qzd(tufVar, kjdVar, (byte) 21));
+    }
+
+    @Override // jkd
+    public final void d0(int i) {
+        tuf tufVar = null;
+        tuf tufVar2 = (tuf) this.c.getAndSet(null);
+        if (tufVar2 != null) {
+            tufVar2.R = -1;
+            tufVar2.S = -1;
+            tufVar2.F = null;
+            tufVar2.L = null;
+            tufVar2.P = 0.0d;
+            tufVar2.E();
+            tufVar2.M = false;
+            tufVar2.Q = null;
+            tufVar = tufVar2;
+        }
+        if (tufVar != null) {
+            tuf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = tufVar.C.get();
+                opd opdVar = tufVar.k;
+                opdVar.sendMessage(opdVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override // jkd
+    public final void e0(long j) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tufVar.C(0, j);
+    }
+
+    @Override // jkd
+    public final void f0(int i, long j) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tufVar.C(i, j);
+    }
+
+    @Override // jkd
+    public final void g0() {
+        tuf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override // jkd
+    public final void i0(String str, String str2) {
+        tuf tufVar = (tuf) this.c.get();
+        if (tufVar == null) {
+            return;
+        }
+        tuf.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new f02(tufVar, str, str2, false, (byte) 10));
     }
 }

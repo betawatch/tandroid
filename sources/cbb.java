@@ -1,239 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class cbb extends v31 {
-    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0078 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0111  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x01d2  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x026e  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0280  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0292  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02a4  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x031d  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0388  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public cbb(Context context, TLObject tLObject, int i, int i2, TLRPC.Document document, nvb nvbVar) {
-        super(context, nvbVar);
-        TLRPC.Document document2;
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered;
-        ArrayList<TLRPC.Document> arrayList;
-        TLRPC.Document document3;
-        sr5 k;
-        TLRPC.TL_messages_stickerSet n0;
-        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
-        if (z) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
-            stickerSet = tL_messages_stickerSet.set;
-            ArrayList<TLRPC.Document> arrayList2 = tL_messages_stickerSet.documents;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                document3 = arrayList2.get(0);
-                document2 = document3;
-                if (stickerSet == null && document2 != null && (n0 = yw6.d0(uic.t0).n0(k97.j1(document2), true)) != null) {
-                    stickerSet = n0.set;
-                }
-                TLRPC.StickerSet stickerSet2 = stickerSet;
-                if (document2 == null) {
-                    TLObject x = stickerSet2 == null ? null : df4.x(stickerSet2.thumbs, 90, false, null, false);
-                    x = x == null ? document2 : x;
-                    boolean z2 = x instanceof TLRPC.Document;
-                    if (z2) {
-                        k = sr5.c(df4.x(document2.thumbs, 90, false, null, false), document2);
-                    } else {
-                        k = sr5.k((TLRPC.PhotoSize) x, document2, tLObject instanceof TLRPC.StickerSetCovered ? ((TLRPC.StickerSetCovered) tLObject).set.thumb_version : z ? ((TLRPC.TL_messages_stickerSet) tLObject).set.thumb_version : 0);
-                    }
-                    sr5 sr5Var = k;
-                    if (z2 && (k97.L2(document2, true) || k97.N4(document2) || k97.t3(document2, false))) {
-                        this.a.j(sr5.b(document2), "50_50", sr5Var, null, 0, tLObject);
-                    } else if (sr5Var == null || sr5Var.p != 1) {
-                        this.a.o(sr5Var, "50_50", "webp", null, tLObject);
-                    } else {
-                        this.a.o(sr5Var, "50_50", "tgs", null, tLObject);
-                    }
-                } else {
-                    this.a.o(null, null, "webp", null, tLObject);
-                }
-                if (k97.C4(document2)) {
-                    this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                switch (i2) {
-                    case 0:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(fg6.M0(2131748416, null));
-                                this.c.setText(fg6.a0("MasksRemovedInfo", null, 2131748415, stickerSet2.title));
-                                return;
-                            }
-                            boolean z3 = stickerSet2.emojis;
-                            TextView textView = this.b;
-                            if (!z3) {
-                                textView.setText(fg6.M0(2131744452, null));
-                                this.c.setText(fg6.a0("StickersRemovedInfo", null, 2131744451, stickerSet2.title));
-                                return;
-                            }
-                            textView.setText(fg6.M0(2131751129, null));
-                            TextView textView2 = this.c;
-                            if (i > 1) {
-                                textView2.setText(fg6.G(i, "EmojiRemovedMultipleInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView2.setText(fg6.a0("EmojiRemovedInfo", null, 2131751128, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 1:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(fg6.M0(2131748422, null));
-                                this.c.setText(fg6.a0("MasksArchivedInfo", null, 2131748421, stickerSet2.title));
-                                return;
-                            }
-                            boolean z4 = stickerSet2.emojis;
-                            TextView textView3 = this.b;
-                            if (z4) {
-                                textView3.setText(fg6.M0(2131751145, null));
-                                this.c.setText(fg6.a0("EmojiArchivedInfo", null, 2131751144, stickerSet2.title));
-                                return;
-                            } else {
-                                textView3.setText(fg6.M0(2131744467, null));
-                                this.c.setText(fg6.a0("StickersArchivedInfo", null, 2131744466, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 2:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(fg6.M0(2131754396, null));
-                                this.c.setText(fg6.a0("AddMasksInstalledInfo", null, 2131754395, stickerSet2.title));
-                                return;
-                            }
-                            boolean z5 = stickerSet2.emojis;
-                            TextView textView4 = this.b;
-                            if (!z5) {
-                                textView4.setText(fg6.M0(2131754380, null));
-                                this.c.setText(fg6.a0("AddStickersInstalledInfo", null, 2131754379, stickerSet2.title));
-                                return;
-                            }
-                            textView4.setText(fg6.M0(2131754433, null));
-                            TextView textView5 = this.c;
-                            if (i > 1) {
-                                textView5.setText(fg6.G(i, "AddEmojiMultipleInstalledInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView5.setText(fg6.a0("AddEmojiInstalledInfo", null, 2131754432, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 3:
-                        this.b.setText(fg6.M0(2131745957, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 4:
-                        this.b.setText(fg6.M0(2131745958, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 5:
-                        this.b.setText(fg6.M0(2131754347, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 6:
-                        if (uic.h(uic.t0).p() || qh7.s1(uic.t0).N3()) {
-                            this.b.setText(fg6.a0("LimitReachedFavoriteStickers", null, 2131748710, Integer.valueOf(qh7.s1(uic.t0).n4.h1.f())));
-                            this.c.setText(fg6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748708, new Object[0]));
-                            return;
-                        } else {
-                            this.b.setText(fg6.a0("LimitReachedFavoriteStickers", null, 2131748710, Integer.valueOf(qh7.s1(uic.t0).n4.g1.f())));
-                            this.c.setText(ul.P2(fg6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748709, Integer.valueOf(qh7.s1(uic.t0).n4.h1.f())), -1, 2, new eh1(context, (byte) 22), null));
-                            return;
-                        }
-                    case 7:
-                        boolean p = uic.h(uic.t0).p();
-                        if (!qh7.s1(uic.t0).N3() && !p) {
-                            this.b.setText(fg6.a0(null, null, 2131748713, Integer.valueOf(qh7.s1(uic.t0).n4.e1.f())));
-                            this.c.setText(ul.P2(fg6.a0(null, null, 2131748712, Integer.valueOf(qh7.s1(uic.t0).n4.f1.f())), -1, 2, new eh1(context, (byte) 23), null));
-                            return;
-                        } else {
-                            TextView textView6 = this.b;
-                            yr yrVar = qh7.s1(uic.t0).n4;
-                            textView6.setText(fg6.a0(null, null, 2131748713, Integer.valueOf((p ? yrVar.f1 : yrVar.e1).f())));
-                            this.c.setText(fg6.M0(2131748711, null));
-                            return;
-                        }
-                    default:
-                        return;
-                }
-            }
-            document3 = document;
-            document2 = document3;
-            if (stickerSet == null) {
-                stickerSet = n0.set;
-            }
-            TLRPC.StickerSet stickerSet22 = stickerSet;
-            if (document2 == null) {
-            }
-            if (k97.C4(document2)) {
-            }
-            switch (i2) {
-            }
-        } else if (tLObject instanceof TLRPC.StickerSetCovered) {
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) tLObject;
-            stickerSet = stickerSetCovered.set;
-            TLRPC.Document document4 = stickerSetCovered.cover;
-            if (document4 != null) {
-                document3 = document4;
-            } else if (stickerSetCovered.covers.isEmpty()) {
-                if ((stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) && (arrayList = (tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents) != null && !arrayList.isEmpty()) {
-                    document3 = tL_stickerSetFullCovered.documents.get(0);
-                }
-                document3 = document;
-            } else {
-                document3 = stickerSetCovered.covers.get(0);
-            }
-            document2 = document3;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (k97.C4(document2)) {
-            }
-            switch (i2) {
-            }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class cbb extends k81 {
+    @Override // k81
+    public final void e(int i, Object obj, zkc zkcVar) {
+        ml7.a0(i).a.b(new qz8(i, obj, zkcVar, (byte) 19));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // k81
+    public final void f(int i, Object obj, long j, j81 j81Var) {
+        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
+        Integer num = (Integer) obj;
+        byte b = 2;
+        if (num.intValue() == 1) {
+            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
+            tL_messages_getEmojiStatusGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
+        } else if (num.intValue() == 2) {
+            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
+            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
+        } else if (num.intValue() == 3) {
+            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
+            tL_messages_getEmojiStickerGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
         } else {
-            if (document == null && tLObject != null) {
-                boolean z6 = j21.a;
-                p32.b(tLObject.getClass(), "Invalid type of the given setObject: ");
-                throw null;
-            }
-            document2 = document;
-            stickerSet = null;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet2222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (k97.C4(document2)) {
-            }
-            switch (i2) {
-            }
+            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
+            tL_messages_getEmojiGroups2.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
         }
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new th7(j81Var, b));
+    }
+
+    @Override // k81
+    public final void g(int i, Object obj, Object obj2) {
+        ml7.a0(i).a.b(new qz8(i, obj2, obj, (byte) 20));
     }
 }

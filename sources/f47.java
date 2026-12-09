@@ -1,90 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class f47 extends uzb {
-    public final uzb e;
-    public final os5 f;
-    public final os5 g;
+public final class f47 implements o27 {
+    public final j47 a;
 
-    public f47(uzb uzbVar, os5 os5Var, os5 os5Var2) {
-        this.e = uzbVar;
-        this.f = os5Var;
-        this.g = os5Var2;
+    public f47(j47 j47Var) {
+        this.a = j47Var;
     }
 
-    @Override // uzb
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // uzb
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        uzb uzbVar = this.e;
-        return (!z || (obj2 = ((hg9) this.g).n.get(obj)) == null) ? uzbVar.b(obj) : uzbVar.b(obj2);
-    }
-
-    @Override // uzb
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // uzb
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // uzb
-    public final rzb f(int i, rzb rzbVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, rzbVar, z);
-        if (z) {
-            Object obj = rzbVar.a;
-            os5 os5Var = this.g;
-            if (obj != null && (str2 = (String) os5Var.get(obj)) != null) {
-                rzbVar.a = str2;
-            }
-            Object obj2 = rzbVar.b;
-            if (obj2 != null && (str = (String) os5Var.get(obj2)) != null) {
-                rzbVar.b = str;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return rzbVar;
-    }
-
-    @Override // uzb
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // uzb
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // uzb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        return str == null ? l : str;
-    }
-
-    @Override // uzb
-    public final tzb m(int i, tzb tzbVar, long j) {
-        String str;
-        this.e.m(i, tzbVar, j);
-        Object obj = tzbVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            tzbVar.a = str;
+        if (obj == null || obj.getClass() != f47.class) {
+            return false;
         }
-        return tzbVar;
+        return Objects.equals(this.a, ((f47) obj).a);
     }
 
-    @Override // uzb
-    public final int o() {
-        return this.e.o();
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
+
+    @Override // o27
+    public final void e() {
+    }
+
+    @Override // o27
+    public final void b(int i) {
+    }
+
+    @Override // o27
+    public final void a(int i, hha hhaVar) {
+    }
+
+    @Override // o27
+    public final void d(int i, n86 n86Var) {
+    }
+
+    @Override // o27
+    public final void f(int i, ao8 ao8Var) {
+    }
+
+    @Override // o27
+    public final void g(int i, gia giaVar) {
+    }
+
+    @Override // o27
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // o27
+    public final void h(int i, lo8 lo8Var, ao8 ao8Var, boolean z, boolean z2) {
+    }
+
+    @Override // o27
+    public final void i(int i, dia diaVar, boolean z, boolean z2, int i2) {
     }
 }

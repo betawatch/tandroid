@@ -1,27 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mv5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov5 b;
+    public final /* synthetic */ e98 c;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class mv5 extends c4 {
-    public static final Parcelable.Creator<mv5> CREATOR = new fdf(8);
-    public String a;
-    public String b;
-    public int c;
+    public /* synthetic */ mv5(ov5 ov5Var, e98 e98Var, byte b) {
+        this.a = b;
+        this.b = ov5Var;
+        this.c = e98Var;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e98 e98Var = this.c;
+        ov5 ov5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new mv5(ov5Var, e98Var, (byte) 1));
+                break;
+            default:
+                ov5Var.i = e98Var.a;
+                break;
         }
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        u6f.s(parcel, r);
     }
 }

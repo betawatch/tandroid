@@ -1,64 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tp2 extends rz0 {
-    public final mi2 O1;
-    public hhc P1;
+public final /* synthetic */ class tp2 implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xp2 b;
 
-    public tp2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super((nvb) null, context, false);
-        this.A1 = ul.M(30.0f);
-        ce9 ce9Var = this.j1;
-        int i = this.s0;
-        ce9Var.setPadding(i, 0, i, ul.M(130.0f) + ul.n);
-        this.j1.setClipToPadding(false);
-        g61 g61Var = new g61(this.H0, context, true);
-        g61Var.setText(fg6.M0(2131752563, null));
-        g61Var.e();
-        g61Var.f();
-        g61Var.setOnClickListener(new x91(this, (byte) 18));
-        boolean V = se2.V(chat);
-        g61 g61Var2 = new g61(this.H0, context, true);
-        g61Var2.setText(fg6.M0(V ? 2131751882 : 2131751880, null));
-        g61Var2.f();
-        g61Var2.setOnClickListener(new xc1((Object) this, (Object) runnable, (byte) 23));
-        mi2 mi2Var = new mi2(context, (byte) 3);
-        TextView textView = (TextView) mi2Var.d;
-        TextView textView2 = (TextView) mi2Var.c;
-        this.O1 = mi2Var;
-        mi2Var.setPadding(ul.M(20.0f), 0, ul.M(20.0f), ul.M(17.0f));
-        ((gf0) mi2Var.b).g(chat, new uc0(chat));
-        textView2.setText(ai3.l(chat));
-        int i2 = svb.G6;
-        qwb.X(textView2, i2, this.H0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new ro2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) fg6.M0(V ? 2131751883 : 2131751881, null));
-        qwb.X(textView, i2, this.H0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(g61Var2, n0f.f(48.0f, -1, 80, ul.M(12.0f) + this.s0, 0, ul.M(12.0f) + this.s0, ul.M(70.0f) + ul.n));
-        this.b.addView(g61Var, n0f.f(48.0f, -1, 80, ul.M(12.0f) + this.s0, 0, ul.M(12.0f) + this.s0, ul.M(12.0f) + ul.n));
-        this.P1.O(false);
+    public /* synthetic */ tp2(xp2 xp2Var, byte b) {
+        this.a = b;
+        this.b = xp2Var;
     }
 
-    @Override // rz0
-    public final be9 B0(ce9 ce9Var) {
-        hhc hhcVar = new hhc(this.j1, getContext(), this.a, 0, true, new ga2(this, (byte) 8), this.H0);
-        this.P1 = hhcVar;
-        hhcVar.r = false;
-        return hhcVar;
-    }
-
-    @Override // rz0
-    public final CharSequence E0() {
-        return null;
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        TLRPC.ChatPhoto chatPhoto;
+        byte b = this.a;
+        int i = 0;
+        xp2 xp2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    m41.b0(xp2Var).g0(tL_error, false);
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(sgc.l(dv7.V1, xp2Var.s));
+                if (we2.y(1, xp2Var.J)) {
+                    TLRPC.Chat chat = xp2Var.J;
+                    sgc c = sgc.c(dv7.W1, R.drawable.outline_profile_photo, kh6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751809 : 2131751810, null));
+                    c.r = true;
+                    arrayList2.add(c);
+                    arrayList2.add(sgc.F(2, bm.M(14.0f)));
+                    arrayList2.add(sgc.u(0, kh6.M0(2131751832, null)));
+                    arrayList2.add(sgc.j(7, xp2Var.r));
+                    arrayList2.add(sgc.F(1, bm.M(14.0f)));
+                }
+                if (we2.w(2, xp2Var.J)) {
+                    arrayList2.add(sgc.u(3, kh6.M0(2131751830, null)));
+                    sgc z = sgc.z(dv7.f2, kh6.M0(2131751801, null), kh6.M0(2131751800, null));
+                    z.M(xp2Var.n);
+                    arrayList2.add(z);
+                    sgc z2 = sgc.z(dv7.g2, kh6.M0(2131751799, null), kh6.M0(2131751798, null));
+                    z2.M(!xp2Var.n);
+                    arrayList2.add(z2);
+                    arrayList2.add(sgc.F(4, bm.M(14.0f)));
+                }
+                if (we2.N(xp2Var.J)) {
+                    String M0 = kh6.M0(2131751923, null);
+                    TLRPC.ChatFull chatFull = xp2Var.K;
+                    arrayList2.add(sgc.d(dv7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
+                    String M02 = kh6.M0(2131751853, null);
+                    TLRPC.ChatFull chatFull2 = xp2Var.K;
+                    arrayList2.add(sgc.d(dv7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
+                    String M03 = kh6.M0(2131751839, null);
+                    TLRPC.ChatFull chatFull3 = xp2Var.K;
+                    arrayList2.add(sgc.d(dv7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
+                }
+                arrayList2.add(sgc.F(5, bm.M(14.0f)));
+                sgc c2 = sgc.c(dv7.b2, R.drawable.msg_groups_create, kh6.M0(2131751876, null));
+                c2.r = true;
+                arrayList2.add(c2);
+                TLRPC.ChatFull chatFull4 = xp2Var.K;
+                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
+                        i++;
+                        arrayList2.add(sgc.x(xp2Var.getMessagesController().b2(gi3.n(communityPeer.peer))));
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

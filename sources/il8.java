@@ -1,184 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class il8 extends View {
-    public Bitmap a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    private Path h;
-    public final Rect n;
-    public final RectF r;
-    public int s;
-    public boolean w;
-    public pv2 x;
-    public float y;
+public final class il8 extends hf9 {
+    public final Drawable g3;
+    public final Paint h3;
+    public final RectF i3;
 
-    public il8(Context context, Bitmap bitmap) {
-        super(context);
+    public il8(Context context) {
+        super(context, null);
         Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = 0.5f;
-        this.f = 0.5f;
-        this.h = new Path();
-        this.n = new Rect();
-        this.r = new RectF();
-        this.a = bitmap;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(ul.M(4.0f));
-        paint.setColor(-1);
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(ul.M(1.0f));
-        paint2.setColor(-1711276033);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(ul.M(12.0f));
+        this.h3 = paint;
+        this.i3 = new RectF();
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        setTranslationY(-bm.M(10.0f));
+        hl8 hl8Var = new hl8(this);
+        setItemAnimator(hl8Var);
+        hl8Var.C = false;
+        hl8Var.m = false;
+        setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(6.0f));
+        paint.setColor(2130706432);
+        this.g3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
     }
 
-    public final void a(boolean z) {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-        duration.setInterpolator(n63.f);
-        duration.addUpdateListener(new ud6(this, (byte) 17));
-        duration.addListener(new oi4((byte) 22, this, z));
-        duration.start();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ((do2) this).E.n1.e();
-        this.a.recycle();
-        this.a = null;
-    }
-
-    @Override // android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float min = Math.min(getWidth(), getHeight()) * 0.2f;
-        float width = this.e * getWidth();
-        float height = this.f * getHeight();
-        int round = Math.round(this.e * this.a.getWidth());
-        int round2 = Math.round(this.f * this.a.getHeight());
-        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
-        this.s = pixel;
-        Paint paint = this.d;
-        paint.setColor(pixel);
-        float f = this.y;
-        if (f == 0.0f || f == 1.0f) {
-            canvas.save();
-        } else {
-            RectF rectF = ul.P;
-            rectF.set(width - min, height - min, width + min, height + min);
-            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
-        }
-        float f2 = (this.y * 0.5f) + 0.5f;
-        canvas.scale(f2, f2, width, height);
-        this.h.rewind();
-        Path path = this.h;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, height, min, direction);
-        canvas.clipPath(this.h);
-        Rect rect = this.n;
-        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
-        RectF rectF2 = this.r;
-        rectF2.set(width - min, height - min, width + min, height + min);
-        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
-        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth, paint);
-        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
-        Paint paint2 = this.b;
-        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth3, paint2);
-        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
-        this.h.rewind();
-        this.h.addCircle(width, height, strokeWidth4, direction);
-        canvas.clipPath(this.h);
-        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
-        this.h.rewind();
-        float f4 = -3.5f;
-        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
-            float f6 = (f5 * f3) + width;
-            this.h.moveTo(f6, height - strokeWidth4);
-            this.h.lineTo(f6, height + strokeWidth4);
-        }
-        while (true) {
-            Path path2 = this.h;
-            if (f4 >= 4.5f) {
-                canvas.drawPath(path2, this.c);
-                float f7 = f3 / 2.0f;
-                rectF2.set(width - f7, height - f7, width + f7, height + f7);
-                canvas.drawRoundRect(rectF2, ul.M(1.0f), ul.M(1.0f), paint2);
-                canvas.restore();
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - bm.M(87.0f);
+            Drawable drawable = this.g3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, bm.M(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
+            }
+            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
                 return;
             }
-            float f8 = (f4 * f3) + height;
-            path2.moveTo(width - strokeWidth4, f8);
-            this.h.lineTo(width + strokeWidth4, f8);
-            f4 += 1.0f;
+            float M = i2 - bm.M(6.0f);
+            float M2 = bm.M(6.0f);
+            float M3 = bm.M(6.0f) + i;
+            float M4 = bm.M(103.0f);
+            RectF rectF = this.i3;
+            rectF.set(M, M2, M3, M4);
+            canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.h3);
         }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
-            return;
-        }
-        this.e = (i3 * this.e) / i;
-        this.f = (i4 * this.f) / i2;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = motionEvent.getX() / getWidth();
-            this.f = motionEvent.getY() / getHeight();
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(true);
-            return true;
-        }
-        if (actionMasked == 1) {
-            a(true);
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        this.e = motionEvent.getX() / getWidth();
-        this.f = motionEvent.getY() / getHeight();
-        invalidate();
-        return true;
-    }
-
-    public void setColorListener(pv2 pv2Var) {
-        this.x = pv2Var;
     }
 }

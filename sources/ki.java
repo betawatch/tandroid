@@ -1,33 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-import org.telegram.ui.Components.NumberTextView;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ki extends tm2 {
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ NumberTextView c;
+public final class ki extends FrameLayout {
+    public final /* synthetic */ ri2[] a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ki(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    public ki(Activity activity, ri2[] ri2VarArr) {
+        super(activity);
+        this.a = ri2VarArr;
     }
 
-    @Override // tm2, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
-            }
-            ul.B3(this.c);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ri2[] ri2VarArr = this.a;
+        if (ri2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), bm.M(7.0f) + ri2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
-        return filter;
     }
 }

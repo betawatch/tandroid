@@ -1,44 +1,23 @@
 // default package
 
 import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class led implements j45, k45 {
-    public final /* synthetic */ med a;
-
-    public /* synthetic */ led(med medVar) {
-        this.a = medVar;
-    }
-
-    @Override // j45
-    public final void onConnected(Bundle bundle) {
-        med medVar = this.a;
-        r4f.h(medVar.I);
-        hsa hsaVar = medVar.w;
-        r4f.h(hsaVar);
-        hsaVar.B(new ked(medVar));
-    }
-
-    @Override // k45
-    public final void onConnectionFailed(wu2 wu2Var) {
-        med medVar = this.a;
-        ReentrantLock reentrantLock = medVar.b;
-        reentrantLock.lock();
-        try {
-            if (medVar.x && !wu2Var.b()) {
-                medVar.f();
-                medVar.b();
-            } else {
-                medVar.g(wu2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
+public abstract class led extends pdd {
+    @Override // pdd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) udd.a(parcel);
+        udd.b(parcel);
+        b(bundle);
+        return true;
     }
 
-    @Override // j45
-    public final void onConnectionSuspended(int i) {
-    }
+    public abstract void b(Bundle bundle);
 }

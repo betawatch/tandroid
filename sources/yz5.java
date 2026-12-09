@@ -1,116 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class yz5 implements qt5 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final ft7 a;
+public final class yz5 implements Animator.AnimatorListener {
+    public final /* synthetic */ int E;
+    public final /* synthetic */ ig9 F;
+    public final /* synthetic */ c06 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final ig9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    static {
-        Unsafe unsafe = wx.a;
-        c = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_exceptionsHolder$volatile"));
+    /* JADX WARN: Multi-variable type inference failed */
+    public yz5(c06 c06Var, ig9 ig9Var, int i, float f, float f2, float f3, float f4, int i2, ig9 ig9Var2) {
+        this.G = c06Var;
+        this.E = i2;
+        this.F = ig9Var2;
+        this.f = i;
+        this.e = ig9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new kf0(this, (byte) 7));
+        ofFloat.setTarget(ig9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
     }
 
-    public yz5(ft7 ft7Var, Throwable th) {
-        this.a = ft7Var;
-        this._rootCause$volatile = th;
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
     }
 
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            wx.a.putObjectVolatile(this, d, th);
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (this.w) {
             return;
         }
-        if (th != c2) {
-            Unsafe unsafe = wx.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
-            }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    ka5.i(objectVolatile, "State is ");
-                    return;
-                }
-            }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
-        }
-    }
-
-    @Override // qt5
-    public final ft7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) wx.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return wx.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = wx.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
+        int i = this.E;
+        ig9 ig9Var = this.F;
+        c06 c06Var = this.G;
+        if (i <= 0) {
+            c06Var.y.a(c06Var.I, ig9Var);
         } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                ka5.i(objectVolatile, "State is ");
-                return null;
+            c06Var.a.add(ig9Var.a);
+            this.n = true;
+            if (i > 0) {
+                c06Var.I.post(new iw4(c06Var, this, i));
             }
-            arrayList = (ArrayList) objectVolatile;
         }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
+        View view = c06Var.N;
+        View view2 = ig9Var.a;
+        if (view == view2 && view2 == view) {
+            c06Var.N = null;
         }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, qnd.e);
-        return arrayList;
     }
 
-    @Override // qt5
-    public final boolean isActive() {
-        return c() == null;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
     }
 
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + wx.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
     }
 }

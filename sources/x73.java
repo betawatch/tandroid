@@ -1,38 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
+import android.os.Bundle;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class x73 {
-    public Context a;
+public abstract class x73 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public final y73 a() {
-        Context context = this.a;
-        if (context == null) {
-            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
-        }
-        y73 y73Var = new y73();
-        y73Var.a = xr3.a(nmd.a);
-        ad3 ad3Var = new ad3((Object) context, (byte) 16);
-        y73Var.b = ad3Var;
-        byte b = 10;
-        y73Var.c = xr3.a(new et4(ad3Var, new d43(ad3Var, (byte) 0), b));
-        ad3 ad3Var2 = y73Var.b;
-        y73Var.d = new sg9((Object) ad3Var2, (byte) 5);
-        u39 a = xr3.a(new et4((Object) y73Var.d, (Object) xr3.a(new d43(ad3Var2, (byte) 1)), (byte) 26));
-        y73Var.e = a;
-        lff lffVar = new lff((byte) 25);
-        ad3 ad3Var3 = y73Var.b;
-        ou9 ou9Var = new ou9((Object) ad3Var3, (Object) a, (Object) lffVar, (byte) 3);
-        u39 u39Var = y73Var.a;
-        u39 u39Var2 = y73Var.c;
-        y73Var.f = xr3.a(new ou9(new vn2(u39Var, u39Var2, ou9Var, a, a, (byte) 4), new j5c(ad3Var3, u39Var2, a, ou9Var, u39Var, a, a), new z6d(u39Var, a, ou9Var, a, (byte) 19), b));
-        return y73Var;
+    static {
+        String str = wkc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    public final PackageInfo b(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
+        }
+        return bundle2;
     }
 }

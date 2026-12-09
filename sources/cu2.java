@@ -1,92 +1,80 @@
 // default package
 
 import android.content.SharedPreferences;
-import java.util.function.IntSupplier;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class cu2 extends yt2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
+public final class cu2 extends du2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
     public final int h;
-    public volatile boolean i;
-    public volatile int j;
+    public volatile double i;
 
-    public cu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
+    public cu2(String str, double d, double d2, double d3, double d4, int i) {
         super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
-    @Override // yt2
+    @Override // du2
     public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        double d;
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
-                return c(editor);
-            }
-            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
-        }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
             return false;
         }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Double.isNaN(d) || Double.isInfinite(d)) {
             return false;
         }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
+        double max = Math.max(this.e, Math.min(this.f, d));
+        if (max == this.i || Math.abs(max - this.i) < this.g) {
+            return false;
+        }
+        this.i = max;
+        editor.putLong(e(), Double.doubleToRawLongBits(max));
         return true;
     }
 
-    @Override // yt2
+    @Override // du2
     public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
+        if (this.h != 2) {
+            return false;
         }
-        return false;
+        double d = this.i;
+        double d2 = this.d;
+        if (d == d2) {
+            return false;
+        }
+        this.i = d2;
+        editor.remove(e());
+        return true;
     }
 
-    @Override // yt2
+    @Override // du2
     public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
+            return;
+        }
         try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                mf4.g(e, true);
+                this.i = this.d;
             }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            if4.g(e, true);
-            this.i = false;
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
         }
-    }
-
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
     }
 
     public final String toString() {
-        return this.a + "=" + f();
+        return this.a + "=" + this.i;
     }
 }

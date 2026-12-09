@@ -1,58 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class z14 extends ce9 {
-    public boolean g3;
-    public boolean h3;
-    public final /* synthetic */ w44 i3;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z14 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z14(w44 w44Var, Context context) {
-        super(context, null);
-        this.i3 = w44Var;
+    public /* synthetic */ z14(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ty2 e = ty2.e();
-        w44 w44Var = this.i3;
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, w44Var.i0, w44Var.h2, this.o2);
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        w44 w44Var = this.i3;
-        if (w44Var.r0 && w44Var.o0.H > 1) {
-            this.g3 = true;
-            w44Var.j0.g1(0, 0);
-            w44Var.p0.setVisibility(0);
-            w44Var.q0.k(0, 0);
-            w44Var.r0 = false;
-            this.g3 = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((a54) obj).P(false, z2, z);
+                break;
+            case 1:
+                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                break;
+            case 2:
+                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                break;
+            case 3:
+                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                break;
+            case 4:
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((zkc) obj, z2, z);
+                break;
+            default:
+                ((yxa) ((kxc) obj).c).i(z2, z);
+                break;
         }
-        super.onLayout(z, i, i2, i3, i4);
-        w44Var.k(true);
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.h3) {
-            return;
-        }
-        this.i3.o0.f();
-        this.h3 = true;
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,40 +1,47 @@
 // default package
 
-import org.json.JSONObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dv0 implements mkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uw0 b;
-    public final /* synthetic */ sw0 c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class dv0 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ c28 d;
 
-    public /* synthetic */ dv0(uw0 uw0Var, sw0 sw0Var, byte b) {
-        this.a = b;
-        this.b = uw0Var;
-        this.c = sw0Var;
+    public dv0(EditTextBoldCursor editTextBoldCursor, int i, c28 c28Var) {
+        this.b = editTextBoldCursor;
+        this.c = i;
+        this.d = c28Var;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        sw0 sw0Var = this.c;
-        uw0 uw0Var = this.b;
-        switch (b) {
-            case 0:
-                uw0Var.u(sw0Var, "location_requested", (JSONObject) obj);
-                break;
-            case 1:
-                uw0Var.u(sw0Var, "location_requested", (JSONObject) obj);
-                break;
-            default:
-                if (!((Boolean) obj).booleanValue()) {
-                    uw0Var.u(sw0Var, "home_screen_failed", uw0.x("UNSUPPORTED", "error"));
-                    break;
-                } else {
-                    uw0Var.u(sw0Var, "home_screen_added", null);
-                    break;
-                }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        CharSequence text = editTextBoldCursor.getText();
+        if (!this.a) {
+            int length = text.length();
+            int i = this.c;
+            if (length > i) {
+                this.a = true;
+                text = text.subSequence(0, i);
+                editTextBoldCursor.setText(text);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                this.a = false;
+            }
         }
+        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

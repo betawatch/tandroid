@@ -1,143 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class km9 extends z06 {
+    public final gc1 e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class km9 {
-    public final en9 a;
-    public final nvb b;
-    public final jm9 c;
-    public boolean d;
-
-    public km9(Context context, nvb nvbVar, jm9 jm9Var) {
-        this.b = nvbVar;
-        this.c = jm9Var;
-        en9 en9Var = new en9(context, nvbVar);
-        this.a = en9Var;
-        en9Var.setPadding(ul.M(2.0f), ul.M(4.0f), ul.M(2.0f), ul.M(2.0f));
-        en9Var.setAllowNewlines(false);
-        en9Var.setInputType(147457);
-        en9Var.setGravity(8388659);
-        en9Var.setTextSize(1, Math.max(8, fma.R0 - 2));
-        en9Var.setHint(fg6.M0(2131754447, null));
-        en9Var.setListener(new xp4(this, jm9Var, false, (byte) 22));
-        en9Var.setDelegate(new bf8((Object) this, (Object) jm9Var, (byte) 21));
-        a();
+    public km9(gc1 gc1Var) {
+        this.e = gc1Var;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption == null) {
-                pageCaption = new TL_iv.PageCaption();
-                pageBlock.caption = pageCaption;
-            }
-            if (pageCaption.text == null) {
-                pageCaption.text = new TL_iv.textEmpty();
-            }
-            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-            if (pageCaption2.credit == null) {
-                pageCaption2.credit = new TL_iv.textEmpty();
-            }
-        }
-    }
-
-    public final void a() {
-        en9 en9Var = this.a;
-        en9Var.updateColors();
-        int i = svb.G6;
-        nvb nvbVar = this.b;
-        svb.w0(i, nvbVar);
-        qwb.Y(en9Var, qwb.K(0.5f, i), nvbVar);
-        mwb K = qwb.K(0.35f, i);
-        qwb.n(en9Var, 1, K.a, -1, 2, K.d, nvbVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        ql0 U0 = this.c.U0();
-        if (U0 == null || (pageBlock = U0.b) == null) {
-            return;
-        }
-        d(pageBlock);
-        TL_iv.RichText richText = U0.b.caption.text;
-        String l = mt9.l(richText);
-        en9 en9Var = this.a;
-        if (String.valueOf(en9Var.getText()).equals(l)) {
-            return;
-        }
-        en9Var.setTextSilently(mt9.r(richText, null, true));
-        en9Var.f();
-    }
-
-    public final void c(Canvas canvas) {
-        jm9 jm9Var = this.c;
-        ttb D0 = jm9Var.D0();
-        if (D0 != null) {
-            if (this.a.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r4.getPaddingLeft() + r4.getLeft(), r4.getPaddingTop() + r4.getTop());
-                D0.Y(canvas, jm9Var.L0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        en9 en9Var = this.a;
-        Layout layout = en9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new im9(this, layout, en9Var.getPaddingLeft() + en9Var.getLeft(), en9Var.getPaddingTop() + en9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        en9 en9Var = this.a;
-        Layout layout = en9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (en9Var.getPaddingLeft() + en9Var.getLeft());
-        int paddingTop = i2 - (en9Var.getPaddingTop() + en9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
+    @Override // z06
+    public final boolean k() {
         return false;
     }
 
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = ul.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - ul.M(16.0f));
-        en9 en9Var = this.a;
-        en9Var.layout(M, i4, max, en9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (ul.M(16.0f) << 1)), TLObject.FLAG_30);
-        en9 en9Var = this.a;
-        en9Var.measure(makeMeasureSpec, 0);
-        return en9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        ql0 U0 = this.c.U0();
-        if (U0 == null || (pageBlock = U0.b) == null) {
-            return;
-        }
-        d(pageBlock);
-        U0.b.caption.text = mt9.f(this.a.getText());
+    @Override // z06
+    public final void l(Throwable th) {
+        this.e.resumeWith(whc.a);
     }
 }

@@ -1,32 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jjd implements SuccessContinuation, que, OnFailureListener {
-    public static final /* synthetic */ jjd a = new jjd();
+public final class jjd extends zcd {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    @Override // que
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jjd(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    @Override // zcd
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                i9f.a(status, Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 
-    @Override // com.google.android.gms.tasks.SuccessContinuation
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = ww9.h;
-        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
+    @Override // zcd
+    public final void R(Status status, p98 p98Var) {
+        switch (this.b) {
+            case 0:
+                int i = v80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(d0e.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(p98Var);
+                    break;
+                }
+        }
+    }
+
+    @Override // zcd
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                i9f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

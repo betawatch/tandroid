@@ -1,23 +1,44 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class tq1 extends t04 {
-    public final /* synthetic */ gw1 M1;
+public final class tq1 implements h80 {
+    public final /* synthetic */ kw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq1(gw1 gw1Var, e eVar, Activity activity, nvb nvbVar, ArrayList arrayList) {
-        super(eVar, activity, nvbVar, arrayList);
-        this.M1 = gw1Var;
+    public tq1(kw1 kw1Var) {
+        this.a = kw1Var;
     }
 
-    @Override // t04, qy0, android.app.Dialog, android.content.DialogInterface, dh0
+    @Override // h80
     public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+        o8 o8Var = this.a.i9;
+        if (o8Var != null) {
+            o8Var.dismiss();
+        }
+    }
+
+    @Override // h80
+    public final void l(int i, int i2) {
+        kw1 kw1Var = this.a;
+        kw1Var.getMessagesController().W4(i, kw1Var.l6);
+        if (kw1Var.t8 == null && kw1Var.s8 == null) {
+            return;
+        }
+        kw1Var.i6();
+        UndoView undoView = kw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        long j = kw1Var.l6;
+        TLRPC.User user = kw1Var.f;
+        TLRPC.UserFull userFull = kw1Var.t8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : kw1Var.s8.ttl_period), null, null);
+    }
+
+    @Override // h80
+    public final void B() {
     }
 }

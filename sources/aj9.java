@@ -1,18 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class aj9 {
-    public final boolean a;
-    public final CharSequence b;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aj9(int i, CharSequence charSequence) {
-        this.b = charSequence;
-        this.a = i;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class aj9 implements Iterable {
+    public final uc6 a;
+
+    public aj9(zi9 zi9Var, Interpolator interpolator, long j) {
+        this.a = new uc6(new dq4(this, zi9Var, false, (byte) 21), interpolator, j);
     }
 
-    public static aj9 a(CharSequence charSequence) {
-        return new aj9(0, charSequence);
+    public final void h(Object obj, boolean z) {
+        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

@@ -1,22 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class sh0 extends wq6 {
-    public int[] E;
-    public final long w;
-    public final long x;
-    public fj2 y;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-    public sh0(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(l93Var, r93Var, or4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class sh0 extends BasePendingResult implements th0 {
+    public final xo o;
+    public final zo p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sh0(zo zoVar, tfd tfdVar) {
+        super(tfdVar);
+        o5f.i(tfdVar, "GoogleApiClient must not be null");
+        o5f.i(zoVar, "Api must not be null");
+        this.o = zoVar.b;
+        this.p = zoVar;
     }
 
-    public final int e(int i) {
-        int[] iArr = this.E;
-        iArr.getClass();
-        return iArr[i];
+    public abstract void n(h55 h55Var);
+
+    public final void o(Status status) {
+        o5f.a("Failed result must not be success", !status.b());
+        a(d(status));
     }
 }

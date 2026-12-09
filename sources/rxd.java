@@ -1,22 +1,13 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class rxd extends c0f {
-    public final /* synthetic */ TaskCompletionSource b;
+public final class rxd {
+    public static final rxd c = new rxd();
+    public volatile Thread a;
+    public volatile rxd b;
 
-    public rxd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // i5f
-    public final void t(zie zieVar) {
-        n8f.a(zieVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override // i5f
-    public final void zze() {
+    public rxd() {
+        xxd.h.d(this, Thread.currentThread());
     }
 }

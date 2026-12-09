@@ -1,40 +1,43 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class avd {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    static {
-        int[] iArr = new int[kyd.values().length];
-        b = iArr;
-        try {
-            iArr[kyd.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class avd implements OnCompleteListener, Runnable {
+    public static final eh9 d = new eh9(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public d1e b;
+    public Task c;
+
+    public final void a() {
+        if (this.c == null || this.b == null) {
+            return;
         }
-        try {
-            b[kyd.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        e.delete(this.a);
+        d.removeCallbacks(this);
+        d1e d1eVar = this.b;
+        if (d1eVar != null) {
+            Task task = this.c;
+            int i = d1e.d;
+            d1eVar.a(task);
         }
-        try {
-            int[] iArr2 = b;
-            kyd kydVar = kyd.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[er8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        e.delete(this.a);
     }
 }

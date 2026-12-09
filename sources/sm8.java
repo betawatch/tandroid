@@ -1,48 +1,11 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.graphics.Bitmap;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
 public final class sm8 {
-    public static final on4 b;
-    public static final on4 c;
-    public final r41 a;
-
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            u4f.p(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        u4f.p(!false);
-        b = new on4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            u4f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        u4f.p(!false);
-        c = new on4(sparseBooleanArray2);
-    }
-
-    public sm8(tm8 tm8Var) {
-        r41 r41Var = new r41();
-        this.a = r41Var;
-        r41Var.c(tm8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
-    }
-
-    public final tm8 b() {
-        return new tm8(this.a.g());
-    }
-
-    public sm8() {
-        this.a = new r41();
-    }
+    public Bitmap a;
+    public final RectF b = new RectF();
 }

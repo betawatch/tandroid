@@ -1,31 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class z5c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l6c b;
-    public final /* synthetic */ long c;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
 
-    public /* synthetic */ z5c(l6c l6cVar, long j, byte b) {
-        this.a = b;
-        this.b = l6cVar;
-        this.c = j;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class z5c extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public psb d;
+
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i2 += view2.getTop();
+            i += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
+        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f) : width : 0);
+        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        l6c l6cVar = this.b;
-        switch (b) {
-            case 0:
-                l6cVar.c.put(j, 0);
-                l6cVar.getNotificationCenter().k(yt7.v5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                l6cVar.n(0, j, false);
-                break;
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

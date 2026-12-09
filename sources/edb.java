@@ -1,46 +1,63 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class edb implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class edb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ edb(vdb vdbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = vdbVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    public /* synthetic */ edb(dq dqVar, int i, byte b) {
+        this.a = b;
+        this.b = dqVar;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        int i = this.c;
+        dq dqVar = this.b;
         switch (b) {
             case 0:
-                ul.e3(new a37((vdb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                ArrayList arrayList = (ArrayList) dqVar.d;
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                arrayList.set(i, f);
+                break;
+            case 1:
+                ArrayList arrayList2 = (ArrayList) dqVar.e;
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                f2.getClass();
+                arrayList2.set(i, f2);
+                break;
+            case 2:
+                ArrayList arrayList3 = (ArrayList) dqVar.f;
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                arrayList3.set(i, f3);
+                break;
+            case 3:
+                ArrayList arrayList4 = (ArrayList) dqVar.d;
+                Float f4 = (Float) valueAnimator.getAnimatedValue();
+                f4.getClass();
+                arrayList4.set(i, f4);
+                break;
+            case 4:
+                ArrayList arrayList5 = (ArrayList) dqVar.e;
+                Float f5 = (Float) valueAnimator.getAnimatedValue();
+                f5.getClass();
+                arrayList5.set(i, f5);
                 break;
             default:
-                ul.e3(new qf7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                ArrayList arrayList6 = (ArrayList) dqVar.f;
+                Float f6 = (Float) valueAnimator.getAnimatedValue();
+                f6.getClass();
+                arrayList6.set(i, f6);
                 break;
         }
-    }
-
-    public /* synthetic */ edb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
     }
 }

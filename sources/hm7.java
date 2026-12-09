@@ -1,54 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hm7 implements pk7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class hm7 {
+    public final char a;
+    public final int b;
+    public final hm7 c;
+    public final int d;
 
-    public hm7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
-    }
-
-    @Override // pk7
-    public final or4 a() {
-        return null;
-    }
-
-    @Override // pk7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hm7.class == obj.getClass()) {
-            hm7 hm7Var = (hm7) obj;
-            if (this.a == hm7Var.a && this.b == hm7Var.b && this.c == hm7Var.c && this.d == hm7Var.d && this.e == hm7Var.e) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return l1f.b(this.e) + ((l1f.b(this.d) + ((l1f.b(this.c) + ((l1f.b(this.b) + ((l1f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
-    }
-
-    @Override // pk7
-    public final void b(zx6 zx6Var) {
+    public hm7(char c, jv3 jv3Var, int i, hm7 hm7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
+        this.b = i;
+        this.c = hm7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(jv3Var.a[i].charset()).length;
+        length = (hm7Var == null ? 0 : hm7Var.b) != i ? length + 3 : length;
+        this.d = hm7Var != null ? length + hm7Var.d : length;
     }
 }

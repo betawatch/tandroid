@@ -1,54 +1,15 @@
 // default package
 
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.VideoSink;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class vy9 implements ty9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
-
-    public vy9() {
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new g11(this, (byte) 1));
-        }
-    }
-
-    @Override // ty9
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override // ty9
-    public final boolean b() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            VideoSink videoSink = (VideoSink) it.next();
-            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ty9
-    public final Surface getSurface() {
-        return this.c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class vy9 extends sm0 {
+    @Override // sm0
+    public final qm0 c(View view, im0 im0Var, boolean z) {
+        qm0 c = super.c(view, im0Var, z);
+        c.Q = new l45(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

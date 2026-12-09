@@ -1,94 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface ry2 {
-    boolean A(TLRPC.Document document);
+public final class ry2 extends o8 {
+    public final /* synthetic */ uy2 p;
 
-    void B(TLRPC.Document document);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ry2(uy2 uy2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = uy2Var;
+    }
 
-    String D(boolean z);
-
-    void E(CharSequence charSequence, String str, yy1 yy1Var);
-
-    void G(TLRPC.Document document);
-
-    boolean H();
-
-    sy5 I(ViewGroup viewGroup);
-
-    void J(oea oeaVar);
-
-    void K(Object obj, Object obj2);
-
-    boolean M();
-
-    void N();
-
-    void P();
-
-    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean R(TLRPC.Document document);
-
-    void S(String str);
-
-    Boolean T(TLRPC.Document document);
-
-    boolean U();
-
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    TLRPC.TL_messageMediaPoll d();
-
-    boolean e(TLRPC.Document document);
-
-    boolean f();
-
-    TLRPC.PollAnswer g();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(int i);
-
-    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void l(String str);
-
-    void m(TLRPC.Document document);
-
-    boolean n();
-
-    void o(TLRPC.Document document);
-
-    void p();
-
-    void q();
-
-    void r(TLRPC.Document document);
-
-    void s(TLRPC.StickerSet stickerSet, String str);
-
-    boolean t();
-
-    void u(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void v(String str);
-
-    k97 w();
-
-    boolean x();
-
-    void y(TLRPC.Document document);
-
-    boolean z();
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        yy2 yy2Var = this.p.a;
+        yy2Var.k = null;
+        yy2Var.K = false;
+        if (yy2Var.R) {
+            yy2Var.b();
+        }
+        View view = yy2Var.h;
+        if (view != null) {
+            if (view instanceof ibb) {
+                ((ibb) view).setScaled(false);
+            } else if (view instanceof fbb) {
+                ((fbb) view).setScaled(false);
+            } else if (view instanceof cz2) {
+                ((cz2) view).setScaled(false);
+            }
+            yy2Var.h = null;
+        }
+    }
 }

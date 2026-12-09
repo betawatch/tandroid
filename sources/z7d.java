@@ -1,15 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class z7d {
-    public final p63 a;
-    public final long b;
-    public final long c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public class z7d extends Exception {
+    public final int a;
 
-    public z7d(p63 p63Var, long j, long j2) {
-        this.a = p63Var;
-        this.b = j;
-        this.c = j2;
+    public z7d(int i, String str) {
+        super(str);
+        this.a = i;
+    }
+
+    public z7d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

@@ -1,20 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class p4f {
-    public static final void a(int i, int i2, tfa tfaVar) {
-        tfaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(tfaVar.g(i4));
-            }
-            i3 >>>= 1;
+public final class p4f {
+    public final f4f a;
+    public final Integer b;
+
+    public /* synthetic */ p4f(yxa yxaVar) {
+        this.a = (f4f) yxaVar.b;
+        this.b = (Integer) yxaVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new fl7(tfaVar.a(), arrayList);
+        if (!(obj instanceof p4f)) {
+            return false;
+        }
+        p4f p4fVar = (p4f) obj;
+        return m4f.a(this.a, p4fVar.a) && m4f.a(this.b, p4fVar.b) && m4f.a(null, null) && m4f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

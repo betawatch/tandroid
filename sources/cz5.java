@@ -1,42 +1,25 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class cz5 implements Iterator {
-    public static final cz5 a;
-    public static final /* synthetic */ cz5[] b;
+public final class cz5 extends z06 {
+    public static final /* synthetic */ long f = cy.a.objectFieldOffset(cz5.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final fv4 e;
 
-    static {
-        cz5 cz5Var = new cz5("INSTANCE", 0);
-        a = cz5Var;
-        b = new cz5[]{cz5Var};
+    public cz5(fv4 fv4Var) {
+        this.e = fv4Var;
     }
 
-    public static cz5 valueOf(String str) {
-        return (cz5) Enum.valueOf(cz5.class, str);
+    @Override // z06
+    public final boolean k() {
+        return true;
     }
 
-    public static cz5[] values() {
-        return (cz5[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        u4f.o("no calls to next() since the last call to remove()", false);
+    @Override // z06
+    public final void l(Throwable th) {
+        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

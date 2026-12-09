@@ -1,43 +1,50 @@
 // default package
 
-import android.content.DialogInterface;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ip1 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class ip1 implements zkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ kw1 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ cw0 d;
 
-    public /* synthetic */ ip1(boolean[] zArr, byte b) {
+    public /* synthetic */ ip1(byte b, cw0 cw0Var, kw1 kw1Var, String str) {
         this.a = b;
-        this.b = zArr;
+        this.b = kw1Var;
+        this.c = str;
+        this.d = cw0Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        cw0 cw0Var = this.d;
+        String str = this.c;
+        kw1 kw1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        kw1Var.getClass();
         switch (b) {
             case 0:
-                zArr[0] = true;
-                break;
-            case 1:
-                String str = LaunchActivity.C1;
-                zArr[0] = true;
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                zArr[0] = true;
-                break;
-            case 3:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        kw1Var.getMessagesController().m(str, true);
+                    }
+                    cw0Var.run();
+                    v11.o(kw1Var.getParentActivity(), str, false, null);
+                    break;
+                }
                 break;
             default:
-                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        kw1Var.getMessagesController().m(str, false);
+                    }
+                    cw0Var.run();
+                    kw1Var.getParentActivity();
+                    v11.p(str);
+                    break;
+                }
                 break;
         }
     }

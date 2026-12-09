@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ehf {
-    public final Long a;
-    public final pif b;
-    public final Boolean c;
-
-    public /* synthetic */ ehf(g0e g0eVar) {
-        this.a = (Long) g0eVar.b;
-        this.b = (pif) g0eVar.c;
-        this.c = (Boolean) g0eVar.d;
+public abstract class ehf {
+    public static int a(int i) {
+        return (i >>> 1) ^ (-(i & 1));
     }
 }

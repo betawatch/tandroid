@@ -1,192 +1,24 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class a36 implements x34 {
-    public final /* synthetic */ i36 a;
+public final class a36 extends m71 {
+    public final /* synthetic */ bm3 f;
 
-    public a36(i36 i36Var) {
-        this.a = i36Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a36(Bundle bundle, bm3 bm3Var) {
+        super(bundle);
+        this.f = bm3Var;
     }
 
-    @Override // x34
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // x34
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // x34
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // x34
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // x34
-    public final int f() {
-        return 0;
-    }
-
-    @Override // x34
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // x34
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // x34
-    public final boolean l() {
-        uw3 editText = ((ktb) this.a.s0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
-        }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // x34
-    public final void m(String str) {
-        ktb ktbVar;
-        uw3 editText;
-        vx3[] vx3VarArr;
-        n64 n64Var = this.a.s0;
-        if (!(n64Var instanceof ktb) || (editText = (ktbVar = (ktb) n64Var).getEditText()) == null) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2) {
             return;
         }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = yx3.m(str, ktbVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (vx3VarArr = (vx3[]) ((Spanned) m).getSpans(0, m.length(), vx3.class)) != null) {
-                for (vx3 vx3Var : vx3VarArr) {
-                    vx3Var.b = 0.85f;
-                }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
-    }
-
-    @Override // x34
-    public final void n() {
-        i36 i36Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, i36Var.q1, i36Var.getContext());
-        String M0 = fg6.M0(2131752026, null);
-        wd wdVar = alertDialog$Builder.a;
-        wdVar.S = M0;
-        wdVar.U = fg6.M0(2131752027, null);
-        alertDialog$Builder.j(fg6.M0(2131752057, null), new d45(this, (byte) 19));
-        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // x34
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // x34
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        uw3 editText = ((ktb) this.a.s0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            spannableString.setSpan(document != null ? new um(document, editText.getPaint().getFontMetricsInt()) : new um(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
-    }
-
-    @Override // x34
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // x34
-    public final void g(vdc vdcVar) {
-    }
-
-    @Override // x34
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // x34
-    public final void j(int i) {
-    }
-
-    @Override // x34
-    public final void p() {
-    }
-
-    @Override // x34
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // x34
-    public final void r(int i) {
-    }
-
-    @Override // x34
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // x34
-    public final void t() {
-    }
-
-    @Override // x34
-    public final void v() {
-    }
-
-    @Override // x34
-    public final void y(long j) {
-    }
-
-    @Override // x34
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // x34
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // x34
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // x34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, g97 g97Var, boolean z, int i) {
+        this.f.removeSelfFromStack();
     }
 }

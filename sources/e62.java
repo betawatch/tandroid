@@ -1,56 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class e62 extends nh6 {
-    public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ ut7 F;
+public final /* synthetic */ class e62 implements bk {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l62 b;
+    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e62(lh6 lh6Var, Context context, nvb nvbVar, boolean z) {
-        super(nvbVar, context, false, z);
-        this.F = lh6Var;
+    public /* synthetic */ e62(l62 l62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+        this.a = b;
+        this.b = l62Var;
+        this.c = tL_messageMediaVenue;
     }
 
-    @Override // ie9
-    public final void f() {
-        byte b = this.E;
-        ut7 ut7Var = this.F;
+    @Override // bk
+    public final void A(int i, int i2, boolean z) {
+        byte b = this.a;
+        l62 l62Var = this.b;
         switch (b) {
             case 0:
-                h62 h62Var = (h62) ut7Var;
-                e62 e62Var = h62Var.i0;
-                hta htaVar = h62Var.N;
-                if (htaVar != null) {
-                    htaVar.setShowSearchProgress(e62Var.w);
-                }
-                TextView textView = h62Var.M;
-                if (textView != null) {
-                    textView.setText(fg6.a0(null, null, 2131747844, e62Var.h));
-                }
-                super.f();
+                l62Var.F0.b(this.c, l62Var.G0, z, i, 0L);
+                l62Var.d.W(true);
                 break;
             default:
-                lh6 lh6Var = (lh6) ut7Var;
-                hta htaVar2 = lh6Var.r;
-                if (htaVar2 != null) {
-                    htaVar2.setShowSearchProgress(lh6Var.T.w);
-                }
-                TextView textView2 = lh6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(fg6.a0(null, null, 2131747844, lh6Var.T.h));
-                }
-                super.f();
+                l62Var.F0.b(this.c, l62Var.G0, z, i, 0L);
+                l62Var.d.W(true);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e62(h62 h62Var, Context context, nvb nvbVar, boolean z) {
-        super(nvbVar, context, z, false);
-        this.F = h62Var;
     }
 }

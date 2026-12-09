@@ -1,22 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class u0d extends View {
-    public final /* synthetic */ a1d a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class u0d extends fo3 {
+    public final /* synthetic */ v0d M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u0d(a1d a1dVar, Context context) {
+    public u0d(v0d v0dVar, Context context) {
         super(context);
-        this.a = a1dVar;
+        this.M = v0dVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    @Override // fo3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

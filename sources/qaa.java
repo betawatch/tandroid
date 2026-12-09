@@ -1,29 +1,24 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class qaa {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class qaa extends zaa {
+    public final /* synthetic */ raa L;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qaa.class == obj.getClass()) {
-                qaa qaaVar = (qaa) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(qaaVar.c)) || Objects.equals(this.c, qaaVar.c);
-                if (this.a != qaaVar.a || this.b != qaaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qaa(raa raaVar, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.L = raaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = bm.M(78.0f) + getMeasuredHeight();
+        raa raaVar = this.L;
+        raaVar.g2 = M;
+        raaVar.f2.G();
     }
 }

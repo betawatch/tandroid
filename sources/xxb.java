@@ -1,49 +1,92 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class xxb extends qj8 {
-    public final /* synthetic */ ct6 a;
-    public final /* synthetic */ yxb b;
+public final /* synthetic */ class xxb implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dzb b;
 
-    public xxb(yxb yxbVar, ct6 ct6Var) {
-        this.b = yxbVar;
-        this.a = ct6Var;
+    public /* synthetic */ xxb(dzb dzbVar, byte b) {
+        this.a = b;
+        this.b = dzbVar;
     }
 
-    @Override // qj8, wj8
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        jyb jybVar = this.b.a;
-        ct6 ct6Var = this.a;
-        if (ct6Var.h != null) {
-            File file = new File(df4.A(4), Utilities.b.nextInt() + ".jpg");
-            Point d1 = ul.d1();
-            Bitmap H = rr5.H(ct6Var.h, null, (float) d1.x, (float) d1.y, true);
-            try {
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            File file2 = new File(ct6Var.h);
-            jybVar.D1 = new l4d(file2, file2, "");
-            jybVar.E1 = H;
-            jybVar.d2 = 0;
-            jybVar.z0.requestLayout();
-            jybVar.g1(false);
-            jybVar.y1 = null;
-            jybVar.n1();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final dzb dzbVar = this.b;
+        switch (b) {
+            case 0:
+                dzbVar.getClass();
+                final byte b2 = 1;
+                bm.f3(new Runnable() { // from class: wxb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        dzb dzbVar2 = dzbVar;
+                        switch (b3) {
+                            case 0:
+                                dzbVar2.a1(tLObject2);
+                                break;
+                            default:
+                                dzbVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        dzbVar2.Y0 = tL_wallPaper;
+                                        dzbVar2.g1(false);
+                                        dzbVar2.o1();
+                                        dzbVar2.W0.add(0, dzbVar2.Y0);
+                                        bzb bzbVar = dzbVar2.S0;
+                                        if (bzbVar != null) {
+                                            bzbVar.f();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                bm.f3(new Runnable() { // from class: wxb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        dzb dzbVar2 = dzbVar;
+                        switch (b32) {
+                            case 0:
+                                dzbVar2.a1(tLObject2);
+                                break;
+                            default:
+                                dzbVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        dzbVar2.Y0 = tL_wallPaper;
+                                        dzbVar2.g1(false);
+                                        dzbVar2.o1();
+                                        dzbVar2.W0.add(0, dzbVar2.Y0);
+                                        bzb bzbVar = dzbVar2.S0;
+                                        if (bzbVar != null) {
+                                            bzbVar.f();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-    }
-
-    @Override // qj8, wj8
-    public final boolean y() {
-        return false;
     }
 }

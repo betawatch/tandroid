@@ -1,53 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cn1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ int c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ cn1(gw1 gw1Var, int i, byte b) {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cn1 implements zkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kw1 b;
+
+    public /* synthetic */ cn1(kw1 kw1Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
-        this.c = i;
+        this.b = kw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zkc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        int i = this.c;
-        gw1 gw1Var = this.b;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                gw1Var.a9(i);
+                r45 r45Var = kw1Var.R8;
+                r45Var.b((Bitmap) obj2);
+                dm0.d(r45Var, kw1Var.fragmentView);
+                kw1Var.S8.d();
                 break;
             case 1:
-                gw1Var.b9(i);
+                kw1Var.T8 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                kw1Var.V8 = paint;
+                Bitmap bitmap = kw1Var.T8;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                kw1Var.U8 = bitmapShader;
+                paint.setShader(bitmapShader);
+                kw1Var.W8 = new Matrix();
+                r45 r45Var2 = kw1Var.R8;
+                r45Var2.b((Bitmap) obj2);
+                dm0.d(r45Var2, kw1Var.fragmentView);
+                kw1Var.S8.d();
                 break;
             case 2:
-                gw1Var.getConnectionsManager().cancelRequest(i, true);
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                kw1Var.Zc = false;
+                if (!kw1Var.isFinished && m41.a(kw1Var)) {
+                    z = true;
+                }
+                m41 b0 = z ? m41.b0(kw1Var) : m41.Y();
+                if (bool.booleanValue()) {
+                    b0.I(R.raw.contact_check, kh6.M0(2131747789, null), kh6.M0(2131747790, null)).j();
+                } else {
+                    b0.Z(tL_error).j();
+                }
+                if (z) {
+                    kw1Var.Bd(true);
+                    break;
+                }
                 break;
             case 3:
-                this.b.k(this.c, 0, false, 0, true, 0);
-                break;
-            case 4:
-                gw1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                gw1Var.C8(i);
-                break;
-            case 6:
-                gw1Var.B8(i);
-                break;
-            case 7:
-                gw1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                gw1Var.G9(i);
+                kw1Var.z8((Integer) obj, (Boolean) obj2);
                 break;
             default:
-                gw1Var.getConnectionsManager().cancelRequest(i, true);
+                kw1Var.A8((Long) obj, (Boolean) obj2);
                 break;
         }
     }

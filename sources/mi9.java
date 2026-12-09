@@ -1,26 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class mi9 extends hw3 {
-    public final /* synthetic */ ni9 F;
+public final /* synthetic */ class mi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ si9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi9(ni9 ni9Var, Context context, nvb nvbVar) {
-        super(context, "", true, false, 1024, nvbVar);
-        this.F = ni9Var;
+    public /* synthetic */ mi9(si9 si9Var, byte b) {
+        this.a = b;
+        this.b = si9Var;
     }
 
-    @Override // hw3
-    public final void b(Editable editable) {
-        ni9 ni9Var = this.F;
-        g61 g61Var = ni9Var.s;
-        if (g61Var != null) {
-            g61Var.setEnabled(ni9Var.d.optional || !TextUtils.isEmpty(ni9Var.n.getText()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        si9 si9Var = this.b;
+        switch (b) {
+            case 0:
+                ri9 ri9Var = si9Var.a;
+                if (ri9Var != null) {
+                    ri9Var.t();
+                    break;
+                }
+                break;
+            case 1:
+                si9Var.c.a(si9Var.r);
+                qi9 qi9Var = si9Var.d;
+                qi9Var.getClass();
+                qi9Var.postRunnable(new pi9(qi9Var, (byte) 1));
+                si9Var.d = null;
+                break;
+            default:
+                si9Var.c.q(si9Var.y);
+                break;
         }
     }
 }

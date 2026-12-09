@@ -1,43 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class y1f {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(int i, CharSequence charSequence) {
+        char charAt;
+        if (i >= charSequence.length()) {
+            return -1;
         }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
+        if (charSequence.charAt(i) == '<') {
+            while (true) {
+                i++;
+                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
+                    break;
+                }
+                if (charAt == '>') {
+                    return i + 1;
+                }
+                if (charAt == '\\') {
+                    int i2 = i + 1;
+                    if (w4f.a(i2, charSequence)) {
+                        i = i2;
+                    }
+                }
+            }
+            return -1;
         }
+        int i3 = 0;
+        int i4 = i;
+        while (i4 < charSequence.length()) {
+            char charAt2 = charSequence.charAt(i4);
+            if (charAt2 == 0 || charAt2 == ' ') {
+                if (i4 != i) {
+                    return i4;
+                }
+                return -1;
+            }
+            if (charAt2 == '\\') {
+                int i5 = i4 + 1;
+                if (w4f.a(i5, charSequence)) {
+                    i4 = i5;
+                }
+            } else if (charAt2 == '(') {
+                i3++;
+                if (i3 > 32) {
+                    return -1;
+                }
+            } else if (charAt2 != ')') {
+                if (Character.isISOControl(charAt2)) {
+                    if (i4 != i) {
+                    }
+                }
+            } else {
+                if (i3 == 0) {
+                    return i4;
+                }
+                i3--;
+            }
+            i4++;
+        }
+        return charSequence.length();
     }
 
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case dv7.b1 /* 91 */:
+                    return -1;
+                case dv7.c1 /* 92 */:
+                    int i2 = i + 1;
+                    if (!w4f.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case dv7.d1 /* 93 */:
+                    return i;
+            }
+            i++;
         }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
         }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
         }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
+        int d = d(charSequence, i + 1, c);
+        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
+            return d + 1;
         }
-        if (intValue != 3) {
-            return null;
+        return -1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (w4f.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
         }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        return charSequence.length();
     }
 }

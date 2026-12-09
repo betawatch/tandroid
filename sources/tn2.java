@@ -1,20 +1,24 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Collection;
-import java.util.Iterator;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class tn2 extends sn2 {
-    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
-        if (iterable instanceof Collection) {
-            abstractCollection.addAll((Collection) iterable);
-            return;
+public abstract class tn2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
+
+    public static List b(Object... objArr) {
+        if (objArr.length <= 0) {
+            return j54.a;
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            abstractCollection.add(it.next());
-        }
+        List asList = Arrays.asList(objArr);
+        asList.getClass();
+        return asList;
     }
 }

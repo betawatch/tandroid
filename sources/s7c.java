@@ -1,47 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s7c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f8c b;
+public final class s7c extends d8c {
+    public final /* synthetic */ f8c q3;
 
-    public /* synthetic */ s7c(f8c f8cVar, byte b) {
-        this.a = b;
-        this.b = f8cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s7c(f8c f8cVar, Context context) {
+        super(f8cVar, context);
+        this.q3 = f8cVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        f8c f8cVar = this.b;
-        switch (b) {
-            case 0:
-                f8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f8cVar.a0 = floatValue;
-                iwb iwbVar = f8cVar.S;
-                iwbVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                iwbVar.setAlpha(floatValue);
-                iwbVar.setTranslationY((1.0f - floatValue) * (-ul.M(8.0f)));
-                f8cVar.b(floatValue);
-                int M = ul.M(100.0f) + ul.m + ((int) (ul.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) f8cVar.r.getLayoutParams()).topMargin = M;
-                View view = f8cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                f8cVar.h.requestLayout();
-                break;
-            default:
-                f8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    @Override // hf9
+    public final boolean X0() {
+        ArrayList arrayList = this.q3.b;
+        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((y7c) arrayList.get(0)).c == null || ((y7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q3.z0();
     }
 }

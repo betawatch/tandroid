@@ -1,111 +1,197 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.os.Build;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class gx4 extends be9 {
-    public boolean d;
-    public String f;
-    public String h;
-    public TLRPC.User n;
-    public boolean r;
-    public final /* synthetic */ hx4 x;
-    public final ArrayList c = new ArrayList();
-    public int e = -1;
-    public final ColorDrawable s = new ColorDrawable(285212671);
-    public final sk4 w = new sk4(this, (byte) 12);
+public final class gx4 extends pe9 {
+    public final /* synthetic */ mx4 c;
 
-    public gx4(hx4 hx4Var) {
-        this.x = hx4Var;
+    public gx4(mx4 mx4Var) {
+        this.c = mx4Var;
     }
 
-    @Override // be9
-    public final boolean D(ef9 ef9Var) {
-        return true;
+    @Override // gf9
+    public final boolean D(ig9 ig9Var) {
+        return ig9Var.f == 2;
     }
 
-    public final void E() {
-        int i = this.x.a;
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        F(true);
-        qh7 s1 = qh7.s1(i);
-        String str = s1.s3;
-        if (this.n == null) {
-            TLObject c2 = s1.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                this.n = (TLRPC.User) c2;
+    @Override // pe9
+    public final String F(int i) {
+        hu6 hu6Var;
+        int i2 = i - 2;
+        mx4 mx4Var = this.c;
+        ArrayList arrayList = mx4Var.c0;
+        if (mx4Var.d0) {
+            if (i2 == 0) {
+                return null;
             }
-        }
-        if (this.n == null) {
-            if (this.r) {
-                return;
+            i2 = i - 3;
+        } else if (mx4Var.e0) {
+            if (i2 >= 0 && i2 < arrayList.size()) {
+                return kh6.e0(((pgb) arrayList.get(i2)).d / 1000, true);
             }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = str;
-            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new vy3(this, s1, (byte) 7));
-            return;
+            i2 -= arrayList.size();
         }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.bot = s1.q1(this.n);
-        String str2 = this.f;
-        if (str2 == null) {
-            str2 = "";
+        List list = mx4Var.g0;
+        if (list == null || i2 < 0 || i2 >= list.size() || (hu6Var = (hu6) mx4Var.g0.get(i2)) == null) {
+            return null;
         }
-        tL_messages_getInlineBotResults.query = str2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        String str3 = this.h;
-        String str4 = str3 != null ? str3 : "";
-        tL_messages_getInlineBotResults.offset = str4;
-        this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new w91((byte) 4, this, TextUtils.isEmpty(str4)));
+        long j = hu6Var.D;
+        if (Build.VERSION.SDK_INT <= 28) {
+            j /= 1000;
+        }
+        return kh6.e0(j, true);
     }
 
-    public abstract void F(boolean z);
+    @Override // pe9
+    public final void G(hf9 hf9Var, float f, int[] iArr) {
+        int e = e();
+        float width = (hf9Var.getWidth() - hf9Var.getPaddingLeft()) - hf9Var.getPaddingRight();
+        mx4 mx4Var = this.c;
+        is0 is0Var = mx4Var.e;
+        float f2 = is0Var.J;
+        int i = (int) (((int) (width / f2)) * mx4Var.P);
+        int ceil = (int) Math.ceil(e / f2);
+        float X1 = (bm.X1(f, 0, Math.max(0, r1 - ((bm.q.y - hf9Var.getPaddingTop()) - hf9Var.getPaddingBottom()))) / (ceil * i)) * ceil;
+        int round = Math.round(X1);
+        iArr[0] = Math.max(0, is0Var.J * round) + 2;
+        iArr[1] = hf9Var.getPaddingTop() + ((int) ((X1 - round) * i));
+    }
 
-    @Override // ie9
+    @Override // pe9
+    public final float H(hf9 hf9Var) {
+        int e = e();
+        float width = (hf9Var.getWidth() - hf9Var.getPaddingLeft()) - hf9Var.getPaddingRight();
+        float f = this.c.e.J;
+        return (Math.max(0, hf9Var.computeVerticalScrollOffset() - r4.getPadding()) - hf9Var.getPaddingTop()) / ((((int) Math.ceil(e / f)) * ((int) (((int) (width / f)) * r4.P))) - (bm.q.y - hf9Var.getPaddingTop()));
+    }
+
+    @Override // mf9
     public final int b() {
-        return this.c.size();
+        return e() + 3;
     }
 
-    @Override // ie9
-    public final void t(ef9 ef9Var, int i) {
-        gf0 gf0Var = (gf0) ef9Var.a;
-        TLObject tLObject = (TLObject) this.c.get(i);
-        boolean z = tLObject instanceof TLRPC.Document;
-        ColorDrawable colorDrawable = this.s;
-        if (z) {
-            gf0Var.n(sr5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
+    @Override // mf9
+    public final int d(int i) {
+        if (i == 0 || i == b() - 1) {
+            return 0;
+        }
+        return i == 1 ? 1 : 2;
+    }
+
+    @Override // mf9
+    public final int e() {
+        mx4 mx4Var = this.c;
+        List list = mx4Var.g0;
+        int size = list == null ? 0 : list.size();
+        return mx4Var.d0 ? size + 1 : mx4Var.e0 ? mx4Var.c0.size() + size : size;
+    }
+
+    @Override // mf9
+    public final void t(ig9 ig9Var, int i) {
+        mx4 mx4Var = this.c;
+        ArrayList arrayList = mx4Var.k0;
+        ArrayList arrayList2 = mx4Var.c0;
+        int i2 = ig9Var.f;
+        View view = ig9Var.a;
+        if (i2 == 0) {
+            ((jx4) view).a = i == 0 ? mx4Var.getPadding() : -1;
             return;
         }
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-            gf0Var.n(sr5.i(df4.x(photo.sizes, yt7.q5, false, null, false), photo), "200_200", colorDrawable, null);
-        } else {
-            if (!(tLObject instanceof TLRPC.BotInlineResult)) {
-                gf0Var.c();
+        if (i2 == 2) {
+            ix4 ix4Var = (ix4) view;
+            char c = 1;
+            byte b = 0;
+            boolean z = i == 2;
+            boolean z2 = i == 4;
+            ix4Var.V = z;
+            ix4Var.W = z2;
+            ix4Var.N = new fx4(this, ix4Var, b);
+            ix4Var.O = new fx4(this, ix4Var, c == true ? 1 : 0);
+            int i3 = i - 2;
+            if (mx4Var.d0) {
+                if (i3 == 0) {
+                    ix4Var.f(-1, false, false);
+                    ix4Var.e(arrayList2.size(), (pgb) arrayList2.get(0));
+                    return;
+                }
+                i3 = i - 3;
+            } else if (mx4Var.e0) {
+                if (i3 >= 0 && i3 < arrayList2.size()) {
+                    ix4Var.f(-1, false, false);
+                    ix4Var.e(0, (pgb) arrayList2.get(i3));
+                    return;
+                }
+                i3 -= arrayList2.size();
+            }
+            List list = mx4Var.g0;
+            if (list == null || i3 < 0 || i3 >= list.size()) {
                 return;
             }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
-            TLRPC.WebDocument webDocument = botInlineResult.thumb;
-            if (webDocument != null) {
-                gf0Var.n(sr5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+            hu6 hu6Var = (hu6) mx4Var.g0.get(i3);
+            ix4Var.f(arrayList.indexOf(hu6Var), !arrayList.isEmpty() || mx4Var.R, ix4Var.T == hu6Var);
+            ix4Var.T = hu6Var;
+            ix4Var.g((hu6Var == null || !hu6Var.b || hu6Var.d()) ? null : bm.h0(hu6Var.E, false, false));
+            ix4Var.G = null;
+            if (hu6Var == null) {
+                ix4Var.P = null;
+            } else if (hu6Var.b) {
+                ix4Var.P = kh6.M0(2131753918, null) + ", " + kh6.z(hu6Var.E);
             } else {
-                gf0Var.c();
+                ix4Var.P = kh6.M0(2131753933, null);
+            }
+            ix4Var.b(hu6Var);
+            ix4Var.invalidate();
+            if (mx4Var.N) {
+                ix4Var.J.setOnClickListener(new c0(this, hu6Var, ix4Var, (byte) 29));
             }
         }
     }
 
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        return new md9(new fx4(this.x.getContext(), (byte) 0));
+    @Override // mf9
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View ix4Var;
+        mx4 mx4Var = this.c;
+        if (i == 0) {
+            ix4Var = new jx4(mx4Var, mx4Var.getContext());
+        } else if (i == 1) {
+            Context context = mx4Var.getContext();
+            boolean z = mx4Var.M;
+            b6 b6Var = new b6(context, (byte) 15);
+            b6Var.setPadding(bm.M(z ? 14.0f : 16.0f), bm.M(16.0f), bm.M(8.0f), bm.M(10.0f));
+            TextView textView = new TextView(context);
+            textView.setTextSize(1, 16.0f);
+            textView.setTextColor(-1);
+            textView.setTypeface(bm.o());
+            textView.setText(mx4Var.getTitle());
+            b6Var.addView(textView, k1f.d(-1, -1.0f, dv7.D1, 0.0f, 0.0f, z ? 32.0f : 0.0f, 0.0f));
+            mx4Var.l0 = b6Var;
+            ix4Var = b6Var;
+        } else {
+            ix4Var = new ix4(mx4Var.getContext(), mx4Var.b, mx4Var.P, mx4Var.N);
+        }
+        return new re9(ix4Var);
+    }
+
+    @Override // mf9
+    public final void y(ig9 ig9Var) {
+        mx4 mx4Var = this.c;
+        ArrayList arrayList = mx4Var.k0;
+        if (ig9Var.f == 2) {
+            ix4 ix4Var = (ix4) ig9Var.a;
+            Object obj = ix4Var.T;
+            if (!(obj instanceof hu6)) {
+                ix4Var.f(-1, false, false);
+            } else {
+                ix4Var.f(arrayList.indexOf((hu6) obj), !arrayList.isEmpty() || mx4Var.R, false);
+            }
+        }
     }
 }

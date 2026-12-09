@@ -1,36 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class nze extends ffe {
-    private static final nze zzb;
-    private int zzd;
-    private int zze;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-    static {
-        nze nzeVar = new nze();
-        zzb = nzeVar;
-        ffe.k(nze.class, nzeVar);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class nze {
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
     }
 
-    @Override // ffe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
         }
-        if (i2 == 2) {
-            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", b4e.g});
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return nq1.o(1, list);
         }
-        if (i2 == 3) {
-            return new nze();
+        pb5.o();
+        return null;
+    }
+
+    public static void c(List list, qr8 qr8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (qr8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
         }
-        if (i2 == 4) {
-            return new h2e(zzb);
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

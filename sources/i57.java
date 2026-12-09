@@ -1,58 +1,92 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.Surface;
+import android.view.SurfaceHolder;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class i57 extends t57 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class i57 implements SurfaceHolder {
+    public final Surface a;
+    public final Rect b;
+    public SurfaceHolder.Callback c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i57(uv0 uv0Var, uv0 uv0Var2, FrameLayout frameLayout, long j) {
-        super(uv0Var2, frameLayout, j, true);
-        this.F = uv0Var;
+    public i57(Surface surface, int i, int i2) {
+        Rect rect = new Rect();
+        this.b = rect;
+        this.a = surface;
+        rect.set(0, 0, i, i2);
     }
 
-    @Override // t57
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((uv0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                t02 t02Var = (t02) obj;
-                pab pabVar = t02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        t02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (pabVar.getVisibility() != 4) {
-                    pabVar.setVisibility(4);
-                    break;
-                }
-                break;
+    @Override // android.view.SurfaceHolder
+    public final void addCallback(SurfaceHolder.Callback callback) {
+        this.c = callback;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Surface getSurface() {
+        return this.a;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Rect getSurfaceFrame() {
+        return this.b;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final boolean isCreating() {
+        return false;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void removeCallback(SurfaceHolder.Callback callback) {
+        if (this.c == callback) {
+            this.c = null;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i57(t02 t02Var, e eVar, hy0 hy0Var, long j) {
-        super(eVar, hy0Var, j, false);
-        this.F = t02Var;
+    @Override // android.view.SurfaceHolder
+    public final void setFixedSize(int i, int i2) {
+        this.b.set(0, 0, i, i2);
+        SurfaceHolder.Callback callback = this.c;
+        if (callback != null) {
+            callback.surfaceChanged(this, 1, i, i2);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas(Rect rect) {
+        throw new UnsupportedOperationException();
+    }
+
+    public i57(Surface surface) {
+        this.b = new Rect();
+        this.a = surface;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setSizeFromLayout() {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setFormat(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setKeepScreenOn(boolean z) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setType(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void unlockCanvasAndPost(Canvas canvas) {
     }
 }

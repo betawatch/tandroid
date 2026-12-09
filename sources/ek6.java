@@ -1,234 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ek6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kk6 b;
-    public final /* synthetic */ TLRPC.TL_auth_signIn c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ek6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public /* synthetic */ ek6(kk6 kk6Var, TLRPC.TL_auth_signIn tL_auth_signIn, byte b) {
-        this.a = b;
-        this.b = kk6Var;
-        this.c = tL_auth_signIn;
+    public ek6(String str, String str2) {
+        o5f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : bh4.y("[", str2, "] ");
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final byte b = 0;
-                final kk6 kk6Var = this.b;
-                final TLRPC.TL_auth_signIn tL_auth_signIn = this.c;
-                ul.e3(new Runnable() { // from class: gk6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        byte b2 = b;
-                        TLRPC.TL_auth_signIn tL_auth_signIn2 = tL_auth_signIn;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        kk6 kk6Var2 = kk6Var;
-                        byte b3 = 1;
-                        switch (b2) {
-                            case 0:
-                                byte b4 = kk6Var2.a;
-                                n7 n7Var = kk6Var2.c;
-                                im6 im6Var = kk6Var2.b0;
-                                im6Var.y1(false, true);
-                                if (tL_error2 != null) {
-                                    if (!tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
-                                        kk6Var2.S = false;
-                                        if (b4 != 3) {
-                                            if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131748926, "InvalidPhoneNumber"));
-                                            } else if (tL_error2.text.contains("PHONE_CODE_EMPTY") || tL_error2.text.contains("PHONE_CODE_INVALID")) {
-                                                kk6Var2.r(false);
-                                                n7Var.post(new ik6(kk6Var2, (byte) 0));
-                                                break;
-                                            } else if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                                kk6Var2.c(true);
-                                                im6Var.J1(0, true, null, true);
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751979, "CodeExpired"));
-                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131750640, "FloodWait"));
-                                            } else {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751063, "ErrorOccurred") + "\n" + tL_error2.text);
-                                            }
-                                            n7Var.setText("");
-                                            n7Var.requestFocus();
-                                            break;
-                                        }
-                                    } else {
-                                        TL_account.getPassword getpassword = new TL_account.getPassword();
-                                        i = ((e) im6Var).currentAccount;
-                                        ConnectionsManager.getInstance(i).sendRequest(getpassword, new ek6(kk6Var2, tL_auth_signIn2, b3), 10);
-                                        kk6Var2.q();
-                                    }
-                                } else {
-                                    kk6Var2.S = false;
-                                    im6Var.K1(false, true);
-                                    kk6Var2.q();
-                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject2).terms_of_service;
-                                        if (tL_help_termsOfService != null) {
-                                            im6Var.s0 = tL_help_termsOfService;
-                                        }
-                                        Bundle bundle = new Bundle();
-                                        bundle.putString("phoneFormated", kk6Var2.H);
-                                        bundle.putString("phoneHash", kk6Var2.I);
-                                        bundle.putString("code", tL_auth_signIn2.phone_code);
-                                        im6Var.J1(5, true, bundle, false);
-                                    } else {
-                                        im6Var.C1((TLRPC.TL_auth_authorization) tLObject2, false);
-                                    }
-                                }
-                                if (b4 == 3) {
-                                    ul.U();
-                                    ul.z3(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                kk6Var2.S = false;
-                                im6 im6Var2 = kk6Var2.b0;
-                                im6Var2.K1(false, true);
-                                if (tL_error2 != null) {
-                                    im6Var2.z1(fg6.M0(2131745743, null), tL_error2.text);
-                                    break;
-                                } else {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        xj.u0(im6Var2.getParentActivity(), fg6.M0(2131743417, "UpdateAppAlert"), true);
-                                        break;
-                                    } else {
-                                        Bundle bundle2 = new Bundle();
-                                        SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                        password.serializeToStream(serializedData);
-                                        bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
-                                        bundle2.putString("phoneFormated", kk6Var2.H);
-                                        bundle2.putString("phoneHash", kk6Var2.I);
-                                        bundle2.putString("code", tL_auth_signIn2.phone_code);
-                                        im6Var2.J1(6, true, bundle2, false);
-                                        break;
-                                    }
-                                }
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b2 = 1;
-                final kk6 kk6Var2 = this.b;
-                final TLRPC.TL_auth_signIn tL_auth_signIn2 = this.c;
-                ul.e3(new Runnable() { // from class: gk6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        byte b22 = b2;
-                        TLRPC.TL_auth_signIn tL_auth_signIn22 = tL_auth_signIn2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        kk6 kk6Var22 = kk6Var2;
-                        byte b3 = 1;
-                        switch (b22) {
-                            case 0:
-                                byte b4 = kk6Var22.a;
-                                n7 n7Var = kk6Var22.c;
-                                im6 im6Var = kk6Var22.b0;
-                                im6Var.y1(false, true);
-                                if (tL_error2 != null) {
-                                    if (!tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
-                                        kk6Var22.S = false;
-                                        if (b4 != 3) {
-                                            if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131748926, "InvalidPhoneNumber"));
-                                            } else if (tL_error2.text.contains("PHONE_CODE_EMPTY") || tL_error2.text.contains("PHONE_CODE_INVALID")) {
-                                                kk6Var22.r(false);
-                                                n7Var.post(new ik6(kk6Var22, (byte) 0));
-                                                break;
-                                            } else if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                                kk6Var22.c(true);
-                                                im6Var.J1(0, true, null, true);
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751979, "CodeExpired"));
-                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131750640, "FloodWait"));
-                                            } else {
-                                                im6Var.z1(fg6.M0(2131745743, null), fg6.M0(2131751063, "ErrorOccurred") + "\n" + tL_error2.text);
-                                            }
-                                            n7Var.setText("");
-                                            n7Var.requestFocus();
-                                            break;
-                                        }
-                                    } else {
-                                        TL_account.getPassword getpassword = new TL_account.getPassword();
-                                        i = ((e) im6Var).currentAccount;
-                                        ConnectionsManager.getInstance(i).sendRequest(getpassword, new ek6(kk6Var22, tL_auth_signIn22, b3), 10);
-                                        kk6Var22.q();
-                                    }
-                                } else {
-                                    kk6Var22.S = false;
-                                    im6Var.K1(false, true);
-                                    kk6Var22.q();
-                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject2).terms_of_service;
-                                        if (tL_help_termsOfService != null) {
-                                            im6Var.s0 = tL_help_termsOfService;
-                                        }
-                                        Bundle bundle = new Bundle();
-                                        bundle.putString("phoneFormated", kk6Var22.H);
-                                        bundle.putString("phoneHash", kk6Var22.I);
-                                        bundle.putString("code", tL_auth_signIn22.phone_code);
-                                        im6Var.J1(5, true, bundle, false);
-                                    } else {
-                                        im6Var.C1((TLRPC.TL_auth_authorization) tLObject2, false);
-                                    }
-                                }
-                                if (b4 == 3) {
-                                    ul.U();
-                                    ul.z3(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                kk6Var22.S = false;
-                                im6 im6Var2 = kk6Var22.b0;
-                                im6Var2.K1(false, true);
-                                if (tL_error2 != null) {
-                                    im6Var2.z1(fg6.M0(2131745743, null), tL_error2.text);
-                                    break;
-                                } else {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        xj.u0(im6Var2.getParentActivity(), fg6.M0(2131743417, "UpdateAppAlert"), true);
-                                        break;
-                                    } else {
-                                        Bundle bundle2 = new Bundle();
-                                        SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                        password.serializeToStream(serializedData);
-                                        bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
-                                        bundle2.putString("phoneFormated", kk6Var22.H);
-                                        bundle2.putString("phoneHash", kk6Var22.I);
-                                        bundle2.putString("code", tL_auth_signIn22.phone_code);
-                                        im6Var2.J1(6, true, bundle2, false);
-                                        break;
-                                    }
-                                }
-                        }
-                    }
-                });
-                break;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
         }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

@@ -1,38 +1,30 @@
 // default package
 
-import android.util.Property;
+import android.animation.AnimatorSet;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public abstract class ko extends Property {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ko extends Drawable.ConstantState {
+    public imc a;
+    public AnimatorSet b;
+    public ArrayList c;
+    public ot d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ko(String str, byte b) {
-        super(Float.class, str);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(Integer.class, str);
-                break;
-            default:
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return 0;
     }
 
-    public abstract void a(int i, Object obj);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        throw new IllegalStateException("No constant state support for SDK < 24.");
+    }
 
-    public abstract void b(Object obj, float f);
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                b(obj, ((Float) obj2).floatValue());
-                break;
-            default:
-                a(((Integer) obj2).intValue(), obj);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        throw new IllegalStateException("No constant state support for SDK < 24.");
     }
 }

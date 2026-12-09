@@ -1,36 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pa5 implements fkc {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pa5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ td5 b;
+    public final /* synthetic */ za5 b;
 
-    public /* synthetic */ pa5(td5 td5Var, byte b) {
+    public /* synthetic */ pa5(za5 za5Var, byte b) {
         this.a = b;
-        this.b = td5Var;
+        this.b = za5Var;
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        td5 td5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        za5 za5Var = this.b;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    qh7.s1(td5Var.j1.a).Z3(updates, false);
-                } else {
-                    td5Var.getClass();
+                if (!za5Var.a() && !za5Var.d) {
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        za5Var.b.c();
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
+                        break;
+                    }
                 }
-                ul.e3(new ga5(td5Var, (byte) 8));
                 break;
             default:
-                if (updates != null) {
-                    qh7.s1(td5Var.j1.a).Z3(updates, false);
-                    break;
+                if (!za5Var.a() && !za5Var.d) {
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        za5Var.b.c();
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
+                        break;
+                    }
                 }
                 break;
         }

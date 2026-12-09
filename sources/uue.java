@@ -1,8 +1,50 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface uue extends IInterface {
+public final class uue extends nwe {
+    public final int e;
+    public final int f;
+
+    public uue(byte[] bArr, int i, int i2) {
+        super(bArr);
+        nwe.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
+    }
+
+    @Override // nwe
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
+        }
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // nwe
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // nwe
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // nwe
+    public final int m() {
+        return this.e;
+    }
 }

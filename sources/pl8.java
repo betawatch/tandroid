@@ -1,109 +1,236 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
+import android.view.MotionEvent;
+import android.view.View;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class pl8 {
-    public static br3 a;
-    public static final cx4 b = new cx4(25165824, (byte) 2);
-    public static final wu4 c = new wu4(16, 0.75f, true, (byte) 3);
-    public static final HashMap d = new HashMap();
-    public static final HashSet e = new HashSet();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public abstract class pl8 extends FrameLayout {
+    public TLRPC.WebPage E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public mk8 M;
+    public int a;
+    public PhotoViewer b;
+    public LinearLayout c;
+    public TextView d;
+    public TextView e;
+    public rx3 f;
+    public wb h;
+    public RadialProgressView n;
+    public c8 r;
+    public String s;
+    public ArrayList w;
+    public String x;
+    public boolean y;
 
-    public static int a(Bitmap bitmap) {
-        if (bitmap == null) {
-            return 0;
+    public final void a(boolean z) {
+        mk8 mk8Var = this.M;
+        boolean z2 = this.H;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            bm.r(mk8Var);
+        } else if (z2) {
+            bm.g3(mk8Var, 500L);
         }
-        return bitmap.getAllocationByteCount();
     }
 
-    public static void b(final int i, final k97 k97Var, Runnable runnable) {
-        TLRPC.Document F0 = k97Var.F0();
-        if (F0 != null) {
-            final long j = F0.id;
-            if (qh7.s1(i).n4.G0.f || b.get(Long.valueOf(j)) != null || c.containsKey(Long.valueOf(j))) {
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0047 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0040  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String b(int i) {
+        float f;
+        int i2;
+        ArrayList arrayList = this.w;
+        int videoDuration = getVideoDuration() / 1000;
+        if (videoDuration > 100) {
+            if (videoDuration <= 250) {
+                i2 = ((int) (i / 2.0f)) / 25;
+            } else if (videoDuration <= 500) {
+                i2 = ((int) (i / 4.0f)) / 25;
+            } else if (videoDuration <= 1000) {
+                i2 = ((int) (i / 5.0f)) / 25;
+            } else {
+                f = i / 10.0f;
             }
-            HashMap hashMap = d;
-            ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-            if (arrayList != null) {
-                if (runnable != null) {
-                    arrayList.add(runnable);
-                }
-                e.add(Long.valueOf(j));
-                return;
+            if (i2 >= arrayList.size()) {
+                return (String) arrayList.get(i2);
             }
-            ArrayList arrayList2 = new ArrayList();
-            if (runnable != null) {
-                arrayList2.add(runnable);
-            }
-            hashMap.put(Long.valueOf(j), arrayList2);
-            final TLRPC.Message message = k97Var.k;
-            final String language = fg6.D0().y.getLanguage();
-            final float f = ul.p;
-            br3 br3Var = a;
-            if (br3Var == null) {
-                br3Var = new br3("pkpass", true);
-                a = br3Var;
-            }
-            br3Var.postRunnable(new Runnable() { // from class: ol8
-                /* JADX WARN: Code restructure failed: missing block: B:6:0x001c, code lost:
-                
-                    if (r4.exists() == false) goto L8;
-                 */
-                @Override // java.lang.Runnable
-                /*
-                    Code decompiled incorrectly, please refer to instructions dump.
-                */
-                public final void run() {
-                    File file;
-                    Bitmap copy;
-                    String str = language;
-                    float f2 = f;
-                    TLRPC.Message message2 = TLRPC.Message.this;
-                    kl8 kl8Var = null;
-                    if (message2 != null && !TextUtils.isEmpty(message2.attachPath)) {
-                        file = new File(message2.attachPath);
-                    }
-                    file = null;
-                    int i2 = i;
-                    if (file == null) {
-                        df4.H(i2);
-                        File O = df4.O(message2, false, true);
-                        if (O != null && O.exists()) {
-                            file = O;
-                        }
-                    }
-                    long j2 = j;
-                    if (file == null) {
-                        ul.e3(new dd2(j2, i2, k97Var));
-                        return;
-                    }
-                    try {
-                        kl8 e2 = rl8.e(file, str, f2);
-                        Bitmap bitmap = e2.n;
-                        if (bitmap != null && (copy = bitmap.copy(Bitmap.Config.ARGB_8888, true)) != null) {
-                            Utilities.stackBlurBitmap(copy, Math.max(4, Math.max(copy.getWidth(), copy.getHeight()) / 24));
-                            e2.n.recycle();
-                            e2.n = copy;
-                        }
-                        kl8Var = e2;
-                    } catch (ql8 e3) {
-                        if4.b("pkpass: " + e3.getMessage());
-                    } catch (Throwable th) {
-                        if4.g(th, true);
-                    }
-                    ul.e3(new bu(kl8Var, j2, (byte) 26));
-                }
-            });
+            return null;
         }
+        f = i;
+        i2 = (int) (f / 25.0f);
+        if (i2 >= arrayList.size()) {
+        }
+    }
+
+    public final boolean c() {
+        return this.y && "inapp".equals(xi7.s1(this.a).n4.T0.f);
+    }
+
+    public final boolean d() {
+        if (this.n.getVisibility() != 0) {
+            nm8 a = pe3.b().a();
+            if (a != null) {
+                a.b();
+                bm.g3(new ll8(this, (byte) 0), 300L);
+                return true;
+            }
+            this.h.setVisibility(0);
+            PhotoViewer photoViewer = this.b;
+            if (photoViewer.E != null && photoViewer.g0 != null) {
+                photoViewer.W();
+                photoViewer.W8.i(photoViewer.E, null, true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.L) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void e() {
+        if (this.H && this.y) {
+            h("pauseVideo();");
+            this.H = false;
+            a(true);
+        }
+    }
+
+    public final void f() {
+        if (this.H || !this.y) {
+            return;
+        }
+        h("playVideo();");
+        this.H = true;
+        a(false);
+    }
+
+    public final void g(String str) {
+        int videoDuration = getVideoDuration() / 1000;
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        if (videoDuration > 15) {
+            String[] split = str.split("\\|");
+            String k = k10.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
+            String str2 = split[0].split("\\$N")[1];
+            String str3 = split.length == 3 ? split[2].split("M#")[1] : split.length == 2 ? split[1].split("t#")[1] : split[3].split("M#")[1];
+            int ceil = (int) (videoDuration <= 100 ? Math.ceil(videoDuration / 25.0f) : videoDuration <= 250 ? Math.ceil((videoDuration / 2.0f) / 25.0f) : videoDuration <= 500 ? Math.ceil((videoDuration / 4.0f) / 25.0f) : videoDuration <= 1000 ? Math.ceil((videoDuration / 5.0f) / 25.0f) : Math.ceil((videoDuration / 10.0f) / 25.0f));
+            for (int i = 0; i < ceil; i++) {
+                Locale locale = Locale.ROOT;
+                arrayList.add(k + "M" + i + str2 + "&sigh=" + str3);
+            }
+        }
+    }
+
+    public float getBufferedPosition() {
+        return this.K;
+    }
+
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getEmbedHeight() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_height;
+        }
+        return 0;
+    }
+
+    public int getEmbedWidth() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_width;
+        }
+        return 0;
+    }
+
+    public int getVideoDuration() {
+        return this.I;
+    }
+
+    public WebView getWebView() {
+        return this.f;
+    }
+
+    public final void h(String str) {
+        this.f.evaluateJavascript(str, null);
+    }
+
+    public final void i(long j) {
+        boolean z = this.H;
+        this.J = (int) j;
+        if (z) {
+            e();
+            bm.g3(new gu((Object) this, j, (byte) 25), 100L);
+        } else {
+            h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        rx3 rx3Var = this.f;
+        if (rx3Var.getParent() == this) {
+            TLRPC.WebPage webPage = this.E;
+            int i3 = webPage.embed_width;
+            if (i3 == 0) {
+                i3 = 100;
+            }
+            int i4 = webPage.embed_height;
+            int i5 = i4 != 0 ? i4 : 100;
+            int size = View.MeasureSpec.getSize(i);
+            int size2 = View.MeasureSpec.getSize(i2);
+            float f = i3;
+            float f2 = i5;
+            float min = Math.min(size / f, size2 / f2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) rx3Var.getLayoutParams();
+            int i6 = (int) (f * min);
+            layoutParams.width = i6;
+            int i7 = (int) (f2 * min);
+            layoutParams.height = i7;
+            layoutParams.topMargin = (size2 - i7) / 2;
+            layoutParams.leftMargin = (size - i6) / 2;
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setPlaybackSpeed(float f) {
+        this.F = f;
+        if (this.n.getVisibility() == 0) {
+            this.G = true;
+        } else if (this.y) {
+            h("setPlaybackSpeed(" + f + ");");
+        }
+    }
+
+    public void setTouchDisabled(boolean z) {
+        this.L = z;
     }
 }

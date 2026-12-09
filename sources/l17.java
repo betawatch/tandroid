@@ -1,49 +1,14 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class l17 {
-    public final f37 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final k17 e;
-    public final Bundle f;
+    public final Object a;
+    public final byte b;
 
-    public l17(f37 f37Var, int i, int i2, boolean z, k17 k17Var, Bundle bundle) {
-        this.a = f37Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public l17(Object obj, int i) {
+        this.a = obj;
         this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = k17Var;
-        this.f = bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l17)) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        l17 l17Var = (l17) obj;
-        k17 k17Var = l17Var.e;
-        k17 k17Var2 = this.e;
-        return (k17Var2 == null && k17Var == null) ? this.a.equals(l17Var.a) : Objects.equals(k17Var2, k17Var);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        f37 f37Var = this.a;
-        sb.append(f37Var.a.a);
-        sb.append(", uid=");
-        return to9.l(sb, f37Var.a.c, "}");
     }
 }

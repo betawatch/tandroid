@@ -1,45 +1,38 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class a34 extends v44 {
-    public final /* synthetic */ w44 d;
+public final class a34 extends FrameLayout {
+    public final /* synthetic */ a54 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a34(w44 w44Var) {
-        super(w44Var, 1);
-        this.d = w44Var;
+    public a34(a54 a54Var, Context context) {
+        super(context);
+        this.a = a54Var;
     }
 
-    @Override // v44, ue9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 0) {
-            this.d.g0 = false;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a54 a54Var = this.a;
+        f34 f34Var = a54Var.J;
+        b24 b24Var = a54Var.W;
+        n34 n34Var = a54Var.Q;
+        if (view != n34Var && view != b24Var) {
+            return super.drawChild(canvas, view, j);
         }
-        super.a(recyclerView, i);
-    }
-
-    @Override // v44, ue9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        w44 w44Var = this.d;
-        x24 x24Var = w44Var.R;
-        w44Var.V(x24Var.H0());
-        super.b(recyclerView, i, i2);
-        w34 w34Var = w44Var.T;
-        if (w34Var == null || w44Var.Q.getAdapter() != w34Var) {
-            return;
+        canvas.save();
+        float y = f34Var.getY() + f34Var.getMeasuredHeight() + 1.0f;
+        if (view == n34Var && b24Var != null) {
+            y = Math.max(y, b24Var.getY() + b24Var.getMeasuredHeight() + 1.0f);
         }
-        w34 w34Var2 = w34Var.y.a;
-        if (w34Var2.G.W.G || w34Var2.F) {
-            return;
-        }
-        if (x24Var.M0() + 20 > w34Var.b()) {
-            v34 v34Var = w34Var.y;
-            Objects.requireNonNull(v34Var);
-            ul.e3(new dy3(v34Var, (byte) 7));
-        }
+        canvas.clipRect(0.0f, y - (bm.M(16.0f) * a54Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

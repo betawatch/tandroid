@@ -1,0 +1,48 @@
+// default package
+
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class hu0 extends erc {
+    public final iu0[] a = new iu0[3];
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ kf9 c;
+    public final /* synthetic */ ju0 d;
+
+    public hu0(ju0 ju0Var, Context context, kf9 kf9Var) {
+        this.d = ju0Var;
+        this.b = context;
+        this.c = kf9Var;
+    }
+
+    @Override // erc
+    public final void b(View view, int i, int i2) {
+        this.c.L(view);
+    }
+
+    @Override // erc
+    public final View d(int i) {
+        iu0[] iu0VarArr = this.a;
+        if (iu0VarArr[i] == null) {
+            iu0VarArr[i] = new iu0(this.d, this.b, i);
+        }
+        return iu0VarArr[i];
+    }
+
+    @Override // erc
+    public final int e() {
+        return this.a.length;
+    }
+
+    @Override // erc
+    public final CharSequence g(int i) {
+        return kh6.M0(i == 1 ? 2131744509 : i == 2 ? 2131744508 : 2131744510, null);
+    }
+
+    @Override // erc
+    public final int h(int i) {
+        return i;
+    }
+}

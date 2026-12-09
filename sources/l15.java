@@ -1,29 +1,75 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class l15 extends pk9 {
-    public final /* synthetic */ ViewTreeObserver d0;
-    public final /* synthetic */ d15 e0;
+public final class l15 extends View {
+    public final k15 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l15(long j, String str, long j2, nvb nvbVar, ViewTreeObserver viewTreeObserver, d15 d15Var) {
-        super(j, str, j2, nvbVar);
-        this.d0 = viewTreeObserver;
-        this.e0 = d15Var;
+    public l15(Context context) {
+        super(context);
+        k15 k15Var = new k15();
+        this.a = k15Var;
+        k15Var.r = this;
+        k15Var.d.p0(this);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.d0.removeOnPreDrawListener(this.e0);
+    public k15 getDrawable() {
+        return this.a;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.d0.addOnPreDrawListener(this.e0);
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        k15 k15Var = this.a;
+        k15Var.d.K();
+        bn.release((View) null, k15Var.q);
+        k15Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        k15 k15Var = this.a;
+        k15Var.setBounds(paddingLeft, paddingTop, width, height);
+        k15Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        k15 k15Var = this.a;
+        k15Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + k15Var.t, getPaddingBottom() + getPaddingTop() + k15Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        k15 k15Var = this.a;
+        k15Var.m = charSequence;
+        k15Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

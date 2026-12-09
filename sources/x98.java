@@ -1,51 +1,69 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x98 implements by7, td {
+public final /* synthetic */ class x98 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wa8 b;
+    public final /* synthetic */ p b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public /* synthetic */ x98(wa8 wa8Var, byte b) {
+    public /* synthetic */ x98(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = wa8Var;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wa8 wa8Var = this.b;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
         switch (b) {
+            case 0:
+                pVar.f0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.b0 = password;
+                    byte b2 = 1;
+                    if (!TwoStepVerificationActivity.b0(password, false)) {
+                        dk.u0(pVar.getParentActivity(), kh6.M0(2131743408, null), true);
+                        break;
+                    } else {
+                        TLRPC.PaymentForm paymentForm = pVar.D0;
+                        if (paymentForm != null && pVar.b0.has_password) {
+                            paymentForm.password_missing = false;
+                            paymentForm.can_save_credentials = true;
+                            pVar.Q0();
+                        }
+                        TwoStepVerificationActivity.f0(pVar.b0);
+                        p pVar2 = pVar.g0;
+                        if (pVar2 != null) {
+                            pVar2.I0(pVar.b0);
+                        }
+                        if (!pVar.b0.has_password && pVar.e0 == null) {
+                            s98 s98Var = new s98(pVar, b2);
+                            pVar.e0 = s98Var;
+                            bm.g3(s98Var, 5000L);
+                            break;
+                        }
+                    }
+                }
+                break;
             case 1:
-                wa8Var.finishFragment();
+                pVar.w0(tLObject, tL_error);
                 break;
             default:
-                wa8Var.B0();
+                pVar.z0(tLObject, tL_error);
                 break;
         }
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        uu5 I0 = ul.I0(zadVar, false);
-        wa8 wa8Var = this.b;
-        wa8Var.c0 = I0;
-        fa8 fa8Var = wa8Var.h.b;
-        int i = I0.a;
-        int paddingTop = fa8Var.getPaddingTop();
-        uu5 uu5Var = wa8Var.c0;
-        fa8Var.setPadding(i, paddingTop, uu5Var.c, ul.M(72.0f) + uu5Var.d);
-        fa8 fa8Var2 = wa8Var.n.b;
-        int i2 = wa8Var.c0.a;
-        int paddingTop2 = fa8Var2.getPaddingTop();
-        uu5 uu5Var2 = wa8Var.c0;
-        fa8Var2.setPadding(i2, paddingTop2, uu5Var2.c, ul.M(72.0f) + uu5Var2.d);
-        FrameLayout frameLayout = wa8Var.Q;
-        uu5 uu5Var3 = wa8Var.c0;
-        frameLayout.setPadding(uu5Var3.a, 0, uu5Var3.c, uu5Var3.d);
-        return zad.b;
     }
 }

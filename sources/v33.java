@@ -1,47 +1,44 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class v33 extends d33 {
-    public final String d;
+public final /* synthetic */ class v33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z33 b;
+    public final /* synthetic */ d33 c;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public v33(String str) {
-        super(r0, r7, r2);
-        str.getClass();
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
-            String string = jSONObject.getString("name");
-            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
-            string.getClass();
-            b33 b33Var = new b33(string, string2, (byte) 0);
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            this.d = str;
-            if (str.length() != 0) {
-                try {
-                    new JSONObject(str);
+    public /* synthetic */ v33(z33 z33Var, d33 d33Var, byte b) {
+        this.a = b;
+        this.b = z33Var;
+        this.c = d33Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        z33 z33Var = this.b;
+        switch (b) {
+            case 0:
+                p43 p43Var = z33Var.f;
+                if (p43Var != null) {
+                    p43Var.F(obj);
                     return;
-                } catch (Exception unused) {
+                } else {
+                    hx5.e("callback");
+                    throw null;
                 }
-            }
-            eg6.i("requestJson must not be empty, and must be a valid JSON");
-            throw null;
-        } catch (Exception unused2) {
-            eg6.i("user.name must be defined in requestJson");
-            throw null;
+            default:
+                p43 p43Var2 = z33Var.f;
+                if (p43Var2 == null) {
+                    hx5.e("callback");
+                    throw null;
+                }
+                if (obj == null) {
+                    obj = new c33("No provider data returned", (byte) 2);
+                }
+                p43Var2.F(obj);
+                return;
         }
     }
 }

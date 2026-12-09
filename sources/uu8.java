@@ -1,54 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class uu8 implements aqc {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ wu8 c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uu8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zu8 b;
 
-    public uu8(wu8 wu8Var) {
-        this.c = wu8Var;
+    public /* synthetic */ uu8(zu8 zu8Var, byte b) {
+        this.a = b;
+        this.b = zu8Var;
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // aqc
-    public final void a(int i) {
-        int i2 = this.a;
-        wu8 wu8Var = this.c;
-        ?? r2 = wu8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                wu8Var.n = (byte) 1;
-            } else {
-                wu8Var.n = (byte) 2;
-            }
-            wu8Var.b();
-            return;
-        }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
-        }
-    }
-
-    @Override // aqc
-    public final void b(float f, int i, int i2) {
-        wu8 wu8Var = this.c;
-        wu8Var.y = i;
-        wu8Var.x = f;
-        wu8Var.d();
-    }
-
-    @Override // aqc
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            wu8 wu8Var = this.c;
-            wu8Var.n = b;
-            wu8Var.b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zu8 zu8Var = this.b;
+        switch (b) {
+            case 0:
+                cm2 cm2Var = zu8Var.h;
+                if (cm2Var != null) {
+                    cm2Var.close();
+                    break;
+                }
+                break;
+            default:
+                zu8Var.a();
+                break;
         }
     }
 }

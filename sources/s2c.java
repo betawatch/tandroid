@@ -1,20 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum s2c extends m4c {
+public enum s2c extends g5c {
     public s2c() {
-        super("CharacterReferenceInData", 1);
+        super("RcdataLessthanSign", 10);
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        int[] c = w1cVar.c(null, false);
-        if (c == null) {
-            w1cVar.f('&');
-        } else {
-            w1cVar.h(new String(c, 0, c.length));
+    @Override // g5c
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.m('/')) {
+            q2cVar.e();
+            q2cVar.a(g5c.w);
+            return;
         }
-        w1cVar.c = m4c.a;
+        if (ul1Var.o() && q2cVar.o != null) {
+            String str = "</" + q2cVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (ul1Var.p(lowerCase) <= -1 && ul1Var.p(upperCase) <= -1) {
+                l2c d = q2cVar.d(false);
+                String str2 = q2cVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                q2cVar.i = d;
+                q2cVar.k();
+                ul1Var.q();
+                q2cVar.c = g5c.a;
+                return;
+            }
+        }
+        q2cVar.h("<");
+        q2cVar.c = g5c.c;
     }
 }

@@ -1,112 +1,61 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vx1 extends AnimatorListenerAdapter {
+public final /* synthetic */ class vx1 implements dlc {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ vx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    public /* synthetic */ vx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        jy1 jy1Var;
+    @Override // dlc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        long j = this.c;
         switch (b) {
             case 0:
-                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
-                tz1 tz1Var = chatActivityEnterView.V0;
-                if (tz1Var != null) {
-                    tz1Var.Z();
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                int i = ChatActivityEnterView.W7;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.B1((TL_iv.RichMessage) obj);
+                if (!chatActivityEnterView.c() || num.intValue() != 0) {
+                    chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     break;
-                }
-                break;
-            case 1:
-                if (chatActivityEnterView.S7) {
-                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
-                break;
-            case 2:
-                if (!this.b) {
-                    int i = ChatActivityEnterView.W7;
-                    chatActivityEnterView.t(1.0f);
-                }
-                chatActivityEnterView.R0.setRotation(0.0f);
-                chatActivityEnterView.X5 = false;
-                k02 k02Var = chatActivityEnterView.Z0;
-                if (k02Var != null) {
-                    k02Var.setScaleX(1.0f);
-                    chatActivityEnterView.Z0.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                if (recordCircle != null) {
-                    recordCircle.P = false;
-                    recordCircle.invalidate();
-                }
-                b3b b3bVar = chatActivityEnterView.L5;
-                if (b3bVar != null) {
-                    b3bVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.O5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.O5 = null;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.e2.setVisibility(8);
-                    if (this.b && (jy1Var = chatActivityEnterView.y2) != null) {
-                        jy1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.h3 = null;
+                } else {
+                    dk.I(chatActivityEnterView.D3, j, new ty1(chatActivityEnterView), chatActivityEnterView.K4);
                     break;
                 }
                 break;
             default:
-                chatActivityEnterView.B2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.y2.setVisibility(8);
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.W7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 == null) {
+                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
+                        chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        dk.I(chatActivityEnterView2.D3, j, new qy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                        break;
+                    }
+                } else {
+                    chatActivityEnterView2.v0();
                     break;
                 }
                 break;
         }
-    }
-
-    public vx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
     }
 }

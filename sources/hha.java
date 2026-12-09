@@ -1,23 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface hha {
-    void a(aga agaVar, int i);
+public final class hha {
+    public static final mh9 d;
+    public static final mh9 e;
+    public static final mh9 f;
+    public static final mh9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    void b(aga agaVar);
+    static {
+        au5 au5Var = cu5.b;
+        mh9 mh9Var = mh9.e;
+        d = mh9Var;
+        e = cu5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        e4f.a(7, objArr);
+        f = cu5.o(7, objArr);
+        g = mh9Var;
+        String str = wkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+    }
 
-    void d(aga agaVar, int i);
+    public hha(int i2) {
+        p5f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
 
-    void e(aga agaVar);
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
 
-    void f(aga agaVar, boolean z);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hha)) {
+            return false;
+        }
+        hha hhaVar = (hha) obj;
+        return this.a == hhaVar.a && TextUtils.equals(this.b, hhaVar.b);
+    }
 
-    void g(aga agaVar, int i);
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
 
-    void k(aga agaVar, int i);
-
-    void l(aga agaVar, String str);
-
-    void m(aga agaVar, String str);
+    public hha(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
+    }
 }

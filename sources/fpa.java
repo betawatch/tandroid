@@ -1,82 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fpa implements t2a, bo6 {
-    public final /* synthetic */ hpa a;
+public final class fpa implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqa b;
+    public final /* synthetic */ kra c;
 
-    public /* synthetic */ fpa(hpa hpaVar) {
-        this.a = hpaVar;
+    public /* synthetic */ fpa(kra kraVar, eqa eqaVar, byte b) {
+        this.a = b;
+        this.c = kraVar;
+        this.b = eqaVar;
     }
 
-    @Override // t2a
-    public final qm6 C0() {
-        return null;
-    }
-
-    @Override // t2a
-    public final qm6 V0() {
-        return null;
-    }
-
-    @Override // bo6
-    public final boolean c(co6 co6Var, boolean z) {
-        int intValue = ((Integer) co6Var.getTag()).intValue();
-        hpa hpaVar = this.a;
-        TLObject E = hpaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        eqa eqaVar = this.b;
+        kra kraVar = this.c;
+        switch (b) {
+            case 0:
+                kraVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqaVar.h.invalidate();
+                break;
+            default:
+                kraVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqaVar.h.invalidate();
+                break;
         }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = k97.C1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return hpaVar.s.G1.g(tL_chatChannelParticipant, true, !z, co6Var);
-    }
-
-    @Override // t2a
-    public final void p(int i) {
-        hpa hpaVar = this.a;
-        hpaVar.f();
-        if (i != 1) {
-            return;
-        }
-        int i2 = hpaVar.r - 1;
-        hpaVar.r = i2;
-        if (i2 != 0) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            oqa oqaVar = hpaVar.s;
-            jpa[] jpaVarArr = oqaVar.n0;
-            if (i3 >= jpaVarArr.length) {
-                return;
-            }
-            jpa jpaVar = jpaVarArr[i3];
-            if (jpaVar.F == 7) {
-                if (hpaVar.h == 0) {
-                    jpaVar.w.e(false, true);
-                } else {
-                    oqaVar.j(jpaVar.h, 0, null);
-                }
-            }
-            i3++;
-        }
-    }
-
-    @Override // t2a
-    public final boolean s1(int i) {
-        return true;
-    }
-
-    @Override // t2a
-    public final void W1(ArrayList arrayList) {
     }
 }

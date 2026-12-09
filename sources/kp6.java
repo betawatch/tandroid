@@ -1,60 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class kp6 {
-    public static boolean a = false;
-    public static int b = 1;
-    public static final esf c = new esf(16);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aq6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public static synchronized int a(Context context) {
-        synchronized (kp6.class) {
-            r4f.i(context, "Context is null");
-            Log.d("kp6", "preferredRenderer: null");
-            if (a) {
-                return 0;
-            }
-            try {
-                l6e a2 = hef.a(context);
-                try {
-                    nod Z = a2.Z();
-                    r4f.h(Z);
-                    p3e.a = Z;
-                    rue b0 = a2.b0();
-                    if (r1e.a == null) {
-                        r4f.i(b0, "delegate must not be null");
-                        r1e.a = b0;
-                    }
-                    a = true;
-                    try {
-                        Parcel Q = a2.Q(a2.R(), 9);
-                        int readInt = Q.readInt();
-                        Q.recycle();
-                        if (readInt == 2) {
-                            b = 2;
-                        }
-                        px7 px7Var = new px7(context);
-                        Parcel R = a2.R();
-                        wtd.c(R, px7Var);
-                        R.writeInt(0);
-                        a2.V(R, 10);
-                    } catch (RemoteException e) {
-                        Log.e("kp6", "Failed to retrieve renderer type or log initialization.", e);
-                    }
-                    int i = b;
-                    Log.d("kp6", "loadedRenderer: ".concat(i != 1 ? i != 2 ? "null" : "LATEST" : "LEGACY"));
-                    return 0;
-                } catch (RemoteException e2) {
-                    throw new ur2(e2);
-                }
-            } catch (a55 e3) {
-                return e3.a;
-            }
+    public /* synthetic */ kp6(aq6 aq6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = aq6Var;
+        this.c = tL_error;
+        this.d = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        aq6 aq6Var = this.b;
+        switch (b) {
+            case 0:
+                aq6Var.g0(tLObject, tL_error);
+                break;
+            default:
+                aq6Var.getNotificationCenter().d(new kp6(aq6Var, tL_error, tLObject, (byte) 0));
+                break;
         }
     }
 }

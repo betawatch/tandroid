@@ -1,45 +1,48 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class rh5 implements TextWatcher {
-    public final /* synthetic */ sh5 a;
+public final /* synthetic */ class rh5 implements cu4, vd, gz7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ei5 b;
 
-    public rh5(sh5 sh5Var) {
-        this.a = sh5Var;
+    public /* synthetic */ rh5(ei5 ei5Var, byte b) {
+        this.a = b;
+        this.b = ei5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        sh5 sh5Var = this.a;
-        wh5 wh5Var = sh5Var.h;
-        if (sh5Var.c != 0) {
-            wh5Var.getConnectionsManager().cancelRequest(sh5Var.c, true);
-            sh5Var.c = 0;
-        }
-        zh4 zh4Var = sh5Var.d;
-        if (zh4Var != null) {
-            ul.r(zh4Var);
-        }
-        sh5Var.e = null;
-        if (trim.isEmpty()) {
-            wh5Var.i0(null);
-            return;
-        }
-        zh4 zh4Var2 = new zh4(this, trim, (byte) 29);
-        sh5Var.d = zh4Var2;
-        ul.f3(zh4Var2, 300L);
+    @Override // cu4
+    public final void a(int i) {
+        this.b.b.a(Math.min(i, r1.d0));
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // gz7
+    public final sbd f0(View view, sbd sbdVar) {
+        int i = bm.I0(sbdVar, false).d;
+        ei5 ei5Var = this.b;
+        ei5Var.n0 = i;
+        m91 m91Var = ei5Var.G;
+        if (m91Var != null) {
+            m91Var.setPadding(0, 0, 0, i);
+        }
+        ei5Var.l0();
+        ei5Var.j0();
+        return sbd.b;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // vd
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        ei5 ei5Var = this.b;
+        switch (b) {
+            case 1:
+                ei5Var.s0();
+                break;
+            default:
+                ei5Var.finishFragment();
+                break;
+        }
     }
 }

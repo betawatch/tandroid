@@ -1,46 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class agb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ dgb c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public agb(dgb dgbVar, Context context) {
-        super(context);
-        this.c = dgbVar;
-        this.a = new Path();
-        this.b = new RectF();
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, ul.M(10.0f), ul.M(10.0f), Path.Direction.CW);
-        bgb bgbVar = this.c.f;
-        if (bgbVar != null) {
-            bgbVar.setMaxWidth(getMeasuredWidth() - ul.M(32.0f));
-        }
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public interface agb {
+    long get();
 }

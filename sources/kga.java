@@ -1,37 +1,26 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class kga extends qy0 {
-    public TLRPC.TL_authorization h1;
-    public SessionsActivity i1;
-    public g99 j1;
-
-    @Override // qy0, android.app.Dialog
-    public final void show() {
-        super.show();
-        this.j1.d();
-    }
-
-    public final void y0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{fg6.M0(2131751725, null)}, new ci((Object) this, (Object) str, (byte) 11));
-        alertDialog$Builder.o();
-    }
-
-    public final void z0() {
-        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.h1;
-        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        changeauthorizationsettings.flags = 3;
-        changeauthorizationsettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new sg2((byte) 0));
+/* loaded from: classes.dex */
+public abstract class kga extends mga {
+    public static List a(fga fgaVar) {
+        fgaVar.getClass();
+        Iterator it = fgaVar.iterator();
+        if (!it.hasNext()) {
+            return j54.a;
+        }
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return tn2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

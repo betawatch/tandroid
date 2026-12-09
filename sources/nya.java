@@ -1,27 +1,70 @@
 // default package
 
-import android.os.Build;
+import android.animation.TimeAnimator;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nya implements p25, q25 {
-    public final /* synthetic */ vya a;
+public final class nya extends TimeAnimator {
+    public int a;
+    public int b;
+    public ValueAnimator.AnimatorUpdateListener c;
+    public Float d;
+    public float[] e;
 
-    @Override // q25
-    public final int i() {
-        return this.a.T0();
+    @Override // android.animation.ValueAnimator
+    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
+        this.c = animatorUpdateListener;
     }
 
-    @Override // p25
-    public final void j(int i) {
-        vya vyaVar = this.a;
-        at3 at3Var = vyaVar.i2;
-        if (Build.VERSION.SDK_INT < 31 || at3Var == null) {
-            return;
-        }
-        if (v1e.a(i, 4)) {
-            at3Var.h(vyaVar.V0.e());
-        }
-        at3Var.e(vyaVar.n2, vyaVar.b.getWidth(), vyaVar.b.getHeight());
+    @Override // android.animation.ValueAnimator, android.animation.Animator
+    public final void end() {
+        this.c = null;
+        super.end();
+    }
+
+    @Override // android.animation.ValueAnimator
+    public final Object getAnimatedValue() {
+        return this.d;
+    }
+
+    @Override // android.animation.ValueAnimator
+    public final void setFloatValues(float[] fArr) {
+        super.setFloatValues(fArr);
+        this.e = fArr;
+    }
+
+    @Override // android.animation.TimeAnimator, android.animation.ValueAnimator, android.animation.Animator
+    public final void start() {
+        setTimeListener(new TimeAnimator.TimeListener() { // from class: mya
+            @Override // android.animation.TimeAnimator.TimeListener
+            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
+                int i;
+                nya nyaVar = nya.this;
+                int i2 = nyaVar.a;
+                if (i2 <= 0 || (i = nyaVar.b) <= 0) {
+                    nyaVar.end();
+                    return;
+                }
+                int i3 = i2 - 1;
+                nyaVar.a = i3;
+                if (nyaVar.c != null) {
+                    float[] fArr = nyaVar.e;
+                    if (fArr == null || fArr.length != 2) {
+                        nyaVar.end();
+                        return;
+                    }
+                    float interpolation = nyaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
+                    float[] fArr2 = nyaVar.e;
+                    float f = fArr2[0];
+                    nyaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
+                    nyaVar.c.onAnimationUpdate(nyaVar);
+                }
+            }
+        });
+        int duration = (int) (getDuration() / bm.t);
+        this.a = duration;
+        this.b = duration;
+        super.start();
     }
 }

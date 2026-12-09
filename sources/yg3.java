@@ -1,38 +1,22 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class yg3 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final etb a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public yg3 e;
+    public yg3 f;
+    public int g = 1;
+    public int h = 1;
 
-    public yg3(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yg3.class == obj.getClass()) {
-            yg3 yg3Var = (yg3) obj;
-            if (Objects.equals(this.a, yg3Var.a) && Objects.equals(this.b, yg3Var.b) && Objects.equals(this.c, yg3Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        String str = this.b;
-        int hashCode2 = (hashCode + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return hashCode2 + (str2 != null ? str2.hashCode() : 0);
+    public yg3(etb etbVar, char c, boolean z, boolean z2, yg3 yg3Var) {
+        this.a = etbVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = yg3Var;
     }
 }

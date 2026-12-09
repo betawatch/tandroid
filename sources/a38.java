@@ -2,34 +2,35 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class a38 extends s18 {
-    private Path p3;
-    public final /* synthetic */ oib q3;
+public final class a38 extends View {
+    public final Paint a;
+    public float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a38(oib oibVar, Context context) {
+    public a38(Context context) {
         super(context);
-        this.q3 = oibVar;
-        this.p3 = new Path();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.q3.getBarView();
-        RectF rectF = ul.P;
-        rectF.set(ul.W1(r0.d1, barView.getLeft() - getLeft(), 0), ul.W1(r0.d1, barView.getTop() - getTop(), 0), ul.W1(r0.d1, barView.getRight() - getLeft(), getWidth()), ul.W1(r0.d1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, ul.M(32.0f), ul.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 0.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-4.27f, -7.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

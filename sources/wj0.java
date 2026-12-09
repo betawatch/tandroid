@@ -1,33 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class wj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fk0 b;
+public final class wj0 {
+    public static final wj0 d = new wj0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-    public /* synthetic */ wj0(fk0 fk0Var, byte b) {
-        this.a = b;
-        this.b = fk0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fk0 fk0Var = this.b;
-        switch (b) {
-            case 0:
-                qk0 qk0Var = fk0Var.m0;
-                q1e q1eVar = qk0Var.c;
-                if (q1eVar == null) {
-                    q1eVar = new nk0();
-                    qk0Var.c = q1eVar;
-                }
-                q1eVar.b();
-                break;
-            default:
-                fk0Var.m0.u = false;
-                break;
-        }
+    public wj0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

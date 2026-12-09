@@ -1,63 +1,62 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zw3 extends vy5 {
-    public boolean e;
-    public final /* synthetic */ bx3 f;
+public final class zw3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public zw3(bx3 bx3Var) {
-        this.f = bx3Var;
+    public zw3(Context context) {
+        super(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        lxb.X(editTextBoldCursor, nwb.G6, null);
+        lxb.D(editTextBoldCursor, nwb.H6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((kh6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // vy5
-    public final void a(RecyclerView recyclerView, ef9 ef9Var) {
-        super.a(recyclerView, ef9Var);
-        ef9Var.a.setPressed(false);
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    @Override // vy5
-    public final boolean o(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2) {
-        if (ef9Var.f != ef9Var2.f) {
-            return false;
-        }
-        int b = ef9Var.b();
-        int b2 = ef9Var2.b();
-        bx3 bx3Var = this.f;
-        yw3 yw3Var = bx3Var.a;
-        bx3 bx3Var2 = yw3Var.f;
-        int i = bx3Var2.n;
-        ArrayList arrayList = bx3Var2.e;
-        int i2 = b - i;
-        int i3 = b2 - i;
-        int i4 = bx3Var2.r - i;
-        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
-            Long l = (Long) arrayList.get(i2);
-            arrayList.set(i2, (Long) arrayList.get(i3));
-            arrayList.set(i3, l);
-            yw3Var.j(b, b2);
-            ((jh5) ef9Var.a).setDrawDivider(b2 != bx3Var.r - 1);
-            ((jh5) ef9Var2.a).setDrawDivider(b != bx3Var.r - 1);
-            this.e = true;
-        }
-        return true;
+    public String getText() {
+        return this.a.getText().toString();
     }
 
-    @Override // vy5
-    public final void q(ef9 ef9Var, int i) {
-        bx3 bx3Var = this.f;
-        if (i != 0) {
-            bx3Var.b.N0(false);
-            ef9Var.a.setPressed(true);
-        } else if (this.e) {
-            ax3 ax3Var = bx3Var.f;
-            if (ax3Var != null) {
-                ax3Var.a();
-            }
-            this.e = false;
-        }
+    public EditTextBoldCursor getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
     }
 }

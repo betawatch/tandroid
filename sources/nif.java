@@ -1,56 +1,67 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nif {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ py6 b;
-
-    public /* synthetic */ nif(py6 py6Var, byte b) {
-        this.a = b;
-        this.b = py6Var;
+public abstract class nif {
+    public kpf a(qpf qpfVar) {
+        kpf kpfVar;
+        kpf kpfVar2 = kpf.d;
+        synchronized (qpfVar) {
+            kpfVar = qpfVar.b;
+            if (kpfVar != kpfVar2) {
+                qpfVar.b = kpfVar2;
+            }
+        }
+        return kpfVar;
     }
 
-    public final void a(kl9 kl9Var) {
-        byte b = this.a;
-        py6 py6Var = this.b;
-        bqd bqdVar = (bqd) kl9Var;
-        switch (b) {
-            case 0:
-                Status a = bqdVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    zi6 zi6Var = py6Var.a;
-                    Log.w(zi6Var.a, zi6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
-                }
-                py6Var.l = null;
-                if (!py6Var.h.isEmpty()) {
-                    ag9 ag9Var = py6Var.i;
-                    ez3 ez3Var = py6Var.j;
-                    ag9Var.removeCallbacks(ez3Var);
-                    ag9Var.postDelayed(ez3Var, 500L);
-                    break;
-                }
-                break;
-            default:
-                Status a2 = bqdVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    zi6 zi6Var2 = py6Var.a;
-                    Log.w(zi6Var2.a, zi6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
-                }
-                py6Var.k = null;
-                if (!py6Var.h.isEmpty()) {
-                    ag9 ag9Var2 = py6Var.i;
-                    ez3 ez3Var2 = py6Var.j;
-                    ag9Var2.removeCallbacks(ez3Var2);
-                    ag9Var2.postDelayed(ez3Var2, 500L);
-                    break;
-                }
-                break;
+    public opf b(qpf qpfVar) {
+        opf opfVar;
+        opf opfVar2 = opf.c;
+        synchronized (qpfVar) {
+            opfVar = qpfVar.c;
+            if (opfVar != opfVar2) {
+                qpfVar.c = opfVar2;
+            }
+        }
+        return opfVar;
+    }
+
+    public void c(opf opfVar, opf opfVar2) {
+        opfVar.b = opfVar2;
+    }
+
+    public void d(opf opfVar, Thread thread) {
+        opfVar.a = thread;
+    }
+
+    public boolean e(qpf qpfVar, kpf kpfVar, kpf kpfVar2) {
+        synchronized (qpfVar) {
+            if (qpfVar.b != kpfVar) {
+                return false;
+            }
+            qpfVar.b = kpfVar2;
+            return true;
+        }
+    }
+
+    public boolean f(qpf qpfVar, Object obj, Object obj2) {
+        synchronized (qpfVar) {
+            if (qpfVar.a != obj) {
+                return false;
+            }
+            qpfVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean g(qpf qpfVar, opf opfVar, opf opfVar2) {
+        synchronized (qpfVar) {
+            if (qpfVar.c != opfVar) {
+                return false;
+            }
+            qpfVar.c = opfVar2;
+            return true;
         }
     }
 }

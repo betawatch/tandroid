@@ -1,76 +1,195 @@
 // default package
 
-import android.location.Location;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h62 b;
+public final class w52 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1 = 3;
+    public final fm O1;
+    public int P1;
+    public final ho Q1;
+    public final /* synthetic */ Object R1;
 
-    public /* synthetic */ w52(h62 h62Var, byte b) {
-        this.a = b;
-        this.b = h62Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w52(a3d a3dVar, Activity activity) {
+        super(activity);
+        this.R1 = a3dVar;
+        this.P1 = 960;
+        this.O1 = new fm(this);
+        ho hoVar = new ho(false, true, true);
+        this.Q1 = hoVar;
+        hoVar.n(0.2f, 160L, t63.h);
+        hoVar.w(bm.M(15.33f));
+        hoVar.b = 5;
+        hoVar.setCallback(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Location location;
-        byte b = this.a;
-        h62 h62Var = this.b;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.N1;
+        Object obj = this.R1;
+        fm fmVar = this.O1;
+        ho hoVar = this.Q1;
         switch (b) {
             case 0:
-            case 3:
-                h62Var.d0();
+                super.dispatchDraw(canvas);
+                hoVar.u(fmVar.a(nwb.w0(this.P1 <= 0 ? nwb.p7 : nwb.P5, ((y52) obj).c), false));
+                int M = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height = getHeight() + getScrollY();
+                hoVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
+                hoVar.draw(canvas);
                 break;
             case 1:
-                h62Var.q0();
+                super.dispatchDraw(canvas);
+                hoVar.u(fmVar.a(nwb.w0(this.P1 < 0 ? nwb.p7 : nwb.P5, ((pi6) obj).getResourceProvider()), false));
+                hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hoVar.draw(canvas);
                 break;
             case 2:
-                double[] dArr = h62Var.d.z4;
-                h62Var.v0(dArr[0], dArr[1]);
-                break;
-            case 4:
-                h62Var.getClass();
-                ul.e3(new w52(h62Var, (byte) 7));
-                break;
-            case 5:
-                mh6 mh6Var = h62Var.f0;
-                h62Var.r0();
-                if (!h62Var.C0) {
-                    w45 w45Var = h62Var.V;
-                    if (w45Var != null && (location = h62Var.A0) != null) {
-                        location.setLatitude(((jo5) w45Var.d().b).a);
-                        h62Var.A0.setLongitude(((jo5) h62Var.V.d().b).b);
-                    }
-                    mh6Var.L(h62Var.A0);
-                    mh6Var.H();
-                    break;
-                } else {
-                    h62Var.C0 = false;
-                    break;
-                }
-            case 6:
-                View view = h62Var.d0;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    break;
-                }
-                break;
-            case 7:
-                View view2 = h62Var.d0;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                h62Var.r0();
-                break;
-            case 8:
-                h62Var.v0(0.0d, 0.0d);
+                super.dispatchDraw(canvas);
+                hoVar.u(fmVar.a(nwb.w0(this.P1 < 0 ? nwb.p7 : nwb.P5, (iwb) obj), false));
+                hoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hoVar.draw(canvas);
                 break;
             default:
-                h62Var.d.e.g();
-                h62Var.invalidate();
+                super.dispatchDraw(canvas);
+                hoVar.u(fmVar.a(nwb.w0(this.P1 <= 0 ? nwb.p7 : nwb.P5, ((a3d) obj).getResourceProvider()), false));
+                int M2 = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height2 = getHeight() + getScrollY();
+                hoVar.setBounds(M2 - bm.M(48.0f), height2 - Math.min(bm.M(44.0f), getHeight()), M2, height2);
+                hoVar.draw(canvas);
                 break;
         }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ow3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.N1;
+        ho hoVar = this.Q1;
+        switch (b) {
+            case 0:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (hoVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    hoVar.a();
+                    int i4 = this.P1;
+                    hoVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (hoVar != null) {
+                    this.P1 = 96 - charSequence.length();
+                    hoVar.a();
+                    hoVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            case 2:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (hoVar != null) {
+                    this.P1 = 32 - charSequence.length();
+                    hoVar.a();
+                    hoVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            default:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (hoVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    hoVar.a();
+                    int i5 = this.P1;
+                    hoVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.N1) {
+            case 0:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 1:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 2:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            default:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w52(Activity activity, iwb iwbVar) {
+        super(activity);
+        this.R1 = iwbVar;
+        this.O1 = new fm(this);
+        ho hoVar = new ho(false, true, true);
+        this.Q1 = hoVar;
+        hoVar.n(0.2f, 160L, t63.h);
+        hoVar.w(bm.M(15.33f));
+        hoVar.setCallback(this);
+        hoVar.b = 5;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w52(y52 y52Var, Context context) {
+        super(context);
+        this.R1 = y52Var;
+        this.P1 = 960;
+        this.O1 = new fm(this);
+        ho hoVar = new ho(false, true, true);
+        this.Q1 = hoVar;
+        hoVar.n(0.2f, 160L, t63.h);
+        hoVar.w(bm.M(15.33f));
+        hoVar.b = 5;
+        hoVar.setCallback(this);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w52(pi6 pi6Var, Activity activity) {
+        super(activity);
+        this.R1 = pi6Var;
+        this.O1 = new fm(this);
+        ho hoVar = new ho(false, true, true);
+        this.Q1 = hoVar;
+        hoVar.n(0.2f, 160L, t63.h);
+        hoVar.w(bm.M(15.33f));
+        hoVar.setCallback(this);
+        hoVar.b = 5;
     }
 }

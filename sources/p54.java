@@ -2,56 +2,77 @@
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class p54 extends e {
-    public long a;
-    public TLRPC.Chat b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public l54 f;
-    public tp0 h;
+public final class p54 extends gic {
+    public final /* synthetic */ byte o3;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new jp2(this, (byte) 14));
-        this.simpleActionBar.setTitle(fg6.M0(2131743578, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        l54 l54Var = new l54(this, new ga2(this, (byte) 27), new ow3(this, (byte) 7), null, (byte) 0);
-        this.f = l54Var;
-        l54Var.y1();
-        this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, n0f.e(-1, -1, yt7.D1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p54(Context context, int i, int i2, boolean z, zkc zkcVar, elc elcVar, flc flcVar, iwb iwbVar, int i3, int i4) {
+        super(context, i, i2, z, zkcVar, elcVar, flcVar, iwbVar, i3, i4);
+        this.o3 = (byte) 4;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ce9 getListViewForSimpleGlass() {
-        return this.f;
+    @Override // hf9
+    public final boolean B1(View view) {
+        switch (this.o3) {
+            case 4:
+                if (view instanceof xac) {
+                    xac xacVar = (xac) view;
+                    if (xacVar.K > 0.0f || xacVar.N.d()) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                return super.B1(view);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    @Override // hf9
+    public final Integer b1(int i) {
+        switch (this.o3) {
+            case 0:
+                sgc G = this.h3.G(i);
+                if (G != null && G.d == 2) {
+                    break;
+                } else {
+                    break;
+                }
+                break;
+        }
+        return super.b1(i);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.b = getMessagesController().M0(Long.valueOf(-this.a));
-        return super.onFragmentCreate();
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.o3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p54(Context context, int i, int i2, boolean z, zkc zkcVar, elc elcVar, flc flcVar, iwb iwbVar, byte b) {
+        super(context, i, i2, z, zkcVar, elcVar, flcVar, iwbVar);
+        this.o3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p54(e eVar, zkc zkcVar, elc elcVar, flc flcVar) {
+        super(eVar, zkcVar, elcVar, flcVar);
+        this.o3 = (byte) 0;
     }
 }

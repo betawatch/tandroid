@@ -1,65 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class xj4 extends View implements kvb {
-    public final zn a;
-    public lm0 b;
-    public String c;
+public final class xj4 extends bo4 {
+    public final /* synthetic */ byte V;
+    public final /* synthetic */ Object W;
 
-    public xj4(Activity activity) {
-        super(activity);
-        zn znVar = new zn(true, false, false);
-        this.a = znVar;
-        znVar.u(-1);
-        znVar.b = 17;
-        znVar.x(ul.o());
-        znVar.w(ul.M(14.0f));
-        znVar.setCallback(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xj4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.V = b;
+        this.W = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        zn znVar = this.a;
-        int O = (int) (ul.O(30.0f) + znVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        lm0 lm0Var = this.b;
-        if (lm0Var != null) {
-            lm0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    @Override // bo4
+    public final int getColumnsCount() {
+        byte b = this.V;
+        Object obj = this.W;
+        switch (b) {
+            case 0:
+                return ((kk4) obj).s;
+            default:
+                return ((ik4) obj).d.s;
         }
-        znVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override // kvb
-    public final void updateColors() {
-        lm0 lm0Var = this.b;
-        if (lm0Var != null) {
-            lm0Var.updateColors();
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // kvb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,43 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hz4 implements fkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mkc b;
+public final class hz4 extends r43 {
+    public final String e;
 
-    public /* synthetic */ hz4(mkc mkcVar, byte b) {
-        this.a = b;
-        this.b = mkcVar;
-    }
-
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                if (stargiftupgradeattributes == null) {
-                    mkcVar.a(null);
-                    break;
-                } else {
-                    mkcVar.a(stargiftupgradeattributes.attributes);
-                    break;
-                }
-            default:
-                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
-                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
-                    mkcVar.a(new ArrayList());
-                    break;
-                } else {
-                    mkcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
-                    break;
-                }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public hz4(String str) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, m54.a);
+        str.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        Bundle bundle2 = new Bundle();
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        jh6.j("requestJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

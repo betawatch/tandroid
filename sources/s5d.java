@@ -1,48 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class s5d {
-    public ni2 a;
-    public wd b;
-    public TextView c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public abstract class s5d {
+    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
+    public static final BigInteger b = BigInteger.valueOf(2);
+    public static vy0 c;
+    public static ao2 d;
 
-    public static void a(Context context, mkc mkcVar, Runnable runnable) {
-        s5d s5dVar = new s5d();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = fg6.M0(2131743790, null);
-        wd wdVar = alertDialog$Builder.a;
-        wdVar.S = M0;
-        LinearLayout j = to9.j(context, 1);
-        TextView textView = new TextView(context);
-        textView.setLetterSpacing(0.025f);
-        qwb.X(textView, svb.j5, null);
-        textView.setTextSize(1, 14.0f);
-        j.addView(textView, n0f.t(-1, -2, 0, 24, 0, 24, 0));
-        ni2 ni2Var = new ni2(1, null, context);
-        s5dVar.a = ni2Var;
-        ni2Var.getTextView().getLayoutParams().width = -1;
-        s5dVar.a.getTextView().setTextSize(1, 14.0f);
-        j.addView(s5dVar.a, n0f.t(-1, 48, 3, 8, 0, 8, 0));
-        boolean[] zArr = new boolean[1];
-        textView.setText(ul.U2(fg6.M0(2131752893, null)));
-        s5dVar.a.e(ul.P2(fg6.M0(2131752894, null), -1, 0, new eh1(context, (byte) 28), null), "", false, false, false);
-        alertDialog$Builder.n(j);
-        alertDialog$Builder.j(fg6.M0(2131751729, null), new se((byte) 1, mkcVar, zArr));
-        alertDialog$Builder.g(fg6.M0(2131752563, null), new lec((byte) 15));
-        s5dVar.b = wdVar;
-        wdVar.show();
-        TextView textView2 = (TextView) s5dVar.b.f(-1);
-        s5dVar.c = textView2;
-        textView2.setEnabled(false);
-        s5dVar.c.setAlpha(0.5f);
-        s5dVar.a.setOnClickListener(new v2d(s5dVar, (byte) 1));
-        s5dVar.a.setBackground(svb.f0(svb.x0(null, svb.i6, false), 7, -1));
-        s5dVar.b.setOnDismissListener(new kg(zArr, runnable));
+    public static byte[] a(ao2 ao2Var, String str, int i, boolean z) {
+        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.putInt(bytes.length);
+        allocate.put(bytes);
+        allocate.putInt(i);
+        allocate.put(z ? (byte) 1 : (byte) 0);
+        byte[] array = allocate.array();
+        byte[] bArr = new byte[12];
+        new SecureRandom().nextBytes(bArr);
+        byte[] bArr2 = (byte[]) ao2Var.f;
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(1, new SecretKeySpec(bArr2, "AES"), new GCMParameterSpec(128, bArr));
+        byte[] doFinal = cipher.doFinal(array);
+        byte[] bArr3 = new byte[doFinal.length + 28];
+        System.arraycopy((byte[]) ao2Var.b, 0, bArr3, 0, 16);
+        System.arraycopy(bArr, 0, bArr3, 16, 12);
+        System.arraycopy(doFinal, 0, bArr3, 28, doFinal.length);
+        return bArr3;
+    }
+
+    public static byte[] b(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length == 256) {
+            return byteArray;
+        }
+        if (byteArray.length == 257 && byteArray[0] == 0) {
+            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
+        }
+        if (byteArray.length >= 256) {
+            c9d.g(byteArray.length, "unexpected DH value size ");
+            return null;
+        }
+        byte[] bArr = new byte[256];
+        System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
+        return bArr;
+    }
+
+    public static String c(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b2 : bArr) {
+            sb.append(String.format("%02x", Byte.valueOf(b2)));
+        }
+        return sb.toString();
+    }
+
+    public static byte[] d(byte[]... bArr) {
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            for (byte[] bArr2 : bArr) {
+                messageDigest.update(bArr2);
+            }
+            return messageDigest.digest();
+        } catch (Exception e) {
+            bqb.f(e);
+            return null;
+        }
     }
 }

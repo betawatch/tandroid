@@ -1,66 +1,61 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class la implements od6 {
+    public final /* synthetic */ byte a;
+    public final mf9 b;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class la extends mre {
-    public final /* synthetic */ byte a = 0;
-    public ArrayList b;
-    public ArrayList c;
-
-    public la(ArrayList arrayList, ArrayList arrayList2) {
-        this.b = arrayList;
-        this.c = arrayList2;
+    public /* synthetic */ la(mf9 mf9Var, byte b) {
+        this.a = b;
+        this.b = mf9Var;
     }
 
-    @Override // mre
-    public final boolean a(int i, int i2) {
+    @Override // od6
+    public final void F(int i, int i2) {
         switch (this.a) {
             case 0:
-                ma maVar = (ma) this.b.get(i);
-                ma maVar2 = (ma) this.c.get(i2);
-                if (maVar.a != maVar2.a) {
-                    return false;
-                }
-                return maVar.a(maVar2);
+                this.b.q(i, i2);
+                break;
             default:
-                return true;
+                this.b.q(i, i2);
+                break;
         }
     }
 
-    @Override // mre
-    public final boolean b(int i, int i2) {
+    @Override // od6
+    public final void S(int i, int i2) {
         switch (this.a) {
             case 0:
-                ma maVar = (ma) this.b.get(i);
-                ma maVar2 = (ma) this.c.get(i2);
-                if (maVar.a == maVar2.a) {
-                    return maVar.equals(maVar2);
-                }
-                return false;
+                this.b.n(i, i2, null);
+                break;
             default:
-                c8c c8cVar = (c8c) this.b.get(i);
-                c8c c8cVar2 = (c8c) this.c.get(i2);
-                return c8cVar.a == c8cVar2.a && Objects.equals(c8cVar.b, c8cVar2.b);
+                this.b.n(i, i2, null);
+                break;
         }
     }
 
-    @Override // mre
-    public final int c() {
+    @Override // od6
+    public final void c(int i, int i2) {
         switch (this.a) {
+            case 0:
+                this.b.j(i, i2);
+                break;
+            default:
+                this.b.j(i, i2);
+                break;
         }
-        return this.c.size();
     }
 
-    @Override // mre
-    public final int d() {
+    @Override // od6
+    public final void q(int i, int i2) {
         switch (this.a) {
+            case 0:
+                this.b.p(i, i2);
+                break;
+            default:
+                this.b.p(i, i2);
+                break;
         }
-        return this.b.size();
-    }
-
-    public /* synthetic */ la() {
     }
 }

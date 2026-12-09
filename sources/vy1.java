@@ -1,35 +1,21 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class vy1 extends kb7 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class vy1 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ iua a;
+    public final /* synthetic */ zfa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vy1(Object obj, Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public vy1(iua iuaVar, zfa zfaVar) {
+        this.a = iuaVar;
+        this.b = zfaVar;
     }
 
-    @Override // kb7
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                break;
-            default:
-                b32 b32Var = (b32) obj;
-                d22 d22Var = b32Var.R1;
-                b32Var.W1 = j;
-                d22Var.setEffect(j);
-                break;
-        }
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        iua iuaVar = this.a;
+        iuaVar.post(new yo1(this, iuaVar, this.b, (byte) 10));
     }
 }

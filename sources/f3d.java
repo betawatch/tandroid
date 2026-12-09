@@ -1,97 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class f3d extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public c0d c;
-    public float d;
-    public float e;
-    public boolean f;
+public final /* synthetic */ class f3d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i3d b;
 
-    public f3d(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ul.p1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, n0f.c(16.0f, 16));
+    public /* synthetic */ f3d(i3d i3dVar, byte b) {
+        this.a = b;
+        this.b = i3dVar;
     }
 
-    public final void a() {
-        float height = (((getHeight() * 0.5f) - ul.M(19.0f)) * this.d) + ul.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - ul.M(8.0f));
-        imageView.setTranslationY(height - ul.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        c0d c0dVar = this.c;
-        if (c0dVar != null) {
-            c0dVar.setTranslationX(width - ul.M(20.0f));
-            this.c.setTranslationY(height - ul.M(20.0f));
-            this.c.setPivotX(ul.M(20.0f));
-            this.c.setPivotY(ul.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            this.c.setAlpha(this.f ? 0.0f : this.d);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        i3d i3dVar = this.b;
+        switch (b) {
+            case 0:
+                i3dVar.e0 = null;
+                break;
+            default:
+                i3dVar.getClass();
+                m41.b0(i3dVar).N(kh6.M0(2131745525, null), kh6.M0(2131751063, null)).j();
+                break;
         }
-    }
-
-    public final float b() {
-        return ((ul.M(7.0f) - ul.M(2.0f)) * this.d) + ul.M(2.0f);
-    }
-
-    public final float c() {
-        return ((ul.M(23.0f) - ul.M(16.0f)) * this.d) + ul.M(16.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, ul.M(16.0f), ul.M(16.0f));
-        c0d c0dVar = this.c;
-        if (c0dVar != null) {
-            c0dVar.layout(0, 0, ul.M(40.0f), ul.M(40.0f));
-        }
-        a();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(ul.M(16.0f), TLObject.FLAG_30);
-        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(ul.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(16.0f), TLObject.FLAG_30));
-        c0d c0dVar = this.c;
-        if (c0dVar != null) {
-            c0dVar.measure(View.MeasureSpec.makeMeasureSpec(ul.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ul.M(40.0f), TLObject.FLAG_30));
-        }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + pvb.z(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(ul.M(40.0f), i2));
     }
 }

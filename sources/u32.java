@@ -1,7 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public interface u32 {
-    void e(boolean z);
+public class u32 extends View implements fwb {
+    public final nua a;
+    public final Paint b;
+    public float c;
+    public fya d;
+    public final iwb e;
+
+    public u32(Context context, iwb iwbVar) {
+        super(context);
+        nua nuaVar = new nua(new t32((byte) 0), new t32((byte) 1));
+        nuaVar.c = 100.0f;
+        this.a = nuaVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = iwbVar;
+        paint.setColor(nwb.w0(nwb.Di, iwbVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            float height = getHeight();
+            Paint paint = this.b;
+            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        fya fyaVar = new fya(this, this.a);
+        gya gyaVar = new gya();
+        gyaVar.b(400.0f);
+        gyaVar.a(1.0f);
+        fyaVar.m = gyaVar;
+        this.d = fyaVar;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        fya fyaVar = this.d;
+        if (fyaVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        fyaVar.m.i = f * 100.0f;
+        fyaVar.h();
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            this.b.setColor(nwb.w0(nwb.Di, this.e));
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

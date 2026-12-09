@@ -1,47 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rfb implements sfb, w3d {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rfb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+    public final /* synthetic */ sfb b;
 
-    public /* synthetic */ rfb(File file, byte b) {
+    public /* synthetic */ rfb(sfb sfbVar, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = sfbVar;
     }
 
-    @Override // w3d
-    public final InputStream a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        File file = this.b;
+        sfb sfbVar = this.b;
         switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
+            case 0:
+                tfb tfbVar = sfbVar.v;
+                tfbVar.s = 0;
+                tfbVar.requestLayout();
+                ufb ufbVar = tfbVar.L;
+                ufbVar.L(ufbVar.getWidth(), ufbVar.getHeight());
+                ufbVar.requestLayout();
                 break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
+            case 1:
+                tfb tfbVar2 = sfbVar.v;
+                tfbVar2.s = 0;
+                tfbVar2.requestLayout();
+                ufb ufbVar2 = tfbVar2.L;
+                ufbVar2.L(ufbVar2.getWidth(), ufbVar2.getHeight());
+                ufbVar2.requestLayout();
+                break;
+            case 2:
+                sfbVar.v.post(new rfb(sfbVar, (byte) 3));
+                break;
+            default:
+                sfbVar.v.y = true;
                 break;
         }
-        return new FileInputStream(file);
-    }
-
-    @Override // sfb
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

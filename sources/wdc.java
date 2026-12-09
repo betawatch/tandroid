@@ -1,104 +1,104 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class wdc extends hg0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class wdc extends View {
+    public final ia9 a;
+    public final ho b;
+    public final Paint c;
+    public final Paint d;
+    public final e61 e;
+    public boolean f;
+    public final gn h;
 
-    @Override // hg0, s30
-    public final boolean a() {
-        return super.a() && this.n == 0;
+    public wdc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new e61(this);
+        t63 t63Var = t63.h;
+        this.h = new gn(this, 0L, 240L, t63Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.O(2.66f));
+        paint.setShadowLayer(bm.O(3.0f), 0.0f, bm.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        ia9 ia9Var = new ia9(R.raw.group_pip_delete_icon, bm.M(48.0f), bm.M(48.0f), true, null);
+        this.a = ia9Var;
+        ia9Var.N(this);
+        ia9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        ia9Var.h = true;
+        ia9Var.L(0);
+        ia9Var.F(true);
+        ia9Var.start();
+        ho hoVar = new ho(true, true, false);
+        this.b = hoVar;
+        hoVar.n(0.3f, 250L, t63Var);
+        hoVar.N = bm.q.x;
+        hoVar.w(bm.M(14.0f));
+        hoVar.u(-1);
+        hoVar.s(bm.O(1.33f), bm.M(1.0f), TLObject.FLAG_30);
+        hoVar.t(kh6.M0(2131743533, null), true, true);
+        hoVar.b = 17;
     }
 
-    @Override // hg0, s30
-    public final ByteBuffer b() {
-        int i;
-        if (super.a() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
-        }
-        return super.b();
-    }
-
-    @Override // s30
-    public final void d(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
+    public final void a(boolean z, boolean z2) {
+        this.e.c(z);
+        this.b.t(kh6.M0((z || z2) ? 2131743532 : 2131743533, null), true, true);
+        boolean z3 = z && !z2;
+        this.f = z3;
+        ia9 ia9Var = this.a;
+        if (z3) {
+            if (ia9Var.b0 > 34) {
+                ia9Var.J(0, false, false);
             }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int i3 = dkc.i(length, 0, this.n);
-            l.put(this.m, 0, i3);
-            int i4 = dkc.i(length - i3, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + i4);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i5 = i2 - i4;
-            int i6 = this.n - i3;
-            this.n = i6;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, i3, bArr, 0, i6);
-            byteBuffer.get(this.m, this.n, i5);
-            this.n += i5;
-            l.flip();
+            ia9Var.L(33);
+            ia9Var.start();
+        } else {
+            ia9Var.L(z2 ? 66 : 0);
+            ia9Var.start();
         }
+        invalidate();
     }
 
-    @Override // hg0, s30
-    public final long g(long j) {
-        return Math.max(0L, j - dkc.Z(this.b.a, this.j + this.i));
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = bm.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float d = (this.h.d(this.f) * bm.M(3.0f)) + M;
+        canvas.drawCircle(width, height, d, this.d);
+        canvas.drawCircle(width, height, d, this.c);
+        float M2 = bm.M(48.0f) / 2.0f;
+        ia9 ia9Var = this.a;
+        ia9Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        ia9Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        ho hoVar = this.b;
+        hoVar.setBounds(0, (int) (height + M + bm.M(7.0f)), width2, height2);
+        hoVar.draw(canvas);
     }
 
-    @Override // hg0
-    public final o30 h(o30 o30Var) {
-        if (!dkc.N(o30Var.c)) {
-            throw new r30(o30Var);
-        }
-        this.k = true;
-        return (this.i == 0 && this.j == 0) ? o30.e : o30Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, bm.M(120.0f));
     }
 
-    @Override // hg0
-    public final void i() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
-        }
-        this.n = 0;
-    }
-
-    @Override // hg0
-    public final void j() {
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += r0 / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override // hg0
-    public final void k() {
-        this.m = dkc.b;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

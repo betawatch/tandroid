@@ -1,17 +1,21 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class gh6 {
-    public long a;
-    public TLRPC.Message b;
-    public TLRPC.User c;
-    public TLRPC.Chat d;
-    public v45 e;
-    public v45 f;
-    public boolean g;
-    public ImageReceiver h;
+    public boolean a;
+    public long b;
+    public int c;
+    public int d;
+    public ArrayList e;
+
+    public final void a() {
+        ArrayList arrayList = this.e;
+        this.e = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((Runnable) arrayList.get(i)).run();
+        }
+    }
 }

@@ -1,33 +1,143 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
 public final class x8d {
-    public final ArrayList a = new ArrayList();
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final u63 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
+        }
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
+                        }
+                    }
                 }
-                this.a.remove(i3);
+                i = 2;
             }
+            i = 0;
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
+        u63 u63Var = new u63();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            k10.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            }
+            u63Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                u63Var.e = f3;
+                u63Var.f = z ? 1 : 0;
+                u63Var.g = this.g;
+                u63Var.h = f2;
+                u63Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    bqb.d(String.valueOf(i));
+                    return null;
+                }
+                u63Var.l = Math.min(f4, f2);
+                u63Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    u63Var.a = charSequence;
+                    u63Var.b = null;
+                }
+                return u63Var;
+            }
+            f3 = 1.0f;
+            u63Var.e = f3;
+            u63Var.f = z ? 1 : 0;
+            u63Var.g = this.g;
+            u63Var.h = f2;
+            u63Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            u63Var.l = Math.min(f42, f2);
+            u63Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return u63Var;
         }
-        return true;
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        u63Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
+        }
+        if (f == -3.4028235E38f) {
+        }
+        u63Var.e = f3;
+        u63Var.f = z2 ? 1 : 0;
+        u63Var.g = this.g;
+        u63Var.h = f2;
+        u63Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        u63Var.l = Math.min(f422, f2);
+        u63Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return u63Var;
     }
 }

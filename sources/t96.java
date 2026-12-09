@@ -2,20 +2,22 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class t96 extends m59 {
-    public final /* synthetic */ w96 p1;
+public final class t96 extends ps8 {
+    public final /* synthetic */ fa6 S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t96(w96 w96Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.p1 = w96Var;
+    public t96(fa6 fa6Var, Context context, iwb iwbVar) {
+        super(iwbVar, context, true);
+        this.S = fa6Var;
     }
 
-    @Override // qy0, android.app.Dialog, android.content.DialogInterface, dh0
-    public final void dismiss() {
-        super.dismiss();
-        this.p1.F = null;
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.S.W1) {
+            return;
+        }
+        super.invalidate();
     }
 }

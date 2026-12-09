@@ -1,16 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class ud4 extends ll0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+import java.util.ArrayList;
 
-    @Override // pn6
-    public final void a(vyd vydVar) {
-        vydVar.f(this);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ud4 {
+    public final qd4 a;
+    public final long c;
+    public long d;
+    public long e;
+    public long f;
+    public long g;
+    public boolean h;
+    public float j;
+    public float k;
+    public float m;
+    public float n;
+    public float o;
+    public long p;
+    public final /* synthetic */ vd4 q;
+    public final long b = vd4.g.nextLong();
+    public final ArrayList i = new ArrayList();
+    public float l = Float.MAX_VALUE;
+
+    public ud4(vd4 vd4Var, qd4 qd4Var, long j) {
+        this.q = vd4Var;
+        this.a = qd4Var;
+        this.p = j;
+        this.f = j;
+        this.c = j;
+        b(qd4Var, j);
+    }
+
+    public final void a(long j) {
+        long j2 = this.f;
+        if (j2 < 0 || this.h) {
+            return;
+        }
+        this.d = (j - j2) + this.d;
+        this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
+        this.f = j;
+    }
+
+    public final void b(qd4 qd4Var, long j) {
+        float f = qd4Var.g;
+        float f2 = qd4Var.f;
+        float f3 = this.m;
+        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
+            if (j - this.p >= 300) {
+                this.i.add(new float[]{this.l, f3});
+            }
+            this.l = Float.MAX_VALUE;
+            this.m = 0.0f;
+            this.p = j;
+        }
+        float f4 = this.l;
+        this.n = f2;
+        this.l = Math.min(f4, f2);
+        float f5 = this.m;
+        this.o = f;
+        this.m = Math.max(f5, f);
+        this.j = qd4Var.h;
+        this.k = qd4Var.i;
     }
 }

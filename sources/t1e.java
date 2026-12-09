@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
 /* loaded from: classes.dex */
-public final class t1e implements nx7 {
-    public static final t1e a = new t1e();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+public final class t1e extends p0e {
+    @Override // p0e
+    public final void a(long j, Object obj) {
+        ((cod) ((jyd) qde.l(j, obj))).a = false;
     }
 
-    @Override // t54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // p0e
+    public final void b(swd swdVar, swd swdVar2, long j) {
+        jyd jydVar = (jyd) qde.l(j, swdVar);
+        jyd jydVar2 = (jyd) qde.l(j, swdVar2);
+        int size = jydVar.size();
+        int size2 = jydVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((cod) jydVar).a) {
+                jydVar = jydVar.f(size2 + size);
+            }
+            jydVar.addAll(jydVar2);
         }
-        throw null;
+        if (size > 0) {
+            jydVar2 = jydVar;
+        }
+        qde.d(j, swdVar, jydVar2);
     }
 }

@@ -1,44 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class kfb extends xfc {
-    public static final /* synthetic */ int c = 0;
-    public ss2 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class kfb extends FrameLayout {
+    public ie8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final /* synthetic */ pkb e;
 
-    static {
-        xfc.h(new kfb());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kfb(pkb pkbVar, Context context) {
+        super(context);
+        this.e = pkbVar;
     }
 
-    @Override // xfc
-    public final void a(ce9 ce9Var, View view, yfc yfcVar) {
-        ((sqa) view).l(yfcVar != null && yfcVar.h, false);
-    }
-
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        sqa sqaVar = (sqa) view;
-        sqaVar.k(yfcVar.w, (k97) yfcVar.H, false);
-        sqaVar.i(yfcVar.e, false);
-        sqaVar.l(yfcVar.h, false);
-    }
-
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        if (this.b == null) {
-            this.b = new ss2(context, nvbVar);
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
         }
-        sqa sqaVar = new sqa(context, this.b, i);
-        sqaVar.x0 = true;
-        sqaVar.e0 = true;
-        return sqaVar;
     }
 
-    @Override // xfc
-    public final boolean e(yfc yfcVar, yfc yfcVar2) {
-        return yfcVar.r == yfcVar2.r && yfcVar.e == yfcVar2.e && yfcVar.C == yfcVar2.C;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            super.dispatchDraw(canvas);
+        }
     }
 }

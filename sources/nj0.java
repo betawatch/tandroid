@@ -1,29 +1,49 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class nj0 extends gq5 {
-    public final byte[] b;
+public final class nj0 {
+    public byte a;
+    public Object b;
 
-    public nj0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nj0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final String a(dlf dlfVar) {
+        iwd iwdVar = (iwd) this.b;
+        byte b = this.a;
+        try {
+            if (iwdVar.E == null) {
+                throw null;
+            }
+            ynd yndVar = iwdVar.E;
+            String packageName = iwdVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            rvd rvdVar = new rvd(dlfVar);
+            cnd cndVar = (cnd) yndVar;
+            Parcel X = cndVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = and.a;
+            X.writeStrongBinder(rvdVar);
+            try {
+                cndVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
+            }
+        } catch (Exception e) {
+            iwdVar.F(95, 28, nxd.p);
+            tud.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            dlfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        if (obj == null || nj0.class != obj.getClass()) {
-            return false;
-        }
-        nj0 nj0Var = (nj0) obj;
-        return this.a.equals(nj0Var.a) && Arrays.equals(this.b, nj0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + gu2.i(527, 31, this.a);
     }
 }

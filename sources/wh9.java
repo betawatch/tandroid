@@ -1,9 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface wh9 {
-    void a();
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
 
-    void h(xh9 xh9Var);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class wh9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
+
+    public wh9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
+    }
+
+    public static RemoteInput[] a(wh9[] wh9VarArr) {
+        if (wh9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[wh9VarArr.length];
+        for (int i = 0; i < wh9VarArr.length; i++) {
+            wh9 wh9Var = wh9VarArr[i];
+            wh9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(wh9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(wh9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = wh9Var.c.iterator();
+                while (it.hasNext()) {
+                    r10.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                td.t(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
+    }
 }

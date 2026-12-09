@@ -1,171 +1,93 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
 import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hb8 implements NativeLifecycleLock.NativePointerRunnable, td, vx4, gkc, mua, OnCompleteListener, wf3, lkc, ly4, Vector.TLDeserializer, lw9 {
-    public final /* synthetic */ byte a;
+public final class hb8 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final r25 e;
+    public final lf0 f;
+    public final v25 h;
+    public TLRPC.Document n;
 
-    public /* synthetic */ hb8(byte b) {
-        this.a = b;
-    }
-
-    public static /* synthetic */ void i() {
-        throw new IllegalArgumentException();
-    }
-
-    public static /* synthetic */ void k(Object obj, Object obj2, String str) {
-        throw new ur2(str + obj + obj2);
-    }
-
-    @Override // lw9
-    public final void a(int i) {
-        switch (this.a) {
-            case 28:
-                eqd.c.b(i == 0 ? hw9.b : hw9.c);
-                break;
-            default:
-                eqd.d.b(dw9.values()[i]);
-                break;
-        }
-    }
-
-    @Override // vx4
-    public final void b(Object obj, tx4 tx4Var, int[] iArr) {
-        le8 le8Var = (le8) obj;
-        wp wpVar = le8Var.e;
-        if (wpVar.q(tx4Var, new he8(le8Var, (byte) 1)) || le8Var.d == null) {
-            byte b = le8Var.E;
-            le8Var.d = (b == 1 || b == 2 || b == 10 || !le8Var.F) ? (ArrayList) wpVar.e : (ArrayList) wpVar.d;
-            FrameLayout frameLayout = le8Var.w;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(8);
-            }
-            ce9 ce9Var = le8Var.r;
-            if (ce9Var != null && ce9Var.getEmptyView() == null) {
-                le8Var.r.setEmptyView(le8Var.x);
-            }
-            v30 v30Var = le8Var.s;
-            if (v30Var != null) {
-                v30Var.f();
-            }
-            le8Var.h = false;
-        }
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // gkc
-    public final Object f(Integer num, Object obj) {
-        return num.intValue() == 0 ? c7b.b1(false, fg6.H(',', "Stars", ((Integer) obj).intValue()), 0.66f, null) : fg6.E(r4.intValue(), ',');
-    }
-
-    @Override // wf3
-    public final void g(v39 v39Var) {
-        v39Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // lkc
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.FALSE;
-    }
-
-    @Override // mua
-    public final void j(int i) {
-        fma.W0 = i;
-        fma.x();
-    }
-
-    @Override // ly4
-    public final Object l(Object obj) {
-        int i = ok9.b2;
-        return 0;
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        fma.i = SystemClock.elapsedRealtime();
-        if (task.isSuccessful()) {
-            String str = (String) task.getResult();
-            if (TextUtils.isEmpty(str)) {
-                return;
-            }
-            PushListenerController.sendRegistrationToServer(2, str);
+    public hb8(iwb iwbVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        r25 r25Var = new r25(frameLayout, iwbVar, false);
+        this.e = r25Var;
+        frameLayout.setBackground(r25Var);
+        addView(frameLayout, k1f.e(-1, -1, dv7.D1));
+        w7f.b(frameLayout, 0.025f, 1.25f);
+        lf0 lf0Var = new lf0(context);
+        this.f = lf0Var;
+        frameLayout.addView(lf0Var, k1f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (!z) {
+            this.h = null;
             return;
         }
-        if (j21.a) {
-            if4.b("Failed to get regid");
+        v25 v25Var = new v25(context);
+        this.h = v25Var;
+        addView(v25Var, k1f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+    }
+
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i2;
+        int i3;
+        this.a = tL_starGiftUnique.id;
+        if (i % 3 == 1) {
+            i3 = bm.M(4.0f);
+            i2 = bm.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
         }
-        fma.g = "__FIREBASE_FAILED__";
-        PushListenerController.sendRegistrationToServer(2, null);
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        r25 r25Var = this.e;
+        r25Var.e(stargiftattributebackdrop);
+        r25Var.f(this.c);
     }
 
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        switch (this.a) {
-            case 1:
-                wdVar.dismiss();
-                break;
-            case 2:
-                wdVar.dismiss();
-                break;
-            case 3:
-            case 7:
-            case 8:
-            default:
-                wdVar.dismiss();
-                break;
-            case 4:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                break;
-            case 5:
-                wdVar.dismiss();
-                break;
-            case 6:
-                wdVar.dismiss();
-                break;
-            case 9:
-                RectF rectF = ProfileActivity.s7;
-                wdVar.dismiss();
-                break;
-            case 10:
-                wdVar.dismiss();
-                break;
+    public final void b(boolean z, boolean z2) {
+        this.e.g(z, z2);
+        float f = z ? 0.9f : 1.0f;
+        lf0 lf0Var = this.f;
+        if (z2) {
+            lf0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        lf0Var.animate().cancel();
+        lf0Var.setScaleX(f);
+        lf0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        lf0 lf0Var = this.f;
+        if (document == null) {
+            lf0Var.c();
+            this.n = null;
+        } else {
+            if (this.n == document) {
+                return;
+            }
+            this.n = document;
+            TLRPC.PhotoSize x = hf4.x(document.thumbs, bm.M(100.0f), false, null, false);
+            lf0Var.k(ws5.b(document), "100_100", ws5.c(x, document), "100_100", vr3.f(document, nwb.a7, 0.3f, null), starGift);
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    public /* synthetic */ hb8(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override // mua
-    public final void n() {
+    public long getGiftId() {
+        return this.a;
     }
 }

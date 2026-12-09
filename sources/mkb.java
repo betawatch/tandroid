@@ -1,52 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class mkb {
-    public p9c b;
-    public ka4 c;
-    public zx7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final xx7 a = new xx7();
-    public xp4 j = new xp4((byte) 28);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class mkb implements a31 {
+    public final float[] a = new float[2];
+    public final /* synthetic */ nkb b;
 
-    public void a(long j) {
-        this.g = j;
+    public mkb(nkb nkbVar) {
+        this.b = nkbVar;
     }
 
-    public long b(r48 r48Var) {
-        byte[] bArr = r48Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
-        }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            r48Var.O(4);
-            r48Var.I();
-        }
-        int b = eue.b(i, r48Var);
-        r48Var.N(0);
-        return b;
+    @Override // a31
+    public final boolean a() {
+        return true;
     }
 
-    public abstract boolean c(r48 r48Var, long j, xp4 xp4Var);
+    @Override // a31
+    public final boolean d() {
+        return true;
+    }
 
-    public void d(boolean z) {
-        if (z) {
-            this.j = new xp4((byte) 28);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
+    @Override // a31
+    public final int e(int i) {
+        zkb zkbVar = this.b.i0;
+        ie8 w = zkbVar.w();
+        if (w == null) {
+            return 0;
         }
-        this.e = -1L;
-        this.g = 0L;
+        od8 od8Var = w.C0;
+        nkb nkbVar = zkbVar.s;
+        float[] fArr = this.a;
+        bm.s1(od8Var, nkbVar, fArr);
+        return (int) (r3.getMeasuredHeight() - (fArr[1] + od8Var.getMeasuredHeight()));
+    }
+
+    @Override // a31
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // a31
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override // a31
+    public final void b(float f) {
+    }
+
+    @Override // a31
+    public final void c(e41 e41Var) {
+    }
+
+    @Override // a31
+    public final void g(e41 e41Var) {
     }
 }

@@ -1,43 +1,21 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xy0 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ mkc b;
-    public final /* synthetic */ boolean[] c;
+public final class xy0 extends View {
+    public int a;
 
-    public /* synthetic */ xy0(mkc mkcVar, boolean[] zArr) {
-        this.b = mkcVar;
-        this.c = zArr;
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.c;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    mkcVar.a(Boolean.FALSE);
-                    zArr[0] = true;
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    mkcVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ xy0(boolean[] zArr, mkc mkcVar) {
-        this.c = zArr;
-        this.b = mkcVar;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 }

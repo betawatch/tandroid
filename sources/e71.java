@@ -1,39 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.io.File;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e71 implements w16 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h71 b;
-    public final /* synthetic */ y61 c;
+public class e71 {
+    public final File a;
+    public int b = -1;
+    public int c = 2;
+    public boolean d;
 
-    public /* synthetic */ e71(h71 h71Var, y61 y61Var, byte b) {
-        this.a = b;
-        this.b = h71Var;
-        this.c = y61Var;
-    }
-
-    @Override // w16
-    public final void a(int i) {
-        byte b = this.a;
-        y61 y61Var = this.c;
-        h71 h71Var = this.b;
-        switch (b) {
-            case 0:
-                y61Var.b = i;
-                h71Var.getMessagesController().k4.h(h71Var.e, h71Var.d);
-                ul.X3(h71Var.b);
-                break;
-            default:
-                if (i == 4) {
-                    h71Var.d.remove(y61Var);
-                    h71Var.Z();
-                } else {
-                    y61Var.b = i;
-                    ul.X3(h71Var.b);
-                }
-                h71Var.getMessagesController().k4.h(h71Var.e, h71Var.d);
-                break;
-        }
+    public e71(File file) {
+        this.a = file;
     }
 }

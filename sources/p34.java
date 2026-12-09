@@ -1,34 +1,68 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class p34 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+public final class p34 extends FrameLayout implements fwb {
+    public int a;
+    public boolean b;
+    public final FrameLayout c;
+    public final /* synthetic */ a54 d;
 
-    public p34(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p34(a54 a54Var, Context context) {
+        super(context);
+        this.d = a54Var;
+        kxb kxbVar = lxb.a;
+        io ioVar = new io(getContext(), false, false, false);
+        ioVar.b(0.3f, 250L, t63.h);
+        ioVar.setTextSize(bm.M(14.0f));
+        ioVar.setTypeface(bm.o());
+        int i = nwb.Hi;
+        iwb iwbVar = a54Var.a2;
+        lxb.U(ioVar, i, iwbVar);
+        ioVar.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.c = frameLayout;
+        frameLayout.setBackground(ewb.e(a54Var.y(nwb.Di), 8.0f));
+        frameLayout.addView(ioVar, k1f.e(-1, -2, 17));
+        addView(frameLayout, k1f.c(-1.0f, -1));
+        ps8 ps8Var = new ps8(iwbVar, getContext(), false);
+        ps8Var.setIcon(R.raw.unlock_icon);
+        addView(ps8Var, k1f.c(-1.0f, -1));
     }
 
-    public p34(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(6.0f), bm.M(11.0f), bm.M(6.0f), bm.M(11.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), TLObject.FLAG_30));
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            int y = this.d.y(nwb.Di);
+            FrameLayout frameLayout = this.c;
+            if (frameLayout != null && (y != this.a || this.b != nwb.I.o())) {
+                this.b = nwb.I.o();
+                this.a = y;
+                nwb.H1(frameLayout.getBackground(), y, false);
+                nwb.H1(frameLayout.getBackground(), ewb.b(y), true);
+                frameLayout.invalidate();
+            }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

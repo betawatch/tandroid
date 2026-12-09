@@ -1,348 +1,309 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.StickersActivity;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class b4a extends Drawable {
+    public final Paint b;
+    public boolean f;
+    public byte j;
+    public boolean m;
+    public px6 o;
+    public float p;
+    public float q;
+    public float r;
+    public int a = dv7.d4;
+    private Path c = new Path();
+    public final RectF d = new RectF();
+    public long e = -1;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public final float[] i = new float[2];
+    public byte k = 0;
+    public boolean l = false;
+    public final gn n = new gn(1.0f, new ku9(this, 12), 0, 350, t63.h);
 
-    public /* synthetic */ b4a(qla qlaVar, TLObject tLObject, Context context) {
-        this.a = (byte) 17;
-        this.b = qlaVar;
-        this.c = tLObject;
+    public b4a() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(bm.M(1.333f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b;
-        TLRPC.Chat M0;
-        byte b2 = 25;
-        byte b3 = 4;
-        byte b4 = 3;
-        boolean z = false;
-        z = false;
-        switch (this.a) {
-            case 0:
-                j4a j4aVar = (j4a) this.b;
-                xl3 xl3Var = (xl3) this.c;
-                j4aVar.S();
-                h41.b0(xl3Var).c(fg6.M0(2131754481, null)).j();
-                break;
-            case 1:
-                z4a z4aVar = (z4a) this.b;
-                TLRPC.Message message2 = (TLRPC.Message) this.c;
-                message2.send_state = 2;
-                z4aVar.getNotificationCenter().k(23, Integer.valueOf(message2.id));
-                z4aVar.getSendMessagesHelper().c0(message2.id);
-                z4aVar.getSendMessagesHelper().h0(message2.id, false);
-                break;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.b;
-                xj8 xj8Var = (xj8) this.c;
-                secretMediaViewer.L = false;
-                xj8Var.a.v0(false, true);
-                break;
-            case 3:
-                ((SecretMediaViewer) ((xp4) this.b).c).i((File) this.c);
-                break;
-            case 4:
-                ((v5a) this.b).sendAccessibilityEvent((View) this.c, 4);
-                break;
-            case 5:
-                r8a r8aVar = (r8a) this.b;
-                e eVar = (e) this.c;
-                r8aVar.v(null, false, false);
-                eVar.presentFragment(new StickersActivity(5, r8aVar.M0));
-                g8a g8aVar = r8aVar.V1;
-                if (g8aVar != null) {
-                    g8aVar.run();
-                    break;
+    public final void a(int i) {
+        Paint paint = this.b;
+        paint.setColor(i);
+        this.a = paint.getAlpha();
+        paint.setAlpha(dv7.d4);
+    }
+
+    public final void b(int i) {
+        c(i, true, false);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, boolean z, boolean z2) {
+        if (this.k == i) {
+            if (i != 2) {
+                bm.r(this.o);
+                this.o = null;
+                return;
+            }
+            return;
+        }
+        if (!z2 && i == 2) {
+            if (this.o == null) {
+                px6 px6Var = new px6(this, i, z);
+                this.o = px6Var;
+                bm.g3(px6Var, 65L);
+                return;
+            }
+            return;
+        }
+        px6 px6Var2 = this.o;
+        if (px6Var2 != null) {
+            bm.r(px6Var2);
+        }
+        gn gnVar = this.n;
+        boolean z3 = false;
+        if (gnVar.c < 1.0f && z) {
+            c(this.k, false, false);
+        }
+        if (i == 2) {
+            this.g = 180.0f;
+            this.e = -1L;
+        } else if (this.k == 2) {
+            if (i == 0) {
+                this.h = -45.0f;
+            } else {
+                this.h = 0.0f;
+            }
+        }
+        if (z) {
+            byte b = this.k;
+            this.j = b;
+            this.k = i;
+            if (b == 2 && i != 2) {
+                z3 = true;
+            }
+            this.l = z3;
+            gnVar.e(true, 0.0f);
+        } else {
+            this.k = i;
+            this.j = i;
+            this.l = false;
+            gnVar.e(true, 1.0f);
+        }
+        invalidateSelf();
+    }
+
+    public final float d(float f) {
+        return j07.B(0.5f, f, this.p, this.q);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r19v0 */
+    /* JADX WARN: Type inference failed for: r19v1 */
+    /* JADX WARN: Type inference failed for: r19v3 */
+    /* JADX WARN: Type inference failed for: r19v4 */
+    /* JADX WARN: Type inference failed for: r23v0 */
+    /* JADX WARN: Type inference failed for: r23v1 */
+    /* JADX WARN: Type inference failed for: r23v2 */
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        ?? r19;
+        float f;
+        ?? r23;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        boolean z;
+        Rect bounds = getBounds();
+        this.p = Math.min(bounds.width(), bounds.height());
+        this.q = bounds.centerX();
+        this.r = bounds.centerY();
+        int i = this.a;
+        if (i < 255) {
+            float f6 = bounds.left;
+            float f7 = bounds.top;
+            float f8 = bounds.right;
+            float f9 = bounds.bottom;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(f6, f7, f8, f9, i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float e = this.n.e(false, this.l ? 0.0f : 1.0f);
+        byte b = this.k;
+        byte b2 = this.j;
+        float f10 = b == 0 ? b2 == 0 ? 1.0f : e : b2 == 0 ? 1.0f - e : 0.0f;
+        float f11 = b == 1 ? b2 == 1 ? 1.0f : e : b2 == 1 ? 1.0f - e : 0.0f;
+        float f12 = b == 2 ? b2 == 2 ? 1.0f : e : b2 == 2 ? 1.0f - e : 0.0f;
+        Paint paint = this.b;
+        if (f10 > 0.0f) {
+            boolean z2 = true;
+            float U1 = bm.U1(d(0.25f), d(0.444f), f10);
+            float U12 = bm.U1(e(0.5f), e(0.444f), f10);
+            float U13 = bm.U1(0.0f, this.p * 0.208f, f10);
+            r19 = z2;
+            if (U13 >= this.p * 0.075f) {
+                canvas2.drawCircle(U1, U12, U13, paint);
+                r19 = z2;
+            }
+        } else {
+            r19 = 1;
+        }
+        if (f10 > 0.0f || f11 > 0.0f) {
+            canvas2.save();
+            f = 45.0f;
+            canvas2.rotate(f10 * 45.0f, this.q, this.r);
+            float d = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.7638f) * f11) + (d(0.914f) * f10);
+            float e2 = e(0.5f);
+            r23 = 0;
+            float d2 = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.2409f) * f11) + (d(0.658f) * f10);
+            float e3 = e(0.5f);
+            if (n2f.a(d, e2, d2, e3) <= this.p * 0.075f) {
+                f2 = f12;
+                f3 = 0.0f;
+                f4 = 0.5f;
+                f5 = 0.25f;
+            } else {
+                f2 = f12;
+                f3 = 0.0f;
+                f4 = 0.5f;
+                f5 = 0.25f;
+                canvas2.drawLine(d, e2, d2, e3, paint);
+            }
+            canvas2.restore();
+        } else {
+            f = 45.0f;
+            f3 = 0.0f;
+            r23 = 0;
+            f5 = 0.25f;
+            f2 = f12;
+            f4 = 0.5f;
+        }
+        if (f11 > f3) {
+            float U14 = this.j == 2 ? bm.U1(d(0.75f), d(0.2409f), f11) : d(0.2409f);
+            canvas2.save();
+            canvas2.rotate(f10 * f, this.q, this.r);
+            float d3 = (d(0.2452f) * f11) + U14;
+            float U15 = bm.U1(e(f4), e(f5), f11);
+            float e4 = e(f4);
+            float d4 = (d(0.2452f) * f11) + U14;
+            float U16 = bm.U1(e(f4), e(0.75f), f11);
+            if (Math.max(n2f.a(d3, U15, U14, e4), n2f.a(d4, U16, U14, e4)) > this.p * 0.075f) {
+                this.c.rewind();
+                this.c.moveTo(d3, U15);
+                this.c.lineTo(U14, e4);
+                this.c.lineTo(d4, U16);
+                canvas2.drawPath(this.c, paint);
+            }
+            canvas2.restore();
+        }
+        if (f2 > f3) {
+            long j = this.e;
+            if (j < 0 && f2 > 0.8f) {
+                j = System.currentTimeMillis();
+                this.e = j;
+                this.m = this.l;
+            }
+            if (j > 0) {
+                float[] fArr = this.i;
+                bk2.a((System.currentTimeMillis() - this.e) % 5400.0f, fArr);
+                float f13 = fArr[r23];
+                float f14 = fArr[r19];
+                if (this.k != 2 && !this.l) {
+                    float max = Math.max(f3, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
+                    f14 = Math.min(f14, this.h + max);
+                    f13 = bm.U1(f14, Math.min(f13, max + this.h), f2);
                 }
-                break;
-            case 6:
-                v8a v8aVar = (v8a) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                ArrayList arrayList = v8aVar.T1;
-                v8aVar.l2 = false;
-                v8aVar.k2 = false;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    qh7.s1(v8aVar.a).k4(messages_messages.users, false);
-                    qh7.s1(v8aVar.a).d4(messages_messages.chats, false);
-                    ArrayList<TLRPC.Message> arrayList2 = messages_messages.messages;
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        TLRPC.Message message3 = arrayList2.get(i);
-                        i++;
-                        arrayList.add(new k97(v8aVar.a, message3, false, true));
-                    }
-                    if ((messages_messages instanceof TLRPC.TL_messages_messagesSlice) && arrayList.size() < messages_messages.count) {
-                        z = true;
-                    }
-                    v8aVar.j2 = z;
-                    v8aVar.i2 = messages_messages.next_rate;
+                float f15 = this.h;
+                float f16 = this.g;
+                float f17 = f16 + f13;
+                float f18 = f16 + f14;
+                float f19 = f17 % 360.0f;
+                if (f19 < 0.0f) {
+                    f19 += 360.0f;
+                }
+                float f20 = f18 % 360.0f;
+                if (f20 < 0.0f) {
+                    f20 += 360.0f;
+                }
+                boolean z3 = (f19 <= f20 ? f15 < f19 || f15 > f20 : f15 < f19 && f15 > f20) ? r23 : r19;
+                boolean z4 = this.l;
+                if (z4 && !this.m) {
+                    this.m = z4;
+                    this.f = z3;
+                }
+                boolean z5 = this.f;
+                if (!z5 || z3) {
+                    z = r23;
                 } else {
-                    v8aVar.j2 = false;
-                    v8aVar.i2 = 0;
+                    z = r23;
+                    this.f = z;
+                    z5 = z;
                 }
-                v8aVar.f2.O(true);
-                break;
-            case 7:
-                v8a v8aVar2 = (v8a) this.b;
-                ArrayList arrayList3 = (ArrayList) this.c;
-                v8aVar2.A2 = false;
-                v8aVar2.S1.addAll(arrayList3);
-                v8aVar2.f2.O(true);
-                break;
-            case 8:
-                paa paaVar = (paa) this.b;
-                String str = (String) this.c;
-                paaVar.f = null;
-                cba cbaVar = paaVar.h;
-                cbaVar.R = false;
-                cbaVar.P.c = str.toLowerCase();
-                cbaVar.e();
-                break;
-            case 9:
-                vea veaVar = (vea) this.b;
-                TLRPC.TL_updateShortSentMessage tL_updateShortSentMessage = (TLRPC.TL_updateShortSentMessage) this.c;
-                veaVar.getMessagesController().X3(tL_updateShortSentMessage.pts, tL_updateShortSentMessage.date, tL_updateShortSentMessage.pts_count);
-                break;
-            case 10:
-                vea veaVar2 = (vea) this.b;
-                k97 k97Var = (k97) this.c;
-                if (k97Var != null && (message = k97Var.k) != null) {
-                    message.reqId = 0;
-                    if (message.send_state == 3) {
-                        message.send_state = 0;
-                        veaVar2.getNotificationCenter().k(52, Long.valueOf(k97.B0(k97Var.k)), xg4.t(k97Var));
-                        break;
-                    }
+                if (z4 && z3 && !z5) {
+                    this.l = z;
                 }
-                break;
-            case 11:
-                kea keaVar = (kea) this.b;
-                String str2 = (String) this.c;
-                mea meaVar = keaVar.b;
-                HashSet hashSet = meaVar.c;
-                hashSet.remove(str2);
-                vea veaVar3 = meaVar.q;
-                veaVar3.getNotificationCenter().k(yt7.x1, Long.valueOf(meaVar.j));
-                if (hashSet.isEmpty()) {
-                    TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport = new TLRPC.TL_messages_startHistoryImport();
-                    tL_messages_startHistoryImport.peer = meaVar.g;
-                    tL_messages_startHistoryImport.import_id = meaVar.k;
-                    veaVar3.getConnectionsManager().sendRequest(tL_messages_startHistoryImport, new lea(meaVar, tL_messages_startHistoryImport));
-                    break;
-                }
-                break;
-            case 12:
-                qea qeaVar = (qea) this.b;
-                String str3 = (String) this.c;
-                HashMap hashMap = qeaVar.a;
-                hashMap.remove(str3);
-                qeaVar.o.getNotificationCenter().k(yt7.y1, qeaVar.e);
-                if (hashMap.isEmpty()) {
-                    qeaVar.b();
-                    break;
-                }
-                break;
-            case 13:
-                ffa ffaVar = (ffa) this.b;
-                gw1 gw1Var = (gw1) this.c;
-                if (gw1Var != null) {
-                    gw1Var.presentFragment(new PremiumPreviewFragment(0, "select_sender"));
-                    ffaVar.dismiss();
-                    break;
-                }
-                break;
-            case 14:
-                ((WindowManager) this.c).removeView(((ffa) this.b).C);
-                break;
-            case 15:
-                yia yiaVar = (yia) this.b;
-                ul.g((String) this.c);
-                h41.b0(yiaVar).k(false).j();
-                break;
-            case 16:
-                ((yia) this.b).g0((TLRPC.TL_attachMenuBot) this.c);
-                break;
-            case 17:
-                qla qlaVar = (qla) this.b;
-                TLObject tLObject2 = (TLObject) this.c;
-                if (tLObject2 != null) {
-                    qlaVar.b2 = (TLRPC.TL_exportedMessageLink) tLObject2;
-                    qlaVar.Q0();
-                    if (qlaVar.d2) {
-                        qlaVar.A0();
-                    }
-                }
-                qlaVar.c2 = false;
-                break;
-            case 18:
-                jpa jpaVar = (jpa) this.b;
-                gy8 gy8Var = (gy8) this.c;
-                jpaVar.G = null;
-                jpaVar.H = null;
-                gy8Var.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(220L).setListener(new g59((Object) gy8Var, (byte) 18)).start();
-                break;
-            case 19:
-                o4b o4bVar = (o4b) this.b;
-                Runnable[] runnableArr = (Runnable[]) this.c;
-                o4bVar.e = !o4bVar.e;
-                runnableArr[0].run();
-                o4bVar.k(true);
-                break;
-            case 20:
-                oqa oqaVar = (oqa) this.b;
-                pdb pdbVar = (pdb) this.c;
-                pna pnaVar = oqaVar.c0;
-                if (pnaVar != null) {
-                    int i2 = pdbVar.a;
-                    pnaVar.b.e(i2, pnaVar.d.i(i2));
-                    break;
-                }
-                break;
-            case 21:
-                h41.b0(((apa) this.b).f.y1).Q(R.raw.contact_check, 36, fg6.a0(null, null, 2131742336, ((TLRPC.Chat) this.c).title)).k(true);
-                break;
-            case 22:
-                kpa kpaVar = (kpa) this.b;
-                String str4 = (String) this.c;
-                if (!kpaVar.w.w1[kpaVar.r].a.isEmpty() && ((b = kpaVar.r) == 1 || b == 4)) {
-                    k97 k97Var2 = (k97) f10.g(1, kpaVar.w.w1[b].a);
-                    int f1 = k97Var2.f1();
-                    long B0 = k97.B0(k97Var2.k);
-                    oqa oqaVar2 = kpaVar.w;
-                    kpaVar.F(f1, B0, oqaVar2.m1 == oqaVar2.y1.getUserConfig().e() ? k97Var2.Q1() : 0L, str4);
-                } else if (kpaVar.r == 3) {
-                    oqa oqaVar3 = kpaVar.w;
-                    kpaVar.F(0, oqaVar3.m1, oqaVar3.G, str4);
-                }
-                byte b5 = kpaVar.r;
-                if (b5 == 1 || b5 == 4) {
-                    ArrayList arrayList4 = new ArrayList(kpaVar.w.w1[kpaVar.r].a);
-                    kpaVar.s++;
-                    Utilities.g.b(new et9(kpaVar, str4, arrayList4, b2));
-                    break;
-                }
-                break;
-            case 23:
-                kpa kpaVar2 = (kpa) this.b;
-                ArrayList arrayList5 = (ArrayList) this.c;
-                oqa oqaVar4 = kpaVar2.w;
-                boolean z2 = oqaVar4.Y0;
-                jpa[] jpaVarArr = oqaVar4.n0;
-                if (z2) {
-                    kpaVar2.s--;
-                    int b6 = kpaVar2.b();
-                    kpaVar2.d = arrayList5;
-                    int b7 = kpaVar2.b();
-                    if (kpaVar2.s == 0 || b7 != 0) {
-                        oqaVar4.E1(false);
-                    }
-                    for (int i3 = 0; i3 < jpaVarArr.length; i3++) {
-                        jpa jpaVar2 = jpaVarArr[i3];
-                        if (jpaVar2.F == kpaVar2.r) {
-                            if (kpaVar2.s == 0 && b7 == 0) {
-                                jpaVar2.w.d.setText(fg6.M0(2131747846, "NoResult"));
-                                jpaVarArr[i3].w.f.setVisibility(8);
-                                jpaVarArr[i3].w.e(false, true);
-                            } else if (b6 == 0) {
-                                oqaVar4.j(jpaVar2.h, 0, null);
-                            }
-                        }
-                    }
-                    kpaVar2.f();
-                    break;
-                }
-                break;
-            case 24:
-                rsa rsaVar = (rsa) this.b;
-                rsaVar.b = ((TL_account.updateSimBindState) this.c).state;
-                rsaVar.c = (int) (System.currentTimeMillis() / 1000);
-                break;
-            case 25:
-                iwa iwaVar = (iwa) this.b;
-                DictationAsr.p0(iwaVar.a, (String) this.c);
-                iwaVar.e();
-                break;
-            case 26:
-                jwa jwaVar = (jwa) this.b;
-                iwa iwaVar2 = (iwa) this.c;
-                View view = iwaVar2.k0;
-                View view2 = jwaVar.fragmentView;
-                if ((view2 instanceof ViewGroup) && view != null) {
-                    ViewGroup viewGroup = (ViewGroup) view2;
-                    xz4 xz4Var = new xz4(jwaVar.getParentActivity(), view, jwaVar.getResourceProvider(), new rqa(jwaVar, b4));
-                    xz4Var.M = ul.M(220.0f);
-                    xz4Var.n = ul.M(292.0f);
-                    xz4Var.L = 0;
-                    xz4Var.b0 = true;
-                    int w0 = svb.w0(svb.G6, jwaVar.getResourceProvider());
-                    String v0 = DictationAsr.v0(iwaVar2.h, iwaVar2.a);
-                    for (String str5 : iwaVar2.j0) {
-                        xz4Var.a(new m7(jwaVar.getParentActivity(), ip3.R(str5), null, w0, str5.equals(v0)), 44, new b4a(iwaVar2, str5, b2));
-                    }
-                    xz4Var.setFocusableInTouchMode(true);
-                    xz4Var.setOnKeyListener(new iz1(xz4Var, b3));
-                    viewGroup.addView(xz4Var, new FrameLayout.LayoutParams(-1, -1));
-                    xz4Var.requestFocus();
-                    xz4Var.g();
-                    break;
-                }
-                break;
-            case 27:
-                e eVar2 = (e) this.b;
-                new gya(eVar2.getContext(), eVar2.getCurrentAccount(), eVar2.getResourceProvider(), (y0) this.c).show();
-                break;
-            case 28:
-                Runnable[] runnableArr2 = (Runnable[]) this.b;
-                uw5 uw5Var = (uw5) this.c;
-                Runnable runnable = runnableArr2[0];
-                if (runnable != null) {
-                    runnable.run();
-                }
-                uw5Var.a(0L);
-                break;
-            default:
-                m2b m2bVar = (m2b) this.b;
-                Long l = (Long) this.c;
-                String str6 = (l.longValue() >= 0 || (M0 = qh7.s1(m2bVar.a).M0(Long.valueOf(-l.longValue()))) == null) ? "" : M0.title;
-                z31 Q = m2bVar.j().Q(R.raw.contact_check, 36, ul.U2(TextUtils.isEmpty(str6) ? fg6.M0(2131749398, null) : fg6.a0(null, null, 2131749399, str6)));
-                Q.u = true;
-                Q.j();
-                break;
+                float d5 = d(f5);
+                float e5 = e(f5);
+                float d6 = d(0.75f);
+                float e6 = e(0.75f);
+                float f21 = f13;
+                RectF rectF = this.d;
+                rectF.set(d5, e5, d6, e6);
+                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
+                invalidateSelf();
+            }
+        }
+        if (this.a < 255) {
+            canvas.restore();
+        }
+        if (e < 1.0f) {
+            invalidateSelf();
         }
     }
 
-    public /* synthetic */ b4a(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final float e(float f) {
+        return j07.B(0.5f, f, this.p, this.r);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

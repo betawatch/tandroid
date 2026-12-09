@@ -1,206 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class is0 extends kd9 {
-    public final Context c;
-    public idb e;
-    public is0 f;
-    public ss2 h;
-    public boolean r;
-    public final /* synthetic */ js0 s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList n = new ArrayList();
+public final class is0 extends gb5 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ KeyEvent.Callback R;
 
-    public is0(js0 js0Var, Context context) {
-        this.s = js0Var;
-        this.c = context;
-        M();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public is0(fdb fdbVar) {
+        super(5);
+        this.Q = (byte) 4;
+        this.R = fdbVar;
     }
 
-    @Override // be9
-    public final boolean D(ef9 ef9Var) {
-        return false;
-    }
-
-    @Override // kd9
-    public final String F(int i) {
-        k97 k97Var;
-        TL_stories.StoryItem storyItem;
-        idb idbVar = this.e;
-        if (idbVar == null || i < 0 || i >= idbVar.i.size() || (k97Var = (k97) this.e.i.get(i)) == null || (storyItem = k97Var.l) == null) {
-            return null;
-        }
-        return fg6.e0(storyItem.date, true);
-    }
-
-    @Override // kd9
-    public final void G(ce9 ce9Var, float f, int[] iArr) {
-        int measuredHeight = ce9Var.getChildAt(0).getMeasuredHeight();
-        is0 is0Var = this.f;
-        js0 js0Var = this.s;
-        int i = this == is0Var ? js0Var.e : js0Var.d;
-        int ceil = (int) (Math.ceil(b() / i) * measuredHeight);
-        int measuredHeight2 = ce9Var.getMeasuredHeight() - ce9Var.getPaddingTop();
-        if (measuredHeight == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
-        } else {
-            float f2 = f * (ceil - measuredHeight2);
-            iArr[0] = ((int) (f2 / measuredHeight)) * i;
-            iArr[1] = ((int) f2) % measuredHeight;
+    @Override // ra6
+    public final boolean X0() {
+        switch (this.Q) {
+            case 4:
+                return ((fdb) this.R).M1 != null && kh6.a0;
+            default:
+                return super.X0();
         }
     }
 
-    public final boolean L(int i) {
-        TLRPC.User X1;
-        lna lnaVar = this.s.a0;
-        return this.e != null && (X1 = qh7.s1(lnaVar.b).X1(Long.valueOf(lnaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit;
-    }
-
-    public final void M() {
-        int max;
-        if (this.e != null) {
-            js0 js0Var = this.s;
-            if ((!js0Var.J || (js0Var.I && b() > 1)) && b() > 0) {
-                if (b() < 5) {
-                    max = Math.max(1, b());
-                    js0Var.d = max;
-                    js0Var.I = max == 1;
-                } else if (js0Var.I || (max = js0Var.d) == 1) {
-                    js0Var.I = false;
-                    max = Math.max(2, fma.p1);
-                    js0Var.d = max;
+    @Override // gb5, ra6, tf9
+    public final void a0(mj2 mj2Var, fg9 fg9Var) {
+        switch (this.Q) {
+            case 3:
+                super.a0(mj2Var, fg9Var);
+                mx4 mx4Var = (mx4) this.R;
+                if (mx4Var.V) {
+                    mx4Var.V = false;
+                    mx4Var.a();
+                    break;
                 }
-                js0Var.h.x1(max);
-                js0Var.J = true;
-            }
+                break;
+            default:
+                super.a0(mj2Var, fg9Var);
+                break;
         }
     }
 
-    @Override // ie9
-    public final int b() {
-        if (this.e == null) {
-            return 0;
+    @Override // ra6, tf9
+    public final boolean e() {
+        switch (this.Q) {
+            case 2:
+                return !((ChatAttachAlertPhotoLayout) this.R).b1 && super.e();
+            default:
+                return super.e();
         }
-        return this.e.i.size() + this.d.size();
     }
 
-    @Override // ie9
-    public final int d(int i) {
-        return 19;
-    }
-
-    @Override // ie9
-    public final int e() {
-        return b();
-    }
-
-    @Override // ie9
-    public void f() {
-        idb idbVar = this.e;
-        boolean A = er8.A(idbVar);
-        js0 js0Var = this.s;
-        if (A) {
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            ArrayList E = qh7.s1(this.e.c).O1().E(js0Var.a0.d);
-            if (E != null) {
-                for (int i = 0; i < E.size(); i++) {
-                    udb udbVar = (udb) E.get(i);
-                    ufb ufbVar = udbVar.c;
-                    if (ufbVar != null && !ufbVar.g && TextUtils.equals(ufbVar.K0, idbVar.E)) {
-                        arrayList.add(udbVar);
-                    }
+    @Override // gb5, ra6, tf9
+    public final int n0(int i, mj2 mj2Var, fg9 fg9Var) {
+        switch (this.Q) {
+            case 0:
+                if (((os0) this.R).b) {
+                    i = 0;
                 }
-            }
-        }
-        super.f();
-        is0 is0Var = this.f;
-        if (is0Var != null) {
-            is0Var.f();
-        }
-        if (this != js0Var.x) {
-            M();
-            js0Var.c();
+                return super.n0(i, mj2Var, fg9Var);
+            default:
+                return super.n0(i, mj2Var, fg9Var);
         }
     }
 
-    @Override // ie9
-    public final void t(ef9 ef9Var, int i) {
-        if (this.e != null) {
-            View view = ef9Var.a;
-            if (view instanceof sqa) {
-                sqa sqaVar = (sqa) view;
-                sqaVar.e0 = true;
-                js0 js0Var = this.s;
-                ArrayList arrayList = this.d;
-                if (i < 0 || i >= arrayList.size()) {
-                    int size = i - arrayList.size();
-                    if (size < 0 || size >= this.e.i.size()) {
-                        sqaVar.g0 = false;
-                        sqaVar.k(this == this.f ? js0Var.e : js0Var.d, null, false);
-                        sqaVar.e0 = true;
-                        return;
-                    }
-                    k97 k97Var = (k97) this.e.i.get(size);
-                    sqaVar.g0 = k97Var != null && this.e.m(k97Var.f1());
-                    sqaVar.setReorder(true);
-                    sqaVar.k(this == this.f ? js0Var.e : js0Var.d, k97Var, false);
-                    lna lnaVar = js0Var.a0;
-                    if (!lnaVar.H.F1 || k97Var == null) {
-                        sqaVar.i(false, false);
-                        return;
-                    } else {
-                        sqaVar.i(lnaVar.c(k97Var), true);
-                        return;
-                    }
-                }
-                udb udbVar = (udb) arrayList.get(i);
-                sqaVar.g0 = false;
-                k97 k97Var2 = udbVar.L;
-                if (k97Var2 == null) {
-                    TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = udbVar.a;
-                    int i2 = (int) (j ^ (j >>> 32));
-                    tL_storyItem.messageId = i2;
-                    tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = udbVar.f;
-                    hs0 hs0Var = new hs0(this.e.c, tL_storyItem);
-                    udbVar.L = hs0Var;
-                    hs0Var.m = udbVar;
-                    k97Var2 = hs0Var;
-                }
-                sqaVar.k(this == this.f ? js0Var.e : js0Var.d, k97Var2, false);
-                sqaVar.e0 = true;
-                sqaVar.setReorder(false);
-                sqaVar.i(false, false);
-            }
+    @Override // tf9
+    public final void u0(RecyclerView recyclerView, fg9 fg9Var, int i) {
+        switch (this.Q) {
+            case 1:
+                b42 b42Var = new b42(this, recyclerView.getContext());
+                b42Var.a = i;
+                v0(b42Var);
+                break;
+            case 2:
+                i72 i72Var = new i72(this, recyclerView.getContext());
+                i72Var.a = i;
+                v0(i72Var);
+                break;
+            default:
+                super.u0(recyclerView, fg9Var, i);
+                break;
         }
     }
 
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        lna lnaVar = this.s.a0;
-        if (this.h == null) {
-            this.h = new ss2(viewGroup.getContext(), lnaVar.c);
+    @Override // gb5, ra6, tf9
+    public final boolean x0() {
+        switch (this.Q) {
+            case 0:
+            case 1:
+            case 2:
+                return false;
+            default:
+                return super.x0();
         }
-        sqa sqaVar = new sqa(this.c, this.h, lnaVar.b);
-        sqaVar.x0 = true;
-        sqaVar.setGradientView(null);
-        sqaVar.e0 = true;
-        return new md9(sqaVar);
     }
 
-    @Override // kd9
-    public final void I() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ is0(FrameLayout frameLayout, byte b) {
+        super(3);
+        this.Q = b;
+        this.R = frameLayout;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ is0(t22 t22Var, int i, byte b) {
+        super(i);
+        this.Q = b;
+        this.R = t22Var;
     }
 }

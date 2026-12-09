@@ -1,38 +1,76 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pp2 implements kkc, lkc, by7, xj7 {
-    public final /* synthetic */ sp2 a;
+public final class pp2 extends FrameLayout implements fwb {
+    public final lf0 a;
+    public final iwb b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ pp2(sp2 sp2Var) {
-        this.a = sp2Var;
+    public pp2(Context context, iwb iwbVar) {
+        super(context);
+        this.b = iwbVar;
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(bm.M(20.0f));
+        addView(lf0Var, k1f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, k1f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, k1f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // lkc
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(yfcVar, view));
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.z6));
     }
 
-    @Override // xj7
-    public final void i(boolean z) {
-        sp2 sp2Var = this.a;
-        sp2Var.finishFragment();
-        sp2Var.getNotificationCenter().k(yt7.L2, Long.valueOf(-sp2Var.c), null, sp2Var.J, Boolean.valueOf(z));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = nwb.R0;
+        lf0 lf0Var = this.a;
+        mt3.a(canvas, drawable, (lf0Var.getWidth() / 2.0f) + lf0Var.getLeft(), (lf0Var.getHeight() / 2.0f) + lf0Var.getTop(), lf0Var.getHeight());
     }
 
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.c0((yfc) obj);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(218.0f), TLObject.FLAG_30));
     }
 
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        uu5 f = zadVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return zad.b;
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        int i = nwb.G6;
+        iwb iwbVar = this.b;
+        this.c.setTextColor(nwb.w0(i, iwbVar));
+        this.d.setTextColor(nwb.w0(nwb.z6, iwbVar));
     }
 }

@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class y57 extends wp {
-    public final /* synthetic */ g67 g;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class y57 {
+    public final ai0 a;
+    public final t57 b;
+    public final x57 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y57(g67 g67Var, x57 x57Var) {
-        super(x57Var);
-        this.g = g67Var;
-    }
-
-    @Override // wp
-    public final void o() {
-        super.o();
-        this.g.A0 = null;
+    public y57(ai0 ai0Var, t57 t57Var, x57 x57Var) {
+        this.a = ai0Var;
+        this.b = t57Var;
+        this.c = x57Var;
     }
 }

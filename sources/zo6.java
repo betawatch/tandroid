@@ -1,19 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class zo6 {
-    public static final yo6 a;
-    public static final yo6 b;
+import android.view.View;
 
-    static {
-        o39 o39Var = o39.c;
-        yo6 yo6Var = null;
-        try {
-            yo6Var = (yo6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = yo6Var;
-        b = new yo6();
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class zo6 extends View implements uz5 {
 }

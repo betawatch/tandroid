@@ -1,187 +1,122 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class vy5 {
-    public static final mh3 c = new mh3(1);
-    public static final mh3 d = new mh3(2);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vy5 implements Runnable {
     public final /* synthetic */ byte a;
-    public int b;
+    public final /* synthetic */ wy5 b;
+    public final /* synthetic */ String c;
 
-    public vy5() {
-        this.a = (byte) 0;
-        this.b = -1;
-    }
-
-    public static int c(int i, int i2) {
-        int i3 = i & 789516;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 << 1;
-            i4 |= (-789517) & i5;
-            i3 = i5 & 789516;
-        }
-        return i4 | (i3 << 2);
-    }
-
-    public static String e(int i) {
-        return "" + ((char) ((i >> 24) & yt7.d4)) + ((char) ((i >> 16) & yt7.d4)) + ((char) ((i >> 8) & yt7.d4)) + ((char) (i & yt7.d4));
-    }
-
-    public static int m(int i, int i2) {
-        return i2 | i | (i2 << 8) | (i << 16);
-    }
-
-    public static void t(StringBuilder sb) {
-        sb.delete(0, sb.length());
-    }
-
-    public void a(RecyclerView recyclerView, ef9 ef9Var) {
-        View view = ef9Var.a;
-        Object tag = view.getTag();
-        if (tag instanceof Float) {
-            float floatValue = ((Float) tag).floatValue();
-            WeakHashMap weakHashMap = gpc.a;
-            yoc.h(view, floatValue);
-        }
-        view.setTag(null);
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-    }
-
-    public int b(int i, int i2) {
-        int i3 = i & 3158064;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 >> 1;
-            i4 |= (-3158065) & i5;
-            i3 = i5 & 3158064;
-        }
-        return i4 | (i3 >> 2);
-    }
-
-    public long d(RecyclerView recyclerView, int i, float f, float f2) {
-        ne9 itemAnimator = recyclerView.getItemAnimator();
-        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
-    }
-
-    public int f(RecyclerView recyclerView, ef9 ef9Var) {
-        return ef9Var.f != 3 ? m(0, 0) : m(3, 0);
-    }
-
-    public float h() {
-        return 0.5f;
-    }
-
-    public final int j(int i, int i2, long j) {
-        int i3 = this.b;
-        if (i3 == -1) {
-            i3 = ul.M(20.0f);
-            this.b = i3;
-        }
-        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
-        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public boolean l() {
-        return !(this instanceof zw3);
-    }
-
-    public void n(Canvas canvas, RecyclerView recyclerView, ef9 ef9Var, float f, float f2, int i, boolean z) {
-        View view = ef9Var.a;
-        if (z && view.getTag() == null) {
-            WeakHashMap weakHashMap = gpc.a;
-            Float valueOf = Float.valueOf(yoc.e(view));
-            int childCount = recyclerView.getChildCount();
-            float f3 = 0.0f;
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt != view) {
-                    WeakHashMap weakHashMap2 = gpc.a;
-                    float e = yoc.e(childAt);
-                    if (e > f3) {
-                        f3 = e;
-                    }
-                }
-            }
-            yoc.h(view, f3 + 1.0f);
-            view.setTag(valueOf);
-        }
-        view.setTranslationX(f);
-        view.setTranslationY(f2);
-    }
-
-    public abstract boolean o(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2);
-
-    public void p(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2, int i, int i2, int i3) {
-        View view = ef9Var2.a;
-        pe9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof l96) {
-            ((l96) layoutManager).a1(ef9Var.a, view, i2, i3);
-            return;
-        }
-        if (layoutManager.d()) {
-            if (pe9.w(view) <= recyclerView.getPaddingLeft()) {
-                recyclerView.z0(i);
-            }
-            if (pe9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
-                recyclerView.z0(i);
-            }
-        }
-        if (layoutManager.e()) {
-            if (pe9.y(view) <= recyclerView.getPaddingTop()) {
-                recyclerView.z0(i);
-            }
-            if (pe9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
-                recyclerView.z0(i);
-            }
-        }
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return e(this.b);
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ vy5(int i, byte b) {
+    public /* synthetic */ vy5(wy5 wy5Var, String str, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = wy5Var;
+        this.c = str;
     }
 
-    public vy5 s() {
-        return this;
-    }
-
-    public float g(float f) {
-        return f;
-    }
-
-    public float i(float f) {
-        return f;
-    }
-
-    public void r(ef9 ef9Var) {
-    }
-
-    public void q(ef9 ef9Var, int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [kh6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r8v11 */
+    /* JADX WARN: Type inference failed for: r8v3 */
+    /* JADX WARN: Type inference failed for: r8v4 */
+    /* JADX WARN: Type inference failed for: r8v9 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        String K;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                wy5 wy5Var = this.b;
+                String str2 = this.c;
+                wy5Var.getClass();
+                bm.f3(new vy5(wy5Var, str2, b));
+                break;
+            case 1:
+                wy5 wy5Var2 = this.b;
+                String str3 = this.c;
+                p3a p3aVar = wy5Var2.e;
+                nw3 nw3Var = wy5Var2.n.c2;
+                p3aVar.g(str3, true, nw3Var != null, true, nw3Var != null, 0L, false, 0, 0);
+                dr3 dr3Var = Utilities.g;
+                vy5 vy5Var = new vy5(wy5Var2, str3, (byte) 2);
+                wy5Var2.h = vy5Var;
+                dr3Var.b(vy5Var);
+                break;
+            default:
+                wy5 wy5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = wy5Var3.n.U1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = kh6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = sx2.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = bkc.p(user);
+                        } else {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            str = chat.title;
+                            K = we2.K(chat, r3);
+                        }
+                        String S02 = kh6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str5 = strArr[i3];
+                                ?? r8 = (str.startsWith(str5) || op9.t(" ", str5, str) || (S02 != null && (S02.startsWith(str5) || op9.t(" ", str5, S02)))) ? 1 : (K == null || !K.startsWith(str5)) ? z2 : 2;
+                                if (r8 != 0) {
+                                    if (r8 != 1) {
+                                        arrayList3.add(bm.s0(k10.i("@", K), null, "@" + str5));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r8;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    bm.f3(new ry5(wy5Var3, arrayList2, arrayList3, b));
+                    break;
+                } else {
+                    bm.f3(new ry5(wy5Var3, new ArrayList(), new ArrayList(), b));
+                    break;
+                }
+        }
     }
 }

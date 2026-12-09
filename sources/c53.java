@@ -1,36 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c53 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j43 b;
-    public final /* synthetic */ wy4 c;
+    public final /* synthetic */ d53 b;
+    public final /* synthetic */ d33 c;
 
-    public /* synthetic */ c53(j43 j43Var, wy4 wy4Var, byte b) {
+    public /* synthetic */ c53(d53 d53Var, d33 d33Var, byte b) {
         this.a = b;
-        this.b = j43Var;
-        this.c = wy4Var;
+        this.b = d53Var;
+        this.c = d33Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        j43 j43Var = this.b;
+        d33 d33Var = this.c;
+        d53 d53Var = this.b;
         switch (b) {
             case 0:
-                j43Var.F(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new vy4("No provider data returned", (byte) 2);
+                p43 p43Var = d53Var.f;
+                if (p43Var != null) {
+                    p43Var.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
                 }
-                j43Var.F(obj);
-                break;
+            case 1:
+                p43 p43Var2 = d53Var.f;
+                if (p43Var2 != null) {
+                    p43Var2.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
             default:
-                j43Var.F(obj);
-                break;
+                p43 p43Var3 = d53Var.f;
+                if (p43Var3 != null) {
+                    p43Var3.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
         }
     }
 }

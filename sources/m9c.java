@@ -1,69 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class m9c {
-    public static final m9c d = new m9c(new l9c[0]);
-    public static final String e;
-    public final int a;
-    public final ig9 b;
-    public int c;
+import androidx.recyclerview.widget.RecyclerView;
 
-    static {
-        String str = dkc.a;
-        e = "0";
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class m9c extends yf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x9c b;
+
+    public /* synthetic */ m9c(x9c x9cVar, byte b) {
+        this.a = b;
+        this.b = x9cVar;
     }
 
-    public m9c(l9c... l9cVarArr) {
-        ig9 r = ys5.r(l9cVarArr);
-        this.b = r;
-        this.a = l9cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((l9c) r.get(i)).equals(r.get(i3))) {
-                    vnd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+    @Override // yf9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        x9c x9cVar = this.b;
+        switch (b) {
+            case 0:
+                if (x9cVar.i()) {
+                    x9cVar.j();
+                    break;
                 }
-            }
-            i = i2;
+                break;
+            default:
+                if (x9cVar.i()) {
+                    x9cVar.j();
+                    break;
+                }
+                break;
         }
-    }
-
-    public final l9c a(int i) {
-        return (l9c) this.b.get(i);
-    }
-
-    public final int b(l9c l9cVar) {
-        int indexOf = this.b.indexOf(l9cVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || m9c.class != obj.getClass()) {
-            return false;
-        }
-        m9c m9cVar = (m9c) obj;
-        return this.a == m9cVar.a && this.b.equals(m9cVar.b);
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode();
-        this.c = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return this.b.toString();
     }
 }

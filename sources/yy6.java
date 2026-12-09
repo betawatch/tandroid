@@ -1,352 +1,378 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$RouteCallback;
-import android.media.RouteDiscoveryPreference;
-import android.os.Build;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Messenger;
-import android.text.TextUtils;
-import android.util.ArrayMap;
-import android.util.ArraySet;
-import android.util.Log;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.telegram.messenger.beta.R;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class yy6 extends p07 {
-    public final ty6 E;
-    public final k50 F;
-    public ArrayList G;
-    public final ArrayMap H;
-    public final MediaRouter2 r;
-    public final ad3 s;
-    public final ArrayMap w;
-    public final MediaRouter2$RouteCallback x;
-    public final xy6 y;
+public final class yy6 {
+    public static final yy6 g = new ly6().a();
+    public static final String h = "0";
+    public static final String i = "1";
+    public static final String j = "2";
+    public static final String k = "3";
+    public static final String l = "4";
+    public static final String m = "5";
+    public final String a;
+    public final ty6 b;
+    public final sy6 c;
+    public final gz6 d;
+    public final oy6 e;
+    public final uy6 f;
 
-    static {
-        Log.isLoggable("MR2Provider", 3);
+    public yy6(String str, oy6 oy6Var, ty6 ty6Var, sy6 sy6Var, gz6 gz6Var, uy6 uy6Var) {
+        this.a = str;
+        this.b = ty6Var;
+        this.c = sy6Var;
+        this.d = gz6Var;
+        this.e = oy6Var;
+        this.f = uy6Var;
     }
 
-    public yy6(Context context, ad3 ad3Var) {
-        super(context, null);
-        this.w = new ArrayMap();
-        this.y = new xy6(this);
-        this.E = new ty6(this);
-        this.G = new ArrayList();
-        this.H = new ArrayMap();
-        this.r = MediaRouter2.getInstance(context);
-        this.s = ad3Var;
-        this.F = new k50(new Handler(Looper.getMainLooper()), (byte) 0);
-        if (Build.VERSION.SDK_INT >= 34) {
-            this.x = new wy6(this, (byte) 1);
+    public static yy6 a(int i2, Bundle bundle) {
+        sy6 sy6Var;
+        oy6 oy6Var;
+        uy6 uy6Var;
+        Map b;
+        qy6 qy6Var;
+        ky6 ky6Var;
+        mh9 f;
+        mh9 b2;
+        ty6 ty6Var;
+        String string = bundle.getString(h, "");
+        string.getClass();
+        Bundle bundle2 = bundle.getBundle(i);
+        if (bundle2 == null) {
+            sy6Var = sy6.f;
         } else {
-            this.x = new wy6(this, (byte) 0);
+            ry6 ry6Var = new ry6();
+            String str = sy6.g;
+            sy6 sy6Var2 = sy6.f;
+            ry6Var.a = bundle2.getLong(str, sy6Var2.a);
+            ry6Var.b = bundle2.getLong(sy6.h, sy6Var2.b);
+            ry6Var.c = bundle2.getLong(sy6.i, sy6Var2.c);
+            ry6Var.d = bundle2.getFloat(sy6.j, sy6Var2.d);
+            ry6Var.e = bundle2.getFloat(sy6.k, sy6Var2.e);
+            sy6Var = new sy6(ry6Var);
         }
-    }
-
-    public static Messenger n(MediaRouter2.RoutingController routingController) {
-        Bundle controlHints = routingController.getControlHints();
-        if (controlHints == null) {
-            return null;
-        }
-        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
-    }
-
-    public static String p(o07 o07Var) {
-        MediaRouter2.RoutingController routingController;
-        if ((o07Var instanceof uy6) && (routingController = ((uy6) o07Var).g) != null) {
-            return routingController.getId();
-        }
-        return null;
-    }
-
-    @Override // p07
-    public final n07 c(String str) {
-        Iterator it = this.w.entrySet().iterator();
-        while (it.hasNext()) {
-            uy6 uy6Var = (uy6) ((Map.Entry) it.next()).getValue();
-            if (TextUtils.equals(str, uy6Var.f)) {
-                return uy6Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // p07
-    public final o07 d(String str) {
-        return new vy6((String) this.H.get(str), null);
-    }
-
-    @Override // p07
-    public final o07 e(String str, String str2) {
-        String str3 = (String) this.H.get(str);
-        for (uy6 uy6Var : this.w.values()) {
-            if (TextUtils.equals(str2, uy6Var.p())) {
-                return new vy6(str3, uy6Var);
-            }
-        }
-        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
-        return new vy6(str3, null);
-    }
-
-    @Override // p07
-    public final void f(uz6 uz6Var) {
-        RouteDiscoveryPreference build;
-        String str;
-        int i = z07.c == null ? 0 : z07.c().B;
-        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
-        ty6 ty6Var = this.E;
-        xy6 xy6Var = this.y;
-        if (i <= 0) {
-            this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
-            this.r.unregisterTransferCallback(xy6Var);
-            this.r.unregisterControllerCallback(ty6Var);
-            return;
-        }
-        b17 b17Var = z07.c().u;
-        boolean z = b17Var == null ? false : b17Var.d;
-        if (uz6Var == null) {
-            uz6Var = new uz6(r07.c, false);
-        }
-        uz6Var.a();
-        ArrayList c = uz6Var.b.c();
-        if (!z) {
-            c.remove("android.media.intent.category.LIVE_AUDIO");
-        } else if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
-            c.add("android.media.intent.category.LIVE_AUDIO");
-        }
-        q07 q07Var = new q07();
-        q07Var.a(c);
-        r07 b = q07Var.b();
-        boolean b2 = uz6Var.b();
-        if (b == null) {
-            eg6.i("selector must not be null");
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putBundle("selector", b.a);
-        bundle.putBoolean("activeScan", b2);
-        MediaRouter2 mediaRouter2 = this.r;
-        b.a();
-        if (b.b.contains(null)) {
-            ze3.c();
-            build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
+        sy6 sy6Var3 = sy6Var;
+        Bundle bundle3 = bundle.getBundle(j);
+        gz6 b3 = bundle3 == null ? gz6.M : gz6.b(i2, bundle3);
+        Bundle bundle4 = bundle.getBundle(k);
+        boolean z = false;
+        if (bundle4 == null) {
+            oy6Var = oy6.r;
         } else {
-            boolean z2 = bundle.getBoolean("activeScan");
-            ArrayList arrayList = new ArrayList();
-            ArrayList c2 = b.c();
-            int size = c2.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = c2.get(i2);
-                i2++;
-                str = (String) obj;
-                str.getClass();
-                switch (str) {
-                    case "android.media.intent.category.REMOTE_PLAYBACK":
-                        str = "android.media.route.feature.REMOTE_PLAYBACK";
-                        break;
-                    case "android.media.intent.category.LIVE_AUDIO":
-                        str = "android.media.route.feature.LIVE_AUDIO";
-                        break;
-                    case "android.media.intent.category.LIVE_VIDEO":
-                        str = "android.media.route.feature.LIVE_VIDEO";
-                        break;
+            my6 my6Var = new my6();
+            String str2 = ny6.j;
+            ny6 ny6Var = ny6.i;
+            long j2 = ny6Var.a;
+            long j3 = ny6Var.d;
+            long j4 = ny6Var.b;
+            long T = wkc.T(bundle4.getLong(str2, j2));
+            boolean z2 = true;
+            p5f.f(T >= 0);
+            my6Var.a = T;
+            long T2 = wkc.T(bundle4.getLong(ny6.k, ny6Var.c));
+            p5f.f(T2 == Long.MIN_VALUE || T2 >= 0);
+            my6Var.b = T2;
+            my6Var.c = bundle4.getBoolean(ny6.l, ny6Var.e);
+            my6Var.d = bundle4.getBoolean(ny6.m, ny6Var.f);
+            my6Var.e = bundle4.getBoolean(ny6.n, ny6Var.g);
+            my6Var.f = bundle4.getBoolean(ny6.q, ny6Var.h);
+            long j5 = bundle4.getLong(ny6.o, j4);
+            if (j5 != j4) {
+                p5f.f(j5 >= 0);
+                my6Var.a = j5;
+            }
+            long j6 = bundle4.getLong(ny6.p, j3);
+            if (j6 != j3) {
+                if (j6 != Long.MIN_VALUE && j6 < 0) {
+                    z2 = false;
                 }
-                arrayList.add(str);
+                p5f.f(z2);
+                my6Var.b = j6;
             }
-            build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
+            oy6Var = new oy6(my6Var);
         }
-        k50 k50Var = this.F;
-        mediaRouter2.registerRouteCallback(k50Var, mediaRouter2$RouteCallback, build);
-        this.r.registerTransferCallback(k50Var, xy6Var);
-        this.r.registerControllerCallback(k50Var, ty6Var);
-    }
-
-    public final MediaRoute2Info o(String str) {
-        if (str == null) {
-            return null;
+        oy6 oy6Var2 = oy6Var;
+        Bundle bundle5 = bundle.getBundle(l);
+        if (bundle5 == null) {
+            uy6Var = uy6.d;
+        } else {
+            xo3 xo3Var = new xo3((byte) 17, z);
+            xo3Var.b = (Uri) bundle5.getParcelable(uy6.e);
+            xo3Var.c = bundle5.getString(uy6.f);
+            xo3Var.d = wkc.o(bundle5.getBundle(uy6.g));
+            uy6Var = new uy6(xo3Var);
         }
-        ArrayList arrayList = this.G;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            MediaRoute2Info f = eg6.f(obj);
-            if (TextUtils.equals(f.getId(), str)) {
-                return f;
-            }
-        }
-        return null;
-    }
-
-    public final void q() {
-        ArrayList arrayList = new ArrayList();
-        ArraySet arraySet = new ArraySet();
-        Iterator<MediaRoute2Info> it = this.r.getRoutes().iterator();
-        while (it.hasNext()) {
-            MediaRoute2Info f = eg6.f(it.next());
-            if (f != null && !arraySet.contains(f) && !f.isSystemRoute()) {
-                arraySet.add(f);
-                arrayList.add(f);
-            }
-        }
-        if (arrayList.equals(this.G)) {
-            return;
-        }
-        this.G = arrayList;
-        ArrayMap arrayMap = this.H;
-        arrayMap.clear();
-        ArrayList arrayList2 = this.G;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            MediaRoute2Info f2 = eg6.f(obj);
-            Bundle extras = f2.getExtras();
-            if (extras == null || extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") == null) {
-                Log.w("MR2Provider", "Cannot find the original route Id. route=" + f2);
+        uy6 uy6Var2 = uy6Var;
+        Bundle bundle6 = bundle.getBundle(m);
+        if (bundle6 == null) {
+            ty6Var = null;
+        } else {
+            Bundle bundle7 = bundle6.getBundle(ty6.k);
+            if (bundle7 == null) {
+                qy6Var = null;
             } else {
-                arrayMap.put(f2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
-            }
-        }
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = this.G;
-        int size2 = arrayList4.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList4.get(i3);
-            i3++;
-            MediaRoute2Info f3 = eg6.f(obj2);
-            sz6 y = wra.y(f3);
-            if (f3 != null) {
-                arrayList3.add(y);
-            }
-        }
-        ArrayList arrayList5 = new ArrayList();
-        if (!arrayList3.isEmpty()) {
-            int size3 = arrayList3.size();
-            while (i < size3) {
-                Object obj3 = arrayList3.get(i);
-                i++;
-                sz6 sz6Var = (sz6) obj3;
-                if (sz6Var == null) {
-                    eg6.i("route must not be null");
-                    return;
+                String string2 = bundle7.getString(qy6.i);
+                string2.getClass();
+                UUID fromString = UUID.fromString(string2);
+                Uri uri = (Uri) bundle7.getParcelable(qy6.j);
+                String str3 = qy6.k;
+                Bundle bundle8 = Bundle.EMPTY;
+                Bundle bundle9 = bundle7.getBundle(str3);
+                if (bundle9 == null) {
+                    bundle9 = bundle8;
+                }
+                if (bundle9 == bundle8) {
+                    b = rh9.h;
                 } else {
-                    if (arrayList5.contains(sz6Var)) {
-                        eg6.i("route descriptor already added");
-                        return;
+                    HashMap hashMap = new HashMap();
+                    if (bundle9 != bundle8) {
+                        for (String str4 : bundle9.keySet()) {
+                            String string3 = bundle9.getString(str4);
+                            if (string3 != null) {
+                                hashMap.put(str4, string3);
+                            }
+                        }
                     }
-                    arrayList5.add(sz6Var);
+                    b = gu5.b(hashMap);
                 }
+                boolean z3 = bundle7.getBoolean(qy6.l, false);
+                boolean z4 = bundle7.getBoolean(qy6.m, false);
+                boolean z5 = bundle7.getBoolean(qy6.n, false);
+                String str5 = qy6.o;
+                ArrayList<Integer> arrayList = new ArrayList<>();
+                ArrayList<Integer> integerArrayList = bundle7.getIntegerArrayList(str5);
+                if (integerArrayList != null) {
+                    arrayList = integerArrayList;
+                }
+                cu5 q = cu5.q(arrayList);
+                byte[] byteArray = bundle7.getByteArray(qy6.p);
+                py6 py6Var = new py6();
+                py6Var.a = fromString;
+                py6Var.b = uri;
+                py6Var.c = gu5.b(b);
+                py6Var.d = z3;
+                py6Var.f = z5;
+                py6Var.e = z4;
+                py6Var.g = cu5.q(q);
+                py6Var.h = byteArray != null ? Arrays.copyOf(byteArray, byteArray.length) : null;
+                qy6Var = new qy6(py6Var);
             }
+            Bundle bundle10 = bundle6.getBundle(ty6.l);
+            if (bundle10 == null) {
+                ky6Var = null;
+            } else {
+                Uri uri2 = (Uri) bundle10.getParcelable(ky6.b);
+                uri2.getClass();
+                so4 so4Var = new so4((byte) 16, z);
+                so4Var.b = uri2;
+                ky6Var = new ky6(so4Var);
+            }
+            ArrayList parcelableArrayList = bundle6.getParcelableArrayList(ty6.m);
+            if (parcelableArrayList == null) {
+                au5 au5Var = cu5.b;
+                f = mh9.e;
+            } else {
+                zt5 p = cu5.p();
+                int i3 = 0;
+                while (i3 < parcelableArrayList.size()) {
+                    Bundle bundle11 = (Bundle) parcelableArrayList.get(i3);
+                    bundle11.getClass();
+                    p.c(new glb(bundle11.getInt(glb.d, 0), bundle11.getInt(glb.e, 0), bundle11.getInt(glb.f, 0)));
+                    i3++;
+                    parcelableArrayList = parcelableArrayList;
+                }
+                f = p.f();
+            }
+            mh9 mh9Var = f;
+            ArrayList parcelableArrayList2 = bundle6.getParcelableArrayList(ty6.o);
+            if (parcelableArrayList2 == null) {
+                au5 au5Var2 = cu5.b;
+                b2 = mh9.e;
+            } else {
+                b2 = n41.b(new y41((byte) 11), parcelableArrayList2);
+            }
+            mh9 mh9Var2 = b2;
+            long j7 = bundle6.getLong(ty6.p, -9223372036854775807L);
+            Uri uri3 = (Uri) bundle6.getParcelable(ty6.i);
+            uri3.getClass();
+            ty6Var = new ty6(uri3, bundle6.getString(ty6.j), qy6Var, ky6Var, mh9Var, bundle6.getString(ty6.n), mh9Var2, j7);
         }
-        g(new jr4(arrayList5, true));
+        return new yy6(string, oy6Var2, ty6Var, sy6Var3, b3, uy6Var2);
     }
 
-    public final void r(MediaRouter2.RoutingController routingController) {
-        rz6 rz6Var;
-        uy6 uy6Var = (uy6) this.w.get(routingController);
-        if (uy6Var == null) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
-            return;
+    public final Bundle b(int i2, boolean z) {
+        ty6 ty6Var;
+        Bundle bundle = new Bundle();
+        String str = this.a;
+        if (!str.equals("")) {
+            bundle.putString(h, str);
         }
-        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
-            return;
+        sy6 sy6Var = sy6.f;
+        sy6 sy6Var2 = this.c;
+        if (!sy6Var2.equals(sy6Var)) {
+            bundle.putBundle(i, sy6Var2.b());
         }
-        ArrayList h = wra.h(selectedRoutes);
-        int i = 0;
-        sz6 y = wra.y(eg6.f(selectedRoutes.get(0)));
-        Bundle controlHints = routingController.getControlHints();
-        String string = this.a.getString(R.string.mr_dialog_default_group_name);
-        sz6 sz6Var = null;
-        if (controlHints != null) {
-            try {
-                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
-                if (!TextUtils.isEmpty(string2)) {
-                    string = string2;
-                }
-                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
-                if (bundle != null) {
-                    sz6Var = new sz6(bundle);
-                }
-            } catch (Exception e) {
-                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+        gz6 gz6Var = gz6.M;
+        gz6 gz6Var2 = this.d;
+        if (!gz6Var2.equals(gz6Var)) {
+            bundle.putBundle(j, gz6Var2.c(i2));
+        }
+        ny6 ny6Var = ny6.i;
+        oy6 oy6Var = this.e;
+        if (!oy6Var.equals(ny6Var)) {
+            Bundle bundle2 = new Bundle();
+            long j2 = oy6Var.a;
+            if (j2 != ny6Var.a) {
+                bundle2.putLong(ny6.j, j2);
             }
+            long j3 = oy6Var.c;
+            if (j3 != ny6Var.c) {
+                bundle2.putLong(ny6.k, j3);
+            }
+            long j4 = oy6Var.b;
+            if (j4 != ny6Var.b) {
+                bundle2.putLong(ny6.o, j4);
+            }
+            long j5 = oy6Var.d;
+            if (j5 != ny6Var.d) {
+                bundle2.putLong(ny6.p, j5);
+            }
+            boolean z2 = oy6Var.e;
+            if (z2 != ny6Var.e) {
+                bundle2.putBoolean(ny6.l, z2);
+            }
+            boolean z3 = oy6Var.f;
+            if (z3 != ny6Var.f) {
+                bundle2.putBoolean(ny6.m, z3);
+            }
+            boolean z4 = oy6Var.g;
+            if (z4 != ny6Var.g) {
+                bundle2.putBoolean(ny6.n, z4);
+            }
+            boolean z5 = oy6Var.h;
+            if (z5 != ny6Var.h) {
+                bundle2.putBoolean(ny6.q, z5);
+            }
+            bundle.putBundle(k, bundle2);
         }
-        if (sz6Var == null) {
-            rz6Var = new rz6(routingController.getId(), string);
-            Bundle bundle2 = rz6Var.a;
-            bundle2.putInt("connectionState", 2);
-            bundle2.putInt("playbackType", 1);
-        } else {
-            rz6Var = new rz6(sz6Var);
+        uy6 uy6Var = uy6.d;
+        uy6 uy6Var2 = this.f;
+        if (!uy6Var2.equals(uy6Var)) {
+            Bundle bundle3 = new Bundle();
+            Uri uri = uy6Var2.a;
+            if (uri != null) {
+                bundle3.putParcelable(uy6.e, uri);
+            }
+            String str2 = uy6Var2.b;
+            if (str2 != null) {
+                bundle3.putString(uy6.f, str2);
+            }
+            Bundle bundle4 = uy6Var2.c;
+            if (bundle4 != null) {
+                bundle3.putBundle(uy6.g, bundle4);
+            }
+            bundle.putBundle(l, bundle3);
         }
-        int volume = routingController.getVolume();
-        Bundle bundle3 = rz6Var.a;
-        bundle3.putInt("volume", volume);
-        bundle3.putInt("volumeMax", routingController.getVolumeMax());
-        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
-        rz6Var.c.clear();
-        rz6Var.a(y.b());
-        ArrayList arrayList = rz6Var.b;
-        arrayList.clear();
-        if (!h.isEmpty()) {
-            int size = h.size();
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String str = (String) obj;
-                if (TextUtils.isEmpty(str)) {
-                    eg6.i("groupMemberId must not be empty");
-                    return;
-                } else if (!arrayList.contains(str)) {
-                    arrayList.add(str);
+        if (z && (ty6Var = this.b) != null) {
+            cu5 cu5Var = ty6Var.g;
+            List list = ty6Var.e;
+            Bundle bundle5 = new Bundle();
+            bundle5.putParcelable(ty6.i, ty6Var.a);
+            String str3 = ty6Var.b;
+            if (str3 != null) {
+                bundle5.putString(ty6.j, str3);
+            }
+            qy6 qy6Var = ty6Var.c;
+            if (qy6Var != null) {
+                String str4 = ty6.k;
+                cu5 cu5Var2 = qy6Var.g;
+                gu5 gu5Var = qy6Var.c;
+                Bundle bundle6 = new Bundle();
+                bundle6.putString(qy6.i, qy6Var.a.toString());
+                Uri uri2 = qy6Var.b;
+                if (uri2 != null) {
+                    bundle6.putParcelable(qy6.j, uri2);
                 }
+                if (!gu5Var.isEmpty()) {
+                    String str5 = qy6.k;
+                    Bundle bundle7 = new Bundle();
+                    for (Map.Entry entry : gu5Var.entrySet()) {
+                        bundle7.putString((String) entry.getKey(), (String) entry.getValue());
+                    }
+                    bundle6.putBundle(str5, bundle7);
+                }
+                boolean z6 = qy6Var.d;
+                if (z6) {
+                    bundle6.putBoolean(qy6.l, z6);
+                }
+                boolean z7 = qy6Var.e;
+                if (z7) {
+                    bundle6.putBoolean(qy6.m, z7);
+                }
+                boolean z8 = qy6Var.f;
+                if (z8) {
+                    bundle6.putBoolean(qy6.n, z8);
+                }
+                if (!cu5Var2.isEmpty()) {
+                    bundle6.putIntegerArrayList(qy6.o, new ArrayList<>(cu5Var2));
+                }
+                byte[] bArr = qy6Var.h;
+                if (bArr != null) {
+                    bundle6.putByteArray(qy6.p, bArr);
+                }
+                bundle5.putBundle(str4, bundle6);
             }
-        }
-        sz6 b = rz6Var.b();
-        ArrayList h2 = wra.h(routingController.getSelectableRoutes());
-        ArrayList h3 = wra.h(routingController.getDeselectableRoutes());
-        jr4 jr4Var = (jr4) this.n;
-        if (jr4Var == null) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        List<sz6> list = jr4Var.b;
-        if (!list.isEmpty()) {
-            for (sz6 sz6Var2 : list) {
-                String d = sz6Var2.d();
-                arrayList2.add(new m07(sz6Var2, h.contains(d) ? 3 : 1, h3.contains(d), h2.contains(d), true));
+            ky6 ky6Var = ty6Var.d;
+            if (ky6Var != null) {
+                String str6 = ty6.l;
+                Bundle bundle8 = new Bundle();
+                bundle8.putParcelable(ky6.b, ky6Var.a);
+                bundle5.putBundle(str6, bundle8);
             }
+            if (!list.isEmpty()) {
+                bundle5.putParcelableArrayList(ty6.m, n41.c(list, new y41((byte) 9)));
+            }
+            String str7 = ty6Var.f;
+            if (str7 != null) {
+                bundle5.putString(ty6.n, str7);
+            }
+            if (!cu5Var.isEmpty()) {
+                bundle5.putParcelableArrayList(ty6.o, n41.c(cu5Var, new y41((byte) 10)));
+            }
+            long j6 = ty6Var.h;
+            if (j6 != -9223372036854775807L) {
+                bundle5.putLong(ty6.p, j6);
+            }
+            bundle.putBundle(m, bundle5);
         }
-        uy6Var.o = b;
-        uy6Var.l(b, arrayList2);
+        return bundle;
     }
 
-    public final void s(String str) {
-        MediaRoute2Info o = o(str);
-        if (o != null) {
-            this.r.transferTo(o);
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
+        if (!(obj instanceof yy6)) {
+            return false;
+        }
+        yy6 yy6Var = (yy6) obj;
+        return Objects.equals(this.a, yy6Var.a) && this.e.equals(yy6Var.e) && Objects.equals(this.b, yy6Var.b) && this.c.equals(yy6Var.c) && Objects.equals(this.d, yy6Var.d) && Objects.equals(this.f, yy6Var.f);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        ty6 ty6Var = this.b;
+        return this.f.hashCode() + ((this.d.hashCode() + ((this.e.hashCode() + ((this.c.hashCode() + ((hashCode + (ty6Var != null ? ty6Var.hashCode() : 0)) * 31)) * 31)) * 31)) * 31);
     }
 }

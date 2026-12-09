@@ -1,83 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class qbf {
-    public static volatile File a;
-
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, str);
-    }
-
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
+    public static final Object a(g2a g2aVar, g2a g2aVar2, tv4 tv4Var) {
+        Object yr2Var;
+        Object C;
         try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+            hgc.a(2, tv4Var);
+            yr2Var = tv4Var.invoke(g2aVar2, g2aVar);
         } catch (Throwable th) {
-            if4.g(th, true);
+            yr2Var = new yr2(th, false);
         }
-        if (bitmap == null) {
-            a2.delete();
+        c03 c03Var = c03.a;
+        if (yr2Var == c03Var || (C = g2aVar.C(yr2Var)) == jod.b) {
+            return c03Var;
         }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = er8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = x3d.a;
-        Point point = ul.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
+        if (C instanceof yr2) {
+            throw ((yr2) C).a;
         }
-        File a2 = a(str);
-        File parentFile = a2.getParentFile();
-        StringBuilder l = f10.l(str, ".");
-        l.append(Thread.currentThread().getId());
-        l.append(".tmp");
-        File file = new File(parentFile, l.toString());
-        try {
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            try {
-                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                } else {
-                    fileOutputStream.close();
-                }
-            } finally {
-            }
-        } finally {
-            try {
-            } finally {
-            }
-        }
+        return jod.a(C);
     }
 }

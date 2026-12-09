@@ -1,45 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ii0 extends c4 {
-    public static final Parcelable.Creator<ii0> CREATOR = new eed((byte) 20);
-    public final boolean a;
-    public final String b;
+public final class ii0 extends bc3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public ii0(String str, boolean z) {
-        if (z) {
-            r4f.h(str);
-        }
-        this.a = z;
-        this.b = str;
+    @Override // bc3, f21
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean d(bc3 bc3Var) {
+        ByteBuffer byteBuffer;
+        p5f.f(!bc3Var.getFlag(TLObject.FLAG_30));
+        p5f.f(!bc3Var.hasSupplementalData());
+        p5f.f(!bc3Var.isEndOfStream());
+        if (e()) {
+            if (this.s >= this.w) {
+                return false;
+            }
+            ByteBuffer byteBuffer2 = bc3Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
+            }
         }
-        if (!(obj instanceof ii0)) {
-            return false;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = bc3Var.e;
+            if (bc3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        ii0 ii0Var = (ii0) obj;
-        return this.a == ii0Var.a && o3f.a(this.b, ii0Var.b);
+        ByteBuffer byteBuffer3 = bc3Var.c;
+        if (byteBuffer3 != null) {
+            b(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = bc3Var.e;
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.l(parcel, 2, this.b);
-        u6f.s(parcel, r);
+    public final boolean e() {
+        return this.s > 0;
     }
 }

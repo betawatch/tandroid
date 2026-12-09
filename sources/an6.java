@@ -1,110 +1,66 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public class an6 {
-    public final byte a;
-    public final xu4 b;
-    public final ol7 c;
-    public int d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class an6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bn6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public an6(int i) {
-        this.a = i;
-        if (i <= 0) {
-            eg6.i("maxSize <= 0");
-            throw null;
-        }
-        this.b = new xu4((byte) 10);
-        this.c = new ol7((byte) 21);
+    public /* synthetic */ an6(bn6 bn6Var, byte b) {
+        this.a = b;
+        this.b = bn6Var;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
-    }
-
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
-    
-        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i) {
-        while (true) {
-            synchronized (this.c) {
-                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bn6 bn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (bm.D1()) {
+                    bn6Var.h.requestFocus();
                     break;
                 }
-                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
-                    break;
+                break;
+            default:
+                if (bn6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) bn6Var.getParent()).removeView(bn6Var);
                 }
-                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
-                entrySet.getClass();
-                Object obj = null;
-                if (entrySet instanceof List) {
-                    List list = (List) entrySet;
-                    if (!list.isEmpty()) {
-                        obj = list.get(0);
-                    }
-                } else {
-                    Iterator it = entrySet.iterator();
-                    if (it.hasNext()) {
-                        obj = it.next();
-                    }
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                if (entry == null) {
-                    return;
-                }
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                xu4 xu4Var = this.b;
-                key.getClass();
-                ((LinkedHashMap) xu4Var.b).remove(key);
-                int i2 = this.d;
-                value.getClass();
-                this.d = i2 - 1;
-            }
+                bn6Var.c.setVisibility(0);
+                break;
         }
     }
 
-    public final String toString() {
-        String str;
-        synchronized (this.c) {
-            int i = this.e;
-            int i2 = this.f + i;
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                bn6 bn6Var = this.b;
+                bn6Var.c.setVisibility(8);
+                int measuredWidth = (int) (bn6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (bn6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(nwb.x0(null, nwb.d6, false));
+                bn6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / dv7.f2));
+                bn6Var.d.setBackground(new BitmapDrawable(bn6Var.getContext().getResources(), createBitmap));
+                bn6Var.d.setAlpha(0.0f);
+                bn6Var.d.setVisibility(0);
+                bn6Var.b.addView(bn6Var);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-        return str;
     }
 }

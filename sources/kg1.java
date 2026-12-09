@@ -1,31 +1,87 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kg1 implements Runnable {
-    public final /* synthetic */ dh1 a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
+public final /* synthetic */ class kg1 implements fl7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ kg1(dh1 dh1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
-        this.a = dh1Var;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = arrayList3;
-        this.e = view;
-        this.f = f;
-        this.h = f2;
+    public /* synthetic */ kg1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.a.T0(this.b, this.c, this.d, this.e, this.f, this.h);
+    @Override // fl7
+    public final void a(int i) {
+        zk8 zk8Var;
+        byte b = this.a;
+        jk jkVar = jk.b;
+        jk jkVar2 = jk.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((hh1) obj).X0(true);
+                break;
+            case 1:
+                l62 l62Var = (l62) obj;
+                f32 f32Var = l62Var.d;
+                dk.X(f32Var.N2, f32Var.k0(), f32Var.f0() + 1, new rr0(l62Var, i, (byte) 1));
+                break;
+            case 2:
+                q15 q15Var = (q15) obj;
+                if (i == 0) {
+                    jkVar = jkVar2;
+                }
+                q15Var.z0(ik.j(0L, jkVar), true, false, true);
+                q15Var.n1.setText("");
+                break;
+            case 3:
+                ((NotificationsCustomSettingsActivity) obj).q0(true);
+                break;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                if (photoViewer.E != null && (zk8Var = photoViewer.f0) != null && i > 0) {
+                    m41.F(zk8Var, true).j();
+                    break;
+                }
+                break;
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.s7;
+                if (i != 1) {
+                    profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.e1));
+                    break;
+                } else {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.J1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    break;
+                }
+            case 6:
+                m2b m2bVar = (m2b) obj;
+                if (i == 0) {
+                    jkVar = jkVar2;
+                }
+                m2bVar.t = jkVar;
+                m2bVar.a(true);
+                break;
+            default:
+                f8c f8cVar = ((m7c) obj).a;
+                if (i != 0) {
+                    f8cVar.finishFragment();
+                    break;
+                } else {
+                    f8cVar.S0(false);
+                    break;
+                }
+        }
     }
 }

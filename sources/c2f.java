@@ -1,29 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import org.telegram.messenger.beta.R;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public abstract class c2f {
-    public static int a(Context context) {
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
-        TypedValue typedValue = new TypedValue();
-        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
-        int i = typedValue.type;
-        if (i == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else {
-            if (i != 6) {
-                return -2;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw b3f.b();
             }
-            int i2 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i2, i2);
+            if (length > Integer.MAX_VALUE) {
+                throw b3f.a();
+            }
+        } catch (b3f e) {
+            throw new IllegalArgumentException(e);
         }
-        return (int) fraction;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static j1f b(Object obj, Object obj2) {
+        j1f j1fVar = (j1f) ((lre) obj);
+        f1f f1fVar = (f1f) j1fVar.d(5);
+        f1fVar.a(j1fVar);
+        lre lreVar = (lre) obj2;
+        if (f1fVar.a.getClass().isInstance(lreVar)) {
+            f1fVar.a((j1f) lreVar);
+            return f1fVar.e();
+        }
+        jh6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

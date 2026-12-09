@@ -1,57 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class quf extends c4 {
-    public static final Parcelable.Creator<quf> CREATOR = new zsf((byte) 14);
-    public final xue a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final yie e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+public final class quf extends oqf {
+    public final transient dld h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public quf(xue xueVar, long j, int i, String str, yie yieVar, boolean z, int i2, int i3, String str2) {
-        this.a = xueVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = yieVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public quf(dld dldVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = dldVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        u6f.l(parcel, 4, this.d);
-        u6f.k(parcel, 5, this.e, i);
-        u6f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        u6f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        u6f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        u6f.l(parcel, 9, this.r);
-        u6f.s(parcel, r);
+    @Override // wmd
+    public final int h(Object[] objArr) {
+        blf blfVar = this.f;
+        if (blfVar == null) {
+            blfVar = new euf(this);
+            this.f = blfVar;
+        }
+        return blfVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        blf blfVar = this.f;
+        if (blfVar == null) {
+            blfVar = new euf(this);
+            this.f = blfVar;
+        }
+        return blfVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

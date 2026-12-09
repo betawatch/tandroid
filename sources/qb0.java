@@ -1,45 +1,131 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class qb0 {
-    public final long a;
-    public final long b;
-    public final long c;
+    public static final /* synthetic */ int h = 0;
+    public final String a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final long f;
+    public final String g;
 
-    public qb0(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    static {
+        byte b = (byte) (((byte) (0 | 2)) | 1);
+        if (b == 3) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((b & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        bqb.d(lu2.n("Missing required properties:", sb));
+    }
+
+    public qb0(String str, int i, String str2, String str3, long j, long j2, String str4) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = str3;
+        this.e = j;
+        this.f = j2;
+        this.g = str4;
+    }
+
+    public final pb0 a() {
+        pb0 pb0Var = new pb0();
+        pb0Var.a = this.a;
+        pb0Var.b = this.b;
+        pb0Var.c = this.c;
+        pb0Var.d = this.d;
+        pb0Var.e = this.e;
+        pb0Var.f = this.f;
+        pb0Var.g = this.g;
+        pb0Var.h = (byte) 3;
+        return pb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof qb0) {
-            qb0 qb0Var = (qb0) obj;
-            if (this.a == qb0Var.a && this.b == qb0Var.b && this.c == qb0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof qb0)) {
+            return false;
         }
-        return false;
+        qb0 qb0Var = (qb0) obj;
+        String str = qb0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (!js8.c(this.b, qb0Var.b)) {
+            return false;
+        }
+        String str3 = qb0Var.c;
+        String str4 = this.c;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = qb0Var.d;
+        String str6 = this.d;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        if (this.e != qb0Var.e || this.f != qb0Var.f) {
+            return false;
+        }
+        String str7 = qb0Var.g;
+        String str8 = this.g;
+        return str8 == null ? str7 == null : str8.equals(str7);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.c;
-        return i ^ ((int) ((j3 >>> 32) ^ j3));
+        String str = this.a;
+        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ js8.F(this.b)) * 1000003;
+        String str2 = this.c;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.d;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        long j = this.e;
+        int i = (hashCode3 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.f;
+        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        String str4 = this.g;
+        return i2 ^ (str4 != null ? str4.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
+        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
         sb.append(this.a);
-        sb.append(", elapsedRealtime=");
-        sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return ez6.p(sb, this.c, "}");
+        sb.append(", registrationStatus=");
+        int i = this.b;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? i != 5 ? "null" : "REGISTER_ERROR" : "REGISTERED" : "UNREGISTERED" : "NOT_GENERATED" : "ATTEMPT_MIGRATION");
+        sb.append(", authToken=");
+        sb.append(this.c);
+        sb.append(", refreshToken=");
+        sb.append(this.d);
+        sb.append(", expiresInSecs=");
+        sb.append(this.e);
+        sb.append(", tokenCreationEpochInSecs=");
+        sb.append(this.f);
+        sb.append(", fisError=");
+        return k10.k(sb, this.g, "}");
     }
 }

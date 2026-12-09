@@ -1,64 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class if6 extends jo7 {
-    public final zgd l;
-    public u76 m;
-    public r41 n;
+import org.telegram.tgnet.TLRPC;
 
-    public if6(zgd zgdVar) {
-        this.l = zgdVar;
-        if (zgdVar.a == null) {
-            zgdVar.a = this;
-        } else {
-            fpb.c("There is already a listener registered");
-            throw null;
-        }
-    }
-
-    @Override // jo7
-    public final void e() {
-        zgd zgdVar = this.l;
-        zgdVar.b = true;
-        zgdVar.d = false;
-        zgdVar.c = false;
-        zgdVar.i.drainPermits();
-        zgdVar.c();
-    }
-
-    @Override // jo7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // jo7
-    public final void h(qx7 qx7Var) {
-        super.h(qx7Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        u76 u76Var = this.m;
-        r41 r41Var = this.n;
-        if (u76Var == null || r41Var == null) {
-            return;
-        }
-        super.h(r41Var);
-        d(u76Var, r41Var);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
-    }
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class if6 {
+    public int a;
+    public boolean b;
+    public long c;
+    public int d;
+    public boolean e;
+    public TLRPC.TL_textWithEntities f;
+    public long g;
+    public int h;
 }

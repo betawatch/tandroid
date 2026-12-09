@@ -1,31 +1,46 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e8b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l9b b;
+public final class e8b extends m8b {
+    public final /* synthetic */ boolean n0;
+    public final /* synthetic */ int o0;
+    public final /* synthetic */ p8b p0;
 
-    public /* synthetic */ e8b(l9b l9bVar, byte b) {
-        this.a = b;
-        this.b = l9bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e8b(p8b p8bVar, Context context, iwb iwbVar, boolean z, int i) {
+        super(context, iwbVar);
+        this.p0 = p8bVar;
+        this.n0 = z;
+        this.o0 = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        l9b l9bVar = this.b;
-        switch (b) {
-            case 0:
-                l9bVar.i0(tLObject);
-                break;
-            default:
-                l9bVar.j0(tLObject);
-                break;
+    @Override // m8b
+    public final void e(int i) {
+        long j = i;
+        p8b p8bVar = this.p0;
+        p8bVar.D0(j);
+        l61 l61Var = p8bVar.s1;
+        if (l61Var != null) {
+            l61Var.i(y7b.Z0(false, kh6.a0(null, null, 2131744637, kh6.E(j, ',')), p8bVar.I1), true, true);
+        }
+        if (this.n0) {
+            if6 if6Var = p8bVar.w1;
+            if6Var.g = j;
+            p8bVar.x1.set(if6Var);
+            int i2 = this.o0;
+            f(rl5.b(i2, i, 3), rl5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override // m8b
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.n0) {
+            int i2 = this.o0;
+            f(rl5.b(i2, i, 3), rl5.b(i2, i, 4), true);
         }
     }
 }

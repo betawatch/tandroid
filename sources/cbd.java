@@ -1,62 +1,37 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-import org.telegram.tgnet.TLObject;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class cbd extends xbf {
-    public final WindowInsetsController a;
-    public final Window b;
+public abstract class cbd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public cbd(Window window, cp8 cp8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public cbd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override // xbf
-    public final void a() {
-        this.a.hide(519);
+    public long a() {
+        return this.d;
     }
 
-    @Override // xbf
-    public final void b() {
-        g(16);
-        this.a.setSystemBarsAppearance(0, 16);
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
     }
 
-    @Override // xbf
-    public final void c(boolean z) {
-        if (z) {
-            f(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            g(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
-        }
+    public int c() {
+        return this.a;
     }
 
-    @Override // xbf
-    public void d() {
-        this.b.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(TLObject.FLAG_12);
-    }
-
-    @Override // xbf
-    public final void e() {
-        this.a.show(519);
-    }
-
-    public final void f(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public void d(float f) {
+        this.b = f;
     }
 }

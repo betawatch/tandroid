@@ -1,83 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class xwc extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xwc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ zwc b;
 
-    public /* synthetic */ xwc(Object obj, byte b) {
+    public /* synthetic */ xwc(zwc zwcVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = zwcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
+        byte b2 = 2;
+        zwc zwcVar = this.b;
         switch (b) {
             case 0:
-                ((axc) obj).f();
-                break;
-            case 1:
-                wyc wycVar = (wyc) obj;
-                if (wycVar.S0 == animator) {
-                    wycVar.S0 = null;
+                zwcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zwcVar.k.invalidate();
+                if (zwcVar.n > 1.0f && zwcVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(bm.M(12.0f), 0);
+                    zwcVar.r = ofInt;
+                    ofInt.addUpdateListener(new xwc(zwcVar, b2));
+                    zwcVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    zwcVar.r.start();
                     break;
                 }
                 break;
-            case 2:
-                uyc uycVar = (uyc) obj;
-                uycVar.n = false;
-                uycVar.r = null;
-                uycVar.c.setLayerType(0, null);
-                break;
-            case 3:
-                dzc dzcVar = (dzc) obj;
-                dzcVar.O = 0.0f;
-                dzcVar.P = 0.0f;
-                dzcVar.c0 = null;
-                break;
-            case 4:
-                c0d c0dVar = (c0d) obj;
-                c0dVar.J = null;
-                c0dVar.j0 = 1.0f;
-                c0dVar.i0 = 0.0f;
-                c0dVar.h0 = 0.0f;
-                c0dVar.b();
-                break;
-            case 5:
-                o1d o1dVar = (o1d) obj;
-                EditTextBoldCursor editTextBoldCursor = o1dVar.b;
-                if (o1dVar.s == animator) {
-                    o1dVar.s = null;
-                    o1dVar.a.setVisibility(o1dVar.E ? 4 : 0);
-                    editTextBoldCursor.setVisibility(o1dVar.E ? 0 : 4);
-                    if (o1dVar.E && !o1dVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        ul.G3(editTextBoldCursor);
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                d2d d2dVar = (d2d) obj;
-                d2dVar.n = null;
-                d2dVar.d.setVisibility(d2dVar.x ? 4 : 0);
-                d2dVar.f.setVisibility(d2dVar.y ? 0 : 4);
-                break;
-            case 7:
-                ((v6d) obj).f0 = null;
-                break;
-            case 8:
-                ((w7d) ((kv) obj).b).c.setVisibility(4);
+            case 1:
+                zwcVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zwcVar.k.invalidate();
                 break;
             default:
-                ((dcd) obj).L = null;
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (zwcVar.i <= zwcVar.o / 2) {
+                    intValue = -intValue;
+                }
+                zwcVar.p = intValue;
+                zwcVar.k.invalidate();
                 break;
         }
     }

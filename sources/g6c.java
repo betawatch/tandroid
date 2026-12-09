@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class g6c implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ l6c c;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g6c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l6c b;
 
-    public g6c(l6c l6cVar, long j, int i) {
-        this.c = l6cVar;
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ g6c(l6c l6cVar, byte b) {
+        this.a = b;
+        this.b = l6cVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            l6c l6cVar = this.c;
-            qh7 messagesController = l6cVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.W3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                l6cVar.c(this.b, i3, j);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                new ys8((e) l6cVar, 11, false).show();
+                break;
+            default:
+                l6cVar.e.requestFocus();
+                bm.H3(l6cVar.e);
+                break;
         }
     }
 }

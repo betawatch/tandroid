@@ -1,71 +1,62 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class g26 {
-    public final HashMap a = new HashMap();
-    public final short b;
+    public static final g26 d = new g26();
+    public final xo3 a = new xo3((byte) 14);
+    public final xsf b = vqd.a;
+    public final ev2 c = new ev2((byte) 1);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g26(int i) {
-        this.b = i;
+    public final Object a(x26 x26Var, String str) {
+        byte b;
+        x26Var.getClass();
+        pac pacVar = new pac(str);
+        Object l = new duf(this, qcd.c, pacVar, x26Var.d()).l(x26Var);
+        String str2 = (String) pacVar.f;
+        int i = pacVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                pacVar.b = i2;
+                b = czd.a(charAt);
+                break;
+            }
+            i = i2;
+        }
+        pacVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        pac.m(pacVar, "Expected EOF after parsing, but had " + str.charAt(pacVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
+    public final String b(x26 x26Var, Object obj) {
+        char[] cArr;
+        x26Var.getClass();
+        il1 il1Var = new il1((byte) 1);
+        hl1 hl1Var = hl1.c;
+        synchronized (hl1Var) {
+            jt jtVar = hl1Var.a;
+            cArr = null;
+            char[] cArr2 = (char[]) (jtVar.isEmpty() ? null : jtVar.removeLast());
+            if (cArr2 != null) {
+                hl1Var.b -= cArr2.length;
+                cArr = cArr2;
             }
         }
-        return str;
-    }
-
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
-    }
-
-    public final synchronized boolean c(String str, String str2) {
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
+        if (cArr == null) {
+            cArr = new char[128];
         }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null ? b2 == null : str3.equals(b2)) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str == null) {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
-            }
-            String b = b(this.b, str);
-            if (this.a.size() < 64 || this.a.containsKey(b)) {
-                String str2 = (String) entry.getValue();
-                this.a.put(b, str2 == null ? "" : b(this.b, str2));
-            } else {
-                i++;
-            }
-        }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        il1Var.b = cArr;
+        try {
+            new k40(new w41(il1Var, (byte) 3), this, qcd.c, new k40[qcd.n.h()]).j(x26Var, obj);
+            return il1Var.toString();
+        } finally {
+            il1Var.b();
         }
     }
 }

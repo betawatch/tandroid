@@ -1,57 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class s65 implements Runnable, ut7 {
-    public boolean a;
-    public final /* synthetic */ yt7 b;
-    public final /* synthetic */ j86 c;
-    public final /* synthetic */ c d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s65 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public s65(yt7 yt7Var, j86 j86Var, c cVar) {
-        this.b = yt7Var;
-        this.c = j86Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        c cVar = this.d;
-        if (cVar.e != null) {
-            ArrayList arrayList = cVar.J;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((a75) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.e4) {
-            a();
-        }
+    public /* synthetic */ s65(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        if (this.a) {
-            return;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                jh0 jh0Var = new jh0();
+                jh0Var.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, jh0Var);
+                break;
         }
-        this.a = true;
-        ul.r(this);
-        this.b.n(this, yt7.e4);
-        this.c.run();
     }
 }

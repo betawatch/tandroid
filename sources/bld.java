@@ -2,196 +2,60 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Iterator;
-import org.json.JSONException;
-import org.json.JSONObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class bld extends c4 {
-    public static final Parcelable.Creator<bld> CREATOR = new yhd((byte) 21);
-    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
-    public final byte[][] a;
+    public static final Parcelable.Creator<bld> CREATOR = new rid((byte) 19);
+    public final loe a;
+    public final loe b;
+    public final loe c;
+    public final int d;
 
-    public bld(byte[][] bArr) {
-        r4f.b(bArr != null);
-        r4f.b(1 == ((bArr.length & 1) ^ 1));
-        int i = 0;
-        while (i < bArr.length) {
-            r4f.b(i == 0 || bArr[i] != null);
-            int i2 = i + 1;
-            r4f.b(bArr[i2] != null);
-            int length = bArr[i2].length;
-            r4f.b(length == 32 || length == 64);
-            i += 2;
-        }
-        this.a = bArr;
-    }
-
-    public static bld b(JSONObject jSONObject, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (jSONObject.has("eval")) {
-                arrayList.add(null);
-                if (z) {
-                    arrayList.add(e(jSONObject.getJSONObject("eval")));
-                } else {
-                    arrayList.add(f(jSONObject.getJSONObject("eval")));
-                }
-            }
-            if (jSONObject.has("evalByCredential")) {
-                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
-                Iterator<String> keys = jSONObject2.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    arrayList.add(e1e.a(next));
-                    if (z) {
-                        arrayList.add(e(jSONObject2.getJSONObject(next)));
-                    } else {
-                        arrayList.add(f(jSONObject2.getJSONObject(next)));
-                    }
-                }
-            }
-            return new bld((byte[][]) arrayList.toArray(new byte[0][]));
-        } catch (IllegalArgumentException unused) {
-            throw new JSONException("invalid base64url value");
-        }
-    }
-
-    public static JSONObject c(byte[] bArr) {
-        JSONObject jSONObject = new JSONObject();
-        if (bArr.length == 32) {
-            jSONObject.put("first", Base64.encodeToString(bArr, 11));
-            return jSONObject;
-        }
-        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
-        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
-        return jSONObject;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:24:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0036  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] d(byte[] bArr) {
-        zkc zkcVar;
-        int i = eie.a;
-        kje kjeVar = die.a;
-        int i2 = kjeVar.b;
-        MessageDigest messageDigest = kjeVar.a;
-        try {
-            if (kjeVar.c) {
-                try {
-                    zkcVar = new zkc((MessageDigest) messageDigest.clone(), i2);
-                } catch (CloneNotSupportedException unused) {
-                }
-                MessageDigest messageDigest2 = (MessageDigest) zkcVar.c;
-                byte[] bArr2 = b;
-                bArr2.getClass();
-                int length = bArr2.length;
-                if (!zkcVar.a) {
-                    fpb.c("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr2, 0, length);
-                bArr.getClass();
-                int length2 = bArr.length;
-                if (zkcVar.a) {
-                    fpb.c("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr, 0, length2);
-                if (zkcVar.a) {
-                    fpb.c("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                zkcVar.a = true;
-                int i3 = zkcVar.b;
-                return (byte[]) (i3 == messageDigest2.getDigestLength() ? new ehe(messageDigest2.digest()) : new ehe(Arrays.copyOf(messageDigest2.digest(), i3))).b.clone();
-            }
-            zkcVar = new zkc(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
-            MessageDigest messageDigest22 = (MessageDigest) zkcVar.c;
-            byte[] bArr22 = b;
-            bArr22.getClass();
-            int length3 = bArr22.length;
-            if (!zkcVar.a) {
-            }
-        } catch (NoSuchAlgorithmException e) {
-            s37.b(e);
-            return null;
-        }
-    }
-
-    public static byte[] e(JSONObject jSONObject) {
-        byte[] a = e1e.a(jSONObject.getString("first"));
-        if (a.length != 32) {
-            throw new JSONException("hashed PRF value with wrong length");
-        }
-        if (!jSONObject.has("second")) {
-            return a;
-        }
-        byte[] a2 = e1e.a(jSONObject.getString("second"));
-        if (a2.length == 32) {
-            return off.a(a, a2);
-        }
-        throw new JSONException("hashed PRF value with wrong length");
-    }
-
-    public static byte[] f(JSONObject jSONObject) {
-        byte[] d = d(e1e.a(jSONObject.getString("first")));
-        return !jSONObject.has("second") ? d : off.a(d, d(e1e.a(jSONObject.getString("second"))));
+    public bld(loe loeVar, loe loeVar2, loe loeVar3, int i) {
+        this.a = loeVar;
+        this.b = loeVar2;
+        this.c = loeVar3;
+        this.d = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof bld) {
-            return Arrays.deepEquals(this.a, ((bld) obj).a);
+        if (!(obj instanceof bld)) {
+            return false;
         }
-        return false;
+        bld bldVar = (bld) obj;
+        return m4f.a(this.a, bldVar.a) && m4f.a(this.b, bldVar.b) && m4f.a(this.c, bldVar.c) && this.d == bldVar.d;
     }
 
     public final int hashCode() {
-        int i = 0;
-        for (byte[] bArr : this.a) {
-            if (bArr != null) {
-                i ^= Arrays.hashCode(new Object[]{bArr});
-            }
-        }
-        return i;
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
     }
 
     public final String toString() {
-        byte[][] bArr = this.a;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            JSONObject jSONObject2 = null;
-            for (int i = 0; i < bArr.length; i += 2) {
-                if (bArr[i] == null) {
-                    jSONObject.put("eval", c(bArr[i + 1]));
-                } else {
-                    if (jSONObject2 == null) {
-                        jSONObject2 = new JSONObject();
-                        jSONObject.put("evalByCredential", jSONObject2);
-                    }
-                    jSONObject2.put(e1e.b(bArr[i]), c(bArr[i + 1]));
-                }
-            }
-            return "PrfExtension{" + jSONObject.toString() + "}";
-        } catch (JSONException e) {
-            return xg4.y("PrfExtension{Exception:", e.getMessage(), "}");
-        }
+        loe loeVar = this.a;
+        String b = x1e.b(loeVar == null ? null : loeVar.p());
+        loe loeVar2 = this.b;
+        String b2 = x1e.b(loeVar2 == null ? null : loeVar2.p());
+        loe loeVar3 = this.c;
+        String b3 = x1e.b(loeVar3 != null ? loeVar3.p() : null);
+        StringBuilder l = kwb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        l.append(b3);
+        l.append(", getPinUvAuthProtocol=");
+        return op9.l(l, this.d, "}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.d(parcel, 1, this.a);
-        u6f.s(parcel, r);
+        int r = r7f.r(parcel, 20293);
+        loe loeVar = this.a;
+        r7f.c(parcel, 1, loeVar == null ? null : loeVar.p());
+        loe loeVar2 = this.b;
+        r7f.c(parcel, 2, loeVar2 == null ? null : loeVar2.p());
+        loe loeVar3 = this.c;
+        r7f.c(parcel, 3, loeVar3 != null ? loeVar3.p() : null);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        r7f.s(parcel, r);
     }
 }

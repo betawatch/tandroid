@@ -1,53 +1,30 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class g21 {
-    public static final /* synthetic */ int a = 0;
+public final class g21 {
+    public static final g21 a;
+    public static final g21 b;
+    public static final g21 c;
+    public static final /* synthetic */ g21[] d;
 
     static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            wra.f(30);
-            wra.f(31);
-            wra.f(33);
-            wra.f(1000000);
-        }
+        g21 g21Var = new g21("SUSPEND", 0);
+        a = g21Var;
+        g21 g21Var2 = new g21("DROP_OLDEST", 1);
+        b = g21Var2;
+        g21 g21Var3 = new g21("DROP_LATEST", 2);
+        c = g21Var3;
+        d = new g21[]{g21Var, g21Var2, g21Var3};
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    public static g21 valueOf(String str) {
+        return (g21) Enum.valueOf(g21.class, str);
+    }
+
+    public static g21[] values() {
+        return (g21[]) d.clone();
     }
 }

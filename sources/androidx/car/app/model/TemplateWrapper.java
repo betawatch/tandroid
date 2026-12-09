@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private csb mTemplate;
+    private ysb mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(csb csbVar, String str) {
-        Objects.requireNonNull(csbVar);
+    public static TemplateWrapper wrap(ysb ysbVar, String str) {
+        Objects.requireNonNull(ysbVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(csbVar, str);
+        return new TemplateWrapper(ysbVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public csb getTemplate() {
-        csb csbVar = this.mTemplate;
-        Objects.requireNonNull(csbVar);
-        return csbVar;
+    public ysb getTemplate() {
+        ysb ysbVar = this.mTemplate;
+        Objects.requireNonNull(ysbVar);
+        return ysbVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(csb csbVar) {
-        this.mTemplate = csbVar;
+    public void setTemplate(ysb ysbVar) {
+        this.mTemplate = ysbVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -91,16 +91,16 @@ public final class TemplateWrapper {
         StringBuilder sb = new StringBuilder("[template: ");
         sb.append(this.mTemplate);
         sb.append(", ID: ");
-        return f10.k(sb, this.mId, "]");
+        return k10.k(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(csb csbVar) {
-        return wrap(csbVar, createRandomId());
+    public static TemplateWrapper wrap(ysb ysbVar) {
+        return wrap(ysbVar, createRandomId());
     }
 
-    private TemplateWrapper(csb csbVar, String str) {
+    private TemplateWrapper(ysb ysbVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = csbVar;
+        this.mTemplate = ysbVar;
         this.mId = str;
     }
 }

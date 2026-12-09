@@ -1,71 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
 import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m54 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class m54 implements Set, Serializable {
+    public static final m54 a = new m54();
 
-    public /* synthetic */ m54(qoa qoaVar, int i, tna tnaVar) {
-        this.a = (byte) 3;
-        this.c = qoaVar;
-        this.b = i;
-        this.d = tnaVar;
+    @Override // java.util.Set, java.util.Collection
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                o54 o54Var = (o54) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i2 = 0;
-                while (i2 < 3) {
-                    o54Var.f[i2] = ul.T1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
-                    i2++;
-                }
-                o54Var.a();
-                break;
-            case 1:
-                i36 i36Var = (i36) obj2;
-                i36Var.k1.a = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                e36 e36Var = i36Var.C0;
-                if (e36Var != null) {
-                    e36Var.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                q38 q38Var = (q38) obj2;
-                q38Var.a1.a = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                m38 m38Var = q38Var.t0;
-                if (m38Var != null) {
-                    m38Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((qoa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((tna) obj).invalidate();
-                break;
-        }
+    @Override // java.util.Set, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public /* synthetic */ m54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    @Override // java.util.Set, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final /* bridge */ boolean contains(Object obj) {
+        return false;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean equals(Object obj) {
+        return (obj instanceof Set) && ((Set) obj).isEmpty();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return i54.a;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int size() {
+        return 0;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return ub3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return "[]";
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray() {
+        return ub3.b(this);
     }
 }

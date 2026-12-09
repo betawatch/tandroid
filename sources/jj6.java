@@ -1,49 +1,32 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uk6 b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class jj6 extends c4 {
+    public static final Parcelable.Creator<jj6> CREATOR = new stf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public /* synthetic */ jj6(uk6 uk6Var, byte b) {
-        this.a = b;
-        this.b = uk6Var;
+    public jj6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uk6 uk6Var = this.b;
-        switch (b) {
-            case 0:
-                uk6Var.N.m();
-                break;
-            case 1:
-                uk6Var.O = null;
-                uk6Var.P = null;
-                uk6Var.o(true);
-                uk6Var.e.n(null, null, uk6Var.f, null);
-                kj1 kj1Var = uk6Var.n;
-                d99 d99Var = uk6Var.K;
-                kj1Var.setAnimation(d99Var);
-                d99Var.I(0);
-                uk6Var.M = true;
-                break;
-            case 2:
-                uk6Var.M = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = uk6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    ul.G3(editTextBoldCursor);
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

@@ -1,96 +1,73 @@
 // default package
 
-import java.io.OutputStream;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class d76 extends OutputStream {
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d76 implements glc {
     public final /* synthetic */ byte a;
-    public long b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        int i3;
-        int length;
-        int i4;
-        int length2;
-        int i5;
-        int length3;
-        int i6;
-        int length4;
-        int i7;
-        switch (this.a) {
-            case 0:
-                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 1:
-                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 2:
-                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 3:
-                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            default:
-                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-        }
+    public /* synthetic */ d76(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = i;
+        this.c = str;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        switch (this.a) {
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
             case 0:
-                this.b += bArr.length;
-                break;
-            case 1:
-                this.b += bArr.length;
-                break;
-            case 2:
-                this.b += bArr.length;
-                break;
-            case 3:
-                this.b += bArr.length;
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                xi7 xi7Var = (xi7) obj3;
+                u11 u11Var = (u11) obj2;
+                Long l = (Long) obj;
+                String str = LaunchActivity.C1;
+                TLRPC.User X1 = (l == null || l.longValue() <= 0 || l.longValue() == Long.MAX_VALUE) ? null : xi7Var.X1(l);
+                int i = this.b;
+                if (X1 != null && !bkc.D(X1)) {
+                    launchActivity.X(i, X1, this.c, u11Var);
+                    break;
+                } else {
+                    if (u11Var != null) {
+                        u11Var.b();
+                    }
+                    if (X1 == null) {
+                        e Q = LaunchActivity.Q();
+                        if (Q != null) {
+                            kwb.x(null, 2131747804, m41.b0(Q), null);
+                            break;
+                        }
+                    } else {
+                        launchActivity.m0(i, X1.id, null);
+                        break;
+                    }
+                }
                 break;
             default:
-                this.b += bArr.length;
-                break;
-        }
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        switch (this.a) {
-            case 0:
-                this.b++;
-                break;
-            case 1:
-                this.b++;
-                break;
-            case 2:
-                this.b++;
-                break;
-            case 3:
-                this.b++;
-                break;
-            default:
-                this.b++;
+                Context context = (Context) obj3;
+                iwb iwbVar = (iwb) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                ((boolean[]) obj4)[0] = false;
+                if (arrayList != null) {
+                    new qza(context, iwbVar, this.b, this.c, arrayList, false).show();
+                    break;
+                }
                 break;
         }
     }

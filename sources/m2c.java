@@ -1,39 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public enum m2c extends m4c {
-    public m2c() {
-        super("ScriptDataEscapedDashDash", 23);
+public abstract class m2c {
+    public static final rua b = new rua(null, 0, 0);
+    public final m2c a;
+
+    public m2c(m2c m2cVar) {
+        this.a = m2cVar;
     }
 
-    @Override // m4c
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        if (pl1Var.j()) {
-            w1cVar.l(this);
-            w1cVar.c = m4c.a;
-            return;
-        }
-        char d = pl1Var.d();
-        k2c k2cVar = m4c.L;
-        if (d == 0) {
-            w1cVar.m(this);
-            w1cVar.f((char) 65533);
-            w1cVar.c = k2cVar;
-        } else {
-            if (d == '-') {
-                w1cVar.f(d);
-                return;
-            }
-            if (d == '<') {
-                w1cVar.c = m4c.O;
-            } else if (d != '>') {
-                w1cVar.f(d);
-                w1cVar.c = k2cVar;
-            } else {
-                w1cVar.f(d);
-                w1cVar.c = m4c.f;
-            }
-        }
-    }
+    public abstract void a(zk0 zk0Var, byte[] bArr);
 }

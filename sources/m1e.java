@@ -1,23 +1,16 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.os.IBinder;
+import android.os.IInterface;
 
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class m1e {
-    public static final wvd b = new wvd((byte) 1);
-    public final a2e a;
-
-    public m1e() {
-        s3e s3eVar;
-        try {
-            s3eVar = (s3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            s3eVar = b;
+public abstract class m1e extends cpd implements x6e {
+    public static x6e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        s3e[] s3eVarArr = {wvd.b, s3eVar};
-        a2e a2eVar = new a2e();
-        a2eVar.a = s3eVarArr;
-        Charset charset = iwd.a;
-        this.a = a2eVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        return queryLocalInterface instanceof x6e ? (x6e) queryLocalInterface : new evd(iBinder);
     }
 }

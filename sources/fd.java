@@ -1,29 +1,77 @@
 // default package
 
-import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fd implements td, qm0 {
-    public final /* synthetic */ wd a;
+public final /* synthetic */ class fd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ de b;
 
-    public /* synthetic */ fd(wd wdVar) {
-        this.a = wdVar;
+    public /* synthetic */ fd(de deVar, byte b) {
+        this.a = b;
+        this.b = deVar;
     }
 
-    @Override // qm0
-    public final int l(nvb nvbVar, boolean z) {
-        wd wdVar = this.a;
-        return qo2.k(svb.r1(wdVar.C0, wdVar.S0), qo2.o(-16777216, (int) (wdVar.O0 * 255.0f)));
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        wd wdVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = wdVar2.K;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(wdVar2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        de deVar = this.b;
+        switch (b) {
+            case 0:
+                deVar.dismiss();
+                break;
+            case 1:
+                if (!deVar.isShowing()) {
+                    try {
+                        deVar.show();
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            case 2:
+                int i = de.k1;
+                deVar.c();
+                break;
+            case 3:
+                try {
+                    deVar.dismiss();
+                    break;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            case 4:
+                deVar.dismiss();
+                break;
+            case 5:
+                deVar.dismiss();
+                break;
+            case 6:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    deVar.dismiss();
+                    break;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
+            default:
+                deVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    e41 Q = m41.b0(S).Q(R.raw.error, 36, kh6.M0(2131748287, null));
+                    Q.u = true;
+                    Q.j();
+                    break;
+                }
+                break;
         }
-        wdVar2.dismiss();
     }
 }

@@ -1,46 +1,17 @@
 // default package
 
-import android.view.WindowInsets;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class rad extends qad {
-    public uu5 n;
-
-    public rad(zad zadVar, WindowInsets windowInsets) {
-        super(zadVar, windowInsets);
-        this.n = null;
+public abstract class rad {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    @Override // wad
-    public zad b() {
-        return zad.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // wad
-    public zad c() {
-        return zad.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // wad
-    public final uu5 i() {
-        uu5 uu5Var = this.n;
-        if (uu5Var != null) {
-            return uu5Var;
-        }
-        WindowInsets windowInsets = this.c;
-        uu5 b = uu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // wad
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // wad
-    public void s(uu5 uu5Var) {
-        this.n = uu5Var;
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

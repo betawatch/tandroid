@@ -1,86 +1,112 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.os.Environment;
+import android.provider.MediaStore;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
 public final class by4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+    public static volatile by4 n;
+    public static final xi2 o = new xi2((byte) 2);
+    public final cy4 b;
+    public xx4 d;
+    public boolean e;
+    public boolean f;
+    public boolean i;
+    public boolean j;
+    public final a01 l;
+    public volatile boolean m;
+    public final er3 a = new er3("galleryStore", 10);
+    public final ArrayList c = new ArrayList();
+    public int g = -1;
+    public final ArrayList h = new ArrayList();
+    public final ok4 k = new ok4(this, 15);
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
-        }
+    public by4() {
+        String str;
+        a01 a01Var = new a01();
+        a01Var.a = -1L;
+        a01Var.b = -4611686018427387904L;
+        this.l = a01Var;
         try {
-            String group = matcher.group(1);
-            String str2 = dkc.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
-            }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
+            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
+        } catch (Exception e) {
+            mf4.g(e, true);
+            str = null;
         }
+        this.b = new cy4(new c67(a.b), new wx4(kh6.M0(2131754284, null), kh6.M0(2131754277, null), kh6.M0(2131754272, null), kh6.M0(2131748926, null), o), str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(rk7 rk7Var) {
-        pk7 pk7Var;
-        rk7Var.getClass();
-        vs5 p = ys5.p();
-        pk7[] pk7VarArr = rk7Var.a;
-        int length = pk7VarArr.length;
-        int i = 0;
-        while (true) {
-            pk7 pk7Var2 = null;
-            if (i >= length) {
-                break;
-            }
-            pk7 pk7Var3 = pk7VarArr[i];
-            if (yo2.class.isAssignableFrom(pk7Var3.getClass())) {
-                pk7 pk7Var4 = (pk7) yo2.class.cast(pk7Var3);
-                if (((yo2) pk7Var4).c.equals("iTunSMPB")) {
-                    pk7Var2 = pk7Var4;
-                }
-            }
-            if (pk7Var2 != null) {
-                p.c(pk7Var2);
-            }
-            i++;
+    public static by4 a() {
+        by4 by4Var;
+        by4 by4Var2 = n;
+        if (by4Var2 != null) {
+            return by4Var2;
         }
-        ws5 listIterator = p.f().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((yo2) listIterator.next()).d)) {
-                return;
+        synchronized (by4.class) {
+            by4Var = n;
+            if (by4Var == null) {
+                by4Var = new by4();
+                n = by4Var;
             }
         }
-        sd3 sd3Var = new sd3((byte) 2);
-        vs5 p2 = ys5.p();
-        for (pk7 pk7Var5 : rk7Var.a) {
-            if (zv5.class.isAssignableFrom(pk7Var5.getClass())) {
-                pk7Var = (pk7) zv5.class.cast(pk7Var5);
-            }
-            pk7Var = null;
-            if (pk7Var != null) {
-                p2.c(pk7Var);
+        return by4Var;
+    }
+
+    public final void b(int i) {
+        int i2 = 1;
+        this.e = true;
+        if (!this.j) {
+            this.j = true;
+            c73 c73Var = new c73(this, (byte) 1);
+            try {
+                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, c73Var);
+                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, c73Var);
+            } catch (Exception e) {
+                mf4.g(e, true);
             }
         }
-        ws5 listIterator2 = p2.f().listIterator(0);
-        while (listIterator2.hasNext() && !a(((zv5) listIterator2.next()).d)) {
+        if (this.d == null && !this.f) {
+            i2 = 2;
         }
+        d(i2, i);
+    }
+
+    public final void c(ay4 ay4Var) {
+        this.c.remove(ay4Var);
+    }
+
+    public final void d(int i, int i2) {
+        if (i2 != 0) {
+            Integer valueOf = Integer.valueOf(i2);
+            ArrayList arrayList = this.h;
+            if (!arrayList.contains(valueOf)) {
+                arrayList.add(Integer.valueOf(i2));
+            }
+        }
+        this.g = Math.max(this.g, i);
+        if (this.f) {
+            return;
+        }
+        e();
+    }
+
+    public final void e() {
+        int i = this.g;
+        if (i < 0) {
+            return;
+        }
+        this.g = -1;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+        }
+        arrayList.clear();
+        this.f = true;
+        this.a.postRunnable(new md7((Object) this, i, (Object) this.d, this.c.toArray(new ay4[0]), (Object) iArr, (byte) 15));
     }
 }

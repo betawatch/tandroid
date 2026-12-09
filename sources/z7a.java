@@ -1,25 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class z7a extends yr8 {
-    public final /* synthetic */ a8a N;
+public final class z7a extends gb5 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ m9a R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z7a(a8a a8aVar, Context context) {
-        super(2, null, context);
-        this.N = a8aVar;
+    public /* synthetic */ z7a(m9a m9aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = m9aVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        a8a a8aVar = this.N;
-        if (a8aVar.getParent() instanceof View) {
-            ((View) a8aVar.getParent()).invalidate();
+    @Override // tf9
+    public final void u0(RecyclerView recyclerView, fg9 fg9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    oy3 oy3Var = new oy3((byte) 3, recyclerView.getContext(), this);
+                    oy3Var.a = i;
+                    v0(oy3Var);
+                    break;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                }
+            default:
+                try {
+                    oy3 oy3Var2 = new oy3((byte) 5, recyclerView.getContext(), this);
+                    oy3Var2.a = i;
+                    v0(oy3Var2);
+                    break;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
         }
     }
 }

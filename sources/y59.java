@@ -1,69 +1,93 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class y59 extends ie9 {
-    public final /* synthetic */ s69 c;
+public final class y59 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z59 b;
 
-    public y59(s69 s69Var) {
-        this.c = s69Var;
+    public /* synthetic */ y59(z59 z59Var, byte b) {
+        this.a = b;
+        this.b = z59Var;
     }
 
-    @Override // ie9
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override // ie9
-    public final int d(int i) {
-        s69 s69Var = this.c;
-        c69 c69Var = (c69) s69Var.n.get(s69Var.f(i));
-        return (c69Var.b == null || i != c69Var.d) ? 1 : 0;
-    }
-
-    @Override // ie9
-    public final void t(ef9 ef9Var, int i) {
-        s69 s69Var = this.c;
-        c69 c69Var = (c69) s69Var.n.get(s69Var.f(i));
-        int i2 = ef9Var.f;
-        View view = ef9Var.a;
-        if (i2 != 0) {
-            ((z59) view).set((TLRPC.Document) c69Var.c.get((i - c69Var.d) - (c69Var.b == null ? 0 : 1)));
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        z59 z59Var = this.b;
+        switch (b) {
+            case 0:
+                z59Var.Z(true);
+                break;
+            case 1:
+                if (!z59Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = z59Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    z59Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    z59Var.L = false;
+                    z59Var.Z(true);
+                    break;
+                }
+                break;
+            default:
+                z59Var.Z(true);
+                break;
         }
-        b69 b69Var = (b69) view;
-        String str = c69Var.b;
-        int i3 = (s69Var.x || c69Var.a != 2) ? 0 : 1;
-        TextView textView = b69Var.b;
-        TextView textView2 = b69Var.a;
-        textView2.setText(str != null ? str.replace('\n', ' ') : null);
-        textView2.setTextColor(b69Var.c.y);
-        textView.setVisibility(i3 != 0 ? 0 : 8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M = ul.M(15.0f) + (i3 != 0 ? ul.M(6.0f) + ul.M(20.0f) + ul.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
-        if (layoutParams.rightMargin != M) {
-            layoutParams.rightMargin = M;
-            textView2.setLayoutParams(layoutParams);
-        }
     }
 
-    @Override // ie9
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View z59Var;
-        s69 s69Var = this.c;
-        if (i == 0) {
-            z59Var = new b69(s69Var, viewGroup.getContext());
-            z59Var.setLayoutParams(new qe9(-1, ul.M(44.0f)));
-        } else {
-            z59Var = new z59(viewGroup.getContext(), s69Var.a);
-            z59Var.setLayoutParams(new qe9(-1, -2));
-        }
-        return new x59(z59Var);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

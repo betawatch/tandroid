@@ -1,23 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class qhc extends rz2 {
-    public static final qhc c = new qhc();
-
-    @Override // rz2
-    public final void c(oz2 oz2Var, Runnable runnable) {
-        ve3.d.c.b(runnable, true);
-    }
-
-    @Override // rz2
-    public final rz2 e(int i) {
-        a1f.a(i);
-        return i >= qrb.d ? this : super.e(i);
-    }
-
-    @Override // rz2
-    public final String toString() {
-        return "Dispatchers.IO";
-    }
+public interface qhc {
+    void h();
 }

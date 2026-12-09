@@ -1,121 +1,45 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class q79 implements Closeable {
-    public static final Logger h = Logger.getLogger(q79.class.getName());
-    public final RandomAccessFile a;
-    public final int b;
-    public final int c;
-    public final n79 d;
-    public final n79 e;
-    public final byte[] f = new byte[16];
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q79 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ glc c;
+    public final /* synthetic */ e d;
 
-    public q79(File file) {
-        if (!file.exists()) {
-            File file2 = new File(file.getPath() + ".tmp");
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
-            try {
-                randomAccessFile.setLength(4096L);
-                randomAccessFile.seek(0L);
-                byte[] bArr = new byte[16];
-                int[] iArr = {TLObject.FLAG_12, 0, 0, 0};
-                int i = 0;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    int i3 = iArr[i2];
-                    bArr[i] = (byte) (i3 >> 24);
-                    bArr[i + 1] = (byte) (i3 >> 16);
-                    bArr[i + 2] = (byte) (i3 >> 8);
-                    bArr[i + 3] = (byte) i3;
-                    i += 4;
+    public /* synthetic */ q79(String str, glc glcVar, e eVar) {
+        this.b = str;
+        this.c = glcVar;
+        this.d = eVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        glc glcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                s79.p(eVar, 0, new q79(str, glcVar, eVar));
+                break;
+            default:
+                if (str == null) {
+                    m41.b0(eVar).N(kh6.M0(2131745525, null), kh6.M0(2131751063, null)).j();
+                    break;
+                } else {
+                    glcVar.a(str);
+                    break;
                 }
-                randomAccessFile.write(bArr);
-                randomAccessFile.close();
-                if (!file2.renameTo(file)) {
-                    du3.d("Rename failed!");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                randomAccessFile.close();
-                throw th;
-            }
-        }
-        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
-        this.a = randomAccessFile2;
-        randomAccessFile2.seek(0L);
-        byte[] bArr2 = this.f;
-        randomAccessFile2.readFully(bArr2);
-        int c = c(0, bArr2);
-        this.b = c;
-        if (c <= randomAccessFile2.length()) {
-            this.c = c(4, bArr2);
-            int c2 = c(8, bArr2);
-            int c3 = c(12, bArr2);
-            this.d = b(c2);
-            this.e = b(c3);
-            return;
-        }
-        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
-    }
-
-    public static int c(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
-    }
-
-    public final synchronized void a(p79 p79Var) {
-        int i = this.d.b;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            n79 b = b(i);
-            p79Var.a(new o79(this, b), b.c);
-            i = d(b.b + 4 + b.c);
         }
     }
 
-    public final n79 b(int i) {
-        if (i == 0) {
-            return n79.d;
-        }
-        RandomAccessFile randomAccessFile = this.a;
-        randomAccessFile.seek(i);
-        return new n79(i, randomAccessFile.readInt(), (byte) 0);
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final synchronized void close() {
-        this.a.close();
-    }
-
-    public final int d(int i) {
-        int i2 = this.b;
-        return i < i2 ? i : (i + 16) - i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(q79.class.getSimpleName());
-        sb.append("[fileLength=");
-        sb.append(this.b);
-        sb.append(", size=");
-        sb.append(this.c);
-        sb.append(", first=");
-        sb.append(this.d);
-        sb.append(", last=");
-        sb.append(this.e);
-        sb.append(", element lengths=[");
-        try {
-            a(new r41((Object) sb, (byte) 10));
-        } catch (IOException e) {
-            h.log(Level.WARNING, "read error", (Throwable) e);
-        }
-        sb.append("]]");
-        return sb.toString();
+    public /* synthetic */ q79(e eVar, String str, glc glcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = glcVar;
     }
 }

@@ -1,34 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class c82 extends AnimatorListenerAdapter {
+public final /* synthetic */ class c82 implements j62, vd, kl7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t82 b;
+    public final /* synthetic */ glc b;
 
-    public /* synthetic */ c82(t82 t82Var, byte b) {
+    public /* synthetic */ c82(glc glcVar, byte b) {
         this.a = b;
-        this.b = t82Var;
+        this.b = glcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // kl7
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override // j62
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new hp8(messageMedia));
+    }
+
+    @Override // vd
+    public final void m(de deVar, int i) {
         byte b = this.a;
-        t82 t82Var = this.b;
+        glc glcVar = this.b;
         switch (b) {
-            case 0:
-                t82Var.Q.setTranslationY(0.0f);
-                break;
             case 1:
-                t82Var.Q.setTranslationY(0.0f);
+                if (glcVar != null) {
+                    glcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                t82Var.r1 = false;
-                t82Var.Q.setTranslationY(0.0f);
-                t82Var.o0();
+                glcVar.a(deVar.h(i, true, true));
                 break;
         }
     }

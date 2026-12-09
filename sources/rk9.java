@@ -1,45 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public enum rk9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class rk9 extends LinearLayout {
+    public final TextView a;
 
-    public static final Parcelable.Creator<rk9> CREATOR = new pmd((byte) 5);
-    public final String a;
-
-    rk9(String str) {
-        this.a = str;
+    public rk9(Context context, iwb iwbVar) {
+        super(context);
+        setOrientation(1);
+        lf0 lf0Var = new lf0(context);
+        lf0Var.setImageDrawable(new ia9(R.raw.utyan_empty, bm.M(130.0f), bm.M(130.0f)));
+        addView(lf0Var, k1f.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        lxb.X(textView, nwb.A6, iwbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, k1f.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    public static rk9 a(String str) {
-        for (rk9 rk9Var : values()) {
-            if (str.equals(rk9Var.a)) {
-                return rk9Var;
-            }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
         }
-        throw new qk9(xg4.y("Resident key requirement ", str, " not supported"));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

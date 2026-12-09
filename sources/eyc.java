@@ -1,41 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes3.dex */
-public final class eyc extends TextView {
-    public final unc a;
-    public final /* synthetic */ o75 b;
+public final /* synthetic */ class eyc implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l61 b;
+    public final /* synthetic */ vy0 c;
+    public final /* synthetic */ iwb d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eyc(Context context, o75 o75Var) {
-        super(context);
-        this.b = o75Var;
-        this.a = new unc(this, (byte) 18);
+    public /* synthetic */ eyc(l61 l61Var, vy0 vy0Var, iwb iwbVar, byte b) {
+        this.a = b;
+        this.b = l61Var;
+        this.c = vy0Var;
+        this.d = iwbVar;
     }
 
-    public final void a() {
-        unc uncVar = this.a;
-        removeCallbacks(uncVar);
-        int k = this.b.k();
-        setText(k > 0 ? fg6.a0(null, null, 2131742533, o75.a(k)) : fg6.M0(2131742532, null));
-        if (k <= 0 || !isAttachedToWindow()) {
-            return;
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        iwb iwbVar = this.d;
+        vy0 vy0Var = this.c;
+        l61 l61Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                l61Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new m41(vy0Var.E, iwbVar).f0(str, false);
+                    break;
+                } else {
+                    vy0Var.dismiss();
+                    break;
+                }
+            default:
+                l61Var.setLoading(false);
+                if (str == null) {
+                    vy0Var.dismiss();
+                    break;
+                } else {
+                    new m41(vy0Var.E, iwbVar).f0(str, false);
+                    break;
+                }
         }
-        postDelayed(uncVar, 1000L);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
     }
 }

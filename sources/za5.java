@@ -1,20 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class za5 extends ee3 {
-    public final /* synthetic */ td5 F;
+import android.os.SystemClock;
 
-    public za5(td5 td5Var) {
-        this.F = td5Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final class za5 {
+    public final uq7 a;
+    public final xa5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public v23 h;
+
+    public za5(uq7 uq7Var, xa5 xa5Var) {
+        this.a = uq7Var;
+        this.b = xa5Var;
     }
 
-    @Override // ee3
-    public final void P(ef9 ef9Var) {
-        td5 td5Var = this.F;
-        td5Var.F1.invalidate();
-        td5Var.P3.invalidate();
-        td5Var.b.invalidate();
-        td5Var.A1();
+    public final boolean a() {
+        return SystemClock.uptimeMillis() - this.c < 700;
     }
 }

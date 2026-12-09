@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public class NativeByteBuffer extends AbstractSerializedData {
     private static final ThreadLocal<LinkedList<NativeByteBuffer>> addressWrappers = new ThreadLocal<LinkedList<NativeByteBuffer>>() { // from class: org.telegram.tgnet.NativeByteBuffer.1
@@ -99,7 +99,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
         try {
             return Utilities.f(readData(Math.min(limit(), 1024), true));
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
             return "<err>";
         }
     }
@@ -129,11 +129,11 @@ public class NativeByteBuffer extends AbstractSerializedData {
         }
         if (readInt32 != -1132882121) {
             if (z) {
-                ql4.i("Not bool value!");
+                ul4.j("Not bool value!");
                 return false;
             }
-            if (j21.a) {
-                if4.d("Not bool value!");
+            if (o21.a) {
+                mf4.d("Not bool value!");
             }
         }
         return false;
@@ -145,14 +145,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return this.buffer.get();
         } catch (Exception e) {
             if (z) {
-                lec.g("read byte error", e);
+                ffc.g("read byte error", e);
                 return (byte) 0;
             }
-            if (!j21.a) {
+            if (!o21.a) {
                 return (byte) 0;
             }
-            if4.d("read byte error");
-            if4.g(e, true);
+            mf4.d("read byte error");
+            mf4.g(e, true);
             return (byte) 0;
         }
     }
@@ -180,12 +180,12 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return bArr;
         } catch (Exception e) {
             if (z) {
-                lec.g("read byte array error", e);
+                ffc.g("read byte array error", e);
                 return null;
             }
-            if (j21.a) {
-                if4.d("read byte array error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("read byte array error");
+                mf4.g(e, true);
             }
             return new byte[0];
         }
@@ -219,12 +219,12 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return nativeByteBuffer;
         } catch (Exception e) {
             if (z) {
-                lec.g("read byte array error", e);
+                ffc.g("read byte array error", e);
                 return null;
             }
-            if (j21.a) {
-                if4.d("read byte array error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("read byte array error");
+                mf4.g(e, true);
             }
             return null;
         }
@@ -236,10 +236,10 @@ public class NativeByteBuffer extends AbstractSerializedData {
             this.buffer.get(bArr);
         } catch (Exception e) {
             if (z) {
-                lec.g("read raw error", e);
-            } else if (j21.a) {
-                if4.d("read raw error");
-                if4.g(e, true);
+                ffc.g("read raw error", e);
+            } else if (o21.a) {
+                mf4.d("read raw error");
+                mf4.g(e, true);
             }
         }
     }
@@ -257,14 +257,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return Double.longBitsToDouble(readInt64(z));
         } catch (Exception e) {
             if (z) {
-                lec.g("read double error", e);
+                ffc.g("read double error", e);
                 return 0.0d;
             }
-            if (!j21.a) {
+            if (!o21.a) {
                 return 0.0d;
             }
-            if4.d("read double error");
-            if4.g(e, true);
+            mf4.d("read double error");
+            mf4.g(e, true);
             return 0.0d;
         }
     }
@@ -275,14 +275,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return Float.intBitsToFloat(this.buffer.getInt());
         } catch (Exception e) {
             if (z) {
-                lec.g("read float error", e);
+                ffc.g("read float error", e);
                 return 0.0f;
             }
-            if (!j21.a) {
+            if (!o21.a) {
                 return 0.0f;
             }
-            if4.d("read float error");
-            if4.g(e, true);
+            mf4.d("read float error");
+            mf4.g(e, true);
             return 0.0f;
         }
     }
@@ -293,14 +293,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return this.buffer.getInt();
         } catch (Exception e) {
             if (z) {
-                lec.g("read int32 error", e);
+                ffc.g("read int32 error", e);
                 return 0;
             }
-            if (!j21.a) {
+            if (!o21.a) {
                 return 0;
             }
-            if4.d("read int32 error");
-            if4.g(e, true);
+            mf4.d("read int32 error");
+            mf4.g(e, true);
             return 0;
         }
     }
@@ -311,14 +311,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return this.buffer.getLong();
         } catch (Exception e) {
             if (z) {
-                lec.g("read int64 error", e);
+                ffc.g("read int64 error", e);
                 return 0L;
             }
-            if (!j21.a) {
+            if (!o21.a) {
                 return 0L;
             }
-            if4.d("read int64 error");
-            if4.g(e, true);
+            mf4.d("read int64 error");
+            mf4.g(e, true);
             return 0L;
         }
     }
@@ -347,12 +347,12 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return new String(bArr, "UTF-8");
         } catch (Exception e) {
             if (z) {
-                lec.g("read string error", e);
+                ffc.g("read string error", e);
                 return null;
             }
-            if (j21.a) {
-                if4.d("read string error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("read string error");
+                mf4.g(e, true);
             }
             position(position);
             return "";
@@ -413,9 +413,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.buffer.put(b);
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write byte error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write byte error");
+                mf4.g(e, true);
             }
         }
     }
@@ -452,9 +452,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write byte array error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write byte array error");
+                mf4.g(e, true);
             }
         }
     }
@@ -492,7 +492,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
             }
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
         }
     }
 
@@ -505,9 +505,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.buffer.put(bArr);
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write raw error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write raw error");
+                mf4.g(e, true);
             }
         }
     }
@@ -517,9 +517,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
         try {
             writeInt64(Double.doubleToRawLongBits(d));
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write double error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write double error");
+                mf4.g(e, true);
             }
         }
     }
@@ -533,9 +533,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.buffer.putInt(Float.floatToIntBits(f));
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write float error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write float error");
+                mf4.g(e, true);
             }
         }
     }
@@ -549,9 +549,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.buffer.putInt(i);
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write int32 error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write int32 error");
+                mf4.g(e, true);
             }
         }
     }
@@ -565,9 +565,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.buffer.putLong(j);
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write int64 error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write int64 error");
+                mf4.g(e, true);
             }
         }
     }
@@ -575,18 +575,18 @@ public class NativeByteBuffer extends AbstractSerializedData {
     @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
     public void writeString(String str) {
         if (str == null) {
-            if (j21.a) {
-                if4.d("write string null");
-                if4.g(new Throwable(), true);
+            if (o21.a) {
+                mf4.d("write string null");
+                mf4.g(new Throwable(), true);
             }
             str = "";
         }
         try {
             writeByteArray(str.getBytes("UTF-8"));
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write string error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write string error");
+                mf4.g(e, true);
             }
         }
     }
@@ -604,14 +604,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
             this.buffer.get(bArr, i, i2);
         } catch (Exception e) {
             if (!z) {
-                if (j21.a) {
-                    if4.d("read raw error");
-                    if4.g(e, true);
+                if (o21.a) {
+                    mf4.d("read raw error");
+                    mf4.g(e, true);
                     return;
                 }
                 return;
             }
-            lec.g("read raw error", e);
+            ffc.g("read raw error", e);
         }
     }
 
@@ -629,9 +629,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 this.len += i2;
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write raw error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write raw error");
+                mf4.g(e, true);
             }
         }
     }
@@ -683,9 +683,9 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
             }
         } catch (Exception e) {
-            if (j21.a) {
-                if4.d("write byte array error");
-                if4.g(e, true);
+            if (o21.a) {
+                mf4.d("write byte array error");
+                mf4.g(e, true);
             }
         }
     }

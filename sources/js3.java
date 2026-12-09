@@ -1,87 +1,41 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final class js3 implements ut7 {
-    public final int a;
-    public final File b;
-    public k97 c;
-    public final hs3 d;
-    public final is3 e;
-    public final gs3 f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class js3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    public js3(int i, ufb ufbVar, File file, hs3 hs3Var, is3 is3Var, gs3 gs3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = hs3Var;
-        this.e = is3Var;
-        this.f = gs3Var;
-        if (this.c != null) {
-            return;
-        }
-        yt7.f(i).a(this, yt7.c2);
-        yt7.f(i).a(this, yt7.d2);
-        yt7.f(i).a(this, yt7.e2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new k97(i, tL_message, null, false, false);
-        ufbVar.s(new cm3(this, (byte) 4));
+    public js3(Context context, iwb iwbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        lu2.s(textView, 1, 15.0f);
+        lxb.X(textView, nwb.G6, iwbVar);
+        addView(textView, k1f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        lxb.X(textView2, nwb.y6, iwbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, k1f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, iwbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, k1f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        int i = this.a;
-        yt7.f(i).n(this, yt7.c2);
-        yt7.f(i).n(this, yt7.d2);
-        yt7.f(i).n(this, yt7.e2);
-        if (z) {
-            MediaController.z().d(this.c);
-        }
-        this.c = null;
-    }
-
-    @Override // ut7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.c2) {
-            return;
-        }
-        if (i != yt7.d2) {
-            if (i == yt7.e2 && ((k97) objArr[0]) == this.c) {
-                a(false);
-                try {
-                    File file = this.b;
-                    if (file != null) {
-                        file.delete();
-                    }
-                } catch (Exception unused) {
-                }
-                this.f.run();
-                return;
-            }
-            return;
-        }
-        if (((k97) objArr[0]) == this.c) {
-            ((Long) objArr[2]).getClass();
-            long longValue = ((Long) objArr[3]).longValue();
-            Float f = (Float) objArr[4];
-            f.getClass();
-            this.e.a(f);
-            if (longValue > 0) {
-                this.d.run();
-                VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                if (videoEncodingService != null) {
-                    videoEncodingService.stopSelf();
-                }
-                a(false);
-            }
-        }
+    public final void a(is3 is3Var) {
+        this.a.setText(is3Var.a);
+        this.b.setText(is3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(is3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(is3Var.c)));
     }
 }

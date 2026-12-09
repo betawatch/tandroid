@@ -1,37 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public abstract class hl9 extends tg0 implements yv4 {
-    public final byte a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class hl9 implements zu7 {
+    public final int a;
+    public final j5b b;
+    public final al9 c;
+    public fl9 d;
+    public boolean e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hl9(int i, bz2 bz2Var) {
-        super(bz2Var);
-        if (bz2Var == null || bz2Var.getContext() == c54.a) {
-            this.a = i;
-        } else {
-            eg6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
+    public hl9(int i, long j) {
+        this.a = i;
+        j5b j5bVar = new j5b(i, 0L, false);
+        this.b = j5bVar;
+        j5bVar.p = j;
+        al9 al9Var = new al9(i, j, new io7(this, (byte) 27));
+        al9Var.y = true;
+        this.c = al9Var;
+    }
+
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        dv7.f(this.a).b(this, dv7.J3);
+        this.b.a();
+        this.c.r(false);
+        this.e = true;
+    }
+
+    public final void b() {
+        if (this.e) {
+            dv7.f(this.a).n(this, dv7.J3);
+            this.b.f();
+            this.c.i();
+            this.e = false;
         }
     }
 
-    @Override // yv4
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override // bz2
-    public final oz2 getContext() {
-        return c54.a;
-    }
-
-    @Override // tg0
-    public final String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        fl9 fl9Var;
+        if (i == dv7.J3 && objArr[1] == this.b && (fl9Var = this.d) != null) {
+            fl9Var.run();
         }
-        rf9.a.getClass();
-        return sf9.a(this);
     }
 }

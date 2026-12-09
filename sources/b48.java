@@ -1,32 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class b48 extends uw3 {
-    public final /* synthetic */ byte i2;
+public final /* synthetic */ class b48 implements m8, clc {
+    public final /* synthetic */ y48 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b48(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public /* synthetic */ b48(y48 y48Var) {
+        this.a = y48Var;
     }
 
-    @Override // jw3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    @Override // m8
+    public final void h(KeyEvent keyEvent) {
+        y48 y48Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (y48Var = this.a).h1) != null && o8Var.isShowing()) {
+            y48Var.h1.d(true);
         }
+    }
+
+    @Override // clc
+    public final void j(Object obj, TLRPC.Document document, Boolean bool) {
+        y48 y48Var = this.a;
+        y48Var.P1 = true;
+        p48 e0 = y48Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
+        }
+        y48Var.U(e0);
     }
 }

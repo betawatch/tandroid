@@ -1,98 +1,186 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class de4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ne4 b;
+public final class de4 {
+    public static final /* synthetic */ int c = 0;
+    public final yva a = yva.g();
+    public boolean b;
 
-    public /* synthetic */ de4(ne4 ne4Var, byte b) {
-        this.a = b;
-        this.b = ne4Var;
+    static {
+        new de4(0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        ne4 ne4Var = this.b;
-        switch (b) {
+    public de4(int i) {
+        a();
+        a();
+    }
+
+    public static void b(xm2 xm2Var, gcd gcdVar, int i, Object obj) {
+        if (gcdVar == gcd.d) {
+            xm2Var.A(i, 3);
+            ((p3) obj).b(xm2Var);
+            xm2Var.A(i, 4);
+        }
+        xm2Var.A(i, gcdVar.b);
+        switch (gcdVar.ordinal()) {
             case 0:
-                if (ne4Var.Y == 1 && !ne4Var.Z) {
-                    ne4Var.q(-1);
-                    break;
-                }
+                xm2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
                 break;
             case 1:
-                if (ne4Var.j) {
-                    if (j21.a) {
-                        if4.b("debug_loading: " + ne4Var.L0.getName() + " pause operation, clear requests");
-                    }
-                    ne4Var.c(null, false, true);
-                    break;
-                } else {
-                    while (i < ne4Var.G0.size()) {
-                        ConnectionsManager.getInstance(ne4Var.R).failNotRunningRequest(((me4) ne4Var.G0.get(i)).a);
-                        i++;
-                    }
-                    break;
-                }
+                xm2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
+                break;
             case 2:
-                if (ne4Var.Y == 5) {
-                    ne4Var.h(1, false);
-                    break;
-                }
+                xm2Var.E(((Long) obj).longValue());
                 break;
             case 3:
-                ne4Var.F0.clear();
+                xm2Var.E(((Long) obj).longValue());
                 break;
             case 4:
-                ne4Var.j();
-                df4.H(ne4Var.R).e(null, null, null, null, null, ne4Var.r);
+                xm2Var.v(((Integer) obj).intValue());
                 break;
             case 5:
-                ne4Var.h(0, false);
+                xm2Var.t(((Long) obj).longValue());
                 break;
             case 6:
-                ne4Var.q(-1);
+                xm2Var.r(((Integer) obj).intValue());
                 break;
-            default:
-                if (ne4Var.Y != 3) {
-                    byte b2 = 2;
-                    if (ne4Var.Y != 2) {
-                        ne4Var.Y = (byte) 5;
-                        de4 de4Var = new de4(ne4Var, b2);
-                        if4.b("cancelRequests with callback");
-                        if (ne4Var.G0 != null) {
-                            int[] iArr = new int[1];
-                            int[] iArr2 = new int[8];
-                            for (int i2 = 0; i2 < ne4Var.G0.size(); i2++) {
-                                me4 me4Var = (me4) ne4Var.G0.get(i2);
-                                if (me4Var.a != 0) {
-                                    me4Var.j = true;
-                                    me4Var.l = new ix2(me4Var, iArr, de4Var, (byte) 24);
-                                    iArr[0] = iArr[0] + 1;
-                                    if4.b("cancelRequests cancel " + me4Var.a + " with callback");
-                                    ConnectionsManager.getInstance(ne4Var.R).cancelRequest(me4Var.a, true, new he4(me4Var, (byte) 1));
-                                    int i3 = me4Var.d >>> 16;
-                                    iArr2[i3] = iArr2[i3] + me4Var.c;
-                                }
-                            }
-                            while (i < 8) {
-                                int i4 = (i << 16) | 2;
-                                if (iArr2[i] > ((!ne4Var.j || ws3.d()) ? TLObject.FLAG_20 : 262144)) {
-                                    ConnectionsManager.getInstance(ne4Var.R).discardConnection(ne4Var.u0 ? ne4Var.y0 : ne4Var.T, i4);
-                                }
-                                i++;
-                            }
-                            break;
-                        }
-                    }
+            case 7:
+                xm2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
+                break;
+            case 8:
+                if (!(obj instanceof w61)) {
+                    xm2Var.z((String) obj);
+                    break;
+                } else {
+                    xm2Var.p((w61) obj);
+                    break;
                 }
+            case 9:
+                ((p3) obj).b(xm2Var);
+                break;
+            case 10:
+                p3 p3Var = (p3) obj;
+                xm2Var.C(((ly4) p3Var).a(null));
+                p3Var.b(xm2Var);
+                break;
+            case 11:
+                if (!(obj instanceof w61)) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length;
+                    xm2Var.C(length);
+                    xm2Var.m(bArr, 0, length);
+                    break;
+                } else {
+                    xm2Var.p((w61) obj);
+                    break;
+                }
+            case 12:
+                xm2Var.C(((Integer) obj).intValue());
+                break;
+            case 13:
+                xm2Var.v(((Integer) obj).intValue());
+                break;
+            case 14:
+                xm2Var.r(((Integer) obj).intValue());
+                break;
+            case 15:
+                xm2Var.t(((Long) obj).longValue());
+                break;
+            case 16:
+                int intValue = ((Integer) obj).intValue();
+                xm2Var.C((intValue << 1) ^ (intValue >> 31));
+                break;
+            case 17:
+                long longValue = ((Long) obj).longValue();
+                xm2Var.E((longValue << 1) ^ (longValue >> 63));
                 break;
         }
+    }
+
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        yva yvaVar = this.a;
+        int size = yvaVar.a.size();
+        for (int i = 0; i < size; i++) {
+            Map.Entry d = yvaVar.d(i);
+            if (d.getValue() instanceof ly4) {
+                ly4 ly4Var = (ly4) d.getValue();
+                ly4Var.getClass();
+                z49 z49Var = z49.c;
+                z49Var.getClass();
+                z49Var.a(ly4Var.getClass()).c(ly4Var);
+                ly4Var.h();
+            }
+        }
+        if (!yvaVar.c) {
+            if (yvaVar.a.size() > 0) {
+                yvaVar.d(0).getKey().getClass();
+                ffc.d();
+                return;
+            } else {
+                Iterator it = yvaVar.e().iterator();
+                if (it.hasNext()) {
+                    ((Map.Entry) it.next()).getKey().getClass();
+                    ffc.d();
+                    return;
+                }
+            }
+        }
+        if (!yvaVar.c) {
+            yvaVar.b = yvaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(yvaVar.b);
+            yvaVar.e = yvaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(yvaVar.e);
+            yvaVar.c = true;
+        }
+        this.b = true;
+    }
+
+    public final Object clone() {
+        de4 de4Var = new de4();
+        yva yvaVar = this.a;
+        if (yvaVar.a.size() > 0) {
+            Map.Entry d = yvaVar.d(0);
+            if (d.getKey() != null) {
+                ffc.d();
+                return null;
+            }
+            d.getValue();
+            throw null;
+        }
+        Iterator it = yvaVar.e().iterator();
+        if (!it.hasNext()) {
+            return de4Var;
+        }
+        Map.Entry entry = (Map.Entry) it.next();
+        if (entry.getKey() != null) {
+            ffc.d();
+            return null;
+        }
+        entry.getValue();
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof de4) {
+            return this.a.equals(((de4) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public de4() {
     }
 }

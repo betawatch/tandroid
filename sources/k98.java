@@ -1,168 +1,163 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class k98 implements TextWatcher {
-    public final String[] a = {"34", "37"};
-    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
-    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
-    public int d = -1;
-    public int e;
-    public final /* synthetic */ p f;
+public final class k98 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public k98(p pVar) {
-        this.f = pVar;
+    public final void a(String str, float f) {
+        try {
+            h98 h98Var = new h98();
+            h98Var.a = new ArrayList();
+            h98Var.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt == 'C') {
+                    g98 g98Var = new g98();
+                    g98Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    g98Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    g98Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    g98Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    g98Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    g98Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h98Var.a.add(g98Var);
+                } else if (charAt == 'L') {
+                    i98 i98Var = new i98();
+                    i98Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    i98Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h98Var.a.add(i98Var);
+                } else if (charAt == 'M') {
+                    j98 j98Var = new j98();
+                    j98Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    j98Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h98Var.a.add(j98Var);
+                }
+                i++;
+            }
+            this.c.add(h98Var);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        String[] strArr;
-        int i4;
-        String str;
-        p pVar = this.f;
-        if (pVar.p0) {
-            return;
-        }
-        int i5 = 0;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        int i6 = 3;
-        int i7 = 1;
-        if (this.d == 3) {
-            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
-            selectionStart--;
-        }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i8 = 0;
-        while (i8 < obj.length()) {
-            int i9 = i8 + 1;
-            String substring = obj.substring(i8, i9);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
+    
+        if (r10 < r11) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(Canvas canvas, Paint paint, float f) {
+        float f2;
+        float f3;
+        if (this.b != f) {
+            this.b = f;
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            h98 h98Var = null;
+            h98 h98Var2 = null;
+            for (int i = 0; i < size; i++) {
+                h98 h98Var3 = (h98) arrayList.get(i);
+                if (h98Var2 != null) {
+                    float f4 = h98Var2.b;
+                    f3 = h98Var3.b;
+                }
+                f3 = h98Var3.b;
+                if (f3 <= f) {
+                    h98Var2 = h98Var3;
+                }
+                if ((h98Var == null || h98Var.b > f3) && f3 >= f) {
+                    h98Var = h98Var3;
+                }
             }
-            i8 = i9;
-        }
-        pVar.p0 = true;
-        String str2 = null;
-        int i10 = 100;
-        if (sb.length() > 0) {
-            String sb2 = sb.toString();
-            int i11 = 0;
-            while (true) {
-                if (i11 >= i6) {
-                    i = i7;
-                    break;
+            if (h98Var == h98Var2) {
+                h98Var2 = null;
+            }
+            if (h98Var2 != null && h98Var == null) {
+                h98Var = h98Var2;
+                h98Var2 = null;
+            }
+            if (h98Var == null) {
+                return;
+            }
+            ArrayList arrayList2 = h98Var.a;
+            if (h98Var2 != null && h98Var2.a.size() != arrayList2.size()) {
+                return;
+            }
+            this.a.reset();
+            int size2 = arrayList2.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                Object obj = h98Var2 != null ? h98Var2.a.get(i2) : null;
+                Object obj2 = arrayList2.get(i2);
+                if (obj != null && obj.getClass() != obj2.getClass()) {
+                    return;
                 }
-                if (i11 == 0) {
-                    strArr = this.c;
-                    i4 = 16;
-                    str = "xxxx xxxx xxxx xxxx";
-                } else if (i11 != i7) {
-                    strArr = this.b;
-                    i4 = 14;
-                    str = "xxxx xxxx xxxx xx";
+                if (h98Var2 != null) {
+                    float f5 = h98Var2.b;
+                    f2 = (f - f5) / (h98Var.b - f5);
                 } else {
-                    strArr = this.a;
-                    i4 = 15;
-                    str = "xxxx xxxx xxxx xxx";
+                    f2 = 1.0f;
                 }
-                i = i7;
-                for (int i12 = i5; i12 < strArr.length; i12++) {
-                    String str3 = strArr[i12];
-                    if (sb2.length() <= str3.length()) {
-                        if (str3.startsWith(sb2)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
+                if (obj2 instanceof j98) {
+                    j98 j98Var = (j98) obj2;
+                    j98 j98Var2 = (j98) obj;
+                    Path path = this.a;
+                    if (j98Var2 != null) {
+                        float f6 = j98Var2.a;
+                        float O = bm.O(((j98Var.a - f6) * f2) + f6);
+                        float f7 = j98Var2.b;
+                        path.moveTo(O, bm.O(((j98Var.b - f7) * f2) + f7));
                     } else {
-                        if (sb2.startsWith(str3)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
+                        path.moveTo(bm.O(j98Var.a), bm.O(j98Var.b));
                     }
-                }
-                if (str2 != null) {
-                    break;
-                }
-                i11++;
-                i7 = i;
-                i5 = 0;
-                i6 = 3;
-            }
-            if (sb.length() > i10) {
-                sb.setLength(i10);
-            }
-        } else {
-            i = 1;
-        }
-        if (str2 != null) {
-            if (sb.length() == i10) {
-                pVar.f[i].requestFocus();
-            }
-            qwb.X(editTextBoldCursor, svb.G6, pVar.Z0);
-            int i13 = 0;
-            while (true) {
-                if (i13 >= sb.length()) {
-                    break;
-                }
-                if (i13 < str2.length()) {
-                    if (str2.charAt(i13) == ' ') {
-                        sb.insert(i13, ' ');
-                        i13++;
-                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
-                            selectionStart++;
-                        }
+                } else if (obj2 instanceof i98) {
+                    i98 i98Var = (i98) obj2;
+                    i98 i98Var2 = (i98) obj;
+                    Path path2 = this.a;
+                    if (i98Var2 != null) {
+                        float f8 = i98Var2.a;
+                        float O2 = bm.O(((i98Var.a - f8) * f2) + f8);
+                        float f9 = i98Var2.b;
+                        path2.lineTo(O2, bm.O(((i98Var.b - f9) * f2) + f9));
+                    } else {
+                        path2.lineTo(bm.O(i98Var.a), bm.O(i98Var.b));
                     }
-                    i13++;
-                } else {
-                    sb.insert(i13, ' ');
-                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
-                        selectionStart++;
+                } else if (obj2 instanceof g98) {
+                    g98 g98Var = (g98) obj2;
+                    g98 g98Var2 = (g98) obj;
+                    Path path3 = this.a;
+                    if (g98Var2 != null) {
+                        float f10 = g98Var2.c;
+                        float O3 = bm.O(((g98Var.c - f10) * f2) + f10);
+                        float f11 = g98Var2.d;
+                        float O4 = bm.O(((g98Var.d - f11) * f2) + f11);
+                        float f12 = g98Var2.e;
+                        float O5 = bm.O(((g98Var.e - f12) * f2) + f12);
+                        float f13 = g98Var2.f;
+                        float O6 = bm.O(((g98Var.f - f13) * f2) + f13);
+                        float f14 = g98Var2.a;
+                        float O7 = bm.O(((g98Var.a - f14) * f2) + f14);
+                        float f15 = g98Var2.b;
+                        path3.cubicTo(O3, O4, O5, O6, O7, bm.O(((g98Var.b - f15) * f2) + f15));
+                    } else {
+                        path3.cubicTo(bm.O(g98Var.c), bm.O(g98Var.d), bm.O(g98Var.e), bm.O(g98Var.f), bm.O(g98Var.a), bm.O(g98Var.b));
                     }
                 }
             }
+            this.a.close();
         }
-        if (sb.toString().equals(editable.toString())) {
-            z = false;
-        } else {
-            z = false;
-            editable.replace(0, editable.length(), sb);
-        }
-        if (selectionStart >= 0) {
-            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-        }
-        pVar.p0 = z;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.d = 1;
-            return;
-        }
-        if (i2 != 1 || i3 != 0) {
-            this.d = -1;
-        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
-            this.d = 2;
-        } else {
-            this.d = 3;
-            this.e = i - 1;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        canvas.drawPath(this.a, paint);
     }
 }

@@ -1,62 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class vgd extends c45 {
-    public final Bundle F;
+public final class vgd extends ved {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
-    public vgd(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
-        super(212, ng4Var, j45Var, k45Var, context, looper);
-        this.F = new Bundle();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vgd(ae4 ae4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    @Override // kh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // ved
+    public final void T(Status status, xm7 xm7Var) {
+        switch (this.c) {
+            case 0:
+                i9f.b(status, xm7Var, this.d);
+                break;
+            default:
+                super.T(status, xm7Var);
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof phd ? (phd) queryLocalInterface : new phd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
-    @Override // kh0
-    public final eb4[] f() {
-        return jrd.b;
-    }
-
-    @Override // kh0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // kh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // kh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // kh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // kh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // kh0
-    public final boolean x() {
-        return true;
+    @Override // ved
+    public final void V(Status status, zm7 zm7Var) {
+        switch (this.c) {
+            case 1:
+                i9f.b(status, zm7Var, this.d);
+                break;
+            default:
+                super.V(status, zm7Var);
+                break;
+        }
     }
 }

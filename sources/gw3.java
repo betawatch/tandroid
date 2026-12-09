@@ -1,81 +1,219 @@
 // default package
 
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
 import android.view.ActionMode;
 import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class gw3 extends fw3 {
-    public final /* synthetic */ int f2;
-    public final /* synthetic */ nvb g2;
-    public final /* synthetic */ boolean h2;
-    public final /* synthetic */ hw3 i2;
+public final class gw3 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gw3(hw3 hw3Var, Context context, nvb nvbVar, int i, nvb nvbVar2, boolean z) {
-        super(context, nvbVar);
-        this.i2 = hw3Var;
-        this.f2 = i;
-        this.g2 = nvbVar2;
-        this.h2 = z;
+    public gw3(bvb bvbVar) {
+        this.a = (byte) 1;
+        this.c = bvbVar;
+        this.b = null;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        hw3 hw3Var = this.i2;
-        zn znVar = hw3Var.y;
-        znVar.u(hw3Var.w.a(svb.w0(hw3Var.x <= 0 ? svb.p7 : svb.P5, this.g2), false));
-        znVar.setBounds(getScrollX(), getHeight() - Math.min(ul.M(52.0f), getHeight()), ul.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
-        znVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (this.h2 && menu.findItem(R.id.menu_bold) == null) {
-            menu.removeItem(android.R.id.shareText);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fg6.M0(2131753657, null));
-            spannableStringBuilder.setSpan(new vfc(ul.o()), 0, spannableStringBuilder.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fg6.M0(2131748834, null));
-            spannableStringBuilder2.setSpan(new vfc(ul.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(fg6.M0(2131744032, null));
-            jub jubVar = new jub();
-            jubVar.a |= 8;
-            spannableStringBuilder3.setSpan(new kub(jubVar, 0), 0, spannableStringBuilder3.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, fg6.M0(2131746012, null));
-        }
-    }
-
-    @Override // fw3, org.telegram.ui.Components.EditTextBoldCursor, jw3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, jw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hw3 hw3Var = this.i2;
-        zn znVar = hw3Var.y;
-        if (znVar == null || this.f2 <= 0) {
+    public final void b(Menu menu) {
+        kh6.D0().y.getLanguage();
+        MenuItem findItem = menu.findItem(3);
+        if (findItem == null) {
             return;
         }
-        znVar.a();
-        hw3Var.c();
+        findItem.setVisible((((bvb) this.c).k0 == null || ((String) this.b) == null || am9.c0().contains((String) this.b)) ? false : true);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.i2.y || super.verifyDrawable(drawable);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        CharSequence r;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (((jw3) obj).I(menuItem.getItemId())) {
+                    actionMode.finish();
+                    return true;
+                }
+                try {
+                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
+                } catch (Exception unused) {
+                    return true;
+                }
+            default:
+                bvb bvbVar = (bvb) obj;
+                psb psbVar = bvbVar.m0;
+                if (bvbVar.w()) {
+                    int itemId = menuItem.getItemId();
+                    if (itemId == 16908321) {
+                        if (bvbVar.w() && bvbVar.a()) {
+                            if (!bvbVar.B()) {
+                                CharSequence q = bvbVar.q();
+                                if (q != null) {
+                                    bm.g(q);
+                                }
+                            }
+                            bvbVar.t();
+                            bvbVar.e(true);
+                            q9f q9fVar = bvbVar.D;
+                            if (q9fVar != null) {
+                                q9fVar.b();
+                            }
+                        }
+                    } else if (itemId != 16908319) {
+                        byte b2 = 3;
+                        if (itemId == 3) {
+                            if (bvbVar.k0 != null) {
+                                String language = kh6.D0().y.getLanguage();
+                                vt vtVar = bvbVar.k0;
+                                CharSequence q2 = bvbVar.q();
+                                String str = (String) this.b;
+                                psb psbVar2 = new psb(this, b2);
+                                o oVar = vtVar.a;
+                                dcc.M0(oVar.M, oVar.N, str, language, q2, null, psbVar2);
+                            }
+                            bvbVar.t();
+                        } else if (itemId == R.id.menu_quote) {
+                            if (bvbVar.w()) {
+                                wub wubVar = bvbVar.W;
+                                pa7 messageObject = wubVar instanceof vd2 ? ((vd2) wubVar).getMessageObject() : null;
+                                if (messageObject != null && bvbVar.q() != null) {
+                                    bvbVar.H(bvbVar.u, bvbVar.v, messageObject);
+                                    bvbVar.e(true);
+                                }
+                            }
+                            bvbVar.t();
+                        } else if (itemId == 16908320) {
+                            bvbVar.C();
+                            bvbVar.t();
+                        } else if (itemId == 16908322) {
+                            bvbVar.G();
+                            bvbVar.t();
+                        } else {
+                            bvbVar.e(false);
+                        }
+                    } else if (!bvbVar.I() && (r = bvbVar.r(bvbVar.W, false)) != null) {
+                        bvbVar.u = 0;
+                        bvbVar.v = r.length();
+                        bvbVar.t();
+                        bvbVar.v();
+                        bm.r(psbVar);
+                        bm.f3(psbVar);
+                    }
+                }
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                ((jw3) this.c).G();
+                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
+            default:
+                menu.add(0, android.R.id.copy, 0, android.R.string.copy);
+                menu.add(0, R.id.menu_quote, 1, kh6.M0(2131746106, null));
+                menu.add(0, 3, 2, kh6.M0(2131743544, null));
+                menu.add(0, android.R.id.cut, 3, android.R.string.cut);
+                menu.add(0, android.R.id.paste, 4, android.R.string.paste);
+                menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        switch (this.a) {
+            case 0:
+                ((jw3) this.c).F();
+                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
+                break;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        Context context;
+        ClipboardManager clipboardManager;
+        boolean z;
+        bvb bvbVar;
+        wub wubVar;
+        switch (this.a) {
+            case 0:
+                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
+            default:
+                MenuItem findItem = menu.findItem(R.id.menu_quote);
+                if (findItem != null) {
+                    findItem.setVisible(((bvb) this.c).d());
+                }
+                MenuItem findItem2 = menu.findItem(android.R.id.copy);
+                if (findItem2 != null) {
+                    findItem2.setVisible(((bvb) this.c).a());
+                }
+                MenuItem findItem3 = menu.findItem(android.R.id.selectAll);
+                if (findItem3 != null && (wubVar = (bvbVar = (bvb) this.c).W) != null) {
+                    CharSequence r = bvbVar.r(wubVar, false);
+                    if (!((bvb) this.c).a()) {
+                        findItem3.setVisible(false);
+                    } else if (((bvb) this.c).i()) {
+                        findItem3.setVisible(true);
+                    } else {
+                        bvb bvbVar2 = (bvb) this.c;
+                        if (bvbVar2.Z || (bvbVar2.u <= 0 && bvbVar2.v >= r.length() - 1)) {
+                            findItem3.setVisible(false);
+                        } else {
+                            findItem3.setVisible(true);
+                        }
+                    }
+                }
+                MenuItem findItem4 = menu.findItem(android.R.id.cut);
+                if (findItem4 != null) {
+                    findItem4.setVisible(((bvb) this.c) instanceof xp9);
+                }
+                MenuItem findItem5 = menu.findItem(android.R.id.paste);
+                if (findItem5 != null) {
+                    bvb bvbVar3 = (bvb) this.c;
+                    if (bvbVar3 instanceof xp9) {
+                        try {
+                            avb avbVar = bvbVar3.C;
+                            context = avbVar != null ? avbVar.getContext() : a.b;
+                        } catch (Exception unused) {
+                        }
+                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
+                            if (clipboardManager.hasPrimaryClip()) {
+                                z = true;
+                                findItem5.setVisible(z);
+                            }
+                        }
+                    }
+                    z = false;
+                    findItem5.setVisible(z);
+                }
+                bvb bvbVar4 = (bvb) this.c;
+                if (bvbVar4.k0 == null || bvbVar4.q() == null) {
+                    this.b = null;
+                    b(menu);
+                } else {
+                    z0f.b(((bvb) this.c).q().toString(), new nub(this, menu), new nub(this, menu), false);
+                }
+                return true;
+        }
+    }
+
+    public gw3(jw3 jw3Var, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = jw3Var;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

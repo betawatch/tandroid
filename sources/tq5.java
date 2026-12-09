@@ -1,19 +1,25 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class tq5 extends ll7 implements sq5 {
-    public final eb4 f;
-
-    public tq5(hn6 hn6Var, Executor executor, eb4 eb4Var) {
-        super(hn6Var, executor);
-        this.f = eb4Var;
+public abstract class tq5 extends zcd {
+    public tq5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override // l08
-    public final eb4[] a() {
-        return new eb4[]{this.f};
+    public abstract void T(Status status);
+
+    @Override // zcd
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
+        }
+        Status status = (Status) agd.a(parcel, Status.CREATOR);
+        agd.d(parcel);
+        T(status);
+        return true;
     }
 }

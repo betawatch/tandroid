@@ -1,41 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class l2a implements t2a {
-    public final /* synthetic */ jw2 a;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class l2a implements m2a {
+    public final ScrollFeedbackProvider a;
 
-    public l2a(jw2 jw2Var) {
-        this.a = jw2Var;
+    public l2a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
-    @Override // t2a
-    public final qm6 C0() {
-        return null;
+    @Override // m2a
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
     }
 
-    @Override // t2a
-    public final qm6 V0() {
-        return null;
-    }
-
-    @Override // t2a
-    public final void p(int i) {
-        jw2 jw2Var = this.a;
-        jw2Var.f();
-        if (i != 0) {
-            jw2Var.F();
-        }
-    }
-
-    @Override // t2a
-    public final boolean s1(int i) {
-        return true;
-    }
-
-    @Override // t2a
-    public final void W1(ArrayList arrayList) {
+    @Override // m2a
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

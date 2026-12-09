@@ -1,255 +1,101 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zw extends ce9 {
-    public final /* synthetic */ byte g3 = 0;
-    public final Object h3;
-    public final /* synthetic */ KeyEvent.Callback i3;
+public final class zw extends FrameLayout {
+    public final LinearLayout a;
+    public boolean b;
+    public final lf0 c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final l61 h;
+    public ValueAnimator n;
+    public boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw(zm2 zm2Var, Activity activity) {
-        super(activity, null);
-        this.i3 = zm2Var;
-        this.h3 = new uo3((byte) 8);
+    public zw(Context context) {
+        super(context);
+        this.r = true;
+        setVisibility(8);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setPadding(bm.M(32.0f), bm.M(24.0f), bm.M(32.0f), bm.M(24.0f));
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(3);
+        addView(linearLayout, k1f.e(-2, -2, 17));
+        lf0 lf0Var = new lf0(context);
+        this.c = lf0Var;
+        linearLayout.addView(lf0Var, k1f.o(100, 100));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 19.0f);
+        textView.setTypeface(bm.o());
+        textView.setTextColor(-1);
+        TextView m = js8.m(linearLayout, textView, k1f.t(-2, -2, 3, 0, 4, 0, 2), context);
+        this.e = m;
+        m.setTextSize(1, 15.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(false);
+        m.setMaxLines(3);
+        TextView m2 = js8.m(linearLayout, m, k1f.t(-2, -2, 3, 0, 0, 0, 1), context);
+        this.f = m2;
+        m2.setTextSize(1, 12.0f);
+        m2.setTextColor(-1);
+        m2.setAlpha(0.4f);
+        linearLayout.addView(m2, k1f.r(-2, -2, 3));
+        l61 l61Var = new l61(null, context, true);
+        this.h = l61Var;
+        l61Var.setMinWidth(bm.M(140.0f));
+        l61Var.i(kh6.M0(2131746006, null), false, true);
+        linearLayout.addView(l61Var, k1f.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
-    public final void G1(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 90 && childAt.getBottom() < getMeasuredHeight()) {
-                int measuredHeight = getMeasuredHeight();
-                childAt.layout(0, measuredHeight - childAt.getMeasuredHeight(), childAt.getMeasuredWidth(), measuredHeight);
-                return;
-            }
+    public final void a(String str, String str2) {
+        this.d.setText(kh6.M0(2131742413, null));
+        op9.r(null, null, 2131742415, new Object[]{str}, this.e);
+        this.f.setText(str2);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
         }
-    }
-
-    @Override // ce9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.g3;
-        KeyEvent.Callback callback = this.i3;
-        Object obj = this.h3;
-        switch (b) {
-            case 0:
-                HashSet hashSet = o.d1;
-                ((o) obj).k();
-                super.dispatchDraw(canvas);
-                break;
-            case 1:
-                zm2 zm2Var = (zm2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (zm2Var.d * 255.0f), 31);
-                canvas.save();
-                float paddingLeft = getPaddingLeft();
-                float width = getWidth() - getPaddingRight();
-                canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - zm2Var.d) * width, 0.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                canvas.save();
-                RectF rectF = ul.P;
-                rectF.set(paddingLeft, 0.0f, ul.M(12.0f) + paddingLeft, getHeight());
-                uo3 uo3Var = (uo3) obj;
-                uo3Var.r(canvas, rectF, 0, zm2Var.d);
-                rectF.set(width - ul.M(12.0f), 0.0f, width, getHeight());
-                uo3Var.r(canvas, rectF, 2, zm2Var.d);
-                canvas.restore();
-                canvas.restore();
-                break;
-            default:
-                Paint paint = (Paint) obj;
-                t04 t04Var = (t04) callback;
-                zm zmVar = t04Var.C1;
-                if (zmVar != null && t04Var.A1 >= 0 && t04Var.B1 >= 0 && t04Var.n1 != null && this.H) {
-                    float e = zmVar.e(false, 0.0f);
-                    if (e > 0.0f) {
-                        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        int i2 = TLObject.FLAG_31;
-                        for (int i3 = 0; i3 < getChildCount(); i3++) {
-                            View childAt = getChildAt(i3);
-                            int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= t04Var.A1 && S <= t04Var.B1) {
-                                i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
-                                i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
-                            }
-                        }
-                        if (i < i2) {
-                            paint.setColor(svb.r1(e, svb.w0(svb.Ce, this.o2)));
-                            canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
-                        }
-                        invalidate();
-                    }
-                }
-                super.dispatchDraw(canvas);
-                break;
+        this.r = z;
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    @Override // ce9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.g3) {
-            case 1:
-                if (motionEvent.getX() > getPaddingLeft() && motionEvent.getX() < getWidth() - getPaddingRight()) {
-                    break;
-                }
-                break;
+        if (!z2) {
+            this.d.setTextColor(!z ? -16777216 : -1);
+            this.e.setTextColor(!z ? -16777216 : -1);
+            this.f.setTextColor(z ? -1 : -16777216);
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.g3) {
-            case 2:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z) {
+            f2 = 1.0f;
+            f = 0.0f;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new g0(this, (byte) 8));
+        this.n.start();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        jx jxVar;
-        switch (this.g3) {
-            case 0:
-                kx kxVar = ((o) this.h3).L;
-                if (kxVar != null && (jxVar = kxVar.c) != null) {
-                    jxVar.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                t04 t04Var = (t04) this.i3;
-                t04Var.l1.a();
-                t04Var.b.invalidate();
-                break;
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 0 || this.b) {
+            return;
         }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.g3) {
-            case 2:
-                super.onDetachedFromWindow();
-                t04 t04Var = (t04) this.i3;
-                um.release(t04Var.b, (LongSparseArray<jm>) t04Var.h1);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        MotionEvent motionEvent2;
-        o8 o8Var;
-        switch (this.g3) {
-            case 0:
-                o oVar = (o) this.h3;
-                if (oVar.d != null && oVar.b == null && (((o8Var = oVar.I) == null || !o8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
-                    oVar.b = null;
-                    oVar.d = null;
-                    oVar.f = null;
-                } else if (oVar.d != null && oVar.b != null && motionEvent.getAction() == 1 && (getAdapter() instanceof vx)) {
-                    motionEvent2 = motionEvent;
-                    o.i(oVar, (vx) getAdapter(), motionEvent2, oVar.f, oVar.d, 0, 0);
-                    return super.onInterceptTouchEvent(motionEvent2);
-                }
-                motionEvent2 = motionEvent;
-                return super.onInterceptTouchEvent(motionEvent2);
-            case 1:
-                if (motionEvent.getX() <= getPaddingLeft() || motionEvent.getX() >= getWidth() - getPaddingRight()) {
-                    return false;
-                }
-                getParent().requestDisallowInterceptTouchEvent(true);
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                ty2 e = ty2.e();
-                t04 t04Var = (t04) this.i3;
-                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, t04Var.m1, t04Var.D1, this.o2);
-        }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.g3;
-        KeyEvent.Callback callback = this.i3;
-        switch (b) {
-            case 0:
-                G1(z, i, i2, i3, i4);
-                ((m) callback).K = -1.0f;
-                break;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                ((t04) callback).l1.a();
-                break;
-        }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.g3) {
-            case 2:
-                View.MeasureSpec.getSize(i);
-                ((t04) this.i3).t1.x1(40);
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        o8 o8Var;
-        switch (this.g3) {
-            case 0:
-                o oVar = (o) this.h3;
-                if (oVar.d != null && oVar.b == null && (((o8Var = oVar.I) == null || !o8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
-                    oVar.b = null;
-                    oVar.d = null;
-                    oVar.f = null;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw(t04 t04Var, Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        this.i3 = t04Var;
-        this.h3 = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw(m mVar, Activity activity) {
-        super(activity, null);
-        this.i3 = mVar;
-        this.h3 = mVar.M;
+        this.b = true;
+        dy6.d0(njc.t0).f2(this.c, "tg_placeholders_android", "🧐", "100_100");
     }
 }

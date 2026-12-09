@@ -1,46 +1,69 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hc5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ ww7 b;
-    public final /* synthetic */ dc5 c;
-    public final /* synthetic */ ec5 d;
+public final class hc5 extends la9 {
+    public final /* synthetic */ xe5 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hc5(LaunchActivity launchActivity, ww7 ww7Var, dc5 dc5Var, ec5 ec5Var) {
+    public hc5(xe5 xe5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.b = ww7Var;
-        this.c = dc5Var;
-        this.d = ec5Var;
-        this.a = false;
+        this.r = xe5Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        ww7 ww7Var = this.b;
-        ww7Var.setItemCount(5);
-        dc5 dc5Var = this.c;
-        dc5Var.setItemCount(5);
-        ec5 ec5Var = this.d;
-        ec5Var.setItemCount(5);
-        ww7Var.getLayoutParams().height = ul.M(54.0f) * 5;
-        dc5Var.getLayoutParams().height = ul.M(54.0f) * 5;
-        ec5Var.getLayoutParams().height = ul.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        xe5 xe5Var = this.r;
+        byte b = xe5Var.v3;
+        accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
+        if (xe5Var.v3 == 1) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, kh6.M0(2131742878, null)));
         }
-        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xe5 xe5Var = this.r;
+        lb5 lb5Var = xe5Var.m4;
+        ArrayList arrayList = xe5Var.O3;
+        if (motionEvent.getAction() == 0 && xe5Var.v3 == 0 && xe5Var.P2 != null) {
+            bm.g3(lb5Var, 300L);
+            xe5Var.G3 = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (xe5Var.G3) {
+                bm.r(lb5Var);
+                xe5Var.G3 = false;
+            } else if (xe5Var.H3) {
+                bm.r(xe5Var.l4);
+                xe5Var.C1(0, true);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        xe5Var.r1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                arrayList.clear();
+                arrayList.addAll(xe5Var.N3);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((yf5) arrayList.get(i)).j(true);
+                }
+                xe5Var.H3 = false;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

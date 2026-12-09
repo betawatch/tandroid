@@ -1,61 +1,170 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.os.RemoteException;
+import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public class u17 {
-    public final MediaSession a;
-    public final t17 b;
-    public final d27 c;
-    public final Bundle e;
-    public mm8 g;
-    public ArrayList h;
-    public dy6 i;
-    public byte j;
-    public int k;
-    public r17 l;
-    public f37 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+public abstract class u17 {
+    public final Context a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public u17(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        t17 t17Var = new t17(this);
-        this.b = t17Var;
-        this.c = new d27(a.getSessionToken(), t17Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final r17 b() {
-        r17 r17Var;
-        synchronized (this.d) {
-            r17Var = this.l;
+    public u17(Context context, so4 so4Var) {
+        this.e = new d1(this, (byte) 10);
+        if (context == null) {
+            jh6.j("context must not be null");
+            throw null;
         }
-        return r17Var;
+        this.a = context;
+        if (so4Var == null) {
+            this.d = new so4((Object) new ComponentName(context, getClass()), (byte) 17);
+        } else {
+            this.d = so4Var;
+        }
     }
 
-    public f37 c() {
-        f37 f37Var;
-        synchronized (this.d) {
-            f37Var = this.m;
+    public s17 c(String str) {
+        if (str != null) {
+            return null;
         }
-        return f37Var;
+        jh6.j("initialMemberRouteId cannot be null.");
+        return null;
     }
 
-    public void d(f37 f37Var) {
-        synchronized (this.d) {
-            this.m = f37Var;
+    public abstract t17 d(String str);
+
+    public t17 e(String str, String str2) {
+        if (str == null) {
+            jh6.j("routeId cannot be null");
+            return null;
         }
+        if (str2 != null) {
+            return d(str);
+        }
+        jh6.j("routeGroupId cannot be null");
+        return null;
+    }
+
+    public abstract void f(z07 z07Var);
+
+    public final void g(pr4 pr4Var) {
+        d27.b();
+        if (((pr4) this.n) != pr4Var) {
+            this.n = pr4Var;
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            ((d1) this.e).sendEmptyMessage(1);
+        }
+    }
+
+    public final void h(z07 z07Var) {
+        d27.b();
+        if (Objects.equals((z07) this.h, z07Var)) {
+            return;
+        }
+        this.h = z07Var;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        ((d1) this.e).sendEmptyMessage(2);
+    }
+
+    public abstract Object i(hv3 hv3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        return m() != null;
+    }
+
+    public final void l() {
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
+            }
+        }
+    }
+
+    public final Object m() {
+        hv3 hv3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
+            }
+            try {
+                hv3Var = hv3.c(this.a, hv3.c, (String) this.f);
+            } catch (ev3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+                }
+                try {
+                    hv3Var = hv3.c(this.a, hv3.b, concat);
+                } catch (ev3 e) {
+                    y0f.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        String str2 = (String) this.h;
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
+                    }
+                    hv3Var = null;
+                }
+            }
+            if (hv3Var != null) {
+                try {
+                    this.n = i(hv3Var, this.a);
+                } catch (RemoteException | ev3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (z) {
+                if (obj2 != null) {
+                    Log.w((String) this.e, "Native handle is now available.");
+                }
+            } else if (obj2 == null) {
+                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                this.c = true;
+            }
+            return this.n;
+        }
+    }
+
+    public u17(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

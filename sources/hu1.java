@@ -1,64 +1,35 @@
 // default package
 
-import android.text.style.CharacterStyle;
-import android.view.View;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hu1 extends p11 {
-    public final /* synthetic */ byte d = 1;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ Object f;
+public final class hu1 extends e35 {
+    public final /* synthetic */ kw1 i1;
 
-    public hu1(ku1 ku1Var, km1 km1Var) {
-        this.f = ku1Var;
-        this.e = km1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hu1(kw1 kw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = kw1Var;
     }
 
-    @Override // p11
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    ul.f3(new qk1(this, (km1) view, (byte) 21), 250L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    ul.f3(new ub7((db6) view, (byte) 16), 240L);
-                    break;
-                }
-                break;
+    @Override // e35
+    public final void y0() {
+        kw1 kw1Var = this.i1;
+        kw1Var.i6();
+        UndoView undoView = kw1Var.N3;
+        if (undoView == null) {
+            return;
         }
+        undoView.j(75, 0L, null);
+        kw1Var.getMessagesController().w4(kw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
-    @Override // p11
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                pu1 pu1Var = ((ku1) obj).a;
-                km1 km1Var = (km1) view;
-                pu1Var.R.uc = km1Var.getMessageObject().f1();
-                gw1 gw1Var = pu1Var.R;
-                gw1Var.vc = 4;
-                gw1Var.wc = null;
-                km1Var.getMessageObject().r = true;
-                km1Var.invalidate();
-                break;
-            default:
-                ((db6) view).setLoading((CharacterStyle) obj);
-                break;
-        }
-    }
-
-    public hu1(db6 db6Var, CharacterStyle characterStyle) {
-        this.e = db6Var;
-        this.f = characterStyle;
+    @Override // e35
+    public final void z0() {
+        kw1 kw1Var = this.i1;
+        kw1Var.getMessagesController().Q(kw1Var.getParentActivity(), kw1Var.e, kw1Var, new cf1(this, (byte) 10));
     }
 }

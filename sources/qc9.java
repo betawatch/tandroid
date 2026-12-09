@@ -1,45 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qc9 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final u79 e;
-    public final mkc f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+public final class qc9 extends c9a {
+    public final /* synthetic */ sc9 e;
 
-    public qc9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, u79 u79Var, mkc mkcVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = u79Var;
-        this.f = mkcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qc9(sc9 sc9Var, pc9 pc9Var) {
+        super(pc9Var);
+        this.e = sc9Var;
     }
 
-    public final void a() {
-        if (this.h || this.i) {
-            return;
-        }
-        byte b = 1;
-        this.i = true;
-        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-        String str = this.g;
-        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
-        tL_messages_getPollVotes.peer = this.b;
-        tL_messages_getPollVotes.id = this.c;
-        tL_messages_getPollVotes.option = this.d;
-        tL_messages_getPollVotes.offset = str;
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new sc((byte) 0), new lc9(this, b));
+    @Override // c9a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

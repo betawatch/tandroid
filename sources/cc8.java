@@ -1,64 +1,113 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class cc8 extends qla {
-    public final /* synthetic */ dd8 Q2;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cc8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cc8(dd8 dd8Var, Context context, String str, String str2, boolean z, tv0 tv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, tv0Var);
-        this.Q2 = dd8Var;
+    public /* synthetic */ cc8(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
-    @Override // qla, qy0
-    public final void E() {
-        super.E();
-        this.Q2.z2 = null;
-    }
-
-    @Override // qla
-    public final void G0(qm6 qm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            dd8 dd8Var = this.Q2;
-            h41 h41Var = new h41(dd8Var.C0, this.H0);
-            if (qm6Var.m() == 1) {
-                long j = qm6Var.j(0);
-                if (j == uic.h(this.a).n) {
-                    z31 G = h41Var.G(R.raw.saved_messages, 5000, ul.U2(fg6.a0(null, null, 2131744059, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = this.a;
-                    if (j < 0) {
-                        z31 G2 = h41Var.G(R.raw.forward, 5000, ul.U2(fg6.a0(null, null, 2131744072, tL_forumTopic != null ? tL_forumTopic.title : qh7.s1(i2).M0(Long.valueOf(-j)).title)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        z31 G3 = h41Var.G(R.raw.forward, 5000, ul.U2(fg6.a0(null, null, 2131744072, qh7.s1(i2).X1(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
-                    }
-                }
-            } else {
-                z31 Q = h41Var.Q(R.raw.forward, 36, ul.U2(fg6.G(qm6Var.m(), "StorySharedToManyChats", Integer.valueOf(qm6Var.m()))));
-                Q.s = false;
-                Q.j();
-            }
-            try {
-                dd8Var.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
         }
     }
 
-    @Override // qla
-    public final void H0(View view) {
-        this.Q2.V0();
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                break;
+            case 6:
+                peerConnection.lambda$close$45();
+                break;
+            default:
+                peerConnection.lambda$restartIce$9();
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                break;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

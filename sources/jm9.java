@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface jm9 {
-    ttb D0();
+public final class jm9 extends z06 {
+    public final a16 e;
 
-    void I0(CharSequence charSequence);
+    public jm9(a16 a16Var) {
+        this.e = a16Var;
+    }
 
-    stb L0();
+    @Override // z06
+    public final boolean k() {
+        return false;
+    }
 
-    ql0 U0();
-
-    boolean Z0();
-
-    void d(en9 en9Var);
-
-    void e2();
-
-    void g1(int i, int i2);
-
-    void o();
-
-    void r1();
+    @Override // z06
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof yr2;
+        a16 a16Var = this.e;
+        if (z) {
+            a16Var.resumeWith(f7f.a(((yr2) v).a));
+        } else {
+            a16Var.resumeWith(jod.a(v));
+        }
+    }
 }

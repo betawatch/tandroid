@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public interface my7 {
-    boolean isParkedOnly();
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class my7 extends z2e {
+    public final /* synthetic */ l61 a;
+
+    public my7(l61 l61Var) {
+        this.a = l61Var;
+    }
+
+    @Override // z2e, qy0
+    public final boolean b() {
+        return !this.a.R;
+    }
 }

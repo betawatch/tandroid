@@ -3,35 +3,30 @@
 import android.content.Context;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class i00 extends d6 {
-    public final /* synthetic */ TL_stars.StarGift a;
+public final /* synthetic */ class i00 implements Runnable {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ nvb c;
+    public final /* synthetic */ iwb c;
+    public final /* synthetic */ TL_stars.StarGift d;
 
-    public i00(nvb nvbVar, Context context, TL_stars.StarGift starGift) {
-        this.a = starGift;
+    public /* synthetic */ i00(Context context, iwb iwbVar, TL_stars.StarGift starGift, byte b) {
+        this.a = b;
         this.b = context;
-        this.c = nvbVar;
+        this.c = iwbVar;
+        this.d = starGift;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        Context context = this.b;
-        TL_stars.StarGift starGift = this.a;
-        if (i != 3 && i != 2) {
-            if (i == 4) {
-                j00.W0(this.c, context, starGift);
-                return;
-            }
-            return;
-        }
-        String str = qh7.s1(uic.t0).P2 + "/auction/" + starGift.auction_slug;
-        if (i == 3) {
-            ul.g(str);
-        } else {
-            qla.B0(context, null, str, false, str).show();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                p00.W0(this.c, this.b, this.d);
+                break;
+            default:
+                p00.W0(this.c, this.b, this.d);
+                break;
         }
     }
 }

@@ -1,40 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class hj4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj4 b;
+public final /* synthetic */ class hj4 implements we9, xe9 {
+    public final /* synthetic */ rj4 a;
 
-    public /* synthetic */ hj4(nj4 nj4Var, byte b) {
-        this.a = b;
-        this.b = nj4Var;
+    public /* synthetic */ hj4(rj4 rj4Var) {
+        this.a = rj4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nj4 nj4Var = this.b;
-        switch (b) {
-            case 0:
-                if (nj4Var.D0 == animator) {
-                    nj4Var.D0 = null;
-                    break;
+    @Override // we9
+    public final void c(float f, float f2, int i, View view) {
+        mj4 mj4Var;
+        rj4 rj4Var = this.a;
+        if (rj4Var.K.b()) {
+            pj4 pj4Var = (pj4) view;
+            if (!rj4Var.n) {
+                if (i != rj4Var.L || (mj4Var = rj4Var.K) == null) {
+                    rj4Var.i(pj4Var.b, i);
+                    return;
+                } else {
+                    mj4Var.d();
+                    return;
                 }
-                break;
-            default:
-                nj4Var.W = nj4Var.e0;
-                nj4Var.d0 = nj4Var.h0;
-                nj4Var.a0 = nj4Var.f0;
-                nj4Var.b0 = nj4Var.g0;
-                nj4Var.e0 = -1;
-                nj4Var.f0 = -1;
-                nj4Var.g0 = -1;
-                nj4Var.h0 = -1;
-                break;
+            }
+            if (i != 0) {
+                int M = bm.M(6.0f);
+                RectF rectF = pj4Var.f;
+                float f3 = M;
+                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
+                    return;
+                }
+                rj4Var.K.i(pj4Var.b.a);
+            }
         }
+    }
+
+    @Override // xe9
+    public final boolean d(int i, View view) {
+        rj4 rj4Var = this.a;
+        if (!rj4Var.K.b() || rj4Var.n || !rj4Var.K.f((pj4) view)) {
+            return false;
+        }
+        rj4Var.G.i1(true);
+        return true;
+    }
+
+    @Override // we9
+    public final boolean p0(View view) {
+        return false;
+    }
+
+    @Override // we9
+    public final void Q(View view, float f, float f2) {
     }
 }

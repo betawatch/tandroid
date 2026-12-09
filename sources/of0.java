@@ -1,213 +1,257 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class of0 extends sg0 {
-    @Override // sg0
-    public float getMinDistance() {
-        return 0.1f;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class of0 {
+    public int a;
+    public boolean b;
+    public final Serializable c;
+    public final Serializable d;
+    public final Object e;
+    public Object f;
+
+    public of0(zk2 zk2Var, byte[] bArr) {
+        this.f = zk2Var;
+        this.a = zk2Var.e;
+        this.c = zk2Var.d;
+        this.d = zk2Var.f;
+        oqe oqeVar = new oqe();
+        oqeVar.a = 0L;
+        oqeVar.b = 0L;
+        oqeVar.c = 0;
+        if (tqe.a == null) {
+            synchronized (fje.a) {
+                if (tqe.a == null) {
+                    tqe.a = new tqe[0];
+                }
+            }
+        }
+        oqeVar.d = tqe.a;
+        byte[] bArr2 = kvd.b;
+        oqeVar.e = bArr2;
+        oqeVar.f = bArr2;
+        oqeVar.h = "";
+        oqeVar.n = "";
+        oqeVar.r = "";
+        oqeVar.s = 180000L;
+        oqeVar.w = bArr2;
+        oqeVar.x = "";
+        oqeVar.y = kvd.a;
+        oqeVar.E = false;
+        this.e = oqeVar;
+        this.b = false;
+        oqeVar.E = ejd.a(zk2Var.a);
+        zk2Var.h.getClass();
+        oqeVar.a = System.currentTimeMillis();
+        zk2Var.h.getClass();
+        oqeVar.b = SystemClock.elapsedRealtime();
+        oqeVar.s = TimeZone.getDefault().getOffset(oqeVar.a) / 1000;
+        oqeVar.f = bArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01ae A[SYNTHETIC] */
-    @Override // sg0
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0165  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void k(Canvas canvas) {
-        float f;
-        float f2;
+    public final void a() {
+        List e;
+        String str;
+        String str2;
         int i;
-        ArrayList arrayList;
-        float f3;
-        int i2;
-        float f4;
-        float f5;
-        float f6;
-        int i3;
-        Canvas canvas2 = canvas;
-        vl1 vl1Var = this.i0;
-        if (vl1Var == null) {
+        long parseLong;
+        long parseLong2;
+        boolean g;
+        ape apeVar;
+        zk2 zk2Var = (zk2) this.f;
+        if (this.b) {
+            bqb.d("do not reuse LogEventBuilder");
             return;
         }
-        float f7 = this.G0;
-        bm1 bm1Var = this.h0;
-        float f8 = bm1Var.l;
-        float f9 = bm1Var.k;
-        float f10 = f7 / (f8 - f9);
-        float f11 = (f9 * f10) - sg0.l1;
-        int i4 = 1;
-        int i5 = this.G - 1;
-        int i6 = 0;
-        int i7 = i5 < 0 ? 0 : i5;
-        int i8 = this.H + 1;
-        if (i8 > ((ul1) vl1Var.d.get(0)).a.length - 1) {
-            i8 = ((ul1) this.i0.d.get(0)).a.length - 1;
-        }
-        int i9 = i8;
-        canvas2.save();
-        float f12 = 0.0f;
-        canvas2.clipRect(this.E0, 0.0f, this.F0, getMeasuredHeight() - this.s);
-        canvas2.save();
-        byte b = this.z0;
-        float f13 = 2.0f;
-        int i10 = 2;
-        float f14 = 1.0f;
-        if (b == 2) {
-            this.g0 = true;
-            this.w0 = 0.0f;
-            rac racVar = this.A0;
-            float f15 = racVar.f;
-            f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, racVar.d, racVar.e);
-        } else if (b == 1) {
-            rac racVar2 = this.A0;
-            f2 = racVar2.f;
-            canvas2.scale(f2, 1.0f, racVar2.d, racVar2.e);
-        } else {
-            f = 1.0f;
-            i = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i < arrayList.size()) {
-                    canvas.restore();
-                    canvas.restore();
-                    return;
-                }
-                pf0 pf0Var = (pf0) arrayList.get(i);
-                boolean z = pf0Var.n;
-                float[] fArr = pf0Var.k;
-                float f16 = f14;
-                Paint paint = pf0Var.r;
-                int i11 = i4;
-                Paint paint2 = pf0Var.c;
-                if (z || pf0Var.o != f12) {
-                    float[] fArr2 = this.i0.b;
-                    f3 = f13;
-                    float f17 = fArr2.length < i10 ? f16 : fArr2[i11] * f10;
-                    long[] jArr = pf0Var.a.a;
-                    float f18 = pf0Var.o;
-                    i2 = i;
-                    int i12 = i6;
-                    float f19 = f12;
-                    float f20 = f19;
-                    int i13 = i12;
-                    int i14 = i7;
-                    while (i14 <= i9) {
-                        float f21 = f19;
-                        float f22 = ((this.i0.b[i14] * f10) + (f17 / f3)) - f11;
-                        float f23 = f10;
-                        float f24 = f11;
-                        float measuredHeight = (getMeasuredHeight() - this.s) - (((jArr[i14] / this.w) * f18) * ((getMeasuredHeight() - this.s) - sg0.o1));
-                        if (i14 == this.t0 && this.v0) {
-                            f20 = measuredHeight;
-                            i12 = i11;
-                            f19 = f22;
-                        } else {
-                            fArr[i13] = f22;
-                            fArr[i13 + 1] = measuredHeight;
-                            int i15 = i13 + 3;
-                            fArr[i13 + 2] = f22;
-                            i13 += 4;
-                            fArr[i15] = getMeasuredHeight() - this.s;
-                            f19 = f21;
-                        }
-                        i14++;
-                        f10 = f23;
-                        f11 = f24;
-                    }
-                    float f25 = f19;
-                    f4 = f10;
-                    f5 = f11;
-                    Paint paint3 = (i12 != 0 || this.g0) ? paint : paint2;
-                    paint3.setStrokeWidth(f17);
-                    if (i12 != 0) {
-                        paint.setColor(qo2.f(f16 - this.w0, pf0Var.m, pf0Var.s));
-                    }
-                    if (this.g0) {
-                        f6 = 0.0f;
-                        paint.setColor(qo2.f(0.0f, pf0Var.m, pf0Var.s));
-                    } else {
-                        f6 = 0.0f;
-                    }
-                    int i16 = (int) (255.0f * f);
-                    paint3.setAlpha(i16);
-                    i3 = 0;
-                    canvas2.drawLines(fArr, 0, i13, paint3);
-                    if (i12 != 0) {
-                        paint2.setStrokeWidth(f17);
-                        paint2.setAlpha(i16);
-                        canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(yt7.d4);
-                    }
+        boolean z = true;
+        z = true;
+        z = true;
+        z = true;
+        this.b = true;
+        apf apfVar = new apf(zk2Var.b, zk2Var.c, this.a, (String) this.c, (cle) this.d);
+        oqe oqeVar = (oqe) this.e;
+        i7e i7eVar = new i7e(apfVar, oqeVar);
+        Context context = zk2Var.i.a;
+        byte b = 0;
+        int i2 = oqeVar != null ? oqeVar.c : 0;
+        boolean booleanValue = ((Boolean) klf.i.a()).booleanValue();
+        tfd tfdVar = null;
+        String str3 = apfVar.h;
+        int i3 = apfVar.c;
+        if (booleanValue) {
+            if (str3 == null || str3.isEmpty()) {
+                str3 = i3 >= 0 ? String.valueOf(i3) : null;
+            }
+            if (str3 != null) {
+                if (context == null) {
+                    e = Collections.EMPTY_LIST;
                 } else {
-                    i2 = i;
-                    f4 = f10;
-                    f5 = f11;
-                    i3 = i6;
-                    f6 = f12;
-                    f3 = f13;
+                    ConcurrentHashMap concurrentHashMap = klf.e;
+                    ekd ekdVar = (ekd) concurrentHashMap.get(str3);
+                    if (ekdVar == null) {
+                        kv9 kv9Var = klf.c;
+                        bpe f = bpe.f();
+                        kv9Var.getClass();
+                        yld yldVar = new yld(kv9Var, str3, f);
+                        ekdVar = (ekd) concurrentHashMap.putIfAbsent(str3, yldVar);
+                        if (ekdVar == null) {
+                            ekdVar = yldVar;
+                        }
+                    }
+                    e = ((bpe) ekdVar.a()).e();
                 }
-                i = i2 + 1;
-                canvas2 = canvas;
-                i6 = i3;
-                f12 = f6;
-                f14 = f16;
-                i4 = i11;
-                f13 = f3;
-                f10 = f4;
-                f11 = f5;
-                i10 = 2;
+                Iterator it = e.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    ape apeVar2 = (ape) it.next();
+                    if (!apeVar2.f() || apeVar2.e() == 0 || apeVar2.e() == i2) {
+                        if (!klf.b(klf.a(klf.d(context), apeVar2.g()), apeVar2.h(), apeVar2.i())) {
+                            z = false;
+                            break;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (str3 == null || str3.isEmpty()) {
+                str3 = i3 >= 0 ? String.valueOf(i3) : null;
+            }
+            if (str3 != null) {
+                if (context == null || !klf.c(context)) {
+                    str = null;
+                } else {
+                    HashMap hashMap = klf.f;
+                    ekd ekdVar2 = (ekd) hashMap.get(str3);
+                    if (ekdVar2 == null) {
+                        kv9 kv9Var2 = klf.d;
+                        kv9Var2.getClass();
+                        nld nldVar = new nld(kv9Var2, str3, tfdVar, z ? (byte) 1 : (byte) 0);
+                        hashMap.put(str3, nldVar);
+                        ekdVar2 = nldVar;
+                    }
+                    str = (String) ekdVar2.a();
+                }
+                if (str != null) {
+                    int indexOf = str.indexOf(44);
+                    if (indexOf >= 0) {
+                        str2 = str.substring(0, indexOf);
+                        i = indexOf + 1;
+                    } else {
+                        str2 = "";
+                        i = 0;
+                    }
+                    int indexOf2 = str.indexOf(47, i);
+                    if (indexOf2 <= 0) {
+                        Log.e("LogSamplerImpl", str.length() != 0 ? "Failed to parse the rule: ".concat(str) : new String("Failed to parse the rule: "));
+                    } else {
+                        try {
+                            parseLong = Long.parseLong(str.substring(i, indexOf2));
+                            parseLong2 = Long.parseLong(str.substring(indexOf2 + 1));
+                        } catch (NumberFormatException e2) {
+                            Log.e("LogSamplerImpl", str.length() != 0 ? "parseLong() failed while parsing: ".concat(str) : new String("parseLong() failed while parsing: "), e2);
+                        }
+                        if (parseLong < 0 || parseLong2 < 0) {
+                            StringBuilder sb = new StringBuilder(72);
+                            sb.append("negative values not supported: ");
+                            sb.append(parseLong);
+                            sb.append("/");
+                            sb.append(parseLong2);
+                            Log.e("LogSamplerImpl", sb.toString());
+                        } else {
+                            zoe j = ape.j();
+                            j.b();
+                            ((ape) j.b).k(str2);
+                            j.b();
+                            ((ape) j.b).l(parseLong);
+                            j.b();
+                            ((ape) j.b).m(parseLong2);
+                            swd c = j.c();
+                            byte byteValue = ((Byte) c.a(1)).byteValue();
+                            if (byteValue == 1) {
+                                g = true;
+                            } else if (byteValue == 0) {
+                                g = false;
+                            } else {
+                                p7e p7eVar = p7e.c;
+                                p7eVar.getClass();
+                                g = p7eVar.a(c.getClass()).g(c);
+                                c.a(2);
+                            }
+                            if (!g) {
+                                throw new zr2();
+                            }
+                            apeVar = (ape) c;
+                            if (apeVar != null) {
+                                z = klf.b(klf.a(klf.d(context), apeVar.g()), apeVar.h(), apeVar.i());
+                            }
+                        }
+                    }
+                }
+                apeVar = null;
+                if (apeVar != null) {
+                }
             }
         }
-        f = f2;
-        i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i < arrayList.size()) {
-            }
-            i = i2 + 1;
-            canvas2 = canvas;
-            i6 = i3;
-            f12 = f6;
-            f14 = f16;
-            i4 = i11;
-            f13 = f3;
-            f10 = f4;
-            f11 = f5;
-            i10 = 2;
+        if (!z) {
+            new pab(tfdVar, b).a(Status.e);
+            return;
         }
+        ae4 ae4Var = zk2Var.g;
+        ae4Var.getClass();
+        ae4Var.d(2, new wpe(i7eVar, ae4Var.i));
     }
 
-    @Override // sg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 >= this.n0) {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
+    public final Object b() {
+        ArrayList arrayList = (ArrayList) this.d;
+        if (((ArrayList) this.c).isEmpty()) {
+            return null;
+        }
+        Object obj = this.f;
+        if (this.a >= arrayList.size()) {
+            if (this.b) {
+                Collections.shuffle(arrayList, (Random) this.e);
+                this.a = 0;
             } else {
-                l(canvas, (yl1) arrayList.get(i2));
-                p(canvas, (yl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
+                this.a = 0;
             }
         }
+        int i = this.a;
+        this.a = i + 1;
+        this.f = arrayList.get(i);
+        return obj;
     }
 
-    @Override // sg0
-    public final void o(Canvas canvas) {
+    public of0(ArrayList arrayList) {
+        this.b = true;
+        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
+        this.c = arrayList2;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        this.d = arrayList3;
+        this.a = 0;
+        Random random = new Random();
+        this.e = random;
+        Collections.shuffle(arrayList3, random);
+        this.a = 0;
+        b();
     }
 }

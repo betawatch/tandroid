@@ -1,94 +1,70 @@
 // default package
 
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.Animation;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class he implements td, Continuation, ch7 {
+public final class he implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ he(Runnable runnable, byte b) {
+    public /* synthetic */ he(Object obj, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = obj;
     }
 
-    @Override // ch7
-    public final boolean b(TLRPC.TL_error tL_error) {
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
         byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 9:
-                runnable.run();
-                break;
-            case 10:
-                runnable.run();
-                break;
-            case 11:
-                runnable.run();
-                break;
-            case 12:
-                runnable.run();
-                break;
-            case 13:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
-        return true;
-    }
-
-    @Override // td
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        Runnable runnable = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                runnable.run();
+                ((je) obj).o1.setAlpha(0.0f);
                 break;
             case 1:
-                runnable.run();
+                ((tp4) obj).f.post(new ok4(this, (byte) 8));
                 break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
-                wdVar.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 4:
-                runnable.run();
-                break;
-            case 5:
-                runnable.run();
-                break;
-            case 6:
             default:
-                runnable.run();
-                break;
-            case 7:
-                runnable.run();
-                break;
-            case 8:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                p17 p17Var = ((n17) obj).x;
+                p17Var.P = false;
+                p17Var.o();
                 break;
         }
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        this.b.run();
-        return Tasks.forResult(null);
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                tp4 tp4Var = (tp4) obj;
+                tp4Var.i.setEnabled(false);
+                tp4Var.g.setVisibility(0);
+                tp4Var.h.setVisibility(0);
+                break;
+            default:
+                ((n17) obj).x.P = true;
+                break;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

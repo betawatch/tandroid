@@ -1,60 +1,49 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class zn7 extends r3 {
-    public final r3 e;
-    public final kt4 f;
+public final class zn7 implements vl7 {
+    public final float a;
+    public final float b;
 
-    public zn7(r3 r3Var, kt4 kt4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = kt4Var;
+    public zn7(float f, float f2) {
+        p5f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // r3
-    public final void b() {
-        this.e.b();
+    @Override // vl7
+    public final ur4 a() {
+        return null;
     }
 
-    @Override // r3
-    public final Map d() {
-        return new jp6(this.e.a(), new sq6(this, (byte) 14));
+    @Override // vl7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new q3(this, (byte) 0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zn7.class == obj.getClass()) {
+            zn7 zn7Var = (zn7) obj;
+            if (this.a == zn7Var.a && this.b == zn7Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // r3
-    public final Set f() {
-        return this.e.j();
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
     }
 
-    @Override // r3
-    public final Iterator h() {
-        return new az5(this.e.g().iterator(), new gp6(this.f));
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
-    @Override // r3
-    public final Collection i(Object obj) {
-        return e1f.b((List) this.e.i(obj), new ep6(this.f, obj));
-    }
-
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.e.l();
+    @Override // vl7
+    public final void b(ez6 ez6Var) {
     }
 }

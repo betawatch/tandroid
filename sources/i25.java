@@ -1,63 +1,41 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public abstract class i25 extends Drawable {
-    public final Rect a = new Rect();
-    public k35 b = t25.f();
-    public int c = yt7.d4;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i25 implements glc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public /* synthetic */ i25(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public int c() {
-        return 0;
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(k35 k35Var);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
+    @Override // glc
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                jh0 jh0Var = new jh0();
+                jh0Var.a = true;
+                eVar.showAsSheet((e) obj, jh0Var);
+                break;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.a3(l.longValue()), true);
+                        break;
+                    } else {
+                        bm.f3(new lm6((byte) 18));
+                        break;
+                    }
+                }
+                break;
         }
-        this.d = f;
-        this.e = f2;
-        h();
-    }
-
-    public abstract boolean j();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
-    }
-
-    public abstract void updateColors();
-
-    public void h() {
     }
 }

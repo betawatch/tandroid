@@ -1,56 +1,49 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nd8 implements mkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ mkc d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class nd8 implements mc9 {
+    public final /* synthetic */ ie8 a;
 
-    public /* synthetic */ nd8(String[] strArr, Activity activity, mkc mkcVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = mkcVar;
+    public nd8(ie8 ie8Var) {
+        this.a = ie8Var;
     }
 
-    @Override // mkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        mkc mkcVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                mkcVar.a(Boolean.valueOf(z));
-                break;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
-                    }
-                }
-                mkcVar.a(Boolean.valueOf(z));
-                break;
+    @Override // mc9
+    public final void m(View view, bd9 bd9Var, boolean z, boolean z2) {
+        sj7 sj7Var = new sj7(this, bd9Var, view, (byte) 29);
+        if (z) {
+            sj7Var.run();
+        } else {
+            this.a.X(sj7Var);
         }
+    }
+
+    @Override // mc9
+    public final boolean n() {
+        return true;
+    }
+
+    @Override // mc9
+    public final boolean o() {
+        ((qkb) this.a.q1).b(false);
+        return false;
+    }
+
+    @Override // mc9
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // mc9
+    public final void s() {
+    }
+
+    @Override // mc9
+    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

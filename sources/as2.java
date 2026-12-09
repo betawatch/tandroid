@@ -1,53 +1,33 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
 public final class as2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final os2 f;
-    public final Set g;
+    public static final as2 a;
+    public static final /* synthetic */ as2[] b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public as2(String str, Set set, Set set2, int i, int i2, os2 os2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = os2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
+    /* JADX INFO: Fake field, exist only in values array */
+    as2 EF0;
+
+    static {
+        as2 as2Var = new as2("NOT_SET", 0);
+        as2 as2Var2 = new as2("EVENT_OVERRIDE", 1);
+        a = as2Var2;
+        b = new as2[]{as2Var, as2Var2};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, as2Var);
+        sparseArray.put(5, as2Var2);
     }
 
-    public static zr2 a(l79 l79Var) {
-        return new zr2(l79Var, new l79[0]);
+    public static as2 valueOf(String str) {
+        return (as2) Enum.valueOf(as2.class, str);
     }
 
-    public static zr2 b(Class cls) {
-        return new zr2(cls, new Class[0]);
-    }
-
-    public static as2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(l79.a(cls));
-        for (Class cls2 : clsArr) {
-            v4f.a(cls2, "Null interface");
-            hashSet.add(l79.a(cls2));
-        }
-        return new as2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new yr2(obj, (byte) 0), hashSet3);
-    }
-
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public static as2[] values() {
+        return (as2[]) b.clone();
     }
 }

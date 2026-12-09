@@ -1,14 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class bk7 {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public TL_feed.FeedPosition d;
-    public TL_feed.FeedPosition e;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bk7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+
+    public /* synthetic */ bk7(ml7 ml7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.e = ml7Var;
+        this.b = j;
+        this.d = z;
+        this.f = inputPeer;
+        this.c = j2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.PeerSettings peerSettings;
+        byte b = this.a;
+        TLObject tLObject = this.f;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((ml7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
+                break;
+            default:
+                s5b s5bVar = (s5b) obj;
+                int i = s5bVar.a;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j = this.b;
+                    long j2 = this.c;
+                    if (j == 0) {
+                        TLRPC.UserFull Y1 = xi7.s1(i).Y1(j2);
+                        if (Y1 != null && (peerSettings = Y1.settings) != null) {
+                            peerSettings.flags &= -16385;
+                            peerSettings.charge_paid_message_stars = 0L;
+                        }
+                        xi7.s1(i).Z3.edit().putLong(j07.n(j2, "dialog_bar_paying_"), 0L).apply();
+                        xi7.s1(i).i3(xi7.s1(i).X1(Long.valueOf(j2)), xi7.s1(i).M0(Long.valueOf(-j2)), true);
+                        sx2.r(i).D(true);
+                        dv7.f(i).k(dv7.R3, Long.valueOf(j2));
+                        break;
+                    } else {
+                        s5bVar.a0(-j, j2, this.d);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ bk7(s5b s5bVar, TLObject tLObject, long j, long j2, boolean z) {
+        this.e = s5bVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+    }
 }

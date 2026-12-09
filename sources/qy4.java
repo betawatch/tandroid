@@ -1,51 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final class qy4 {
-    public static final int w = ViewConfiguration.getTapTimeout();
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ry4 f;
-    public final ry4 g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public MotionEvent m;
-    public MotionEvent n;
-    public boolean o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public boolean t;
-    public VelocityTracker v;
-    public long u = ViewConfiguration.getLongPressTimeout();
-    public final d1 e = new d1(this, (byte) 5);
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class qy4 extends kr5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public qy4(Context context, ry4 ry4Var) {
-        this.f = ry4Var;
-        this.g = ry4Var;
-        if (context == null) {
-            eg6.i("Context must not be null");
-            throw null;
+    public qy4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.t = true;
-        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-        int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-        int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-        this.c = viewConfiguration.getScaledMinimumFlingVelocity();
-        this.d = viewConfiguration.getScaledMaximumFlingVelocity();
-        this.a = scaledTouchSlop * scaledTouchSlop;
-        this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+        if (obj == null || qy4.class != obj.getClass()) {
+            return false;
+        }
+        qy4 qy4Var = (qy4) obj;
+        return Objects.equals(this.b, qy4Var.b) && this.c.equals(qy4Var.c) && this.d.equals(qy4Var.d) && Arrays.equals(this.e, qy4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + lu2.i(lu2.i((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // kr5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

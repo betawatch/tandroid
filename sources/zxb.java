@@ -1,144 +1,177 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class zxb extends gf0 {
-    public Drawable H;
-    public final boolean I;
-    public float J;
-    public float K;
-    public final /* synthetic */ jyb L;
+public final class zxb extends hf9 {
+    public boolean g3;
+    public float h3;
+    public final /* synthetic */ dzb i3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zxb(jyb jybVar, Activity activity) {
-        super(activity);
-        this.L = jybVar;
-        this.I = true;
+    public zxb(dzb dzbVar, Context context) {
+        super(context, null);
+        this.i3 = dzbVar;
     }
 
-    @Override // android.view.View
-    public Drawable getBackground() {
-        return this.H;
+    @Override // hf9
+    public final boolean K0(View view) {
+        zxb zxbVar = this.i3.w0;
+        View G = zxbVar.G(view);
+        ig9 U = G == null ? null : zxbVar.U(G);
+        return U == null || U.f != 2;
     }
 
-    @Override // gf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.J = 0.0f;
-        this.K = 0.0f;
-        boolean z = this.I;
-        jyb jybVar = this.L;
-        if (z) {
-            Drawable drawable = this.H;
-            if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof em7)) {
-                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.H.draw(canvas);
-            } else if (drawable instanceof BitmapDrawable) {
-                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ig9 U;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof vd2) {
+            vd2 vd2Var = (vd2) view;
+            vd2Var.getMessageObject();
+            ImageReceiver avatarImage = vd2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean I2 = vd2Var.I2();
+                dzb dzbVar = this.i3;
+                if (I2 && (U = dzbVar.w0.U(view)) != null) {
+                    if (dzbVar.w0.L(U.b() - 1) != null) {
+                        avatarImage.M0 = -bm.M(1000.0f);
+                        avatarImage.h(canvas, null);
+                        return drawChild;
+                    }
+                }
+                float translationX = vd2Var.getTranslationX();
+                int layoutHeight = vd2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = dzbVar.w0.getMeasuredHeight() - dzbVar.w0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
+                }
+                if (vd2Var.J2() && (r11 = dzbVar.w0.U(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        ig9 U2 = dzbVar.w0.L(U2.b() + 1);
+                        if (U2 == null) {
+                            break;
+                        }
+                        View view2 = U2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - bm.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if (!(view2 instanceof vd2) || !((vd2) view2).J2()) {
+                            top = top2;
+                            break;
+                        }
+                        top = top2;
+                    }
+                }
+                if (layoutHeight - bm.M(48.0f) < top) {
+                    layoutHeight = bm.M(48.0f) + top;
+                }
+                if (translationX != 0.0f) {
                     canvas.save();
-                    float f = 2.0f / ul.p;
-                    canvas.scale(f, f);
-                    this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                    this.H.draw(canvas);
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.M0 = layoutHeight - bm.M(44.0f);
+                avatarImage.h(canvas, null);
+                if (translationX != 0.0f) {
                     canvas.restore();
-                } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * jybVar.A1);
-                    int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * jybVar.A1);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i = (measuredHeight - ceil2) / 2;
-                    this.K = i;
-                    this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                    this.H.draw(canvas);
                 }
             }
         }
-        if (jybVar.c2) {
-            if (!jybVar.c.isFinished() && jybVar.c.computeScrollOffset()) {
-                if (jybVar.c.getStartX() < jybVar.Y1 && jybVar.c.getStartX() > 0) {
-                    jybVar.Z1 = jybVar.c.getCurrX();
-                }
-                jybVar.X0();
-                invalidate();
-            }
-            canvas.save();
-            float f2 = -jybVar.Z1;
-            this.J = f2;
-            canvas.translate(f2, 0.0f);
-            super.onDraw(canvas);
-            canvas.restore();
-        } else {
-            super.onDraw(canvas);
-        }
-        if (jybVar.O1) {
-            float f3 = jybVar.p1;
-            if (f3 > 0.0f) {
-                canvas.drawColor(qo2.o(-16777216, (int) (f3 * 255.0f * jybVar.q1)));
-            }
-        }
+        return drawChild;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        jyb jybVar = this.L;
-        b4d b4dVar = jybVar.x1;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        b4dVar.getClass();
-        float a = b4d.a(measuredWidth, measuredHeight);
-        jybVar.A1 = a;
-        if (jybVar.G1) {
-            setScaleX(a);
-            setScaleY(jybVar.A1);
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i3.X0();
+    }
+
+    @Override // hf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        dzb dzbVar = this.i3;
+        if (action == 1) {
+            if (!dzbVar.t0 && (dzbVar.D1 instanceof g5d) && dzbVar.N0[0].getVisibility() == 0) {
+                dzbVar.k1(0, false, true);
+            }
+            dzbVar.t0 = false;
         }
-        if (jybVar.b == 2) {
-            getMeasuredWidth();
-            getMeasuredHeight();
-        }
-        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
-        if (jybVar.d2 != measuredWidth2) {
-            jybVar.c2 = false;
-            if (jybVar.E1 != null) {
-                int measuredHeight2 = (int) ((getMeasuredHeight() / jybVar.E1.getHeight()) * r1.getWidth());
-                if (measuredHeight2 - getMeasuredWidth() > 100) {
-                    jybVar.c2 = true;
-                    jybVar.b2 = (int) ((jybVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
-                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
-                    jybVar.Z1 = measuredWidth3;
-                    jybVar.a2 = measuredWidth3;
-                    jybVar.Y1 = measuredWidth3 * 2.0f;
-                    u(measuredHeight2, getMeasuredHeight());
-                    this.w = true;
-                    jybVar.X0();
+        if (dzbVar.c2) {
+            if (motionEvent.getAction() == 0) {
+                this.h3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.g3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.g3 && Math.abs(this.h3 - motionEvent.getX()) > bm.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.g3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.g3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
                 }
             }
-            if (!jybVar.c2) {
-                u(-1, -1);
-                this.w = false;
+            dzbVar.U1.a(motionEvent);
+        }
+        return this.g3 || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // hf9
+    public final void r1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof vd2) && !((vd2) view).C2(f)) {
+            return;
+        }
+        super.r1(view, f, f2, z);
+    }
+
+    @Override // hf9, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        dzb dzbVar = this.i3;
+        int i = 0;
+        if (dzbVar.L0 != null) {
+            int i2 = 0;
+            while (true) {
+                j4d[] j4dVarArr = dzbVar.L0;
+                if (i2 >= j4dVarArr.length) {
+                    break;
+                }
+                j4dVarArr[i2].invalidate();
+                i2++;
             }
         }
-        jybVar.d2 = measuredWidth2;
-    }
-
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
+        if (dzbVar.M0 != null) {
+            while (true) {
+                j4d[] j4dVarArr2 = dzbVar.M0;
+                if (i >= j4dVarArr2.length) {
+                    break;
+                }
+                j4dVarArr2[i].invalidate();
+                i++;
+            }
         }
-    }
-
-    @Override // gf0, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.H == drawable || super.verifyDrawable(drawable);
+        cyb cybVar = dzbVar.F0;
+        if (cybVar != null) {
+            cybVar.invalidate();
+        }
+        cyb cybVar2 = dzbVar.G0;
+        if (cybVar2 != null) {
+            cybVar2.invalidate();
+        }
     }
 }

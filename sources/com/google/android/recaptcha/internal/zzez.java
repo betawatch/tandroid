@@ -1,44 +1,44 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class zzez extends pnb implements ov4 {
+final class zzez extends lob implements tv4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     private /* synthetic */ Object zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzez(zzfp zzfpVar, bz2 bz2Var) {
-        super(2, bz2Var);
+    public zzez(zzfp zzfpVar, gz2 gz2Var) {
+        super(2, gz2Var);
         this.zzb = zzfpVar;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        zzez zzezVar = new zzez(this.zzb, bz2Var);
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        zzez zzezVar = new zzez(this.zzb, gz2Var);
         zzezVar.zzc = obj;
         return zzezVar;
     }
 
-    @Override // ov4
+    @Override // tv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzez) create((zzhk) obj, (bz2) obj2)).invokeSuspend(chc.a);
+        return ((zzez) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
     }
 
-    @Override // tg0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        i6f.b(obj);
+        f7f.b(obj);
         if (i != 0) {
             return obj;
         }
         zzhk zzhkVar = (zzhk) this.zzc;
         zzfp zzfpVar = this.zzb;
-        oz2 c = zzfp.zzf(zzfpVar).zza().c();
+        tz2 c = zzfp.zzf(zzfpVar).zza().c();
         zzey zzeyVar = new zzey(zzfpVar, zzhkVar, null);
         this.zza = 1;
-        Object c2 = e3e.c(c, zzeyVar, this);
-        xz2 xz2Var = xz2.a;
-        return c2 == xz2Var ? xz2Var : c2;
+        Object c2 = x3e.c(c, zzeyVar, this);
+        c03 c03Var = c03.a;
+        return c2 == c03Var ? c03Var : c2;
     }
 }

@@ -1,38 +1,40 @@
 // default package
 
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class du implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ tw b;
-    public final /* synthetic */ View c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ du(tw twVar, View view) {
-        this.b = twVar;
-        this.c = view;
+    public /* synthetic */ du(o oVar, String str, byte b) {
+        this.a = b;
+        this.b = oVar;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        View view = this.c;
-        tw twVar = this.b;
+        String str = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                view.post(new du(twVar, view));
+                gu0 gu0Var = oVar.i0.c0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                gu0Var.setText(str);
+                gu0 gu0Var2 = oVar.i0.c0;
+                gu0Var2.setSelection(gu0Var2.getText().length());
+                bm.H3(oVar.i0.c0);
                 break;
             default:
-                twVar.J.clear();
-                twVar.L.set(null);
-                view.invalidate();
+                v11.o(oVar.M, str, false, null);
                 break;
         }
-    }
-
-    public /* synthetic */ du(View view, tw twVar) {
-        this.c = view;
-        this.b = twVar;
     }
 }

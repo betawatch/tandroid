@@ -1,70 +1,16 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.app.Notification;
+import android.app.Person;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class uv7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final lu7 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ xv7 r;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public uv7(xv7 xv7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, lu7 lu7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = xv7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = lu7Var;
-        this.b = j;
-        this.c = z;
+public abstract class uv7 {
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
     }
 
-    public final void a() {
-        lu7 lu7Var = this.g;
-        boolean z = j21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder m = to9.m(i, "show dialog notification with id ", " ");
-            m.append(this.b);
-            m.append(" user=");
-            m.append(this.e);
-            m.append(" chat=");
-            m.append(this.f);
-            if4.l(m.toString());
-        }
-        try {
-            xv7.m0.e(null, i, lu7Var.b());
-        } catch (SecurityException e) {
-            if4.g(e, true);
-            this.r.P(lu7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
-        }
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

@@ -1,34 +1,75 @@
 // default package
 
-import android.graphics.Canvas;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public abstract class r8d {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class r8d {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final z58 a = new z58();
+    public final StringBuilder b = new StringBuilder();
 
-    public r8d(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public static String a(z58 z58Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = z58Var.b;
+        int i2 = z58Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) z58Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
+        }
+        z58Var.O(i - z58Var.b);
+        return sb.toString();
     }
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
+    public static String b(z58 z58Var, StringBuilder sb) {
+        c(z58Var);
+        if (z58Var.a() == 0) {
+            return null;
+        }
+        String a = a(z58Var, sb);
+        return !a.isEmpty() ? a : String.valueOf((char) z58Var.A());
     }
 
-    public void f() {
+    public static void c(z58 z58Var) {
+        while (true) {
+            for (boolean z = true; z58Var.a() > 0 && z; z = false) {
+                int i = z58Var.b;
+                byte[] bArr = z58Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
+                    z58Var.O(1);
+                } else {
+                    int i2 = z58Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                }
+                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            z58Var.O(i2 - z58Var.b);
+                        }
+                    }
+                }
+            }
+            return;
+        }
     }
 }

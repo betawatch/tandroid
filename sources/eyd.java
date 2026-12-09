@@ -1,32 +1,57 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class eyd implements Executor {
-    public static final eyd a;
-    public static final /* synthetic */ eyd[] b;
+public final class eyd extends zcd {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    static {
-        eyd eydVar = new eyd("INSTANCE", 0);
-        a = eydVar;
-        b = new eyd[]{eydVar};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eyd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                break;
+            default:
+                this.c = taskCompletionSource;
+                break;
+        }
     }
 
-    public static eyd[] values() {
-        return (eyd[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    @Override // zcd
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) nud.a(parcel, Status.CREATOR);
+                    Location location = (Location) nud.a(parcel, Location.CREATOR);
+                    nud.b(parcel);
+                    i9f.a(status, location, taskCompletionSource);
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    lj6 lj6Var = (lj6) nud.a(parcel, lj6.CREATOR);
+                    nud.b(parcel);
+                    Status status2 = lj6Var.a;
+                    kj6 kj6Var = new kj6();
+                    kj6Var.a = lj6Var;
+                    i9f.a(status2, kj6Var, taskCompletionSource);
+                    break;
+                }
+                break;
+        }
+        return true;
     }
 }

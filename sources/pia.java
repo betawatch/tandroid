@@ -1,45 +1,32 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pia implements kkc, lkc, by7 {
-    public final /* synthetic */ yia a;
+public final /* synthetic */ class pia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ pia(yia yiaVar) {
-        this.a = yiaVar;
+    public /* synthetic */ pia(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    @Override // lkc
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(yfcVar, view));
-    }
-
-    @Override // kkc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((yfc) obj);
-    }
-
-    @Override // by7
-    public final zad w0(View view, zad zadVar) {
-        uu5 I0 = ul.I0(zadVar, false);
-        int i = I0.d;
-        yia yiaVar = this.a;
-        yiaVar.d0 = i;
-        int i2 = I0.b;
-        if (yiaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = yiaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                yiaVar.Q.setLayoutParams(layoutParams);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                break;
+            default:
+                sessionsActivity.p0(z);
+                break;
         }
-        hh0.i(yiaVar.c, i2, i, ul.M(12.0f), yiaVar.e0);
-        return zad.b;
     }
 }

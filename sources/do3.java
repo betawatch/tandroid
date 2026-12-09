@@ -1,123 +1,157 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class do3 implements fkc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class do3 implements GLSurfaceView.Renderer {
+    public long a;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ fo3 d;
 
-    public /* synthetic */ do3(go3 go3Var, boolean[] zArr, long j, eo3 eo3Var) {
-        this.c = go3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = eo3Var;
+    public do3(fo3 fo3Var) {
+        this.d = fo3Var;
     }
 
-    @Override // fkc
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                eo3 eo3Var = (eo3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((go3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        ul.f3(new aj3(eo3Var, tL_composedMessageWithAI, (byte) 12), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        break;
-                    } else {
-                        eo3Var.d(tL_error, null);
-                        break;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        if (this.d.r) {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            return;
+        }
+        final byte b = 1;
+        if (!this.d.y) {
+            final byte b2 = 0;
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            if (this.d.E) {
+                return;
+            }
+            this.d.E = true;
+            final int i = this.d.F;
+            this.d.post(new Runnable(this) { // from class: co3
+                public final /* synthetic */ do3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b2) {
+                        case 0:
+                            do3 do3Var = this.b;
+                            do3Var.d.d(i);
+                            break;
+                        default:
+                            do3 do3Var2 = this.b;
+                            int i2 = i;
+                            fo3 fo3Var = do3Var2.d;
+                            if (fo3Var.e && !fo3Var.r && i2 == do3Var2.d.H) {
+                                fo3 fo3Var2 = do3Var2.d;
+                                fo3Var2.s = true;
+                                Runnable runnable = fo3Var2.w;
+                                fo3Var2.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
                     }
                 }
-                break;
-            case 1:
-                yw6 yw6Var = (yw6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    if4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    yw6Var.k();
-                    if (yw6.j((TL_aicompose.inputAiComposeStyle) yw6Var.r1.f(j), inputaicomposestyle)) {
-                        yw6Var.G1(j, inputaicomposestyle2);
-                        break;
+            });
+            return;
+        }
+        try {
+            long nanoTime = System.nanoTime();
+            this.d.a.G = this.a == 0 ? 0.016666668f : Math.min(0.1f, (nanoTime - r5) / 1.0E9f);
+            this.a = nanoTime;
+            fo3 fo3Var = this.d;
+            fo3Var.a.c.A = fo3Var.x;
+            this.d.a.onDrawFrame(gl10);
+            int glGetError = GLES20.glGetError();
+            if (glGetError != 0) {
+                throw new IllegalStateException("Diamond GL error: " + glGetError);
+            }
+            if (this.b) {
+                return;
+            }
+            this.b = true;
+            final int i2 = this.c;
+            this.d.post(new Runnable(this) { // from class: co3
+                public final /* synthetic */ do3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b) {
+                        case 0:
+                            do3 do3Var = this.b;
+                            do3Var.d.d(i2);
+                            break;
+                        default:
+                            do3 do3Var2 = this.b;
+                            int i22 = i2;
+                            fo3 fo3Var2 = do3Var2.d;
+                            if (fo3Var2.e && !fo3Var2.r && i22 == do3Var2.d.H) {
+                                fo3 fo3Var22 = do3Var2.d;
+                                fo3Var22.s = true;
+                                Runnable runnable = fo3Var22.w;
+                                fo3Var22.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
                     }
                 }
-                break;
-            case 2:
-                m2b m2bVar = (m2b) obj4;
-                wd wdVar = (wd) obj5;
-                z05 z05Var = (z05) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload != null) {
-                    uw5 uw5Var = new uw5(m2bVar, new boolean[1], wdVar, z05Var, this.b, stargiftdepositpayload);
-                    b4a b4aVar = new b4a((Object) new Runnable[]{c.D(m2bVar.a).j(stargiftdepositpayload, new ff7(b4aVar, uw5Var, (byte) 10))}, (Object) uw5Var, (byte) 28);
-                    ul.f3(b4aVar, 5000L);
-                    break;
-                } else {
-                    wdVar.dismiss();
-                    new h41(z05Var.c, m2bVar.H0).g0(tL_error3, false);
-                    break;
-                }
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                af7 af7Var = (af7) obj4;
-                f9d f9dVar = (f9d) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    ul.r(af7Var);
-                    if (tL_messages_botWidgetQueryAnswer == null) {
-                        String str = tL_error4 != null ? tL_error4.text : "";
-                        f9dVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
-                        break;
-                    } else {
-                        f9dVar.b(0, z8d.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        break;
-                    }
-                }
-                break;
+            });
+        } catch (RuntimeException e) {
+            mf4.g(e, true);
+            this.d.r = true;
+            this.d.post(new ed3(this, (byte) 17));
         }
     }
 
-    public /* synthetic */ do3(yw6 yw6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = yw6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.b = false;
+        this.c = this.d.H;
+        if (this.d.r) {
+            return;
+        }
+        this.d.a.onSurfaceChanged(gl10, i, i2);
     }
 
-    public /* synthetic */ do3(m2b m2bVar, wd wdVar, z05 z05Var, long j) {
-        this.c = m2bVar;
-        this.d = wdVar;
-        this.e = z05Var;
-        this.b = j;
-    }
-
-    public /* synthetic */ do3(boolean[] zArr, af7 af7Var, f9d f9dVar, long j) {
-        this.d = zArr;
-        this.c = af7Var;
-        this.e = f9dVar;
-        this.b = j;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        fo3 fo3Var = this.d;
+        int i = fo3Var.H + 1;
+        fo3Var.H = i;
+        this.c = i;
+        this.b = false;
+        this.a = 0L;
+        this.d.r = false;
+        jw4 jw4Var = this.d.a;
+        jw4Var.c = null;
+        try {
+            jw4Var.onSurfaceCreated(gl10, eGLConfig);
+        } catch (RuntimeException e) {
+            mf4.g(e, true);
+            this.d.r = true;
+            this.d.post(new ed3(this, (byte) 17));
+        }
     }
 }

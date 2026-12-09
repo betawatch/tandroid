@@ -1,53 +1,61 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public interface ar6 {
-    void a(int i, j63 j63Var, long j, int i2);
+public final class ar6 {
+    public final gjd a;
 
-    void b(int i, int i2, int i3, long j);
+    public ar6(gjd gjdVar) {
+        o5f.h(gjdVar);
+        this.a = gjdVar;
+    }
 
-    void c(int i);
+    public final void a(dl0 dl0Var) {
+        gjd gjdVar = this.a;
+        try {
+            nq5 nq5Var = dl0Var.a;
+            nvf nvfVar = (nvf) gjdVar;
+            Parcel R = nvfVar.R();
+            oud.c(R, nq5Var);
+            nvfVar.V(R, 18);
+        } catch (RemoteException e) {
+            c9d.j(e);
+        }
+    }
 
-    void d();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ar6)) {
+            return false;
+        }
+        try {
+            gjd gjdVar = this.a;
+            gjd gjdVar2 = ((ar6) obj).a;
+            nvf nvfVar = (nvf) gjdVar;
+            Parcel R = nvfVar.R();
+            oud.c(R, gjdVar2);
+            Parcel Q = nvfVar.Q(R, 16);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            c9d.j(e);
+            return false;
+        }
+    }
 
-    void e(int i, long j);
-
-    int f();
-
-    void flush();
-
-    boolean g(pm4 pm4Var);
-
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    int h(MediaCodec.BufferInfo bufferInfo);
-
-    void i(dzb dzbVar);
-
-    void j(int i);
-
-    void k(Surface surface);
-
-    void l(ArrayList arrayList);
-
-    void m(rr6 rr6Var, Handler handler);
-
-    void n(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    public final int hashCode() {
+        try {
+            nvf nvfVar = (nvf) this.a;
+            Parcel Q = nvfVar.Q(nvfVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            c9d.j(e);
+            return 0;
+        }
+    }
 }

@@ -3,32 +3,32 @@ package com.google.android.recaptcha.internal;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-final class zzab extends pnb implements ov4 {
+final class zzab extends lob implements tv4 {
     final /* synthetic */ zzxp zza;
     final /* synthetic */ zzad zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzab(zzxp zzxpVar, zzad zzadVar, bz2 bz2Var) {
-        super(2, bz2Var);
+    public zzab(zzxp zzxpVar, zzad zzadVar, gz2 gz2Var) {
+        super(2, gz2Var);
         this.zza = zzxpVar;
         this.zzb = zzadVar;
     }
 
-    @Override // tg0
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        return new zzab(this.zza, this.zzb, bz2Var);
+    @Override // yg0
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        return new zzab(this.zza, this.zzb, gz2Var);
     }
 
-    @Override // ov4
+    @Override // tv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzab) create((zzhk) obj, (bz2) obj2)).invokeSuspend(chc.a);
+        return ((zzab) create((zzhk) obj, (gz2) obj2)).invokeSuspend(whc.a);
     }
 
-    @Override // tg0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        i6f.b(obj);
+        f7f.b(obj);
         zzxp zzxpVar = this.zza;
         int length = zzxpVar.zzl().length();
         zzad zzadVar = this.zzb;
@@ -40,6 +40,6 @@ final class zzab extends pnb implements ov4 {
         Map singletonMap = Collections.singletonMap("_GRECAPTCHA_KC", zzxpVar.zzl());
         singletonMap.getClass();
         zzb.zzb(singletonMap);
-        return chc.a;
+        return whc.a;
     }
 }

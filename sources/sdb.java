@@ -1,27 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sdb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ udb b;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-    public /* synthetic */ sdb(udb udbVar, byte b) {
-        this.a = b;
-        this.b = udbVar;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final class sdb extends FrameLayout implements fwb {
+    public evb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public hl4 J;
+    public float K;
+    public boolean L;
+    public qf1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public uy8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
+
+    @Override // android.view.View
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = nwb.Kj;
+        if (i != nwb.x0(null, i2, false)) {
+            this.y = nwb.x0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(nwb.K(bm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(bm.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(nwb.K(bm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(bm.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(nwb.K(bm.M(10.0f), vo2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(bm.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(nwb.K(bm.M(10.0f), vo2.o(this.y, dv7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(bm.M(6.0f));
+        }
+        lxb.X(this.E.getTextView(), nwb.G6, null);
+        lxb.h(nwb.d7, null, this.x);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        udb udbVar = this.b;
-        switch (b) {
-            case 0:
-                udbVar.e();
-                break;
-            default:
-                udbVar.b();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        hl4 hl4Var = this.J;
+        if (hl4Var != null) {
+            hl4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) hl4Var.d;
+            if (animatorSet.isRunning()) {
+                return;
+            }
+            animatorSet.start();
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        hl4 hl4Var = this.J;
+        if (hl4Var != null) {
+            hl4Var.a = false;
+            ((AnimatorSet) hl4Var.d).cancel();
+        }
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        try {
+            if (this.f == null || this.h == null || this.y == nwb.x0(null, nwb.Kj, false)) {
+                return;
+            }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

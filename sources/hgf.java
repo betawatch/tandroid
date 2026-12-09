@@ -1,49 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class hgf extends xrf {
-    private static final hgf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private fsf zzi;
-    private fsf zzj;
-    private String zzk;
-
-    static {
-        hgf hgfVar = new hgf();
-        zzb = hgfVar;
-        xrf.e(hgf.class, hgfVar);
-    }
-
-    public hgf() {
-        ttf ttfVar = ttf.d;
-        this.zzi = ttfVar;
-        this.zzj = ttfVar;
-        this.zzk = "";
-    }
-
-    @Override // xrf
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
+public abstract class hgf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 == 0) {
-            return (byte) 1;
+            throw new ArithmeticException("/ by zero");
         }
-        if (i2 == 2) {
-            return new utf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", ol7.h, "zzf", "zzg", ll2.r, "zzh", "zzi", amf.class, "zzj", amf.class, "zzk"});
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
         }
-        if (i2 == 3) {
-            return new hgf();
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (ole.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                pb5.i();
+                return 0;
         }
-        if (i2 == 4) {
-            return new xle(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return i3 + i5;
     }
 }

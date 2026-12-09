@@ -1,32 +1,33 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ma1 extends xfc {
-    public static final /* synthetic */ int b = 0;
+public final class ma1 extends nma {
+    public final /* synthetic */ vy0 Q2;
 
-    static {
-        xfc.h(new ma1());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ma1(Context context, String str, String str2, iwb iwbVar, vy0 vy0Var) {
+        super(context, null, str, false, str2, false, iwbVar);
+        this.Q2 = vy0Var;
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        na1 na1Var = (na1) view;
-        TLRPC.Chat chat = (TLRPC.Chat) yfcVar.H;
-        View.OnClickListener onClickListener = yfcVar.E;
-        na1Var.c = chat;
-        u29 u29Var = na1Var.b;
-        u29Var.setTag(Long.valueOf(chat.id));
-        na1Var.a.z(chat, null, null, (!se2.T(chat) || chat.megagroup) ? chat.has_geo ? fg6.M0(2131748386, null) : !se2.t0(chat) ? fg6.M0(2131748385, null).toLowerCase() : fg6.M0(2131748382, null).toLowerCase() : !se2.t0(chat) ? fg6.M0(2131752292, null).toLowerCase() : fg6.M0(2131752281, null).toLowerCase(), false, false);
-        u29Var.setOnClickListener(onClickListener);
-    }
-
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new na1(context);
+    @Override // nma
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (wn6Var == null || wn6Var.m() != 1) {
+                a0 = kh6.a0(null, null, 2131748925, kh6.G(wn6Var == null ? 1 : wn6Var.m(), "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) wn6Var.n(0)).id;
+                a0 = (j == 0 || j == njc.h(this.a).e()) ? kh6.M0(2131748923, null) : kh6.a0(null, null, 2131748922, xi7.s1(this.a).A1(j, true));
+            }
+            e41 Q = new m41(this.Q2.E, this.H0).Q(R.raw.forward, 36, bm.V2(a0));
+            Q.s = false;
+            Q.j();
+        }
     }
 }

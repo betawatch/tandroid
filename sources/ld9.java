@@ -1,44 +1,56 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class ld9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public final class ld9 extends FrameLayout implements fwb {
+    public final lf0 a;
+    public final hw b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final zc0 e;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
-        }
-        return false;
+    public ld9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new zc0((iwb) null);
+        lf0 lf0Var = new lf0(getContext());
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(bm.M(30.0f));
+        hw hwVar = new hw(context);
+        Paint paint2 = new Paint(1);
+        hwVar.b = paint2;
+        hwVar.c = hwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = nwb.h5;
+        paint2.setColor(nwb.x0(null, i, false));
+        this.b = hwVar;
+        hwVar.setAlpha(0.0f);
+        addView(lf0Var, k1f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hwVar, k1f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(nwb.x0(null, i, false));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // fwb
+    public final void updateColors() {
+        this.c.setColor(nwb.x0(null, nwb.h5, false));
+        invalidate();
+    }
+
+    @Override // fwb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

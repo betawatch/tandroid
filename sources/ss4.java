@@ -1,32 +1,56 @@
 // default package
 
-import org.telegram.ui.Components.FragmentContextView;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ss4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FragmentContextView b;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final class ss4 extends owe implements kqc, b96, s1a, yt4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final vt4 d;
+    public final /* synthetic */ ts4 e;
 
-    public /* synthetic */ ss4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public ss4(ts4 ts4Var) {
+        this.e = ts4Var;
+        Handler handler = new Handler();
+        this.a = ts4Var;
+        this.b = ts4Var;
+        this.c = handler;
+        this.d = new vt4();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                float[] fArr = FragmentContextView.W0;
-                fragmentContextView.O.g = 0.0f;
-                fragmentContextView.M.invalidate();
-                break;
-            default:
-                float[] fArr2 = FragmentContextView.W0;
-                fragmentContextView.o(true);
-                break;
-        }
+    @Override // owe
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override // owe
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        return (window == null || window.peekDecorView() == null) ? false : true;
+    }
+
+    @Override // kqc
+    public final jqc f() {
+        return this.e.f();
+    }
+
+    @Override // s1a
+    public final np g() {
+        return (np) this.e.e.d;
+    }
+
+    @Override // b96
+    public final d96 m() {
+        return this.e.L;
+    }
+
+    @Override // yt4
+    public final void a() {
     }
 }

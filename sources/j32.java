@@ -1,38 +1,36 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class j32 extends xfc {
-    static {
-        xfc.h(new j32());
+public final /* synthetic */ class j32 implements c32, elc, flc {
+    public final /* synthetic */ p32 a;
+
+    public /* synthetic */ j32(p32 p32Var) {
+        this.a = p32Var;
     }
 
-    public static yfc i(CharSequence charSequence, String str) {
-        yfc L = yfc.L(j32.class);
-        L.m = str;
-        L.n = charSequence;
-        return L;
+    @Override // c32
+    public final float get() {
+        p32 p32Var = this.a;
+        float bottom = p32Var.L.getBottom();
+        em3 em3Var = p32Var.O;
+        if (em3Var == null) {
+            return bottom;
+        }
+        return Math.max(bottom, bm.U1(bottom, ((em3Var.getPaddingBottom() + (em3Var.getPaddingTop() + em3Var.getTop())) + em3Var.getMetadata().g.a) - bm.M(14.0f), em3Var.getMetadata().c.a));
     }
 
-    @Override // xfc
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        k32 k32Var = (k32) view;
-        CharSequence charSequence = yfcVar.m;
-        CharSequence charSequence2 = yfcVar.n;
-        k32Var.b.setText(charSequence);
-        k32Var.c.setText(charSequence2);
+    @Override // elc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.d0((sgc) obj, (View) obj2);
     }
 
-    @Override // xfc
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new k32(context, nvbVar);
-    }
-
-    @Override // xfc
-    public final boolean f() {
-        return false;
+    @Override // flc
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        this.a.d0(sgcVar, view);
+        return Boolean.TRUE;
     }
 }

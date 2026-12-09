@@ -1,75 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import java.io.File;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class v42 extends ce9 {
-    public final /* synthetic */ byte g3;
-    public final Paint h3;
-    public final /* synthetic */ h52 i3;
+public final /* synthetic */ class v42 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l52 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v42(h52 h52Var, Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.g3 = b;
-        switch (b) {
-            case 1:
-                this.i3 = h52Var;
-                super(context, nvbVar);
-                this.h3 = new Paint();
-                break;
-            default:
-                this.i3 = h52Var;
-                this.h3 = new Paint();
-                break;
-        }
+    public /* synthetic */ v42(l52 l52Var, byte b) {
+        this.a = b;
+        this.b = l52Var;
     }
 
-    @Override // ce9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.g3;
-        Paint paint = this.h3;
-        float f = 2.1474836E9f;
-        h52 h52Var = this.i3;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        l52 l52Var = this.b;
+        e52 e52Var = (e52) obj;
+        e52 e52Var2 = (e52) obj2;
         switch (b) {
             case 0:
-                if (h52Var.J == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
+                File file = e52Var.f;
+                if (file != null) {
+                    if (e52Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != e52Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else {
+                        if (isDirectory || l52Var.q0) {
+                            return e52Var.f.getName().compareToIgnoreCase(e52Var2.f.getName());
+                        }
+                        long lastModified = e52Var.f.lastModified();
+                        long lastModified2 = e52Var2.f.lastModified();
+                        if (lastModified == lastModified2) {
+                            return 0;
+                        }
+                        if (lastModified <= lastModified2) {
+                            return 1;
                         }
                     }
-                    paint.setColor(svb.x0(null, svb.h5, false));
                 }
-                super.dispatchDraw(canvas);
-                break;
+                return -1;
             default:
-                if (h52Var.J == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(svb.x0(null, svb.h5, false));
+                if (l52Var.q0) {
+                    return e52Var.f.getName().compareToIgnoreCase(e52Var2.f.getName());
                 }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // ce9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.g3) {
-            case 0:
-                if (this.i3.J == 0) {
-                    break;
+                long lastModified3 = e52Var.f.lastModified();
+                long lastModified4 = e52Var2.f.lastModified();
+                if (lastModified3 == lastModified4) {
+                    return 0;
                 }
-                break;
+                return lastModified3 > lastModified4 ? -1 : 1;
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,1404 +1,440 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Build;
-import java.util.HashMap;
-import java.util.Random;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.UnsupportedEncodingException;
+import java.net.IDN;
+import java.net.URLEncoder;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
 public final class u59 {
-    public static final float S;
-    public static final float T;
-    public static Bitmap U;
-    public long A;
-    public float B;
-    public float C;
-    public long E;
-    public boolean F;
-    public boolean G;
-    public Bitmap H;
-    public Bitmap J;
-    public float[] L;
-    public float[] M;
-    public float[] N;
-    public float[] O;
-    public int[] P;
-    public int[] Q;
-    public short[] R;
-    public int l;
-    public t59 m;
-    public t59 n;
-    public long p;
-    public boolean[] s;
-    public PorterDuffColorFilter z;
-    public final float[] a = new float[2400];
-    public final float[] b = new float[2400];
-    public final float[] c = new float[2400];
-    public final float[] d = new float[2400];
-    public final float[] e = new float[2400];
-    public final float[] f = new float[2400];
-    public final float[] g = new float[2400];
-    public final float[] h = new float[2400];
-    public final float[] i = new float[2400];
-    public final float[] j = new float[2400];
-    public final byte[] k = new byte[2400];
-    public float o = 1.0f;
-    public int q = 0;
-    public final RectF r = new RectF();
-    public final Paint t = new Paint(3);
-    public final Paint u = new Paint(1);
-    public final Rect v = new Rect();
-    public final RectF w = new RectF();
-    public final Random x = new Random();
-    public int y = -16777216;
-    public float D = -1.0f;
-    public final Paint I = new Paint(3);
-    public final Paint K = new Paint(3);
+    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
+    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
+    public static final u59 i = a().c();
+    public final int a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    static {
-        float f;
-        float f2;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            f = 0.5f;
-            if (i2 > 1000) {
-                break;
-            }
-            float f3 = i2 / 1000.0f;
-            if (p(f3 * 0.467f) >= 0.5f) {
-                f = f3;
-                break;
-            }
-            i2++;
+    public u59(fc6 fc6Var) {
+        int i2 = fc6Var.a;
+        this.a = i2;
+        this.b = (String) fc6Var.c;
+        if (i2 == 3) {
+            this.f = (String) fc6Var.f;
+            this.c = 0;
+            this.d = "";
+            this.e = "";
+            return;
         }
-        while (true) {
-            f2 = 0.8f;
-            if (i > 1000) {
-                break;
-            }
-            float f4 = i / 1000.0f;
-            if (p(f4 * 0.467f) >= 0.8f) {
-                f2 = f4;
-                break;
-            }
-            i++;
+        if (i2 == 2) {
+            this.f = (String) fc6Var.f;
+            this.c = fc6Var.b;
+            this.d = "";
+            this.e = "";
+            return;
         }
-        S = f;
-        T = f2;
+        if (i2 != 1) {
+            mc8.i();
+            throw null;
+        }
+        this.f = "";
+        this.c = fc6Var.b;
+        this.d = (String) fc6Var.d;
+        this.e = (String) fc6Var.e;
     }
 
-    public static synchronized Bitmap b() {
-        Bitmap bitmap;
-        synchronized (u59.class) {
-            if (U == null) {
-                U = Bitmap.createBitmap(384, 48, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(U);
-                Paint paint = new Paint(1);
-                paint.setColor(-1);
-                RectF rectF = new RectF();
-                for (int i = 0; i < 8; i++) {
-                    rectF.set((i * 48) + 1.5f, 1.5f, (r7 + 48) - 1.5f, 46.5f);
-                    float f = (1.0f - ((i * 0.7f) / 7.0f)) * 22.5f;
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                }
-            }
-            bitmap = U;
-        }
-        return bitmap;
+    public static fc6 a() {
+        fc6 fc6Var = new fc6();
+        fc6Var.a = 1;
+        fc6Var.c = "";
+        fc6Var.d = "";
+        fc6Var.e = "";
+        fc6Var.f = "";
+        return fc6Var;
     }
 
-    public static t59 c(String str, int i, x64 x64Var, float f, ColorDrawable colorDrawable) {
-        try {
-            HashMap hashMap = new HashMap();
-            hashMap.put(q54.a, x64Var);
-            hashMap.put(q54.c, 0);
-            wrb wrbVar = new wrb((byte) 0);
-            if (colorDrawable != null) {
-                wrbVar.g = colorDrawable;
-            }
-            t59 t59Var = new t59();
-            Bitmap a = wrbVar.a(str, i, i, hashMap, null, f, 0, -1);
-            t59Var.b = a.getWidth();
-            int i2 = ((wk0) s54.b(str, x64Var, hashMap).f).b;
-            t59Var.e = i2;
-            t59Var.f = (t59Var.b - 32.0f) / i2;
-            int i3 = i2 * i2;
-            t59Var.g = new boolean[i3];
-            t59Var.h = new float[i3];
-            Random random = new Random(str.hashCode());
-            for (int i4 = 0; i4 < t59Var.e; i4++) {
-                for (int i5 = 0; i5 < t59Var.e; i5++) {
-                    float f2 = i5 + 0.5f;
-                    float f3 = t59Var.f;
-                    int i6 = (int) ((f2 * f3) + 16.0f);
-                    int v = (int) to9.v(i4, 0.5f, f3, 16.0f);
-                    boolean z = false;
-                    for (int i7 = -1; i7 <= 1 && !z; i7++) {
-                        z = Color.alpha(a.getPixel(Math.max(0, Math.min(t59Var.b - 1, ((int) ((((float) i7) * t59Var.f) * 0.3f)) + i6)), v)) > 40;
+    public static String b(String str) {
+        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
+            try {
+                byte[] decode = Base64.decode(str, 11);
+                if (decode.length >= 17 && (decode[0] & 255) == 112) {
+                    char[] cArr = new char[(decode.length - 1) << 1];
+                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+                    for (int i2 = 1; i2 < decode.length; i2++) {
+                        byte b = decode[i2];
+                        int i3 = (i2 - 1) << 1;
+                        cArr[i3] = cArr2[(b & 255) >>> 4];
+                        cArr[i3 + 1] = cArr2[b & 15];
                     }
-                    boolean[] zArr = t59Var.g;
-                    int i8 = (t59Var.e * i4) + i5;
-                    zArr[i8] = z;
-                    t59Var.h[i8] = random.nextFloat();
+                    String str2 = new String(cArr);
+                    if (!h(str2)) {
+                        return null;
+                    }
+                    if (Base64.encodeToString(decode, 11).equals(str)) {
+                        return str2;
+                    }
                 }
+            } catch (IllegalArgumentException unused) {
             }
-            Bitmap b = b();
-            int i9 = t59Var.b;
-            t59Var.d = i9 + 2;
-            t59Var.a = Bitmap.createBitmap(Math.max(i9, b.getWidth()), t59Var.d + b.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(t59Var.a);
-            canvas.drawBitmap(a, 0.0f, 0.0f, (Paint) null);
-            canvas.drawBitmap(b, 0.0f, t59Var.d, (Paint) null);
-            a.recycle();
-            t59Var.a.prepareToDraw();
-            Rect rect = t59Var.c;
-            int i10 = t59Var.b;
-            rect.set(0, 0, i10, i10);
-            int i11 = wrbVar.e;
-            t59Var.k = i11;
-            int round = Math.round(i11 / t59Var.f) + 2;
-            int i12 = (t59Var.e - round) / 2;
-            t59Var.i = i12;
-            t59Var.j = i12 + round;
-            return t59Var;
-        } catch (Exception unused) {
+        }
+        return null;
+    }
+
+    public static u59 c(SharedPreferences sharedPreferences) {
+        String string = sharedPreferences.getString("proxy_ip", "");
+        String string2 = sharedPreferences.getString("proxy_user", "");
+        String string3 = sharedPreferences.getString("proxy_pass", "");
+        String string4 = sharedPreferences.getString("proxy_secret", "");
+        int i2 = sharedPreferences.getInt("proxy_port", 1080);
+        int i3 = 2;
+        int F = js8.F(TextUtils.isEmpty(string4) ? 1 : 2);
+        if (F == 1) {
+            i3 = 1;
+        } else if (F != 2) {
+            i3 = 0;
+        }
+        int f = f(sharedPreferences.getInt("proxy_type", i3));
+        fc6 a = a();
+        if (string == null) {
+            string = "";
+        }
+        a.c = string;
+        if (string2 == null) {
+            string2 = "";
+        }
+        a.d = string2;
+        if (string3 == null) {
+            string3 = "";
+        }
+        a.e = string3;
+        a.f = string4 != null ? string4 : "";
+        a.b = i2;
+        a.o(f);
+        return a.c();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00ea  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x011c  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0127  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x012c  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0135 A[Catch: Exception -> 0x013c, TRY_LEAVE, TryCatch #1 {Exception -> 0x013c, blocks: (B:4:0x0005, B:6:0x000b, B:8:0x0016, B:10:0x001e, B:12:0x0026, B:14:0x0032, B:16:0x003a, B:18:0x0042, B:20:0x004a, B:22:0x0052, B:27:0x005d, B:29:0x0065, B:30:0x00b5, B:32:0x00bd, B:34:0x00c5, B:36:0x00cb, B:37:0x00cf, B:77:0x00dc, B:41:0x00e2, B:44:0x00ec, B:47:0x00f7, B:51:0x00fe, B:55:0x0104, B:59:0x0110, B:62:0x011d, B:65:0x0128, B:68:0x012d, B:70:0x0135, B:83:0x0072, B:85:0x0078, B:87:0x0084, B:89:0x008c, B:92:0x0094, B:94:0x009a, B:97:0x00a4, B:99:0x00ac), top: B:3:0x0005 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static u59 d(Uri uri) {
+        String path;
+        int parseInt;
+        String queryParameter;
+        String queryParameter2;
+        String queryParameter3;
+        if (uri == null) {
+            return null;
+        }
+        try {
+            String scheme = uri.getScheme();
+            if (scheme == null) {
+                return null;
+            }
+            int i2 = 2;
+            if (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https")) {
+                String host = uri.getHost();
+                if (host == null) {
+                    return null;
+                }
+                String lowerCase = host.toLowerCase();
+                if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = uri.getPath()) == null) {
+                    return null;
+                }
+                if (path.startsWith("/socks")) {
+                    i2 = 1;
+                } else if (!path.startsWith("/proxy")) {
+                    if (!path.startsWith("/webproxy")) {
+                        return null;
+                    }
+                    i2 = 3;
+                }
+            } else {
+                if (!scheme.equalsIgnoreCase("tg")) {
+                    return null;
+                }
+                String uri2 = uri.toString();
+                if (uri2.startsWith("tg://socks") || uri2.startsWith("tg:socks")) {
+                    i2 = 1;
+                } else if (!uri2.startsWith("tg://proxy") && !uri2.startsWith("tg:proxy")) {
+                    if (!uri2.startsWith("tg://webproxy") && !uri2.startsWith("tg:webproxy")) {
+                        return null;
+                    }
+                    i2 = 3;
+                }
+                int indexOf = uri2.indexOf(63);
+                if (indexOf < 0) {
+                    return null;
+                }
+                uri = Uri.parse("tg://telegram.org/".concat(uri2.substring(indexOf)));
+            }
+            String queryParameter4 = uri.getQueryParameter("server");
+            if (queryParameter4 == null) {
+                queryParameter4 = uri.getQueryParameter("host");
+            }
+            if (i2 != 3 && bm.w(queryParameter4)) {
+                queryParameter4 = IDN.toASCII(queryParameter4, 1);
+            }
+            String queryParameter5 = uri.getQueryParameter("port");
+            if (!TextUtils.isEmpty(queryParameter5)) {
+                try {
+                    parseInt = Integer.parseInt(queryParameter5);
+                } catch (NumberFormatException unused) {
+                }
+                queryParameter = uri.getQueryParameter("secret");
+                if (i2 == 3) {
+                    if (queryParameter4 != null && queryParameter4.indexOf(47) >= 0) {
+                        queryParameter = b(queryParameter);
+                        if (queryParameter == null) {
+                            return null;
+                        }
+                    } else if (!h(queryParameter)) {
+                        return null;
+                    }
+                }
+                fc6 a = a();
+                a.o(i2);
+                if (queryParameter4 == null) {
+                    queryParameter4 = "";
+                }
+                a.c = queryParameter4;
+                a.b = parseInt;
+                queryParameter2 = uri.getQueryParameter("user");
+                if (queryParameter2 == null) {
+                    queryParameter2 = "";
+                }
+                a.d = queryParameter2;
+                queryParameter3 = uri.getQueryParameter("pass");
+                if (queryParameter3 == null) {
+                    queryParameter3 = "";
+                }
+                a.e = queryParameter3;
+                if (queryParameter == null) {
+                    queryParameter = "";
+                }
+                a.f = queryParameter;
+                u59 c = a.c();
+                if (i2 == 3) {
+                    if (!c.g()) {
+                        return null;
+                    }
+                }
+                return c;
+            }
+            parseInt = 0;
+            queryParameter = uri.getQueryParameter("secret");
+            if (i2 == 3) {
+            }
+            fc6 a2 = a();
+            a2.o(i2);
+            if (queryParameter4 == null) {
+            }
+            a2.c = queryParameter4;
+            a2.b = parseInt;
+            queryParameter2 = uri.getQueryParameter("user");
+            if (queryParameter2 == null) {
+            }
+            a2.d = queryParameter2;
+            queryParameter3 = uri.getQueryParameter("pass");
+            if (queryParameter3 == null) {
+            }
+            a2.e = queryParameter3;
+            if (queryParameter == null) {
+            }
+            a2.f = queryParameter;
+            u59 c2 = a2.c();
+            if (i2 == 3) {
+            }
+            return c2;
+        } catch (Exception unused2) {
             return null;
         }
     }
 
-    public static int d(float f) {
-        return Math.max(0, Math.min(yt7.d4, Math.round(f * 255.0f)));
+    public static int f(int i2) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return 2;
+            }
+            if (i2 == 2) {
+                return 3;
+            }
+        }
+        return 1;
     }
 
-    public static float h(t59 t59Var, float f) {
-        float f2 = 1.0f - f;
-        return to9.v(t59Var.e, 6.0f, 1.0f - (((f2 * 0.45f) + 0.55f) * (f2 * f2)), -1.5f);
+    public static boolean h(String str) {
+        if (str != null) {
+            if (str.length() == 32) {
+                for (int i2 = 0; i2 < str.length(); i2++) {
+                    if (Character.digit(str.charAt(i2), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
+                for (int i3 = 2; i3 < str.length(); i3++) {
+                    if (Character.digit(str.charAt(i3), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static boolean i(t59 t59Var, int i, int i2) {
-        if (i < 7 && i2 < 7) {
+    public final String e() {
+        String str = this.e;
+        String str2 = this.d;
+        String str3 = this.b;
+        String str4 = this.f;
+        int i2 = this.a;
+        int F = js8.F(i2);
+        StringBuilder sb = F != 1 ? F != 2 ? new StringBuilder("https://t.me/socks?") : new StringBuilder("https://t.me/webproxy?") : new StringBuilder("https://t.me/proxy?");
+        try {
+            sb.append("server=");
+            sb.append(URLEncoder.encode(str3, "UTF-8"));
+            if (i2 != 3) {
+                sb.append("&port=");
+                sb.append(this.c);
+            }
+            if (!TextUtils.isEmpty(str2)) {
+                sb.append("&user=");
+                sb.append(URLEncoder.encode(str2, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str)) {
+                sb.append("&pass=");
+                sb.append(URLEncoder.encode(str, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str4)) {
+                if (i2 == 3) {
+                    if ((str3 != null && str3.indexOf(47) >= 0) && h(str4)) {
+                        int length = str4.length() / 2;
+                        byte[] bArr = new byte[length];
+                        for (int i3 = 0; i3 < length; i3++) {
+                            int i4 = i3 << 1;
+                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
+                        }
+                        byte[] bArr2 = new byte[length + 1];
+                        bArr2[0] = 112;
+                        System.arraycopy(bArr, 0, bArr2, 1, length);
+                        str4 = Base64.encodeToString(bArr2, 11);
+                    }
+                }
+                sb.append("&secret=");
+                sb.append(URLEncoder.encode(str4, "UTF-8"));
+            }
+        } catch (UnsupportedEncodingException unused) {
+        }
+        return sb.toString();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        int i3 = t59Var.e;
-        if (i < i3 - 7 || i2 >= 7) {
-            return i < 7 && i2 >= i3 - 7;
+        if (!(obj instanceof u59)) {
+            return false;
         }
-        return true;
+        u59 u59Var = (u59) obj;
+        return this.c == u59Var.c && this.a == u59Var.a && Objects.equals(this.b, u59Var.b) && Objects.equals(this.d, u59Var.d) && Objects.equals(this.e, u59Var.e) && Objects.equals(this.f, u59Var.f);
     }
 
-    public static float j(float f) {
-        return f <= 0.0031308f ? f * 12.92f : (((float) Math.pow(f, 0.4166666567325592d)) * 1.055f) - 0.055f;
-    }
-
-    public static int k(float f, int i, int i2) {
-        if (f <= 0.0f) {
-            return i;
-        }
-        if (f >= 1.0f) {
-            return i2;
-        }
-        float q = q(Color.red(i) / 255.0f);
-        float q2 = q(Color.green(i) / 255.0f);
-        float q3 = q(Color.blue(i) / 255.0f);
-        float q4 = q(Color.red(i2) / 255.0f);
-        float q5 = q(Color.green(i2) / 255.0f);
-        float q6 = q(Color.blue(i2) / 255.0f);
-        float f2 = q3 * 0.051445995f;
-        float cbrt = (float) Math.cbrt(f2 + (q2 * 0.53633255f) + (q * 0.41222146f));
-        float f3 = q3 * 0.10739696f;
-        float cbrt2 = (float) Math.cbrt(f3 + (q2 * 0.6806995f) + (q * 0.2119035f));
-        float f4 = q3 * 0.6299787f;
-        float cbrt3 = (float) Math.cbrt(f4 + (q2 * 0.28171885f) + (q * 0.08830246f));
-        float f5 = 0.051445995f * q6;
-        float cbrt4 = (float) Math.cbrt(f5 + (0.53633255f * q5) + (0.41222146f * q4));
-        float f6 = 0.10739696f * q6;
-        float cbrt5 = (float) Math.cbrt(f6 + (0.6806995f * q5) + (0.2119035f * q4));
-        float f7 = q6 * 0.6299787f;
-        float cbrt6 = (float) Math.cbrt(f7 + (q5 * 0.28171885f) + (q4 * 0.08830246f));
-        float A = xg4.A(cbrt4, cbrt, f, cbrt);
-        float A2 = xg4.A(cbrt5, cbrt2, f, cbrt2);
-        float A3 = xg4.A(cbrt6, cbrt3, f, cbrt3);
-        float f8 = A * A * A;
-        float f9 = A2 * A2 * A2;
-        float f10 = A3 * A3 * A3;
-        return Color.argb((int) (((Color.alpha(i2) - Color.alpha(i)) * f) + Color.alpha(i)), d(j((0.23096994f * f10) + ((4.0767417f * f8) - (3.3077116f * f9)))), d(j(((2.6097574f * f9) + ((-1.268438f) * f8)) - (0.34131938f * f10))), d(j((f10 * 1.7076147f) + ((f8 * (-0.0041960864f)) - (f9 * 0.7034186f)))));
-    }
-
-    public static float l(float f) {
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        if (f >= 1.0f) {
-            return 1.0f;
-        }
-        if (f < 0.6f) {
-            float f2 = 1.0f - (f / 0.6f);
-            return (1.0f - ((f2 * f2) * f2)) * 1.08f;
-        }
-        float f3 = (f - 0.6f) / 0.4f;
-        return 1.08f - ((3.0f - (f3 * 2.0f)) * ((0.08f * f3) * f3));
-    }
-
-    public static void m(t59 t59Var) {
-        int i;
-        int i2;
-        if (t59Var.m == null) {
-            int i3 = 0;
-            int i4 = 0;
-            while (true) {
-                if (i3 >= t59Var.e) {
-                    break;
-                }
-                for (int i5 = 0; i5 < t59Var.e; i5++) {
-                    int i6 = t59Var.i;
-                    if (i5 < i6 || i5 >= (i2 = t59Var.j) || i3 < i6 || i3 >= i2) {
-                        i4++;
-                    }
-                }
-                i3++;
-            }
-            t59Var.l = i4;
-            t59Var.m = new float[i4];
-            t59Var.n = new float[i4];
-            t59Var.o = new float[i4];
-            t59Var.p = new boolean[i4];
-            t59Var.q = new int[i4 << 2];
-            float f = 1.4142f * ((r4 - 1) / 2.0f);
-            int i7 = 0;
-            for (int i8 = 0; i8 < t59Var.e; i8++) {
-                int i9 = 0;
-                while (true) {
-                    int i10 = t59Var.e;
-                    if (i9 < i10) {
-                        int i11 = t59Var.i;
-                        if (i9 < i11 || i9 >= (i = t59Var.j) || i8 < i11 || i8 >= i) {
-                            int i12 = (i10 * i8) + i9;
-                            float hypot = ((float) Math.hypot(r8 - r2, r11 - r2)) / f;
-                            float f2 = t59Var.h[i12] * 3.17f;
-                            float floor = f2 - ((float) Math.floor(f2));
-                            boolean i13 = i(t59Var, i9, i8);
-                            float[] fArr = t59Var.m;
-                            float f3 = t59Var.f;
-                            fArr[i7] = ((i9 + 0.5f) * f3) + 16.0f;
-                            t59Var.n[i7] = to9.v(i8, 0.5f, f3, 16.0f);
-                            float f4 = hypot * 0.5f;
-                            t59Var.o[i7] = i13 ? f4 * 0.85f : f4 + (floor * 0.06f);
-                            t59Var.p[i7] = t59Var.g[i12];
-                            int[] iArr = t59Var.q;
-                            int i14 = i7 << 2;
-                            iArr[i14] = i9;
-                            iArr[i14 + 1] = i8;
-                            i7++;
-                        }
-                        i9++;
-                    }
-                }
-            }
-        }
-    }
-
-    public static void n(float[] fArr, float[] fArr2, int[] iArr, int i, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int i2) {
-        int i3 = i << 3;
-        fArr[i3] = f;
-        int i4 = i3 + 1;
-        fArr[i4] = f2;
-        int i5 = i3 + 2;
-        fArr[i5] = f3;
-        int i6 = i3 + 3;
-        fArr[i6] = f2;
-        int i7 = i3 + 4;
-        fArr[i7] = f3;
-        int i8 = i3 + 5;
-        fArr[i8] = f4;
-        int i9 = i3 + 6;
-        fArr[i9] = f;
-        int i10 = i3 + 7;
-        fArr[i10] = f4;
-        fArr2[i3] = f5;
-        fArr2[i4] = f6;
-        fArr2[i5] = f7;
-        fArr2[i6] = f6;
-        fArr2[i7] = f7;
-        fArr2[i8] = f8;
-        fArr2[i9] = f5;
-        fArr2[i10] = f8;
-        int i11 = i << 2;
-        iArr[i11] = i2;
-        iArr[i11 + 1] = i2;
-        iArr[i11 + 2] = i2;
-        iArr[i11 + 3] = i2;
-    }
-
-    public static float p(float f) {
-        double d = f;
-        double d2 = 4.417382225408931d * d;
-        return (float) Math.min(1.0d, (1.0d - (((Math.sin(d2) * 2.0647416048350564d) + Math.cos(d2)) * Math.exp((-9.120752865260691d) * d))) * 1.02d);
-    }
-
-    public static float q(float f) {
-        return f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d);
-    }
-
-    public final void a(t59 t59Var) {
-        this.m = t59Var;
-        this.n = null;
-        this.q = 2;
-        this.o = 0.0f;
-        this.p = 0L;
-        this.E = 0L;
-        this.F = false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x031d, code lost:
-    
-        r7 = r7 + 1;
-        r5 = r91;
-        r9 = 2400;
-        r15 = 1.0f;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x09af  */
-    /* JADX WARN: Removed duplicated region for block: B:289:0x012d  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x012b  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x084c  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x097a  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0990  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x09ab  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x09bd  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x09e5  */
-    /* JADX WARN: Type inference failed for: r5v49 */
-    /* JADX WARN: Type inference failed for: r5v50 */
-    /* JADX WARN: Type inference failed for: r5v51, types: [int] */
-    /* JADX WARN: Type inference failed for: r5v97 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(Canvas canvas, float f, float f2, float f3) {
-        float f4;
-        float f5;
-        byte[] bArr;
-        float f6;
-        Canvas canvas2;
-        float f7;
-        u59 u59Var;
-        Canvas canvas3;
-        float f8;
+    public final boolean g() {
         boolean z;
-        RectF rectF;
-        float f9;
-        float f10;
-        float f11;
-        float f12;
-        t59 t59Var;
-        Paint paint;
-        Paint paint2;
-        Rect rect;
-        t59 t59Var2;
-        RectF rectF2;
-        float f13;
-        float f14;
-        int i;
-        Rect rect2;
-        float f15;
-        float f16;
-        float f17;
-        float f18;
-        t59 t59Var3;
-        Random random;
-        int i2;
-        ?? r5;
-        t59 t59Var4;
-        float f19;
-        float f20;
-        float f21;
-        int i3;
-        float f22;
-        int i4;
-        int i5;
-        int i6;
-        float f23;
-        float f24;
-        float x;
-        float f25;
-        float f26;
-        float f27;
-        float f28;
-        float M;
-        float max;
-        long currentTimeMillis = System.currentTimeMillis();
-        float min = this.A == 0 ? 0.016f : Math.min(0.05f, (currentTimeMillis - r3) / 1000.0f);
-        this.A = currentTimeMillis;
-        if (this.m != null) {
-            float f29 = 1.0f;
-            if (this.q == 2 && this.o < 1.0f && canvas.isHardwareAccelerated() && (Build.VERSION.SDK_INT < 29 || fma.o() != 2)) {
-                if (this.p == 0) {
-                    this.p = currentTimeMillis;
-                }
-                this.o = 1.0f;
-                this.F = false;
-            }
-            int i7 = this.q;
-            long j = 450;
-            if (i7 != 1 && i7 == 2) {
-                j = 380;
-            }
-            float f30 = this.o;
-            if (f30 < 1.0f && this.p == 0) {
-                this.p = currentTimeMillis;
-            }
-            if (i7 != 2 || (this.D < 0.0f && !this.F)) {
-                f4 = 0.01f;
-                if (f30 < 1.0f) {
-                    this.o = Math.min(1.0f, (currentTimeMillis - this.p) / j);
-                }
-            } else {
-                long j2 = this.E;
-                if (j2 == 0) {
-                    this.E = currentTimeMillis;
-                    j2 = currentTimeMillis;
-                }
-                this.F = true;
-                long j3 = currentTimeMillis - j2;
-                float[] fArr = xpd.b;
-                float min2 = Math.min(1.0f, j3 / Math.max(100.0f, fArr[51]));
-                float f31 = fArr[53] / 100.0f;
-                if (f31 > 0.01f) {
-                    float f32 = S;
-                    min2 = min2 < f31 ? (min2 * f32) / f31 : (((1.0f - f32) * (min2 - f31)) / Math.max(0.01f, 1.0f - f31)) + f32;
-                }
-                float p = p(min2 * 0.467f);
-                float f33 = fArr[52];
-                if (f33 > 0.0f) {
-                    float f34 = T;
-                    if (min2 > f34) {
-                        float p2 = p(f34 * 0.467f);
-                        float f35 = 1.0f - f34;
-                        f4 = 0.01f;
-                        float min3 = Math.min(((p((f34 + 0.002f) * 0.467f) - p2) / 0.002f) * f35, (1.0f - p2) * 3.0f);
-                        float f36 = (min2 - f34) / f35;
-                        float f37 = f36 * f36;
-                        float f38 = f37 * f36;
-                        float f39 = f37 * 3.0f;
-                        p = ((((((f38 * (-2.0f)) + f39) * 1.0f) + ((((f38 - (f37 * 2.0f)) + f36) * min3) + ((((f38 * 2.0f) - f39) + 1.0f) * p2))) - p) * f33) + p;
-                        max = Math.max(f30, min2 < 1.0f ? 1.0f : Math.min(1.0f, p));
-                        this.o = max;
-                        if (max >= 1.0f) {
-                            this.F = false;
-                        }
-                    }
-                }
-                f4 = 0.01f;
-                max = Math.max(f30, min2 < 1.0f ? 1.0f : Math.min(1.0f, p));
-                this.o = max;
-                if (max >= 1.0f) {
-                }
-            }
-            PorterDuffColorFilter porterDuffColorFilter = this.z;
-            Paint paint3 = this.t;
-            paint3.setColorFilter(porterDuffColorFilter);
-            float f40 = f3 / 2.0f;
-            this.B = f + f40;
-            this.C = f2 + f40;
-            int i8 = this.q;
-            RectF rectF3 = this.w;
-            float[] fArr2 = this.j;
-            float[] fArr3 = this.i;
-            float[] fArr4 = this.h;
-            float[] fArr5 = this.g;
-            float[] fArr6 = this.f;
-            float[] fArr7 = this.d;
-            float[] fArr8 = this.c;
-            float[] fArr9 = this.e;
-            float[] fArr10 = this.b;
-            float[] fArr11 = this.a;
-            byte[] bArr2 = this.k;
-            if (i8 == 2) {
-                float f41 = this.o;
-                if (f41 < 1.0f) {
-                    f6 = 0.3f;
-                    bArr = bArr2;
-                    f(canvas, this.m, f, f2, f3, f41);
-                    u59Var = this;
-                    canvas3 = canvas;
-                    f12 = 0.0f;
-                    rectF = rectF3;
-                    f9 = min;
-                    f10 = 1.6f;
-                    f11 = 255.0f;
-                    i6 = u59Var.l - 1;
-                    while (i6 >= 0) {
-                        float f42 = fArr5[i6] + f9;
-                        fArr5[i6] = f42;
-                        if (f42 >= fArr6[i6]) {
-                            int i9 = u59Var.l - 1;
-                            u59Var.l = i9;
-                            fArr11[i6] = fArr11[i9];
-                            fArr10[i6] = fArr10[i9];
-                            fArr8[i6] = fArr8[i9];
-                            fArr7[i6] = fArr7[i9];
-                            fArr9[i6] = fArr9[i9];
-                            fArr6[i6] = fArr6[i9];
-                            fArr5[i6] = fArr5[i9];
-                            fArr4[i6] = fArr4[i9];
-                            fArr3[i6] = fArr3[i9];
-                            fArr2[i6] = fArr2[i9];
-                            bArr[i6] = bArr[i9];
-                        } else {
-                            boolean isNaN = Float.isNaN(fArr2[i6]);
-                            RectF rectF4 = u59Var.r;
-                            Paint paint4 = u59Var.u;
-                            if (isNaN) {
-                                fArr7[i6] = fArr7[i6] - (ul.M(20.0f) * f9);
-                                float f43 = fArr8[i6];
-                                f23 = f9;
-                                fArr8[i6] = pvb.B(f23, 2.4f, 1.0f, f43);
-                                fArr7[i6] = pvb.B(f23, 3.0f, 1.0f, fArr7[i6]);
-                                if (!rectF4.isEmpty() && fArr10[i6] < rectF4.top - ul.M(56.0f)) {
-                                    fArr7[i6] = fArr7[i6] * 0.85f;
-                                }
-                            } else if (fArr5[i6] < f12) {
-                                paint4.setColor(u59Var.y);
-                                paint4.setAlpha(yt7.d4);
-                                float f44 = fArr9[i6];
-                                float f45 = fArr11[i6];
-                                float f46 = f44 / 2.0f;
-                                float f47 = fArr10[i6];
-                                rectF.set(f45 - f46, f47 - f46, f45 + f46, f47 + f46);
-                                float f48 = f44 * f6;
-                                canvas3.drawRoundRect(rectF, f48, f48, paint4);
-                            } else {
-                                float max2 = Math.max(f12, 1.0f - (f9 * 6.5f));
-                                fArr8[i6] = fArr8[i6] * max2;
-                                fArr7[i6] = (fArr7[i6] * max2) - (ul.M(260.0f) * f9);
-                                f23 = f9;
-                            }
-                            fArr11[i6] = (fArr8[i6] * f23) + fArr11[i6];
-                            fArr10[i6] = (fArr7[i6] * f23) + fArr10[i6];
-                            fArr4[i6] = (fArr3[i6] * f23) + fArr4[i6];
-                            float f49 = fArr5[i6] / fArr6[i6];
-                            if (isNaN) {
-                                f24 = 56.0f;
-                                if (f49 < 0.08f) {
-                                    f25 = f49 / 0.08f;
-                                    x = f25;
-                                    if (isNaN) {
-                                    }
-                                    f26 = 1.0f;
-                                    float f50 = f26 - f49;
-                                    float f51 = fArr9[i6] * (f26 - ((f26 - (f50 * f50)) * (!isNaN ? 0.35f : 0.85f)));
-                                    if (bArr[i6] == 2) {
-                                    }
-                                } else {
-                                    x = xg4.x(f49, 0.08f, 0.92f, 1.0f);
-                                    if (isNaN) {
-                                    }
-                                    f26 = 1.0f;
-                                    float f502 = f26 - f49;
-                                    float f512 = fArr9[i6] * (f26 - ((f26 - (f502 * f502)) * (!isNaN ? 0.35f : 0.85f)));
-                                    if (bArr[i6] == 2) {
-                                    }
-                                }
-                            } else if (f49 < 0.35f) {
-                                f24 = 56.0f;
-                                x = 1.0f;
-                                if (isNaN && !rectF4.isEmpty()) {
-                                    M = (rectF4.top - ul.M(f24)) - fArr10[i6];
-                                    if (M > 0.0f) {
-                                        f26 = 1.0f;
-                                        x *= Math.max(0.0f, 1.0f - (M / ul.M(24.0f)));
-                                        float f5022 = f26 - f49;
-                                        float f5122 = fArr9[i6] * (f26 - ((f26 - (f5022 * f5022)) * (!isNaN ? 0.35f : 0.85f)));
-                                        if (bArr[i6] == 2) {
-                                            paint4.setColor(-1);
-                                            float f52 = x * f11;
-                                            paint4.setAlpha((int) (f52 * 0.9f));
-                                            canvas3.drawCircle(fArr11[i6], fArr10[i6], f5122, paint4);
-                                            paint4.setAlpha((int) (f52 * 0.22f));
-                                            canvas3.drawCircle(fArr11[i6], fArr10[i6], f5122 * 2.6f, paint4);
-                                        } else {
-                                            if (rectF4.isEmpty()) {
-                                                f27 = 0.0f;
-                                                f28 = 0.0f;
-                                            } else {
-                                                float f53 = rectF4.left;
-                                                float f54 = fArr11[i6];
-                                                f27 = 0.0f;
-                                                float max3 = Math.max(f53 - f54, Math.max(0.0f, f54 - rectF4.right));
-                                                float f55 = rectF4.top;
-                                                float f56 = fArr10[i6];
-                                                f28 = Math.min(1.0f, Math.max(max3, Math.max(f55 - f56, Math.max(0.0f, f56 - rectF4.bottom))) / ul.M(36.0f));
-                                            }
-                                            int i10 = u59Var.y;
-                                            if (f28 > f27) {
-                                                i10 = k(f28, i10, -1);
-                                            }
-                                            paint4.setColor(i10);
-                                            paint4.setAlpha((int) (x * f11));
-                                            canvas3.save();
-                                            canvas3.rotate(fArr4[i6], fArr11[i6], fArr10[i6]);
-                                            float f57 = fArr11[i6];
-                                            float f58 = f5122 / 2.0f;
-                                            float f59 = fArr10[i6];
-                                            rectF.set(f57 - f58, f59 - f58, f57 + f58, f59 + f58);
-                                            float f60 = f5122 * f6;
-                                            canvas3.drawRoundRect(rectF, f60, f60, paint4);
-                                            if (bArr[i6] == 1) {
-                                                float sin = (float) Math.sin(Math.min(1.0f, f49 * f10) * 3.141592653589793d);
-                                                paint4.setColor(-1);
-                                                paint4.setAlpha((int) (x * 200.0f * sin));
-                                                canvas3.drawRoundRect(rectF, f60, f60, paint4);
-                                            }
-                                            canvas3.restore();
-                                        }
-                                    }
-                                }
-                                f26 = 1.0f;
-                                float f50222 = f26 - f49;
-                                float f51222 = fArr9[i6] * (f26 - ((f26 - (f50222 * f50222)) * (!isNaN ? 0.35f : 0.85f)));
-                                if (bArr[i6] == 2) {
-                                }
-                            } else {
-                                f25 = xg4.x(f49, 0.35f, 0.65f, 1.0f);
-                                f24 = 56.0f;
-                                x = f25;
-                                if (isNaN) {
-                                    M = (rectF4.top - ul.M(f24)) - fArr10[i6];
-                                    if (M > 0.0f) {
-                                    }
-                                }
-                                f26 = 1.0f;
-                                float f502222 = f26 - f49;
-                                float f512222 = fArr9[i6] * (f26 - ((f26 - (f502222 * f502222)) * (!isNaN ? 0.35f : 0.85f)));
-                                if (bArr[i6] == 2) {
-                                }
-                            }
-                            i6--;
-                            f9 = f23;
-                            f12 = 0.0f;
-                        }
-                        f23 = f9;
-                        i6--;
-                        f9 = f23;
-                        f12 = 0.0f;
-                    }
-                }
-                f5 = 3.0f;
-                f6 = 0.3f;
-                canvas2 = canvas;
-                bArr = bArr2;
-            } else {
-                f5 = 3.0f;
-                bArr = bArr2;
-                f6 = 0.3f;
-                canvas2 = canvas;
-            }
-            float f61 = f;
-            int i11 = 2400;
-            Random random2 = this.x;
-            float f62 = f5;
-            float f63 = 0.5f;
-            float f64 = 16.0f;
-            if (i8 != 1 || (t59Var4 = this.n) == null) {
-                f7 = f2;
-                u59Var = this;
-                canvas3 = canvas2;
-                f8 = f61;
-                z = true;
-            } else {
-                z = true;
-                if (this.o < 1.0f) {
-                    if (this.G) {
-                        this.G = false;
-                        float f65 = f3 / t59Var4.b;
-                        int i12 = 0;
-                        loop1: while (i12 < t59Var4.e) {
-                            int i13 = 0;
-                            f19 = 0.45f;
-                            while (true) {
-                                int i14 = t59Var4.e;
-                                if (i13 < i14) {
-                                    if (t59Var4.g[(i14 * i12) + i13] && ((i13 < (i4 = t59Var4.i) || i13 >= (i5 = t59Var4.j) || i12 < i4 || i12 >= i5) && random2.nextFloat() >= 0.4f)) {
-                                        int i15 = this.l;
-                                        if (i15 >= i11) {
-                                            i15 = -1;
-                                        } else {
-                                            this.l = i15 + 1;
-                                        }
-                                        if (i15 < 0) {
-                                            break loop1;
-                                        }
-                                        float f66 = t59Var4.f;
-                                        float i16 = iq1.i(i13 + 0.5f, f66, f64, f65, f61);
-                                        f22 = f64;
-                                        float f67 = ((((i12 + 0.5f) * f66) + f22) * f65) + f2;
-                                        float f68 = i16 - this.B;
-                                        float max4 = Math.max(f29, Math.abs(f68));
-                                        f21 = f65;
-                                        float nextFloat = (random2.nextFloat() * ul.M(900.0f)) + ul.M(1000.0f);
-                                        i3 = i13;
-                                        float radians = (float) Math.toRadians((random2.nextFloat() - 0.5f) * 36.0f);
-                                        bArr[i15] = (byte) (random2.nextFloat() < 0.12f ? 1 : 0);
-                                        fArr11[i15] = i16;
-                                        fArr10[i15] = f67;
-                                        fArr9[i15] = ((random2.nextFloat() * 0.6f) + 0.7f) * t59Var4.f * f21;
-                                        double d = radians;
-                                        fArr8[i15] = (Math.min(1.0f, max4 / (f3 * 0.5f)) * Math.signum(f68) * nextFloat * 0.18f) + (((float) Math.sin(d)) * nextFloat);
-                                        fArr7[i15] = (-((float) Math.cos(d))) * nextFloat;
-                                        fArr6[i15] = er8.e(random2, 0.06f, 0.24f);
-                                        fArr5[i15] = (-(((t59Var4.e - 1) - i12) / 4)) * 0.018f;
-                                        fArr4[i15] = random2.nextFloat() * 90.0f;
-                                        fArr3[i15] = (random2.nextFloat() - 0.5f) * 720.0f;
-                                        fArr2[i15] = 1.0f;
-                                    } else {
-                                        f21 = f65;
-                                        i3 = i13;
-                                        f22 = f64;
-                                    }
-                                    i13 = i3 + 1;
-                                    f61 = f;
-                                    f64 = f22;
-                                    f65 = f21;
-                                    i11 = 2400;
-                                    f29 = 1.0f;
-                                }
-                            }
-                        }
-                    }
-                    f19 = 0.45f;
-                    float max5 = Math.max(0.0f, this.o / 0.92f);
-                    if (max5 > 0.0f) {
-                        if (max5 >= 1.0f) {
-                            f20 = 1.0f;
-                        } else if (max5 < f19) {
-                            float f69 = 1.0f - (max5 / f19);
-                            f20 = ((1.0f - (f69 * f69)) * 0.12f) + 0.92f;
-                        } else {
-                            float f70 = (max5 - f19) / 0.55f;
-                            f20 = 1.04f - ((f62 - (f70 * 2.0f)) * ((0.04f * f70) * f70));
-                        }
-                        canvas2.save();
-                        canvas2.scale(f20, f20, this.B, this.C);
-                        Canvas canvas4 = canvas2;
-                        f(canvas4, this.m, f, f2, f3, max5);
-                        u59Var = this;
-                        canvas3 = canvas4;
-                        canvas3.restore();
+        String str;
+        String str2;
+        String str3 = this.b;
+        if (!TextUtils.isEmpty(str3)) {
+            if (this.a == 3) {
+                if (!TextUtils.isEmpty(str3)) {
+                    int indexOf = str3.indexOf(47);
+                    if (indexOf >= 0) {
+                        str = str3.substring(0, indexOf);
+                        str2 = str3.substring(indexOf + 1);
                     } else {
-                        u59Var = this;
-                        canvas3 = canvas2;
+                        str = str3;
+                        str2 = null;
                     }
-                    rectF = rectF3;
-                    f9 = min;
-                    f10 = 1.6f;
-                    f11 = 255.0f;
-                    f12 = 0.0f;
-                    i6 = u59Var.l - 1;
-                    while (i6 >= 0) {
-                    }
-                }
-                f7 = f2;
-                u59Var = this;
-                canvas3 = canvas2;
-                f8 = f61;
-            }
-            float f71 = 16.0f;
-            float f72 = 0.45f;
-            if (u59Var.o >= 1.0f || (t59Var = u59Var.n) == null) {
-                float f73 = f7;
-                rectF = rectF3;
-                f9 = min;
-                float f74 = f8;
-                f10 = 1.6f;
-                f11 = 255.0f;
-                f12 = 0.0f;
-                t59 t59Var5 = u59Var.m;
-                int i17 = t59Var5.b;
-                rectF.set(f74, f73, f74 + f3, f73 + f3);
-                canvas3.drawBitmap(t59Var5.a, t59Var5.c, rectF, paint3);
-            } else {
-                t59 t59Var6 = u59Var.m;
-                m(t59Var);
-                m(t59Var6);
-                Rect rect3 = t59Var6.c;
-                u59Var.g(Math.max(t59Var.l, t59Var6.l));
-                Bitmap bitmap = u59Var.H;
-                Bitmap bitmap2 = t59Var.a;
-                Paint paint5 = u59Var.I;
-                if (bitmap != bitmap2) {
-                    Bitmap bitmap3 = t59Var.a;
-                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                    paint5.setShader(new BitmapShader(bitmap3, tileMode, tileMode));
-                    u59Var.H = t59Var.a;
-                }
-                Bitmap bitmap4 = u59Var.J;
-                Bitmap bitmap5 = t59Var6.a;
-                Paint paint6 = u59Var.K;
-                if (bitmap4 != bitmap5) {
-                    Bitmap bitmap6 = t59Var6.a;
-                    Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
-                    paint6.setShader(new BitmapShader(bitmap6, tileMode2, tileMode2));
-                    u59Var.J = t59Var6.a;
-                }
-                float h = h(t59Var, u59Var.o);
-                float h2 = h(t59Var6, u59Var.o);
-                float f75 = f3 / t59Var.b;
-                float f76 = f3 / t59Var6.b;
-                int i18 = 0;
-                int i19 = 0;
-                while (true) {
-                    paint = paint5;
-                    if (i18 >= t59Var.l) {
-                        break;
-                    }
-                    if (t59Var.p[i18]) {
-                        int[] iArr = t59Var.q;
-                        int i20 = i18 << 2;
-                        int i21 = iArr[i20];
-                        int i22 = iArr[i20 + 1];
-                        i = i18;
-                        int i23 = (i22 * t59Var.e) + i21;
-                        float f77 = (t59Var.h[i23] * 3.2f) + ((r7 - 1) - i22);
-                        if (h > f77) {
-                            boolean[] zArr = u59Var.s;
-                            if (zArr[i23]) {
-                                rect2 = rect3;
-                                f15 = f76;
-                            } else {
-                                zArr[i23] = z;
-                                float f78 = i21 + 0.5f;
-                                float f79 = t59Var.f;
-                                f16 = min;
-                                float f80 = f71;
-                                float i24 = iq1.i(f78, f79, f80, f75, f8);
-                                float f81 = ((((i22 + 0.5f) * f79) + f80) * f75) + f7;
-                                float f82 = f79 * f75;
-                                float f83 = i24 - u59Var.B;
-                                float f84 = f81 - u59Var.C;
-                                rect2 = rect3;
-                                f15 = f76;
-                                float max6 = Math.max(1.0f, (float) Math.hypot(f83, f84));
-                                float f85 = f83 / max6;
-                                float f86 = f84 / max6;
-                                float nextFloat2 = random2.nextFloat();
-                                int i25 = (nextFloat2 > 0.12f ? 1 : (nextFloat2 == 0.12f ? 0 : -1));
-                                int i26 = i25 < 0 ? 2 : nextFloat2 < 0.7f ? 3 : 5;
-                                int i27 = 0;
-                                while (i27 < i26) {
-                                    int i28 = i26;
-                                    int i29 = u59Var.l;
-                                    int i30 = i25;
-                                    if (i29 >= 2400) {
-                                        i29 = -1;
-                                    } else {
-                                        u59Var.l = i29 + 1;
-                                    }
-                                    if (i29 < 0) {
-                                        break;
-                                    }
-                                    boolean z2 = (i27 <= 0 || random2.nextFloat() >= f6) ? false : z;
-                                    if (z2) {
-                                        i2 = i29;
-                                        r5 = 2;
-                                    } else if (random2.nextFloat() < 0.14f) {
-                                        i2 = i29;
-                                        r5 = z;
-                                    } else {
-                                        i2 = i29;
-                                        r5 = 0;
-                                    }
-                                    bArr[i2] = (byte) r5;
-                                    fArr11[i2] = ((random2.nextFloat() - 0.5f) * f82 * 0.5f) + i24;
-                                    fArr10[i2] = ((random2.nextFloat() - 0.5f) * f82 * 0.5f) + f81;
-                                    if (z2) {
-                                        fArr9[i2] = ul.O((random2.nextFloat() * 0.9f) + 0.9f);
-                                    } else if (i27 != 0 || i30 >= 0) {
-                                        fArr9[i2] = ((random2.nextFloat() * 0.55f) + f6) * f82;
-                                    } else {
-                                        fArr9[i2] = ((random2.nextFloat() * f72) + 1.25f) * f82;
-                                    }
-                                    float nextFloat3 = (random2.nextFloat() * ul.M(150.0f)) + ul.M(110.0f);
-                                    float f87 = f72;
-                                    float f88 = f86;
-                                    float f89 = f81;
-                                    float e = er8.e(random2, 0.35f, f87);
-                                    fArr8[i2] = ((random2.nextFloat() - 0.5f) * ul.M(90.0f)) + (f85 * nextFloat3 * e);
-                                    fArr7[i2] = ez6.B(1.0f, e, nextFloat3, (f88 * nextFloat3) * e) - ul.M(30.0f);
-                                    fArr6[i2] = er8.e(random2, 0.2f, f6);
-                                    fArr5[i2] = 0.0f;
-                                    fArr4[i2] = random2.nextFloat() * 90.0f;
-                                    fArr3[i2] = (random2.nextFloat() - 0.5f) * 720.0f;
-                                    fArr2[i2] = Float.NaN;
-                                    i27++;
-                                    f86 = f88;
-                                    i26 = i28;
-                                    i25 = i30;
-                                    f81 = f89;
-                                    f72 = 0.45f;
-                                }
-                                t59Var3 = t59Var;
-                                random = random2;
-                                i18 = i + 1;
-                                t59Var = t59Var3;
-                                paint5 = paint;
-                                min = f16;
-                                rect3 = rect2;
-                                f76 = f15;
-                                random2 = random;
-                                f6 = 0.3f;
-                                f72 = 0.45f;
-                                f71 = 16.0f;
-                            }
-                        } else {
-                            rect2 = rect3;
-                            f15 = f76;
-                            f16 = min;
-                            float min4 = 1.0f - Math.min(1.0f, (f77 - h) / 2.2f);
-                            if (min4 > 0.0f) {
-                                f17 = min4;
-                                f18 = ul.O(1.4f) * ((float) Math.sin((u59Var.o * 60.0f) + (i22 * 7) + (i21 * 13))) * f17;
-                            } else {
-                                f17 = min4;
-                                f18 = 0.0f;
-                            }
-                            float O = ul.O(1.5f) * (-f17);
-                            float f90 = i21;
-                            float f91 = t59Var.f;
-                            float f92 = (f90 * f91) + 16.0f;
-                            float f93 = (i22 * f91) + 16.0f;
-                            t59Var3 = t59Var;
-                            float f94 = f92 + f91;
-                            float f95 = f91 + f93;
-                            random = random2;
-                            n(u59Var.L, u59Var.M, u59Var.P, i19, gu2.g(f92, f75, f8, f18), gu2.g(f93, f75, f7, O), gu2.g(f94, f75, f8, f18), gu2.g(f95, f75, f7, O), f92, f93, f94, f95, (((int) pvb.B(f17, 0.25f, 1.0f, 255.0f)) << 24) | u59Var.o());
-                            i19++;
-                            i18 = i + 1;
-                            t59Var = t59Var3;
-                            paint5 = paint;
-                            min = f16;
-                            rect3 = rect2;
-                            f76 = f15;
-                            random2 = random;
-                            f6 = 0.3f;
-                            f72 = 0.45f;
-                            f71 = 16.0f;
+                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
+                        try {
+                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
+                        } catch (IllegalArgumentException unused) {
                         }
-                    } else {
-                        rect2 = rect3;
-                        f15 = f76;
-                        i = i18;
+                        return z && h(this.f);
                     }
-                    f16 = min;
-                    t59Var3 = t59Var;
-                    random = random2;
-                    i18 = i + 1;
-                    t59Var = t59Var3;
-                    paint5 = paint;
-                    min = f16;
-                    rect3 = rect2;
-                    f76 = f15;
-                    random2 = random;
-                    f6 = 0.3f;
-                    f72 = 0.45f;
-                    f71 = 16.0f;
                 }
-                Rect rect4 = rect3;
-                float f96 = f76;
-                f9 = min;
-                f12 = 0.0f;
-                float f97 = 3.2f;
-                boolean z3 = z;
-                int i31 = 0;
-                int i32 = 0;
-                while (i31 < t59Var6.l) {
-                    if (t59Var6.p[i31]) {
-                        int[] iArr2 = t59Var6.q;
-                        int i33 = i31 << 2;
-                        int i34 = iArr2[i33];
-                        int i35 = iArr2[i33 + 1];
-                        float g = gu2.g(t59Var6.h[(i35 * t59Var6.e) + i34], f97, (r7 - 1) - i35, 1.6f);
-                        if (h2 <= g) {
-                            f14 = f96;
-                            z3 = false;
-                            f97 = 3.2f;
-                        } else {
-                            float min5 = Math.min(1.0f, (h2 - g) / 2.4f);
-                            float f98 = t59Var6.f;
-                            float f99 = (i34 * f98) + 16.0f;
-                            float f100 = (i35 * f98) + 16.0f;
-                            float f101 = f99 + f98;
-                            float f102 = f100 + f98;
-                            float f103 = min5 - 1.0f;
-                            f97 = 3.2f;
-                            float f104 = (((f103 * 2.2f * f103) + (f103 * 3.2f * f103 * f103) + 1.0f) * 0.65f) + 0.35f;
-                            if (min5 >= 1.0f || (min5 > 0.4f && Math.abs(f104 - 1.0f) < f4)) {
-                                f14 = f96;
-                                n(u59Var.N, u59Var.O, u59Var.Q, i32, (f99 * f14) + f8, (f100 * f14) + f7, (f101 * f14) + f8, (f102 * f14) + f7, f99, f100, f101, f102, u59Var.o() | (-16777216));
-                                i32++;
-                            } else {
-                                float f105 = ((f99 + f101) * f63 * f96) + f8;
-                                float f106 = ((f100 + f102) * f63 * f96) + f7;
-                                f14 = f96;
-                                float C = pvb.C(t59Var6.f, f63, f14, f104);
-                                n(u59Var.N, u59Var.O, u59Var.Q, i32, f105 - C, f106 - C, f105 + C, f106 + C, f99, f100, f101, f102, (((int) (Math.min(1.0f, min5 * 2.5f) * 255.0f)) << 24) | u59Var.o());
-                                i32++;
-                                z3 = false;
-                            }
-                        }
-                    } else {
-                        f14 = f96;
-                    }
-                    i31++;
-                    f96 = f14;
-                    f63 = 0.5f;
-                }
-                float f107 = f96;
-                f11 = 255.0f;
-                if (i19 == 0 && z3) {
-                    u59Var.o = 1.0f;
-                    rectF3.set(f8, f7, f8 + f3, f7 + f3);
-                    canvas3.drawBitmap(t59Var6.a, rect4, rectF3, paint3);
-                    rectF = rectF3;
-                    f10 = 1.6f;
-                    f6 = 0.3f;
-                } else {
-                    if (i19 > 0) {
-                        t59Var2 = t59Var6;
-                        f13 = f107;
-                        paint2 = paint3;
-                        rectF2 = rectF3;
-                        rect = rect4;
-                        f10 = 1.6f;
-                        f6 = 0.3f;
-                        canvas3.drawVertices(Canvas.VertexMode.TRIANGLES, i19 << 3, u59Var.L, 0, u59Var.M, 0, u59Var.P, 0, u59Var.R, 0, i19 * 6, paint);
-                    } else {
-                        paint2 = paint3;
-                        rect = rect4;
-                        t59Var2 = t59Var6;
-                        rectF2 = rectF3;
-                        f13 = f107;
-                        f10 = 1.6f;
-                        f6 = 0.3f;
-                    }
-                    if (i32 > 0) {
-                        canvas3 = canvas;
-                        canvas3.drawVertices(Canvas.VertexMode.TRIANGLES, i32 << 3, u59Var.N, 0, u59Var.O, 0, u59Var.Q, 0, u59Var.R, 0, i32 * 6, paint6);
-                    } else {
-                        canvas3 = canvas;
-                    }
-                    float f108 = t59Var2.i;
-                    float f109 = t59Var2.f;
-                    float z4 = pvb.z(f108, f109, 16.0f, f13);
-                    float z5 = pvb.z(t59Var2.j, f109, 16.0f, f13);
-                    canvas3.save();
-                    canvas3.clipRect(z4 + f, z4 + f2, z5 + f, z5 + f2);
-                    rectF = rectF2;
-                    rectF.set(f, f2, f + f3, f2 + f3);
-                    canvas3.drawBitmap(t59Var2.a, rect, rectF, paint2);
-                    canvas3.restore();
+                z = false;
+                if (z) {
+                    return false;
                 }
             }
-            i6 = u59Var.l - 1;
-            while (i6 >= 0) {
+            if (this.c > 0) {
+                return true;
             }
         }
+        return false;
     }
 
-    public final void f(Canvas canvas, t59 t59Var, float f, float f2, float f3, float f4) {
-        float f5;
-        float f6;
-        Paint paint;
-        float h;
-        int i;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float x;
-        u59 u59Var = this;
-        float f11 = f4;
-        int i2 = u59Var.q;
-        Paint paint2 = u59Var.t;
-        RectF rectF = u59Var.w;
-        float f12 = 16.0f;
-        float f13 = 1.0f;
-        int i3 = 1;
-        if (i2 != 2) {
-            int i4 = 0;
-            float f14 = 2.0f;
-            float f15 = 0.05f;
-            float f16 = f3 / t59Var.b;
-            float f17 = (t59Var.e - 1) / 2.0f;
-            float f18 = 1.4142f * f17;
-            int i5 = 0;
-            while (i5 < t59Var.e) {
-                int i6 = i4;
-                while (true) {
-                    int i7 = t59Var.e;
-                    if (i6 < i7) {
-                        int i8 = (i7 * i5) + i6;
-                        if (!t59Var.g[i8] || i(t59Var, i6, i5)) {
-                            f5 = f17;
-                            f6 = f18;
-                            paint = paint2;
-                        } else {
-                            float f19 = i6;
-                            Paint paint3 = paint2;
-                            float f20 = i5;
-                            f5 = f17;
-                            float B = (f4 - ((t59Var.h[i8] * 0.06f) + f10.B((float) Math.hypot(f19 - f17, f20 - f17), f18, 0.52f, f15))) / 0.367f;
-                            if (B > 0.0f) {
-                                if (B >= 1.0f) {
-                                    h = 1.0f;
-                                } else {
-                                    float f21 = 1.0f - B;
-                                    h = iq1.h(f21, f21, f21, 1.0f);
-                                }
-                                float l = u59Var.q == 2 ? (0.6f * h) + 0.4f : l(B);
-                                if (u59Var.q != 2) {
-                                    h = Math.min(1.0f, B * 6.0f);
-                                }
-                                int i9 = t59Var.i;
-                                if (i6 < i9 || i6 >= (i = t59Var.j) || i5 < i9 || i5 >= i) {
-                                    float f22 = t59Var.f;
-                                    int i10 = (int) ((f19 * f22) + 16.0f);
-                                    int i11 = (int) ((f20 * f22) + 16.0f);
-                                    float f23 = l;
-                                    int ceil = (int) Math.ceil(((i6 + 1) * f22) + 16.0f);
-                                    f6 = f18;
-                                    int ceil2 = (int) Math.ceil(((i5 + 1) * t59Var.f) + 16.0f);
-                                    Rect rect = u59Var.v;
-                                    rect.set(i10, i11, ceil, ceil2);
-                                    float f24 = i10 + ceil;
-                                    float f25 = f14;
-                                    float B2 = f10.B(f24, f25, f16, f);
-                                    float B3 = f10.B(i11 + ceil2, f25, f16, f2);
-                                    float f26 = ((ceil - i10) / f25) * f16 * f23;
-                                    float f27 = ((ceil2 - i11) / f25) * f16 * f23;
-                                    rectF.set(B2 - f26, B3 - f27, B2 + f26, B3 + f27);
-                                    paint = paint3;
-                                    paint.setAlpha((int) (h * 255.0f));
-                                    canvas.drawBitmap(t59Var.a, rect, rectF, paint);
-                                    paint.setAlpha(yt7.d4);
-                                }
-                            }
-                            f6 = f18;
-                            paint = paint3;
-                        }
-                        i6++;
-                        u59Var = this;
-                        paint2 = paint;
-                        f18 = f6;
-                        f17 = f5;
-                        f14 = 2.0f;
-                        f15 = 0.05f;
-                    }
-                }
-                i5++;
-                u59Var = this;
-                i4 = 0;
-                f14 = 2.0f;
-                f15 = 0.05f;
+    public final int hashCode() {
+        return Objects.hash(js8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
+    }
+
+    public final void i(SharedPreferences.Editor editor) {
+        int i2 = this.a;
+        int F = js8.F(i2);
+        editor.putInt("proxy_type", F != 1 ? F != 2 ? 0 : 2 : 1);
+        editor.putString("proxy_ip", this.b);
+        int F2 = js8.F(i2);
+        int i3 = this.c;
+        if (F2 == 0) {
+            editor.putInt("proxy_port", i3);
+            editor.remove("proxy_secret");
+            String str = this.e;
+            if (TextUtils.isEmpty(str)) {
+                editor.remove("proxy_pass");
+            } else {
+                editor.putString("proxy_pass", str);
             }
-            Paint paint4 = paint2;
-            float f28 = f3 / t59Var.b;
-            int i12 = 0;
-            while (i12 < 3) {
-                int i13 = i12 == i3 ? t59Var.e - 7 : 0;
-                int i14 = i12 == 2 ? t59Var.e - 7 : 0;
-                float f29 = f4 / 0.32f;
-                if (f29 > 0.0f) {
-                    float f30 = t59Var.f;
-                    float f31 = f12;
-                    float i15 = iq1.i(i13, f30, f31, f28, f);
-                    float i16 = iq1.i(i14, f30, f31, f28, f2);
-                    float i17 = iq1.i(i13 + 7, f30, f31, f28, f);
-                    float i18 = iq1.i(i14 + 7, f30, f31, f28, f2);
-                    float l2 = l(f29);
-                    canvas.save();
-                    canvas.scale(l2, l2, (i15 + i17) / 2.0f, (i16 + i18) / 2.0f);
-                    canvas.clipRect(i15 - 1.0f, i16 - 1.0f, i17 + 1.0f, i18 + 1.0f);
-                    rectF.set(f, f2, f + f3, f2 + f3);
-                    paint4.setAlpha(yt7.d4);
-                    canvas.drawBitmap(t59Var.a, t59Var.c, rectF, paint4);
-                    canvas.restore();
-                }
-                i12++;
-                f12 = 16.0f;
-                i3 = 1;
+            String str2 = this.d;
+            if (TextUtils.isEmpty(str2)) {
+                editor.remove("proxy_user");
+                return;
+            } else {
+                editor.putString("proxy_user", str2);
+                return;
             }
-            paint4.setAlpha(yt7.d4);
+        }
+        String str3 = this.f;
+        if (F2 == 1) {
+            editor.putString("proxy_secret", str3);
+            editor.putInt("proxy_port", i3);
+            editor.remove("proxy_pass");
+            editor.remove("proxy_user");
             return;
         }
-        m(t59Var);
-        int i19 = t59Var.l << 1;
-        int i20 = t59Var.e;
-        u59Var.g((i20 * i20) + i19);
-        Bitmap bitmap = u59Var.J;
-        Bitmap bitmap2 = t59Var.a;
-        Paint paint5 = u59Var.K;
-        if (bitmap != bitmap2) {
-            Bitmap bitmap3 = t59Var.a;
-            f7 = 0.05f;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            paint5.setShader(new BitmapShader(bitmap3, tileMode, tileMode));
-            u59Var.J = t59Var.a;
-        } else {
-            f7 = 0.05f;
-        }
-        float f32 = f3 / t59Var.b;
-        float min = Math.min(1.0f, Math.max(0.0f, f11) / 0.1f);
-        float f33 = t59Var.f * 0.5f;
-        boolean z = true;
-        int i21 = 0;
-        int i22 = 0;
-        int i23 = 0;
-        while (i21 < t59Var.l) {
-            float f34 = (f11 - t59Var.o[i21]) / 0.434f;
-            if (f34 < 0.0f) {
-                f34 = 0.0f;
-            } else if (f34 > f13) {
-                f34 = f13;
-            }
-            float f35 = f13;
-            if (f34 < 0.5f) {
-                f8 = pvb.C(f34, 4.0f, f34, f34);
-            } else {
-                float f36 = (f34 * (-2.0f)) + 2.0f;
-                f8 = f35 - (((f36 * f36) * f36) * 0.5f);
-            }
-            float f37 = (t59Var.m[i21] * f32) + f;
-            float f38 = (t59Var.n[i21] * f32) + f2;
-            if (t59Var.p[i21]) {
-                float f39 = f8 > 0.75f ? 4.0f * (f8 - 0.75f) : 0.0f;
-                f9 = f32;
-                if (f39 < f35) {
-                    float z2 = pvb.z(f8, 0.8f, 0.2f, f33 * f9);
-                    int min2 = Math.min(7, (int) ((f8 * 7.0f) + 0.5f));
-                    float f40 = (f35 - f39) * min;
-                    if (f40 > 0.004f) {
-                        n(u59Var.L, u59Var.M, u59Var.P, i22, f37 - z2, f38 - z2, f37 + z2, f38 + z2, min2 * 48, t59Var.d, r6 + 48, r5 + 48, (((int) (f40 * 255.0f)) << 24) | u59Var.o());
-                        i22++;
-                    }
-                    z = false;
-                }
-                if (f39 > 0.0f) {
-                    int[] iArr = t59Var.q;
-                    float f41 = iArr[i21 << 2];
-                    float f42 = t59Var.f;
-                    float f43 = (f41 * f42) + 16.0f;
-                    float f44 = (iArr[r5 + 1] * f42) + 16.0f;
-                    float f45 = f43 + f42;
-                    float f46 = f44 + f42;
-                    n(u59Var.N, u59Var.O, u59Var.Q, i23, (f43 * f9) + f, (f44 * f9) + f2, (f45 * f9) + f, (f46 * f9) + f2, f43, f44, f45, f46, (((int) (min * 255.0f)) << 24) | u59Var.o());
-                    i23++;
-                }
-            } else {
-                f9 = f32;
-                float f47 = (f35 - f8) * 0.2f;
-                boolean z3 = f8 < f35 ? false : z;
-                if (f8 < 0.7f) {
-                    f10 = f47;
-                    x = f35;
-                } else {
-                    f10 = f47;
-                    x = xg4.x(f8, 0.7f, 0.3f, f35);
-                }
-                float f48 = 0.9f * min * x;
-                if (f10 <= 0.01f || f48 <= 0.004f) {
-                    z = z3;
-                } else {
-                    float f49 = f33 * f9 * f10;
-                    n(u59Var.L, u59Var.M, u59Var.P, i22, f37 - f49, f38 - f49, f37 + f49, f38 + f49, 0.0f, t59Var.d, 48.0f, r9 + 48, (((int) (f48 * 255.0f)) << 24) | u59Var.o());
-                    z = z3;
-                    i22++;
-                }
-            }
-            i21++;
-            f11 = f4;
-            f32 = f9;
-            f13 = 1.0f;
-        }
-        float f50 = f32;
-        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (f4 - f7) / 0.45f));
-        float h2 = iq1.h(max, max, max, 1.0f);
-        if (h2 > 0.0f) {
-            int i24 = t59Var.i;
-            while (i24 < t59Var.j) {
-                int i25 = i23;
-                for (int i26 = t59Var.i; i26 < t59Var.j; i26++) {
-                    if (t59Var.g[(t59Var.e * i24) + i26]) {
-                        float f51 = t59Var.f;
-                        float f52 = (i26 * f51) + 16.0f;
-                        float f53 = (i24 * f51) + 16.0f;
-                        float f54 = f52 + f51;
-                        float f55 = f53 + f51;
-                        n(u59Var.N, u59Var.O, u59Var.Q, i25, (f52 * f50) + f, (f53 * f50) + f2, (f54 * f50) + f, (f55 * f50) + f2, f52, f53, f54, f55, (((int) ((min * 255.0f) * h2)) << 24) | u59Var.o());
-                        i25++;
-                    }
-                }
-                i24++;
-                i23 = i25;
-            }
-        }
-        if (z && min >= 1.0f) {
-            rectF.set(f, f2, f + f3, f2 + f3);
-            canvas.drawBitmap(t59Var.a, t59Var.c, rectF, paint2);
+        if (F2 != 2) {
             return;
         }
-        if (i22 > 0) {
-            int i27 = i23 << 3;
-            int i28 = i22 << 3;
-            System.arraycopy(u59Var.L, 0, u59Var.N, i27, i28);
-            System.arraycopy(u59Var.M, 0, u59Var.O, i27, i28);
-            System.arraycopy(u59Var.P, 0, u59Var.Q, i23 << 2, i22 << 2);
-        }
-        int i29 = i23 + i22;
-        if (i29 > 0) {
-            canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i29 << 3, u59Var.N, 0, u59Var.O, 0, u59Var.Q, 0, u59Var.R, 0, i29 * 6, paint5);
-        }
-    }
-
-    public final void g(int i) {
-        float[] fArr = this.L;
-        if (fArr == null || fArr.length < (i << 3)) {
-            int i2 = i << 3;
-            this.L = new float[i2];
-            this.M = new float[i2];
-            int i3 = i << 2;
-            this.P = new int[i3];
-            this.N = new float[i2];
-            this.O = new float[i2];
-            this.Q = new int[i3];
-            this.R = new short[i * 6];
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = i4 << 2;
-                short[] sArr = this.R;
-                int i6 = i4 * 6;
-                short s = (short) i5;
-                sArr[i6] = s;
-                sArr[i6 + 1] = (short) (i5 + 1);
-                short s2 = (short) (i5 + 2);
-                sArr[i6 + 2] = s2;
-                sArr[i6 + 3] = s;
-                sArr[i6 + 4] = s2;
-                sArr[i6 + 5] = (short) (i5 + 3);
-            }
-        }
-    }
-
-    public final int o() {
-        return this.y & 16777215;
+        editor.putString("proxy_secret", str3);
+        editor.remove("proxy_port");
+        editor.remove("proxy_pass");
+        editor.remove("proxy_user");
     }
 }

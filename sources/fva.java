@@ -1,60 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public class fva extends m96 {
-    public final n63 r;
-    public int s;
-    public float t;
+public final class fva extends FrameLayout {
+    public final eva a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ hva e;
 
-    public fva(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fva(hva hvaVar, Context context) {
         super(context);
-        this.r = n63.f;
-        this.t = 1.0f;
+        this.e = hvaVar;
+        setVisibility(4);
+        eva evaVar = new eva(hvaVar, context, (byte) 1);
+        this.a = evaVar;
+        addView(evaVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override // m96, af9
-    public final void g(View view, ze9 ze9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            ze9Var.b(-j, -k, m, this.r);
-        }
-        ul.f3(new eva(this, (byte) 0), Math.max(0, m));
-    }
-
-    @Override // m96
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // m96
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // m96
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), yt7.f2) * this.t);
-    }
-
-    @Override // m96
-    public final void q(ze9 ze9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            ze9Var.d = this.a;
-            h();
+    public final void a() {
+        if (this.e.M == null) {
             return;
         }
-        af9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        ze9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        eva evaVar;
+        setVisibility(((!this.d || (evaVar = this.e.M) == null) ? 4 : evaVar.getVisibility()) == 0 ? 0 : 4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

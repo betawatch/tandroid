@@ -1,36 +1,61 @@
 // default package
 
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class qje extends the {
-    public final transient cke s;
-    public final transient wje w;
+public final class qje extends mie {
+    public final transient dld s;
+    public final transient Object[] w;
+    public final transient int x;
 
-    public qje(cke ckeVar, wje wjeVar) {
+    public qje(dld dldVar, Object[] objArr, int i) {
         super((byte) 5);
-        this.s = ckeVar;
-        this.w = wjeVar;
+        this.s = dldVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final qhe A() {
+        return new kje(this);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
+    public final Iterator iterator() {
+        qhe qheVar = this.n;
+        if (qheVar == null) {
+            qheVar = A();
+            this.n = qheVar;
+        }
+        return qheVar.listIterator(0);
     }
 
-    @Override // ncd
+    @Override // gdd
     public final int p(Object[] objArr) {
-        return this.w.p(objArr);
+        qhe qheVar = this.n;
+        if (qheVar == null) {
+            qheVar = A();
+            this.n = qheVar;
+        }
+        return qheVar.p(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.s.h;
+        return this.x;
     }
 }

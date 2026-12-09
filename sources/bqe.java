@@ -1,19 +1,17 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public abstract class bqe {
-    public static final byte[] a;
+public final class bqe {
+    public static final bqe d = new bqe(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public bqe c;
 
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    public bqe(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

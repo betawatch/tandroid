@@ -1,55 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class kj4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+public final class kj4 extends sa6 {
+    public final /* synthetic */ nh2 r;
 
-    public kj4(q7b q7bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = q7bVar;
-        this.b = f;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kj4(nh2 nh2Var, Context context) {
+        super(context);
+        this.r = nh2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                lj4 lj4Var = (lj4) view;
-                lj4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                lj4Var.E = 0.0f;
-                lj4Var.invalidate();
-                break;
-            case 1:
-                q7b q7bVar = (q7b) view;
-                q7bVar.d0 = f;
-                if (q7bVar.getValue() != i) {
-                    q7bVar.e(q7bVar.getValue());
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((bm.M(21.0f) + r6.getRight()) > ((rj4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // sa6, eg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, dg9 dg9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
+            j += bm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
                 }
-                q7bVar.invalidate();
-                break;
-            default:
-                ((r5d) view).c(i, f, false);
-                break;
+            }
+            j -= bm.M(60.0f);
         }
-    }
-
-    public /* synthetic */ kj4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
+        int k = k(p(), view);
+        int max = Math.max(dv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            dg9Var.b(-j, -k, max, this.j);
+        }
     }
 }

@@ -1,171 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes.dex */
-public final class zr4 implements vm8 {
-    public final vm8 a;
+import android.os.Bundle;
 
-    public zr4(in8 in8Var, vm8 vm8Var) {
-        this.a = vm8Var;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zr4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f8c b;
+
+    public /* synthetic */ zr4(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
-    @Override // vm8
-    public final void A(int i, wm8 wm8Var, wm8 wm8Var2) {
-        this.a.A(i, wm8Var, wm8Var2);
-    }
-
-    @Override // vm8
-    public final void B(by6 by6Var) {
-        this.a.B(by6Var);
-    }
-
-    @Override // vm8
-    public final void C(by6 by6Var) {
-        this.a.C(by6Var);
-    }
-
-    @Override // vm8
-    public final void D(uzb uzbVar, int i) {
-        this.a.D(uzbVar, i);
-    }
-
-    @Override // vm8
-    public final void E(j84 j84Var) {
-        this.a.E(j84Var);
-    }
-
-    @Override // vm8
-    public final void F(j84 j84Var) {
-        this.a.F(j84Var);
-    }
-
-    @Override // vm8
-    public final void G(ig9 ig9Var) {
-        this.a.G(ig9Var);
-    }
-
-    @Override // vm8
-    public final void H(int i, boolean z) {
-        this.a.H(i, z);
-    }
-
-    @Override // vm8
-    public final void J(im8 im8Var) {
-        this.a.J(im8Var);
-    }
-
-    @Override // vm8
-    public final void K(tm8 tm8Var) {
-        this.a.K(tm8Var);
-    }
-
-    @Override // vm8
-    public final void L(rk7 rk7Var) {
-        this.a.L(rk7Var);
-    }
-
-    @Override // vm8
-    public final void M(int i, int i2) {
-        this.a.M(i, i2);
-    }
-
-    @Override // vm8
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override // vm8
-    public final void b(foc focVar) {
-        this.a.b(focVar);
-    }
-
-    @Override // vm8
-    public final void c(int i) {
-        this.a.c(i);
-    }
-
-    @Override // vm8
-    public final void d(int i) {
-        this.a.d(i);
-    }
-
-    @Override // vm8
-    public final void e(um8 um8Var) {
-        this.a.e(um8Var);
-    }
-
-    @Override // vm8
-    public final void f(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // vm8
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override // vm8
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    @Override // vm8
-    public final void i(int i) {
-        this.a.i(i);
-    }
-
-    @Override // vm8
-    public final void l(t00 t00Var) {
-        this.a.l(t00Var);
-    }
-
-    @Override // vm8
-    public final void m(u9c u9cVar) {
-        this.a.m(u9cVar);
-    }
-
-    @Override // vm8
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // vm8
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override // vm8
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override // vm8
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // vm8
-    public final void r(int i, tx6 tx6Var) {
-        this.a.r(i, tx6Var);
-    }
-
-    @Override // vm8
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override // vm8
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override // vm8
-    public final void x(q63 q63Var) {
-        this.a.x(q63Var);
-    }
-
-    @Override // vm8
-    public final void z(x9c x9cVar) {
-        this.a.z(x9cVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                if (f8cVar.getParentLayout() != null) {
+                    f8cVar.I = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", f8cVar.a);
+                    kw1 kw1Var = new kw1(bundle);
+                    kw1Var.Ia = true;
+                    f8cVar.presentFragment(kw1Var);
+                    break;
+                }
+                break;
+            case 1:
+                f8cVar.y0();
+                f8cVar.C0();
+                break;
+            case 2:
+                f8cVar.y0();
+                break;
+            case 3:
+                f8cVar.S0(true);
+                break;
+            case 4:
+                f8cVar.B0 = null;
+                f8cVar.Z0(true, false);
+                break;
+            case 5:
+                f8cVar.finishPreviewFragment();
+                break;
+            default:
+                f8cVar.O.postOnAnimation(new zr4(f8cVar, (byte) 2));
+                break;
+        }
     }
 }

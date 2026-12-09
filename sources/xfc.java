@@ -1,61 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public abstract class xfc {
-    public final int a;
+public final /* synthetic */ class xfc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fgc b;
 
-    public xfc() {
-        int i = yfc.K;
-        yfc.K = i + 1;
-        this.a = i;
+    public /* synthetic */ xfc(fgc fgcVar, byte b) {
+        this.a = b;
+        this.b = fgcVar;
     }
 
-    public static void h(xfc xfcVar) {
-        if (yfc.M == null) {
-            yfc.M = new HashMap();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final fgc fgcVar = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() { // from class: zfc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fgc fgcVar2 = fgcVar;
+                        switch (b4) {
+                            case 0:
+                                fgcVar2.p0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                fgcVar2.q0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                bm.f3(new agc(fgcVar, tL_error, b2));
+                break;
+            case 2:
+                bm.f3(new agc(fgcVar, tL_error, b3));
+                break;
+            case 3:
+                bm.f3(new agc(fgcVar, tL_error, (byte) 2));
+                break;
+            default:
+                fgcVar.getClass();
+                bm.f3(new Runnable() { // from class: zfc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fgc fgcVar2 = fgcVar;
+                        switch (b4) {
+                            case 0:
+                                fgcVar2.p0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                fgcVar2.q0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (yfc.L == null) {
-            yfc.L = new LongSparseArray();
-        }
-        Class<?> cls = xfcVar.getClass();
-        if (yfc.M.containsKey(cls)) {
-            return;
-        }
-        yfc.M.put(cls, xfcVar);
-        yfc.L.put(xfcVar.a, xfcVar);
-    }
-
-    public boolean c(yfc yfcVar, yfc yfcVar2) {
-        return yfcVar.J(yfcVar2);
-    }
-
-    public View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        o5 o5Var = new o5(i, nvbVar, context);
-        o5Var.setLayoutParams(n0f.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(yfc yfcVar, yfc yfcVar2) {
-        return yfcVar.K(yfcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof xq9);
-    }
-
-    public boolean g() {
-        return this instanceof j32;
-    }
-
-    public void a(ce9 ce9Var, View view, yfc yfcVar) {
-    }
-
-    public void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
     }
 }

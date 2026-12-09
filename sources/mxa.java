@@ -1,713 +1,120 @@
 // default package
 
-import android.graphics.PointF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mxa implements jmb {
-    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
-    public final boolean a;
-    public final pu3 b;
-    public LinkedHashMap d;
-    public float e = -3.4028235E38f;
-    public float f = -3.4028235E38f;
-    public final r48 c = new r48();
+public final class mxa extends l8f {
+    public final z58 a = new z58();
+    public final kf1 b = new kf1();
+    public i1c c;
 
-    public mxa(List list) {
-        if (list == null || list.isEmpty()) {
-            this.a = false;
-            this.b = null;
-            return;
-        }
-        this.a = true;
-        String r = dkc.r((byte[]) list.get(0));
-        u4f.f(r.startsWith("Format:"));
-        pu3 a = pu3.a(r);
-        a.getClass();
-        this.b = a;
-        b(new r48((byte[]) list.get(1)), StandardCharsets.UTF_8);
-    }
-
-    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
-        int i;
-        int size = arrayList.size() - 1;
-        while (true) {
-            if (size < 0) {
-                i = 0;
-                break;
-            }
-            if (((Long) arrayList.get(size)).longValue() == j) {
-                return size;
-            }
-            if (((Long) arrayList.get(size)).longValue() < j) {
-                i = size + 1;
-                break;
-            }
-            size--;
-        }
-        arrayList.add(i, Long.valueOf(j));
-        arrayList2.add(i, i == 0 ? new ArrayList() : new ArrayList((Collection) arrayList2.get(i - 1)));
-        return i;
-    }
-
-    public static long c(String str) {
-        Matcher matcher = h.matcher(str.trim());
-        if (!matcher.matches()) {
-            return -9223372036854775807L;
-        }
-        String group = matcher.group(1);
-        String str2 = dkc.a;
-        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x02d5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(r48 r48Var, Charset charset) {
-        int i;
-        pxa pxaVar;
-        while (true) {
-            String n = r48Var.n(charset);
-            if (n == null) {
-                return;
-            }
-            int i2 = 0;
-            int i3 = 91;
-            if ("[Script Info]".equalsIgnoreCase(n)) {
-                while (true) {
-                    String n2 = r48Var.n(charset);
-                    if (n2 == null) {
-                        break;
-                    }
-                    if (r48Var.a() != 0) {
-                        if ((r48Var.h(charset) != 0 ? oye.b(r2 >>> 8) : 1114112) == 91) {
-                            break;
-                        }
-                    }
-                    String[] split = n2.split(":");
-                    if (split.length == 2) {
-                        String c = a0e.c(split[0].trim());
-                        c.getClass();
-                        if (c.equals("playresx")) {
-                            this.e = Float.parseFloat(split[1].trim());
-                        } else if (c.equals("playresy")) {
-                            try {
-                                this.f = Float.parseFloat(split[1].trim());
-                            } catch (NumberFormatException unused) {
-                            }
-                        }
-                    }
-                }
-            } else if ("[V4+ Styles]".equalsIgnoreCase(n)) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                while (true) {
-                    nxa nxaVar = null;
-                    while (true) {
-                        String n3 = r48Var.n(charset);
-                        if (n3 != null) {
-                            if (r48Var.a() != 0) {
-                                if ((r48Var.h(charset) != 0 ? oye.b(r0 >>> 8) : 1114112) == i3) {
-                                }
-                            }
-                            int i4 = -1;
-                            if (n3.startsWith("Format:")) {
-                                String[] split2 = TextUtils.split(n3.substring(7), ",");
-                                int i5 = -1;
-                                int i6 = -1;
-                                int i7 = -1;
-                                int i8 = -1;
-                                int i9 = -1;
-                                int i10 = -1;
-                                int i11 = -1;
-                                int i12 = -1;
-                                int i13 = -1;
-                                int i14 = -1;
-                                for (int i15 = i2; i15 < split2.length; i15++) {
-                                    String c2 = a0e.c(split2[i15].trim());
-                                    c2.getClass();
-                                    switch (c2.hashCode()) {
-                                        case -1178781136:
-                                            if (c2.equals("italic")) {
-                                                i = i2;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -1026963764:
-                                            if (c2.equals("underline")) {
-                                                i = 1;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -192095652:
-                                            if (c2.equals("strikeout")) {
-                                                i = 2;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -70925746:
-                                            if (c2.equals("primarycolour")) {
-                                                i = 3;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 3029637:
-                                            if (c2.equals("bold")) {
-                                                i = 4;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 3373707:
-                                            if (c2.equals("name")) {
-                                                i = 5;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 366554320:
-                                            if (c2.equals("fontsize")) {
-                                                i = 6;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 767321349:
-                                            if (c2.equals("borderstyle")) {
-                                                i = 7;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 1767875043:
-                                            if (c2.equals("alignment")) {
-                                                i = 8;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 1988365454:
-                                            if (c2.equals("outlinecolour")) {
-                                                i = 9;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        default:
-                                            i = -1;
-                                            break;
-                                    }
-                                    switch (i) {
-                                        case 0:
-                                            i11 = i15;
-                                            break;
-                                        case 1:
-                                            i12 = i15;
-                                            break;
-                                        case 2:
-                                            i13 = i15;
-                                            break;
-                                        case 3:
-                                            i7 = i15;
-                                            break;
-                                        case 4:
-                                            i10 = i15;
-                                            break;
-                                        case 5:
-                                            i5 = i15;
-                                            break;
-                                        case 6:
-                                            i9 = i15;
-                                            break;
-                                        case 7:
-                                            i14 = i15;
-                                            break;
-                                        case 8:
-                                            i6 = i15;
-                                            break;
-                                        case 9:
-                                            i8 = i15;
-                                            break;
-                                    }
-                                }
-                                if (i5 != -1) {
-                                    nxaVar = new nxa(i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, split2.length);
-                                }
-                            } else {
-                                if (n3.startsWith("Style:")) {
-                                    if (nxaVar == null) {
-                                        vnd.f("SsaParser", "Skipping 'Style:' line before 'Format:' line: ".concat(n3));
-                                    } else {
-                                        u4f.f(n3.startsWith("Style:"));
-                                        String[] split3 = TextUtils.split(n3.substring(6), ",");
-                                        int length = split3.length;
-                                        int i16 = nxaVar.k;
-                                        if (length != i16) {
-                                            int length2 = split3.length;
-                                            String str = dkc.a;
-                                            Locale locale = Locale.US;
-                                            StringBuilder o = gu2.o("Skipping malformed 'Style:' line (expected ", i16, " values, found ", length2, "): '");
-                                            o.append(n3);
-                                            o.append("'");
-                                            vnd.f("SsaStyle", o.toString());
-                                        } else {
-                                            try {
-                                                String trim = split3[nxaVar.a].trim();
-                                                int i17 = nxaVar.b;
-                                                int a = i17 != -1 ? pxa.a(split3[i17].trim()) : -1;
-                                                int i18 = nxaVar.c;
-                                                Integer c3 = i18 != -1 ? pxa.c(split3[i18].trim()) : null;
-                                                int i19 = nxaVar.d;
-                                                Integer c4 = i19 != -1 ? pxa.c(split3[i19].trim()) : null;
-                                                int i20 = nxaVar.e;
-                                                float f = -3.4028235E38f;
-                                                if (i20 != -1) {
-                                                    String trim2 = split3[i20].trim();
-                                                    try {
-                                                        f = Float.parseFloat(trim2);
-                                                    } catch (NumberFormatException e) {
-                                                        vnd.g("SsaStyle", "Failed to parse font size: '" + trim2 + "'", e);
-                                                    }
-                                                }
-                                                float f2 = f;
-                                                int i21 = nxaVar.f;
-                                                boolean z = i21 != -1 && pxa.b(split3[i21].trim());
-                                                int i22 = nxaVar.g;
-                                                boolean z2 = i22 != -1 && pxa.b(split3[i22].trim());
-                                                int i23 = nxaVar.h;
-                                                boolean z3 = i23 != -1 && pxa.b(split3[i23].trim());
-                                                int i24 = nxaVar.i;
-                                                boolean z4 = i24 != -1 && pxa.b(split3[i24].trim());
-                                                int i25 = nxaVar.j;
-                                                if (i25 != -1) {
-                                                    String trim3 = split3[i25].trim();
-                                                    try {
-                                                        int parseInt = Integer.parseInt(trim3.trim());
-                                                        if (parseInt == 1 || parseInt == 3) {
-                                                            i4 = parseInt;
-                                                        }
-                                                    } catch (NumberFormatException unused2) {
-                                                    }
-                                                    vnd.f("SsaStyle", "Ignoring unknown BorderStyle: " + trim3);
-                                                }
-                                                pxaVar = new pxa(trim, a, c3, c4, f2, z, z2, z3, z4, i4);
-                                            } catch (RuntimeException e2) {
-                                                vnd.g("SsaStyle", "Skipping malformed 'Style:' line: '" + n3 + "'", e2);
-                                            }
-                                            if (pxaVar != null) {
-                                                linkedHashMap.put(pxaVar.a, pxaVar);
-                                            }
-                                        }
-                                        pxaVar = null;
-                                        if (pxaVar != null) {
-                                        }
-                                    }
-                                }
-                                i2 = 0;
-                                i3 = 91;
-                            }
-                        }
-                    }
-                }
-                this.d = linkedHashMap;
-            } else if ("[V4 Styles]".equalsIgnoreCase(n)) {
-                vnd.e("SsaParser", "[V4 Styles] are not supported");
-            } else if ("[Events]".equalsIgnoreCase(n)) {
-                return;
-            }
-        }
-    }
-
-    @Override // jmb
-    public final /* synthetic */ zlb o(int i, int i2, byte[] bArr) {
-        return to9.c(this, bArr, i2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00c3  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00cb  */
-    @Override // jmb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void s(byte[] bArr, int i, int i2, imb imbVar, ov2 ov2Var) {
-        Charset charset;
-        r48 r48Var;
-        pu3 pu3Var;
+    @Override // l8f
+    public final xl7 b(zl7 zl7Var, ByteBuffer byteBuffer) {
+        vl7 oxaVar;
         long j;
-        int parseInt;
-        long c;
-        float f;
-        float f2;
-        int i3;
-        float f3;
-        int i4;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
-        int i5;
-        float f4;
-        float f5;
-        boolean z;
-        int i6;
-        int i7;
-        float f6;
-        int i8;
-        int i9;
-        float f7;
-        int i10;
-        int i11;
-        int i12;
-        mxa mxaVar = this;
-        long j2 = imbVar.a;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        r48 r48Var2 = mxaVar.c;
-        r48Var2.L(i + i2, bArr);
-        r48Var2.N(i);
-        Charset J = r48Var2.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
+        i1c i1cVar = this.c;
+        if (i1cVar == null || zl7Var.r != i1cVar.e()) {
+            i1c i1cVar2 = new i1c(zl7Var.e);
+            this.c = i1cVar2;
+            i1cVar2.a(zl7Var.e - zl7Var.r);
         }
-        boolean z2 = mxaVar.a;
-        if (!z2) {
-            mxaVar.b(r48Var2, J);
-        }
-        pu3 pu3Var2 = z2 ? mxaVar.b : null;
-        while (true) {
-            String n = r48Var2.n(J);
-            if (n == null) {
-                long j3 = j2;
-                ArrayList arrayList3 = (j3 == -9223372036854775807L || !imbVar.b) ? null : new ArrayList();
-                for (int i13 = 0; i13 < arrayList.size(); i13++) {
-                    List list = (List) arrayList.get(i13);
-                    if (!list.isEmpty() || i13 == 0) {
-                        if (i13 == arrayList.size() - 1) {
-                            fpb.b();
-                            return;
-                        }
-                        long longValue = ((Long) arrayList2.get(i13)).longValue();
-                        long longValue2 = ((Long) arrayList2.get(i13 + 1)).longValue();
-                        s63 s63Var = new s63(longValue, longValue2 - longValue, list);
-                        if (j3 == -9223372036854775807L || longValue2 >= j3) {
-                            ov2Var.accept(s63Var);
-                        } else if (arrayList3 != null) {
-                            arrayList3.add(s63Var);
-                        }
-                    }
-                }
-                if (arrayList3 != null) {
-                    int size = arrayList3.size();
-                    int i14 = 0;
-                    while (i14 < size) {
-                        Object obj = arrayList3.get(i14);
-                        i14++;
-                        ov2Var.accept((s63) obj);
-                    }
-                    return;
-                }
-                return;
-            }
-            if (n.startsWith("Format:")) {
-                pu3Var2 = pu3.a(n);
-            } else {
-                if (n.startsWith("Dialogue:")) {
-                    if (pu3Var2 == null) {
-                        vnd.f("SsaParser", "Skipping dialogue line before complete format: ".concat(n));
+        byte[] array = byteBuffer.array();
+        int limit = byteBuffer.limit();
+        z58 z58Var = this.a;
+        z58Var.L(limit, array);
+        kf1 kf1Var = this.b;
+        kf1Var.j(limit, array);
+        kf1Var.n(39);
+        long f = (kf1Var.f(1) << 32) | kf1Var.f(32);
+        kf1Var.n(20);
+        int f2 = kf1Var.f(12);
+        int f3 = kf1Var.f(8);
+        z58Var.O(14);
+        if (f3 == 0) {
+            oxaVar = new oxa();
+        } else if (f3 == 255) {
+            long C = z58Var.C();
+            int i = f2 - 4;
+            z58Var.k(0, i, new byte[i]);
+            oxaVar = new yv8(C, f, (byte) 0);
+        } else if (f3 == 4) {
+            int A = z58Var.A();
+            ArrayList arrayList = new ArrayList(A);
+            for (int i2 = 0; i2 < A; i2++) {
+                z58Var.C();
+                boolean z = (z58Var.A() & 128) != 0;
+                ArrayList arrayList2 = new ArrayList();
+                if (!z) {
+                    int A2 = z58Var.A();
+                    boolean z2 = (A2 & 64) != 0;
+                    boolean z3 = (A2 & 32) != 0;
+                    if (z2) {
+                        z58Var.C();
                     } else {
-                        int i15 = pu3Var2.f;
-                        u4f.f(n.startsWith("Dialogue:"));
-                        String substring = n.substring(9);
-                        int i16 = pu3Var2.a;
-                        String[] split = substring.split(",", i15);
-                        if (split.length != i15) {
-                            vnd.f("SsaParser", "Skipping dialogue line with fewer columns than format: ".concat(n));
-                        } else {
-                            if (i16 != -1) {
-                                try {
-                                    parseInt = Integer.parseInt(split[i16].trim());
-                                } catch (RuntimeException unused) {
-                                    vnd.f("SsaParser", "Fail to parse layer: " + split[i16]);
-                                }
-                                c = c(split[pu3Var2.b]);
-                                charset = J;
-                                if (c != -9223372036854775807L) {
-                                    vnd.f("SsaParser", "Skipping invalid timing: ".concat(n));
-                                    j = j2;
-                                    pu3Var = pu3Var2;
-                                    r48Var = r48Var2;
-                                    mxaVar = this;
-                                    J = charset;
-                                    j2 = j;
-                                    pu3Var2 = pu3Var;
-                                    r48Var2 = r48Var;
-                                } else {
-                                    j = j2;
-                                    long c2 = c(split[pu3Var2.c]);
-                                    if (c2 == -9223372036854775807L || c2 <= c) {
-                                        pu3Var = pu3Var2;
-                                        r48Var = r48Var2;
-                                        vnd.f("SsaParser", "Skipping invalid timing: ".concat(n));
-                                    } else {
-                                        LinkedHashMap linkedHashMap = mxaVar.d;
-                                        pxa pxaVar = (linkedHashMap == null || (i12 = pu3Var2.d) == -1) ? null : (pxa) linkedHashMap.get(split[i12].trim());
-                                        String str = split[pu3Var2.e];
-                                        Matcher matcher = oxa.a.matcher(str);
-                                        pu3Var = pu3Var2;
-                                        PointF pointF = null;
-                                        int i17 = -1;
-                                        while (true) {
-                                            r48Var = r48Var2;
-                                            if (matcher.find()) {
-                                                String group = matcher.group(1);
-                                                group.getClass();
-                                                try {
-                                                    PointF a = oxa.a(group);
-                                                    if (a != null) {
-                                                        pointF = a;
-                                                    }
-                                                } catch (RuntimeException unused2) {
-                                                }
-                                                try {
-                                                    Matcher matcher2 = oxa.d.matcher(group);
-                                                    if (matcher2.find()) {
-                                                        String group2 = matcher2.group(1);
-                                                        group2.getClass();
-                                                        i11 = pxa.a(group2);
-                                                    } else {
-                                                        i11 = -1;
-                                                    }
-                                                    if (i11 != -1) {
-                                                        i17 = i11;
-                                                    }
-                                                } catch (RuntimeException unused3) {
-                                                }
-                                                r48Var2 = r48Var;
-                                            } else {
-                                                String replace = oxa.a.matcher(str).replaceAll("").replace("\\N", "\n").replace("\\n", "\n").replace("\\h", " ");
-                                                float f8 = mxaVar.e;
-                                                float f9 = mxaVar.f;
-                                                SpannableString spannableString = new SpannableString(replace);
-                                                if (pxaVar != null) {
-                                                    boolean z3 = pxaVar.g;
-                                                    Integer num = pxaVar.d;
-                                                    Integer num2 = pxaVar.c;
-                                                    if (num2 != null) {
-                                                        z = z3;
-                                                        f = f8;
-                                                        f2 = f9;
-                                                        i6 = 33;
-                                                        i7 = 0;
-                                                        spannableString.setSpan(new ForegroundColorSpan(num2.intValue()), 0, spannableString.length(), 33);
-                                                    } else {
-                                                        z = z3;
-                                                        f = f8;
-                                                        f2 = f9;
-                                                        i6 = 33;
-                                                        i7 = 0;
-                                                    }
-                                                    if (pxaVar.j == 3 && num != null) {
-                                                        spannableString.setSpan(new BackgroundColorSpan(num.intValue()), i7, spannableString.length(), i6);
-                                                    }
-                                                    float f10 = pxaVar.e;
-                                                    if (f10 == -3.4028235E38f || f2 == -3.4028235E38f) {
-                                                        f6 = -3.4028235E38f;
-                                                        i8 = Integer.MIN_VALUE;
-                                                    } else {
-                                                        f6 = f10 / f2;
-                                                        i8 = 1;
-                                                    }
-                                                    if (!pxaVar.f) {
-                                                        i9 = i8;
-                                                        f7 = f6;
-                                                        i10 = 33;
-                                                        i3 = 0;
-                                                        if (z) {
-                                                            spannableString.setSpan(new StyleSpan(2), 0, spannableString.length(), 33);
-                                                        }
-                                                    } else if (z) {
-                                                        i9 = i8;
-                                                        f7 = f6;
-                                                        i10 = 33;
-                                                        i3 = 0;
-                                                        spannableString.setSpan(new StyleSpan(3), 0, spannableString.length(), 33);
-                                                    } else {
-                                                        i9 = i8;
-                                                        f7 = f6;
-                                                        i10 = 33;
-                                                        i3 = 0;
-                                                        spannableString.setSpan(new StyleSpan(1), 0, spannableString.length(), 33);
-                                                    }
-                                                    if (pxaVar.h) {
-                                                        spannableString.setSpan(new UnderlineSpan(), i3, spannableString.length(), i10);
-                                                    }
-                                                    if (pxaVar.i) {
-                                                        spannableString.setSpan(new StrikethroughSpan(), i3, spannableString.length(), i10);
-                                                    }
-                                                    i4 = i9;
-                                                    f3 = f7;
-                                                } else {
-                                                    f = f8;
-                                                    f2 = f9;
-                                                    i3 = 0;
-                                                    f3 = -3.4028235E38f;
-                                                    i4 = Integer.MIN_VALUE;
-                                                }
-                                                if (i17 == -1) {
-                                                    i17 = pxaVar != null ? pxaVar.b : -1;
-                                                }
-                                                switch (i17) {
-                                                    case 0:
-                                                    default:
-                                                        f10.p(i17, "Unknown alignment: ", "SsaParser");
-                                                    case -1:
-                                                        alignment2 = null;
-                                                        break;
-                                                    case 1:
-                                                    case 4:
-                                                    case 7:
-                                                        alignment = Layout.Alignment.ALIGN_NORMAL;
-                                                        alignment2 = alignment;
-                                                        break;
-                                                    case 2:
-                                                    case 5:
-                                                    case 8:
-                                                        alignment = Layout.Alignment.ALIGN_CENTER;
-                                                        alignment2 = alignment;
-                                                        break;
-                                                    case 3:
-                                                    case 6:
-                                                    case 9:
-                                                        alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                                                        alignment2 = alignment;
-                                                        break;
-                                                }
-                                                int i18 = TLObject.FLAG_31;
-                                                switch (i17) {
-                                                    case 0:
-                                                    default:
-                                                        f10.p(i17, "Unknown alignment: ", "SsaParser");
-                                                    case -1:
-                                                        i5 = Integer.MIN_VALUE;
-                                                        break;
-                                                    case 1:
-                                                    case 4:
-                                                    case 7:
-                                                        i5 = i3;
-                                                        break;
-                                                    case 2:
-                                                    case 5:
-                                                    case 8:
-                                                        i5 = 1;
-                                                        break;
-                                                    case 3:
-                                                    case 6:
-                                                    case 9:
-                                                        i5 = 2;
-                                                        break;
-                                                }
-                                                switch (i17) {
-                                                    case -1:
-                                                        break;
-                                                    case 0:
-                                                    default:
-                                                        f10.p(i17, "Unknown alignment: ", "SsaParser");
-                                                        break;
-                                                    case 1:
-                                                    case 2:
-                                                    case 3:
-                                                        i18 = 2;
-                                                        break;
-                                                    case 4:
-                                                    case 5:
-                                                    case 6:
-                                                        i18 = 1;
-                                                        break;
-                                                    case 7:
-                                                    case 8:
-                                                    case 9:
-                                                        i18 = i3;
-                                                        break;
-                                                }
-                                                if (pointF == null || f2 == -3.4028235E38f || f == -3.4028235E38f) {
-                                                    float f11 = 0.95f;
-                                                    float f12 = i5 != 0 ? i5 != 1 ? i5 != 2 ? -3.4028235E38f : 0.95f : 0.5f : 0.05f;
-                                                    if (i18 == 0) {
-                                                        f11 = 0.05f;
-                                                    } else if (i18 == 1) {
-                                                        f11 = 0.5f;
-                                                    } else if (i18 != 2) {
-                                                        f11 = -3.4028235E38f;
-                                                    }
-                                                    f4 = f11;
-                                                    f5 = f12;
-                                                } else {
-                                                    f5 = pointF.x / f;
-                                                    f4 = pointF.y / f2;
-                                                }
-                                                p63 p63Var = new p63(spannableString, alignment2, null, null, f4, i3, i18, f5, i5, i4, f3, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, parseInt);
-                                                int a2 = a(c2, arrayList2, arrayList);
-                                                for (int a3 = a(c, arrayList2, arrayList); a3 < a2; a3++) {
-                                                    ((List) arrayList.get(a3)).add(p63Var);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    mxaVar = this;
-                                    J = charset;
-                                    j2 = j;
-                                    pu3Var2 = pu3Var;
-                                    r48Var2 = r48Var;
-                                }
-                            }
-                            parseInt = 0;
-                            c = c(split[pu3Var2.b]);
-                            charset = J;
-                            if (c != -9223372036854775807L) {
-                            }
+                        int A3 = z58Var.A();
+                        ArrayList arrayList3 = new ArrayList(A3);
+                        for (int i3 = 0; i3 < A3; i3++) {
+                            z58Var.A();
+                            z58Var.C();
+                            arrayList3.add(new edf((byte) 26));
                         }
+                        arrayList2 = arrayList3;
                     }
+                    if (z3) {
+                        z58Var.A();
+                        z58Var.C();
+                    }
+                    z58Var.H();
+                    z58Var.A();
+                    z58Var.A();
                 }
-                charset = J;
-                j = j2;
-                pu3Var = pu3Var2;
-                r48Var = r48Var2;
-                mxaVar = this;
-                J = charset;
-                j2 = j;
-                pu3Var2 = pu3Var;
-                r48Var2 = r48Var;
+                arrayList.add(new wl8(arrayList2));
             }
+            oxaVar = new pxa(arrayList);
+        } else if (f3 == 5) {
+            i1c i1cVar3 = this.c;
+            z58Var.C();
+            boolean z4 = (z58Var.A() & 128) != 0;
+            List list = Collections.EMPTY_LIST;
+            if (z4) {
+                j = -9223372036854775807L;
+            } else {
+                int A4 = z58Var.A();
+                boolean z5 = (A4 & 64) != 0;
+                boolean z6 = (A4 & 32) != 0;
+                boolean z7 = (A4 & 16) != 0;
+                long d = (!z5 || z7) ? -9223372036854775807L : yv8.d(f, z58Var);
+                if (!z5) {
+                    int A5 = z58Var.A();
+                    ArrayList arrayList4 = new ArrayList(A5);
+                    for (int i4 = 0; i4 < A5; i4++) {
+                        z58Var.A();
+                        i1cVar3.b(!z7 ? yv8.d(f, z58Var) : -9223372036854775807L);
+                        arrayList4.add(new yje());
+                    }
+                    list = arrayList4;
+                }
+                if (z6) {
+                    z58Var.A();
+                    z58Var.C();
+                }
+                z58Var.H();
+                z58Var.A();
+                z58Var.A();
+                j = d;
+            }
+            oxaVar = new nxa(j, i1cVar3.b(j), list);
+        } else if (f3 != 6) {
+            oxaVar = null;
+        } else {
+            i1c i1cVar4 = this.c;
+            long d2 = yv8.d(f, z58Var);
+            oxaVar = new yv8(d2, i1cVar4.b(d2), (byte) 1);
         }
-    }
-
-    @Override // jmb
-    public final int u() {
-        return 1;
-    }
-
-    @Override // jmb
-    public final void reset() {
+        return oxaVar == null ? new xl7(new vl7[0]) : new xl7(oxaVar);
     }
 }

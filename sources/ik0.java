@@ -1,84 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.concurrent.Executor;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class ik0 implements zq6, oz3 {
-    public final Context a;
+public final class ik0 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Handler b;
 
-    public ik0(Context context, byte b) {
+    public ik0(byte b) {
+        this.a = b;
         switch (b) {
             case 1:
-                context.getClass();
-                this.a = context;
-                break;
-            case 2:
-                this.a = context;
-                break;
-            case 3:
-                this.a = context.getApplicationContext();
+                this.b = new Handler(Looper.getMainLooper());
                 break;
             default:
-                this.a = context.getApplicationContext();
+                this.b = new Handler(Looper.getMainLooper());
                 break;
         }
     }
 
-    @Override // zq6
-    public final ar6 a(wp wpVar) {
-        Context context;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 && ((context = this.a) == null || i < 28 || !context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
-            return new ol7((byte) 27).a(wpVar);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
         }
-        int h = al7.h(((or4) wpVar.c).t);
-        vnd.e("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(dkc.K(h)));
-        jy jyVar = new jy(new iy(h, (byte) 0), new iy(h, (byte) 1));
-        jyVar.b = true;
-        return jyVar.a(wpVar);
     }
 
-    @Override // oz3
-    public final void b(qse qseVar) {
-        lt2 lt2Var = new lt2("EmojiCompatInitializer", (byte) 0);
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), lt2Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        threadPoolExecutor.execute(new ix2(this, qseVar, threadPoolExecutor, (byte) 20));
-    }
-
-    public final Object c(Context context, v33 v33Var, f68 f68Var) {
-        bc1 bc1Var = new bc1(1, lye.a(f68Var));
-        bc1Var.s();
-        CancellationSignal cancellationSignal = new CancellationSignal();
-        bc1Var.u(new i43(cancellationSignal, (byte) 0));
-        v35 v35Var = new v35(bc1Var, (byte) 20);
-        sc scVar = new sc((byte) 1);
-        context.getClass();
-        m43 b = y43.b(new y43(this.a, (byte) 0), v33Var);
-        if (b == null) {
-            v35Var.F(new w23("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else if (context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
-            v35Var.F(new w23("createCredential is not supported on this device", (byte) 3));
-        } else {
-            b.onCreateCredential(context, v33Var, cancellationSignal, scVar, v35Var);
-        }
-        return bc1Var.q();
-    }
-
-    public final void d(Context context, yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var) {
-        executor.getClass();
-        m43 b = y43.b(new y43(context, (byte) 0), yy4Var);
-        if (b == null) {
-            j43Var.F(new vy4("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else {
-            b.onGetCredential(context, yy4Var, cancellationSignal, executor, j43Var);
-        }
+    public /* synthetic */ ik0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

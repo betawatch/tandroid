@@ -1,57 +1,148 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kf0 implements Runnable {
+public final class kf0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nvb b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ kf0(pm3 pm3Var, nvb nvbVar, Context context) {
-        this.a = (byte) 1;
-        this.b = nvbVar;
-        this.c = context;
+    public /* synthetic */ kf0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        View view;
         byte b = this.a;
-        nvb nvbVar = this.b;
-        Context context = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                new r6b(context, nvbVar).show();
+                ((uc0) obj).setRoundRadius(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             case 1:
-                wd[] wdVarArr = new wd[1];
-                SpannableStringBuilder S2 = ul.S2(ul.J2(fg6.M0(2131754160, null), nvbVar, new aj0(wdVarArr, (byte) 8)));
-                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(S2);
-                while (matcher.find()) {
-                    S2.setSpan(new hl(wdVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                os0 os0Var = (os0) obj;
+                os0Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                os0Var.f.invalidate();
+                break;
+            case 2:
+                kw1 kw1Var = (kw1) obj;
+                kw1Var.Ka = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kw1Var.m1.invalidate();
+                break;
+            case 3:
+                jn2 jn2Var = (jn2) obj;
+                jn2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn2Var.p.invalidate();
+                break;
+            case 4:
+                bm3 bm3Var = (bm3) obj;
+                bm3Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = bm3Var.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nvbVar, context);
-                String M0 = fg6.M0(2131754159, null);
-                wd wdVar = alertDialog$Builder.a;
-                wdVar.S = M0;
-                wdVar.U = S2;
-                alertDialog$Builder.j(fg6.M0(2131754161, null), null);
-                wdVarArr[0] = alertDialog$Builder.o();
+                break;
+            case 5:
+                es3 es3Var = (es3) obj;
+                es3Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                es3Var.I = true;
+                es3Var.invalidate();
+                break;
+            case 6:
+                t3a t3aVar = ((zy5) obj).e.j1;
+                int i = t3aVar.D1;
+                if (i != -1 && (view = t3aVar.E1) != null) {
+                    t3aVar.s1(i, view);
+                    t3aVar.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                ((yz5) obj).y = valueAnimator.getAnimatedFraction();
+                break;
+            case 8:
+                MediaController mediaController = (MediaController) obj;
+                mediaController.Q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mediaController.p0();
+                break;
+            case 9:
+                aj7 aj7Var = (aj7) obj;
+                aj7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                aj7Var.invalidate();
+                int i2 = 0;
+                while (i2 < 2) {
+                    aj7Var.c[i2].setTranslationX(bm.X1(aj7Var.e, 0, -bm.M(62.0f)));
+                    aj7Var.c[i2].setVisibility(0);
+                    float f = 0.0f;
+                    aj7Var.c[i2].setAlpha(bm.U1(i2 == 0 ? 1.0f : 0.0f, i2 == 1 ? 1.0f : 0.0f, aj7Var.e));
+                    aj7Var.d[i2].setTranslationX(bm.X1(aj7Var.e, 0, -bm.M(62.0f)));
+                    aj7Var.d[i2].setVisibility(0);
+                    TextView textView = aj7Var.d[i2];
+                    float f2 = i2 == 0 ? 1.0f : 0.0f;
+                    if (i2 == 1) {
+                        f = 1.0f;
+                    }
+                    textView.setAlpha(bm.U1(f2, f, aj7Var.e));
+                    i2++;
+                }
+                break;
+            case 10:
+                ps8 ps8Var = (ps8) obj;
+                ps8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ps8Var.e();
+                break;
+            case 11:
+                ((ms8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 12:
+                fba fbaVar = (fba) obj;
+                fbaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fbaVar.invalidate();
+                break;
+            case 13:
+                ora oraVar = (ora) obj;
+                oraVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oraVar.invalidate();
+                break;
+            case 14:
+                pya pyaVar = (pya) obj;
+                pyaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pyaVar.I = true;
+                pyaVar.invalidate();
+                break;
+            case 15:
+                ((dzb) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 16:
+                mrc mrcVar = (mrc) obj;
+                View[] viewArr = mrcVar.e;
+                if (mrcVar.y) {
+                    float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
+                    mrcVar.c = abs;
+                    crc crcVar = mrcVar.N;
+                    if (crcVar != null) {
+                        crcVar.f(abs, mrcVar.d, mrcVar.b);
+                    }
+                }
+                mrcVar.w(false);
                 break;
             default:
-                wyc.N0(context, nvbVar);
+                msc mscVar = (msc) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mscVar.K = floatValue;
+                lsc lscVar = mscVar.j0;
+                if (lscVar != null) {
+                    ((osc) lscVar).b.e0.d(mscVar.Q, floatValue);
+                }
+                mscVar.invalidate();
                 break;
         }
-    }
-
-    public /* synthetic */ kf0(Context context, nvb nvbVar, byte b) {
-        this.a = b;
-        this.c = context;
-        this.b = nvbVar;
     }
 }

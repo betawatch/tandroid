@@ -1,27 +1,24 @@
 // default package
 
 import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class wbf implements saf {
-    public final u66 a;
-    public final j9f b;
+public final class wbf {
+    public final ae4 a;
+    public final AtomicLong b;
 
-    public wbf(Context context, j9f j9fVar) {
-        this.b = j9fVar;
-        u61 u61Var = u61.e;
-        adc.b(context);
-        ycc c = adc.a().c(u61Var);
-        if (u61.d.contains(new v54("json"))) {
-            new u66(new mbf(c, (byte) 0));
+    public wbf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new ae4(context, ae4.o, new xsb("mlkit:vision"), j55.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new ae4(context, ae4.o, new xsb("mlkit:natural_language"), j55.c);
+                break;
         }
-        this.a = new u66(new mbf(c, (byte) 1));
-    }
-
-    @Override // saf
-    public final void a(jy jyVar) {
-        this.b.getClass();
-        ((zcc) this.a.get()).a(jyVar.b ? sa0.a(jyVar.k()) : new sa0(null, jyVar.k(), mt8.b, null), new fpb((byte) 26));
     }
 }

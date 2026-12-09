@@ -1,96 +1,38 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class kif implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final agf e;
-    public ComponentName f;
-    public final /* synthetic */ mmf h;
-
-    public kif(mmf mmfVar, agf agfVar) {
-        this.h = mmfVar;
-        this.e = agfVar;
-    }
-
-    public final wu2 a(String str) {
-        try {
-            Intent a = ekd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(lud.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                mmf mmfVar = this.h;
-                zu2 zu2Var = mmfVar.d;
-                Context context = mmfVar.b;
-                agf agfVar = this.e;
-                boolean c = zu2Var.c(context, str, a, this, 4225);
-                this.c = c;
-                if (c) {
-                    mmfVar.c.sendMessageDelayed(mmfVar.c.obtainMessage(1, agfVar), mmfVar.f);
-                    return wu2.f;
+public abstract class kif {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = gkf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    c9d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                    return;
                 }
-                this.b = (byte) 2;
-                try {
-                    mmfVar.d.b(mmfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new wu2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
+                a = gkf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-        } catch (tjd e) {
-            return e.a;
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        mmf mmfVar = this.h;
-        synchronized (mmfVar.a) {
-            mmfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : gkf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        mmf mmfVar = this.h;
-        synchronized (mmfVar.a) {
-            mmfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return gkf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
+        if (i2 >= 0) {
+            return gkf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        c9d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

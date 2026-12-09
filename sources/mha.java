@@ -1,48 +1,83 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
+import java.util.Map;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes.dex */
-public final class mha extends c4 {
-    public static final Parcelable.Creator<mha> CREATOR = new u2e((byte) 4);
-    public final yx6 a;
-    public String b;
-    public final JSONObject c;
+public final /* synthetic */ class mha implements my4 {
+    public static final mha a;
+    private static final oga descriptor;
 
-    public mha(yx6 yx6Var, JSONObject jSONObject) {
-        this.a = yx6Var;
-        this.c = jSONObject;
+    static {
+        mha mhaVar = new mha();
+        a = mhaVar;
+        vo8 vo8Var = new vo8("com.google.firebase.sessions.SessionData", mhaVar, 3);
+        vo8Var.j("sessionDetails", false);
+        vo8Var.j("backgroundTime", true);
+        vo8Var.j("processDataMap", true);
+        descriptor = vo8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mha)) {
-            return false;
-        }
-        mha mhaVar = (mha) obj;
-        if (l16.a(this.c, mhaVar.c)) {
-            return o3f.a(this.a, mhaVar.a);
-        }
-        return false;
+    @Override // my4
+    public final x26[] a() {
+        return new x26[]{qha.a, y3e.a(a0c.a), y3e.a((x26) oha.d[2].getValue())};
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    @Override // x26
+    public final void b(k40 k40Var, Object obj) {
+        oha ohaVar = (oha) obj;
+        ohaVar.getClass();
+        oga ogaVar = descriptor;
+        k40 a2 = k40Var.a(ogaVar);
+        a86[] a86VarArr = oha.d;
+        qha qhaVar = qha.a;
+        sha shaVar = ohaVar.a;
+        Map map = ohaVar.c;
+        c0c c0cVar = ohaVar.b;
+        a2.i(ogaVar, 0, qhaVar, shaVar);
+        if (a2.p(ogaVar) || c0cVar != null) {
+            a2.h(ogaVar, 1, a0c.a, c0cVar);
+        }
+        if (a2.p(ogaVar) || map != null) {
+            a2.h(ogaVar, 2, (x26) a86VarArr[2].getValue(), map);
+        }
+        a2.l(ogaVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.c;
-        this.b = jSONObject == null ? null : jSONObject.toString();
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 2, this.a, i);
-        u6f.l(parcel, 3, this.b);
-        u6f.s(parcel, r);
+    @Override // x26
+    public final Object c(duf dufVar) {
+        oga ogaVar = descriptor;
+        duf b = dufVar.b(ogaVar);
+        a86[] a86VarArr = oha.d;
+        sha shaVar = null;
+        boolean z = true;
+        int i = 0;
+        c0c c0cVar = null;
+        Map map = null;
+        while (z) {
+            int c = b.c(ogaVar);
+            if (c == -1) {
+                z = false;
+            } else if (c == 0) {
+                shaVar = (sha) b.k(ogaVar, 0, qha.a, shaVar);
+                i |= 1;
+            } else if (c == 1) {
+                c0cVar = (c0c) b.j(ogaVar, 1, a0c.a, c0cVar);
+                i |= 2;
+            } else {
+                if (c != 2) {
+                    throw new o26(c);
+                }
+                map = (Map) b.j(ogaVar, 2, (x26) a86VarArr[2].getValue(), map);
+                i |= 4;
+            }
+        }
+        b.o(ogaVar);
+        return new oha(i, shaVar, c0cVar, map);
+    }
+
+    @Override // x26
+    public final oga d() {
+        return descriptor;
     }
 }

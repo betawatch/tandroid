@@ -1,228 +1,165 @@
 // default package
 
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class h81 {
-    public final boolean a;
-    public long k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public ArrayList b = new ArrayList();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final HashSet i = new HashSet();
-    public final HashSet j = new HashSet();
-    public final HashSet l = new HashSet();
+public final class h81 extends FrameLayout implements zu7 {
+    public c81 a;
+    public final iwb b;
+    public final TextView c;
+    public final io d;
+    public final lf0 e;
+    public boolean f;
+    public boolean h;
+    public mi2 n;
 
-    public h81(boolean z) {
-        this.a = z;
+    public h81(Context context, iwb iwbVar) {
+        super(context);
+        this.b = iwbVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((kh6.a0 ? 5 : 3) | 16);
+        lxb.X(textView, nwb.G6, iwbVar);
+        boolean z = kh6.a0;
+        addView(textView, k1f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
+        io ioVar = new io(context, true, true, !kh6.a0);
+        this.d = ioVar;
+        ioVar.b(0.55f, 320L, t63.h);
+        ioVar.setTextSize(bm.M(16.0f));
+        ioVar.setGravity((kh6.a0 ? 3 : 5) | 16);
+        lxb.U(ioVar, nwb.I6, iwbVar);
+        boolean z2 = kh6.a0;
+        addView(ioVar, k1f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
+        lf0 lf0Var = new lf0(context);
+        this.e = lf0Var;
+        lf0Var.getAvatarDrawable().p = 0.8f;
+        addView(lf0Var, k1f.d(38, 38.0f, (kh6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    public final void a(int i, boolean z) {
-        if (this.a) {
-            if (!z) {
-                if (i == 0) {
-                    this.m = false;
-                    return;
-                }
-                if (i == 1) {
-                    this.n = false;
-                    return;
-                }
-                if (i == 2) {
-                    this.o = false;
-                    return;
-                } else if (i == 3) {
-                    this.p = false;
-                    return;
-                } else {
-                    if (i == 4) {
-                        this.q = false;
-                        return;
-                    }
-                    return;
-                }
-            }
-            ArrayList arrayList = this.d;
-            if (i == 0) {
-                this.m = b(i, arrayList);
-                return;
-            }
-            if (i == 1) {
-                this.n = b(i, arrayList);
-                return;
-            }
-            if (i == 2) {
-                this.o = b(i, this.e);
-                return;
-            }
-            if (i == 3) {
-                this.p = b(i, this.f);
-            } else if (i == 4) {
-                this.q = b(i, this.g);
-            } else if (i == 7) {
-                b(i, this.h);
-            }
-        }
-    }
-
-    public final boolean b(int i, ArrayList arrayList) {
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (((g81) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void c() {
-        if (this.a) {
+    @Override // zu7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i != dv7.n4 || (textView = this.c) == null) {
             return;
         }
-        HashSet hashSet = this.i;
-        hashSet.clear();
-        HashSet hashSet2 = this.j;
-        Iterator it = hashSet2.iterator();
-        while (it.hasNext()) {
-            long j = ((g81) it.next()).b;
-            if (j != 0) {
-                hashSet.add(Long.valueOf(j));
-            }
-        }
-        HashSet hashSet3 = this.l;
-        hashSet3.clear();
-        Iterator it2 = hashSet.iterator();
-        while (it2.hasNext()) {
-            x71 x71Var = (x71) this.c.get(((Long) it2.next()).longValue());
-            if (x71Var != null) {
-                SparseArray sparseArray = x71Var.d;
-                int i = 0;
-                while (true) {
-                    if (i >= sparseArray.size()) {
-                        hashSet3.add(Long.valueOf(x71Var.a));
-                        break;
-                    }
-                    ArrayList arrayList = ((y71) sparseArray.valueAt(i)).b;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!hashSet2.contains((g81) obj)) {
-                            break;
-                        }
-                    }
-                    i++;
-                }
-            }
+        textView.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawLine(kh6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (kh6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight() - 1, nwb.j0);
         }
     }
 
-    public final void d() {
-        this.k = 0L;
-        this.j.clear();
-        this.l.clear();
+    public lf0 getImageView() {
+        return this.e;
     }
 
-    public final ArrayList e(int i) {
-        if (i == 0 || i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.e;
-        }
-        if (i == 3) {
-            return this.f;
-        }
-        if (i == 4) {
-            return this.g;
-        }
-        if (i == 7) {
-            return this.h;
-        }
-        return null;
+    public TextView getTextView() {
+        return this.c;
     }
 
-    public final long f(int i) {
-        if (i == 0) {
-            return this.r;
-        }
-        if (i == 1) {
-            return this.s;
-        }
-        if (i == 2) {
-            return this.t;
-        }
-        if (i == 3) {
-            return this.u;
-        }
-        if (i == 4) {
-            return this.v;
-        }
-        return -1L;
+    public io getValueTextView() {
+        return this.d;
     }
 
-    public final void g(g81 g81Var, boolean z) {
-        long j = g81Var.c;
-        if (!z) {
-            j = -j;
-        }
-        byte b = g81Var.d;
-        if (b == 0) {
-            this.r += j;
-            return;
-        }
-        if (b == 1) {
-            this.s += j;
-            return;
-        }
-        if (b == 2) {
-            this.t += j;
-        } else if (b == 3) {
-            this.u += j;
-        } else if (b == 4) {
-            this.v += j;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dv7.e().b(this, dv7.n4);
     }
 
-    public final boolean h() {
-        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
-            return this.a || this.b.isEmpty();
-        }
-        return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dv7.e().n(this, dv7.n4);
     }
 
-    public final void i(g81 g81Var) {
-        HashSet hashSet = this.j;
-        if (hashSet.contains(g81Var)) {
-            hashSet.remove(g81Var);
-            g(g81Var, false);
-            this.k -= g81Var.c;
-            a(g81Var.d, false);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        io ioVar = this.d;
+        if (ioVar == null || ioVar.getVisibility() != 0) {
+            str = "";
         } else {
-            hashSet.add(g81Var);
-            g(g81Var, true);
-            this.k += g81Var.c;
-            a(g81Var.d, true);
+            str = "\n" + ((Object) ioVar.getText());
         }
-        c();
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(34.0f);
+        int i3 = measuredWidth / 2;
+        lf0 lf0Var = this.e;
+        if (lf0Var.getVisibility() == 0) {
+            lf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), TLObject.FLAG_30));
+        }
+        io ioVar = this.d;
+        if (ioVar.getVisibility() == 0) {
+            ioVar.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            measuredWidth = (measuredWidth - ioVar.getMeasuredWidth()) - bm.M(8.0f);
+        }
+        int M = bm.M(12.0f) + ioVar.getMeasuredWidth();
+        boolean z = kh6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+        mi2 mi2Var = this.n;
+        if (mi2Var != null) {
+            mi2Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), TLObject.FLAG_30));
+        }
+    }
+
+    public void setCanDisable(boolean z) {
+        this.h = z;
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        float f = 1.0f;
+        this.c.setAlpha((z || !this.h) ? 1.0f : 0.5f);
+        io ioVar = this.d;
+        if (ioVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f = 0.5f;
+            }
+            ioVar.setAlpha(f);
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

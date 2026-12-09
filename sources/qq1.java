@@ -1,91 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class qq1 extends h18 {
-    public final /* synthetic */ int c;
-    public final /* synthetic */ SparseArray d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ List f;
-    public final /* synthetic */ k97 g;
-    public final /* synthetic */ da9 h;
-    public final /* synthetic */ k97 i;
-    public final /* synthetic */ SparseIntArray j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ cqc l;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout m;
-    public final /* synthetic */ int[] n;
-    public final /* synthetic */ int o;
-    public final /* synthetic */ gw1 p;
+public final class qq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ jw1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ qua c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ yv1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ kw1 h;
 
-    public qq1(gw1 gw1Var, int i, SparseArray sparseArray, boolean z, List list, k97 k97Var, da9 da9Var, k97 k97Var2, SparseIntArray sparseIntArray, int i2, cqc cqcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
-        this.p = gw1Var;
-        this.c = i;
-        this.d = sparseArray;
-        this.e = z;
-        this.f = list;
-        this.g = k97Var;
-        this.h = da9Var;
-        this.i = k97Var2;
-        this.j = sparseIntArray;
-        this.k = i2;
-        this.l = cqcVar;
-        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.n = iArr;
-        this.o = i3;
+    public qq1(kw1 kw1Var, jw1 jw1Var, boolean z, qua quaVar, boolean z2, yv1 yv1Var, boolean z3) {
+        this.h = kw1Var;
+        this.a = jw1Var;
+        this.b = z;
+        this.c = quaVar;
+        this.d = z2;
+        this.e = yv1Var;
+        this.f = z3;
     }
 
-    @Override // h18
-    public final void a(cqc cqcVar, Object obj) {
-        cqcVar.removeView((View) obj);
-    }
-
-    @Override // h18
-    public final int b() {
-        return this.c;
-    }
-
-    @Override // h18
-    public final Object e(cqc cqcVar, int i) {
-        int i2;
-        SparseArray sparseArray = this.d;
-        View view = (View) sparseArray.get(i);
-        if (view != null) {
-            cqcVar.addView(view);
-            return view;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        kw1 kw1Var = this.h;
+        jw1[] jw1VarArr = kw1Var.R2;
+        qua[] quaVarArr = kw1Var.S2;
+        lf0[] lf0VarArr = kw1Var.Q2;
+        Object tag = kw1Var.U2.getTag();
+        NumberTextView numberTextView = kw1Var.U2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int b7 = kw1Var.b7();
+            kw1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - kw1Var.a5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
-        int i3 = this.e ? i - 1 : i;
-        TLRPC.ReactionCount reactionCount = i3 >= 0 ? (TLRPC.ReactionCount) this.f.get(i3) : null;
-        Context context = cqcVar.getContext();
-        gw1 gw1Var = this.p;
-        ew1 ew1Var = gw1Var.Da;
-        i2 = ((e) gw1Var).currentAccount;
-        pa9 pa9Var = new pa9(context, ew1Var, i2, this.g, reactionCount, true);
-        da9 da9Var = this.h;
-        pa9Var.d(da9Var.getSeenUsers());
-        pa9Var.H = new gf1(this, (byte) 6);
-        pa9Var.F = new l11(this, this.i, (byte) 16);
-        pa9Var.E = new tn0(this.j, i, this.k, this.l, this.m, this.n);
-        if (i3 < 0) {
-            pa9Var.setPredictiveCount(this.o);
-            da9Var.setSeenCallback(new yw(pa9Var, (byte) 3));
+        kw1Var.U2.setTranslationY(0.0f);
+        quaVarArr[0].setTranslationX(0.0f);
+        quaVarArr[1].setTranslationX(0.0f);
+        kw1Var.U2.setTranslationX(kw1Var.V2 + 0.0f);
+        jw1 jw1Var = this.a;
+        jw1Var.setTranslationY(0.0f);
+        qua quaVar = this.c;
+        if (!this.b) {
+            jw1Var.setTranslationY(0.0f);
+            quaVar.setTranslationY(0.0f);
         }
-        cqcVar.addView(pa9Var);
-        sparseArray.put(i, pa9Var);
-        return pa9Var;
-    }
-
-    @Override // h18
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+        boolean z = this.d;
+        yv1 yv1Var = this.e;
+        if (!z) {
+            yv1Var.setTranslationY(0.0f);
+        }
+        jw1VarArr[0].setTranslationX(0.0f);
+        jw1VarArr[1].setTranslationX(0.0f);
+        lf0VarArr[1].setAlpha(1.0f);
+        lf0VarArr[1].setScaleX(1.0f);
+        lf0VarArr[1].setScaleY(1.0f);
+        lf0VarArr[0].setAlpha(1.0f);
+        lf0VarArr[0].setScaleX(1.0f);
+        lf0VarArr[0].setScaleY(1.0f);
+        qua quaVar2 = quaVarArr[0];
+        quaVarArr[1] = quaVar2;
+        quaVarArr[0] = quaVar;
+        quaVar2.setVisibility(4);
+        yv1[] yv1VarArr = kw1Var.T2;
+        yv1 yv1Var2 = yv1VarArr[0];
+        yv1VarArr[1] = yv1Var2;
+        yv1VarArr[0] = yv1Var;
+        yv1Var2.setVisibility(4);
+        jw1 jw1Var2 = jw1VarArr[0];
+        if (jw1Var != jw1Var2) {
+            jw1VarArr[1] = jw1Var2;
+            jw1VarArr[0] = jw1Var;
+            jw1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            lf0VarArr[1].setImageBitmap(null);
+            lf0VarArr[1].setVisibility(4);
+        }
+        lf0 lf0Var = lf0VarArr[1];
+        lf0 lf0Var2 = lf0VarArr[0];
+        lf0VarArr[1] = lf0Var2;
+        lf0VarArr[0] = lf0Var;
+        lf0Var2.setAlpha(1.0f);
+        lf0VarArr[1].setScaleX(1.0f);
+        lf0VarArr[1].setScaleY(1.0f);
+        lf0VarArr[1].setVisibility(4);
+        kw1Var.W2[0] = null;
+        kw1Var.P2 = false;
     }
 }

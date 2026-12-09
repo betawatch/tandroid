@@ -1,78 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Point;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
 /* loaded from: classes2.dex */
-public final class cy0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final cqc f;
-    public final int h;
-    public int n;
-    public int r;
-
-    public cy0(Context context, cqc cqcVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = cqcVar;
-        this.h = i;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        ul.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((svb.x0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(svb.C0().o() ? -11184811 : -4473925);
+public final class cy0 extends a {
+    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (bm.R1() && !bm.E && !bm.Q1()) {
+            Point point = bm.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
-            }
-            if (i2 != this.d) {
-                rectF.set(ul.M(11.0f) * i2, 0.0f, ul.M(5.0f) + r5, ul.M(5.0f));
-                canvas.drawRoundRect(rectF, ul.M(2.5f), ul.M(2.5f), paint);
-            }
-            i2++;
-        }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(svb.x0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = ul.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, ul.M(5.0f) + M, ul.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (ul.M(11.0f) * this.b) + ul.M(5.0f) + M, ul.M(5.0f));
-        } else {
-            rectF.set(ez6.B(1.0f, this.b, ul.M(11.0f), M), 0.0f, ul.M(5.0f) + M, ul.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, ul.M(2.5f), ul.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+        super.onMeasure(i, i2);
     }
 }

@@ -1,34 +1,109 @@
 // default package
 
-import android.content.Context;
+import java.text.Collator;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5de51eeb0a9f20d882ec678c342273d82081a8075cb4f410cfa24668f2c1617a */
-/* loaded from: classes2.dex */
-public class so0 extends lg0 {
-    public static final /* synthetic */ int w = 0;
-    public byte s;
+/* compiled from: r8-map-id-2882c56c2681cca8c5a942a8cc515cbd2f69c83239845e3cb1eab634ed9e4eb9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class so0 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Collator b;
 
-    public so0(Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        this.d.setTypeface(ul.o());
+    public /* synthetic */ so0(Collator collator, byte b) {
+        this.a = b;
+        this.b = collator;
     }
 
-    @Override // lg0
-    public final boolean b() {
-        return !(this instanceof to0);
-    }
-
-    @Override // lg0
-    public void d() {
-        this.c.setLayoutParams(n0f.d(40, 40.0f, (fg6.a0 ? 5 : 3) | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = fg6.a0;
-        this.d.setLayoutParams(n0f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 109.0f, 0.0f, z ? 109.0f : 20.0f, 0.0f));
-        boolean z2 = fg6.a0;
-        this.e.setLayoutParams(n0f.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 109.0f, 0.0f, z2 ? 109.0f : 20.0f, 0.0f));
-        this.f.setLayoutParams(n0f.d(22, 22.0f, (fg6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 15.0f, 0.0f));
-    }
-
-    public int getSelectedType() {
-        return this.s;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        String str;
+        byte b = this.a;
+        Collator collator = this.b;
+        switch (b) {
+            case 0:
+                return collator.compare((String) obj, (String) obj2);
+            case 1:
+                String str2 = (String) obj;
+                String str3 = (String) obj2;
+                char charAt = str2.charAt(0);
+                char charAt2 = str3.charAt(0);
+                if (charAt == '#') {
+                    return 1;
+                }
+                if (charAt2 != '#') {
+                    return collator.compare(str2, str3);
+                }
+                return -1;
+            case 2:
+                px2 px2Var = (px2) obj;
+                px2 px2Var2 = (px2) obj2;
+                String str4 = px2Var.i;
+                if (str4.length() == 0) {
+                    str4 = px2Var.j;
+                }
+                String str5 = px2Var2.i;
+                if (str5.length() == 0) {
+                    str5 = px2Var2.j;
+                }
+                return collator.compare(str4, str5);
+            case 3:
+                String str6 = "";
+                if (obj instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    str = sx2.m(0, user.first_name, user.last_name);
+                } else if (obj instanceof px2) {
+                    px2 px2Var3 = (px2) obj;
+                    TLRPC.User user2 = px2Var3.m;
+                    str = user2 != null ? sx2.m(0, user2.first_name, user2.last_name) : sx2.m(0, px2Var3.i, px2Var3.j);
+                } else {
+                    str = "";
+                }
+                if (obj2 instanceof TLRPC.User) {
+                    TLRPC.User user3 = (TLRPC.User) obj2;
+                    str6 = sx2.m(0, user3.first_name, user3.last_name);
+                } else if (obj2 instanceof px2) {
+                    px2 px2Var4 = (px2) obj2;
+                    TLRPC.User user4 = px2Var4.m;
+                    str6 = user4 != null ? sx2.m(0, user4.first_name, user4.last_name) : sx2.m(0, px2Var4.i, px2Var4.j);
+                }
+                return collator.compare(str, str6);
+            case 4:
+                String str7 = (String) obj;
+                String str8 = (String) obj2;
+                char charAt3 = str7.charAt(0);
+                char charAt4 = str8.charAt(0);
+                if (charAt3 == '#') {
+                    return 1;
+                }
+                if (charAt4 != '#') {
+                    return collator.compare(str7, str8);
+                }
+                return -1;
+            case 5:
+                String str9 = (String) obj;
+                String str10 = (String) obj2;
+                char charAt5 = str9.charAt(0);
+                char charAt6 = str10.charAt(0);
+                if (charAt5 == '#') {
+                    return 1;
+                }
+                if (charAt6 != '#') {
+                    return collator.compare(str9, str10);
+                }
+                return -1;
+            default:
+                String str11 = (String) obj;
+                String str12 = (String) obj2;
+                char charAt7 = str11.charAt(0);
+                char charAt8 = str12.charAt(0);
+                if (charAt7 == '#') {
+                    return 1;
+                }
+                if (charAt8 != '#') {
+                    return collator.compare(str11, str12);
+                }
+                return -1;
+        }
     }
 }
